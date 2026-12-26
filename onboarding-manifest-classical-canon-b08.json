@@ -1,0 +1,3564 @@
+{
+  "schemaVersion": 1,
+  "batch": "2026-12-26-classical-canon-b08",
+  "batchNote": "古典名曲名家補齊第 8 批",
+  "createdAt": "2026-12-26T09:21:21Z",
+  "albums": [
+    {
+      "artist": "Quartetto Italiano",
+      "album": "Haydn: The Bird / Hoffstetter: Serenade",
+      "composer": "Haydn / Hoffstetter",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(haydn hoffstetter quartets) AND artist:(quartetto italiano)",
+            "release:(haydn serenade quartet) AND artist:(quartetto italiano)"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 只有 Philips 1990 年那張，曲目與錄音都不同；這是 1950 年代 Columbia 的錄音"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/haydn-string-quartet-op-33-no-3-the-bird-hoffstetter/1573652374",
+          "https://www.warnerclassics.com/release/haydn-string-quartet-bird",
+          "https://www.heinrichvontrotta.eu/Quartetto-Italiano/Dischi/Warner-Classics.html",
+          "https://www.pizzicato.lu/wiener-konzerthaus-das-hagen-quartett-mit-fruhem-reifem-haydn-und-schumann/"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1955,
+        "yearNote": "錄音 1954-1955。Apple A Warner Classics release, ℗ 2021 Parlophone Records Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/22/44/82/22448258-b941-7762-f7ac-822e360ff048/190296599361.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1573652374",
+        "evidenceUrl": "https://music.apple.com/tw/album/haydn-string-quartet-op-33-no-3-the-bird-hoffstetter/1573652374",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Quartetto Italiano 1950 年代單聲道海頓，查無名單"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "唱片上寫的作曲家是海頓，最有名的那首卻不是他寫的。那是《小夜曲》，1955 年剛出唱片時大家還以為是海頓年輕時的曲子，大約十年後，學者才查出作者是仰慕海頓的霍夫斯泰特。另一首《鳥》就真的是海頓，外號來自曲子裡像鳥叫的聲音。演奏的是 Quartetto Italiano，弦樂四重奏，兩把小提琴、一把中提琴、一把大提琴。他們 1945 年在義大利成立，第一次上台時，四個人都才二十出頭。原來是兩張唱片，還是單聲道的老錄音。",
+        "sourceUrls": [
+          "https://www.warnerclassics.com/release/haydn-string-quartet-bird",
+          "https://www.heinrichvontrotta.eu/Quartetto-Italiano/Dischi/Warner-Classics.html",
+          "https://www.pizzicato.lu/wiener-konzerthaus-das-hagen-quartett-mit-fruhem-reifem-haydn-und-schumann/",
+          "https://classicalcandor.blogspot.com/2014/03/haydn-string-quartet-no-3-op-33-cd.html",
+          "https://en.wikipedia.org/wiki/Roman_Hoffstetter",
+          "https://www.audaud.com/the-music-treasury-25-august-2019-quartetto-italiano/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/d3/9b/82/d39b8284-ed82-5586-3820-0d2bfbace9a5/mzaf_10478789418025721721.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:45.804Z",
+        "appleCollectionId": "1573652374",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "義大利弦樂四重奏",
+        "appleCollectionName": "Haydn: String Quartet, Op. 33 No. 3 \"The Bird\" - Hoffstetter: String Quartet, Op. 3 No. 5 \"Serenade\"",
+        "trackName": "String Quartet in F Major, Op. 3 No. 5: II. Andante cantabile \"Serenade\" (Formerly Attributed to Haydn as Hob. III:17)",
+        "note": "Apple 1573652374「Haydn: String Quartet, Op. 33 No. 3 \"The Bird\" - Hoffstetter: String Quartet, Op. 3 No. 5 \"Serenade\"」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 291
+    },
+    {
+      "artist": "Hagen Quartett",
+      "album": "Haydn: String Quartets (The Lark)",
+      "composer": "Haydn",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "083f68ce-9874-47a4-8595-4b576ac2b97a",
+        "upc": "028942362222",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1989,
+        "yearNote": "錄音 1988-05。Apple ℗ 1989 Deutsche Grammophon GmbH, Berlin"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d8/2c/0f/d82c0ff9-dfa6-ca88-ff9b-9475a316828c/00028942362222.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452557229",
+        "evidenceUrl": "https://music.apple.com/tw/album/haydn-string-quartets-the-lark-op-1-no-1-the-rider/1452557229",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Hagen 四重奏早年 DG 錄音，查無名單"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "第一小提琴遲遲不出聲，另外三把琴先鋪了一大段前奏。等它終於高高飛起來，像一隻鳥衝上天，海頓的這首四重奏因此叫《雲雀》。拉琴的 Hagen Quartett 起初是薩爾茲堡的四個兄弟姊妹，錄這張時還有三位姓 Hagen，第二小提琴 Rainer Schmidt 前一年才加入。1988 年 5 月錄音，隔年由 DG 發行。另一首《騎士》，外號來自最後一樂章急促的節奏，海頓是為了第二次去倫敦的音樂會寫的，氣勢比較大。他最早期的一首四重奏也收在這裡。",
+        "sourceUrls": [
+          "https://musicbrainz.org/ws/2/release-group/?query=artist:%22Hagen%20Quartett%22%20AND%20Lerchenquartett",
+          "https://de.wikipedia.org/wiki/Hagen-Quartett",
+          "https://musicwebinternational.com/2026/11/haydn-string-quartet-lark/",
+          "https://en.wikipedia.org/wiki/String_Quartets,_Op._64_(Haydn)",
+          "https://www.audaud.com/haydn-string-quartets-vol-13-op-74-nos-1-2-3-leipziger-string-quartet-mdg/",
+          "https://www.audaud.com/haydn-string-quartets-op-71-nos-1-3-apponyi-takacs-q-hyperionhaydn-string-quartets-op-74-nos-1-3-apponyi-ta/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/e1/53/c3/e153c3f7-bfdc-1382-a158-0e13c3c562e7/mzaf_16792498022560005033.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:50.438Z",
+        "appleCollectionId": "1452557229",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "哈根四重奏",
+        "appleCollectionName": "Haydn: String Quartets \"The Lark\", Op. 1 No. 1, \"The Rider\"",
+        "trackName": "String Quartet in D Major, Op. 64, No. 5 \"The Lark\" (Hob. III:63): IV. Finale. Vivace",
+        "note": "Apple 1452557229「Haydn: String Quartets \"The Lark\", Op. 1 No. 1, \"The Rider\"」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 292
+    },
+    {
+      "artist": "Beaux Arts Trio",
+      "album": "Haydn: Piano Trios",
+      "composer": "Haydn",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(haydn piano trios) AND artist:(beaux arts trio)",
+            "release:(haydn trios) AND artist:(beaux arts trio)"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 沒有 Philips 這張單碟選輯"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/haydn-piano-trios-nos-28-31/1452679138",
+          "https://theclassicreview.com/album-reviews/review-haydn-piano-trios-volume-1-trio-gaspard/",
+          "https://en.wikipedia.org/wiki/Beaux_Arts_Trio",
+          "https://www.classicstoday.com/review/review-6711/"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1972,
+        "yearNote": "錄音 1970-1972。Apple ℗ 1972 Universal International Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/05/83/a1/0583a1a4-20b2-886a-9134-a66e7af824b8/00028948306985.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452679138",
+        "evidenceUrl": "https://music.apple.com/tw/album/haydn-piano-trios-nos-28-31/1452679138",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 5,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "整套海頓三重奏得 1979 年 Gramophone 室內樂獎；第一套全集的早期一輯"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 5、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "鋼琴忙個不停，小提琴和大提琴像在旁邊幫忙，海頓的鋼琴三重奏因此很少有人演。Beaux Arts Trio 卻從 1970 年錄到 1978 年，把全部都錄完。這張是 1972 年發行的早期一輯，收了晚期的四首，到了這時候，兩把弦樂的份量重了很多，不再只是跟著鋼琴走。彈鋼琴的 Menahem Pressler 從創團就在，小提琴是 Isidore Cohen，大提琴是 Bernard Greenhouse。整套全集後來拿下 1979 年 Gramophone 室內樂獎。",
+        "sourceUrls": [
+          "https://theclassicreview.com/album-reviews/review-haydn-piano-trios-volume-1-trio-gaspard/",
+          "https://en.wikipedia.org/wiki/Beaux_Arts_Trio",
+          "https://www.classicstoday.com/review/review-6711/",
+          "https://en.wikipedia.org/wiki/List_of_piano_trios_by_Joseph_Haydn",
+          "https://www.audaud.com/haydn-nine-piano-trios-beaux-arts-trio-pentatone-rqr-2/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/04/d3/6b/04d36b72-3931-19a4-79af-c537ecde886a/mzaf_12531248247125674105.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:53.483Z",
+        "appleCollectionId": "1452679138",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "美藝三重奏",
+        "appleCollectionName": "Haydn: Piano Trios Nos. 28 - 31",
+        "trackName": "Piano Trio in E, H.XV No. 28: 3. Finale (Allegro)",
+        "note": "Apple 1452679138「Haydn: Piano Trios Nos. 28 - 31」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 293
+    },
+    {
+      "artist": "Sándor Végh & Camerata Salzburg",
+      "album": "Mozart: Eine kleine Nachtmusik / Salzburg Symphonies nos. 1 & 2 / Serenata notturna",
+      "composer": "Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(eine kleine nachtmusik) AND artist:(vegh camerata)",
+            "release:(mozart divertimenti salzburg serenata notturna) AND artist:vegh"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 只有曲目不同的 Capriccio 其他卷，沒有這張"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/mozart-eine-kleine-nachtmusik-salzburg-symphonies-nos/314363832",
+          "https://musicbrainz.org/release/4780da72-3309-4997-bc27-a12a72843dee",
+          "https://musicbrainz.org/recording/29c9c9de-975d-4f00-b114-0e63edff10de",
+          "https://en.wikipedia.org/wiki/S%C3%A1ndor_V%C3%A9gh"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1987,
+        "yearNote": "錄音 1986-10。Apple ℗ 2003 Capriccio"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/9a/28/15/mzi.tkautdsz.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "314363832",
+        "evidenceUrl": "https://music.apple.com/tw/album/mozart-eine-kleine-nachtmusik-salzburg-symphonies-nos/314363832",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "整套莫札特小夜曲得 1989 年法國唱片大獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "四個人站在前面獨奏，後面跟著一群弦樂，還多了一對定音鼓。這首 Serenata notturna 是莫札特二十歲左右寫的，也是一種小夜曲。大家更熟的是同一張的《弦樂小夜曲》，開頭那幾個音幾乎人人會哼。指揮 Sándor Végh 原本拉小提琴，1940 年創了自己的四重奏，拉到七〇年代中，才專心帶薩爾茲堡的這個小樂團 Camerata Salzburg。1986 年 10 月在當地錄音，隔年起由 Capriccio 發行。他們錄的整套莫札特小夜曲，後來拿下法國唱片大獎。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/4780da72-3309-4997-bc27-a12a72843dee",
+          "https://musicbrainz.org/recording/29c9c9de-975d-4f00-b114-0e63edff10de",
+          "https://en.wikipedia.org/wiki/S%C3%A1ndor_V%C3%A9gh",
+          "https://www.classicstoday.com/review/under-the-radar-veghs-missing-mozart-serenade/",
+          "https://en.wikipedia.org/wiki/Serenade_No._6_(Mozart)",
+          "https://www.classicstoday.com/review/reference-recording-veghs-immortal-mozart-serenades-and-divertimentos/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/9d/f7/49/9df74912-cf3b-0284-e32c-b9141c24b760/mzaf_12851441630148073128.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:59.490Z",
+        "appleCollectionId": "314363832",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "薩爾茲堡學院室內合奏團 & 桑多 · 微",
+        "appleCollectionName": "Mozart: Eine Kleine Nachtmusik, Salzburg Symphonies Nos. 1 and 2 & Serenata Notturna",
+        "trackName": "Divertimento In D Major, K. 136, \"Salzburg Symphony No. 1\": I. Allegro",
+        "note": "Apple 314363832「Mozart: Eine Kleine Nachtmusik, Salzburg Symphonies Nos. 1 and 2 & Serenata Notturna」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 294
+    },
+    {
+      "artist": "James Galway",
+      "album": "Mozart: Flute Concertos / Flute and Harp Concerto",
+      "composer": "Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "bd64ffb0-de2c-3005-8a03-89451181769e",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動對到倫敦交響樂團那次；這張是 1996 年與馬利納、Marisa Robles 的重錄。"
+      },
+      "research": {
+        "suggestedYear": 1996,
+        "yearNote": "Apple ℗ 2004 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/fa/96/c9/fa96c92d-9971-935e-9437-749555f9ef3c/886443836631.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "606483272",
+        "evidenceUrl": "https://music.apple.com/tw/album/mozart-flute-concertos-nos-1-2-concerto-for-flute-and-harp/606483272",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 2,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Galway 與 Marriner 1996 年版，查無名單"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 2、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "公爵自己吹長笛，女兒彈豎琴，就請莫札特替父女倆寫一首合奏的曲子，後來卻沒付錢。這首《長笛與豎琴協奏曲》是 1778 年在巴黎寫的，彈豎琴的是長年住在英國的西班牙人 Marisa Robles。吹長笛的 James Galway 是北愛爾蘭人，當過柏林愛樂的首席長笛，1975 年辭職單飛。這張 1996 年由 RCA 發行，Neville Marriner 指揮聖馬丁學院管弦樂團。另外兩首長笛協奏曲也是別人訂的，客人是一位業餘吹長笛的退休醫生。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/4474d1dd-101c-4eac-954f-ab39192174e5",
+          "https://en.wikipedia.org/wiki/James_Galway",
+          "https://en.wikipedia.org/wiki/Marisa_Robles",
+          "https://arkivmusic.com/products/mozart-flute-concertos",
+          "https://en.wikipedia.org/wiki/Concerto_for_Flute,_Harp,_and_Orchestra_(Mozart)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/a7/27/78/a72778d9-5dce-cf99-bc77-f85b6e3ff4cb/mzaf_2476530830763861938.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:04.608Z",
+        "appleCollectionId": "606483272",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "詹姆斯 · 高威, Marisa Robles, 聖馬丁室內樂團 & 內維爾・馬利納爵士",
+        "appleCollectionName": "Mozart: Flute Concertos Nos. 1-2 & Concerto for Flute and Harp",
+        "trackName": "Flute Concerto No. 2 in D Major, K. 314: III. Rondeau. Allegro",
+        "note": "Apple 606483272「Mozart: Flute Concertos Nos. 1-2 & Concerto for Flute and Harp」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 295
+    },
+    {
+      "artist": "Lily Laskine & Jean-Pierre Rampal",
+      "album": "Mozart: Concerto for Flute and Harp",
+      "composer": "Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "191b004b-fd5e-3aec-8cc6-e506ff86fe66",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1964,
+        "yearNote": "Apple A Warner Classics/Erato Disques release, ℗ 2022 Warner Music UK Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/63/ef/14/63ef14cd-1932-20e7-8407-f6a5e058a74c/190296455797.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1600899981",
+        "evidenceUrl": "https://music.apple.com/tw/album/mozart-concerto-for-flute-and-harp-clarinet-concerto/1600899981",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 2,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "據說是法國唱片史上最暢銷的古典唱片"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 2、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "據說，這是法國唱片史上賣得最好的古典唱片。莫札特的《長笛與豎琴協奏曲》，是他唯一一首用到豎琴的協奏曲，那時豎琴還是很少見的樂器。彈豎琴的 Lily Laskine 十六歲就進了巴黎歌劇院的樂團，是那裡第一位女團員，這張 1964 年發行時，她已經七十歲上下。吹長笛的是她的老朋友 Jean-Pierre Rampal，Jean-François Paillard 指揮他自己的室內樂團。同一張還有《單簧管協奏曲》，由 Jacques Lancelot 來吹。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/59b347da-3924-4e4f-92fb-e14facaf1285",
+          "https://fr.wikipedia.org/wiki/Lily_Laskine",
+          "https://en.wikipedia.org/wiki/Concerto_for_Flute,_Harp,_and_Orchestra_(Mozart)",
+          "https://classicalcandor.blogspot.com/2015/05/mozart-concerto-for-flute-harp-and.html"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/2a/4d/16/2a4d1602-ccef-8765-863b-cc56ef636aaf/mzaf_11817184234909406729.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:09.927Z",
+        "appleCollectionId": "1600899981",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Jacques Lancelot, 尚-弗朗索瓦 · 百雅, 尚-皮耶・朗帕爾, Lily Laskine & 百雅室內樂團",
+        "appleCollectionName": "Mozart: Concerto for Flute and Harp & Clarinet Concerto",
+        "trackName": "Clarinet Concerto in A Major, K. 622: I. Allegro",
+        "note": "Apple 1600899981「Mozart: Concerto for Flute and Harp & Clarinet Concerto」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 296
+    },
+    {
+      "artist": "George Szell & Budapest String Quartet",
+      "album": "Mozart: Piano Quartets",
+      "composer": "Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "a2af6a02-ee9a-4ce0-a387-13f99ace3a10",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。MB 只有多收兩首小提琴奏鳴曲的 CD 版，鋼琴四重奏是同一次錄音。"
+      },
+      "research": {
+        "suggestedYear": 1946,
+        "yearNote": "1946 年 8 月錄音；原版發行年查不到，Apple 的 2018 是再版。錄音 1946-08。Apple ℗ 2018 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/c8/d0/22/c8d022ab-6c66-1803-6371-c203dbf5bc1a/886447036594.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1415644549",
+        "evidenceUrl": "https://music.apple.com/tw/album/mozart-piano-quartets-nos-1-2/1415644549",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Szell 難得留下的鋼琴室內樂，1946 年單聲道老錄音"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "太難了，怕賣不出去。出版商跟莫札特訂了三首鋼琴四重奏，拿到第一首就叫他別寫了，過了大約九個月，他還是又寫了一首，兩首都收在這裡。彈鋼琴的 George Szell 是大指揮家，小時候其實是鋼琴神童，十幾歲才改當指揮，後來很少公開彈琴。1946 年 8 月，他和 Budapest String Quartet 的三位團員在好萊塢錄音，接著就去帶克里夫蘭管弦樂團了。那是他在美國最早錄的唱片之一。他的手指輕巧靈活，小提琴的線條拉得很長。是單聲道的老錄音。",
+        "sourceUrls": [
+          "https://www.audaud.com/mozart-piano-quartet-no-1-in-g-minor-k-478-piano-quartet-no-2-in-e-flat-major-k-493-clarinet-quintet-in-a-major-k-581-benny-goodman-clarinet-george-szell-piano-budapest-string-quartet/",
+          "https://www.pizzicato.lu/rare-recording-budapest-quartet-with-george-szell-at-the-piano-emerges-from-the-u-s/",
+          "https://www.classicstoday.com/review/review-13340/",
+          "https://en.wikipedia.org/wiki/Piano_Quartet_No._1_(Mozart)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/b4/c8/49/b4c849d5-ea46-ea35-769d-62a7e467af3e/mzaf_4811394539253298014.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1415644549",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "喬治・塞爾 & 布達佩斯弦樂四重奏",
+        "appleCollectionName": "Mozart: Piano Quartets Nos. 1 & 2",
+        "trackName": "Piano Quartet in G Minor, K. 478: I. Allegro",
+        "note": "Apple 1415644549「Mozart: Piano Quartets Nos. 1 & 2」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 297
+    },
+    {
+      "artist": "Vienna Octet",
+      "album": "Kreutzer: Grand Septet / Beethoven: Septet",
+      "composer": "C. Kreutzer / Beethoven",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(kreutzer beethoven septet) AND artist:(vienna octet)",
+            "release:(grand septet) AND artist:(vienna octet)"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 沒有維也納八重奏的這兩首七重奏"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/kreutzer-grand-septet-op-62-beethoven-septet-op-20/1723410878",
+          "https://www.eloquenceclassics.com/?p=11341",
+          "https://www.classicstoday.com/review/review-9413/",
+          "https://en.wikipedia.org/wiki/Conradin_Kreutzer"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1951,
+        "yearNote": "1951 年 Decca 錄音，《Musical Times》1952 年 1 月已有評論，原版發行年查不到，填錄音年；Apple 標的 2024 是全集再版。錄音 1951。Apple ℗ 2024 Universal Music Operations Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/75/ce/2d/75ce2df2-eeab-8cf0-43c9-cdf5ee5e3cc8/23UM1IM58273.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1723410878",
+        "evidenceUrl": "https://music.apple.com/tw/album/kreutzer-grand-septet-op-62-beethoven-septet-op-20/1723410878",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "1951 年 Decca 單聲道，Musical Times 當年好評；維也納八重奏團早期代表錄音"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "貝多芬的《七重奏》紅到他自己受不了。那是 1800 年首演的曲子，七種樂器一起演，有單簧管、法國號、低音管，再加上四把弦樂器。另一首是跟著這股熱潮寫的，作曲家康拉丁·克羅采平常寫歌劇，旋律很好聽，慢的第二樂章尤其動人。Vienna Octet 是 1947 年由 Boskovsky 兄弟和維也納的樂團同事組成的，Willi 拉小提琴，Alfred 吹單簧管。兩首都是 1951 年替 Decca 錄的老錄音，這張 2024 年重新發行，是他們 Decca 錄音全集的第一輯。",
+        "sourceUrls": [
+          "https://www.eloquenceclassics.com/?p=11341",
+          "https://music.apple.com/tw/album/kreutzer-grand-septet-op-62-beethoven-septet-op-20/1723410878",
+          "https://www.classicstoday.com/review/review-9413/",
+          "https://en.wikipedia.org/wiki/Conradin_Kreutzer",
+          "https://en.wikipedia.org/wiki/Septet_(Beethoven)",
+          "https://musicwebinternational.com/2026/07/kreutzer-witt-septets-mdg/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/e4/bc/c6/e4bcc686-ed94-9417-d04c-b81ae3eec74a/mzaf_6641172010044586190.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:17.199Z",
+        "appleCollectionId": "1723410878",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Wiener Oktett",
+        "appleCollectionName": "Kreutzer: Grand Septet, Op. 62; Beethoven: Septet, Op. 20 (Vienna Octet — Complete Decca Recordings Vol. 1)",
+        "trackName": "Grand Septet in E-Flat Major, Op. 62: III. Minuet. Moderato",
+        "note": "Apple 1723410878「Kreutzer: Grand Septet, Op. 62; Beethoven: Septet, Op. 20 (Vienna Octet — Complete Decca Recordings Vol. 1)」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 298
+    },
+    {
+      "artist": "Martin Fröst",
+      "album": "Weber: Clarinet Concertos",
+      "composer": "Weber",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "ce43323a-7c0f-3ad7-86d1-6b73d8879429",
+        "upc": "7318599915234",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2006,
+        "yearNote": "錄音 2005-04、2005-10。Apple ℗ 2006 BIS Records, a division of Platoon Ltd"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/6e/a5/ea/6ea5ea66-c864-18bf-05ca-19c10537eb44/7318599915234.png/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1725560453",
+        "evidenceUrl": "https://music.apple.com/tw/album/weber-clarinet-concertos-quintet/1725560453",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "ClassicsToday 藝術、音質都給 10，列 Reference Recording"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "遇到一位厲害的單簧管家，韋伯的協奏曲就一首接一首寫了出來。那個人叫 Heinrich Bärmann，第一號 1811 年 6 月在慕尼黑首演。這張由瑞典人 Martin Fröst 來吹，除了兩首協奏曲和小協奏曲，還有一首單簧管五重奏，原本只用四把弦樂伴奏，指揮 Jean-Jacques Kantorow 把它改成整個弦樂團。樂團是芬蘭的 Tapiola Sinfonietta，2005 年錄音，隔年由 BIS 發行。慢樂章他吹得像在唱歌，最後的快樂章一路往前衝，停不下來。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release-group/?query=artist:%22Martin%20Fr%C3%B6st%22%20AND%20Weber",
+          "https://www.classicstoday.com/review/review-13323/",
+          "https://en.wikipedia.org/wiki/Martin_Fr%C3%B6st",
+          "https://en.wikipedia.org/wiki/Clarinet_Concerto_No._1_(Weber)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/23/01/0523017e-b858-27a3-c2c6-1cad4e504f74/mzaf_15150085796649882714.plus.aac.ep.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1725560453",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "尚-賈克 · 康特洛夫, 馬汀 · 佛洛斯特 & 塔皮歐拉小交響樂團",
+        "appleCollectionName": "Weber: Clarinet Concertos & Quintet",
+        "trackName": "Clarinet Concerto No. 1 in F Minor, Op. 73, J. 114: III. Rondo. Allegretto",
+        "note": "Apple 1725560453「Weber: Clarinet Concertos & Quintet」。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 299
+    },
+    {
+      "artist": "Beaux Arts Trio",
+      "album": "Schubert: Piano Trio no. 2",
+      "composer": "Schubert",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "4f584c90-23b3-47d0-899f-8f592130f08b",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1966,
+        "yearNote": "Apple ℗ 1966 Universal International Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/3a/20/22/3a202252-c486-b69b-304b-6f1bc99bbc4e/00028948307142.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452591727",
+        "evidenceUrl": "https://music.apple.com/tw/album/schubert-piano-trio-no-2-piano-trio-in-one-movement/1452591727",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Beaux Arts Trio 創團班底晚期的舒伯特，這個團的招牌曲目；查無具名獎項"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "電影《亂世兒女》讓很多人記住了這段慢慢的旋律，不過電影用的是另外錄的改編版。旋律出自舒伯特的第二號鋼琴三重奏，據說他聽一位男高音唱瑞典民歌，才寫出這個主題。1827 年 11 月寫完，隔年 1 月在朋友的訂婚聚會上第一次演奏，那也是他人生的最後一年。這張 1966 年發行，Beaux Arts Trio 的小提琴還是創團的 Daniel Guilet，兩年後他就離開了。彈鋼琴的是 Menahem Pressler，大提琴是 Bernard Greenhouse。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/schubert-piano-trio-no-2-piano-trio-in-one-movement/1452591727",
+          "https://www.classicstoday.com/review/review-6711/",
+          "https://en.wikipedia.org/wiki/Beaux_Arts_Trio",
+          "https://en.wikipedia.org/wiki/Piano_Trio_No._2_(Schubert)",
+          "https://www.audaud.com/schubert-piano-trio-no-1-in-b-flat-major-d-898-piano-trio-no-2-in-e-flat-major-d-929-wu-han-pianophilip-setzer-violindavid-finckel-cello-artistled/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/76/87/4f/76874fb4-6d32-b9f0-073c-6ab00f8facc3/mzaf_6846141992098501127.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1452591727",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "美藝三重奏",
+        "appleCollectionName": "Schubert: Piano Trio No. 2; Piano Trio in One Movement",
+        "trackName": "Piano Trio No. 2 in E-Flat, Op. 100 D.929: 1. Allegro",
+        "note": "Apple 1452591727「Schubert: Piano Trio No. 2; Piano Trio in One Movement」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 300
+    },
+    {
+      "artist": "Eugene Istomin, Isaac Stern & Leonard Rose",
+      "album": "Mendelssohn: Piano Trios",
+      "composer": "Mendelssohn",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "c4a41fb1-9a6a-40aa-9497-e277369ff449",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1981,
+        "yearNote": "錄音 1966(第一號)、1979-07(第二號)。Apple ℗ 1981 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/fe/66/34/fe663424-867b-e779-4441-683eabbdde0b/886448344315.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1525936768",
+        "evidenceUrl": "https://music.apple.com/tw/album/mendelssohn-trios-1-2/1525936768",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "三位大師組成的三重奏團最後一次錄音；查無名單"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "兩首曲子，中間隔了十三年才錄完。孟德爾頌的第一號鋼琴三重奏是 1966 年錄的，第二號拖到 1979 年 7 月，也是這三個人最後一次一起錄音，1981 年發行。鋼琴是 Eugene Istomin，小提琴是 Isaac Stern，大提琴是 Leonard Rose，平常都是獨奏家。Rose 說過，他們像三個誰也不讓誰的首席女伶，得學著退讓。第一號比較有名，舒曼當年就大為稱讚；Istomin 卻覺得第二號更動人，只是被第一號的名氣蓋住，還說可能是他們錄得最好的一次。",
+        "sourceUrls": [
+          "https://www.eugeneistomin.com/the-musician/favorite-composers/felix-mendelssohn/",
+          "https://stringsmagazine.com/how-chamber-music-supergroups-come-together-and-sometimes-come-apart/",
+          "https://en.wikipedia.org/wiki/Piano_Trio_No._1_(Mendelssohn)",
+          "https://en.wikipedia.org/wiki/Piano_Trio_No._2_(Mendelssohn)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/2b/18/fb/2b18fbe2-d0f7-e9af-7727-d65184067d2e/mzaf_10269230512133772055.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1525936768",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "艾薩克・史坦, 尤金 · 伊斯托敏 & 雷歐納德 · 羅斯",
+        "appleCollectionName": "Mendelssohn: Trios 1 & 2",
+        "trackName": "Piano Trio No. 1 in D Minor, Op. 49: I. Molto allegro ed agitato",
+        "note": "Apple 1525936768「Mendelssohn: Trios 1 & 2」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 301
+    },
+    {
+      "artist": "Melos Quartet",
+      "album": "Mendelssohn: The String Quartets",
+      "composer": "Mendelssohn",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "a47109e4-a761-366b-8485-a56b93d11f24",
+        "upc": "028941588326",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1982,
+        "yearNote": "錄音 1976-1981。Apple This Compilation ℗ 1987 Deutsche Grammophon GmbH, Berlin"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/ba/d4/fa/bad4fa7a-6a2a-893c-a5bf-71616f4e4cfe/00028941588326.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1453022157",
+        "evidenceUrl": "https://music.apple.com/tw/album/mendelssohn-the-string-quartets/1453022157",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "孟德爾頌四重奏全集，德國唱片獎；超過兩小時"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "辭掉樂團首席的工作，四個人只想專心拉四重奏。他們是德國斯圖加特的 Melos Quartet，1965 年成團，隔年就在日內瓦的比賽得獎。這套把孟德爾頌的弦樂四重奏全部錄完，從 1976 錄到 1981 年，由 DG 發行。第二號是他十八歲寫的，拿自己一首情歌〈是真的嗎？〉的三個音，從頭用到尾。第六號是最後一首，那年姊姊 Fanny 過世，他寫完這首，兩個月後自己也走了。這套後來拿下德國唱片獎，除了有編號的六首，還有一首他少年時的四重奏。",
+        "sourceUrls": [
+          "https://de.wikipedia.org/wiki/Melos_Quartett",
+          "https://en.wikipedia.org/wiki/Melos_Quartet",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._2_(Mendelssohn)",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._6_(Mendelssohn)",
+          "https://www.classicstoday.com/review/review-6790/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/cd/04/1c/cd041ce2-6474-2b93-d5c9-5d6cff949aed/mzaf_11185013789370230326.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1453022157",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Melos Quartett",
+        "appleCollectionName": "Mendelssohn: The String Quartets",
+        "trackName": "String Quartet in E-Flat Major: I. Allegro moderato",
+        "note": "Apple 1453022157「Mendelssohn: The String Quartets」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 302
+    },
+    {
+      "artist": "Leonard Bernstein & Juilliard String Quartet",
+      "album": "Schumann: Piano Quintet / Mozart: Piano Quartet no. 1",
+      "composer": "Schumann / Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "620dd745-24d4-46dc-92df-7d7ead22c4e0",
+        "upc": "886446459110",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1966,
+        "yearNote": "封面就是原版黑膠 Columbia MS 6929（1964、1965 年錄音，兩首本來就同一張），Apple 發行日 1966；研究稿說「2018 年才湊成一張」不對。錄音 1964-1965。Apple ℗ 2018 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/d3/bc/1d/d3bc1d4f-6336-d656-a93e-1961a54d8249/886446459110.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1276450709",
+        "evidenceUrl": "https://music.apple.com/tw/album/schumann-piano-quintet-in-e-flat-major-op-44-mozart/1276450709",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "audaud 列為舒曼五重奏最突出的兩個版本之一"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "封面上印著「第一次一起錄音」，彈鋼琴的是指揮家 Leonard Bernstein。跟他合作的是 Juilliard String Quartet，兩首曲子 1964 和 1965 年在紐約錄音，1966 年由 Columbia 發行。舒曼的《鋼琴五重奏》是寫給太太克拉拉的，第一次私下試奏那天她生病，臨時由孟德爾頌代打，看著譜就彈。這首用一架鋼琴配四把弦樂，Bernstein 生前對這次的演奏很得意。另一首是莫札特的《G 小調鋼琴四重奏》，少了一把小提琴，只剩四個人。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/schumann-piano-quintet-in-e-flat-major-op-44-mozart/1276450709",
+          "https://musicbrainz.org/release/7d989bd9-7493-4b4b-b6d0-4098552b6bea",
+          "https://en.wikipedia.org/wiki/Piano_Quintet_(Schumann)",
+          "https://en.wikipedia.org/wiki/Piano_Quartet_No._1_(Mozart)",
+          "https://www.audaud.com/schumann-piano-quintet-in-e-flat-brahms-piano-quintet-in-f-joyce-yang-p-alexander-string-q-foghorn-classics/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/5b/3b/c1/5b3bc1cb-406a-3f19-214d-bcc3f33de951/mzaf_10087540656235570928.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:29.114Z",
+        "appleCollectionId": "1276450709",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "李奧納德・伯恩斯坦 & 茱麗亞弦樂四重奏團",
+        "appleCollectionName": "Schumann: Piano Quintet in E-Flat Major, Op. 44 - Mozart: Piano Quartet No. 1 in G Minor, K. 478 (Remastered)",
+        "trackName": "Piano Quartet in G Minor, K. 478: II. Andante (Remastered)",
+        "note": "Apple 1276450709「Schumann: Piano Quintet in E-Flat Major, Op. 44 - Mozart: Piano Quartet No. 1 in G Minor, K. 478 (Remastered)」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 303
+    },
+    {
+      "artist": "Heinz Holliger & Alfred Brendel",
+      "album": "Schumann: Works for Oboe and Piano",
+      "composer": "Schumann",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "2deb8a97-965f-4e6e-96c8-ced35bdac503",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1980,
+        "yearNote": "Apple ℗ 1980 Universal International Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c7/74/dc/c774dc44-aae9-5cf5-e790-e1eb15d2061c/00028942638624.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452562262",
+        "evidenceUrl": "https://music.apple.com/tw/album/schumann-works-for-oboe-and-piano/1452562262",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "雙簧管曲目代表人物的舒曼小品，查無名單"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "「那樣就會寫成完全不同的曲子。」出版商想在封面加印小提琴版和單簧管版，舒曼一口回絕。那是〈三首浪漫曲〉，1849 年聖誕節他送給太太克拉拉的禮物，也是這張唯一真的替雙簧管寫的曲子。其他都是借來的，原本寫給法國號、單簧管、大提琴，還有一首是兩個人合彈一台鋼琴的〈晚歌〉。吹雙簧管的是 Heinz Holliger，彈鋼琴的是 Alfred Brendel，1980 年由 Philips 發行。這些小曲子多半也在 1849 年寫成，其中一組只花了兩天。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/schumann-works-for-oboe-and-piano/1452562262",
+          "https://en.wikipedia.org/wiki/List_of_compositions_by_Robert_Schumann",
+          "https://en.wikipedia.org/wiki/Three_Romances_for_Oboe_and_Piano_(Schumann)",
+          "https://en.wikipedia.org/wiki/Fantasiest%C3%BCcke,_Op._73"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/31/6f/71/316f71b9-5295-0b1a-31b4-06bc47958e1a/mzaf_8783487746318155708.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1452562262",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "阿福烈德・布蘭德爾 & 海因茲・霍利格",
+        "appleCollectionName": "Schumann: Works for Oboe and Piano",
+        "trackName": "3 Romances, Op. 94: No. 1 Nicht Schnell",
+        "note": "Apple 1452562262「Schumann: Works for Oboe and Piano」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 304
+    },
+    {
+      "artist": "Smetana Quartet",
+      "album": "Smetana: String Quartets",
+      "composer": "Smetana",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "b838c110-a946-3947-98da-b8898f468fb6",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1976,
+        "yearNote": "Apple ℗ 1976 Nippon Columbia Co., Ltd./DENON"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ff/32/39/ff3239fe-a8b6-fcb6-fad5-078cb11b6f18/4988001966586.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1873892317",
+        "evidenceUrl": "https://music.apple.com/tw/album/smetana-string-quartet-no-1-in-e-minor-from-my-life/1873892317",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "捷克最具代表性的四重奏演奏同名作曲家的招牌曲目；查無具名獎項"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "小提琴突然拉出一個又高又長的音，那是史麥塔納耳朵裡的聲音。他寫第一號弦樂四重奏《我的一生》時已經聽不見了，用四把弦樂講自己的一輩子，那個高音就是耳聾開始時的耳鳴。1878 年在布拉格第一次私下演奏，拉中提琴的是德弗札克。演奏的 Smetana Quartet，團名就取自這位作曲家。四個捷克人長年不看譜，全部背著拉，捷克作曲家的曲子更是背了一輩子。1976 年由日本的 Denon 發行，另外還有他過世前一年寫完的第二號。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/smetana-string-quartet-no-1-in-e-minor-from-my-life/1873892317",
+          "https://en.wikipedia.org/wiki/Smetana_Quartet",
+          "https://positive-feedback.com/high-fidelity/technology-music-digital-recorders-denon-pcm-part-2/",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._1_(Smetana)",
+          "https://ja.wikipedia.org/wiki/%E5%BC%A6%E6%A5%BD%E5%9B%9B%E9%87%8D%E5%A5%8F%E6%9B%B2%E7%AC%AC1%E7%95%AA_(%E3%82%B9%E3%83%A1%E3%82%BF%E3%83%8A)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7a/71/a7/7a71a77a-4a2e-5fb4-1982-f6d1b74ffbad/mzaf_5863028527025084363.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1873892317",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Smetana Quartet",
+        "appleCollectionName": "Smetana: String Quartet No. 1 in E Minor \"From My Life\" & String Quartet No. 2 in D Minor",
+        "trackName": "String Quartet No. 1 in E Minor, \"From My life\": I. Allegro vivo appassionato",
+        "note": "Apple 1873892317「Smetana: String Quartet No. 1 in E Minor \"From My Life\" & String Quartet No. 2 in D Minor」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 305
+    },
+    {
+      "artist": "Yehudi Menuhin",
+      "album": "Brahms: String Sextets nos. 1 & 2",
+      "composer": "Brahms",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "02bb40c7-7242-3973-8f23-81ea75f2da9f",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1964,
+        "yearNote": "1963 到 1964 年錄音，原版發行年查不到，填錄完那年；Apple 標的 1990 是 CD 再版。錄音 1963-1964。Apple A Warner Classics release, ℗ 1990 Parlophone Records Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/db/d5/b2/dbd5b251-c6a7-7705-abba-6c64cfd0d605/724357495653.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "696362774",
+        "evidenceUrl": "https://music.apple.com/tw/album/brahms-string-sextets-nos-1-2/696362774",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "MusicWeb 稱第一號的演奏不可錯過，第二號較弱"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "布拉姆斯把舊情人的名字，用音符拼進了第二號六重奏。她叫 Agathe，兩個人曾經短暫訂婚。六重奏是兩把小提琴、兩把中提琴、兩把大提琴，領頭的是小提琴家 Yehudi Menuhin，第二小提琴 Robert Masters 是他樂團裡的首席。1963 到 1964 年在倫敦的艾比路錄音室錄音，聲音溫暖清楚，六個人很平均。第一號的慢樂章，1958 年法國電影《戀人們》拿去當配樂，不過用的是更早的錄音。布拉姆斯自己也把這段改成鋼琴曲，送給克拉拉·舒曼。",
+        "sourceUrls": [
+          "https://musicwebinternational.com/2024/03/brahms-sextets-no-1-no-2-emi-classics/",
+          "https://en.wikipedia.org/wiki/String_Sextet_No._1_(Brahms)",
+          "https://en.wikipedia.org/wiki/String_Sextet_No._2_(Brahms)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/3c/1d/45/3c1d456c-9a14-968f-8187-a8a130c41843/mzaf_4447989741327183739.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:36.269Z",
+        "appleCollectionId": "696362774",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Derek Simpson, 莫里斯 · 詹德隆, Cecil Aronowitz, Ernst Wallfisch, Robert Masters & 耶胡迪 · 梅紐因",
+        "appleCollectionName": "Brahms: String Sextets Nos. 1 & 2",
+        "trackName": "String Sextet No. 1 in B-Flat Major, Op. 18: II. Andante ma moderato",
+        "note": "Apple 696362774「Brahms: String Sextets Nos. 1 & 2」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 306
+    },
+    {
+      "artist": "Leopold Wlach",
+      "album": "Brahms: Clarinet Quintet / Horn Trio",
+      "composer": "Brahms",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(brahms clarinet quintet horn trio) AND artist:wlach",
+            "release:(brahms clarinet quintet) AND artist:wlach"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 只有和莫札特五重奏合在一起的另一張，沒有加法國號三重奏的版本"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/brahms-clarinet-quintet-horn-trio/438519601",
+          "https://de.wikipedia.org/wiki/Leopold_Wlach",
+          "https://en.wikipedia.org/wiki/Leopold_Wlach",
+          "https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%83%BC%E3%83%B3%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%84%E3%82%A7%E3%83%AB%E3%83%88%E3%83%8F%E3%82%A6%E3%82%B9%E5%9B%9B%E9%87%8D%E5%A5%8F%E5%9B%A3"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 2000,
+        "yearNote": "Naxos 2000 年整理發行的歷史錄音，Westminster 原版的錄音年與發行年都查不到，填這份的發行年。錄音 1950年代初。Apple ℗ 2000 Naxos Classical Archives"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/3d/d6/f2/mzi.rfeistgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "438519601",
+        "evidenceUrl": "https://music.apple.com/tw/album/brahms-clarinet-quintet-horn-trio/438519601",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Wlach 的布拉姆斯五重奏，後輩常拿來當標竿的歷史錄音"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "本來已經不打算寫了，布拉姆斯聽了一位單簧管家的演奏，又拿起筆來。1891 年夏天，他寫下這首《單簧管五重奏》，一支單簧管配四把弦樂。這份老錄音由 Leopold Wlach 來吹，他是維也納愛樂的單簧管首席，後來的單簧管家，低音常被拿來跟他比。弦樂是 Vienna Konzerthaus Quartet，團員也在維也納愛樂拉琴。另一首《法國號三重奏》沒有他，吹法國號的是 Franz Koch，布拉姆斯寫這首，是為了紀念過世的母親。這張是 2000 年重新整理的歷史錄音。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/brahms-clarinet-quintet-horn-trio/438519601",
+          "https://de.wikipedia.org/wiki/Leopold_Wlach",
+          "https://en.wikipedia.org/wiki/Leopold_Wlach",
+          "https://ja.wikipedia.org/wiki/%E3%82%A6%E3%82%A3%E3%83%BC%E3%83%B3%E3%83%BB%E3%82%B3%E3%83%B3%E3%83%84%E3%82%A7%E3%83%AB%E3%83%88%E3%83%8F%E3%82%A6%E3%82%B9%E5%9B%9B%E9%87%8D%E5%A5%8F%E5%9B%A3",
+          "https://en.wikipedia.org/wiki/Clarinet_Quintet_(Brahms)",
+          "https://en.wikipedia.org/wiki/Horn_Trio_(Brahms)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/6e/ec/fd/6eecfd2b-6716-1c92-ad34-70c92666d7fb/mzaf_6312871313066196195.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "438519601",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Vienna Konzerthaus Quartet, Leopold Wlach, Walter Barylli, Franz Holetschek & Franz Koch",
+        "appleCollectionName": "Brahms: Clarinet Quintet - Horn Trio",
+        "trackName": "Clarinet Quintet in B minor, Op. 115: I. Allegro",
+        "note": "Apple 438519601「Brahms: Clarinet Quintet - Horn Trio」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 307
+    },
+    {
+      "artist": "Barry Tuckwell, Itzhak Perlman & Vladimir Ashkenazy",
+      "album": "Brahms: Horn Trio / Franck: Violin Sonata",
+      "composer": "Franck / Brahms",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "73745a91-bef4-3dc9-a3d8-7af1463edfd8",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1969,
+        "yearNote": "錄音 1968。Apple ℗ 1969 Decca Music Group Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/d6/8a/a9/d68aa943-67df-0025-5843-16c3ba9e4913/06UMGIM31504.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452221835",
+        "evidenceUrl": "https://music.apple.com/tw/album/brahms-horn-trio-franck-violin-sonata/1452221835",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 5,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Decca「The Originals」名盤系列；ClassicsToday 列 Reference Recording"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 5、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "天色暗了，場地又不准點燈，兩個人幾乎摸黑，把後三個樂章背著演完。那是法朗克《小提琴奏鳴曲》的首演，曲子是他 1886 年送給小提琴家 Ysaÿe 的結婚禮物。這裡拉琴的是 Itzhak Perlman，彈鋼琴的是 Vladimir Ashkenazy，1968 年錄音，隔年由 Decca 發行。另一首是布拉姆斯的《法國號三重奏》，加上吹法國號的 Barry Tuckwell。布拉姆斯指定要用沒有活塞的老式法國號，他小時候學過。這份錄音後來收進 Decca 的名盤系列。",
+        "sourceUrls": [
+          "https://www.classicstoday.com/review/reference-recording-classic-brahms-franck-ashkenazy-perlman-tuckwell/",
+          "https://music.apple.com/tw/album/brahms-horn-trio-franck-violin-sonata/1452221835",
+          "https://en.wikipedia.org/wiki/Horn_Trio_(Brahms)",
+          "https://en.wikipedia.org/wiki/Violin_Sonata_(Franck)",
+          "https://www.classicstoday.com/review/review-10672/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/5d/9d/885d9dc2-71d6-f1cd-1c52-24e2434ef8e6/mzaf_17520565577285462962.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:43.481Z",
+        "appleCollectionId": "1452221835",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "貝瑞・塔克威爾",
+        "appleCollectionName": "Brahms: Horn Trio & Franck: Violin Sonata",
+        "trackName": "Horn Trio in E-Flat, Op. 40: 2. Scherzo: Allegro",
+        "note": "Apple 1452221835「Brahms: Horn Trio & Franck: Violin Sonata」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 308
+    },
+    {
+      "artist": "Emanuel Ax, Isaac Stern, Jaime Laredo & Yo-Yo Ma",
+      "album": "Brahms: The Piano Quartets",
+      "composer": "Brahms",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "4c0468c9-6200-3b4a-8b99-fe113c0c8054",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1990,
+        "yearNote": "Apple ℗ 1988, 1990 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/a8/8d/dc/mzi.gwnwvoee.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "493283582",
+        "evidenceUrl": "https://music.apple.com/tw/album/brahms-the-piano-quartets-op-25-26-60-remastered/493283582",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 2,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "1992 年葛萊美最佳室內樂演奏獎"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 2、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "外號叫「維特」的，是布拉姆斯的第三號鋼琴四重奏，維特就是歌德小說裡為情自殺的少年。鋼琴四重奏是一架鋼琴，加上小提琴、中提琴、大提琴，他一共寫了三首，這套全收。鋼琴是 Emanuel Ax，小提琴是 Isaac Stern，中提琴是 Jaime Laredo，大提琴是 Yo-Yo Ma，1990 年由 Sony 發行，兩年後拿下葛萊美最佳室內樂演奏獎。第一號的結尾是一段飛快的吉普賽舞曲，1861 年首演時，彈鋼琴的是克拉拉·舒曼。四個人拉得很起勁，也很整齊。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/brahms-the-piano-quartets-op-25-26-60-remastered/493283582",
+          "https://en.wikipedia.org/wiki/Grammy_Award_for_Best_Chamber_Music_Performance",
+          "https://www.classicstoday.com/review/review-4433/",
+          "https://en.wikipedia.org/wiki/Piano_Quartet_No._1_(Brahms)",
+          "https://en.wikipedia.org/wiki/Piano_Quartet_No._3_(Brahms)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/1a/99/92/1a9992ca-abee-06db-56d9-a700307bad88/mzaf_18326579440698166948.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:48.477Z",
+        "appleCollectionId": "493283582",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "馬友友, 艾薩克・史坦, 傑米・拉雷多 & 伊曼紐爾・艾克斯",
+        "appleCollectionName": "Brahms: The Piano Quartets Op. 25, 26 & 60 (Remastered)",
+        "trackName": "Quartet No. 1 in G minor for Piano and Strings, Op. 25: II. Intermezzo. Allegro ma non troppo - Trio. Animato",
+        "note": "Apple 493283582「Brahms: The Piano Quartets Op. 25, 26 & 60 (Remastered)」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 309
+    },
+    {
+      "artist": "Itzhak Perlman, Lynn Harrell & Vladimir Ashkenazy",
+      "album": "Brahms: Piano Trios",
+      "composer": "Brahms",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "7142e841-7733-4192-877c-4c87893b85f8",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1994,
+        "yearNote": "Apple ℗ 2015 Parlophone Records Limited, A Warner Music Group Company."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/97/8a/c9/978ac989-7d9b-112b-d4df-480511f94548/825646078738.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1025522996",
+        "evidenceUrl": "https://music.apple.com/tw/album/brahms-piano-trios-nos-1-3/1025522996",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "三人組合的貝多芬、柴可夫斯基都得過葛萊美，這套布拉姆斯查無名單"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "多出來的那一首，到底是不是布拉姆斯寫的，到現在還沒有定論。那首 A 大調三重奏 1924 年才在一位收藏家的遺物裡被發現，譜也不是他的筆跡，多數人懷疑不是他的。這套連它一起收，加上有編號的三首，一共四首。拉小提琴的是 Itzhak Perlman，大提琴是 Lynn Harrell，鋼琴是 Vladimir Ashkenazy，1994 年發行。三個人先錄過柴可夫斯基和貝多芬，兩次都拿到葛萊美獎，才輪到布拉姆斯。第一號他二十歲出頭就寫了，過了三十五年又大改一次。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/brahms-piano-trios-nos-1-3/1025522996",
+          "https://www.warnerclassics.com/release/brahms-piano-trios-nos-1-3",
+          "https://en.wikipedia.org/wiki/Lynn_Harrell",
+          "https://en.wikipedia.org/wiki/Piano_Trio_in_A_major_(Brahms)",
+          "https://en.wikipedia.org/wiki/Piano_Trio_No._1_(Brahms)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/71/aa/e2/71aae20d-72ec-08b0-eb21-db100044f3d0/mzaf_376628650580123781.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1025522996",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "伊扎克・帕爾曼, 林恩・哈瑞爾 & 弗拉基米爾・阿胥肯納吉",
+        "appleCollectionName": "Brahms: Piano Trios Nos 1 - 3",
+        "trackName": "Piano Trio No. 1 in B Major, Op. 8: I. Allegro con brio",
+        "note": "Apple 1025522996「Brahms: Piano Trios Nos 1 - 3」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 310
+    },
+    {
+      "artist": "Boskovsky Ensemble",
+      "album": "Dances of Old Vienna",
+      "composer": "J. Strauss II / Lanner / J. Strauss I / Haydn / Schubert / Josef Strauss",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(dances of old vienna) AND artist:boskovsky",
+            "release:(rare old vienna dances) AND artist:(boskovsky ensemble)"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 只有曲目不同的《Boskovsky Collection, Vol. 3》"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/dances-of-old-vienna/796788533",
+          "https://musicweb-international.com/classrev/2014/Feb14/Dances_old_Vienna_ALC1237.htm"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1962,
+        "yearNote": "1960 到 1962 年 Vanguard 錄音，原來分幾張黑膠出，填錄完那年；Apple 標的 2014 是合輯再版。錄音 1960-1962。Apple ℗ 2014 Musical Concepts"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/fe/4f/b2/fe4fb247-7f36-ddcb-2d9f-4f3f4a538b9e/5055354412370.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "796788533",
+        "evidenceUrl": "https://music.apple.com/tw/album/dances-of-old-vienna/796788533",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "維也納愛樂首席級樂手的小編制舞曲，MusicWeb 高度推薦"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "這些圓舞曲本來就不是給大樂團演的。Willi Boskovsky 找來一小群維也納愛樂的首席樂手，照當年的人數來拉，他自己拉第一小提琴，邊拉邊帶。1960 到 1962 年在維也納錄音，原來的廠牌是 Vanguard。曲子以藍納和老約翰·史特勞斯為主，圓舞曲就是他們那一代帶紅的；另外也有小約翰·史特勞斯、海頓和舒伯特。除了圓舞曲，還有跑得飛快的加洛普，和更早的蘭德勒舞曲。史特勞斯父子的部分，挑的多半是比較少聽到的。聲音明亮新鮮。",
+        "sourceUrls": [
+          "https://musicweb-international.com/classrev/2014/Feb14/Dances_old_Vienna_ALC1237.htm",
+          "https://music.apple.com/tw/album/dances-of-old-vienna/796788533"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/6f/fe/16/6ffe16a9-9c82-2dfc-fbf9-dcea010c18a8/mzaf_5945344485950593451.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:54.167Z",
+        "appleCollectionId": "796788533",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Willi Boskovsky Ensemble & 威利 · 包斯考夫斯基",
+        "appleCollectionName": "Dances of Old Vienna",
+        "trackName": "Styrian Dances",
+        "note": "Apple 796788533「Dances of Old Vienna」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 311
+    },
+    {
+      "artist": "Borodin Quartet",
+      "album": "Borodin: String Quartets",
+      "composer": "Borodin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "d63e28da-4361-4744-b99c-1d920f4bebd8",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。逐軌時間對得上 Chandos Historical 2002 年那張（早年錄音），不是 1980 年代 EMI 那次；自動對到 Takács 是錯的。"
+      },
+      "research": {
+        "suggestedYear": 2005,
+        "yearNote": "Melodiya 2005 年版，兩首是哪一次錄的查不出來，填這份的發行年。Apple ℗ 2005 JSC \"Firma Melodiya\""
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/50/90/0d/50900d31-f90d-a3dc-b406-afe7660fa453/cover.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1519845804",
+        "evidenceUrl": "https://music.apple.com/tw/album/borodin-quartet-performs-string-quartets-nos-1-2/1519845804",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "以作曲家命名的四重奏演奏他的招牌曲目；ClassicsToday 把同團另一次錄音當標竿"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "百老匯音樂劇《Kismet》有一首歌，旋律是從這裡借走的。借的是鮑羅定第二號弦樂四重奏的第二樂章，他本行是化學家，作曲是業餘。1881 年他很快寫完這首，獻給太太 Ekaterina，有人推測是結婚二十週年的禮物，回想兩個人在海德堡認識的時候。演奏的 Borodin Quartet，團名就取自這位作曲家，1944 年在莫斯科組成，第一位大提琴手是 Mstislav Rostropovich，幾個星期後就換人了。這張由俄國的 Melodiya 出版，兩首都收。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/borodin-quartet-performs-string-quartets-nos-1-2/1519845804",
+          "https://en.wikipedia.org/wiki/Borodin_Quartet",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._2_(Borodin)",
+          "https://www.classicstoday.com/review/review-13306/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/34/0a/69/340a6993-f496-1577-f6a2-367e361ebc68/mzaf_15324884632229071522.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:22:56.408Z",
+        "appleCollectionId": "1519845804",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "鮑羅定弦樂四重奏",
+        "appleCollectionName": "Borodin Quartet Performs String Quartets Nos. 1 & 2",
+        "trackName": "Quartet No. 2 in D Major: I. Allegro moderato",
+        "note": "Apple 1519845804「Borodin Quartet Performs String Quartets Nos. 1 & 2」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 312
+    },
+    {
+      "artist": "Sergei Nakariakov",
+      "album": "No Limit",
+      "composer": "Tchaikovsky / Saint-Saëns / Bruch / Massenet / Gershwin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "855adadc-1826-34f1-9e46-fe57195a1b8d",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2000,
+        "yearNote": "錄音 1999-11/12。Apple ℗ 2000 Teldec Classics, a Warner Music UK Division"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/54/0e/c4/540ec4cb-fa14-62b1-19df-013dba921036/190295281144.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1494531601",
+        "evidenceUrl": "https://music.apple.com/tw/album/no-limit/1494531601",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Nakariakov 自選輯，小號圈推薦，沒有大獎或名單"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "小號要吹大提琴的曲子，低音不夠怎麼辦？Sergei Nakariakov 換成聲音更圓的柔音號，一路吹到大提琴的最低處，這首是柴可夫斯基的《洛可可主題變奏曲》。寫給小號的獨奏曲本來就少，這張 2000 年的唱片乾脆跟別的樂器借：大多是大提琴曲，也有聖桑的小提琴曲和蓋希文的《藍色狂想曲》，好幾首是他父親親手改編的。Nakariakov 小時候學鋼琴，脊椎受傷後才改吹小號。Vladimir Ashkenazy 指揮愛樂管弦樂團，比起早年那張炫技選輯，這次更像拿著小號在唱歌。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Sergei_Nakariakov",
+          "https://ojtrumpet.no/articles/sergei/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/16/68/19/166819ba-32a7-2ab4-f1b0-91743ec61bf7/mzaf_12491006430960814278.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1494531601",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "弗拉基米爾・阿胥肯納吉, 愛樂管弦樂團 & Sergei Nakariakov",
+        "appleCollectionName": "No Limit",
+        "trackName": "Introduction and Rondo capriccioso for Violin and Orchestra in A Minor, Op. 28 (Arr. Nakariakov for Trumpet and Orchestra)",
+        "note": "Apple 1494531601「No Limit」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 313
+    },
+    {
+      "artist": "Yefim Bronfman, Cho-Liang Lin & Gary Hoffman",
+      "album": "Tchaikovsky / Arensky: Piano Trios",
+      "composer": "Tchaikovsky / Arensky",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(tchaikovsky arensky trios) AND artist:(bronfman lin hoffman)",
+            "release:(piano trios) AND artist:(cho-liang lin bronfman)"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 沒有 Sony 1994 年這張"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/tchaikovsky-arensky-piano-trios/213750681",
+          "https://en.wikipedia.org/wiki/Cho-liang_Lin",
+          "https://en.wikipedia.org/wiki/Yefim_Bronfman",
+          "https://en.wikipedia.org/wiki/Piano_Trio_(Tchaikovsky)"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1994,
+        "yearNote": "Apple ℗ 1994 Sony Classical, a division of Sony Entertainment Holdings GmbH"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/15/d8/cb/mzi.eeiggzru.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "213750681",
+        "evidenceUrl": "https://music.apple.com/tw/album/tchaikovsky-arensky-piano-trios/213750681",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "三位名家的一次性組合，查無樂評與得獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "柴可夫斯基說過，鋼琴配上弦樂的聲音他受不了，隔年卻自己寫了一首鋼琴三重奏。那是為了悼念 1881 年過世的好友 Nikolai Rubinstein。同張的阿倫斯基第一號也是悼念用的，紀念一位俄國大提琴家；兩首都是鋼琴、小提琴、大提琴三個人演奏。拉小提琴的是林昭亮，生在新竹的客家家庭，十二歲隻身去澳洲學琴，再進茱莉亞音樂院。鋼琴家 Yefim Bronfman 從蘇聯搬到以色列，後來也去了茱莉亞；大提琴是加拿大人 Gary Hoffman。1994 年由 Sony 發行。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/tchaikovsky-arensky-piano-trios/213750681",
+          "https://en.wikipedia.org/wiki/Cho-liang_Lin",
+          "https://en.wikipedia.org/wiki/Yefim_Bronfman",
+          "https://en.wikipedia.org/wiki/Piano_Trio_(Tchaikovsky)",
+          "https://en.wikipedia.org/wiki/Piano_Trio_No._1_(Arensky)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/59/06/83/59068365-dd23-1377-221e-a640c8178409/mzaf_11737657491559212352.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "213750681",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "葉夫布朗夫曼, 林昭亮 & Gary Hoffman",
+        "appleCollectionName": "Tchaikovsky & Arensky: Piano Trios",
+        "trackName": "Trio for Piano and Strings in A Minor, Op. 50, \"In Memory of a Great Artist\": I. Pezzo Elegiaco (Moderato Assai - Allegro Giusto)",
+        "note": "Apple 213750681「Tchaikovsky & Arensky: Piano Trios」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 314
+    },
+    {
+      "artist": "Martha Argerich, Gidon Kremer & Mischa Maisky",
+      "album": "Shostakovich / Tchaikovsky: Piano Trios",
+      "composer": "Tchaikovsky / Shostakovich",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "6a75b219-6c22-3ecf-b590-9021875216df",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1999,
+        "yearNote": "錄音 1998-05。Apple ℗ 1999 Deutsche Grammophon GmbH, Berlin"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/19/cb/7b/19cb7bd4-03fe-9bd5-91ff-726b4f7f6110/00028945932620.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452242136",
+        "evidenceUrl": "https://music.apple.com/tw/album/shostakovich-tchaikovsky-piano-trios/1452242136",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 2,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "三大名家東京現場，ClassicsToday 兩首皆列參考錄音"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 2、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "兩首都是為死去的朋友寫的，拉起來卻一點也不安靜。Martha Argerich、Gidon Kremer、Mischa Maisky 很少一起演三重奏；這是 1998 年 5 月在東京的演出，隔年由 DG 發行。蕭士塔高維契的第二號寫於 1944 年，悼念剛過世的摯友；柴可夫斯基那首後半是一長串變奏，鋼琴重得像在彈協奏曲。Argerich 知道什麼時候該衝在前面，什麼時候要讓給兩把弦樂器，整場繃得很緊，又像即興。最後還有一首 Peter Kiesewetter 寫的探戈。",
+        "sourceUrls": [
+          "https://www.classicstoday.com/review/review-3106/",
+          "https://musicbrainz.org/release/47a5d951-465e-44a0-8c33-12b8d3ee268b",
+          "https://en.wikipedia.org/wiki/Piano_Trio_(Tchaikovsky)",
+          "https://en.wikipedia.org/wiki/Piano_Trio_No._2_(Shostakovich)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e6/f8/84/e6f88464-85f8-19c9-acdf-ebf518d418c2/mzaf_11952562714832287306.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:23:06.854Z",
+        "appleCollectionId": "1452242136",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "瑪塔・阿格麗希, 基頓・克萊曼 & 米沙・麥斯基",
+        "appleCollectionName": "Shostakovich, Tchaikovsky: Piano Trios",
+        "trackName": "Piano Trio in A Minor, Op. 50: I. Pezzo elegiaco (Moderato assai - Allegro giusto)",
+        "note": "Apple 1452242136「Shostakovich, Tchaikovsky: Piano Trios」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 315
+    },
+    {
+      "artist": "Suk Trio",
+      "album": "Tchaikovsky: Piano Trio in A Minor",
+      "composer": "Tchaikovsky",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "5518b48d-969a-439e-a705-fb546c68f832",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。MB 登錄的是 Supraphon SUA 50485 的 1972 年版次，錄音 ℗ 1963。"
+      },
+      "research": {
+        "suggestedYear": 1963,
+        "yearNote": "MusicBrainz 記 1962 年 11 月錄音，Apple 標 1963；捷克維基目錄另列 1959，查無佐證，不採。錄音 1962-11。Apple ℗ 1963 Supraphon A.s."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/fb/99/57/fb995720-5595-a32a-4b23-384db06484fa/cover.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1415086725",
+        "evidenceUrl": "https://music.apple.com/tw/album/tchaikovsky-piano-trio-in-a-minor/1415086725",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "捷克代表三重奏的 1960 年代錄音，查無首選說法"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "團名裡的 Suk 是一位作曲家，拉小提琴的 Josef Suk 是他同名同姓的孫子；再往上推一輩，曾祖父是德弗札克。這個三重奏 1951 年在布拉格成立，換過幾次人之後，固定由 Suk、大提琴家 Josef Chuchro 和鋼琴家 Jan Panenka 組成。柴可夫斯基這首 A 小調三重奏只有兩個樂章，前面像一首很長的輓歌，後面拿一個主題不停變化，最後走進送葬進行曲。捷克的 Supraphon 1962 年錄下這一版，多年後他們又替日本的 Denon 錄了一次。",
+        "sourceUrls": [
+          "https://cs.wikipedia.org/wiki/Sukovo_trio",
+          "https://en.wikipedia.org/wiki/Josef_Suk_(violinist)",
+          "https://www.classicstoday.com/review/review-7284/",
+          "https://cs.wikipedia.org/wiki/Jan_Panenka",
+          "https://en.wikipedia.org/wiki/Piano_Trio_(Tchaikovsky)",
+          "https://musicbrainz.org/release-group/5518b48d-969a-439e-a705-fb546c68f832"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/53/a3/a3/53a3a32e-fd8f-7747-71c6-be20976c8976/mzaf_5346221709261205953.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1415086725",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Suk Trio",
+        "appleCollectionName": "Tchaikovsky: Piano Trio in A Minor",
+        "trackName": "Piano Trio in A Minor, Op. 50: I. Pezzo elegiaco - Moderato assai - Allegro giusto",
+        "note": "Apple 1415086725「Tchaikovsky: Piano Trio in A Minor」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 316
+    },
+    {
+      "artist": "Borodin Quartet",
+      "album": "Tchaikovsky: String Quartets / Souvenir de Florence",
+      "composer": "Tchaikovsky",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "9a3a8e09-1d10-3aa7-8689-4a51f1bdecad",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。逐軌時間對得上 Chandos Historical 2000 年那套，MB 版多一首降 B 大調樂章。"
+      },
+      "research": {
+        "suggestedYear": 2000,
+        "yearNote": "1960 年代莫斯科錄音，確切年份查不到；四首合成一套首見 2000 年 Chandos Historical，用這一年。Apple 標的 2017 是 Urania 轉製。錄音 1960 年代前半。Apple ℗ 2017 Urania Records"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music111/v4/f5/83/9a/f5839acc-ca48-0998-95e5-74a7b2e09e69/8051773573217.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1199542968",
+        "evidenceUrl": "https://music.apple.com/tw/album/tchaikovsky-the-string-quartets-souvenir-de-florence/1199542968",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "第一代 Borodin 的柴可夫斯基全集，樂評稱該團為首選"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "托爾斯泰聽到第一號四重奏的慢板，當場掉了眼淚。那段〈如歌的行板〉，旋律是柴可夫斯基在烏克蘭聽油漆工吹口哨記下來的民歌。Borodin 四重奏錄齊了他的三首弦樂四重奏，再加上六個人拉的《佛羅倫斯的回憶》，請 Genrikh Talalyan 和 Mstislav Rostropovich 來補兩個位子。這時還是第一代團員，由 Rostislav Dubinsky 領奏，1960 年代在莫斯科錄音，拉得又熱又急，技巧鋒利；同一個團 1993 年重錄，就從容多了。",
+        "sourceUrls": [
+          "https://www.classicstoday.com/review/review-5619/",
+          "https://en.wikipedia.org/wiki/Borodin_Quartet",
+          "https://www.classicstoday.com/review/review-10308/",
+          "https://music.apple.com/tw/album/tchaikovsky-the-string-quartets-souvenir-de-florence/1199542968",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._1_(Tchaikovsky)",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._3_(Tchaikovsky)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4c/ee/b8/4ceeb829-c894-1379-da05-be072984c632/mzaf_11763647820177908643.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1199542968",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "鮑羅定弦樂四重奏, Heinrich Talalyan & 羅斯托波維奇",
+        "appleCollectionName": "Tchaikovsky: The String Quartets & Souvenir de Florence",
+        "trackName": "String Quartet No. 1 in D Major, Op. 11, TH 111: I. Moderato e semplice",
+        "note": "Apple 1199542968「Tchaikovsky: The String Quartets & Souvenir de Florence」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 317
+    },
+    {
+      "artist": "Emanuel Ax, Young Uck Kim & Yo-Yo Ma",
+      "album": "Dvořák: Piano Trios",
+      "composer": "Dvořák",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "7329fcbb-1255-39bb-8a55-bd8e46a1f024",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1988,
+        "yearNote": "Apple ℗ 1988 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/40/f6/0e/40f60e85-0a18-b171-6cc4-93d2808b09ac/886444573320.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "898913923",
+        "evidenceUrl": "https://music.apple.com/tw/album/dvo%C5%99%C3%A1k-piano-trios/898913923",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "三位名家的德弗札克，流通廣，查無得獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "這兩首三重奏首演的時候，都是德弗札克自己坐在鋼琴前。第三號寫於 1883 年，收起了他拿手的民謠味，顏色暗，戲劇性強。第四號叫《Dumky》，名字來自斯拉夫民間的 dumka，唱起來多半哀傷，中間又會突然熱鬧；1891 年在布拉格首演，是慶祝查理大學頒給他榮譽博士。錄音的是鋼琴家 Emanuel Ax、韓國小提琴家 Young Uck Kim 和大提琴家馬友友。三個人平常各走各的獨奏路，也常湊在一起，1983 年就在愛丁堡藝術節合奏過第三號，五年後才出這張唱片。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/c0cbb9f1-f912-4f0b-890d-be945336cc75",
+          "https://en.wikipedia.org/wiki/Piano_Trio_No._3_(Dvo%C5%99%C3%A1k)",
+          "https://en.wikipedia.org/wiki/Piano_Trio_No._4_(Dvo%C5%99%C3%A1k)",
+          "https://www.colinscolumn.com/many-happy-returns-to-emanuel-ax-76-today-dvoraks-f-minor-piano-trio-opus-65-with-young-uck-kim-yo-yo-ma-and-brahmss-piano-concerto-no-2-with-chamber-orchestra-of-europe-bernard/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/1a/af/d5/1aafd5f8-b8c9-6f5d-967d-4e04d14661cc/mzaf_7811698835939668223.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:23:13.909Z",
+        "appleCollectionId": "898913923",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "馬友友, Yong Uck Kim & 伊曼紐爾・艾克斯",
+        "appleCollectionName": "Dvořák: Piano Trios",
+        "trackName": "Trio for Piano, Violin and Cello in E Minor, Op. 90 \"Dumky\": III. Andante moderato (quasi tempo di marcia)",
+        "note": "Apple 898913923「Dvořák: Piano Trios」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 318
+    },
+    {
+      "artist": "Clifford Curzon & Vienna Philharmonic Quartet",
+      "album": "Dvořák: Piano Quintet / String Quartet op. 51",
+      "composer": "Dvořák",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(dvorak piano quintet) AND artist:(curzon vienna philharmonic quartet)",
+            "release:(dvorak quintet quartet op. 51) AND artist:(vienna philharmonic quartet)"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 只有 1960 年代立體聲重錄那張（配法朗克），沒有 1951 年單聲道這張"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/dvo%C5%99%C3%A1k-string-quartet-op-51-piano-quintet-op-81/1452302451",
+          "https://en.wikipedia.org/wiki/Willi_Boskovsky",
+          "https://musicbrainz.org/release/2e9bd6cb-2388-4e2e-ba60-9f52c5391117",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._10_(Dvo%C5%99%C3%A1k)"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1962,
+        "yearNote": "鋼琴五重奏 1962 年 10 月錄音；Apple 標的 1951 是同碟弦樂四重奏（Boskovsky Quartet）的年份。錄音 1951（四重奏）；1962-10（五重奏）。Apple ℗ 1951 Decca Music Group Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/57/1a/36/571a364d-1437-c980-9f56-13a45fa7cef2/00028948047154.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452302451",
+        "evidenceUrl": "https://music.apple.com/tw/album/dvo%C5%99%C3%A1k-string-quartet-op-51-piano-quintet-op-81/1452302451",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Curzon 與維也納愛樂樂手的 Decca 名盤，公認主要版本"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "德弗札克本來只想修改一首早年不滿意的鋼琴五重奏，改著改著，乾脆重寫了一首。彈的人也一樣挑剔：英國鋼琴家 Clifford Curzon 常常不准唱片公司發行不滿意的錄音，1962 年在維也納錄的這首卻留了下來。合奏的是四位維也納愛樂的樂手，由首席 Willi Boskovsky 領頭。中間兩個樂章，一個是忽悲忽喜的 dumka，一個是捷克農村的快舞 furiant。同張的弦樂四重奏也由 Boskovsky 領奏，是更早的單聲道錄音，曲子是一位小提琴家指名要的「斯拉夫四重奏」。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Willi_Boskovsky",
+          "https://musicbrainz.org/release/2e9bd6cb-2388-4e2e-ba60-9f52c5391117",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._10_(Dvo%C5%99%C3%A1k)",
+          "https://en.wikipedia.org/wiki/Piano_Quintet_No._2_(Dvo%C5%99%C3%A1k)",
+          "https://en.wikipedia.org/wiki/Clifford_Curzon"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview114/v4/94/65/3c/94653c5e-ee84-9908-a2c8-f620d62bac6f/mzaf_1085487012370039296.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:23:18.563Z",
+        "appleCollectionId": "1452302451",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "柯利弗德 · 柯爾榮, Wiener Philharmonisches Streichquartett & Boskovsky Quartet",
+        "appleCollectionName": "Dvořák: String Quartet, Op. 51; Piano Quintet, Op. 81",
+        "trackName": "Piano Quintet in A Major, Op. 81: III. Scherzo (Furiant) [Molto vivace]",
+        "note": "Apple 1452302451「Dvořák: String Quartet, Op. 51; Piano Quintet, Op. 81」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 319
+    },
+    {
+      "artist": "Yo-Yo Ma, Itzhak Perlman & Seiji Ozawa",
+      "album": "Dvořák in Prague: A Celebration",
+      "composer": "Dvořák",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "6fbf58b2-5387-3c9e-a667-59c69ab767b4",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1994,
+        "yearNote": "錄音 1993-12-16。Apple ℗ 1994 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/39/e9/1c/39e91c2d-7bd1-bb54-f02e-dd14ce6a6ef3/886443942264.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "666947819",
+        "evidenceUrl": "https://music.apple.com/tw/album/dvor%C3%A1k-in-prague-a-celebration/666947819",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "《新世界》百年音樂會實況，影像版獲艾美獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "錄音那天，德弗札克的《新世界》交響曲首演剛好滿一百年。1993 年 12 月 16 日，布拉格辦了一場全是德弗札克的音樂會，小澤征爾指揮波士頓交響樂團，唱片裡卻沒收這首，多半是短短的小曲。大家耳熟的《幽默曲》原本寫給鋼琴，這裡由小提琴家 Itzhak Perlman 和大提琴家馬友友帶著樂團一起拉；Frederica von Stade 唱歌劇《露莎卡》的〈月亮頌〉；鋼琴家 Rudolf Firkušný 也來合奏《Dumky》三重奏。這場的影像後來讓小澤征爾拿到艾美獎。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/af16cd2c-19a2-498d-ad2e-490b2413a682",
+          "https://en.wikipedia.org/wiki/Seiji_Ozawa",
+          "https://en.wikipedia.org/wiki/Symphony_No._9_(Dvo%C5%99%C3%A1k)",
+          "https://music.apple.com/tw/album/dvor%C3%A1k-in-prague-a-celebration/666947819"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/bd/14/50bd142f-0b9d-7f99-16a6-3bd0752409e4/mzaf_5514768425665315536.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:23:22.877Z",
+        "appleCollectionId": "666947819",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "群星",
+        "appleCollectionName": "Dvorák In Prague: A Celebration",
+        "trackName": "Klid (Silent woods) for Cello and Orchestra, Op. 68, No. 5",
+        "note": "Apple 666947819「Dvorák In Prague: A Celebration」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 320
+    },
+    {
+      "artist": "Christian Lindberg",
+      "album": "The Virtuoso Trombone",
+      "composer": "Hindemith / Rimsky-Korsakov / Monti / Kreisler / Berio",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "e47431eb-e84a-31a8-9059-8536b006eaae",
+        "upc": "7318590002582",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1984,
+        "yearNote": "錄音 1983-11。Apple ℗ 1984 BIS Records, a division of Platoon Ltd"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/3c/6e/15/3c6e157c-594e-adf1-20e3-70bdbe1b2036/7318590002582.png/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1725565093",
+        "evidenceUrl": "https://music.apple.com/tw/album/lindberg-christian-virtuoso-trombone-the/1725565093",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Lindberg 首張獨奏輯，長號獨奏的代表唱片"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "吹到一半，長號手要轉過去問觀眾一句：「為什麼？」這是貝里歐的《Sequenza V》，獨奏的人得邊吹邊唱，還要演一點默劇，寫來紀念有名的小丑 Grock。瑞典長號家 Christian Lindberg 把它放在第一張個人專輯的最後，從〈大黃蜂的飛行〉開場，接著有蒙蒂的《查爾達斯》、克萊斯勒的《愛之悲》和亨德密特的奏鳴曲。他十六歲才從小號改吹長號，十八歲進皇家歌劇院的樂團，二十歲就辭職專心獨奏。1983 年錄音，隔年由 BIS 發行，鋼琴是 Roland Pöntinen。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/da3858cc-45e3-4c8b-a808-41369c790d18",
+          "https://en.wikipedia.org/wiki/Christian_Lindberg",
+          "https://en.wikipedia.org/wiki/Sequenza_V",
+          "https://en.wikipedia.org/wiki/Stjepan_%C5%A0ulek"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/7c/27/0a/7c270a3c-2a08-6082-baa0-e18a119b4e3e/mzaf_12373205573461199778.plus.aac.ep.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1725565093",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "克里斯汀・林伯格 & 羅蘭 · 潘提納",
+        "appleCollectionName": "Lindberg, Christian: Virtuoso Trombone (The)",
+        "trackName": "Csardas",
+        "note": "Apple 1725565093「Lindberg, Christian: Virtuoso Trombone (The)」。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 321
+    },
+    {
+      "artist": "Hermann Baumann",
+      "album": "R. Strauss: Horn Concertos",
+      "composer": "R. Strauss / Weber",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "44357ab0-5c5e-482e-ab86-9bb82419e026",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1984,
+        "yearNote": "錄音 1983-09。Apple ℗ 1984 Universal International Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/cf/5f/f9/cf5ff999-b1e6-8068-6689-79ed2cd7b81e/00028948301140.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452625207",
+        "evidenceUrl": "https://music.apple.com/tw/album/richard-strauss-horn-concertos-nos-1-2-weber-concertino/1452625207",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Baumann 與 Masur，查無首選說法"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "理察·史特勞斯的爸爸是當時頂尖的法國號手，兒子十八歲就寫了一首法國號協奏曲。第二號要再等將近六十年，1942 年在維也納寫成，手稿上題著紀念父親。獨奏的 Hermann Baumann 很晚才碰這件樂器：先當歌手、打爵士鼓，十七歲才開始吹，後來在多特蒙德和斯圖加特的樂團當首席，再改走獨奏。Kurt Masur 指揮萊比錫布商大廈管弦樂團，1983 年在當地錄音。同張還有韋伯的《小協奏曲》，那是寫給沒有按鍵的老式法國號的，獨奏的人要一邊吹、一邊哼，一支號聽起來像同時吹出和弦。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/508fc612-68ce-4c12-b9d3-fcba2f4d96bd",
+          "https://www.pizzicato.lu/hornist-hermann-baumann-gestorben/",
+          "https://en.wikipedia.org/wiki/Horn_Concerto_No._1_(Strauss)",
+          "https://en.wikipedia.org/wiki/Horn_Concerto_No._2_(Strauss)",
+          "https://en.wikipedia.org/wiki/Concertino_for_Horn_and_Orchestra_(Weber)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/5f/9f/8c/5f9f8c5e-0347-1b42-7ce5-897501d3a304/mzaf_18361409693121846324.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1452625207",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "赫曼・鮑曼, 萊比錫布商大廈管弦樂團 & 庫特・馬舒",
+        "appleCollectionName": "Richard Strauss: Horn Concertos Nos. 1 & 2 / Weber: Concertino For Horn & Orchestra",
+        "trackName": "Horn Concerto No. 2 in E-Flat Major, TrV 283: Allegro - Andante con moto",
+        "note": "Apple 1452625207「Richard Strauss: Horn Concertos Nos. 1 & 2 / Weber: Concertino For Horn & Orchestra」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 322
+    },
+    {
+      "artist": "Andrew Marriner & Neville Marriner",
+      "album": "Finzi: Clarinet Concerto / Dies natalis",
+      "composer": "Finzi",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "50795358-b1cc-4fb8-bc62-b387940a1cf2",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1997,
+        "yearNote": "錄音 1996-03。Apple ℗ 1997 Universal International Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bd/40/fd/bd40fd92-1142-6012-b513-15ab8bf47d4d/00028947893516.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452293733",
+        "evidenceUrl": "https://music.apple.com/tw/album/finzi-clarinet-concerto-dies-natalis-nocturne-romance/1452293733",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Marriner 父子與 Bostridge，查無樂評"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "剛出生的孩子第一次看見這個世界，是什麼感覺？芬濟的《Dies natalis》（拉丁文的「誕生之日」）唱的就是這個，歌詞來自一位十七世紀詩人，男高音 Ian Bostridge 獨唱，只有弦樂團伴奏。同張的《單簧管協奏曲》是一家人的錄音：爸爸 Neville Marriner 指揮聖馬丁學院樂團，兒子 Andrew Marriner 吹單簧管。這首本來是音樂節委託的弦樂曲，芬濟說服對方改成協奏曲，1949 年自己指揮首演。1996 年錄音，隔年由 Philips 發行。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/f01ac278-cfd3-4602-919b-080f2f5c0994",
+          "https://en.wikipedia.org/wiki/Andrew_Marriner",
+          "https://en.wikipedia.org/wiki/Clarinet_Concerto_(Finzi)",
+          "https://en.wikipedia.org/wiki/Gerald_Finzi",
+          "https://arkivmusic.com/products/finzi-clarinet-concerto-dies-natalis-preludio"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/65/42/b1/6542b1b3-dd16-7441-5aff-36f85d2bb2e0/mzaf_10463372288277470062.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:23:31.284Z",
+        "appleCollectionId": "1452293733",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "內維爾・馬利納爵士, 伊恩・博斯崔吉, 安德魯・馬里納 & 聖馬丁室內樂團",
+        "appleCollectionName": "Finzi: Clarinet Concerto; Dies Natalis; Nocturne; Romance",
+        "trackName": "Concerto for Clarinet and String Orchestra, Op. 31: 2. Adagio ma senza rigore",
+        "note": "Apple 1452293733「Finzi: Clarinet Concerto; Dies Natalis; Nocturne; Romance」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 323
+    },
+    {
+      "artist": "Melos Ensemble",
+      "album": "Ravel: Introduction and Allegro / Debussy: Sonata for Flute, Viola and Harp",
+      "composer": "Ravel / Debussy / Roussel",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "4c7290d7-cd9c-409c-b079-23abbcfc6040",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。換成 L’Oiseau-Lyre 1962 年原專輯。"
+      },
+      "research": {
+        "suggestedYear": 1962,
+        "yearNote": "錄音 1961-10。Apple ℗ 2013 Decca Music Group Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/4c7290d7-cd9c-409c-b079-23abbcfc6040/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "MusicWeb 稱享有盛名，許多樂迷的入門版本"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "做豎琴的公司想推銷新款豎琴，找拉威爾寫了一首曲子。那就是 1905 年的〈序奏與快板〉，豎琴當主角，長笛、單簧管和四把弦樂器圍在旁邊。Melos Ensemble 是倫敦樂手組的室內樂團，豎琴由 Osian Ellis 彈，音色很美，一點點快慢和強弱的變化都顧到了，拉威爾聽起來輕得像有幽靈經過。德布西的奏鳴曲只用長笛、中提琴和豎琴三個人，另外還有胡賽爾和羅帕茲兩位法國人的曲子。這張 1961 年錄音，隔年發行，很多老樂迷認識這些曲子，靠的就是它。",
+        "sourceUrls": [
+          "https://www.eloquenceclassics.com/?p=2224",
+          "https://musicweb-international.com/classrev/2013/June13/French_harp_ALC1203.htm",
+          "https://musicweb-international.com/classrev/2013/Mar13/French_chamber_ALC1203.htm",
+          "https://en.wikipedia.org/wiki/Melos_Ensemble",
+          "https://en.wikipedia.org/wiki/Introduction_and_Allegro_(Ravel)",
+          "https://musicweb-international.com/classrev/2016/Aug/Ravel_chamber_3446.htm"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/94/8a/83/948a8340-78d9-c326-1203-00f4b0856f22/mzaf_1575034599759249268.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:23:34.466Z",
+        "appleCollectionId": "1452538167",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Melos Ensemble",
+        "appleCollectionName": "Ravel: Introduction & Allegro - Debussy: Sonata For Flute, Viola & Harp",
+        "trackName": "Sonata for Flute, Viola, and Harp: I. Pastorale",
+        "note": "Apple 1452538167「Ravel: Introduction & Allegro - Debussy: Sonata For Flute, Viola & Harp」。",
+        "popularity": "skip-intro"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 324
+    },
+    {
+      "artist": "Florestan Trio",
+      "album": "Debussy, Fauré & Ravel: Piano Trios",
+      "composer": "Debussy / Ravel / Fauré",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "680b2e52-4586-45c1-988b-b24d3d777f57",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1999,
+        "yearNote": "錄音 1999-03。Apple ℗ 1999 Hyperion Records Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9e/cb/de/9ecbded4-7487-5c73-1bd8-9ad1ade22d67/23UM1IM28511.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1721135866",
+        "evidenceUrl": "https://music.apple.com/tw/album/debussy-faur%C3%A9-ravel-piano-trios/1721135866",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "ClassicsToday 9/10，不是得獎那張"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "德布西、佛瑞、拉威爾，三個法國人一輩子都只寫過一首鋼琴三重奏，湊成一張唱片。德布西那首是學生時代寫的，像很有魅力的沙龍音樂；拉威爾動筆的那年夏天，第一次世界大戰爆發，他趕著把曲子寫完；佛瑞比他晚九年才寫，聽起來反而更老派，顏色暗，聲音厚。Florestan Trio 是倫敦的團，小提琴 Anthony Marwood、大提琴 Richard Lester、鋼琴 Susan Tomes，三個人像共用一個腦袋，齊得出奇，大小聲也拿捏得剛好。1999 年由 Hyperion 發行。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/72604330-7166-41e0-b953-ca2e0d3e62c6",
+          "https://en.wikipedia.org/wiki/Florestan_Trio",
+          "https://www.classicstoday.com/review/review-4481/",
+          "https://en.wikipedia.org/wiki/Piano_Trio_(Ravel)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/fb/bc/e5/fbbce563-95ba-f8a6-3a0e-c164ce9880e6/mzaf_8444077141272603806.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1721135866",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "The Florestan Trio",
+        "appleCollectionName": "Debussy, Fauré & Ravel: Piano Trios",
+        "trackName": "Piano Trio in D Minor, Op. 120: I. Allegro, ma non troppo",
+        "note": "Apple 1721135866「Debussy, Fauré & Ravel: Piano Trios」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 325
+    },
+    {
+      "artist": "Pavel Haas Quartet",
+      "album": "Janáček: String Quartet no. 1 Kreutzer Sonata / Haas: String Quartets nos. 1 & 3",
+      "composer": "Janáček / Pavel Haas",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "8541ba03-1546-3a36-89d8-7a11536f228f",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2007,
+        "yearNote": "錄音 2007-06。Apple ℗ 2007 Supraphon Music a.s."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/82/b0/07/mzi.ezekcxnm.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "361132998",
+        "evidenceUrl": "https://music.apple.com/tw/album/jan%C3%A1%C4%8Dek-string-quartet-no-1-haas-string-quartets-nos-1-3/361132998",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Gramophone 編輯推薦、ClassicsToday 10/10"
+      },
+      "rarity": "epic",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 4，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "團名紀念的那位作曲家，死在奧斯威辛集中營。Pavel Haas 是猶太人，楊納傑克的學生；布拉格的 Pavel Haas Quartet 用了他的名字，第二張唱片就把師生放在一起。楊納傑克的第一號，靈感來自托爾斯泰的小說《克羅采奏鳴曲》，弓移到靠近琴橋的地方，拉出沙沙的怪聲，氣氛詭異，旋律卻沒有斷；最後一章一路往上堆，收得乾脆。Haas 的第三號寫於 1938 年，是他最後一首大曲子，刺耳的和弦夾著民謠，結尾卻是樂觀的。2007 年錄音，獲選 Gramophone 編輯推薦。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/ce1c8e9a-dcad-4788-a97c-d476f893b0be",
+          "https://www.classicstoday.com/review/review-13959/",
+          "https://en.wikipedia.org/wiki/Pavel_Haas_Quartet",
+          "https://en.wikipedia.org/wiki/String_Quartet_No._1_(Janáček)",
+          "https://en.wikipedia.org/wiki/Pavel_Haas"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/72/c0/e0/72c0e08f-4058-3211-5af0-1a309a8765c7/mzaf_11837543567225810880.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "361132998",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "帕維爾・哈斯弦樂四重奏",
+        "appleCollectionName": "Janáček: String Quartet No. 1 / Haas: String Quartets Nos 1 & 3",
+        "trackName": "String Quartet No. 1 after Tolstoy´s Kreutzer Sonata : I. Adagio. Con moto",
+        "note": "Apple 361132998「Janáček: String Quartet No. 1 / Haas: String Quartets Nos 1 & 3」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 326
+    },
+    {
+      "artist": "Emmanuel Pahud",
+      "album": "Pahud plays Debussy, Ravel & Prokofiev",
+      "composer": "Debussy / Prokofiev / Ravel",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "9266dd74-fd56-422d-b723-71143d3558af",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2000,
+        "yearNote": "錄音 1999-05。Apple ℗ 2000 Parlophone Records Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music6/v4/3d/49/61/3d4961fb-f9dc-d244-d5d7-7cd0392567f9/724355698254.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "696503189",
+        "evidenceUrl": "https://music.apple.com/tw/album/pahud-plays-debussy-ravel-prokofiev/696503189",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "柏林愛樂長笛首席的法俄獨奏輯"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "錄完這張的隔年，柏林愛樂的長笛首席 Emmanuel Pahud 向樂團請了十八個月的假。開頭是德布西的〈Syrinx〉，一支長笛從頭吹到尾，沒有伴奏，原本是一齣戲的配樂。拉威爾的〈馬達加斯加歌曲〉要四個人：次女高音 Katarina Karnéus 唱，Truls Mørk 拉大提琴，長笛跟著歌聲。普羅高菲夫的長笛奏鳴曲寫於二戰中的 1943 年，首演時彈鋼琴的是 Richter。這張的鋼琴家是 Stephen Kovacevich。1999 年錄音，隔年由 EMI 發行。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/5fb30572-9af6-436d-8fe0-b528d743f337",
+          "https://en.wikipedia.org/wiki/Emmanuel_Pahud",
+          "https://en.wikipedia.org/wiki/Syrinx_(Debussy)",
+          "https://en.wikipedia.org/wiki/Chansons_madécasses",
+          "https://en.wikipedia.org/wiki/Flute_Sonata_(Prokofiev)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/46/d9/4c/46d94c02-d34c-8cf4-66eb-25e6e0725313/mzaf_4127446375501352433.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:23:43.874Z",
+        "appleCollectionId": "696503189",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "艾曼紐・帕胡德 & 史蒂芬 · 寇瓦謝維契",
+        "appleCollectionName": "Pahud plays Debussy, Ravel & Prokofiev",
+        "trackName": "6 Épigraphes antiques, L. 131: I. Pour invoquer Pan, dieu du vent d'été (Modéré. Dans le style d'une pastorale)",
+        "note": "Apple 696503189「Pahud plays Debussy, Ravel & Prokofiev」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 327
+    },
+    {
+      "artist": "James Galway & Martha Argerich",
+      "album": "Prokofiev & Franck: Sonatas for Flute and Piano",
+      "composer": "Prokofiev / Franck",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "c0690046-3b49-4b1f-a522-65facc849054",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1975,
+        "yearNote": "錄音 1975-05。Apple ℗ 1975 Sony Music Enterteinamnet"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music3/v4/4c/e8/6e/4ce86ecf-9ec7-519c-c12a-9f0e038beef9/886444909686.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "934088502",
+        "evidenceUrl": "https://music.apple.com/tw/album/prokofiev-franck-sonatas-for-flute-and-piano/934088502",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "長笛與鋼琴兩大名家唯一合作的代表錄音"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "兩首奏鳴曲，一首從長笛改給小提琴，一首從小提琴改給長笛。普羅高菲夫 1943 年寫給長笛和鋼琴，隔年小提琴家 Oistrakh 幫忙改成小提琴版；法朗克那首本來是送給小提琴家 Ysaÿe 的結婚禮物，這裡換成長笛來唱。James Galway 1975 年剛離開柏林愛樂的長笛首席位子，改走獨奏，就和阿根廷鋼琴家 Martha Argerich 錄下這張，同一年由 RCA 發行。兩人平常並不是固定搭檔，法朗克的鋼琴又是出了名地難，Argerich 在這裡不是伴奏，是另一個主角。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/6c501b08-34cc-475c-8812-fcda8e2a6d04",
+          "https://en.wikipedia.org/wiki/James_Galway",
+          "https://en.wikipedia.org/wiki/Flute_Sonata_(Prokofiev)",
+          "https://en.wikipedia.org/wiki/Violin_Sonata_(Franck)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c2/72/d6/c272d67c-c79c-c381-fbe9-ddd905fa4234/mzaf_12961860867187669341.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "934088502",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "詹姆斯 · 高威 & 瑪塔・阿格麗希",
+        "appleCollectionName": "Prokofiev & Franck: Sonatas for Flute and Piano",
+        "trackName": "Sonata for Flute and Piano in D Major, Op. 94: I. Moderato",
+        "note": "Apple 934088502「Prokofiev & Franck: Sonatas for Flute and Piano」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 328
+    },
+    {
+      "artist": "Takács Quartet & Marc-André Hamelin",
+      "album": "Shostakovich: Piano Quintet / String Quartet no. 2",
+      "composer": "Shostakovich",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "a01c5af5-fd1a-4dd7-b976-459af44d95c8",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2015,
+        "yearNote": "錄音 2014-05。Apple ℗ 2015 Hyperion Records Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/9d/03/63/9d0363de-f367-520e-b97f-b292e8bfc960/23UMGIM97488.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1712803138",
+        "evidenceUrl": "https://music.apple.com/tw/album/shostakovich-piano-quintet-string-quartet-no-2/1712803138",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "Limelight 好評，Takács 首次錄蕭士塔高維契"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "蕭士塔高維契寫鋼琴五重奏時，替自己留了鋼琴的位子。四把弦樂器寫給莫斯科的 Beethoven 四重奏，1940 年首演，他自己上台彈，隔年拿到史達林獎一等獎。曲子裡好幾處向巴哈致意，中間有一段賦格，同一句旋律由五個人輪流唱進來。Takács Quartet 第一次錄蕭士塔高維契，鋼琴是 Marc-André Hamelin，2015 年由 Hyperion 發行。另一首第二號弦樂四重奏有個樂章叫〈宣敘與浪漫曲〉，第一小提琴 Edward Dusinberre 像在自言自語。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/4f66cd30-fdf0-46d7-afa7-a803c385759b",
+          "https://limelight-arts.com.au/reviews/shostakovich-string-quartet-no-2-piano-quintet-takacs-quartet-hamelin/",
+          "https://en.wikipedia.org/wiki/Piano_Quintet_(Shostakovich)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/78/60/ed/7860ed3e-faec-c810-4de2-e1ab6865d571/mzaf_17262009955572899939.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1712803138",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "塔卡許四重奏 & 馬克-安德列・漢默林",
+        "appleCollectionName": "Shostakovich: Piano Quintet & String Quartet No. 2",
+        "trackName": "String Quartet No. 2 in A Major, Op. 68: I. Overture. Moderato con moto",
+        "note": "Apple 1712803138「Shostakovich: Piano Quintet & String Quartet No. 2」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 329
+    },
+    {
+      "artist": "Kim Kashkashian",
+      "album": "Shostakovich: Viola Sonata",
+      "composer": "Shostakovich / Linda Bouchard / Chihara",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "3302f2a0-2f46-3bc1-bd3f-c0d95f017840",
+        "upc": "042284753821",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1991,
+        "yearNote": "Apple ℗ 1991 ECM Records GmbH, under exclusive license to Universal Music Classics & Jazz - a division of Universal Music GmbH"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/c6/2d/22/c62d221b-8d1d-5ef6-3ba3-e8e00dfd893e/00042284753821.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452499723",
+        "evidenceUrl": "https://music.apple.com/tw/album/shostakovich-chihara-bouchard/1452499723",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "ECM 代表的中提琴家，蕭士塔高維契遺作"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 4，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "寫完這首中提琴奏鳴曲，幾個星期後蕭士塔高維契就過世了。那是 1975 年 7 月，這是他最後一首曲子，10 月在莫斯科公開首演，他已經聽不到了。中提琴長得像小提琴，聲音低一點、暗一點，這裡只有它和一台鋼琴。拉琴的是 Kim Kashkashian，彈琴的 Robert Levin 是她多年的錄音搭檔。同張另外兩首當代小曲換成和 Robyn Schulkowsky 合奏，作曲的是保羅·千原和琳達·布夏爾。1991 年由 ECM 發行，製作人是 Manfred Eicher。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/shostakovich-chihara-bouchard/1452499723",
+          "https://musicbrainz.org/release/e3e40b13-3afc-4159-9fd5-89cb578b35ba",
+          "https://en.wikipedia.org/wiki/Viola_Sonata_(Shostakovich)",
+          "https://arkivmusic.com/products/shostakovich-cello-sonata-impromptu-viola-sonata",
+          "https://en.wikipedia.org/wiki/Kim_Kashkashian"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/25/4b/3a/254b3a49-bb38-f6db-dad2-0b13245d5ed2/mzaf_8581821705046821994.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:23:54.755Z",
+        "appleCollectionId": "1452499723",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "金・卡許卡湘, 羅伯 · 列文 & Robyn Schulkowsky",
+        "appleCollectionName": "Shostakovich - Chihara - Bouchard",
+        "trackName": "Sonata for Viola and Piano, Op. 147: III. Adagio",
+        "note": "Apple 1452499723「Shostakovich - Chihara - Bouchard」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 330
+    },
+    {
+      "artist": "Benny Goodman",
+      "album": "Meeting at the Summit",
+      "composer": "Morton Gould / Bernstein / Stravinsky / Copland",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "875416ee-4804-4084-aff9-d23740789c23",
+        "upc": "886445700718",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1965,
+        "yearNote": "四首在 1963 年到 1965 年 4 月錄完，Apple 標 1965；數位版 2016 是再版。錄音 1963~1965。Apple ℗ 1965 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical",
+        "jazz"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music49/v4/ce/65/61/ce65612f-f9e4-0209-a0c8-a7fd5521c121/886445700718.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1087015016",
+        "evidenceUrl": "https://music.apple.com/tw/album/meeting-at-the-summit-benny-goodman-plays-jazz/1087015016",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "四位作曲家親自指揮，Goodman 委託的協奏曲作曲家版"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "四位作曲家輪流拿指揮棒，替 Benny Goodman 帶樂團。Goodman 是搖擺樂時代的單簧管明星，這張吹的卻是音樂廳的曲子，伯恩斯坦、史特拉汶斯基、柯普蘭和莫頓·古爾德各自指揮自己寫的那首，1963 到 1965 年分四次錄完。柯普蘭的《單簧管協奏曲》是 Goodman 委託的，古爾德的《Derivations》也是為他寫的。另外兩首原本要給爵士樂團長 Woody Herman：史特拉汶斯基的《烏木協奏曲》由他首演，伯恩斯坦那首他沒演成，後來改題獻給 Goodman。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/b1a8fb49-7325-450a-8361-4e6c1b3220f4",
+          "https://en.wikipedia.org/wiki/Clarinet_Concerto_(Copland)",
+          "https://en.wikipedia.org/wiki/Ebony_Concerto_(Stravinsky)",
+          "https://en.wikipedia.org/wiki/Prelude,_Fugue_and_Riffs",
+          "https://www.audaud.com/morton-gould-fanfare-for-freedom-saint-lawrence-suite-jericho-rhapsody-derivations-symphony-no-4-stephen-osmond-cl-peabody-con-wind-ensemble-harlan-d-parker-naxos/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/51/83/3d/51833d77-2882-ec08-e7d4-36ec0c153ae1/mzaf_9951297927672629912.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "1087015016",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Benny Goodman",
+        "appleCollectionName": "Meeting at the Summit: Benny Goodman Plays Jazz-Classics with Leonard Bernstein, Aaron Copland, Morton Gould & Igor Stravinsky",
+        "trackName": "Prelude, Fugue and Riffs for Solo Clarinet and Jazz Ensemble: I. Prelude for the Brass",
+        "note": "Apple 1087015016「Meeting at the Summit: Benny Goodman Plays Jazz-Classics with Leonard Bernstein, Aaron Copland, Morton Gould & Igor Stravinsky」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 331
+    },
+    {
+      "artist": "Claude Bolling & Jean-Pierre Rampal",
+      "album": "Suite for Flute and Jazz Piano Trio",
+      "composer": "Bolling",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f83a0fd1-3fb0-3085-9d3f-c02eba1b6ae4",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。1975 年原專輯。"
+      },
+      "research": {
+        "suggestedYear": 1975,
+        "yearNote": "錄音 1973-06。Apple ℗ 2002 Frémeaux & Associés"
+      },
+      "genres": [
+        "classical",
+        "jazz"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/c9/64/61/c964612c-8286-675f-8109-161797169028/cover.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "641524448",
+        "evidenceUrl": "https://music.apple.com/tw/album/bolling-rampal-suite-for-flute-and-jazz-piano-trio/641524448",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 1,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "在美國暢銷榜約十年，葛萊美提名"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 1、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "古典長笛配爵士三重奏，這張唱片在美國的排行榜上待了大約十年。長笛家 Jean-Pierre Rampal 吹得端端正正，像巴洛克音樂；後面的 Claude Bolling 彈著爵士鋼琴，帶低音提琴和鼓搖擺起來，平均的拍子和搖擺的拍子分得清楚俐落。七個樂章裡，〈Baroque and Blue〉把兩種音樂寫在曲名上，〈Versatile〉換成低音長笛。1975 年由 Columbia 發行，賣開之後，Bolling 又寫了一整串同類的組曲，Rampal 在古典圈外也家喻戶曉。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/3aa68533-833f-438e-b2f7-501a13efc399",
+          "https://en.wikipedia.org/wiki/Suite_for_Flute_and_Jazz_Piano_Trio",
+          "https://www.audaud.com/claude-bolling-suite-for-flute-and-jazz-piano-trio-19752004/",
+          "https://en.wikipedia.org/wiki/Claude_Bolling",
+          "https://arkivmusic.com/products/suite-flute-jazz-piano-trio",
+          "https://www.classicstoday.com/review/review-10222/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/31/78/f5/3178f5b0-466d-511e-41db-365277c75ef3/mzaf_4169081537306914746.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "appleCollectionId": "641524448",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "克勞德・波林 & 尚-皮耶・朗帕爾",
+        "appleCollectionName": "Bolling Rampal - Suite for Flute and Jazz Piano Trio (feat. Max Hediguer & Marcel Sabiani)",
+        "trackName": "Baroque and Blue, Pt. 1 (feat. Max Hediguer & Marcel Sabiani)",
+        "note": "Apple 641524448「Bolling Rampal - Suite for Flute and Jazz Piano Trio (feat. Max Hediguer & Marcel Sabiani)」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 332
+    },
+    {
+      "artist": "Tabea Zimmermann",
+      "album": "Hindemith: Viola and Orchestra (Complete Viola Works, Vol. 1)",
+      "composer": "Hindemith",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(hindemith viola orchestra) AND artist:(tabea zimmermann)",
+            "release:(hindemith complete viola works) AND artist:zimmermann"
+          ],
+          "checkedAt": "2026-12-26T09:21:21Z",
+          "conclusion": "MB 沒有 myrios 這張第一卷"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/complete-works-for-viola-vol-1-viola-and-orchestra/1700428058",
+          "https://www.pizzicato.lu/dreimal-hochkaratiger-hindemith/",
+          "https://en.wikipedia.org/wiki/Der_Schwanendreher",
+          "https://en.wikipedia.org/wiki/Trauermusik"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 2013,
+        "yearNote": "Apple ℗ 2013 myrios classics"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/8a/68/57/8a6857d1-7b5b-db75-8f9d-a229625d8a6a/23UMGIM82715.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1700428058",
+        "evidenceUrl": "https://music.apple.com/tw/album/complete-works-for-viola-vol-1-viola-and-orchestra/1700428058",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:21:21Z",
+        "note": "ECHO Klassik 年度器樂家得獎錄音"
+      },
+      "rarity": "epic",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 4，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "英王前一晚過世，亨德密特花大約一天寫出一首追悼曲。當晚他自己拉中提琴在 BBC 首演，就是《Trauermusik》；用德國老民歌寫成的協奏曲《Der Schwanendreher》，1935 年首演也是他自己獨奏。德國中提琴家 Tabea Zimmermann 和 Hans Graf 指揮的柏林德意志交響樂團，在他過世五十週年推出這張，其中一首的早期版本是首次錄音。Graf 不催不趕，讓音樂自己長出來；Zimmermann 因此獲選 ECHO Klassik 年度器樂家。",
+        "sourceUrls": [
+          "https://www.pizzicato.lu/dreimal-hochkaratiger-hindemith/",
+          "https://en.wikipedia.org/wiki/Der_Schwanendreher",
+          "https://en.wikipedia.org/wiki/Trauermusik"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/04/06/41/040641a2-55d9-7f41-bbed-99815f5b705f/mzaf_16918726008503210846.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:24:04.624Z",
+        "appleCollectionId": "1700428058",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "塔碧亞 · 齊瑪曼, 柏林德意志交響樂團 & 漢斯 · 葛拉夫",
+        "appleCollectionName": "Complete Works for Viola Vol. 1 \"Viola and Orchestra\"",
+        "trackName": "Konzertmusik for Solo Viola & Large Chamber Orchestra, Op. 48a: III. Lebhaft",
+        "note": "Apple 1700428058「Complete Works for Viola Vol. 1 \"Viola and Orchestra\"」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 333
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 8 批（室內樂與管樂協奏曲 43 張）上架
+
+接第 7 批，同一個工作階段。Quartetto Italiano《雲雀》一系的海頓、Végh 的莫札特小夜曲、Galway 與 Laskine／Rampal 的長笛協奏曲、Szell 與布達佩斯四重奏、Wlach 布拉姆斯單簧管五重奏、Beaux Arts 舒伯特、Borodin 四重奏、Suk 三重奏、Argerich／Kremer／Maisky、Melos Ensemble、Pavel Haas 四重奏、Lindberg《The Virtuoso Trombone》、Bolling／Rampal《Suite for Flute and Jazz Piano Trio》等。
+
+- 稀有度：普通 19／稀有 13／獨特 9／史詩 2；經典 2／3／4／5＝2／18／21／2；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核（見 `rulings.md`）。299、321 的試聽改從 Apple Music 網頁抓（iTunes lookup 不回 BIS 曲目），`04-manifest.mjs` 加備援。
+- 同一個 PR 上線演出者介紹 ar-d-953（第 10 批 40 位鋼琴、大鍵琴、管風琴家），主線自寫，站上共 11,251 位。第 8 批自己的 30 位已隨第 7 批上線。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b08.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`、`desc-tools/batches/artist/*`、`data/artist-intros/*`。
+- 驗證：prepare gate 0 error、card_catalog 43 筆與 KV 86 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 7 批（交響曲與交響詩 38 張）上架
 
 接第 6 批，同一個工作階段。Harnoncourt《巴黎交響曲》、Böhm、Britten、Walter 的莫札特，Szell 全本《艾格蒙》，Beecham 與 Münchinger 的舒伯特，Davis 白遼士序曲，Munch《羅密歐與茱麗葉》，Bernstein 1964 年《浮士德交響曲》，Neumann 德弗札克，Talich《聖母悼歌》與《亞斯列》，Reiner 與 Karajan 的理察·史特勞斯，Sanderling 蕭士塔高維契，Hanson 自己指揮，余隆《Gateways》等。
