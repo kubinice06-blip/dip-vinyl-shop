@@ -42,13 +42,6 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 .nav button{min-height:44px}
 #skip{margin-left:auto}
 
-/* 翻牌 */
-#deal p{font:400 clamp(24px,6.4vw,31px)/1.42 var(--px);color:#fff3c8;text-align:center}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;perspective:900px}
-.three button{transition:transform .32s,opacity .3s}
-.three button.go{transform:rotateY(90deg)}
-.three button.no{opacity:.25}
-
 /* 解牌 */
 #res{display:grid;gap:18px}
 #big{--w:min(58vw,236px,32svh)}
@@ -59,11 +52,9 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 #mean{font:400 clamp(30px,8vw,40px)/1.25 var(--px);color:#fff3c8;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
 @supports(width:1cqw){#tell{container-type:inline-size}#mean{font-size:min(clamp(30px,8vw,40px),calc(100cqw/var(--n,9)/1.09))}} /* 像素字一格是 1.083 個字寬；最長那段放得進一行，句號才不會掉到下一行 */
 #say{margin-top:20px;display:grid;gap:14px;font:400 16px/1.85 var(--sans);color:#f1ebd6;text-wrap:pretty}
-.go2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.go2{display:grid;gap:10px;margin-top:18px}
 .go2 button{min-height:52px;font:400 18px/1 var(--px);border:2px solid var(--line)}
 .go2 button:first-child{background:#fff3c8;color:var(--dark);border-color:#fff3c8}
-#rest{display:flex;justify-content:center;gap:22px;margin-top:18px}
-#rest .card{--w:112px;margin:0}
 .flag{display:block;min-height:44px;margin-top:4px;font:400 15px/1.4 var(--px);color:var(--dim)}
 .flag[aria-pressed=true]{color:var(--hot)}
 
@@ -104,19 +95,16 @@ summary::before{content:'＋';color:var(--hot)}
 #bar{position:sticky;bottom:0;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:10px max(16px,calc((100vw - 980px)/2));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:var(--low);border-top:2px solid var(--line);font-size:14px;line-height:1.4}
 #bar button{flex:none;min-height:46px;padding:0 18px;background:var(--hot);color:var(--dark);font:400 17px/1 var(--px)}
 textarea{position:fixed;inset:16px 16px 90px;z-index:9;padding:12px;font:16px/1.5 var(--sans);color:var(--ink);background:#0d0c11;border:2px solid var(--hot)}
-@media(hover:hover){#opts button:hover,.go2 button:hover{border-color:#fff3c8}.three button:not(.go):hover{transform:translateY(-8px)}}
+@media(hover:hover){#opts button:hover,.go2 button:hover{border-color:#fff3c8}}
 @media(min-width:900px){
  #game{min-height:min(100svh,740px)}
  .play{max-width:none}
  #ask1{max-width:540px;margin-inline:auto}
- #deal{max-width:620px;margin-inline:auto}
  #res{grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center;max-width:860px;margin-inline:auto}
  #big{--w:300px}
  .by,#that,#out,#in,#mean{text-align:left}
- #rest{justify-content:flex-start}
 }
 @media(prefers-reduced-motion:no-preference){.in{animation:in .3s steps(5)}@keyframes in{from{opacity:0;transform:translateY(10px)}}.pop{animation:pop .34s ease-out}@keyframes pop{from{transform:rotateY(90deg)}}}
-@media(prefers-reduced-motion:reduce){.three button{transition:none}}
 </style>
 </head>
 <body>
@@ -129,18 +117,16 @@ textarea{position:fixed;inset:16px 16px 90px;z-index:9;padding:12px;font:16px/1.
       <div id="opts"></div>
       <div class="nav"><button type="button" id="back" hidden>← 上一題</button><button type="button" id="skip">都不想選，換一題</button></div>
     </div>
-    <div id="deal" hidden><p>想著那件事，</p><p>抽一張。</p><div class="three" id="three"></div></div>
     <div id="res" hidden>
       <div id="big"></div>
       <div id="tell">
         <p class="by" id="by"></p>
-        <p id="that">你剛剛想的那件事，</p>
+        <p id="that">你在想的那件事，</p>
         <p id="out"></p>
         <p id="in">心裡那句是</p>
         <h2 id="mean"></h2>
         <div id="say" aria-live="polite"></div>
-        <div class="go2"><button type="button" id="again">再算一次</button><button type="button" id="other">另外兩張是什麼</button></div>
-        <div id="rest" hidden></div>
+        <div class="go2"><button type="button" id="again">再算一次</button></div>
         <button type="button" class="flag" id="flag" aria-pressed="false">這段不像我</button>
       </div>
     </div>
@@ -148,18 +134,19 @@ textarea{position:fixed;inset:16px 16px 90px;z-index:9;padding:12px;font:16px/1.
 </section>
 
 <section class="band" id="why">
-  <h2>解題重寫了</h2>
+  <h2>這次改的</h2>
+  <p>第五題換掉了，改問你睡不著都在想什麼。抽牌也拿掉了，答完直接給你一張。</p>
+  <h3>解題怎麼寫的</h3>
   <p>以前的解題不中，是因為這四件事：</p>
   <ol><li>只寫你做了什麼，沒有寫你心裡在想什麼。</li><li>把你剛剛選的答案唸回來。</li><li>一段講五件事，中了一句馬上跑掉。</li><li>牌只講封面長怎樣，講完也沒有人替你說話。</li></ol>
-  <p>塔羅老師會先請你想一件事，問一句現在怎樣了，後面講的都是那件事，不會把你剛剛選的唸一遍。星座老師點破一個念頭，馬上講你為什麼會這樣，那個為什麼是在幫你講話。</p>
-  <p>所以第五題改成固定的：想一件最近一直在想的事，選它現在怎樣了。前四題猜今天的心情，第五題知道那件事卡在哪，兩個一起挑一份解題。整份都在講那件事：你嘴巴上怎麼講，心裡在想什麼，在怕什麼，最後站到你這邊。你選的答案不會寫出來。</p>
+  <p>所以整份都在講你在想的那一件事：嘴巴上怎麼講，心裡在想什麼，在怕什麼，最後站到你這邊。前四題猜今天的心情，第五題知道是哪一種事，兩個一起挑一份解題。你選的答案不會寫出來。</p>
   <h3>同一個人玩，以前跟現在</h3>
   <div id="vs"></div>
 </section>
 
 <section class="band" id="all">
   <h2>全部的解題</h2>
-  <p>先想好最近一直在想的一件事，再一份一份看。覺得不中、尷尬的，點「換掉」，標完按最下面的「複製我標的」貼給我。</p>
+  <p>覺得不中、尷尬的，點「換掉」，標完按最下面的「複製我標的」貼給我。</p>
   <div id="ls"></div>
   <details><summary>牌，__NC__ 張</summary><ul class="list" id="la"></ul></details>
   <details><summary>題目跟選項，第五題固定，前四題從 __NQ__ 題裡抽</summary><ul class="list" id="lq"></ul></details>
@@ -196,42 +183,40 @@ const lit = () => [...A.map(([q, o]) => M[E.top(q, o)].c), ...(kind ? ['#fff3c8'
 const face = c => `<div class="card"><small>${esc(c.y)}</small><img src="c/${c.i}.jpg" alt="${esc(c.a)}《${esc(c.b)}》封面"><b>${esc(c.b)}</b></div>`;
 
 /* ── 玩 ── */
-let A = [], trail = [], cur = 0, kind = '', R = null, hand = [], got = null, busy = false;
-const show = id => { for (const k of ['ask1', 'deal', 'res']) $(k).hidden = k !== id; $('one').hidden = id !== 'ask1'; const el = $(id); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
+let A = [], trail = [], cur = 0, kind = '', R = null, got = null, busy = false;
+const show = id => { for (const k of ['ask1', 'res']) $(k).hidden = k !== id; $('one').hidden = id !== 'ask1'; const el = $(id); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 function ask() { const five = A.length === 4, q = five ? D.last : D.q[cur], tap = (t, i) => `<button type="button" data-o="${i}">${esc(five ? t[1] : t)}</button>`; busy = false; $('skip').hidden = five; $('step').textContent = `${A.length + 1} / 5`; $('back').hidden = !A.length; $('q').textContent = q.q; $('opts').innerHTML = (five ? x => x : shuf)(q.o.map(tap)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
 function start() { A = []; trail = []; kind = ''; R = got = null; cur = E.next(A, asked); ask(); }
-function deal() {
-  R = E.read(A, kind, recent); recent = [...recent, R.id].slice(-16); store.set('mt-say5', recent); const all = D.cards.filter(c => c.m === R.k), fresh = shuf(all.filter(c => !usedC.includes(c.i))), old = shuf(all.filter(c => usedC.includes(c.i))); hand = [...fresh, ...old].slice(0, 3); hand = shuf(hand);
-  $('step').textContent = ''; $('three').innerHTML = hand.map((_, i) => `<button type="button" data-n="${i}" aria-label="第 ${i + 1} 張牌"><canvas class="back" width="72" height="100"></canvas></button>`).join(''); for (const c of $('three').querySelectorAll('canvas')) back(c, lit()); busy = false; show('deal');
+function give() {      // 答完直接給一張：那種心情的唱片裡挑一張最近沒出現過的
+  R = E.read(A, kind, recent); recent = [...recent, R.id].slice(-16); store.set('mt-say5', recent); const all = D.cards.filter(c => c.m === R.k), fresh = all.filter(c => !usedC.includes(c.i));
+  $('step').textContent = ''; busy = false; read(shuf(fresh.length ? fresh : all)[0]);
 }
 const line = t => `「${t}」`, para = L => L.map(t => `<p>${esc(t)}</p>`).join('');
 function read(c) {
   got = c; usedC = [...usedC.filter(i => i !== c.i), c.i].slice(-Math.floor(D.cards.length * .6)); store.set('mt-used4', usedC);
   $('big').innerHTML = face(c); $('by').textContent = `${c.a}《${c.b}》`; $('out').textContent = `嘴巴上說${line(R.out)}`; $('mean').textContent = line(R.say); $('mean').style.setProperty('--n', Math.max(...line(R.say).split(/(?<=[，。？])(?!」)/).map(x => x.length)));
-  $('say').innerHTML = para([...R.p, E.tell(c, R.t)]); $('rest').hidden = true; $('other').hidden = hand.length < 2; flagOf(); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
+  $('say').innerHTML = para([...R.p, E.tell(c, R.t)]); flagOf(); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
 }
-$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); if (A.length === 4) kind = D.last.o[+b.dataset.o][0]; else { A.push([cur, +b.dataset.o]); trail.push(cur); asked = [...asked.filter(i => i !== cur), cur].slice(-24); store.set('mt-asked3', asked); } back($('one').firstElementChild, lit()); setTimeout(() => { if (kind) return deal(); if (A.length < 4) cur = E.next(A, asked); ask(); }, 420); });
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); if (A.length === 4) kind = D.last.o[+b.dataset.o][0]; else { A.push([cur, +b.dataset.o]); trail.push(cur); asked = [...asked.filter(i => i !== cur), cur].slice(-24); store.set('mt-asked3', asked); } back($('one').firstElementChild, lit()); setTimeout(() => { if (kind) return give(); if (A.length < 4) cur = E.next(A, asked); ask(); }, 420); });
 $('skip').onclick = () => { if (busy) return; asked = [...asked.filter(i => i !== cur), cur].slice(-24); cur = E.next(A, asked, cur); ask(); };
 $('back').onclick = () => { if (busy || !A.length) return; A.pop(); cur = trail.pop(); ask(); };
-$('three').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; for (const x of $('three').children) x.classList.add(x === b ? 'go' : 'no'); setTimeout(() => { busy = false; read(hand[+b.dataset.n]); }, 340); });
 $('again').onclick = start;
-$('other').onclick = () => { $('rest').innerHTML = hand.filter(c => c !== got).map(c => face(c)).join(''); $('rest').hidden = false; $('other').hidden = true; };
 
 /* ── 標記：存在這支手機裡，按複製貼回對話 ── */
 let S = store.get('mt-marks5', {});
 const LAST = Object.fromEntries(D.last.o), NAME = { flame: '有衝勁的', restless: '煩的', still: '平靜的', lowtide: '沒力氣的', seeker: '想找新東西的', anchor: '想安穩的', hermit: '想一個人的', crowd: '想找人的', keeper: '什麼都要顧好的', drift: '放空的', balance: '還好的' };
-const QS = [{ id: 'last', q: D.last.q, o: D.last.o.map(x => x[1]) }, ...D.q], SAY = Object.entries(D.read).map(([k, L]) => [k, L.map((x, i) => ({ id: k + i, ...x }))]);
+const QS = [{ id: 'last2', q: D.last.q, o: D.last.o.map(x => x[1]) }, ...D.q], SAY = Object.entries(D.read).map(([k, L]) => [k, L.map((x, i) => ({ id: k + i, ...x }))]);
 const name = { ...Object.fromEntries(D.cards.map(c => ['c' + c.i, `牌：《${c.b}》${c.s}${c.n}（好事：${c.g}）`])), ...Object.fromEntries(SAY.flatMap(([, L]) => L.map(x => ['s' + x.id, `解題：「${x.say}」${x.p.join('')}`]))), ...Object.fromEntries(QS.flatMap(q => [['q' + q.id, `整題：${q.q}`], ...q.o.map((o, i) => ['o' + q.id + i, `選項：${o}（${q.q}）`])])) };
 const btn = (id, t, keep) => `<button type="button" class="flag" data-id="${id}" data-t="${esc(t)}"${keep ? ' data-keep' : ''} aria-pressed="${!!S[id]}">${S[id] && !keep ? '要換' : esc(t)}</button>`;
 const ask4 = q => `<li class="t"><div class="q2"><h3>${esc(q.q)}</h3>${btn('q' + q.id, '整題換掉')}</div><div class="chips">${q.o.map((o, i) => btn('o' + q.id + i, o, 1)).join('')}</div></li>`;
 const unit = x => `<li class="t"><p class="lip">選「${esc(LAST[x.t])}」的人，嘴巴上說${esc(line(x.out))}，心裡那句是</p><h3>${esc(line(x.say))}</h3>${para(x.p)}${btn('s' + x.id, '換掉')}</li>`;
-const pair = ({ was, card, id }) => { const c = D.cards.find(x => x.i === card), k = id.replace(/\d+$/, ''), x = D.read[k][+id.slice(k.length)]; return `<div class="vs"><div class="was"><small>以前　${esc(c.a)}《${esc(c.b)}》</small><b>${esc(line(was.say))}</b><p>${esc(was.text)}</p></div><div><small>現在　你剛剛想的那件事，嘴巴上說${esc(line(x.out))}，心裡那句是</small><b>${esc(line(x.say))}</b>${para([...x.p, E.tell(c, x.t)])}</div></div>`; };
+const pair = ({ was, card, id }) => { const c = D.cards.find(x => x.i === card), k = id.replace(/\d+$/, ''), x = D.read[k][+id.slice(k.length)]; return `<div class="vs"><div class="was"><small>以前　${esc(c.a)}《${esc(c.b)}》</small><b>${esc(line(was.say))}</b><p>${esc(was.text)}</p></div><div><small>現在　你在想的那件事，嘴巴上說${esc(line(x.out))}，心裡那句是</small><b>${esc(line(x.say))}</b>${para([...x.p, E.tell(c, x.t)])}</div></div>`; };
 const paint = () => { $('vs').innerHTML = D.vs.map(pair).join(''); $('ls').innerHTML = SAY.map(([k, L]) => `<details><summary>${NAME[k]}，${L.length} 段</summary><ul class="list">${L.map(unit).join('')}</ul></details>`).join(''); $('la').innerHTML = D.cards.map(c => `<li><img src="c/${c.i}.jpg" alt="" loading="lazy"><div><h3>${esc(c.a)}《${esc(c.b)}》</h3><p>${esc(c.s)}${esc(c.n)}</p><p class="lip">是好事的時候：${esc(c.g)}</p>${btn('c' + c.i, '換掉')}</div></li>`).join(''); $('lq').innerHTML = QS.map(ask4).join(''); };
 const stat = () => { const n = Object.keys(S).length; $('bar').hidden = !n; $('stat').textContent = `標了 ${n} 個`; };
 const flagOf = () => { if (!got) return; const id = 's' + R.id; $('flag').dataset.id = id; $('flag').setAttribute('aria-pressed', String(!!S[id])); $('flag').textContent = S[id] ? '標起來了' : '這段不像我'; };
 document.addEventListener('click', e => { const b = e.target.closest('.flag'); if (!b) return; const id = b.dataset.id; if (S[id]) delete S[id]; else S[id] = 1; store.set('mt-marks5', S); for (const x of document.querySelectorAll(`.list .flag[data-id="${CSS.escape(id)}"]`)) { x.setAttribute('aria-pressed', String(!!S[id])); if (!('keep' in x.dataset)) x.textContent = S[id] ? '要換' : x.dataset.t; } flagOf(); stat(); });
 $('copy').onclick = async () => { const t = ['心情選歌解題，這幾個要換：', ...Object.keys(S).map(id => '・' + (name[id] || id))].join('\n'); try { await navigator.clipboard.writeText(t); $('stat').textContent = '複製好了，貼回對話就行'; } catch (e) { const a = document.createElement('textarea'); document.body.append(a); a.value = t; a.onblur = () => a.remove(); a.focus(); a.select(); $('stat').textContent = '全選複製，貼回對話'; } };
-const boot = () => { paint(); stat(); start(); };
+const boot = () => { for (const k in S) if (!name[k]) delete S[k]; store.set('mt-marks5', S); paint(); stat(); start(); };
 if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot();
 }
 </script>
