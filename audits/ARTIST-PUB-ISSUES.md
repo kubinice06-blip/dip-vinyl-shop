@@ -1,6 +1,6 @@
 # 已上線專輯簡介問題（藝人介紹補洞層查到）
 
-自動彙整，`desc-tools/artist-issues.mjs` 產生；共 1882 條。改完 KV 後在「處理」欄註記，或整列刪除。
+自動彙整，`desc-tools/artist-issues.mjs` 產生；共 1886 條。改完 KV 後在「處理」欄註記，或整列刪除。
 
 | 批次 | 藝人 | 專輯 | 上線簡介寫法 | 問題 | 依據 |
 |---|---|---|---|---|---|
@@ -1725,6 +1725,10 @@
 | ar-d-940 | 山本邦山 & Chris Hinze | 去来 Kyorai | 領銜作幾乎都掛 CBS | 英文維基寫 Hinze 的領銜作『多數出在 CBS 與 Keytone』，Keytone 是他自己在 1970 年代中期創的廠牌；『幾乎都』說法過頭，建議改『多數在 CBS 與自家 Keytone』 | https://en.wikipedia.org/wiki/Chris_Hinze |
 | ar-d-940 | 峰純子 with Roland Hanna Trio | Pre Morning | 1970 年賴比瑞亞總統為表彰他替該國教育募款而授予榮譽爵位 | Blue Note 官方介紹寫 1970 年、為利比里亞兒童辦系列義演；另有來源寫 1978 年榮譽爵位，年份有分歧，且『替該國教育募款』與『為兒童義演』措辭不同，建議不寫死年份、改『為賴比瑞亞兒童辦的系列義演』 | https://www.bluenote.com/artist/roland-hanna/ |
 | ar-d-940 | 村上“ポンタ”秀一 | Introducing "Ponta" Murakami | 唱片上開始印出側錄樂手的名字，是他們去找製作人抗議之後的事 | 日文維基只寫『曾要求製作方在唱片上標示演奏者名字』的逸話，沒有『之後唱片才開始印名字』的因果；現代ビジネス（gendai.media）的伝説報導則完全未提此事，建議改寫為『他曾向製作方要求印出演奏者名字』 | https://ja.wikipedia.org/wiki/%E6%9D%91%E4%B8%8A%E7%A7%80%E4%B8%80 |
+| ar-d-966 | Astor Piazzolla | Adiós Nonino | 1959 年 10 月在紐約得知父親死訊後，不到一小時寫成 | 維基 Adiós Nonino 條目（僅見搜尋摘要，未開頁）與 Piazzolla 條目都說他是在波多黎各巡演時得知死訊；前者說幾天後在紐約寫成，後者說得知後不到一小時寫成，建議本機核對地點與『不到一小時』 | https://en.wikipedia.org/wiki/Adi%C3%B3s_Nonino |
+| ar-d-966 | Charles Wuorinen | Wuorinen: Scherzo / First String Quartet / Viola Variations / Second Piano Quintet | 32 歲就拿下 1970 年普立茲音樂獎 | 各來源年齡寫 31 或 32 歲不一（Violin Channel 31，AP 轉載 31 或 32）；以生日 1938-06-09 推算授獎時約 31 歲，建議改成『1970 年拿下普立茲音樂獎』 | https://theviolinchannel.com/sad-news-american-composer-charles-wuorinen-died-passed-away-obituary-81 |
+| ar-d-967 | Manos Hadjidakis | Gioconda's Smile | 他1960年曾以〈Never on Sunday〉獲奧斯卡最佳原創歌曲，卻拒領獎座 | 頒獎典禮在 1961 年 4 月（獎勵 1960 年影片）。「拒領」一說只見維基；To Vima 2025 年專文寫他缺席典禮、獎座後來寄到，Chania Film Festival 頁面（搜尋摘要）又寫獎座未送達，三處不一致。建議改成「沒有出席頒獎典禮」較穩。 | https://www.tovima.com/culture/manos-hadjidakis-the-dreamer-who-changed-greek-music |
+| ar-d-967 | Manos Hadjidakis | Gioconda's Smile | 1965年在紐約錄下的管絃樂歌曲集，Quincy Jones任製作 | 專輯條目與簡介一致，但維基 Manos Hatzidakis 條目說 Quincy Jones 製作的是後來的美版重發，To Vima 則寫曲子在洛杉磯完成；來源不一致，低度提示，暫不必改。 | https://en.wikipedia.org/wiki/Gioconda's_Smile |
 | ar-u-001 | Beyond | 再見理想 | 當時陣容還有第五名成員陳時安 | 中文維基 Beyond 條目寫陳時安是較早加入的成員，而 1986 年『劉志遠加入成為第五名隊員』；再見理想時期（1986 年 3 月）的第五名成員可能是劉志遠而非陳時安，建議核對該專輯的陣容再決定是否改。（未達兩源，僅供店主查核） | https://zh.wikipedia.org/wiki/Beyond |
 | ar-u-001 | 周杰倫 | 八度空間 | 中國大陸版把〈分裂〉改名為〈離開〉 | 用語：依房規稱中國一律寫「中國」，不寫「中國大陸」；建議改成「中國版」。（本層未查〈分裂〉改名一事本身） | https://zh.wikipedia.org/wiki/%E5%85%AB%E5%BA%A6%E7%A9%BA%E9%96%93 |
 | ar-u-001 | 周杰倫 | Jay | 2000年11月由台灣博德曼發行 | 待核：中文維基寫首張專輯由阿爾發音樂發行，文化部（bamid）金曲名單亦把《范特西》發行公司列為阿爾發音樂事業有限公司；「博德曼」可能是發行商而非廠牌，建議店主核對後決定是否改成「阿爾發音樂發行」。 | https://www.bamid.gov.tw/News_Content.aspx?n=3539&s=124208 |

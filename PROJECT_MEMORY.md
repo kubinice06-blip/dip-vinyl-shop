@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 117 位舊寫法重寫上線（ar-d-966～968），作曲家介紹全部完成
+
+柯普蘭、巴爾托克、德布西、巴哈、蕭士塔高維契、許常惠、賴德和等，改成跟音樂家介紹同一種寫法。加上先前新寫的 309 位（ar-d-958～965），古典擴充這條線收尾。艾瑪·馬勒、許常惠、呂克·費拉里在 `ar-u-019／026／015` 另有一份稿、會蓋掉 `ar-d`，已同步。
+
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-966／967／968-out-*.json`、`ar-u-015／019／026-out-1.json`、`facts`、`research`、`progress.json`、`data/artist-intros/*`、`batch-progress/classical-canon-20261226/`。
+- 驗證：`qa-artist.mjs out` 三批 0 處；逐位對過補洞稿；重建分片後 117 位新稿都在分片裡。
+
 ### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-965 上線（33 位），缺介紹的 309 位全部補齊
 
 佛斯特、莫利、史提爾、吉松隆、小杉武久、鍾耀光、桑桐、奇拉爾、瓦爾德退費爾、巴達捷芙絲卡等。接下來重寫 `composer-restyle.txt` 的舊寫法。
