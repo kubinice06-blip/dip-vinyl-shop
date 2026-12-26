@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 3 批（鋼琴名曲 43 張）上架
+
+接第 2 批，同一個工作階段。韓德爾鍵盤組曲、巴哈法國組曲與創意曲、莫札特兩架鋼琴、徹爾尼與布格彌勒練習曲、胡麥爾、菲爾德夜曲、舒曼《少年曲集》、李斯特協奏曲、聖桑、佛瑞、薩提〈吉諾佩第〉、史考特·喬普林、《黃河》協奏曲、〈少女的祈禱〉等。
+
+- 稀有度：史詩 1、獨特 11、稀有 13、普通 18；經典 3／4／5＝16／18／9；頂點 0。封面逐張目視。
+- 簡介兩支寫作＋主線審稿，改 5 處（見 `rulings.md`）。新增作曲家鄧雨賢（〈望春風〉，郎朗《Dragon Songs》）。
+- 同時定好第 4、8–12 批的身分、換碟與改名；第 4 批研究完成、第 5 批研究進行中。
+- 容器中途重啟一次，四支代理接續跑完，沒有掉資料。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b03.json`、`seed_cards.json`、`data/composers.*`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 43 筆與 KV 94 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜第 1、2 批演出者介紹 41 位上線（ar-d-945）＋藝人介紹的作曲家譯名統一
 
 接第 2 批。古典名曲名家補齊第 1、2 批 85 張裡，還沒有介紹的演出者 41 位全部補上（指揮、豎琴、雙簧管、魯特琴、假聲男高音、古樂團、合掛名卡）。

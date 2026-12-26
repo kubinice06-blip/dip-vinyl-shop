@@ -413,15 +413,20 @@
   "artist": "Alexis Weissenberg",
   "album": "Schumann: Album for the Young / Kinderszenen",
   "year": {
-   "value": null,
-   "recorded": "",
-   "src": "https://musicwebinternational.com/2026/11/alexis-weissenberg-piano-the-complete-warner-classics-edition/"
+   "value": 1974,
+   "recorded": null,
+   "src": "https://musicbrainz.org/release-group/0f5a94a2-0624-4b03-adba-0ac91a17d2fb"
   },
   "facts": [
    {
     "text": "Alexis Weissenberg 彈舒曼《少年曲集》與《兒時情景》，屬於他的 EMI 錄音遺產，現由 Warner Classics 發行。",
     "src": "https://musicwebinternational.com/2026/11/alexis-weissenberg-piano-the-complete-warner-classics-edition/",
     "block": "what"
+   },
+   {
+    "text": "《少年曲集》1974 年由法國 EMI 出成黑膠，原版盤名是《Album à la jeunesse: Weissenberg joue pour ses enfants》（Weissenberg 彈給自己的孩子聽）。",
+    "src": "https://musicbrainz.org/release-group/0f5a94a2-0624-4b03-adba-0ac91a17d2fb",
+    "block": "story"
    },
    {
     "text": "《少年曲集》是舒曼 1848 年為自己的三個女兒寫的，初學的孩子也彈得來。",
@@ -465,7 +470,7 @@
    "story": "thin",
    "sound": "thin"
   },
-  "notes": "⚠錄音年份與首次發行年未查到（Apple ℗2021 是再版），不要寫年代。試過 MusicWeb 全集評、en/fr 維基、MusicBrainz 查詢（0 筆）、Warner 頁（無日期）、src.py q、Arkiv。停演年份依 en 維基。"
+  "notes": "（主線補查：MusicBrainz 有 1974 年原版 LP，只收《少年曲集》44 軌；《兒時情景》是後來再版才配在一起，錄音年查不到，不寫年代。）⚠錄音年份與首次發行年未查到（Apple ℗2021 是再版），不要寫年代。試過 MusicWeb 全集評、en/fr 維基、Warner 頁（無日期）、src.py q、Arkiv。停演年份依 en 維基。"
  },
  {
   "i": 104,

@@ -1,0 +1,651 @@
+[
+ {
+  "i": 160,
+  "artist": "Lynn Harrell & Vladimir Ashkenazy",
+  "album": "Rachmaninoff: Cello Sonata",
+  "year": {
+   "value": 1986,
+   "recorded": "1984-09",
+   "src": "https://musicbrainz.org/release/79925f36-8a4a-4fa6-938b-72a44fb881f1"
+  },
+  "facts": [
+   {
+    "text": "大提琴 Lynn Harrell 與鋼琴 Vladimir Ashkenazy 合作，1984 年 9 月 1 至 5 日在倫敦 St Barnabas 教堂錄音，1986 年由 Decca 發行",
+    "src": "https://musicbrainz.org/release/79925f36-8a4a-4fa6-938b-72a44fb881f1",
+    "block": "what"
+   },
+   {
+    "text": "錄音製作人是 Paul Myers",
+    "src": "https://musicbrainz.org/release/79925f36-8a4a-4fa6-938b-72a44fb881f1",
+    "block": "story"
+   },
+   {
+    "text": "Harrell 1964 到 1971 年是 Cleveland Orchestra 的大提琴首席，之後走獨奏路線",
+    "src": "https://en.wikipedia.org/wiki/Lynn_Harrell",
+    "block": "story"
+   },
+   {
+    "text": "Harrell 與 Ashkenazy 是固定的室內樂搭檔：兩人加上 Itzhak Perlman 錄的鋼琴三重奏（柴可夫斯基、貝多芬全集）拿過葛萊美",
+    "src": "https://en.wikipedia.org/wiki/Lynn_Harrell",
+    "block": "story",
+    "src2": "https://stringsmagazine.com/how-chamber-music-supergroups-come-together-and-sometimes-come-apart/"
+   },
+   {
+    "text": "除了奏鳴曲，還收了拉赫瑪尼諾夫幾首給大提琴與鋼琴的小曲與〈Vocalise〉（無歌詞的歌，改給大提琴拉）",
+    "src": "https://music.apple.com/tw/album/rachmaninov-cello-sonata-romance-vocalise-etc/1452341775",
+    "block": "what"
+   },
+   {
+    "text": "樂評拿 Gautier Capuçon／王羽佳的新錄音對照時認為，在柔和段落 Capuçon 的聲音偏細，Harrell 同樣的樂句比較厚實",
+    "src": "https://theclassicreview.com/album-reviews/review-yuja-wang-gautier-capucon-andreas-ottensamer-works-by-rachmaninoff-brahms/",
+    "block": "sound"
+   },
+   {
+    "text": "同一篇樂評認為王羽佳的鋼琴少了 Ashkenazy 那種有表情的存在感（指慢板樂章的鋼琴段落）",
+    "src": "https://theclassicreview.com/album-reviews/review-yuja-wang-gautier-capucon-andreas-ottensamer-works-by-rachmaninoff-brahms/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "The Classic Review 把它與 Rostropovich／Dedyukhin 並列為這首奏鳴曲常見的代表版本（僅一句帶過，不是首選評語）",
+    "src": "https://theclassicreview.com/album-reviews/review-yuja-wang-gautier-capucon-andreas-ottensamer-works-by-rachmaninoff-brahms/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "年份以錄音 1984、發行 1986 為準（MusicBrainz 唱片頁與 Apple ℗1986 相符）。聽感只有 classicreview 一個來源（在別人唱片的樂評裡順帶比較）。試過：src.py q「Harrell Ashkenazy Rachmaninov」及十四站全文 grep（只找到上述一篇提到本版）；Wikipedia Lynn Harrell 條目沒提拉赫瑪尼諾夫。沒查到得獎。"
+ },
+ {
+  "i": 161,
+  "artist": "Shlomo Mintz",
+  "album": "Prokofiev: Violin Sonatas nos. 1 & 2",
+  "year": {
+   "value": 1988,
+   "recorded": "",
+   "src": "https://musicbrainz.org/release/ebd49caf-a8da-4664-9213-a11b065b0771"
+  },
+  "facts": [
+   {
+    "text": "小提琴 Shlomo Mintz 與鋼琴 Yefim Bronfman 的普羅科菲夫兩首小提琴奏鳴曲，DG 原版 1988 年發行（目錄號只供核對：423 575-2）",
+    "src": "https://musicbrainz.org/release/ebd49caf-a8da-4664-9213-a11b065b0771",
+    "block": "what"
+   },
+   {
+    "text": "Apple 上標的 ℗2019 是數位版彙編年，不是錄音年；這個版本的 8 軌就是兩首奏鳴曲，沒有另外加收別的錄音",
+    "src": "https://music.apple.com/tw/album/prokofiev-sonata-for-violin-and-piano-no-1-in-f-minor/1457278269",
+    "block": "what"
+   },
+   {
+    "text": "Mintz 與 Bronfman 那幾年在 DG 還一起錄了法朗克、德布西、拉威爾和佛瑞的小提琴奏鳴曲",
+    "src": "https://musicbrainz.org/release/6d674886-4f19-4df8-950c-e7482f4b21be",
+    "block": "story",
+    "src2": "https://musicbrainz.org/release/1ddb9018-e475-475c-a87e-25c93975c6bf"
+   },
+   {
+    "text": "和 Ibragimova／Osborne 版比，Mintz／Bronfman 每個樂章都走得比較慢，有些差很多，但聽起來不會覺得拖",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm",
+    "block": "sound"
+   },
+   {
+    "text": "偏重抒情、歌唱的一面，同時沒有放掉戲劇性的段落",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm",
+    "block": "sound"
+   },
+   {
+    "text": "錄音把樂器拉得比較近（和 Ibragimova 版較自然的距離感相比）",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm",
+    "block": "sound"
+   },
+   {
+    "text": "另一位樂評認為這版不是每次都有很炫的效果，但很快就進到音樂不安的核心，而且一直守住",
+    "src": "https://www.classical-music.com/reviews/chamber/prokofiev-90",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "MusicWeb 樂評 Leslie Wright 說在 Ibragimova 版出現前，這是他最喜歡的版本",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm"
+   },
+   {
+    "text": "BBC Music Magazine 樂評拿它當比較基準並給予肯定",
+    "src": "https://www.classical-music.com/reviews/chamber/prokofiev-90"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "⚠ Apple ℗2019 是數位彙編年；原版 1988（MusicBrainz，DG 423 575-2）。錄音年月沒查到（MusicBrainz 無 recording 日期、Wikipedia 只列唱片名；WebSearch 搜過一次只確認 DG 目錄號，未見年月，勿寫 1987）。⚠ Apple 曲目上沒有其他加收錄音（派工單提示的「加了哪些別的錄音」：查 iTunes lookup 只有兩首奏鳴曲 8 軌）。另有一篇 Gramophone 對本版評價偏負面，但頁面打不開，未收。"
+ },
+ {
+  "i": 162,
+  "artist": "Alina Ibragimova",
+  "album": "Prokofiev: Violin Sonatas",
+  "year": {
+   "value": 2014,
+   "recorded": "2013-07",
+   "src": "https://musicbrainz.org/release/54e397f0-cb1d-4a2b-863d-b4221d311f84"
+  },
+  "facts": [
+   {
+    "text": "小提琴 Alina Ibragimova 與鋼琴 Steven Osborne，2013 年 7 月 11 至 13 日在倫敦 Henry Wood Hall 錄音，2014 年 Hyperion 發行",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm",
+    "block": "what",
+    "src2": "https://musicbrainz.org/release/54e397f0-cb1d-4a2b-863d-b4221d311f84"
+   },
+   {
+    "text": "兩首奏鳴曲之外，中間放了《五首旋律》（原是無歌詞的歌曲，改給小提琴與鋼琴）",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm",
+    "block": "what"
+   },
+   {
+    "text": "第一號奏鳴曲寫寫停停很多年；普羅科菲夫告訴首演者 Oistrakh，第一和最後樂章裡快速的音階要像「墳場裡的風」",
+    "src": "https://www.audaud.com/prokofiev-violin-sonata-no-1-in-f-violin-sonata-no-2-in-d-five-melodies-alina-ibragimova-v-steven-osborne-p-hyperion/",
+    "block": "story",
+    "src2": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm"
+   },
+   {
+    "text": "弱音非常輕，力度範圍很大：從近乎耳語到鋼琴重重敲擊和弦",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm",
+    "block": "sound"
+   },
+   {
+    "text": "拉得細而清楚，第一號像一張精細的蜘蛛網，連比較大膽的段落也帶著一點非人間的飄忽感",
+    "src": "https://positive-feedback.com/reviews/music-reviews/notes-of-an-amateur-ibragimovas-prokofiev-lera-auerbach-and-friends/",
+    "block": "sound"
+   },
+   {
+    "text": "琴音圓滑、柔和，但不算厚實；和 Sitkovetsky 那種寬大的聲音比起來含蓄、慢慢才顯露",
+    "src": "https://www.audaud.com/prokofiev-violin-sonata-no-1-in-f-violin-sonata-no-2-in-d-five-melodies-alina-ibragimova-v-steven-osborne-p-hyperion/",
+    "block": "sound",
+    "src2": "https://positive-feedback.com/reviews/music-reviews/notes-of-an-amateur-ibragimovas-prokofiev-lera-auerbach-and-friends/"
+   },
+   {
+    "text": "鋼琴分量很重，尤其第一號常常是鋼琴在主導",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm",
+    "block": "sound",
+    "src2": "https://positive-feedback.com/reviews/music-reviews/notes-of-an-amateur-ibragimovas-prokofiev-lera-auerbach-and-friends/"
+   },
+   {
+    "text": "每個樂章都比 Mintz／Bronfman 版快",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "MusicWeb International「Recording of the Month」，樂評 Leslie Wright 說目前是他這兩首的首選",
+    "src": "https://musicweb-international.com/classrev/2014/Aug14/Prokofiev_violin_CDA67514.htm"
+   },
+   {
+    "text": "Audiophile Audition 四星推薦",
+    "src": "https://www.audaud.com/prokofiev-violin-sonata-no-1-in-f-violin-sonata-no-2-in-d-five-melodies-alina-ibragimova-v-steven-osborne-p-hyperion/"
+   },
+   {
+    "text": "反面意見：Positive Feedback 2016 年回頭說她這套路數在普羅科菲夫上不完全行得通",
+    "src": "https://positive-feedback.com/reviews/music-reviews/notes-amateur-ibragimovas-mozart-x-2-return-eighth-blackbird-violist-paul-neubauer-max-reger-new-music-flute-piano/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "為什麼錄、什麼場合沒查到（試過 MusicWeb、Audaud、Positive Feedback；Hyperion 打不開）。"
+ },
+ {
+  "i": 163,
+  "artist": "Nicola Benedetti",
+  "album": "The Silver Violin",
+  "year": {
+   "value": 2012,
+   "recorded": "2012-06",
+   "src": "https://musicbrainz.org/release/4968c959-81b3-4804-ab99-7fe9c35ff1da"
+  },
+  "facts": [
+   {
+    "text": "蘇格蘭小提琴家 Nicola Benedetti 以電影音樂為主題的專輯，2012 年 8 月由 Decca 發行",
+    "src": "https://en.wikipedia.org/wiki/Nicola_Benedetti",
+    "block": "what",
+    "src2": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/"
+   },
+   {
+    "text": "2012 年 6 月在英國 Southampton 的 O2 Guildhall 錄音，協奏的是 Bournemouth Symphony Orchestra，指揮 Kirill Karabits",
+    "src": "https://musicbrainz.org/release/4968c959-81b3-4804-ab99-7fe9c35ff1da",
+    "block": "what",
+    "src2": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/"
+   },
+   {
+    "text": "中心曲目是 Korngold 的小提琴協奏曲（1945），曲子本身就取材自他寫的幾部電影配樂",
+    "src": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/",
+    "block": "story"
+   },
+   {
+    "text": "Heifetz 的經典錄音是她做這張的關鍵起點",
+    "src": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/",
+    "block": "story"
+   },
+   {
+    "text": "除了樂團曲目，也有和手風琴、弦樂、鋼琴的小編制：探戈〈Por una Cabeza〉、蕭士塔高維契的二重奏、馬勒年輕時的鋼琴四重奏樂章（電影《Shutter Island》用過）",
+    "src": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/",
+    "block": "what"
+   },
+   {
+    "text": "Howard Shore 為 2007 年電影《Eastern Promises》寫的配樂，電影原聲帶裡拉小提琴的就是 Benedetti 本人",
+    "src": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/",
+    "block": "story"
+   },
+   {
+    "text": "曲目包括《辛德勒的名單》《Ladies in Lavender》《簡愛》等電影主題",
+    "src": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/",
+    "block": "what"
+   },
+   {
+    "text": "Korngold 協奏曲裡的旋律線高高飄起、很美",
+    "src": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Specialist Classical Chart 第一名（唱片廠牌新聞稿提及）",
+    "src": "https://www.colinscolumn.com/first-period-album-from-nicola-benedetti-on-decca-classics-is-no-1-in-the-official-classical-artist-chart-specialist-classical-chart/"
+   },
+   {
+    "text": "UK Albums Chart 第 32 名",
+    "src": "https://en.wikipedia.org/wiki/Nicola_Benedetti"
+   },
+   {
+    "text": "Audiophile Audition 四星",
+    "src": "https://www.audaud.com/nicola-benedetti-the-silver-violin-williams-schindlers-list-main-theme-korngold-tanzlied-des-pierrot-from-die-tote-stadt-violin-concerto-in-d-mariettas-lied-from-die-tote-sta/"
+   },
+   {
+    "text": "Limelight（Martin Buzacott）評價保留：覺得讓這等級的小提琴家拉電影主題是大材小用",
+    "src": "https://limelight-arts.com.au/reviews/the-silver-violin-nicola-benedetti/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "Apple 版本是加收版（18 軌）：除原曲目外多了〈Gadfly〉浪漫曲未刪節版、樂團版〈Por una Cabeza〉等；加收軌何時發行沒查到。聽感只有 Audaud 一個來源（limelight 全文要付費）。"
+ },
+ {
+  "i": 164,
+  "artist": "Daniil Shafran",
+  "album": "Shostakovich / Schubert: Cello Sonatas",
+  "year": {
+   "value": 1961,
+   "recorded": "1960",
+   "src": "https://musicbrainz.org/release/939cea9c-1cd8-47d2-bbc9-f16c0c5b2603"
+  },
+  "facts": [
+   {
+    "text": "俄國大提琴家 Daniil Shafran 與鋼琴 Lydia Pecherskaya，蕭士塔高維契奏鳴曲加舒伯特《Arpeggione》，1960 年在美國錄音，RCA 1961 年出版",
+    "src": "https://www.colinscolumn.com/shafran-encore/",
+    "block": "what",
+    "src2": "https://www.audaud.com/shostakovich-cello-sonata-in-d-minor-op-40-brahms-piano-trio-no-2-in-c-major-op-87-daniel-shafran-cellolydia-pecherskaya-piano-shostakovich-gary-graffman-piano-berl-senofsky-violin/"
+   },
+   {
+    "text": "1960 年是他的美國首演年：在紐約 Carnegie Hall 演出，獨奏會正好拉這兩首奏鳴曲，也錄了這張 RCA 立體聲唱片",
+    "src": "https://www.colinscolumn.com/shafran-encore/",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Daniil_Shafran"
+   },
+   {
+    "text": "Shafran 幾乎所有錄音都在蘇聯的 Melodiya 出版，這張西方廠牌的錄音是少見的例外",
+    "src": "https://en.wikipedia.org/wiki/Daniil_Shafran",
+    "block": "story"
+   },
+   {
+    "text": "Shafran 和 Rostropovich（小他四歲）1949 年布達佩斯、1950 年布拉格兩次比賽都並列第一，是當時蘇聯最受矚目的兩位年輕大提琴家",
+    "src": "https://en.wikipedia.org/wiki/Daniil_Shafran",
+    "block": "story",
+    "src2": "https://www.colinscolumn.com/shafran-encore/"
+   },
+   {
+    "text": "他整個演奏生涯用的是一把 1730 年的 Amati 大提琴",
+    "src": "https://www.colinscolumn.com/shafran-encore/",
+    "block": "story"
+   },
+   {
+    "text": "大提琴像在唱歌：英國大提琴家 Steven Isserlis 說他第一次愛上 Shafran 就是聽這張，喜歡那種真誠與唱腔般的美",
+    "src": "https://www.colinscolumn.com/shafran-encore/",
+    "block": "sound",
+    "src2": "https://www.audaud.com/shostakovich-cello-sonata-in-d-minor-op-40-brahms-piano-trio-no-2-in-c-major-op-87-daniel-shafran-cellolydia-pecherskaya-piano-shostakovich-gary-graffman-piano-berl-senofsky-violin/"
+   },
+   {
+    "text": "詩意、抒情又熱切的拉法；第二樂章很奔放，慢板有惆悵的盼望，終樂章帶點玩心",
+    "src": "https://classicalcandor.blogspot.com/2015/05/shostakovich-sonata-in-d-minor-for.html",
+    "block": "sound"
+   },
+   {
+    "text": "大提琴明顯是主角，鋼琴是貼著走的伴奏",
+    "src": "https://classicalcandor.blogspot.com/2015/05/shostakovich-sonata-in-d-minor-for.html",
+    "block": "sound"
+   },
+   {
+    "text": "終樂章鋼琴的快速音型像不停轉動的機器，讓人想到蕭士塔高維契的第一號鋼琴協奏曲",
+    "src": "https://www.audaud.com/shostakovich-cello-sonata-in-d-minor-op-40-brahms-piano-trio-no-2-in-c-major-op-87-daniel-shafran-cellolydia-pecherskaya-piano-shostakovich-gary-graffman-piano-berl-senofsky-violin/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Steven Isserlis 說這張是他愛上 Shafran 的起點（個人回憶，非樂評榜單）",
+    "src": "https://www.colinscolumn.com/shafran-encore/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Rostropovich 關係兩來源：Wikipedia 與 Colin's Column（後者引繼女說法：Shafran 每年發生日電報、對方從未回應——單一家屬說法，未列 facts）。錄音年 1960 依 Isserlis 與 Colin's Column 年表，Audaud 寫 1961 是 RCA 出版年。曲目頁 Apple 拼作 Daniel Shafran。"
+ },
+ {
+  "i": 165,
+  "artist": "Gil Shaham",
+  "album": "Barber / Korngold: Violin Concertos",
+  "year": {
+   "value": 1994,
+   "recorded": "1993-06",
+   "src": "https://musicbrainz.org/release/49198e03-0834-475e-a066-d354aefe801c"
+  },
+  "facts": [
+   {
+    "text": "小提琴 Gil Shaham、André Previn 指揮倫敦交響樂團，兩首協奏曲 1993 年 6 月在倫敦 Henry Wood Hall 錄音，DG 1994 年發行",
+    "src": "https://musicbrainz.org/release/49198e03-0834-475e-a066-d354aefe801c",
+    "block": "what"
+   },
+   {
+    "text": "後半的 Korngold《無事生非》組曲是 1993 年 12 月另外錄的，編制只有小提琴和鋼琴，彈鋼琴的就是指揮 Previn",
+    "src": "https://musicbrainz.org/release/49198e03-0834-475e-a066-d354aefe801c",
+    "block": "what",
+    "src2": "https://music.apple.com/tw/album/barber-violin-concerto-korngold-violin-concerto-much/1452181932"
+   },
+   {
+    "text": "這張把 Barber 和 Korngold 兩首 20 世紀旋律性很強的小提琴協奏曲配在一起；Korngold 那首用了他為好萊塢電影寫的旋律",
+    "src": "https://www.pizzicato.lu/wiener-konzerthaus-gil-shaham-und-die-wiener-symphoniker-unter-oksana-lyniv/",
+    "block": "story"
+   },
+   {
+    "text": "琴聲飽滿豐潤，Korngold 協奏曲拉出好萊塢式的惆悵味",
+    "src": "https://classicalcandor.blogspot.com/2026/07/korngold-barber-violin-concertos-cd.html",
+    "block": "sound",
+    "src2": "https://arkivmusic.com/products/laureate-series-violin-korngold-lin-loeb-226684"
+   },
+   {
+    "text": "組曲裡滑音拉得很開，把那個年代的味道拉得很鮮明",
+    "src": "https://arkivmusic.com/products/laureate-series-violin-korngold-lin-loeb-226684",
+    "block": "sound"
+   },
+   {
+    "text": "組曲的進行曲樂章走得比較連貫俐落，終樂章〈假面舞會〉步子帶點俏皮",
+    "src": "https://arkivmusic.com/products/laureate-series-violin-korngold-lin-loeb-226684",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday 稱這張 DG 的 Barber／Korngold 搭配「spectacularly good」",
+    "src": "https://www.classicstoday.com/review/review-13382/"
+   },
+   {
+    "text": "Classical Candor 樂評 Ryan Ross：要只買一張就是這張；列為 Korngold 基準版本之首（另兩位 Heifetz、Perlman）",
+    "src": "https://classicalcandor.blogspot.com/2026/07/korngold-barber-violin-concertos-cd.html"
+   },
+   {
+    "text": "Audiophile Audition（John Sunier）：他心中 Korngold 參考版是 Heifetz，Shaham／Previn 是很接近的第二",
+    "src": "https://www.audaud.com/march-2005-part-2-of-3-classical/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "為什麼錄、當時 Shaham 生涯階段沒查到（試過十四站 grep、Pizzicato、Classical Candor、Arkiv、MusicBrainz）。Korngold 組曲是小提琴加鋼琴，不是樂團版，寫作層勿寫「倫敦交響樂團伴奏全張」。"
+ },
+ {
+  "i": 166,
+  "artist": "Gregor Piatigorsky",
+  "album": "Walton: Cello Concerto / Bloch: Schelomo",
+  "year": {
+   "value": 1958,
+   "recorded": "1957-01",
+   "src": "https://music.apple.com/tw/album/walton-cello-concerto-bloch-schelomo/1166107896"
+  },
+  "facts": [
+   {
+    "text": "大提琴 Gregor Piatigorsky 與 Charles Munch 指揮的波士頓交響樂團；Walton 大提琴協奏曲 1957 年 1 月 28 日在波士頓 Symphony Hall 錄音",
+    "src": "https://musicbrainz.org/release/f2c63d63-9e4e-4619-93de-52096f0b493b",
+    "block": "what",
+    "src2": "https://stringsmagazine.com/essential-historical-recordings-gregor-piatigorsky/"
+   },
+   {
+    "text": "這首協奏曲是 Piatigorsky 委託並題獻給他的，Walton 1956 年 2 到 10 月寫成",
+    "src": "https://en.wikipedia.org/wiki/Cello_Concerto_(Walton)",
+    "block": "story",
+    "src2": "https://stringsmagazine.com/essential-historical-recordings-gregor-piatigorsky/"
+   },
+   {
+    "text": "寫作時 Walton 住在義大利 Ischia 島，Piatigorsky 在各地巡演，兩人多半靠書信合作",
+    "src": "https://en.wikipedia.org/wiki/Cello_Concerto_(Walton)",
+    "block": "story"
+   },
+   {
+    "text": "首演原定 1956 年 12 月，因 Piatigorsky 生病延到 1957 年 1 月 25 日，由他和 Munch、波士頓交響樂團在波士頓演出；三天後就進錄音",
+    "src": "https://en.wikipedia.org/wiki/Cello_Concerto_(Walton)",
+    "block": "story",
+    "src2": "https://musicbrainz.org/release/f2c63d63-9e4e-4619-93de-52096f0b493b"
+   },
+   {
+    "text": "Piatigorsky 想要更炫技的結尾，Walton 寫了替代版，首演仍用安靜收尾的原版",
+    "src": "https://en.wikipedia.org/wiki/Cello_Concerto_(Walton)",
+    "block": "after"
+   },
+   {
+    "text": "另一首是 Bloch 的《Schelomo》（副題是希伯來狂想曲，大提琴與樂團），同樣由 Munch 與波士頓交響樂團協奏",
+    "src": "https://stringsmagazine.com/essential-historical-recordings-gregor-piatigorsky/",
+    "block": "what",
+    "src2": "https://classical-scene.com/2018/09/15/lesser-80/"
+   },
+   {
+    "text": "Walton 這首裡，大提琴的弓壓用得剛好，高處的獨奏線條像浮在空中，抖音又緊又快",
+    "src": "https://www.classicstoday.com/review/review-6652/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "BBC Radio 3 2015 年評為 Walton 這首的「essential reference」之一（Piatigorsky 與 Fournier）",
+    "src": "https://en.wikipedia.org/wiki/Cello_Concerto_(Walton)"
+   },
+   {
+    "text": "大提琴家 Laurence Lesser（Piatigorsky 學生）說 Schelomo 最偉大的演出也許就是這個波士頓版",
+    "src": "https://classical-scene.com/2018/09/15/lesser-80/"
+   },
+   {
+    "text": "反面意見：MusicWeb 樂評認為這版 Walton 拉得吃力、粗糙，雖然 Walton 本人似乎認可",
+    "src": "https://musicwebinternational.com/2025/11/walton-symphony-1-cello-concerto-chandos/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "Walton 的聽感兩派相反（Strings 說音色迷人、MusicWeb 兩篇說吃力粗糙），「好不好聽」不寫；只留 ClassicsToday 的技法描述。Schelomo 錄音日期沒查到（MusicBrainz 查 release、catno LM/LSC-2109 均無）；注意 Piatigorsky 另有與 Wallenstein／洛杉磯愛樂的 Schelomo，勿混。首發 1958 依 Apple ℗1958。"
+ },
+ {
+  "i": 167,
+  "artist": "Li-Wei Qin 秦立巍",
+  "album": "Elgar / Walton: Cello Concertos",
+  "year": {
+   "value": 2014,
+   "recorded": "",
+   "src": "https://musicbrainz.org/release/4be53ff8-037e-4807-8eca-439e48c60477"
+  },
+  "facts": [
+   {
+    "text": "大提琴秦立巍與指揮張藝、倫敦愛樂管弦樂團合作 Walton 與 Elgar 兩首大提琴協奏曲，2014 年由澳洲 ABC Classics 出版",
+    "src": "https://musicbrainz.org/release/4be53ff8-037e-4807-8eca-439e48c60477",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Li-Wei_Qin"
+   },
+   {
+    "text": "兩首協奏曲之間放了 Britten 歌劇《Peter Grimes》的《四首海之間奏曲》，那是純管弦樂，沒有大提琴獨奏",
+    "src": "https://musicbrainz.org/release/4be53ff8-037e-4807-8eca-439e48c60477",
+    "block": "what",
+    "src2": "https://music.apple.com/tw/album/elgar-walton-cello-concertos-britten-four-sea-interludes/1583129569"
+   },
+   {
+    "text": "這是他第二次出版 Elgar 大提琴協奏曲；第一次是 2005 年與 Adelaide Symphony Orchestra、指揮 Nicholas Braithwaite",
+    "src": "https://en.wikipedia.org/wiki/Li-Wei_Qin",
+    "block": "story"
+   },
+   {
+    "text": "秦立巍生於上海，13 歲隨家人搬到墨爾本，父親是上海交響樂團前大提琴首席",
+    "src": "https://en.wikipedia.org/wiki/Li-Wei_Qin",
+    "block": "story"
+   },
+   {
+    "text": "他 1998 年拿下柴可夫斯基大賽銀牌，2001 年 Naumburg 大賽首獎",
+    "src": "https://en.wikipedia.org/wiki/Li-Wei_Qin",
+    "block": "story",
+    "src2": "https://limelight-arts.com.au/reviews/li-wei-qin-performs-haydns-cello-concerto-no-1-sydney-symphony-orchestra/"
+   },
+   {
+    "text": "Walton 這首協奏曲原是為大提琴家 Piatigorsky 寫的",
+    "src": "https://en.wikipedia.org/wiki/Cello_Concerto_(Walton)",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Limelight 樂評在一篇現場評裡順帶稱這張是「terrific」的新發行（僅一句）",
+    "src": "https://limelight-arts.com.au/reviews/review-governors-gala-afcm/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "聽感 none：試過 src.py q（Li-Wei Qin Elgar 等三組、十四站全文 grep）、Google News 中英文、Wikipedia 中（API 限流）英條目、ABC 網頁（404）；沒有任何針對本張的聽感描述（Limelight 現場評的音色描述是講海頓現場，不可移用）。錄音年月、是否現場未查到。Apple 曲目中有兩軌的 releaseDate 顯示 1993、2001，疑為資料錯誤（MusicBrainz 全張 2014）。"
+ },
+ {
+  "i": 168,
+  "artist": "Roby Lakatos",
+  "album": "Lakatos",
+  "year": {
+   "value": 1998,
+   "recorded": "1998-01",
+   "src": "https://musicbrainz.org/release/453152c8-fc36-4bfa-abc6-1859b936fc66"
+  },
+  "facts": [
+   {
+    "text": "匈牙利小提琴家 Roby Lakatos 和他的樂團，1998 年 1 月在 Galaxy Studios 錄音，同年 4 月由 Deutsche Grammophon 發行",
+    "src": "https://musicbrainz.org/release/453152c8-fc36-4bfa-abc6-1859b936fc66",
+    "block": "what"
+   },
+   {
+    "text": "1965 年生於布達佩斯的羅姆人小提琴世家，家族上溯到影響過布拉姆斯與李斯特的 János Bihari",
+    "src": "https://en.wikipedia.org/wiki/Roby_Lakatos",
+    "block": "story"
+   },
+   {
+    "text": "9 歲就在羅姆樂團當第一小提琴，1984 年在布達佩斯 Béla Bartók 音樂院拿到古典小提琴首獎",
+    "src": "https://www.audaud.com/la-passion-roby-lakatos-ensemble-live-at-the-sydney-opera-house-tracklist-follows-avanti-classic-2-sacds/",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Roby_Lakatos"
+   },
+   {
+    "text": "之後約十年在布魯塞爾一家餐廳帶駐店樂團，曾得到曼紐因稱讚",
+    "src": "https://en.wikipedia.org/wiki/Roby_Lakatos",
+    "block": "story"
+   },
+   {
+    "text": "曲目把布拉姆斯《匈牙利舞曲》、蒙蒂《查爾達什》、哈察都量《劍舞》、電影《辛德勒的名單》與 Lakatos 自己的曲子混在一張",
+    "src": "https://music.apple.com/tw/album/roby-lakatos-la-boh%C3%A8me/1452188259",
+    "block": "what"
+   },
+   {
+    "text": "他遊走古典、爵士與匈牙利羅姆音樂之間，和爵士小提琴家 Grappelli 合作過",
+    "src": "https://en.wikipedia.org/wiki/Roby_Lakatos",
+    "block": "story",
+    "src2": "https://www.audaud.com/la-passion-roby-lakatos-ensemble-live-at-the-sydney-opera-house-tracklist-follows-avanti-classic-2-sacds/"
+   },
+   {
+    "text": "曲目裡有一首〈Mr. Grappelli〉",
+    "src": "https://music.apple.com/tw/album/roby-lakatos-la-boh%C3%A8me/1452188259",
+    "block": "what"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "聽感 none：試過十四站搜尋與全文 grep，只有 Audaud（2013 雪梨現場）與 Boston Musical Intelligencer（2012 現場）談他的樂團，講的不是本張，不移用（寫法參考：現場快慢交替、有即興、含匈牙利揚琴 cimbalom，https://classical-scene.com/2012/01/28/roby-lakatos-ensemble/）。本張樂團成員名單未查到。沒查到得獎。派工提醒：不用「吉普賽小提琴之王」稱號（1998 另一張 Alouette König der Zigeunergeiger 是別張）。"
+ },
+ {
+  "i": 169,
+  "artist": "Nai-Yuan Hu 胡乃元",
+  "album": "Violin Favorites I",
+  "year": {
+   "value": 2007,
+   "recorded": "",
+   "src": "https://music.apple.com/tw/album/violin-favorites-i/1436816102"
+  },
+  "facts": [
+   {
+    "text": "小提琴胡乃元與鋼琴 Elizabeth Sawyer Parisot，2007 年由奇美博物館基金會出版",
+    "src": "https://music.apple.com/tw/album/violin-favorites-i/1436816102",
+    "block": "what"
+   },
+   {
+    "text": "是一張小品集：薩拉沙泰《流浪者之歌》、馬斯奈《泰綺思冥想曲》、艾爾加《愛的禮讚》、德布西《更慢的圓舞曲》等短曲",
+    "src": "https://music.apple.com/tw/album/violin-favorites-i/1436816102",
+    "block": "what"
+   },
+   {
+    "text": "胡乃元是台南出生的小提琴家，1985 年拿下比利時伊莉莎白女王大賽首獎",
+    "src": "https://zh.wikipedia.org/wiki/%E8%83%A1%E4%B9%83%E5%85%83",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Nai-Yuan_Hu"
+   },
+   {
+    "text": "他小時候在台灣跟李淑德學琴",
+    "src": "https://zh.wikipedia.org/wiki/%E8%83%A1%E4%B9%83%E5%85%83",
+    "block": "story"
+   },
+   {
+    "text": "他在台灣創立由海內外音樂家組成的樂團 Taiwan Connection",
+    "src": "https://zh.wikipedia.org/wiki/%E8%83%A1%E4%B9%83%E5%85%83",
+    "block": "story"
+   },
+   {
+    "text": "奇美博物館藏有一批名提琴，並開放音樂家申請借用",
+    "src": "https://www.chimeimuseum.org/",
+    "block": "story"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "thin",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "⚠ 派工說「用奇美收藏的名琴錄的」查不到任何來源，不可寫；琴名、錄音地點年月也沒查到。en.wikipedia 只說他使用 Ex-Hubay Stradivarius（未說是奇美藏琴，也未說用於本張）。試過：src.py q「Nai-Yuan Hu violin」、en/zh Wikipedia、Apple 專輯頁（無介紹文）、MusicBrainz（查無）、Google News 中英文多組、Bing／DuckDuckGo（擋機器）、chimeimuseum.org（首頁無相關）、金石堂（只有 2014 年的書）、博客來（403）。WebSearch 本組額度已用在 161。"
+ }
+]
