@@ -1,0 +1,947 @@
+[
+ {
+  "key": "ernest chausson",
+  "name": "Ernest Chausson",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "法國浪漫派作曲家，1855 年生於巴黎，1899 年在 Limay 過世。",
+      "src": "https://en.wikipedia.org/wiki/Ernest_Chausson",
+      "src2": "https://www.treccani.it/enciclopedia/ernest-chausson/",
+      "from": "new"
+     },
+     {
+      "f": "父親是營造包商，1850 年代協助豪斯曼男爵改造巴黎而致富；兩個哥哥早夭，Chausson 是唯一長大的孩子，幼年由家庭教師帶大、相當孤單。",
+      "src": "https://en.wikipedia.org/wiki/Ernest_Chausson",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "為了讓父親滿意而讀法律、取得上訴法院律師資格，卻對這行毫無興趣；1879 年、24 歲才進巴黎音樂院上 Massenet 的作曲班。",
+      "src": "https://en.wikipedia.org/wiki/Ernest_Chausson",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "跟 Massenet 與 César Franck 學作曲，與 Franck 結為摯友直到 Franck 1890 年過世。",
+      "src": "https://en.wikipedia.org/wiki/Ernest_Chausson",
+      "src2": "https://www.treccani.it/enciclopedia/ernest-chausson/",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他的語法一般被視為在 Massenet、Franck 的成熟浪漫派與 Debussy 較內向的印象派之間搭起橋樑，也受 Wagner 影響。",
+      "src": "https://en.wikipedia.org/wiki/Ernest_Chausson",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "〈Poème〉為小提琴與管弦樂而作，原是名家 Eugène Ysaÿe 向他要一首協奏曲，他自覺寫不了那麼大的規模，改寫成較短而自由的單樂章；至今是他最知名、最受喜愛的作品。",
+      "src": "https://en.wikipedia.org/wiki/Po%C3%A8me_(Chausson)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "〈Poème〉原題取自屠格涅夫的小說《Le Chant de l'amour triomphant》，後來他拿掉標題，不讓音樂綁定故事。",
+      "src": "https://en.wikipedia.org/wiki/Po%C3%A8me_(Chausson)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "一般認為他是最早使用鋼片琴的作曲家：1888 年 12 月為《暴風雨》法譯版寫的配樂就用上了。",
+      "src": "https://en.wikipedia.org/wiki/Ernest_Chausson",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "〈Poème〉最初出版商 Breitkopf 嫌它「含糊怪異」不願出版，好友 Albéniz 自掏腰包付印，還暗中寄錢給 Chausson、偽裝成版稅。",
+      "src": "https://en.wikipedia.org/wiki/Po%C3%A8me_(Chausson)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1897 年〈Poème〉巴黎首演時掌聲不停，對他而言是從未有過的經驗。",
+      "src": "https://en.wikipedia.org/wiki/Po%C3%A8me_(Chausson)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "歌劇《亞瑟王》1886 到 1895 年寫成，他生前沒能看到上演，1903 年 11 月 30 日才在布魯塞爾首演；巴黎歌劇院 2015 年重新製作。",
+      "src": "https://en.wikipedia.org/wiki/Le_roi_Arthus",
+      "src2": "https://fr.wikipedia.org/wiki/Ernest_Chausson",
+      "from": "new"
+     },
+     {
+      "f": "葬禮上有 Fauré、Debussy、Albéniz、竇加、羅丹等藝文界人物；他只留下 39 個作品號。",
+      "src": "https://en.wikipedia.org/wiki/Ernest_Chausson",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1886 年起擔任法國國民音樂協會秘書直到過世，家中沙龍接待 Fauré、Debussy、Mallarmé、莫內等人。",
+      "src": "https://en.wikipedia.org/wiki/Ernest_Chausson",
+      "from": "new",
+      "single": true
+     }
+    ]
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 4,
+  "status": "full",
+  "notes": "死因（1899-06-10 在 Limay 騎腳踏車下坡撞牆身亡，44 歲；自殺說由 Debussy 傳記作者 Lockspeiser 提出、Chausson 傳記作者 Grover 否定）只有維基英、法兩版（非獨立），高風險，單源，寫作層若要用須主線裁定：https://en.wikipedia.org/wiki/Ernest_Chausson ；20 歲日記寫下預感自己生命短暫（同頁，單源軼事）。「最早使用鋼片琴」是 believed to be，寫成「一般認為」。生卒確切月日只有維基／wikidata；treccani 支持年份與地點。"
+ },
+ {
+  "key": "ernst krenek",
+  "name": "Ernst Krenek",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1900 年生於維也納，1991 年在美國加州棕櫚泉過世。",
+      "src": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/ernst-krenek",
+      "from": "new"
+     },
+     {
+      "f": "父親是在奧匈帝國軍中服役的捷克人；他在維也納與柏林跟 Franz Schreker 學作曲。",
+      "src": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "一次大戰時被徵召入伍，但駐在維也納，得以繼續學音樂。",
+      "src": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1924 年娶馬勒遺孀 Alma Mahler 的女兒 Anna Mahler，不到一年離婚。",
+      "src": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他的風格一路換：晚期浪漫、無調性、新古典、爵士、十二音、序列到電子音樂。",
+      "src": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/ernst-krenek",
+      "from": "new"
+     },
+     {
+      "f": "1926 年完成的《Jonny spielt auf》把爵士寫進歌劇，主角是一名黑人爵士樂手；1927 年萊比錫上演後大獲成功。",
+      "src": "https://en.wikipedia.org/wiki/Jonny_spielt_auf",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/ernst-krenek",
+      "from": "new"
+     },
+     {
+      "f": "1928 年後深入研究十二音技法，後來發展出把序列相鄰音互換的「輪轉」原則。",
+      "src": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/ernst-krenek",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "產量極大，作品號超過 190 個，另寫有大量文章與書。",
+      "src": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/ernst-krenek",
+      "src2": "https://de.wikipedia.org/wiki/Ernst_Krenek",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "《Jonny spielt auf》首季演出 421 場、登上 42 家歌劇院，劇本譯成多種語言，1929 年登上紐約大都會歌劇院。",
+      "src": "https://en.wikipedia.org/wiki/Jonny_spielt_auf",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/ernst-krenek",
+      "from": "new"
+     },
+     {
+      "f": "奧地利至今還有以劇中角色命名的香菸品牌「Jonny」。",
+      "src": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "納粹把這齣戲打成頹廢象徵；1938 年「頹廢音樂」展覽用劇中黑人樂手海報改成的種族歧視漫畫當主視覺。",
+      "src": "https://en.wikipedia.org/wiki/Jonny_spielt_auf",
+      "src2": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "from": "new"
+     },
+     {
+      "f": "他並非猶太人，第三帝國時期卻常被稱作猶太作曲家；十二音歌劇《Karl V》原訂維也納首演遭取消，1938 年改在布拉格首演。",
+      "src": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "src2": "https://www.encyclopedia.com/people/literature-and-arts/music-history-composers-and-performers-biographies/ernst-krenek",
+      "from": "new"
+     },
+     {
+      "f": "1938 年移居美國，先後在 Vassar、Hamline 等校任教，1945 年入籍；死後葬在維也納中央公墓的榮譽墓。",
+      "src": "https://en.wikipedia.org/wiki/Ernst_Krenek",
+      "src2": "https://de.wikipedia.org/wiki/Ernst_Krenek",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 3,
+  "status": "full",
+  "notes": "《Karl V》取消年份來源不一（encyclopedia.com 段落說納粹併吞後、另提 1934；de 維基 1934），facts 不寫年份。首季場次與院數只有 Jonny 維基條目提數字（encyclopedia.com 寫超過 100 城、約 20 語言，口徑不同），若要用數字建議寫「超過百城上演」。譯本語言數不一（14／約 20），不寫。"
+ },
+ {
+  "key": "eva reiter",
+  "name": "Eva Reiter",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "奧地利作曲家，1976 年生於維也納，同時是古大提琴（viola da gamba）與直笛演奏者。",
+      "src": "https://brahms.ircam.fr/en/eva-reiter",
+      "src2": "https://www.musicexport.at/portrait-eva-reiter/",
+      "from": "new"
+     },
+     {
+      "f": "在維也納音樂暨表演藝術大學學直笛與古大提琴，再赴阿姆斯特丹 Sweelinck 音樂院深造，2006 年以優異成績取得碩士。",
+      "src": "https://brahms.ircam.fr/en/eva-reiter",
+      "src2": "https://www.musicexport.at/portrait-eva-reiter/",
+      "from": "new"
+     },
+     {
+      "f": "至今同時演奏古樂與當代音樂。",
+      "src": "https://www.musicexport.at/portrait-eva-reiter/",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "她的作品多為小型器樂編制加電子聲響，常用預置過的樂器，刻意讓現場聲與預錄聲難以分辨。",
+      "src": "https://www.musicexport.at/portrait-eva-reiter/",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "她用取樣、機器聲與馬達循環當素材；2006 年的〈Nasszelle〉（浴廁管線間之意）讓 Paetzold 方形倍低音直笛與預錄帶對位。",
+      "src": "https://www.musicexport.at/portrait-eva-reiter/",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "她自述所有作品的共同特徵是探索原聲與電子音樂之間那條細線。",
+      "src": "https://www.musicexport.at/portrait-eva-reiter/",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "獲 2016 年 Erste Bank 作曲獎；作品 2009 年入選國際作曲家論壇（International Rostrum of Composers）。",
+      "src": "https://db.musicaustria.at/print/pdf/node/82722/",
+      "src2": "https://brahms.ircam.fr/en/eva-reiter",
+      "from": "new"
+     },
+     {
+      "f": "2015 年起是比利時當代樂團 Ictus 的常任團員並參與藝術規劃。",
+      "src": "https://brahms.ircam.fr/en/eva-reiter",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "2019–2020 年擔任漢堡易北愛樂廳駐館藝術家。",
+      "src": "https://brahms.ircam.fr/en/eva-reiter",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 1,
+  "failedFetches": 2,
+  "status": "full",
+  "notes": "資料偏薄（當代作曲家，無英文維基）；缺「影響誰」類共識。獎項兩源：IRCAM 與 musicaustria PDF（已用 pdftotext 讀到）。"
+ },
+ {
+  "key": "fabian müller",
+  "name": "Fabian Müller",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "瑞士作曲家，1964 年生於蘇黎世，老家在 Aargau 州；母親一方的外祖父是德語正字法權威 Walter Heuer。",
+      "src": "https://en.wikipedia.org/wiki/Fabian_M%C3%BCller_(composer)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "在蘇黎世音樂院先學大提琴，後來轉向作曲，師事 Josef Haselbach；之後到美國亞斯本音樂節跟 Druckman、Rands、Tsontakis 進修。",
+      "src": "https://en.wikipedia.org/wiki/Fabian_M%C3%BCller_(composer)",
+      "src2": "https://de.wikipedia.org/wiki/Fabian_M%C3%BCller_(Komponist)",
+      "from": "new"
+     },
+     {
+      "f": "妻子是台裔大提琴家簡碧青（Pi-Chin Chien，蘇黎世求學時認識），他的許多大提琴作品題獻給她。",
+      "src": "https://de.wikipedia.org/wiki/Fabian_M%C3%BCller_(Komponist)",
+      "src2": "https://de.wikipedia.org/wiki/Pi-Chin_Chien",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他為大提琴與管弦樂寫了以台灣民謠為本的浪漫派風格狂想曲《Taiwan Rhapsody》，2015 年 1 月在台灣首演。",
+      "src": "https://de.wikipedia.org/wiki/Pi-Chin_Chien",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "對民族音樂學很有興趣；1991 到 2002 年花十年整理出版 Hanny Christen 收集的瑞士民間音樂，十冊、超過一萬首旋律。",
+      "src": "https://en.wikipedia.org/wiki/Fabian_M%C3%BCller_(composer)",
+      "src2": "https://de.wikipedia.org/wiki/Fabian_M%C3%BCller_(Komponist)",
+      "from": "new"
+     },
+     {
+      "f": "另為陳惠齡的台灣電影《A Letter to A'ma》寫配樂（2021）。",
+      "src": "https://de.wikipedia.org/wiki/Fabian_M%C3%BCller_(Komponist)",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "維基稱他是同世代瑞士作曲家中的領銜人物之一；指揮家 David Zinman 曾錄製他的作品給予重要鼓勵。",
+      "src": "https://en.wikipedia.org/wiki/Fabian_M%C3%BCller_(composer)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他催生了瑞士 Altdorf 的民間音樂中心 Haus der Volksmusik（2006）。",
+      "src": "https://de.wikipedia.org/wiki/Fabian_M%C3%BCller_(Komponist)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "作品在紐約卡內基廳、柏林愛樂廳、蘇黎世音樂廳等地演出。",
+      "src": "https://en.wikipedia.org/wiki/Fabian_M%C3%BCller_(composer)",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 4,
+  "status": "thin",
+  "notes": "薄。第二源只有德語維基（與英文同家族，非獨立），官網 fabianmueller.com 回 525。「陳惠齡」為羅馬拼音 Hui-Ling Chen 的推定漢字，寫作層勿寫中文名，保留原文或省略；「紀錄片式」未證實，寫「電影」即可。簡碧青中文名為常見寫法，未逐頁核對，建議寫作層留 Pi-Chin Chien。"
+ },
+ {
+  "key": "ferde grofé",
+  "name": "Ferde Grofé",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "美國作曲家兼編曲家，1892 年生於紐約德裔移民家庭，1972 年在加州聖塔莫尼卡過世。",
+      "src": "https://en.wikipedia.org/wiki/Ferde_Grof%C3%A9",
+      "src2": "https://www.treccani.it/enciclopedia/ferde-grofe/",
+      "from": "new"
+     },
+     {
+      "f": "父親是輕歌劇男中音，母親是大提琴家兼音樂老師、教他小提琴與鋼琴；外公是大都會歌劇院樂團大提琴手。",
+      "src": "https://en.wikipedia.org/wiki/Ferde_Grof%C3%A9",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "14 歲離家，做過送牛奶工、卡車司機、電梯操作員、鐵工廠工人，也在鋼琴酒吧一晚兩美元彈琴。",
+      "src": "https://en.wikipedia.org/wiki/Ferde_Grof%C3%A9",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他是 Paul Whiteman 樂團的鋼琴手兼首席編曲；1924 年 Gershwin 的〈藍色狂想曲〉首演版就是他配器的，約十天寫完。",
+      "src": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "最有名的作品是《大峽谷組曲》（1931 年完成），五個樂章描寫峽谷景色，打擊樂裡還用上椰子殼。",
+      "src": "https://en.wikipedia.org/wiki/Grand_Canyon_Suite",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "組曲中的〈On the Trail〉從 1934 年起成為 Philip Morris 香菸廣播與電視廣告的主題曲，一直用到 1960 年代。",
+      "src": "https://en.wikipedia.org/wiki/Grand_Canyon_Suite",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1958 年迪士尼短片《Grand Canyon》全片只用這部組曲、沒有旁白與劇情，拿下 1959 年奧斯卡最佳短片（得獎的是短片，不是 Grofé 本人）。",
+      "src": "https://en.wikipedia.org/wiki/Grand_Canyon_Suite",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "《大峽谷組曲》1931 年 11 月由 Whiteman 樂團在芝加哥首演，是樂團的熟門曲目。",
+      "src": "https://en.wikipedia.org/wiki/Grand_Canyon_Suite",
+      "src2": "https://en.wikipedia.org/wiki/Paul_Whiteman",
+      "from": "new"
+     },
+     {
+      "f": "〈藍色狂想曲〉早期的成功很大程度靠他的爵士樂團配器；這份原始版本 1970、80 年代重新被演奏。",
+      "src": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 5,
+  "status": "full",
+  "notes": "奧斯卡一條僅維基單源（高風險），寫作層要用需主線裁定或改寫為「迪士尼以此曲拍成短片」（該部分單源可用）。自述作曲靠多次到大峽谷邊緣觀察（Grand Canyon Suite 維基有引文）。配器「約十天」僅維基。"
+ },
+ {
+  "key": "ferdinando carulli",
+  "name": "Ferdinando Carulli",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "義大利吉他作曲家，1770 年生於拿坡里富裕的文人家庭，1841 年在巴黎過世。",
+      "src": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "src2": "https://www.treccani.it/enciclopedia/ferdinando-carulli_(Dizionario-Biografico)/",
+      "from": "new"
+     },
+     {
+      "f": "跟神父學樂理、拉大提琴，二十歲左右才轉向吉他。",
+      "src": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "src2": "https://www.treccani.it/enciclopedia/ferdinando-carulli_(Dizionario-Biografico)/",
+      "from": "new"
+     },
+     {
+      "f": "當時拿坡里沒有職業吉他老師，他幾乎全靠自學摸出自己的彈法。",
+      "src": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "src2": "https://www.treccani.it/enciclopedia/ferdinando-carulli_(Dizionario-Biografico)/",
+      "from": "new"
+     },
+     {
+      "f": "1808 年定居巴黎後就待到去世，在當地以吉他教師與演奏家走紅。",
+      "src": "https://www.treccani.it/enciclopedia/ferdinando-carulli_(Dizionario-Biografico)/",
+      "src2": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1810 年出版的吉他教本 op. 27 至今仍是古典吉他學生在彈的教材。",
+      "src": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "src2": "https://www.treccani.it/enciclopedia/ferdinando-carulli_(Dizionario-Biografico)/",
+      "from": "new"
+     },
+     {
+      "f": "多產驚人：為吉他寫了三、四百首以上作品，包括二重奏、與長笛或小提琴的合奏及協奏曲。",
+      "src": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "src2": "https://www.treccani.it/enciclopedia/ferdinando-carulli_(Dizionario-Biografico)/",
+      "from": "new"
+     },
+     {
+      "f": "不少他認為最好的作品被出版商嫌太難退稿，出版社要的是業餘市場能彈的曲子；許多可能就此失傳。",
+      "src": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "晚年與巴黎製琴師 Lacôte 合作做出十弦吉他 Decacorde。",
+      "src": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "〈Duo in G〉作品 34 因為成了 1980 年代英國電視遊戲節目《The Adventure Game》的主題曲而廣為人知，用的是 Julian Bream 與 John Williams 的演奏。",
+      "src": "https://en.wikipedia.org/wiki/Ferdinando_Carulli",
+      "src2": "https://en.wikipedia.org/wiki/The_Adventure_Game",
+      "from": "new"
+     },
+     {
+      "f": "義大利傳記辭典稱他不只是炫技名家，也革新了吉他技法；作品多半已被遺忘，教學著作才是最長久的遺產。",
+      "src": "https://www.treccani.it/enciclopedia/ferdinando-carulli_(Dizionario-Biografico)/",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 0,
+  "status": "full",
+  "notes": "生日不一：英文維基 2 月 9 日、treccani 2 月 10 日，facts 只寫年份。作品數：treccani「三百多首出版」、維基「400 首以上」，寫成「數百首」最穩。"
+ },
+ {
+  "key": "francesco geminiani",
+  "name": "Francesco Geminiani",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "義大利小提琴家兼作曲家，1687 年生於 Lucca（受洗日 12 月 5 日），1762 年在都柏林過世。",
+      "src": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "src2": "https://www.treccani.it/enciclopedia/francesco-geminiani/",
+      "from": "new"
+     },
+     {
+      "f": "跟 Lonati、Corelli 學小提琴，也向 Alessandro Scarlatti 學過（後者一說「可能」）。",
+      "src": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "src2": "https://www.treccani.it/enciclopedia/francesco-geminiani/",
+      "from": "new"
+     },
+     {
+      "f": "1707 年接替父親在 Lucca 的宮廷樂團職位，1711 年到拿坡里帶領歌劇院樂團。",
+      "src": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "src2": "https://www.treccani.it/enciclopedia/francesco-geminiani/",
+      "from": "new"
+     },
+     {
+      "f": "1714 年赴倫敦，之後大半輩子住在英國、法國與愛爾蘭；1715 年在喬治一世宮廷拉自己的協奏曲，由韓德爾彈鍵盤。",
+      "src": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "src2": "https://www.treccani.it/enciclopedia/francesco-geminiani/",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他表情誇張的節奏讓 Tartini 給了他「Il Furibondo」（狂人）的外號。",
+      "src": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "屬 Corelli 一脈的小提琴作曲家，又把 Vivaldi 的形式揉進來；還把 Corelli 的作品 5 小提琴奏鳴曲改編成大協奏曲，其中一首就是著名的〈La Folia〉。",
+      "src": "https://www.treccani.it/enciclopedia/francesco-geminiani/",
+      "src2": "https://en.wikipedia.org/wiki/Folia",
+      "from": "new"
+     },
+     {
+      "f": "寫了教本《The Art of Playing on the Violin》，涵蓋指法、運弓與力度。",
+      "src": "https://it.wikipedia.org/wiki/Francesco_Geminiani",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "BBC Radio 3 曾形容他如今幾乎被遺忘，當年卻被視為音樂之神、與韓德爾和 Corelli 齊名。",
+      "src": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "與 Veracini 一起深刻影響了英國的小提琴學派；學生包括作曲家 Charles Avison 與小提琴家 Matthew Dubourg。",
+      "src": "https://www.treccani.it/enciclopedia/francesco-geminiani/",
+      "src2": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "from": "new"
+     },
+     {
+      "f": "晚年在都柏林，一名僕人偷走他耗費多年的音樂手稿，據說打擊之大加速了他的死亡。",
+      "src": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "src2": "https://it.wikipedia.org/wiki/Francesco_Geminiani",
+      "from": "new"
+     },
+     {
+      "f": "先葬在都柏林，後來遺骸遷回故鄉 Lucca 的聖方濟教堂。",
+      "src": "https://en.wikipedia.org/wiki/Francesco_Geminiani",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 4,
+  "status": "full",
+  "notes": "「失竊手稿加速死亡」是傳說性質（維基 is said to），寫作層應保留「據說」。改葬僅英文維基單源。〈La Folia〉改編為 Concerto Grosso No. 12。兼營藝術品買賣、共濟會員（英文維基）未收。"
+ },
+ {
+  "key": "francis miroglio",
+  "name": "Francis Miroglio",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "法國作曲家，1924 年生於馬賽，2005 年在巴黎過世。",
+      "src": "https://fr.wikipedia.org/wiki/Francis_Miroglio",
+      "src2": "https://brahms.ircam.fr/fr/francis-miroglio",
+      "from": "new"
+     },
+     {
+      "f": "在馬賽與巴黎音樂院就讀，作曲師事 Darius Milhaud，也上過達姆施塔特暑期課程，並跟 Maderna 等人學指揮。",
+      "src": "https://fr.wikipedia.org/wiki/Francis_Miroglio",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他從不是嚴格的序列主義者；後序列時期傾向開放形式與偶然手法，但始終保持控制。",
+      "src": "https://fr.wikipedia.org/wiki/Francis_Miroglio",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "與 Calder、米羅等視覺藝術家合作，做結合聲音與影像的作品。",
+      "src": "https://fr.wikipedia.org/wiki/Francis_Miroglio",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1960 年代初做過電子音樂，1973 年因失望而放棄。",
+      "src": "https://fr.wikipedia.org/wiki/Francis_Miroglio",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1965 年在南法 Saint-Paul-de-Vence 創辦 Maeght 基金會之夜音樂節，擔任藝術總監到 1971 年。",
+      "src": "https://fr.wikipedia.org/wiki/Francis_Miroglio",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1976 年起主持奧爾良國際音樂週。",
+      "src": "https://fr.wikipedia.org/wiki/Francis_Miroglio",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 3,
+  "status": "thin",
+  "notes": "薄。只有法文維基提供生平（IRCAM 僅一行生卒，是唯一第二源）。獎項（Gaudeamus 1960、巴黎雙年展 1961）單源未收。"
+ },
+ {
+  "key": "francisco guerrero marín",
+  "name": "Francisco Guerrero Marín",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "西班牙作曲家，1951 年生於 Linares，1997 年在馬德里過世，46 歲。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "src2": "https://en.wikipedia.org/wiki/Francisco_Guerrero_Mar%C3%ADn",
+      "from": "new"
+     },
+     {
+      "f": "父親是音樂家，先跟父親學琴與視唱；1966 到 1969 年再跟格拉納達主教座堂管風琴師 Juan Alfonso García 上課，課上什麼都聊、也下棋，大部分靠自學。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "src2": "https://es.wikipedia.org/wiki/Francisco_Guerrero_Mar%C3%ADn",
+      "from": "new"
+     },
+     {
+      "f": "16 歲寫出管風琴曲〈Partita〉並出版。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "src2": "https://es.wikipedia.org/wiki/Francisco_Guerrero_Mar%C3%ADn",
+      "from": "new"
+     },
+     {
+      "f": "1971 年搬到馬德里，受 Luis de Pablo 影響，加入西班牙第一間電子聲學實驗室 Alea。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他把組合數學、後來的碎形幾何用進作曲；1991 年管弦樂〈Sahara〉起以電腦做碎形模擬，在西班牙是開路者。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "src2": "https://es.wikipedia.org/wiki/Francisco_Guerrero_Mar%C3%ADn",
+      "from": "new"
+     },
+     {
+      "f": "聲音強悍而不妥協，常被稱為「粗獷主義」，與 Xenakis 一脈相連，但色彩更具地中海味。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "src2": "https://www.filomusica.com/filo37/guerrero.html",
+      "from": "new"
+     },
+     {
+      "f": "他說過：音樂需要嚴格的思考，那不折不扣就是科學的思考。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "《Zayin》是為 Arditti 四重奏寫的弦樂組曲，1983 到 1997 年間陸續完成，1997 年在塞維亞首次全套首演。",
+      "src": "https://www.filomusica.com/filo37/guerrero.html",
+      "src2": "https://en.wikipedia.org/wiki/Francisco_Guerrero_Mar%C3%ADn",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "個性強烈又漸趨孤僻，1984 年說自己幾乎不出門、怕人，拒絕過 IRCAM 的邀請。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "教出 Alberto Posadas、César Camarero、David del Puerto 等多位後來成名的作曲家。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "src2": "https://es.wikipedia.org/wiki/Francisco_Guerrero_Mar%C3%ADn",
+      "from": "new"
+     },
+     {
+      "f": "46 歲驟逝，身後被形容為一則日益壯大的神話；管弦樂作品少有人常演。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "最後未完成的工程是把 Albéniz 鋼琴組曲《Iberia》改編給管弦樂團，只完成 12 首中的 6 首。",
+      "src": "https://recursos.march.es/web/musica/publicaciones/semblanzas/pdf/guerrero-marin.pdf",
+      "src2": "https://es.wikipedia.org/wiki/Francisco_Guerrero_Mar%C3%ADn",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 5,
+  "status": "full",
+  "notes": "西維基稱死因為食道靜脈曲張破裂、march 稱「奇特情況下驟逝」，死因單源不收。Zayin 全套首演 1997 塞維亞僅 filomusica（Zayin 本身有 en 維基支持，首演地點時間單源，寫作層可略）。"
+ },
+ {
+  "key": "frank martin",
+  "name": "Frank Martin",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "瑞士作曲家，1890 年生於日內瓦，1974 年在荷蘭 Naarden 過世。",
+      "src": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "src2": "https://www.frankmartin.org/en/biography",
+      "from": "new"
+     },
+     {
+      "f": "喀爾文派牧師的第十個孩子；九歲前就在寫歌。",
+      "src": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "src2": "https://www.frankmartin.org/en/biography",
+      "from": "new"
+     },
+     {
+      "f": "12 歲左右在日內瓦大教堂聽到巴赫《馬太受難曲》，決定要當作曲家。",
+      "src": "https://www.frankmartin.org/en/biography",
+      "src2": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "from": "new"
+     },
+     {
+      "f": "從沒進過音樂院：在大學念了兩年數學與物理，私下跟 Joseph Lauber 學作曲。",
+      "src": "https://www.frankmartin.org/en/biography",
+      "src2": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1930 年代研究荀白克十二音技法，只取合用的部分，寫出半音極濃但仍有調性的語言。",
+      "src": "https://www.frankmartin.org/en/biography",
+      "src2": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "from": "new"
+     },
+     {
+      "f": "織體精瘦、節奏力量強；許多作品出自他的基督教信仰。",
+      "src": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "《Petite symphonie concertante》（1944–45）讓他取得國際聲譽；代表作還有雙合唱團無伴奏《彌撒》與《Golgotha》。",
+      "src": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "《雙合唱團彌撒》1922 年寫成（1926 年補上〈羔羊經〉），他認為公開演唱近乎褻瀆、藏了約四十年；他寫道那是「我與上帝之間的事」。漢堡一位合唱指揮說服他後，1963 年才首演出版。",
+      "src": "https://www.hyperion-records.co.uk/dc.asp?dc=D_CDA67017",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1933 年聽了也住日內瓦的 Segovia 演奏後，寫了吉他曲〈四首小品〉題獻給他；Segovia 始終沒回應，他以為不適合吉他，改編成鋼琴曲。如今吉他家如 Julian Bream 都錄過。",
+      "src": "https://www.frankmartin.org/work/quatre-pieces-breves/",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "指揮家 Ansermet 從 1918 年起力挺並錄下許多他的作品。",
+      "src": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "最後一部清唱劇寫到過世前十天。",
+      "src": "https://en.wikipedia.org/wiki/Frank_Martin_(composer)",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "pubIssues": [],
+  "searches": 0,
+  "failedFetches": 4,
+  "status": "full",
+  "notes": "⚠ 預抓維基抓到同名的美國籃球教練（wikidata 同樣錯），全部不採；本稿改用 Frank Martin (composer)。彌撒故事第二源 R 只支持「最知名合唱作品」，藏四十年的故事以 Hyperion 解說單源為主（hyperion 為可靠廠牌解說），src2 實際不含該情節，寫作層視為單源。吉他曲故事為 frankmartin.org 官網單源。"
+ }
+]
