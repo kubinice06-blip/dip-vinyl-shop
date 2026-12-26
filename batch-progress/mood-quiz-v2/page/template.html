@@ -20,8 +20,9 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--px)}
 .top h1{font:400 20px/1.4 var(--px);color:#fff3c8}
 .top span{font-size:15px;color:var(--dim)}
-#pick{display:flex;gap:4px;margin-left:auto}
-#pick button{min-height:44px;padding:0 8px;font:400 15px/1.4 var(--px);color:var(--dim)}
+#pick{display:flex;align-items:center;margin-left:auto;white-space:nowrap;font:400 15px/1.4 var(--px);color:var(--dim)}
+.top h1{white-space:nowrap}
+#pick button{min-height:44px;min-width:34px;padding:0;font:400 15px/1.4 var(--px);color:var(--dim)}
 #pick [aria-pressed=true]{color:var(--hot);text-decoration:underline;text-underline-offset:6px}
 #step{min-width:38px;text-align:right}
 .play{flex:1;padding-top:12px;display:grid;align-content:center;justify-items:center;gap:22px;width:100%;max-width:540px;margin-inline:auto}
@@ -143,7 +144,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 </main>
 <main class="edit" id="editr" hidden>
   <h2>改內文</h2>
-  <p>兩組一共 384 份，新的第二組在上面。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
+  <p>三組一共 576 份，新的第三組在上面。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
   <div id="ls"></div>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
@@ -192,7 +193,7 @@ let A = [], R = null, busy = false;
 const show = id => { for (const k of ['ask1', 'res']) $(k).hidden = k !== id; $('one').hidden = id !== 'ask1'; const el = $(id); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 function ask() { const q = Q3[A.length]; busy = false; $('step').textContent = `${A.length + 1} / 3`; $('back').hidden = !A.length; $('q').textContent = q.q; $('opts').innerHTML = shuf(q.o.map((t, i) => `<button type="button" data-o="${i}">${esc(t)}</button>`)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
 function start() { A = []; R = null; ask(); }
-function pick() { $('pick').innerHTML = SET.map((_, i) => `<button type="button" data-g="${i}" aria-pressed="${i === G}">第${NUM[i]}組</button>`).join(''); }
+function pick() { $('pick').innerHTML = '第' + SET.map((_, i) => `<button type="button" data-g="${i}" aria-label="第${NUM[i]}組" aria-pressed="${i === G}">${NUM[i]}</button>`).join('') + '組'; }
 $('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; G = +b.dataset.g; Q3 = SET[G]; pick(); start(); $('pick').children[G].focus(); });
 function give() {
   const k = pre(G) + A.join(''), L = D.read[k], n = turn[k] || 0; let i = 0; while (i < 2 && live(`n-${k}-${L[(n + i) % 3].i}`)?.no) i++;      // 他說不要的跳過
