@@ -24,7 +24,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 .top h1{white-space:nowrap}
 #pick button{min-height:44px;min-width:27px;padding:0;font:400 15px/1.4 var(--px);color:var(--dim)}
 #pick [aria-pressed=true]{color:var(--hot);text-decoration:underline;text-underline-offset:6px}
-#pick .mx{padding:0 6px}
+#pick .mx{flex:none;padding:0 6px}
+@media (max-width:480px){.top{flex-wrap:wrap}.top #step{margin-left:auto}#pick{order:3;width:100%;margin-left:-6px;justify-content:space-between}}
 #step{min-width:38px;text-align:right}
 .play{flex:1;padding-top:12px;display:grid;align-content:center;justify-items:center;gap:22px;width:100%;max-width:540px;margin-inline:auto}
 .play>*{width:100%}
@@ -145,7 +146,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 </main>
 <main class="edit" id="editr" hidden>
   <h2>改內文</h2>
-  <p>五組一共 960 份，新的第五組在上面。混著抽的時候，也是從這裡面挑。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
+  <p>七組一共 1,344 份，新的第七組跟第六組在上面。混著抽的時候，也是從這裡面挑。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
   <div id="ls"></div>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
