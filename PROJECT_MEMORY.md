@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-959～961 上線（118 位）
+
+接 ar-d-958，三批一起上：泰勒曼、盧利、巴伯、武滿徹、羅德利哥、塔雷加、裴高雷西、塔替尼、葛令卡、杜卡、蘇沙、奧福、徹爾尼、C.P.E. 巴哈、傑蘇亞爾多、冼星海、陳鋼、何占豪、陳怡、杜鳴心等。
+
+- 主線自寫自核，不寫與改寫的裁定在 `batch-progress/classical-canon-20261226/rulings.md`「作曲家介紹」段。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-959～961-out-*.json`、`progress.json`、`data/artist-intros/*`。
+- 驗證：三批 `qa-artist.mjs out` 各 0 處，分片重建完成。
+
 ### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-958 上線（高大宜、羅西尼、比才等 40 位）
 
 店主看過五篇試寫稿、改了一句，又問 Starker《Kodály: Sonata for Solo Cello》為何沒有作曲介紹，就照試寫稿的寫法開始寫缺的 309 位。這批先上高大宜所在的 40 位。
