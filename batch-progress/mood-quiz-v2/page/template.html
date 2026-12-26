@@ -24,7 +24,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 .top h1{white-space:nowrap}
 #pick button{min-height:44px;min-width:27px;padding:0;font:400 15px/1.4 var(--px);color:var(--dim)}
 #pick [aria-pressed=true]{color:var(--hot);text-decoration:underline;text-underline-offset:6px}
-#pick .mx{padding:0 6px}
+#pick .mx{flex:none;padding:0 6px}
+@media (max-width:480px){.top{flex-wrap:wrap}.top #step{margin-left:auto}#pick{order:3;width:100%;margin-left:-6px;justify-content:space-between}}
 #step{min-width:38px;text-align:right}
 .play{flex:1;padding-top:12px;display:grid;align-content:center;justify-items:center;gap:22px;width:100%;max-width:540px;margin-inline:auto}
 .play>*{width:100%}
