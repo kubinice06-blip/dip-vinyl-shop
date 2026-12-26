@@ -20,6 +20,10 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--px)}
 .top h1{font:400 20px/1.4 var(--px);color:#fff3c8}
 .top span{font-size:15px;color:var(--dim)}
+#pick{display:flex;gap:4px;margin-left:auto}
+#pick button{min-height:44px;padding:0 8px;font:400 15px/1.4 var(--px);color:var(--dim)}
+#pick [aria-pressed=true]{color:var(--hot);text-decoration:underline;text-underline-offset:6px}
+#step{min-width:38px;text-align:right}
 .play{flex:1;padding-top:12px;display:grid;align-content:center;justify-items:center;gap:22px;width:100%;max-width:540px;margin-inline:auto}
 .play>*{width:100%}
 
@@ -111,7 +115,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 <body>
 <nav id="tabs" aria-label="分頁"><a href="#play">玩</a><a href="#questions">改題目</a><a href="#readings">改內文</a></nav>
 <section id="game">
-  <div class="top"><h1>心情選歌</h1><span id="step">1 / 3</span></div>
+  <div class="top"><h1>心情選歌</h1><div id="pick" role="group" aria-label="玩哪一組"></div><span id="step">1 / 3</span></div>
   <div class="play">
     <div id="one"><canvas class="back" width="72" height="100" role="img" aria-label="一張蓋著的牌，每答一題亮一顆星"></canvas></div>
     <div id="ask1">
@@ -134,12 +138,12 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 
 <main class="edit" id="editq" hidden>
   <h2>改題目</h2>
-  <p>前三題就是現在在玩的第一組，後面 17 題之後再分組。點下去直接打字，打完自動存。</p>
+  <p>題目旁邊有寫是第幾組，沒寫的還沒用到。點下去直接打字，打完自動存。</p>
   <div id="lq"></div>
 </main>
 <main class="edit" id="editr" hidden>
   <h2>改內文</h2>
-  <p>第一組，192 份。你改過的三份照你的字留著，另外 189 份我照你的改法重寫了。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
+  <p>兩組一共 384 份，新的第二組在上面。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
   <div id="ls"></div>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
@@ -151,7 +155,8 @@ const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const shuf = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 
-const COL = ['#ff8a3d', '#ff7fb0', '#7bc96f', '#7fa7c9'], Q3 = D.ids.map(id => D.q.find(q => q.id === id)), KEYS = Object.keys(D.read);
+const COL = ['#ff8a3d', '#ff7fb0', '#7bc96f', '#7fa7c9'], SET = D.sets.map(L => L.map(id => D.q.find(q => q.id === id))), KEYS = Object.keys(D.read), NUM = '一二三四五六七', ORD = SET.map((_, i) => i).reverse();      // 新的一組排前面
+let G = ORD[0], Q3 = SET[G]; const pre = g => g ? String(g + 1) : '', gi = k => k.length > 3 ? k[0] - 1 : 0;      // 答法編號：第一組 000，第二組 2000
 
 /* ── 每一塊字：q-題目、n-解答（答法-專輯編號）。原本的字留一份，改過的蓋上去 ── */
 const T = {}; const reg = (id, base, put) => { T[id] = { base, put }; };
@@ -179,7 +184,7 @@ function back(cv, lit) {
   g.putImageData(im, 0, 0);
 }
 const lit = () => A.map(o => COL[o]);
-const im = (k, x) => { const n = +k[2] * 3 + D.read[k].findIndex(y => y.i === x.i); return `<span class="im" role="img" aria-label="${esc(x.a)}《${esc(x.b)}》封面" style="background-image:url(c/${k.slice(0, 2)}.jpg);background-position:${n % 4 / 3 * 100}% ${(n >> 2) * 50}%"></span>`; };      // 前兩題一樣的十二張拼在同一張圖
+const im = (k, x) => { const n = +k.at(-1) * 3 + D.read[k].findIndex(y => y.i === x.i); return `<span class="im" role="img" aria-label="${esc(x.a)}《${esc(x.b)}》封面" style="background-image:url(c/${k.slice(0, -1)}.jpg);background-position:${n % 4 / 3 * 100}% ${(n >> 2) * 50}%"></span>`; };      // 前兩題一樣的十二張拼在同一張圖
 const face = c => `<div class="card"><small>${esc(c.y)}</small>${im(c.k, c)}<b>${esc(c.b)}</b></div>`;
 
 /* ── 玩：三題照順序問，三個答案查一份，同一種答法三張輪流給 ── */
@@ -187,13 +192,15 @@ let A = [], R = null, busy = false;
 const show = id => { for (const k of ['ask1', 'res']) $(k).hidden = k !== id; $('one').hidden = id !== 'ask1'; const el = $(id); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 function ask() { const q = Q3[A.length]; busy = false; $('step').textContent = `${A.length + 1} / 3`; $('back').hidden = !A.length; $('q').textContent = q.q; $('opts').innerHTML = shuf(q.o.map((t, i) => `<button type="button" data-o="${i}">${esc(t)}</button>`)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
 function start() { A = []; R = null; ask(); }
+function pick() { $('pick').innerHTML = SET.map((_, i) => `<button type="button" data-g="${i}" aria-pressed="${i === G}">第${NUM[i]}組</button>`).join(''); }
+$('pick').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; G = +b.dataset.g; Q3 = SET[G]; pick(); start(); $('pick').children[G].focus(); });
 function give() {
-  const k = A.join(''), L = D.read[k], n = turn[k] || 0; let i = 0; while (i < 2 && live(`n-${k}-${L[(n + i) % 3].i}`)?.no) i++;      // 他說不要的跳過
+  const k = pre(G) + A.join(''), L = D.read[k], n = turn[k] || 0; let i = 0; while (i < 2 && live(`n-${k}-${L[(n + i) % 3].i}`)?.no) i++;      // 他說不要的跳過
   R = { k, ...L[(n + i) % 3] }; turn[k] = (n + i + 1) % 3; store.set('mt-turn1', turn); $('step').textContent = ''; busy = false;
   $('big').innerHTML = face(R); $('by').textContent = `${R.a}《${R.b}》`; text(); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
 }
 const text = () => { bad(); $('mean').textContent = R.say; $('mean').style.setProperty('--n', Math.max(...R.say.split(/(?<=[，。？])/).map(x => x.length))); $('say').innerHTML = [R.now, R.al, R.next].map(t => `<p>${esc(t)}</p>`).join(''); };
-$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push(+b.dataset.o); if (A.length === 2) new Image().src = `c/${A.join('')}.jpg`; back($('one').firstElementChild, lit()); setTimeout(() => A.length === 3 ? give() : ask(), 420); });
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push(+b.dataset.o); if (A.length === 2) new Image().src = `c/${pre(G) + A.join('')}.jpg`; back($('one').firstElementChild, lit()); setTimeout(() => A.length === 3 ? give() : ask(), 420); });
 $('back').onclick = () => { if (busy || !A.length) return; A.pop(); ask(); };
 $('again').onclick = start; $('same').onclick = give;
 
@@ -210,13 +217,13 @@ const f = (id, i, lab, c = '') => `<textarea class="f ${c}" rows="1" id="f-${id}
 const lab = (id, i, t, c) => `<label class="lab" for="f-${id}-${i}">${esc(t)}</label>${f(id, i, t, c)}`;
 const acts = (id, t) => `<div class="acts"><button type="button" data-act="no" data-id="${id}" data-t="${t}" aria-pressed="false">${t}</button><button type="button" data-act="undo" data-id="${id}" hidden>改回原本的</button></div>`;
 const item = (id, h) => `<section class="item" id="i-${id}">${h}</section>`;
-const qi = (q, n) => item('q-' + q.id, `<h3>第 ${n + 1} 題${D.ids.includes(q.id) ? '，第一組' : ''}</h3>${f('q-' + q.id, 0, '題目', 'big')}<div class="four">${[1, 2, 3, 4].map(i => f('q-' + q.id, i, '選項 ' + i, 'opt')).join('')}</div>${acts('q-' + q.id, '整題不要')}`);
+const qi = (q, n) => item('q-' + q.id, `<h3>第 ${n + 1} 題${(g => g < 0 ? '' : `，第${NUM[g]}組`)(D.sets.findIndex(L => L.includes(q.id)))}</h3>${f('q-' + q.id, 0, '題目', 'big')}<div class="four">${[1, 2, 3, 4].map(i => f('q-' + q.id, i, '選項 ' + i, 'opt')).join('')}</div>${acts('q-' + q.id, '整題不要')}`);
 const ni = (k, x) => { const id = `n-${k}-${x.i}`; return item(id, `<div class="cd">${im(k, x)}<h3>${esc(x.a)}《${esc(x.b)}》</h3></div>${lab(id, 0, '最上面那一句', 'big')}${lab(id, 1, '你現在怎樣')}${lab(id, 2, '這張專輯')}${lab(id, 3, '接下來會怎樣')}${acts(id, '這份不要')}`); };
 const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 4 + 'px'; }, growAll = el => { for (const x of el.querySelectorAll('.f')) if (x.offsetParent) grow(x); };
-const opt = (i, c) => Q3[i].o[c];
+const opt = (g, i, c) => SET[g][i].o[c];
 function build() {
-  $('lq').innerHTML = [...Q3, ...D.q.filter(q => !D.ids.includes(q.id))].map(qi).join('');
-  $('ls').innerHTML = Q3[0].o.map((o, a) => `<h2 class="more">${esc(o)}</h2>` + KEYS.filter(k => +k[0] === a).map(k => `<details><summary><span>${esc(opt(1, k[1]))}<br>${esc(opt(2, k[2]))}</span><em></em></summary><div>${D.read[k].map(x => ni(k, x)).join('')}</div></details>`).join('')).join('');
+  $('lq').innerHTML = [...ORD.flatMap(g => SET[g]), ...D.q.filter(q => !D.sets.flat().includes(q.id))].map(qi).join('');
+  $('ls').innerHTML = ORD.map(g => SET[g][0].o.map((o, a) => `<h2 class="more">第${NUM[g]}組　${esc(o)}</h2>` + KEYS.filter(k => gi(k) === g && +k.at(-3) === a).map(k => `<details><summary><span>${esc(opt(g, 1, k.at(-2)))}<br>${esc(opt(g, 2, k.at(-1)))}</span><em></em></summary><div>${D.read[k].map(x => ni(k, x)).join('')}</div></details>`).join('')).join('')).join('');
 }
 const undone = {};
 function mark(id, fill) {      // 只動這一塊的樣子；正在打字的那格不碰
@@ -277,7 +284,7 @@ function fix(id) { go(id[0] === 'q' ? 'questions' : 'readings', 1); const el = $
 $('tabs').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(a.hash.slice(1)); }); addEventListener('hashchange', () => { const t = location.hash.slice(1); if (TAB[t] && t !== tab) go(t); });
 
 const boot = () => {
-  build(); apply(); for (const id in T) mark(id); start(); go(location.hash.slice(1)); join();
+  build(); apply(); for (const id in T) mark(id); pick(); start(); go(location.hash.slice(1)); join();
 };
 if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot();
 }
