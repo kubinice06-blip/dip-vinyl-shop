@@ -1,0 +1,674 @@
+[
+ {
+  "i": 76,
+  "artist": "John Eliot Gardiner",
+  "album": "Bach: Cantatas BWV 140 & 147",
+  "year": {
+   "value": 1992,
+   "recorded": "1990-03",
+   "src": "https://en.wikipedia.org/wiki/Bach_Cantata_Pilgrimage"
+  },
+  "facts": [
+   {
+    "text": "這張收兩首清唱劇 BWV 140《Wachet auf》與 BWV 147《Herz und Mund und Tat und Leben》，Archiv Produktion 1992 年發行。",
+    "src": "https://en.wikipedia.org/wiki/Bach_Cantata_Pilgrimage",
+    "block": "what"
+   },
+   {
+    "text": "演出者是 Gardiner 指揮 Monteverdi Choir 與 English Baroque Soloists，獨唱為 Ruth Holton、Michael Chance、Anthony Rolfe Johnson、Stephen Varcoe，屬古樂器演奏版本，1990 年錄音。",
+    "src": "https://en.wikipedia.org/wiki/Wachet_auf,_ruft_uns_die_Stimme,_BWV_140",
+    "block": "what"
+   },
+   {
+    "text": "這是 2000 年他那趟巴哈清唱劇巡禮（Bach Cantata Pilgrimage）之前的錄音室唱片，和巡禮系列的現場錄音不是同一套。",
+    "src": "https://en.wikipedia.org/wiki/Bach_Cantata_Pilgrimage",
+    "block": "story"
+   },
+   {
+    "text": "BWV 147 末段那首聖詠合唱《Jesus bleibet meine Freude》（英語世界常叫 Jesu, Joy of Man's Desiring）速度很快，一路輕快地往前跑。",
+    "src": "https://www.classicstoday.com/review/review-5124/",
+    "src2": "https://www.classicstoday.com/review/review-15362/",
+    "block": "sound"
+   },
+   {
+    "text": "樂評（David Vernier）認為 BWV 147 開場合唱有好聽的搖擺與脈動，BWV 140 開場中圍繞聖詠旋律的不同斷句對比分明。",
+    "src": "https://www.classicstoday.com/review/review-5124/",
+    "block": "sound"
+   },
+   {
+    "text": "同一位樂評整體不滿意：音樂的步調拿捏不穩、表現參差，認為比不上其他競爭版本（例如 Rifkin）；獨唱大多很好，但 Holton 的女高音像小女孩。",
+    "src": "https://www.classicstoday.com/review/review-5124/",
+    "block": "sound"
+   },
+   {
+    "text": "這首聖詠合唱在 BWV 147 第二部結尾出現，與第一部結尾是同一段音樂（歌詞不同節）。",
+    "src": "https://en.wikipedia.org/wiki/Herz_und_Mund_und_Tat_und_Leben,_BWV_147",
+    "block": "story"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "只有 classicstoday（Vernier, 2002）一家評到這張，且偏負面（Artistic 6/Sound 8）；第 5、6 條是單一樂評的感覺類判斷，沒有 src2，寫作層不可當聽感用。速度快那條屬可查事實，兩個 src 是同一網站（可能同一樂評人），不算獨立。錄音地點 MusicBrainz 作 St. Andrews Church、月份 1990-03（未另找頁面佐證）。試過：packet、src.py 兩組關鍵字、英文維基 BWV 140／147／Pilgrimage、bach-cantatas BWV140 頁（無內容）；未用 WebSearch。份量：沒查到具名獎項。"
+ },
+ {
+  "i": 77,
+  "artist": "Lorraine Hunt Lieberson",
+  "album": "Bach: Cantatas BWV 82 & 199",
+  "year": {
+   "value": 2003,
+   "recorded": "2002-05",
+   "src": "https://www.nonesuch.com/albums/bach-cantatas-bwv-82-and-199"
+  },
+  "facts": [
+   {
+    "text": "次女高音 Lorraine Hunt Lieberson 與 Craig Smith 指揮的 Orchestra of Emmanuel Music，2002 年 5 月在波士頓錄音，2003 年 9 月由 Nonesuch 發行，是她在 Nonesuch 的第一張獨唱專輯。",
+    "src": "https://www.nonesuch.com/albums/bach-cantatas-bwv-82-and-199",
+    "block": "what"
+   },
+   {
+    "text": "她先前在 Peter Sellars 執導的舞台版中演唱這兩首，在波士頓、紐約、巴黎、倫敦、琉森演出後才進錄音室，伴奏班底和演出時相同。",
+    "src": "https://www.nonesuch.com/albums/bach-cantatas-bwv-82-and-199",
+    "block": "story"
+   },
+   {
+    "text": "舞台版的 BWV 82 中，她穿著病人袍、身上接著醫療管線，把這首唱成一段準備好面對死亡的獨白。",
+    "src": "https://www.nonesuch.com/albums/bach-cantatas-bwv-82-and-199",
+    "block": "story"
+   },
+   {
+    "text": "她本來是中提琴手，1980 年以中提琴手身分加入 Emmanuel Music 樂團，之後才轉為歌手。",
+    "src": "https://www.nonesuch.com/albums/bach-cantatas-bwv-82-and-199",
+    "src2": "https://musicweb-international.com/classrev/2006/Jan06/Bach_Lieberson_796922.htm",
+    "block": "story"
+   },
+   {
+    "text": "樂團用現代樂器，不是古樂器。",
+    "src": "https://musicweb-international.com/classrev/2004/Jan04/Bach_NONESUCH7559-79692-2.htm",
+    "src2": "https://www.classical-music.com/reviews/bach-458",
+    "block": "sound"
+   },
+   {
+    "text": "有樂評認為她在 BWV 199 傳達出很強烈、近乎赤裸的情感，像歌劇一樣，情緒幅度很大。",
+    "src": "https://musicweb-international.com/classrev/2006/Jan06/Bach_Lieberson_796922.htm",
+    "block": "sound"
+   },
+   {
+    "text": "BWV 199 有一首詠嘆調速度被兩位樂評認為太慢（BBC Music 指第一首詠嘆調，MusicWeb 的 van Veen 指《Tief gebückt》）。",
+    "src": "https://www.classical-music.com/reviews/bach-458",
+    "src2": "https://musicweb-international.com/classrev/2004/Jan04/Bach_NONESUCH7559-79692-2.htm",
+    "block": "sound"
+   },
+   {
+    "text": "BBC Music 樂評指出她常由下往上滑進音符，偶爾也由上往下滑；其他地方音準很乾淨。",
+    "src": "https://www.classical-music.com/reviews/bach-458",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "BBC Music Magazine 評 4 星（滿分 5），稱 BWV 82 這一版少有對手",
+    "src": "https://www.classical-music.com/reviews/bach-458"
+   },
+   {
+    "text": "MusicWeb John Quinn 稱是他很久以來聽過最好的巴哈唱片之一",
+    "src": "https://musicweb-international.com/classrev/2006/Jan06/Bach_Lieberson_796922.htm"
+   },
+   {
+    "text": "反方：MusicWeb Johan van Veen 嚴厲批評（顫音過多、忽略字的重音、步調不佳）",
+    "src": "https://musicweb-international.com/classrev/2004/Jan04/Bach_NONESUCH7559-79692-2.htm"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "兩位 MusicWeb 樂評意見相反，情感類聽感不要當定論。packet 裡的 Yarlung 版（2003 洛杉磯現場）與 classicstoday「Lieberson Plumbs Bach’s Depths」是另一份錄音，未採用。搜尋摘要稱 Gramophone Editor's Choice（2003-12），未能開原頁，不收。"
+ },
+ {
+  "i": 78,
+  "artist": "Rachel Podger & Trevor Pinnock",
+  "album": "Bach: Sonatas for Violin and Obbligato Harpsichord, Vol. 1",
+  "year": {
+   "value": 2000,
+   "recorded": "2000-06 至 2000-08",
+   "src": "https://www.classical-music.com/reviews/chamber/bach-72"
+  },
+  "facts": [
+   {
+    "text": "小提琴家 Rachel Podger 與大鍵琴家 Trevor Pinnock 合作，古大提琴（viola da gamba）的 Jonathan Manson 加入部分曲目；Channel Classics 出版，2000 年巴哈逝世 250 週年年底推出。",
+    "src": "https://www.classical-music.com/reviews/chamber/bach-72",
+    "block": "what"
+   },
+   {
+    "text": "這裡的大鍵琴不只當伴奏：右手和小提琴各唱一條旋律，左手走低音，所以實際上是三聲部的合奏。",
+    "src": "https://www.classical-music.com/reviews/chamber/bach-72",
+    "block": "what"
+   },
+   {
+    "text": "快的樂章很有活力、帶玩心。",
+    "src": "https://www.classicstoday.com/review/review-5649/",
+    "src2": "https://www.classical-music.com/reviews/chamber/bach-72",
+    "block": "sound"
+   },
+   {
+    "text": "聲部交織聽得很清楚，錄音把細節收得分明。",
+    "src": "https://www.classicstoday.com/review/review-5649/",
+    "src2": "https://www.classical-music.com/reviews/chamber/bach-72",
+    "block": "sound"
+   },
+   {
+    "text": "BBC Music 認為錄音收音很近，清楚有餘、音色的溫暖不足。",
+    "src": "https://www.classical-music.com/reviews/chamber/bach-72",
+    "block": "sound"
+   },
+   {
+    "text": "慢樂章旋律撐得住、有時沉靜，例如 G 大調奏鳴曲 BWV 1019 短短的 Largo 很溫柔。",
+    "src": "https://www.classical-music.com/reviews/chamber/bach-72",
+    "block": "sound"
+   },
+   {
+    "text": "Classics Today 樂評不喜歡 Podger 的琴音，覺得偏簧管般的沙啞、缺少色彩；但認為兩人的詮釋讓作品活出新意。",
+    "src": "https://www.classicstoday.com/review/review-5649/",
+    "block": "sound"
+   },
+   {
+    "text": "大鍵琴的低音聽得特別扎實。",
+    "src": "https://www.classicstoday.com/review/review-5649/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "BBC Music Magazine 評 5 星",
+    "src": "https://www.classical-music.com/reviews/chamber/bach-72"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "Vol. 1：完整版（兩冊）MusicBrainz 首發 2000；Apple 本條 ℗2009 是再發行年。Jonathan Manson 有參與，artist 照抄未列。Gramophone 2001-02 Editor's Choice 僅見於搜尋摘要，未開原頁不收。story 薄：沒查到為什麼錄。試過 packet、src.py、BBC Music、WebSearch 1 次。"
+ },
+ {
+  "i": 79,
+  "artist": "Jordi Savall & Ton Koopman",
+  "album": "Bach: Sonatas for Viola da Gamba",
+  "year": {
+   "value": 2000,
+   "recorded": "2000-01",
+   "src": "https://classicalacarte.net/Fiches/9812.htm"
+  },
+  "facts": [
+   {
+    "text": "Savall（古大提琴 viola da gamba，一種夾在兩腿間演奏的弓弦樂器）與 Koopman（大鍵琴），2000 年 1 月 3 日至 5 日在加泰隆尼亞 Cardona 城堡的教堂錄音，Alia Vox 出版。",
+    "src": "https://classicalacarte.net/Fiches/9812.htm",
+    "block": "what"
+   },
+   {
+    "text": "兩人早在 1977 年 3 月就錄過這套奏鳴曲（Virgin 版），23 年後重錄。",
+    "src": "https://classicalacarte.net/Fiches/9812.htm",
+    "src2": "https://www.classicstoday.com/review/?p=6159",
+    "block": "story"
+   },
+   {
+    "text": "除了三首古大提琴奏鳴曲 BWV 1027-1029，還加了 Savall 改編自管風琴奏鳴曲的 BWV 529。",
+    "src": "https://www.classicstoday.com/review/review-4348",
+    "src2": "https://classicalacarte.net/Fiches/9812.htm",
+    "block": "what"
+   },
+   {
+    "text": "Savall 用三把不同的古大提琴（1550 年 Zanetti、1697 年 Barak Norman、1757 年 Doerffel），Koopman 用 1737 年漢堡製的 Christian Zell 大鍵琴。",
+    "src": "https://classicalacarte.net/Fiches/9812.htm",
+    "block": "sound"
+   },
+   {
+    "text": "法國 Diapason 指出和 1977 年版比，Savall 慢樂章略放慢，快樂章節奏更緊繃、裝飾音一樣多。",
+    "src": "https://classicalacarte.net/Fiches/9812.htm",
+    "block": "sound"
+   },
+   {
+    "text": "Savall 的琴音豐厚、潤澤。",
+    "src": "https://classicalacarte.net/Fiches/9812.htm",
+    "src2": "https://www.classicstoday.com/review/?p=6159",
+    "block": "sound"
+   },
+   {
+    "text": "Gramophone（Lindsay Kemp）指出同一段旋律兩人各按樂器特性彈得不同：Savall 把長音拉出漸強，大鍵琴做不到，Koopman 就用顫音與花飾裝點。",
+    "src": "https://classicalacarte.net/Fiches/9812.htm",
+    "block": "sound"
+   },
+   {
+    "text": "慢樂章情感集中、快樂章像兩件樂器在對話，聽起來新鮮有生氣。",
+    "src": "https://classicalacarte.net/Fiches/9812.htm",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Classics Today（David Vernier）10/10，「Reference Recording: This One」",
+    "src": "https://www.classicstoday.com/review/review-4348"
+   },
+   {
+    "text": "Diapason 2000 年 5 月號有評（未見分數）",
+    "src": "https://classicalacarte.net/Fiches/9812.htm"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "⚠ MusicBrainz 首發 1998-09-01 有誤：錄音日期是 2000-01（classicalacarte，與 Apple ℗2000 一致），year 取 2000。第 8 條只有 Gramophone 一家（經 classicalacarte 轉引），為感覺類不要單獨用。用 WebSearch 1 次。"
+ },
+ {
+  "i": 80,
+  "artist": "Göran Söllscher",
+  "album": "Bach: Works for Lute",
+  "year": {
+   "value": 1983,
+   "recorded": "",
+   "src": "https://bach-cantatas.com/NVP/Sollscher-G.htm"
+  },
+  "facts": [
+   {
+    "text": "瑞典吉他手 Göran Söllscher 的巴哈魯特琴作品第一集，Deutsche Grammophon 1983 年 4 月發行。",
+    "src": "https://bach-cantatas.com/NVP/Sollscher-G.htm",
+    "block": "what"
+   },
+   {
+    "text": "收 BWV 996 組曲（移到 G 小調）、BWV 997 組曲與 BWV 1000 賦格（賦格：同一條旋律在不同聲部接力追逐的寫法）。",
+    "src": "https://bach-cantatas.com/NVP/Sollscher-G.htm",
+    "block": "what"
+   },
+   {
+    "text": "錄音地點是德國漢諾威市政廳的貝多芬廳。",
+    "src": "https://bach-cantatas.com/NVP/Sollscher-G.htm",
+    "block": "story"
+   },
+   {
+    "text": "彈的不是魯特琴，也不是一般六弦吉他，而是十一弦吉他。",
+    "src": "https://www.classical-music.com/reviews/instrumental/bach-lute-suites-oct-17",
+    "src2": "https://en.wikipedia.org/wiki/G%C3%B6ran_S%C3%B6llscher",
+    "block": "sound"
+   },
+   {
+    "text": "Söllscher 以用訂製的十一弦中音吉他彈巴哈、Weiss 等巴洛克魯特琴音樂聞名。",
+    "src": "https://en.wikipedia.org/wiki/G%C3%B6ran_S%C3%B6llscher",
+    "block": "story"
+   },
+   {
+    "text": "BBC Music 樂評 Rob Ainsley 2017 年評別人的版本時仍說，想聽這些魯特琴組曲，他多半還是先拿 Söllscher 1980 年代的 DG 錄音。",
+    "src": "https://www.classical-music.com/reviews/instrumental/bach-lute-suites-oct-17",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "BBC Music 樂評（Rob Ainsley）視其 1980 年代 DG 魯特琴組曲錄音為首選",
+    "src": "https://www.classical-music.com/reviews/instrumental/bach-lute-suites-oct-17"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "沒找到這張本身的樂評；classicstoday 11-String Baroque 是 2004 年另一張，未採。聽感只有樂器可寫。錄音年月頁面只給發行 1983-04。第二集（BWV 995/998/999/1006a）是另一張。BBC 那句可能包含第二集曲目。試過：packet、src.py、bach-cantatas、英文維基、BBC、WebSearch 1 次（無專評）。"
+ },
+ {
+  "i": 81,
+  "artist": "Hopkinson Smith",
+  "album": "Bach: Suites (Arr. for Lute)",
+  "year": {
+   "value": 2013,
+   "recorded": "2012（第1–3號）",
+   "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/"
+  },
+  "facts": [
+   {
+    "text": "魯特琴家 Hopkinson Smith 把巴哈無伴奏大提琴組曲改編到撥弦樂器上演奏，Naïve 出版。",
+    "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/",
+    "src2": "https://en.wikipedia.org/wiki/Hopkinson_Smith",
+    "block": "what"
+   },
+   {
+    "text": "第 1 到第 3 號用的是 18 世紀魯特琴家 Weiss 發展的大型魯特琴，Smith 稱之為「German theorbo」：琴身較大、弦較長，聲音較飽滿。",
+    "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/",
+    "block": "sound"
+   },
+   {
+    "text": "第 4、第 6 號改用 13 組弦的巴洛克魯特琴；第 5 號用巴哈自己改給魯特琴的版本（BWV 995），再往下移調。",
+    "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/",
+    "block": "sound"
+   },
+   {
+    "text": "Smith 在解說中表示，部分速度比大提琴版慢，原因是這把琴的共鳴與和聲較飽滿。",
+    "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/",
+    "block": "sound"
+   },
+   {
+    "text": "前三首 2012 年錄音。",
+    "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/",
+    "block": "story"
+   },
+   {
+    "text": "Smith 在解說裡坦白說，有人可能不喜歡他的改編，也有人會喜歡。",
+    "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/",
+    "block": "story"
+   },
+   {
+    "text": "巴哈自己就曾把第 5 號大提琴組曲改給魯特琴，這是改編做法的先例。",
+    "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/",
+    "block": "story"
+   },
+   {
+    "text": "Smith 生於紐約，1973 年到歐洲學魯特琴，長居瑞士巴塞爾。",
+    "src": "https://en.wikipedia.org/wiki/Hopkinson_Smith",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Audiophile Audition（audaud）兩張均 5 星",
+    "src": "https://www.audaud.com/j-s-bach-suite-no-1-in-g-major-suite-no-2-in-d-minor-and-suite-no-3-in-c-major-hopkinson-smith-german-theorbo-naivej-s-bach-suite-no-4-in-b-flat-major-suite-no-6-in-2/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠ Apple 盤是 2013 年的六首合輯，原本是兩張（E 8937 第1–3號、E 8938 第4–6號）；第4–6號錄音年未查到。Apple 第5號部分曲目標 1987 年（可能沿用舊中繼資料或舊錄音，未能查證，寫作勿提錄音年）。year.value 取本合輯 ℗2013，兩張分冊原始發行年未查到。聽感只有 audaud 一家，只能寫樂器與速度。classicstoday 4296 是他彈小提琴奏鳴曲與組曲的另一張，未採。試過 packet、src.py、audaud、英文維基。"
+ },
+ {
+  "i": 82,
+  "artist": "Jordi Savall",
+  "album": "Haydn: The Seven Last Words of Christ on the Cross",
+  "year": {
+   "value": 2007,
+   "recorded": "2006-10",
+   "src": "https://classicalacarte.net/Fiches/9854.htm"
+  },
+  "facts": [
+   {
+    "text": "Savall 指揮 Le Concert des Nations 演奏海頓《十架七言》的原始管弦樂版，2006 年 10 月 2 日至 4 日在西班牙 Cádiz 的 Santa Cueva 教堂錄音，Alia Vox 出版。",
+    "src": "https://classicalacarte.net/Fiches/9854.htm",
+    "block": "what"
+   },
+   {
+    "text": "這部作品當年就是應 Cádiz 這座教堂委託、為 1787 年耶穌受難日禮拜而寫，這次是回到原場地錄音。",
+    "src": "https://classicalacarte.net/Fiches/9854.htm",
+    "src2": "https://www.classicstoday.com/review/review-14108/",
+    "block": "story"
+   },
+   {
+    "text": "這是 Savall 第二次錄它，第一次是約 1990 年的 Astrée 版，曾被視為這部作品的標竿。",
+    "src": "https://www.classicstoday.com/review/review-14108/",
+    "src2": "https://classicalacarte.net/Fiches/9854.htm",
+    "block": "story"
+   },
+   {
+    "text": "各首奏鳴曲（慢板樂章）之間插入拉丁文福音經文朗讀；有樂評覺得打斷音樂，有人覺得加分。",
+    "src": "https://www.classicstoday.com/review/review-14108/",
+    "src2": "https://www.classicstoday.com/review/review-4478/",
+    "block": "sound"
+   },
+   {
+    "text": "弦樂編制 16 人，是古樂器樂團。",
+    "src": "https://classicalacarte.net/Fiches/9854.htm",
+    "block": "sound"
+   },
+   {
+    "text": "聲音比舊版溫暖；教堂的殘響讓空間感寬但不過分。",
+    "src": "https://www.classicstoday.com/review/review-14108/",
+    "src2": "https://classicalacarte.net/Fiches/9854.htm",
+    "block": "sound"
+   },
+   {
+    "text": "第四首（「我的神，為什麼離棄我」）比舊版快了約兩分鐘，多了急迫感。",
+    "src": "https://www.classicstoday.com/review/review-14108/",
+    "block": "sound"
+   },
+   {
+    "text": "結尾的《地震》震撼力強，定音鼓像砲聲、無活塞銅管尖銳咆哮。",
+    "src": "https://classicalacarte.net/Fiches/9854.htm",
+    "src2": "https://www.classicstoday.com/review/review-14108/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Classics Today（Hurwitz）10/10，「Reference Recording: This One」",
+    "src": "https://www.classicstoday.com/review/review-14108/"
+   },
+   {
+    "text": "Diapason 5（2007 年 11 月號，Jean-Luc Macia）",
+    "src": "https://classicalacarte.net/Fiches/9854.htm"
+   },
+   {
+    "text": "Fanfare（Jerome F. Weber）稱是獨一無二分量的錄音",
+    "src": "https://classicalacarte.net/Fiches/9854.htm"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "⚠ 有新舊兩版：本卡是 2006 年錄、2007 發行的 Alia Vox SACD，不是 1990 年 Astrée 版（classicstoday 2000 那篇講舊版）。Diapason、部分法國樂評認為舊版仍略勝（說法相反，勿寫「超越舊版」）。「溫暖」的 src2 是 a54 內 Fanfare 對場地的評語。"
+ },
+ {
+  "i": 83,
+  "artist": "Fabio Biondi & Europa Galante",
+  "album": "Boccherini: String & Guitar Quintets / Minuet in A",
+  "year": {
+   "value": 2011,
+   "recorded": "",
+   "src": "https://musicbrainz.org/release-group/305276c9-65bf-4619-b71f-0bf016fe84de"
+  },
+  "facts": [
+   {
+    "text": "這是兩張舊錄音的合輯：一張是 Op.25 弦樂五重奏加上著名的《小步舞曲》，另一張是吉他五重奏與一首弦樂四重奏；演出者是 Fabio Biondi 與 Europa Galante。",
+    "src": "https://itunes.apple.com/lookup?id=694111524&entity=song&country=tw",
+    "block": "what"
+   },
+   {
+    "text": "吉他五重奏那部分的吉他手是 Giangiacomo Pinardi。",
+    "src": "https://www.classicstoday.com/review/review-10294/",
+    "block": "what"
+   },
+   {
+    "text": "D 大調吉他五重奏末樂章《Fandango》加了響板（Mauro Occhoniero 演奏）。",
+    "src": "https://www.classicstoday.com/review/review-10294/",
+    "block": "sound"
+   },
+   {
+    "text": "C 大調五重奏《La ritirata di Madrid》末樂章描寫馬德里夜晚，有一段軍隊行進的意象。",
+    "src": "https://www.classicstoday.com/review/review-10294/",
+    "block": "sound"
+   },
+   {
+    "text": "Europa Galante 使用時代樂器演奏。",
+    "src": "https://www.audaud.com/luigi-boccherini-trio-quartet-quintet-sextet-for-strings-europa-galante-fabio-biondi-virgin-classics/",
+    "block": "sound"
+   },
+   {
+    "text": "樂評認為吉他五重奏那張帶點尖銳的機智與俐落的脆勁，把音樂演得很有電力。",
+    "src": "https://www.classicstoday.com/review/review-10294/",
+    "block": "sound"
+   },
+   {
+    "text": "同一張裡的弦樂四重奏情緒較曖昧，演奏色彩明顯轉暗。",
+    "src": "https://www.classicstoday.com/review/review-10294/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Classics Today 10/10（指吉他五重奏與四重奏那張）",
+    "src": "https://www.classicstoday.com/review/review-10294/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "⚠ Apple 盤是 Virgin 2011 雙碟合輯（曲目標日期 2001-03 與 2003-11，推定是兩張原盤），只有第二張（吉他盤）找到樂評；第一張弦樂五重奏沒有樂評。year 為合輯首發。聽感第6、7條單一來源，不可用。audaud 2009 那張是另一合輯，只用來佐證古樂器。試過 packet、src.py、classicstoday、musicweb（Boccherini Guitar Quintet No.4 頁讀不到相關段落）、MusicBrainz。"
+ },
+ {
+  "i": 84,
+  "artist": "Jordi Savall",
+  "album": "Boccherini: Fandango / Musica notturna di Madrid",
+  "year": {
+   "value": 2005,
+   "recorded": "2005-07 至 2005-08",
+   "src": "https://classicalacarte.net/Fiches/9845.htm"
+  },
+  "facts": [
+   {
+    "text": "Savall 指揮 Le Concert des Nations，收吉他五重奏《Fandango》、兩首交響曲與《馬德里夜樂》，2005 年 7 月 31 日至 8 月 4 日在法國 Saint-Michel-en-Thiérache 修道院錄音，Alia Vox 出版。",
+    "src": "https://classicalacarte.net/Fiches/9845.htm",
+    "block": "what"
+   },
+   {
+    "text": "獨奏有吉他 Rolf Lislevand、大提琴 Bruno Cocset、小提琴 Manfredo Kraemer 與 Pablo Valetti，響板由 José de Udaeta 敲。",
+    "src": "https://classicalacarte.net/Fiches/9845.htm",
+    "src2": "https://www.audaud.com/boccherini-fandango-sinfonie-la-musica-notturna-di-madrid-rolf-lislevand-bruno-cocset-manfredo-kraemer-pablo-valetti-jose-de-udaete-and-le-concert-des-nations-conducted-by-jordi-savall-ali/",
+    "block": "what"
+   },
+   {
+    "text": "四首都寫於 Boccherini 住在西班牙的年代（約 1780–1790）。",
+    "src": "https://www.classicstoday.com/review/review-12509/",
+    "src2": "https://www.audaud.com/boccherini-fandango-sinfonie-la-musica-notturna-di-madrid-rolf-lislevand-bruno-cocset-manfredo-kraemer-pablo-valetti-jose-de-udaete-and-le-concert-des-nations-conducted-by-jordi-savall-ali/",
+    "block": "story"
+   },
+   {
+    "text": "《馬德里夜樂》是描寫城市夜晚的七段小品：小提琴模仿鼓聲、全撥弦模仿教堂晚鐘、最後軍隊收兵。",
+    "src": "https://www.classicstoday.com/review/review-12509/",
+    "src2": "https://www.audaud.com/luigi-boccherini-fandango-quintet-no-4-for-guitar-sinfonia-in-d-minor-grande-sinfonia-in-a-major-la-musica-notturna-di-madrid-quintettino-in-c-major-soloistsle-concert-des/",
+    "block": "sound"
+   },
+   {
+    "text": "《Fandango》末樂章加了響板。",
+    "src": "https://www.classicstoday.com/review/review-12509/",
+    "src2": "https://www.audaud.com/luigi-boccherini-fandango-quintet-no-4-for-guitar-sinfonia-in-d-minor-grande-sinfonia-in-a-major-la-musica-notturna-di-madrid-quintettino-in-c-major-soloistsle-concert-des/",
+    "block": "sound"
+   },
+   {
+    "text": "演奏熱情、有勁、節奏輕快，吉他像街頭樂手。",
+    "src": "https://www.classicstoday.com/review/review-12509/",
+    "src2": "https://www.audaud.com/luigi-boccherini-fandango-quintet-no-4-for-guitar-sinfonia-in-d-minor-grande-sinfonia-in-a-major-la-musica-notturna-di-madrid-quintettino-in-c-major-soloistsle-concert-des/",
+    "block": "sound"
+   },
+   {
+    "text": "錄音空間感好，聽得出教堂的寬敞與清楚的定位。",
+    "src": "https://www.audaud.com/luigi-boccherini-fandango-quintet-no-4-for-guitar-sinfonia-in-d-minor-grande-sinfonia-in-a-major-la-musica-notturna-di-madrid-quintettino-in-c-major-soloistsle-concert-des/",
+    "src2": "https://www.audaud.com/boccherini-fandango-sinfonie-la-musica-notturna-di-madrid-rolf-lislevand-bruno-cocset-manfredo-kraemer-pablo-valetti-jose-de-udaete-and-le-concert-des-nations-conducted-by-jordi-savall-ali/",
+    "block": "sound"
+   },
+   {
+    "text": "Fandango 是 Boccherini 用自己早先的兩首大提琴五重奏拼成。",
+    "src": "https://www.audaud.com/luigi-boccherini-fandango-quintet-no-4-for-guitar-sinfonia-in-d-minor-grande-sinfonia-in-a-major-la-musica-notturna-di-madrid-quintettino-in-c-major-soloistsle-concert-des/",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Classics Today（Levine）10/10",
+    "src": "https://www.classicstoday.com/review/review-12509/"
+   },
+   {
+    "text": "Audiophile Audition 5 星（多聲道版）",
+    "src": "https://www.audaud.com/luigi-boccherini-fandango-quintet-no-4-for-guitar-sinfonia-in-d-minor-grande-sinfonia-in-a-major-la-musica-notturna-di-madrid-quintettino-in-c-major-soloistsle-concert-des/"
+   },
+   {
+    "text": "Goldberg（Roger Tellart）稱是目錄裡「那個」版本",
+    "src": "https://classicalacarte.net/Fiches/9845.htm"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "「吉他像街頭樂手」只出自 Levine 一家；src2 佐證的是熱情輕快。story 薄：沒查到錄製緣起。audaud 寫錄音地「Ainse」應指 Aisne 省的該修道院。"
+ },
+ {
+  "i": 85,
+  "artist": "René Jacobs",
+  "album": "Mozart: La clemenza di Tito",
+  "year": {
+   "value": 2006,
+   "recorded": "2005",
+   "src": "https://en.wikipedia.org/wiki/La_clemenza_di_Tito"
+  },
+  "facts": [
+   {
+    "text": "René Jacobs 指揮 Freiburger Barockorchester 與 RIAS Kammerchor，Mark Padmore 唱 Tito、Alexandrina Pendatchanska 唱 Vitellia、Bernarda Fink 唱 Sesto，harmonia mundi 2006 年出版，2005 年錄音。",
+    "src": "https://en.wikipedia.org/wiki/La_clemenza_di_Tito",
+    "block": "what"
+   },
+   {
+    "text": "這是莫札特最後一部歌劇，為利奧波德二世加冕為波希米亞國王的慶典而寫。",
+    "src": "https://www.audaud.com/mozart-la-clemenza-di-tito-mark-padmore-tito-alexandrina-pendatchanska-vitellia-bernarda-fink-sesto-marie-claude-chappuis-annio-with-the-freiburger-barockorchester-and-rias-kammerchor-c/",
+    "block": "story"
+   },
+   {
+    "text": "宣敘調（歌劇裡近似說話的唱段）一字不刪全部演出，和幾乎所有舊版不同。",
+    "src": "https://www.classical-music.com/reviews/miscellaneous/wolfgang-amadeus-mozart",
+    "src2": "https://ionarts.blogspot.com/2007/01/la-clemenza-di-tito-last-word.html",
+    "block": "sound"
+   },
+   {
+    "text": "那些宣敘調一般認為出自學生 Süssmayr 之手，Jacobs 認為刪掉任何一個原詞都是文化破壞。",
+    "src": "https://www.classical-music.com/reviews/miscellaneous/wolfgang-amadeus-mozart",
+    "block": "story"
+   },
+   {
+    "text": "Jacobs 在第二幕高潮處還替宣敘調加上弦樂伴奏。",
+    "src": "https://www.classical-music.com/reviews/miscellaneous/wolfgang-amadeus-mozart",
+    "block": "sound"
+   },
+   {
+    "text": "戲劇張力很高、起伏劇烈，不走溫和路線。",
+    "src": "https://www.classical-music.com/reviews/miscellaneous/wolfgang-amadeus-mozart",
+    "src2": "https://www.audaud.com/mozart-la-clemenza-di-tito-mark-padmore-tito-alexandrina-pendatchanska-vitellia-bernarda-fink-sesto-marie-claude-chappuis-annio-with-the-freiburger-barockorchester-and-rias-kammerchor-c/",
+    "block": "sound"
+   },
+   {
+    "text": "BBC Music 樂評說 Jacobs 是走極端的指揮，頻繁換檔般變速，有人會受不了。",
+    "src": "https://www.classical-music.com/reviews/miscellaneous/wolfgang-amadeus-mozart",
+    "block": "sound"
+   },
+   {
+    "text": "解說冊收有 Jacobs 寫的〈關於《狄托的仁慈》的七個誤解〉。",
+    "src": "https://www.audaud.com/mozart-la-clemenza-di-tito-mark-padmore-tito-alexandrina-pendatchanska-vitellia-bernarda-fink-sesto-marie-claude-chappuis-annio-with-the-freiburger-barockorchester-and-rias-kammerchor-c/",
+    "src2": "https://ionarts.blogspot.com/2007/01/la-clemenza-di-tito-last-word.html",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Audiophile Audition（audaud）5 星",
+    "src": "https://www.audaud.com/mozart-la-clemenza-di-tito-mark-padmore-tito-alexandrina-pendatchanska-vitellia-bernarda-fink-sesto-marie-claude-chappuis-annio-with-the-freiburger-barockorchester-and-rias-kammerchor-c/"
+   },
+   {
+    "text": "BBC Music（Misha Donat）另文稱要完整戲劇衝擊與完整宣敘調首選 Jacobs，但自己略偏好 Harnoncourt",
+    "src": "https://www.classical-music.com/reviews/miscellaneous/mozart-447"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "演出者欄 cards 標 Mark Padmore 是男高音主角，卡片主角應是指揮 Jacobs。audaud 誤把 Pendatchanska 寫成 Servilia（應為 Vitellia）。維基錄音表只寫 2005，未查到月份地點（harmonia mundi PDF 抽不出文字）。用 WebSearch 1 次。"
+ }
+]
