@@ -2,7 +2,7 @@
  "v": 1,
  "per": 40,
  "roster": "roster-20260929.json",
- "updatedAt": "2026-11-17T13:19:21.296Z",
+ "updatedAt": "2026-12-26",
  "batches": [
   {
    "batch": "ar-a-001",
@@ -18558,8 +18558,9 @@
     "hermann prey",
     "alexandrov ensemble"
    ],
-   "state": "cut",
-   "note": "古典名曲名家補齊第 6 批的演出者"
+   "state": "published",
+   "note": "古典名曲名家補齊第 6 批的演出者",
+   "reviewFixes": 2
   },
   {
    "batch": "ar-d-950",
@@ -18580,8 +18581,9 @@
     "howard hanson",
     "franz welser-möst"
    ],
-   "state": "cut",
-   "note": "古典名曲名家補齊第 7 批的演出者"
+   "state": "published",
+   "note": "古典名曲名家補齊第 7 批的演出者",
+   "reviewFixes": 0
   },
   {
    "batch": "ar-d-951",
@@ -19008,7 +19010,6 @@
     "simon steen-andersen",
     "tomás luis de victoria",
     "umberto giordano",
-    "unsuk chin",
     "vincent d'indy",
     "vittorio monti",
     "wilhelm stenhammar",
@@ -19025,7 +19026,6 @@
    ],
    "keys": [
     "xian xinghai",
-    "zhou long",
     "aaron cassidy",
     "agustín barrios",
     "albert ketèlbey",
@@ -19135,7 +19135,6 @@
     "henri vieuxtemps",
     "hikaru hayashi",
     "hilda paredes",
-    "isang yun",
     "jacopo peri",
     "james erber",
     "jan ladislav dussek",
@@ -19214,7 +19213,6 @@
     "philippe hurel",
     "pierre max dubois",
     "péter eötvös",
-    "qigang chen",
     "reena esmail",
     "reginald smith brindle"
    ],

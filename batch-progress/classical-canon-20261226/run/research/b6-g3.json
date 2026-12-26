@@ -307,5 +307,408 @@
    "sound": "none"
   },
   "notes": "year 依研究包 MusicBrainz 首發 1998-09-15;錄音年月沒查到。Apple 單軌日期顯示 1991,疑為佔位值,不採。本張的錄製緣由與聽感:試過 src.py「Susan Graham Hahn」「Hahn Belle Epoque Graham Vignoles」「Hahn songs Graham Vignoles Sony」,classicstoday Hahn Complete Songs、研究包的 bostonmi/limelight 都是別場或別張;維基 en/fr 沒提本張細節。Hahn 維基的歌曲風格句是泛論早期作品,不是本張聽感,寫作層不宜當本張聲音寫。"
+ },
+ {
+  "i": 237,
+  "artist": "Philippe Jaroussky",
+  "album": "Opium: Mélodies françaises",
+  "year": {
+   "value": 2009,
+   "recorded": "2008-07",
+   "src": "https://fr.wikipedia.org/wiki/Philippe_Jaroussky"
+  },
+  "facts": [
+   {
+    "text": "這張是法國假聲男高音 Philippe Jaroussky 唱法國藝術歌曲,鋼琴是 Jérôme Ducros,2009 年由 Virgin Classics 發行。",
+    "src": "https://fr.wikipedia.org/wiki/Philippe_Jaroussky",
+    "block": "what"
+   },
+   {
+    "text": "小提琴家 Renaud Capuçon、大提琴家 Gautier Capuçon、長笛家 Emmanuel Pahud 客串幾首。",
+    "src": "https://fr.wikipedia.org/wiki/Philippe_Jaroussky",
+    "src2": "https://limelight-arts.com.au/reviews/opium-melodies-francaises-counter-tenor-philippe-jaroussky-piano-jerome-ducros-violin-renaud-capucon-cello-gautier-capucon-flute-emmanuel-pahud/",
+    "block": "what"
+   },
+   {
+    "text": "Jaroussky 在唱片解說裡說,假聲男高音通常不會跟法國歌曲聯想在一起,他發現這些歌適合自己的嗓子才決定唱。",
+    "src": "https://limelight-arts.com.au/reviews/opium-melodies-francaises-counter-tenor-philippe-jaroussky-piano-jerome-ducros-violin-renaud-capucon-cello-gautier-capucon-flute-emmanuel-pahud/",
+    "block": "story"
+   },
+   {
+    "text": "這些歌大多出自 19 世紀最後四分之一,唱片解說說靈感來自溫室的暖意與沙龍裡絲絨帷幕的氛圍。",
+    "src": "https://limelight-arts.com.au/reviews/opium-melodies-francaises-counter-tenor-philippe-jaroussky-piano-jerome-ducros-violin-renaud-capucon-cello-gautier-capucon-flute-emmanuel-pahud/",
+    "block": "what"
+   },
+   {
+    "text": "曲目選了 Reynaldo Hahn、Cécile Chaminade、Fauré、Lekeu 等人的歌,是他喜愛的作品。",
+    "src": "https://fr.wikipedia.org/wiki/Philippe_Jaroussky",
+    "block": "story"
+   },
+   {
+    "text": "錄音於 2008 年 7 月在巴黎進行。",
+    "src": "https://fr.wikipedia.org/wiki/Philippe_Jaroussky",
+    "block": "story"
+   },
+   {
+    "text": "他刻意不放大這些歌的特徵,唱得節制、細心。",
+    "src": "https://limelight-arts.com.au/reviews/opium-melodies-francaises-counter-tenor-philippe-jaroussky-piano-jerome-ducros-violin-renaud-capucon-cello-gautier-capucon-flute-emmanuel-pahud/",
+    "block": "sound"
+   },
+   {
+    "text": "慢歌偏多,樂評聽完覺得像在香氣過濃的溫室裡待了一小時。",
+    "src": "https://limelight-arts.com.au/reviews/opium-melodies-francaises-counter-tenor-philippe-jaroussky-piano-jerome-ducros-violin-renaud-capucon-cello-gautier-capucon-flute-emmanuel-pahud/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒有查到得獎或名單(limelight 有樂評,評價正面但有保留)",
+    "src": "https://limelight-arts.com.au/reviews/opium-melodies-francaises-counter-tenor-philippe-jaroussky-piano-jerome-ducros-violin-renaud-capucon-cello-gautier-capucon-flute-emmanuel-pahud/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "聽感只有 limelight 一源:試過 src.py「Jaroussky Opium Ducros mélodies」「Jaroussky Opium」(只有 limelight 一篇與 arkiv 空白商品頁;classicstoday 9457 評的是 Ferrari 那張,不收)、en/fr 維基無聲音描述。MusicBrainz 錄音 2008-07-07~13、地點 Salle Colonne;法文維基寫 Akustica 廳,場地不一致故未寫。作曲家欄「多人」正確。"
+ },
+ {
+  "i": 238,
+  "artist": "Bryn Terfel",
+  "album": "The Vagabond",
+  "year": {
+   "value": 1995,
+   "recorded": "",
+   "src": "https://musicbrainz.org/"
+  },
+  "facts": [
+   {
+    "text": "這張是威爾斯低男中音 Bryn Terfel 唱英國歌曲,鋼琴由 Malcolm Martineau 擔任,1995 年由 DG 發行。",
+    "src": "https://music.apple.com/tw/album/bryn-terfel-the-vagabond/1452205964",
+    "block": "what"
+   },
+   {
+    "text": "Vaughan Williams 的《旅行之歌》用的是 Stevenson 的詩,唱一個看盡世事但意志堅定的流浪旅人。",
+    "src": "https://en.wikipedia.org/wiki/Songs_of_Travel",
+    "block": "what"
+   },
+   {
+    "text": "《旅行之歌》寫於 1901 到 1904 年,是 Vaughan Williams 第一次大規模寫歌的嘗試。",
+    "src": "https://en.wikipedia.org/wiki/Songs_of_Travel",
+    "block": "story"
+   },
+   {
+    "text": "開頭的〈The Vagabond〉用沉重的進行曲式鋼琴和弦,描繪穿越英國鄉間的艱苦旅程。",
+    "src": "https://en.wikipedia.org/wiki/Songs_of_Travel",
+    "block": "sound"
+   },
+   {
+    "text": "曲目裡多首歌用 Housman 詩集《A Shropshire Lad》(1896),詩裡反覆出現年輕人、士兵與早逝。",
+    "src": "https://en.wikipedia.org/wiki/A_Shropshire_Lad",
+    "block": "what"
+   },
+   {
+    "text": "喬治·巴特沃思特別受 Housman 的詩吸引,1911、1912 年寫出兩組聲樂套曲。",
+    "src": "https://en.wikipedia.org/wiki/A_Shropshire_Lad",
+    "block": "story"
+   },
+   {
+    "text": "Terfel 1988 年贏得威爾斯青年歌手比賽,1989 年從倫敦市政廳音樂院畢業,1992 年與 DG 簽下專屬合約。",
+    "src": "https://en.wikipedia.org/wiki/Bryn_Terfel",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒有查到確證的得獎:一個賣家頁說本張入圍 Gramophone 獎,但 Gramophone 原頁打不開、未確認",
+    "src": "https://music.apple.com/tw/album/bryn-terfel-the-vagabond/1452205964"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "year 依研究包 MusicBrainz 首發 1995-06-27。WebSearch(本組唯一一次)找到 Gramophone 1995-08 樂評頁與 Presto(1995-02-09 於 Henry Wood Hall 錄音),兩站打不開/不許開,未採,主線可考慮確認。本張聽感:試過 src.py「Terfel Vagabond Martineau」、DG 商品頁(無內文)、classical.net(空)、musicweb Sea Songs 與 classicstoday Silent Noon(都是別張)、bostonmi 兩篇為音樂會,一句描述 The Vagabond 的現場不收。sound 那條是作品寫法,非本錄音聽感。Ireland 的歌沒查到詩的來源。"
+ },
+ {
+  "i": 239,
+  "artist": "José Carreras",
+  "album": "Ramírez: Misa Criolla / Navidad Nuestra",
+  "year": {
+   "value": 1988,
+   "recorded": "1987",
+   "src": "https://www.audaud.com/ariel-ramirez-misa-criolla-navidad-en-verano-navidad-nuestra-jose-carreras-tenornavidad-nuestra-philipsfirst-impression-music/"
+  },
+  "facts": [
+   {
+    "text": "《米薩‧克里奧拉》是阿根廷作曲家 Ariel Ramírez 1964 年的彌撒曲,用西班牙文唱,以阿根廷與安地斯一帶的民間節奏寫成。",
+    "src": "https://en.wikipedia.org/wiki/Ariel_Ram%C3%ADrez",
+    "src2": "https://www.audaud.com/ariel-ramirez-misa-criolla-navidad-en-verano-navidad-nuestra-jose-carreras-tenornavidad-nuestra-philipsfirst-impression-music/",
+    "block": "what"
+   },
+   {
+    "text": "它是梵蒂岡第二次大公會議允許用本地語言之後最早一批非拉丁文彌撒之一。",
+    "src": "https://en.wikipedia.org/wiki/Ariel_Ram%C3%ADrez",
+    "block": "story"
+   },
+   {
+    "text": "這次錄音 1987 年在西班牙完成,Carreras 主唱,合唱是 Coral Salvé de Laredo 與畢爾包合唱協會。",
+    "src": "https://www.audaud.com/ariel-ramirez-misa-criolla-navidad-en-verano-navidad-nuestra-jose-carreras-tenornavidad-nuestra-philipsfirst-impression-music/",
+    "src2": "https://www.audaud.com/missa-missa-luba-troubadours-of-king-baudouinguido-haazen-ariel-remirez-misa-criolla-jose-carrerascoral-salve-de-laredochoral-society-of-bilbaojose-luis-ocejo-misa-flame/",
+    "block": "what"
+   },
+   {
+    "text": "Carreras 錄這張時還沒病倒;同年他拍攝《波希米亞人》時被診斷出急性淋巴性白血病,之後康復並在 1988 年復出。",
+    "src": "https://www.pizzicato.lu/hommage-an-jose-carreras/",
+    "src2": "https://en.wikipedia.org/wiki/Jos%C3%A9_Carreras",
+    "block": "story"
+   },
+   {
+    "text": "作曲家 Ramírez 本人參與了這次錄音。",
+    "src": "https://en.wikipedia.org/wiki/Jos%C3%A9_Carreras",
+    "src2": "https://music.apple.com/tw/album/ramirez-missa-criolla-navidad-nuestra-navidad-en-verano/1452578762",
+    "block": "story"
+   },
+   {
+    "text": "伴奏用了南美小吉他 charango、直吹笛 quena、排笛 siku 與多種民間打擊樂器,合唱團至少四十人。",
+    "src": "https://www.audaud.com/ariel-ramirez-misa-criolla-navidad-en-verano-navidad-nuestra-jose-carreras-tenornavidad-nuestra-philipsfirst-impression-music/",
+    "block": "sound"
+   },
+   {
+    "text": "專輯另收《Navidad Nuestra》,是敘述耶穌降生故事的六首歌,歌詞出自 Félix Luna。",
+    "src": "https://www.audaud.com/ariel-ramirez-misa-criolla-navidad-en-verano-navidad-nuestra-jose-carreras-tenornavidad-nuestra-philipsfirst-impression-music/",
+    "src2": "https://en.wikipedia.org/wiki/Ariel_Ram%C3%ADrez",
+    "block": "what"
+   },
+   {
+    "text": "這張是最暢銷的「平民彌撒」錄音之一,很多聽眾是被 Carreras 渾厚的嗓音吸引。",
+    "src": "https://www.audaud.com/ariel-ramirez-misa-criolla-navidad-en-verano-navidad-nuestra-jose-carreras-tenornavidad-nuestra-philipsfirst-impression-music/",
+    "block": "after"
+   },
+   {
+    "text": "Ramírez 說寫這部彌撒的念頭來自二戰後在德國遇見冒險替納粹囚犯送食物的兩位女子。",
+    "src": "https://en.wikipedia.org/wiki/Ariel_Ram%C3%ADrez",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "audaud 給 FIM K2HD 再版五顆星,並稱它很可能是史上最暢銷的平民彌撒錄音",
+    "src": "https://www.audaud.com/ariel-ramirez-misa-criolla-navidad-en-verano-navidad-nuestra-jose-carreras-tenornavidad-nuestra-philipsfirst-impression-music/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "year 依 audaud 2007(Philips CD 1988 首發)與 Apple ℗1988。維基 Carreras 寫指揮是作曲家本人,audaud 與 Apple 掛名合唱指揮 José Luis Ocejo(部分曲目 Damián Sánchez),Ramírez 在 Apple 部分單軌掛名;寫作層勿寫「作曲家指揮」。維基 Ramírez 頁稱 Carreras 版為 1990,與其他來源矛盾(1990 是舊金山現場影片)。audaud 有 Philips 原版聲音偏混濁的說法,一源,未收。"
+ },
+ {
+  "i": 240,
+  "artist": "Maurice Duruflé",
+  "album": "Duruflé: Requiem, Op. 9",
+  "year": {
+   "value": 1958,
+   "recorded": "1958–1959",
+   "src": "https://fr.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)"
+  },
+  "facts": [
+   {
+    "text": "這是作曲家 Duruflé 親自指揮自己《安魂曲》的錄音,樂團是 Lamoureux 音樂會協會樂團,獨唱 Hélène Bouvier 與 Xavier Depraz,管風琴是 Marie-Madeleine Duruflé-Chevalier。",
+    "src": "https://fr.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "block": "what"
+   },
+   {
+    "text": "用的是 1947 年的大管弦樂版本,原發行是 Erato。",
+    "src": "https://musicwebinternational.com/2024/03/durufle-requiem-poulenc-lenten-motets-hyperion/",
+    "src2": "https://fr.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "block": "what"
+   },
+   {
+    "text": "《安魂曲》的素材幾乎全來自葛利果聖歌的追思彌撒。",
+    "src": "https://en.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "src2": "https://fr.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "block": "what"
+   },
+   {
+    "text": "這部曲子起於 1941 年維琪政府的委託,原本要寫交響詩,他改寫安魂曲,1947 年完成,題獻給父親。",
+    "src": "https://en.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "src2": "https://fr.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "block": "story"
+   },
+   {
+    "text": "和佛瑞的《安魂曲》一樣,他略去大部分〈震怒之日〉,整體偏向寧靜、沉思。",
+    "src": "https://en.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "src2": "https://fr.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "block": "sound"
+   },
+   {
+    "text": "Duruflé 本人偏好大編制的管弦樂版,勝過管風琴版與小編制版。",
+    "src": "https://www.classicstoday.com/review/reference-recording-durufle-requiem/",
+    "block": "story"
+   },
+   {
+    "text": "樂評認為作曲家自己這版錄音聲音偏混濁。",
+    "src": "https://www.classicstoday.com/review/reference-recording-durufle-requiem/",
+    "block": "sound"
+   },
+   {
+    "text": "他寫曲時正在寫一套以葛利果聖歌為素材的管風琴組曲,草稿就併進了安魂曲。",
+    "src": "https://en.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "src2": "https://fr.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "法文維基記這張 Erato LP 獲 Grand Prix du Disque",
+    "src": "https://fr.wikipedia.org/wiki/Requiem_(Durufl%C3%A9)"
+   },
+   {
+    "text": "classicstoday 參考錄音文提到作曲家自己的版本,但認為音質偏濁、好錄音另有其他",
+    "src": "https://www.classicstoday.com/review/reference-recording-durufle-requiem/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠Apple 版是再版公司 Alexandre Bak 的 2023 重製,廠牌應為 Erato;研究包演出者欄空白,應為 Maurice Duruflé(指揮)。年份來源不一:法文維基 Erato LP 1958,musicweb 說作曲家 1959 年錄(Apple ℗1959),year.value 暫取 1958,主線可改 1959。MusicBrainz release-group 查詢遇忙未取得。聽感只有 classicstoday 一源(且是負面音質);第 5 條是作品性格非本錄音。合唱團為 Philippe Caillard 與 Stéphane Caillat 合唱團(法文維基)。"
+ },
+ {
+  "i": 241,
+  "artist": "André Rieu",
+  "album": "Strauss & Co",
+  "year": {
+   "value": 1994,
+   "recorded": "",
+   "src": "https://classicalcandor.blogspot.com/2020/07/from-holland-with-love-cd-review.html"
+  },
+  "facts": [
+   {
+    "text": "這張是荷蘭小提琴家 André Rieu 帶 Johann Strauss Orchestra 演奏圓舞曲、波卡與輕歌劇旋律,1994 年由 Philips Classics 發行。",
+    "src": "https://classicalcandor.blogspot.com/2020/07/from-holland-with-love-cd-review.html",
+    "block": "what"
+   },
+   {
+    "text": "錄音地點是荷蘭 Kerkrade 的 Wijngrachttheater。",
+    "src": "https://classicalcandor.blogspot.com/2020/07/from-holland-with-love-cd-review.html",
+    "block": "story"
+   },
+   {
+    "text": "Rieu 1987 年把原本的沙龍樂隊擴編,改名 Johann Strauss Orchestra,專攻圓舞曲。",
+    "src": "https://nl.wikipedia.org/wiki/Andr%C3%A9_Rieu",
+    "src2": "https://en.wikipedia.org/wiki/Andr%C3%A9_Rieu",
+    "block": "story"
+   },
+   {
+    "text": "1994 年他的大突破是蕭士塔高維契那首〈第二圓舞曲〉,意外成為熱門歌曲,在荷蘭 Mega Top 50 榜上待了 30 週。",
+    "src": "https://nl.wikipedia.org/wiki/Andr%C3%A9_Rieu",
+    "block": "story"
+   },
+   {
+    "text": "1995 年他在阿賈克斯對拜仁慕尼黑的歐冠準決賽中場演奏〈第二圓舞曲〉。",
+    "src": "https://nl.wikipedia.org/wiki/Andr%C3%A9_Rieu",
+    "block": "after"
+   },
+   {
+    "text": "他邊拉小提琴邊帶團,沿用小約翰·史特勞斯那種做法。",
+    "src": "https://nl.wikipedia.org/wiki/Andr%C3%A9_Rieu",
+    "block": "story"
+   },
+   {
+    "text": "當時樂團只有約二十人,錄得很近、殘響明顯,聽起來比實際人數大。",
+    "src": "https://classicalcandor.blogspot.com/2020/07/from-holland-with-love-cd-review.html",
+    "block": "sound"
+   },
+   {
+    "text": "演奏熱鬧、有勁、玩得開心,不講究細膩。",
+    "src": "https://classicalcandor.blogspot.com/2020/07/from-holland-with-love-cd-review.html",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "荷蘭 Edison 大眾獎 1995(維基列在他名下,未指明是否本張)",
+    "src": "https://nl.wikipedia.org/wiki/Andr%C3%A9_Rieu"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠爆紅與中場兩件事只有荷文維基一源,第二來源沒找到:試過 en/de 維基 Rieu、de/en 蕭士塔高維契組曲條目、nl 搜尋、andrerieu.com 傳記、dutchcharts.nl(Cloudflare 擋)、src.py「Rieu Strauss Co Second Waltz」(無);銷量數字沒查到。candor 評的是美國版 From Holland with Love(Philips 522 933-2),曲目頭尾與 Apple 吻合但未逐軌核對,且未提第二圓舞曲。中場的年份是 1995,晚於本張發行。作曲家欄漏了多位(Stolz 等),不影響。"
+ },
+ {
+  "i": 242,
+  "artist": "Matthias Goerne",
+  "album": "Eisler: The Hollywood Songbook",
+  "year": {
+   "value": 1998,
+   "recorded": "1998-07",
+   "src": "https://musicbrainz.org/"
+  },
+  "facts": [
+   {
+    "text": "德國男中音 Matthias Goerne 與鋼琴家 Eric Schneider 錄的艾斯勒《好萊塢歌本》,屬 Decca 的「頹廢音樂」系列。",
+    "src": "https://www.pizzicato.lu/ein-ereignis/",
+    "block": "what"
+   },
+   {
+    "text": "這些歌寫於 1942 到 1943 年艾斯勒流亡加州聖塔莫尼卡期間,唱的是對歐洲戰事的絕望與厭惡、流亡的疏離和對德國文化的想念。",
+    "src": "https://de.wikipedia.org/wiki/Hollywooder_Liederbuch",
+    "src2": "https://www.pizzicato.lu/ein-ereignis/",
+    "block": "what"
+   },
+   {
+    "text": "歌詞多半出自布萊希特,另有賀德林、莫里克、歌德等人。",
+    "src": "https://de.wikipedia.org/wiki/Hollywooder_Liederbuch",
+    "src2": "https://en.wikipedia.org/wiki/Hanns_Eisler",
+    "block": "what"
+   },
+   {
+    "text": "艾斯勒的音樂和布萊希特的詩在 1933 年後遭納粹禁止,兩人都流亡,1942 年艾斯勒到洛杉磯與布萊希特會合。",
+    "src": "https://en.wikipedia.org/wiki/Hanns_Eisler",
+    "block": "story"
+   },
+   {
+    "text": "歌本不是照順序排的聯篇歌曲,常被形容像艾斯勒的音樂日記;整套到 1982 年才首次完整演出。",
+    "src": "https://de.wikipedia.org/wiki/Hollywooder_Liederbuch",
+    "block": "story"
+   },
+   {
+    "text": "曲風橫跨晚期浪漫、印象派、表現主義、十二音列,偶爾帶一點流行歌與藍調。",
+    "src": "https://de.wikipedia.org/wiki/Hollywooder_Liederbuch",
+    "block": "sound"
+   },
+   {
+    "text": "許多歌有舒曼、布拉姆斯、沃爾夫式的浪漫味,卻常在你以為會怎樣時突然轉向。",
+    "src": "https://www.audaud.com/hanns-eisler-ernste-gesang-lieder-with-piano-on-poems-by-brecht-sonata-no-1-matthias-goerne-bar-thomas-larcher-p-ensemble-resonanz-harmonia-mundi/",
+    "src2": "https://de.wikipedia.org/wiki/Hollywooder_Liederbuch",
+    "block": "sound"
+   },
+   {
+    "text": "艾斯勒後來因冷戰被列入好萊塢黑名單。",
+    "src": "https://en.wikipedia.org/wiki/Hanns_Eisler",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "pizzicato 稱 Goerne 是當代最好的藝術歌曲詮釋者之一(整個人,非本張);本張沒查到具名獎項",
+    "src": "https://www.pizzicato.lu/ein-ereignis/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "year 與錄音 1998-07(Henry Wood Hall)依研究包 MusicBrainz。聽感是作品寫法,沒有本張演唱的樂評:試過 src.py「Goerne Eisler Hollywood Liederbuch Schneider」「Goerne Hollywood Songbook Decca Entartete Musik」(只有別張)、研究包 audaud/pizzicato(評 2013 Harmonia Mundi 新錄音,僅取背景與一句回顧 Decca 版)、de 維基。audaud 那條 sound 講的是歌本作品,不可寫成 Goerne 的唱法。pizzicato 寫 Goerne 在「Entartete Musik」系列與 Schneider 錄過,即本張。"
  }
 ]
