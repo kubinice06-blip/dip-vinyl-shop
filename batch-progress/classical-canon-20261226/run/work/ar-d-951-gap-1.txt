@@ -1,0 +1,69 @@
+你是 dip vinyl 藝人介紹產線的「補洞層」代理，批次 ar-d-951 第 1 組（10 位）。
+
+工作目錄：/home/user/dip-vinyl-shop/desc-tools（相對路徑以此為準）。不動任何 git、不動 PROJECT_MEMORY.md。
+**暫存檔一律放在 scratchpad 底下的 ar-d-951-g1/ 資料夾，不讀、不寫其他資料夾**（多支代理共用 scratchpad，曾有代理誤讀別組暫存檔）。
+
+先完整讀：
+1. prompts/artist-gap-base.md（本層規則，最優先；含 pubIssues 欄、「同名不同人」、失敗請求不計入搜尋上限）
+2. prompts/research-base.md（查證規則；「工作目錄」「不動 git」照 artist-gap-base 為準）
+3. prompts/writer-base.md「文字」節開頭兩條用語規則（中國不寫中國大陸、不用大陸代稱；蔣中正寫蔣介石），facts 的 f 欄也照寫。
+4. 範例：batches/artist/research/ar-trial-v3-g1.json 是新格式完成品，照它的形狀與 legacy 格的深度做。
+
+背景：店主要的是「這個人從哪裡來、音樂上做了什麼、為什麼重要」，不要履歷。**legacy 格最重要**：後輩點名受他影響、
+跨地域或社會現象、有出處的共識評價（維基首段 widely regarded as…、名人堂、國家級榮譽、權威票選、紀念規模）。只收有來源的共識。
+若這個人最有名的是一段人生故事（消失、轉行、早逝的經過、拒絕回歸、身後才被發現），把故事細節逐條收齊，每條兩源。
+「第一位／最早／唯一」類宣稱：兩源之外，還要想一下有沒有明顯反例；拿不準就放 notes 不放 facts。
+**獎項的主詞要寫對**：樂團得的獎不要寫成主唱得的，反之亦然。
+**來源按風險分級**（詳見 artist-gap-base.md）：生卒年、成員異動、出道作、獎項、名次、「第一／唯一」、爭議、數字這類高風險事實要 src＋src2 兩源（第二源實際開頁讀到），湊不到就移進 notes 寫「單源」；
+身世、家庭、養成、音樂風格與聲音、合作關係、人物故事、具名說法這類低風險事實，一個可靠來源（官網、主流媒體深度報導或訪談、訃聞、非 AI 百科、專書）即可，facts 標 `"single": true`。
+例外：搖滾名人堂官網對入選者的介紹、典禮引介人的致詞，可以單源放進 notes，開頭寫「名人堂官方（可具名單源）」，附原文要點與網址；寫作層會寫成「搖滾名人堂稱…」。
+日本、東亞人名照原文漢字收，QA 若把人名裡的「国」等字誤判成簡體，保留原名、在 notes 註明。
+
+共同特注（**「避免」不是「禁止」**：預設不收，但若它正是這個人份量或故事的核心，可兩源收進 facts、在 notes 註明「必要例外」）：在世者累計銷量、串流、座數、場次、認證倍數與排行榜名次；樂評媒體與雜誌榜單名次。
+**題材沒有禁區（店主 2026-07-31 裁定）**：政治立場與行動、社會運動、審查與禁演、逮捕／官司／指控、成癮、病況、死因、婚姻與私人關係、爭議都照收進 facts，往往就是招牌事實；只要兩源，未定讞的指控寫明是指控與後來結果，涉逝者與受害者語氣克制（不獵奇、不渲染）。
+名字常見、可能同名混卡的藝人一律照 poolAlbums 確認身分。兩源若是同站不同條目或同出版集團，在 notes 註明「非獨立」。
+不要逐字引用或轉貼歌詞，也不要在輸出或回覆裡重述露骨內容。請求標頭不得帶店主 email 或任何個人資訊（User-Agent 只寫 dip-vinyl-shop/1.0，不附 GitHub 帳號或網址）。
+
+**省額度做法（2026-10-03 店主定案，ar-c-007 起）**：
+1. **並行發請求**：同一位藝人要查的東西先想好，**在同一則訊息裡一次發出多個 WebSearch，下一則訊息再一次發出多個 WebFetch**，不要一次只發一個。
+   讀事實庫與維基預抓也一樣，用一個 node 指令一次印出本組 10 位，不要一位一位讀。
+2. **維基已預抓**：batches/artist/cache/ar-d-951-wiki.json（en／local 是英文與母語維基的導言與生平、風格、影響段落；wikidata 是生卒年與出生地）。
+   一次讀全組：node -e "const a=require('./batches/artist/cache/ar-d-951-wiki.json');const k=new Set(process.argv.slice(1));console.log(JSON.stringify(a.filter(x=>k.has(x.key)),null,1))" '鍵1' '鍵2' …
+   這些內容視同已開頁讀到，可直接當 src（網址照抄該條 url），**不要再 WebFetch 已預抓的維基頁**。英文與母語維基、wikidata 屬同一來源家族（非獨立），第二源仍要一個非維基的網站。
+   條目帶 warn 的（頁面沒提到卡池專輯）先對 poolAlbums 確認身分，對不上就當沒有、照常搜尋。
+3. **以下網站在雲端必擋，不要開**：allmusic.com、rollingstone.com、billboard.com、variety.com（轉 tollbit 回 402）、npr.org、allaboutjazz.com、jazztimes.com、washingtonpost.com、theguardian.com、pitchfork.com、kennedy-center.org、cbc.ca、soultracks.com；britannica.com 四成失敗，有替代就不開。
+   能開的第二源：encyclopedia.com、udiscovermusic.com、loudersound.com、nme.com、stereogum.com、consequence.net、downbeat.com、daily.bandcamp.com、daily.redbullmusicacademy.com、ra.co、rockhall.com、blues.org、官方網站與廠牌頁、地方報與訃聞、日文 CDJournal／natalie.mu 等。
+4. 一格已有兩源就停；一頁能補多格就一次問完，同一頁不開兩次。
+
+事實庫：batches/artist/facts/ar-d-951-facts.json（檔案大，用 node 依 key 一次取本組，不要整檔讀）。
+讀法例：node -e "const a=require('./batches/artist/facts/ar-d-951-facts.json');const k=new Set(process.argv.slice(1));console.log(JSON.stringify(a.filter(x=>k.has(x.key)).map(x=>({...x,published:x.published.map(p=>({album:p.album,desc:p.desc}))})),null,1))" '鍵1' '鍵2' …
+研究稿事實很少或沒有的藝人（事實庫 research 為空）等於從零查，八次搜尋內優先湊 origin 與 legacy 的兩源。
+
+本組（key｜名冊名）：
+- hagen quartett｜Hagen Quartett
+- sándor végh & camerata salzburg｜Sándor Végh & Camerata Salzburg
+- lily laskine & jean-pierre rampal｜Lily Laskine & Jean-Pierre Rampal
+- george szell & budapest string quartet｜George Szell & Budapest String Quartet
+- martin fröst｜Martin Fröst
+- eugene istomin, isaac stern & leonard rose｜Eugene Istomin, Isaac Stern & Leonard Rose
+- melos quartet｜Melos Quartet
+- leonard bernstein & juilliard string quartet｜Leonard Bernstein & Juilliard String Quartet
+- heinz holliger & alfred brendel｜Heinz Holliger & Alfred Brendel
+- smetana quartet｜Smetana Quartet
+
+輸出：batches/artist/research/ar-d-951-g1.json。每位補查上限 8 次（取不到內容的請求不計入，另記 failedFetches）。
+**每做完 3 位就寫檔；輸出檔已有內容就讀進來接續，不要從頭重寫**（容器會重啟）。
+完成後自己跑 node qa-artist.mjs gap ar-d-951（其他組沒交件時會報「缺 N 位」，那條忽略，其餘修到 0；搜尋次數照實記）。
+回報只寫：每位三格狀態與搜尋次數、同名混卡、pubIssues 條數、查不到的格。不要覆述事實原文。
+
+**本批補充（優先於上文）**
+1. **WebSearch 整組合計最多 2 次**（整個工作階段共用額度快用完，只留給預抓維基幾乎沒內容的人，其他人一次都不要用），先用預抓的維基（en／local／wikidata，合掛名的另有 `members`，每位一頁）＋WebFetch 已知網址：bach-cantatas.com 的人物頁（https://www.bach-cantatas.com/Bio/姓-名.htm）、樂團／演奏家官網、廠牌人物頁、訃聞、colinscolumn.com、musicweb-international.com、encyclopedia.com、naxos 以外的節目冊。
+2. 這批幾乎全是**合奏**：四重奏、三重奏，或兩三位獨奏家為一張唱片湊在一起。一筆介紹要講清楚：誰是誰（每位一句：哪國人、拉什麼吹什麼）、怎麼湊在一起、是長年固定的團還是只為這張唱片。每條 facts 的 f 開頭寫清楚主詞是誰。常見的大名字（Perlman、Yo-Yo Ma、Isaac Stern、Argerich、Ashkenazy、Szell、Bernstein、Ozawa）站上多半已有自己的介紹，各收兩三條重點就好，**重點放在這個組合的故事**。
+3. 固定的團（Hagen Quartett、Melos Quartet、Smetana Quartet、Suk Trio、Florestan Trio、Melos Ensemble、Boskovsky Ensemble、Takács Quartet、Budapest String Quartet）：哪一年在哪裡成立、團名怎麼來、成員怎麼換過、有什麼特別的習慣（例如全部背譜演出、四個人是兄弟姊妹、團員全換過國籍）、哪一年解散。**Melos Quartet（德國斯圖加特的弦樂四重奏）和 Melos Ensemble（倫敦的管弦樂手合奏團）是兩個團，不要混。**
+4. 音樂聽起來怎樣（速度、編制、樂器、音色、誰當主角）至少收兩條，要有出處；真的查不到就在 notes 寫明試過哪裡。
+5. 卡池專輯：看 /home/user/dip-vinyl-shop/batch-progress/classical-canon-20261226/run/cards.json（artist 欄對到的那張），用來確認身分和「為哪張唱片湊在一起」，不必查唱片細節。
+6. User-Agent 只寫 `dip-vinyl-shop/1.0`。維基 API 目前限速很嚴，預抓檔已有的不要再抓。
+7. 線索（要查證才收）：Hagen Quartett 是奧地利薩爾茲堡的兄弟姊妹四重奏；Végh 是匈牙利小提琴家、晚年帶薩爾茲堡室內樂團；Laskine 是法國豎琴家、和長笛家 Rampal 帶紅莫札特那首雙協奏曲；Budapest 四重奏後來的團員沒有一個是匈牙利人；Istomin／Stern／Rose 三重奏是固定搭檔；Holliger 是瑞士雙簧管家兼作曲家；Smetana Quartet 以背譜演出聞名；Wlach 是維也納愛樂的首席單簧管；Tuckwell 是澳洲法國號手；Boskovsky Ensemble 由維也納愛樂首席 Willi Boskovsky 帶領；Nakariakov 是吹小號（也吹 flugelhorn）的俄國人；Suk Trio 由 Josef Suk（作曲家蘇克的孫子、德弗札克的曾孫）創立；Lindberg 是第一批以長號獨奏為業的人；Baumann 是德國法國號手；Andrew 是 Neville Marriner 的兒子；Bolling 的《長笛與爵士鋼琴三重奏組曲》在美國古典榜待了很久。
+8. 爭議與敏感事項要兩個來源才收，寫明年份與結果；在世者近況不要寫死。
+9. 回報限 6 行。
+10. 預抓沒抓到的兩個：**Hagen Quartett** 查英文維基「Hagen Quartet」、德文維基「Hagen Quartett」與四重奏官網；**Boskovsky Ensemble** 沒有獨立條目，查「Willi Boskovsky」（英、德文維基，看他帶的小樂團與 Vanguard 錄音）。合掛名若 `members` 只抓到第一位，另一位用英文維基補。

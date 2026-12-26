@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜第 4 批演出者介紹 29 位上線（ar-d-947），補修卡 164 簡介
+
+接第 4 批（小提琴與大提琴 41 張）。還沒有介紹的演出者 29 位補上（含八筆合掛名）。
+
+- 主線逐位對研究稿審，改 16 處：多半是「據載」改成「據說」或直接寫事實、合掛名兩邊各交代清楚、重複的軼事拿掉；Piatigorsky 的華爾頓協奏曲查過維基曲目條目，改成肯定句。
+- 卡 164 上一批漏套的簡介修改補上（`b4-w2.json`、manifest、KV 都改了，回讀一致）。
+- 第 8～10 批演出者的名冊、切批、萃取已先做（`ar-d-951`～`953`，共 88 位），還沒寫。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-947-out-*.json`、`desc-tools/batches/artist/progress.json`、`data/artist-intros/*`、`onboarding-manifest-classical-canon-b04.json`。
+- 驗證：`qa-artist.mjs out ar-d-947` 0 處；`build-artist-intros.mjs` 11,093 位、64 個分片。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 4 批（小提琴與大提琴 41 張）上架
 
 接第 3 批，同一個工作階段。Perlman 與 Zukerman 雙小提琴、Grumiaux 與 Haskil、Szeryng、Rostropovich 與 Argerich、Rabin、Milstein、林昭亮、鄭京和、Midori、寧峰、金本索里、張漢娜、秦立巍、楊文信、胡乃元等。
