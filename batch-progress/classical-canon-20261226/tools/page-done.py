@@ -8,14 +8,21 @@ for b in range(1,15):
     for a in json.load(open(f'onboarding-manifest-classical-canon-b{b:02d}.json',encoding='utf8'))['albums']: M[a['_n']]=(b,a)
 seed={(r[0],r[1]):r for r in json.load(open('seed_cards.json',encoding='utf8'))}
 old=json.load(open(os.path.join(OLD,'albums.json'),encoding='utf8')); cjk=re.compile(r'[\u3040-\u30ff\u4e00-\u9fff]')
+gone={r[0] for r in old if (M[r[0]][1]['artist'],M[r[0]][1]['album']) not in seed}   # 上架後又移除的卡，不列
+old=[r for r in old if r[0] not in gone]
 keys=[(M[r[0]][1]['artist'],M[r[0]][1]['album']) for r in old]
 code=json.loads(subprocess.run(['node','-e','const S=require(process.cwd()+"/dip-shop.js");const D=S.albumCode?S:globalThis.DipShop;let t="";process.stdin.on("data",d=>t+=d).on("end",()=>console.log(JSON.stringify(JSON.parse(t).map(([a,b])=>D.albumCode(a,b)))))'],input=json.dumps(keys),capture_output=True,text=True,check=True).stdout)
-assert len(set(code))==len(old)==548
+assert len(set(code))==len(old)
 new=[]
 for r,c in zip(old,code):
     b,a=M[r[0]]; assert b==r[1]
     y=seed[(a['artist'],a['album'])][6]; assert isinstance(y,int),(r[0],y)
     new.append([r[0],b,a['artist'],'' if cjk.search(a['artist']) else r[3],a['album'],y,r[6],r[7],r[8],r[9],c])
+L=json.load(open(os.path.join(OLD,'people.json'),encoding='utf8'))   # 名家：拿掉移除的專輯；一張唱片都不剩的人也不列
+for r in L: r[6]=[n for n in r[6] if n not in gone]
+keep=[i for i,r in enumerate(L) if r[4] or r[5] or r[6]]; seq={i:j for j,i in enumerate(keep)}; L=[L[i] for i in keep]; print('people',len(L))
+open(os.path.join(OUT,'people.json'),'w',encoding='utf8').write('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in L)+'\n]\n')
+for r in new: r[9]=[seq[i] for i in r[9]]   # 這一欄是名家的序，有人拿掉就要重編
 open(os.path.join(OUT,'albums.json'),'w',encoding='utf8').write('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in new)+'\n]\n')
 C=os.path.join(OUT,'..','cov2'); os.makedirs(C,exist_ok=True); os.makedirs(os.path.join(OUT,'covers'),exist_ok=True)
 def get(n):

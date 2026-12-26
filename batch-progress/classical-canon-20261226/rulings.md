@@ -257,3 +257,6 @@
 - 留空 30 張：十三位以上的合輯（Sutherland《The Art of the Prima Donna》、Caruso 全集、三大男高音、Kreisler 1926–27、Ysaÿe 全集、Motherland 等）、
   全是民謠的《Wood Works》、電影主題合輯《Cinema Serenade》，以及曲目對不上的
   （Gary Karr、Kubelík、Suggia、Harrison、曹秀美、Cortot Victor、Sollberger、Byron Janis 盒裝、朱宗慶《璀璨時刻》）。
+
+## 上架後移除
+- 468 David Daniels《Handel: Operatic Arias》：店主指示移除。照移出卡池的老規矩做：seed 拿掉、記進 `data/pool-removed.json`（不會被加回去），card_catalog 與 KV 不動；演出者介紹也撤下。
