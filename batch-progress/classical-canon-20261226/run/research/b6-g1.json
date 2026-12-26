@@ -1,0 +1,392 @@
+[
+ {
+  "i": 211,
+  "artist": "Cecilia Bartoli",
+  "album": "Arie antiche: Se tu m'ami",
+  "year": {
+   "value": 1992,
+   "recorded": "1990-11 至 1991-07",
+   "src": "https://musicbrainz.org/release/2caa9d4a-cc54-460b-9990-a07d982c5f56"
+  },
+  "facts": [
+   {
+    "text": "次女高音 Cecilia Bartoli 與鋼琴家 György Fischer 合作，1990 年 11 月到 1991 年 7 月在維也納音樂廳的莫札特廳（Konzerthaus, Mozart-Saal）錄音，1992 年由 Decca 發行。",
+    "src": "https://musicbrainz.org/release/2caa9d4a-cc54-460b-9990-a07d982c5f56",
+    "block": "story",
+    "src2": "https://www.deutschegrammophon.com/en/catalogue/products/cecilia-bartoli-arie-antiche-cecilia-bartoli-8661"
+   },
+   {
+    "text": "唱的是一批十七、十八世紀的義大利歌曲與詠嘆調，多半是悲傷的歌；專輯英文名《If You Love Me》就是〈Se tu m'ami〉。",
+    "src": "https://www.classical-music.com/reviews/collection-arie-antiche",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Cecilia_Bartoli"
+   },
+   {
+    "text": "這類老歌常被通稱為 Arie antiche，名稱來自義大利編者 Alessandro Parisotti 1885 至 1888 年在米蘭出版的三冊歌本，原本是給學聲樂的人打基礎用的教材。",
+    "src": "https://en.wikipedia.org/wiki/Se_tu_m'ami",
+    "block": "what"
+   },
+   {
+    "text": "其中〈Se tu m'ami〉被 Parisotti 掛在作曲家 Pergolesi 名下，但找不到任何早期手稿，現在學者認為是 Parisotti 自己寫的。",
+    "src": "https://en.wikipedia.org/wiki/Se_tu_m'ami",
+    "block": "story",
+    "src2": "https://imslp.org/wiki/Se_tu_m%27ami_(Parisotti,_Alessandro)"
+   },
+   {
+    "text": "全張只有人聲和鋼琴，沒有樂團。",
+    "src": "https://www.classical-music.com/reviews/collection-arie-antiche",
+    "block": "sound",
+    "src2": "https://musicbrainz.org/release/2caa9d4a-cc54-460b-9990-a07d982c5f56"
+   },
+   {
+    "text": "有些歌用的是 Parisotti 十九世紀改編的鋼琴伴奏版本，例如〈Sposa son disprezzata〉。",
+    "src": "https://en.wikipedia.org/wiki/Sposa_son_disprezzata",
+    "block": "sound"
+   },
+   {
+    "text": "〈Sposa son disprezzata〉原出 Vivaldi 的歌劇用曲，這張把它只標在 Vivaldi 名下。",
+    "src": "https://en.wikipedia.org/wiki/Sposa_son_disprezzata",
+    "block": "after"
+   },
+   {
+    "text": "BBC Music Magazine 樂評認為她在這些多半悲傷的曲子裡唱得細膩動人、有溫度，Fischer 的伴奏仔細而扶持得好。",
+    "src": "https://www.classical-music.com/reviews/collection-arie-antiche",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "BBC Music Magazine（Claire Wrathall）評 5 分（該刊滿分 5 星）；沒查到葛萊美、Gramophone 獎或其他獎項。",
+    "src": "https://www.classical-music.com/reviews/collection-arie-antiche"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠ 曲目裡多首的掛名與 Apple 卡面的作曲家欄不完全對應：〈Se tu m'ami〉實為 Parisotti 所作（掛 Pergolesi 是假托）；作曲家欄的 Lotti/Cavalli 等未逐首核。〈Sposa son disprezzata〉的 Vivaldi 版原曲作者另有其人（維基有說明，未展開）。聽感：只有 BBC MM 一篇，溫度/動人類不設 src2，寫作層不准用；「只有人聲與鋼琴」可寫。試過：packet 樂評全是別張；src.py 三組關鍵字無本盤樂評；melodigging/dr.loudness 無內容；arkiv 商品頁 404。 〈Se tu m'ami〉兩源（en 維基、IMSLP 作品頁）文字幾乎相同，可能同源；Apple 曲名也標 formerly Attributed to Pergolesi。"
+ },
+ {
+  "i": 212,
+  "artist": "Luciano Pavarotti",
+  "album": "O Holy Night",
+  "year": {
+   "value": 1976,
+   "recorded": "1976-01",
+   "src": "https://musicbrainz.org/release-group/261b884c-b560-4cb1-bc3c-de192a3d6f69"
+  },
+  "facts": [
+   {
+    "text": "1976 年 1 月錄音，地點是 All Saints' Church，同年發行。",
+    "src": "https://musicbrainz.org/release-group/261b884c-b560-4cb1-bc3c-de192a3d6f69",
+    "block": "story"
+   },
+   {
+    "text": "男高音 Pavarotti 的聖誕與宗教歌曲專輯，指揮是 Kurt Herbert Adler，樂團是 National Philharmonic Orchestra。",
+    "src": "https://en.wikipedia.org/wiki/Luciano_Pavarotti_discography",
+    "block": "what",
+    "src2": "https://musicbrainz.org/release-group/261b884c-b560-4cb1-bc3c-de192a3d6f69"
+   },
+   {
+    "text": "另有 Wandsworth School Boys' Choir 童聲合唱團與 London Voices 合唱團參與。",
+    "src": "https://en.wikipedia.org/wiki/Luciano_Pavarotti_discography",
+    "block": "what",
+    "src2": "https://musicbrainz.org/release-group/261b884c-b560-4cb1-bc3c-de192a3d6f69"
+   },
+   {
+    "text": "曲目包含 Adam 的〈O Holy Night〉、Schubert 與 Gounod 改編自 Bach 的〈Ave Maria〉、César Franck、Bizet、Berlioz 等人的宗教歌曲。",
+    "src": "https://en.wikipedia.org/wiki/Luciano_Pavarotti_discography",
+    "block": "what"
+   },
+   {
+    "text": "〈O Holy Night〉是法國作曲家 Adolphe Adam 1847 年寫的聖誕歌。",
+    "src": "https://en.wikipedia.org/wiki/O_Holy_Night_(disambiguation)",
+    "block": "what"
+   },
+   {
+    "text": "這張入圍 1978 年公布名單上的葛萊美最佳古典聲樂獨唱獎（Best Classical Vocal Solo），未得獎；隔年他以《Hits From Lincoln Center》拿下同一獎項。",
+    "src": "https://en.wikipedia.org/wiki/Luciano_Pavarotti_discography",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "葛萊美最佳古典聲樂獨唱提名（維基 discography 表列 1978）。",
+    "src": "https://en.wikipedia.org/wiki/Luciano_Pavarotti_discography"
+   },
+   {
+    "text": "沒查到唱片認證或企鵝指南評等（未能取得可靠來源）。",
+    "src": "https://en.wikipedia.org/wiki/Luciano_Pavarotti_discography"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "story/sound 薄。試過：packet 只有 arkiv 宣傳文（不可當聽感）與無關條目；en 維基無專輯條目（O_Holy_Night_(album) 導向消歧義頁）；src.py q「Pavarotti O Holy Night」「…Adler」無本盤樂評；Fr. Adler 維基未提本片。曲目中 Stradella〈Pietà, Signore〉掛名有爭議，未查。All Saints' Church 在哪一區來源未寫，勿寫倫敦某某。"
+ },
+ {
+  "i": 213,
+  "artist": "Ferenc Fricsay",
+  "album": "Mozart: Great Mass in C minor",
+  "year": {
+   "value": null,
+   "recorded": "1959-09-30 至 1959-10-10",
+   "src": "https://www.audaud.com/mozart-great-mass-in-c-minor-k-427-maria-stader-sopranohertha-topper-mezzo-sopranoernst-haefliger-tenorivan-sardi-bass-st-hedwigs-choirrso-berlinferenc-fricsay-tahra/"
+  },
+  "facts": [
+   {
+    "text": "Ferenc Fricsay 指揮柏林廣播交響樂團與柏林聖海德維希大教堂合唱團，獨唱是 Maria Stader、Hertha Töpper、Ernst Haefliger、Ivan Sardi；同一張還有海頓《感恩讚》。",
+    "src": "https://www.classicstoday.com/review/review-4733/",
+    "block": "what"
+   },
+   {
+    "text": "彌撒曲 1959 年 9 月 30 日至 10 月 10 日在柏林 Haus des Rundfunks（廣播大樓）為 DG 錄音。",
+    "src": "https://musicbrainz.org/release-group/7a26d851-0a3c-428c-ac80-7b03b1bbd0fa",
+    "block": "story",
+    "src2": "https://www.audaud.com/mozart-great-mass-in-c-minor-k-427-maria-stader-sopranohertha-topper-mezzo-sopranoernst-haefliger-tenorivan-sardi-bass-st-hedwigs-choirrso-berlinferenc-fricsay-tahra/"
+   },
+   {
+    "text": "正式進錄音室前一天（9 月 29 日），Fricsay 把現場演出當成公開的總彩排；那場現場後來另由 Tahra 出版，不是這張。",
+    "src": "https://www.audaud.com/mozart-great-mass-in-c-minor-k-427-maria-stader-sopranohertha-topper-mezzo-sopranoernst-haefliger-tenorivan-sardi-bass-st-hedwigs-choirrso-berlinferenc-fricsay-tahra/",
+    "block": "story"
+   },
+   {
+    "text": "Fricsay 1958 年底查出胃潰瘍，在蘇黎世開刀，隔年一月又開第二次，休養到 1959 年 9 月才復出，這次錄音就在復出之後。",
+    "src": "https://de.wikipedia.org/wiki/Ferenc_Fricsay",
+    "block": "story"
+   },
+   {
+    "text": "他 1961 年底再度重病，12 月 7 日指揮了最後一場音樂會，1963 年 2 月過世，享年 48 歲。",
+    "src": "https://de.wikipedia.org/wiki/Ferenc_Fricsay",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Ferenc_Fricsay"
+   },
+   {
+    "text": "莫札特這首 C 小調彌撒沒有寫完，這次用的是音樂學者 H.C. Robbins Landon 1956 年的整理版。",
+    "src": "https://www.classicstoday.com/review/review-4733/",
+    "block": "what"
+   },
+   {
+    "text": "合唱團與樂團編制偏厚重；Fricsay 只在需要時才用上那股份量。",
+    "src": "https://www.classicstoday.com/review/review-4733/",
+    "block": "sound"
+   },
+   {
+    "text": "女高音 Maria Stader 的聲音明亮，是很典型的神劇（宗教大型聲樂作品）唱法。",
+    "src": "https://www.classicstoday.com/review/review-4733/",
+    "block": "sound"
+   },
+   {
+    "text": "海頓《感恩讚》用的是現場演出錄音，最後以一段大型雙賦格（兩個主題層層追逐）收尾。",
+    "src": "https://www.classicstoday.com/review/review-4733/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday（Robert Levine，2000）演出 9／音質 8，稱這些演出至今仍名列前茅、是必收唱片；沒查到獎項或企鵝評等。",
+    "src": "https://www.classicstoday.com/review/review-4733/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠ Apple 曲目是 DG 2000 年的合輯（彌撒 1959＋海頓《感恩讚》另一次錄音，MusicBrainz 顯示另有 1961-09/10 場次，classicstoday 說《感恩讚》是現場），不要寫成兩首同時錄。首發年查不到原版 LP 年（MB 同組首發 1989-10-16 是 CD），year.value 留空。Lemco（audaud）評的是 9/29 現場版（Tahra），其聲音描述未採；他說風格偏浪漫、Levine 說沒有浪漫式彈性速度，相反，不寫。德語維基另說病後錄音普遍較慢，是講整體，未採。"
+ },
+ {
+  "i": 214,
+  "artist": "Trevor Pinnock & Barbara Bonney",
+  "album": "Mozart: Coronation Mass / Exsultate, jubilate / Vesperae solennes",
+  "year": {
+   "value": 1994,
+   "recorded": "1993-09",
+   "src": "https://musicbrainz.org/release-group/2a39edf3-6909-45f5-8e94-eae3f4d14b14"
+  },
+  "facts": [
+   {
+    "text": "1993 年 9 月在倫敦 Henry Wood Hall 錄音，1994 年由 Archiv 發行。",
+    "src": "https://musicbrainz.org/release-group/2a39edf3-6909-45f5-8e94-eae3f4d14b14",
+    "block": "story"
+   },
+   {
+    "text": "Trevor Pinnock 指揮 The English Concert 與所屬合唱團；女高音 Barbara Bonney，另有 Catherine Wyn-Rogers、Jamie MacDougall、Stephen Gadd。",
+    "src": "https://musicbrainz.org/release-group/2a39edf3-6909-45f5-8e94-eae3f4d14b14",
+    "block": "what"
+   },
+   {
+    "text": "The English Concert 是用古樂器（作曲家當年那種樂器）演奏巴洛克與古典時期曲目的樂團，1972 年由 Pinnock 等人創立。",
+    "src": "https://en.wikipedia.org/wiki/The_English_Concert",
+    "block": "sound"
+   },
+   {
+    "text": "樂團 1978 到 1995 年替 Archiv 錄了大量唱片，這張屬於這段合作的後期。",
+    "src": "https://en.wikipedia.org/wiki/The_English_Concert",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Trevor_Pinnock"
+   },
+   {
+    "text": "三首都是合唱或獨唱宗教曲：《加冕彌撒》1779 年在薩爾茲堡寫成，最可能在當年復活節於薩爾茲堡大教堂首演。",
+    "src": "https://en.wikipedia.org/wiki/Coronation_Mass_(Mozart)",
+    "block": "what"
+   },
+   {
+    "text": "《Exsultate, jubilate》是 1773 年在米蘭為閹伶（去勢男歌手）Venanzio Rauzzini 寫的經文歌，現在常由女高音唱。",
+    "src": "https://en.wikipedia.org/wiki/Exsultate,_jubilate",
+    "block": "what"
+   },
+   {
+    "text": "《Vesperae solennes de confessore》是 1780 年為薩爾茲堡大教堂寫的晚禱音樂，其中女高音獨唱的〈Laudate Dominum〉常被單獨拿出來唱。",
+    "src": "https://en.wikipedia.org/wiki/Vesperae_solennes_de_confessore",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到本盤的獎項、企鵝評等或樂評首選。",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "story/sound 薄。試過：packet 樂評全是別張（Gran Partita、交響曲全集、協奏曲）；src.py q「Pinnock Coronation Mass Bonney」「Pinnock Vesperae」「Barbara Bonney Exsultate Pinnock」「Pinnock Krönungsmesse」無本盤樂評；en 維基 Pinnock、English Concert 條目未提本盤。「現在常由女高音唱」為常識性補述，維基頁摘要未含此句，寫作層勿用後半句。沒有可用的聽感形容詞。"
+ },
+ {
+  "i": 215,
+  "artist": "Kiri Te Kanawa",
+  "album": "Mozart: Exsultate, jubilate / Vesperae solennes",
+  "year": {
+   "value": 1972,
+   "recorded": "1971-04",
+   "src": "https://musicbrainz.org/release/a4bc4122-2f3f-4aa0-8264-9eea2f31024c"
+  },
+  "facts": [
+   {
+    "text": "1971 年 4 月在倫敦 Walthamstow Assembly Hall 錄音，1972 年由 Philips 發行。",
+    "src": "https://musicbrainz.org/release/a4bc4122-2f3f-4aa0-8264-9eea2f31024c",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Kiri_Te_Kanawa"
+   },
+   {
+    "text": "女高音 Kiri Te Kanawa 與指揮 Colin Davis、倫敦交響樂團及合唱團合作，曲目除兩首標題作外還有 D 小調〈Kyrie〉與〈Ave verum corpus〉。",
+    "src": "https://en.wikipedia.org/wiki/Kiri_Te_Kanawa",
+    "block": "what"
+   },
+   {
+    "text": "錄音時她剛起步：1970 年在柯芬園歌劇院唱小角色，1971 年 12 月才以莫札特《費加洛婚禮》的伯爵夫人一角受到國際矚目，這張在那之前就錄好了。",
+    "src": "https://en.wikipedia.org/wiki/Kiri_Te_Kanawa",
+    "block": "story",
+    "src2": "https://musicbrainz.org/release/a4bc4122-2f3f-4aa0-8264-9eea2f31024c"
+   },
+   {
+    "text": "Colin Davis 聽她試唱《費加洛婚禮》伯爵夫人時說，聽過幾千場試唱，沒聽過這麼美的聲音。",
+    "src": "https://en.wikipedia.org/wiki/Kiri_Te_Kanawa",
+    "block": "story"
+   },
+   {
+    "text": "《Exsultate, jubilate》是 1773 年莫札特在米蘭為閹伶（去勢男歌手）Venanzio Rauzzini 寫的經文歌。",
+    "src": "https://en.wikipedia.org/wiki/Exsultate,_jubilate",
+    "block": "what"
+   },
+   {
+    "text": "《Vesperae solennes de confessore》是 1780 年在薩爾茲堡為大教堂寫的晚禱音樂，是莫札特為那座教堂寫的最後一部合唱作品。",
+    "src": "https://en.wikipedia.org/wiki/Vesperae_solennes_de_confessore",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到本盤的獎項、企鵝評等或樂評首選。",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "sound none。是否「最早的幾張唱片」：en 維基唱片列表裡 1971 只有《Rigoletto》全劇的小角色錄音，本盤 1972 發行是其中最早的莫札特宗教曲集之一，但「個人第一張」沒有來源明說，不要寫。獨唱另有 Elizabeth Bainbridge、Ryland Davies、Gwynne Howell，管風琴 John Constable（Apple 標示）。試過：packet 樂評全是別的唱片；src.py 多組關鍵字無本盤樂評；Decca 頁面猜網址錯（顯示別張）。MB 同組首發 1985 為 CD，不是原版年。"
+ },
+ {
+  "i": 217,
+  "artist": "Elly Ameling",
+  "album": "Schubert: Songs for Gretchen, Ellen & Suleika",
+  "year": {
+   "value": 1976,
+   "recorded": "1975-08",
+   "src": "https://musicbrainz.org/release/79609d6c-cb75-4f6e-8be3-18531689d89d"
+  },
+  "facts": [
+   {
+    "text": "荷蘭女高音 Elly Ameling 與鋼琴家 Dalton Baldwin 1975 年 8 月錄下這批舒伯特歌曲，由 Philips 出版。",
+    "src": "https://musicbrainz.org/recording/083868dd-8516-47a8-8536-b3bcb7d2f709",
+    "block": "story",
+    "src2": "https://www.audaud.com/elly-ameling-singes-schubert-schumann-song-cycles/"
+   },
+   {
+    "text": "選的都是女性角色開口唱的歌：歌德《浮士德》裡的葛麗卿、蘇萊卡，以及司各特長詩《湖上夫人》裡的愛倫。",
+    "src": "https://operatoday.com/2005/12/two_super_audio_cd_re-releases_of_elly_ameling_performances_for_philips/",
+    "block": "what",
+    "src2": "https://www.audaud.com/elly-ameling-singes-schubert-schumann-song-cycles/"
+   },
+   {
+    "text": "蘇萊卡那幾首的詩收在歌德《西東詩集》，實際上出自他的朋友 Marianne von Willemer 之手。",
+    "src": "https://operatoday.com/2005/12/two_super_audio_cd_re-releases_of_elly_ameling_performances_for_philips/",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Marianne_von_Willemer"
+   },
+   {
+    "text": "大家熟知的〈聖母頌〉原本就是《湖上夫人》裡愛倫向聖母禱告的歌，舒伯特 1825 年寫成。",
+    "src": "https://en.wikipedia.org/wiki/Ellens_dritter_Gesang",
+    "block": "what",
+    "src2": "https://www.audaud.com/elly-ameling-singes-schubert-schumann-song-cycles/"
+   },
+   {
+    "text": "第一首〈年輕的修女〉並不屬於《浮士德》那一組，歌詞出自 Craigher。",
+    "src": "https://operatoday.com/2005/12/two_super_audio_cd_re-releases_of_elly_ameling_performances_for_philips/",
+    "block": "what"
+   },
+   {
+    "text": "只有女高音和鋼琴；兩首蘇萊卡的鋼琴寫得像旋風一樣忙，Baldwin 彈得游刃有餘。",
+    "src": "https://www.audaud.com/elly-ameling-singes-schubert-schumann-song-cycles/",
+    "block": "sound"
+   },
+   {
+    "text": "她咬字清楚。",
+    "src": "https://www.audaud.com/elly-ameling-singes-schubert-schumann-song-cycles/",
+    "block": "sound",
+    "src2": "https://operatoday.com/2005/12/two_super_audio_cd_re-releases_of_elly_ameling_performances_for_philips/"
+   },
+   {
+    "text": "中音區柔潤，〈聖母頌〉唱得熱情而克制。",
+    "src": "https://www.audaud.com/elly-ameling-singes-schubert-schumann-song-cycles/",
+    "block": "sound"
+   },
+   {
+    "text": "這批舒伯特後來由 PentaTone 與舒曼《女人的愛情與生命》合併，重新發行成 SACD。",
+    "src": "https://operatoday.com/2005/12/two_super_audio_cd_re-releases_of_elly_ameling_performances_for_philips/",
+    "block": "after",
+    "src2": "https://www.audaud.com/elly-ameling-singes-schubert-schumann-song-cycles/"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Audiophile Audition（Gary Lemco，2005，再版）4 星，列入他的年度聲樂珍藏短名單；沒查到獎項或企鵝評等。",
+    "src": "https://www.audaud.com/elly-ameling-singes-schubert-schumann-song-cycles/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "⚠ Apple 標 ℗1974，但 MusicBrainz 錄音關係與 audaud 都說舒伯特部分 1975 年錄，℗1974 應有誤（operatoday 未寫年份）；原版 LP 年取 MB 的 1976，請主線斟酌。Apple 掛名另有 Meinard Kraak（《浮士德》場景的男聲）。audaud 的「暖音色」是講她整體，未收；「柔潤中音／克制」只有一源。試過：en 維基 Ameling 未提本盤。"
+ }
+]

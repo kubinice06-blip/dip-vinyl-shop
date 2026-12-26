@@ -58,7 +58,46 @@
 | 277 | 自動身分對錯，改釘 |
 | 279 | MusicBrainz 的 release-group 只有《傑隆修斯之夢》，這張多收 Boult 指揮的《音樂創造者》 |
 | 286 | 盤名改《Shostakovich: The Execution of Stepan Razin / Symphonies nos. 4 & 9》 |
-人工身分：11、25、43、47、96、104、116、133、135、136、149、158、166、206、218、219、234、260、264、266、275、282、286、287。
+| 298 | 盤名改《Kreutzer: Grand Septet / Beethoven: Septet》，順序照封面 |
+| 303 | 第二首是莫札特，不是舒曼，盤名改《Schumann: Piano Quintet / Mozart: Piano Quartet no. 1》 |
+| 306 | 掛名拿掉「& others」，只留 Yehudi Menuhin |
+| 324 | 換成 Apple 1452538167（Melos Ensemble，Decca／L'Oiseau-Lyre 1962）；封面用 Cover Art Archive 的原版 |
+| 343 | 作曲家欄填表裡有的五位 |
+| 345 | 換成 Apple 1437424995（Munch／拉穆勒樂團，Erato 1965） |
+| 349 | 換成 Apple 1452373650（Rogé 第一集，Decca 1987） |
+| 406 | 盤名改《Bach to the Future》；封面用 Cover Art Archive 的原版 |
+| 409 | 換成 Apple 403180741，九首全的那套；盤名照實體寫《Beethoven: The Symphonies (transcr. Liszt)》 |
+| 429 | 換成 Apple 1517914414（Barbirolli／哈雷），盤名《Elgar: Symphony no. 1 / Cello Concerto》，掛名加指揮 |
+| 438 | 盤名加舒伯特《弦樂五重奏》；封面用 Cover Art Archive 的原版 |
+| 453 | 作曲家填封面與曲目裡有名字的五位（Malvezzi、G. Caccini、Marenzio、Gagliano、Peri） |
+| 454 | 盤名照封面《Galli-Curci: Prima Voce》；471 同一系列，《Schipa: Prima Voce》 |
+| 465 | 盤名改《He Hui Sings Verdi & Puccini》 |
+| 469 | 盤名改《Mother's Songs: Japanese Popular Songs》 |
+| 472 | 封面用 Cover Art Archive 的原版 |
+| 473 | 封面用 Deezer 同一張的（標 manual） |
+| 478 | 盤名改《Dark Eyes: Russian Folk Songs》 |
+| 480 | 換成真正的《Music for a While》（Apple 818797900，普賽爾）；原本那張是蒙台威爾第 |
+| 481 | 盤名改《La Tarantella: Antidotum Tarantulae》 |
+| 485 | 盤名改《Chansons traditionnelles de France et d'ailleurs》 |
+| 487 | 盤名《Jazz Sebastian Bach》、掛名 The Swingle Singers，照封面 |
+| 489 | 保留這份 IDIS 轉製，盤名照內容改《Charpentier: Médée (excerpts) / Monteverdi: Madrigals》 |
+| 492 | 盤名與掛名照封面加 Jay Ungar & Molly Mason |
+| 499 | 盤名改《Mozart: Horn Concertos & Quintet》 |
+| 500 | 盤名改《Music for Trumpet》 |
+| 501 | 盤名改《Sound the Trumpet: Royal Music of Purcell & Handel》，作曲家加 Purcell |
+| 505 | 盤名改《Bach: Complete Suites for Solo Cello (Guitar Version), Vol. 1》 |
+| 508 | 盤名改《Baroque Harp》 |
+| 511 | 盤名補人名《Great Conductors of the 20th Century: Nikolai Golovanov》 |
+| 514 | MusicBrainz 的同名選集只有六首、曲目不同，不釘，走人工身分 |
+| 517 | 自動身分對到另一次錄音，改釘 2005 年 RCA 那張（第三、第八號）；521 改釘 2015 年 BR-Klassik |
+| 534 | 盤名改《Schumann: Kinderszenen / Waldszenen / Bunte Blätter》 |
+| 535 | 盤名加作曲家《Bruckner: Motets》 |
+| 536 | 這是三張一套，盤名改《Brahms: Piano Concerto no. 1 / Piano Sonata no. 3 / Piano Pieces》 |
+| 539 | 封面改用 Cover Art Archive 的黑膠版；MusicBrainz 是 1958 年 Everest 原版 |
+| 541 | 盤名改《Mahler: Kindertotenlieder / 5 Rückert-Lieder / Lieder eines fahrenden Gesellen》 |
+| 542 | 盤名加柴可夫斯基第一號 |
+| 548 | 作曲家填曲目裡表上有的七位 |
+人工身分（MusicBrainz 查過兩種以上寫法都沒有對應，共 75 張）：11、25、43、47、96、104、116、133、135、136、149、158、166、206、218、219、234、260、264、266、275、282、286、287、291、293、294、298、307、311、314、319、333、337、346、355、370、371、372、380、381、391、392、394、396、401、405、413、414、416、422、426、427、430、437、442、450、463、465、467、469、471、485、488、489、495、499、505、511、513、514、524、525、526、548。
 
 **自動身分對照會對錯**（對到同曲目的別的樂團、同一人的別次錄音：265、277、295、312、319）：`run/idlist.py` 標「auto」的也要逐筆核對演出者與樂團，不能只看盤名。
 
@@ -73,6 +112,7 @@
 - 35：調句序，讓打賭的故事收尾。
 - 37：重寫（封面印的六十歲樂季當主線）。39：重寫（《弦樂慢板》聽起來怎樣、愛因斯坦葬禮、名盤單）。
 - 40：「首席指揮」改「音樂總監」。
+- 上線後補修 28、32：研究來源是評論網站的滿分／參考錄音，照「評論網站評等不寫」的規則拿掉，改成講錄音本身（28 補 Allegri 四重奏，32 補從接任那年錄到 1989 年的第一、二號）。KV 與 manifest 已同步。
 
 ### 第 2 批（45–85）
 - 45–65：逐張對研究稿，沒有要改的。
@@ -87,6 +127,15 @@
 - 128：開頭改用台灣垃圾車放的〈少女的祈禱〉（來源補一條中文維基「垃圾車」）；這張有二十幾位作曲家，照規則應該留空，但盤名就是巴達捷芙絲卡的曲子，也是她在池裡唯一的入口，作曲家欄只填她。
 - 103：原版是 1974 年法國 EMI《Album à la jeunesse》，年份用 1974，不用 Apple 的 2021 再版年。125：Apple 標的「Ton San」就是桑桐。
 - 單一來源但屬快慢、做法比較的句子保留（87 夜曲較慢、92 慢樂章照譜、98 對 Frith、102 對李雲迪、107 對 Ullman、118 第三樂章的速度）。
+
+### 第 4 批（129–169，小提琴與大提琴）
+- 逐張對研究稿，沒有寫錯的事實。改 143（順句）、159（「琴聲偏暗厚實」回查原文只有 ClassicsToday 一家講過，拿掉，改寫爸爸改編的《抒情圓舞曲》與錄音帶裡的喬治亞歌手）、167（《四首海的間奏曲》用台灣慣用譯名）。
+- 132：寫作代理對回原文，改正研究稿兩處：Rostropovich 1956 年錄的是〈序奏與波蘭舞曲〉不是奏鳴曲；「最後一場公開音樂會」改「在巴黎的最後一場音樂會」（蕭邦同年後來還在英國演出）。
+- 150：「沒有一首原本是寫給小提琴的」改「沒有一首原本是寫給小提琴獨奏的」（鮑羅定〈夜曲〉出自弦樂四重奏）。
+- 147：作曲家達維多夫（Karl Davydov，封面拼 Davidoff）加進 `data/composers.txt`；同時補上第 7、10 批要用的陳其鋼、羅耶（Royer）。
+- 156：盤名照曲目改成《Schubert: Arpeggione Sonata / Schumann: 5 Stücke im Volkston / Debussy: Cello Sonata》，年份用三首合成一張的 1987。
+- 身分：`ident2.json` 自動比對到、已核對過的 118 張（第 4–14 批）寫進 `ident-pick.json`。
+- 沒有聽感來源的 13 張（129、137、138、139、145–148、151、153、156、158、167–169）只寫編制、場合和故事。
 
 ## 獨奏會、選輯卡補作曲家欄（店主：「把演奏者 作曲家 分開介紹」）
 - 池裡 108 張歌手／演奏家獨奏會卡沒填作曲家，補了 78 張（`recital/fill.txt`，依據是 Apple 每軌作曲家、MusicBrainz 每軌掛名，或卡片固定簡介寫明的曲目），
