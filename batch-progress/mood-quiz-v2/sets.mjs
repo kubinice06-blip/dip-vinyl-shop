@@ -2,13 +2,14 @@
 import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url'; import { data } from './data.mjs';
 const dir = path.dirname(fileURLToPath(import.meta.url)), T = f => fs.readFileSync(path.join(dir, f), 'utf8');
 // 「接下來」那段的他要先交代是誰（那個人、那位朋友），不然會以為在講前一段的歌手
-const SETS = [['sleep', 'unsent', 'delay'], ['lie', 'praise', 'closet']];      // 第一組、第二組
+const SETS = [['sleep', 'unsent', 'delay'], ['lie', 'praise', 'closet'], ['leave', 'reread', 'bday']];      // 第一組、第二組、第三組
 const NO = { sleep: ['說錯|講錯', '會議|開會|明天早上', '最開心', '網購|包裹|下單'], unsent: ['沒聯絡|老朋友', '剛認識', '同事|群組', '暗戀|喜歡的人'], delay: ['日文|日本|報名|初級', '小說|作家|構思', '打掃|房間|整理', '跑步|慢跑'],
-  lie: ['生氣|沒有氣', '快到了|在路上', '改天|下次約|再約|有空再', '沒看到|沒看見|訊息|不回'], praise: ['兇|主管|老闆|上司', '爸|父親|沉默|話很少', '暗戀|喜歡的人|喜歡的對象', '早餐|阿姨'], closet: ['前任|外套', '國中|牛仔|褲', '限量|聯名|排隊|去日本', '吊牌|特價|打折'] };
+  lie: ['生氣|沒有氣', '快到了|在路上', '改天|下次約|再約|有空再', '沒看到|沒看見|訊息|不回'], praise: ['兇|主管|老闆|上司', '爸|父親|沉默|話很少', '暗戀|喜歡的人|喜歡的對象', '早餐|阿姨'], closet: ['前任|外套', '國中|牛仔|褲', '限量|聯名|排隊|去日本', '吊牌|特價|打折'],
+  leave: ['上班|請假', '醫生|醫院|看病|生病', '面試|別間公司|換工作|跳槽|找工作', '演唱會|門票|搶票'], reread: ['「喔|只回|冷淡', '主管|老闆說|明天', '未讀|已讀|訊息|傳出去', '都知道了'], bday: ['生日', '免費|壽星|打折|生日', '慶祝|約晚上|生日', '明天|生日'] };
 const q = data.q.map(({ id, q, o }) => ({ id, q, o })), bad = [], read = {};
-SETS.forEach((IDS, s) => { const Q = IDS.map(id => q.find(x => x.id === id)), fx = JSON.parse(T(`set${s + 1}-albums.json`)), g = s ? String(s + 1) : ''; let k;      // 答法編號：第一組 000，第二組 2000（前面多一個組號）
+SETS.forEach((IDS, s) => { const Q = IDS.map(id => q.find(x => x.id === id)), fx = JSON.parse(T(`set${s + 1}-albums.json`)), g = s ? String(s + 1) : ''; let k;      // 答法編號：第一組 000，第二組 2000、第三組 3000（前面多一個組號）
 for (const l of T(`set${s + 1}.txt`).split('\n')) { if (!l.trim()) continue; if (l[0] === '@') { const [key, o] = l.slice(1).split('|'); k = key; read[g + k] = []; if ([...k].map((c, i) => Q[i].o[c]).join('／') !== o) bad.push('選項對不上 ' + l); continue; }      // @三題各選第幾個（從 0 開始）|選項
   const [i, say, now, al, next] = l.split('|'), f = fx[i], t = say + now + al + next; if (!next || !f) bad.push('少一塊 ' + l.slice(0, 30)); else read[g + k].push({ i: +i, say, now, al, next, a: f.a, b: f.b, y: f.y, cover: f.cover });
-  [...k].forEach((c, n) => { const m = t.match(NO[IDS[n]][c]); if (m) bad.push('唸到他選的 ' + g + k + ' ' + say + ' ' + m[0]); }); const h = next.search(/(?<!其)他|她/); if (h >= 0 && !/人|朋友|同學|老闆|長輩/.test(next.slice(0, h))) bad.push('接下來那段的他是誰 ' + say); } });
+  [...k].forEach((c, n) => { const m = t.match(NO[IDS[n]][c]); if (m) bad.push('唸到他選的 ' + g + k + ' ' + say + ' ' + m[0]); }); const h = next.search(/(?<!其)他|她/); if (h >= 0 && !/人|朋友|同學|老闆|長輩|另一半/.test(next.slice(0, h))) bad.push('接下來那段的他是誰 ' + say); } });
 const all = Object.values(read).flat(); if (Object.keys(read).length !== 64 * SETS.length || Object.values(read).some(L => L.length !== 3)) bad.push('不是 64 種各三份'); if (new Set(all.map(x => (x.a + x.b).toLowerCase())).size !== all.length) bad.push('專輯重複'); if (new Set(all.map(x => x.say)).size !== all.length) bad.push('斷語重複');
 if (bad.length) throw new Error(bad.join('\n')); export const sets = { sets: SETS, q, read };
