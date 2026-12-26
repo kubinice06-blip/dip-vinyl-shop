@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第八版：一組三題、每種答法預先寫好，第一組 192 份配 192 張專輯（還沒接進網站）
+
+- 店主想回到最早「答完題，AI 看著答案當場寫」的感覺，但改成預先全部寫好；定案：**一組三題、每種答法三份、專輯不重複**，全部做完是 7 組 21 題、1,344 份、1,344 張。他說「先第一組」。
+- **第一組**：睡不著想什麼 × 打了又刪的訊息給誰 × 拖最久的事，64 種答法各三份，每份看著三個答案寫，專輯寫死在裡面。同樣的答案輪流拿到三份。不再用加分數猜心事那一套。
+- **192 張專輯**都是站上的卡，都有封面、簡介、試聽；華語跟日文 60 張左右；同一個藝人最多兩張；同一種答法的三張不會都是同一種曲風。
+- 試玩頁改成三題，多一顆「同樣的答案，換一張」；「改內文」照答案分，每份四格可以直接改。封面十二張拼一張，共 16 張圖。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`set1.txt`、`set1-albums.json`、`set1.mjs`、`page/build.mjs`、`page/template.html`）、`MOOD_QUIZ_PLAN.md` 第 0 節。**線上的測驗沒動。**
+- 驗證：64 種各三份、專輯跟斷語都沒重複、唸到他選的 0 處、一份中位 111 字；192 張封面逐張看過；手機跟電腦三種寬度斷語沒有折行，改字、重開、上一題都正常。準不準沒有找人試，等店主看。
+- 下一步：店主點頭 → 補第 21 題、分好六組、照同樣做法寫完；之後才談接上網站。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 13 批（管樂、吉他、豎琴、打擊樂與指揮家 36 張）上架
 
 接第 12 批，同一個工作階段。管樂有 Stoltzman＋Goode、Marcel Moyse、Gazzelloni、Michala Petri＋Keith Jarrett、Thunemann、Baborák、Maurice André、Alison Balsom、Eugene Rousseau；吉他有 Barrueco、David Russell、山下和仁、Sharon Isbin、楊雪霏；豎琴吉野直子、打擊樂 Evelyn Glennie；指揮有 Schuricht、Golovanov、Steinberg、Konwitschny、Skrowaczewski、Frühbeck de Burgos、Temirkanov、Paavo Järvi、Iván Fischer 兩張、Kirill Petrenko、Harding、Mäkelä、Roth、朝比奈隆、小林研一郎、佐渡裕、水藍、van Zweden；另有 Rolf Lislevand。
