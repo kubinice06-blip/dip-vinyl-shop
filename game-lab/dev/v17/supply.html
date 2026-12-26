@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>每打完一位，拿一點補給</title>
+<!-- 給店主挑的提案頁（第二輪）：只在預覽站看，正式站（dipvinyl.tw）打開就送回首頁 -->
+<script>if(/(^|\.)dipvinyl\.tw$/.test(location.hostname))location.replace('/');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="ideas.css">
+<link rel="stylesheet" href="supply.css">
+</head>
+<body class="sup">
+<header class="top">
+  <div class="sky" id="sky"></div>
+  <div class="wrap">
+    <h1>每打完一位，店裡多兩樣補給</h1>
+    <p class="lead">走過去點一下就拿，兩樣都是你的，不用二選一。下面 15 種，點「用用看」，那排背包會真的跟著變。</p>
+  </div>
+</header>
+<section class="me" id="me">
+  <div class="wrap">
+    <div class="r1"><div class="hp"><i id="hpi"></i><b id="hpt"></b></div><b class="mo" id="mo"></b><button type="button" class="btn sm" id="fight">打完一場 ▸</button></div>
+    <div class="bag" id="bag"></div>
+    <div class="chips" id="chips"></div>
+    <p class="msg" id="msg"></p>
+  </div>
+</section>
+<main class="wrap" id="list"></main>
+<section class="wrap end">
+  <h2>要我挑的話</h2>
+  <p>先做 13、16、22、24、26。點一下就懂，而且五樣補的東西都不一樣：茶補聲望，同一張再來一張補背包，海報補下一場，借一張讓你爽一場，店裡擺東西補整趟。</p>
+  <button type="button" class="btn" id="recgo">照這五個選</button>
+  <h2 class="q2">還有一題：每位客人一個習慣</h2>
+  <p>開打前寫一行，例如「輸了一手，下一手就換一派」，他真的照做。要不要一起做？</p>
+  <div class="yn"><button type="button" class="btn" data-h="要">要</button><button type="button" class="btn" data-h="先不要">先不要</button></div>
+</section>
+<div class="bar"><div class="wrap"><span id="barTx">還沒選</span><button type="button" class="btn sm" id="snd" aria-pressed="true">聲音 開</button><button type="button" class="btn sm go" id="copy" disabled>複製</button></div></div>
+<script src="../../chars.js"></script>
+<script src="../../fx.js"></script>
+<script src="ideas-data.js"></script>
+<script src="supply.js"></script>
+</body>
+</html>
