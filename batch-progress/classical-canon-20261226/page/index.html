@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>古典擴充名單</title>
-<meta name="claude:search" content="古典音樂擴充候選名單：816 首名曲依作曲家排、726 位名家依樂器排，每一筆標出卡池已有或要補，並附 548 張候選專輯的封面、批次與 Apple Music 連結。可以搜尋、依時期或樂器篩選，不要的專輯按一下就勾掉。白底黑字配黃色標記的唱片清單。">
+<meta name="claude:search" content="古典音樂擴充名單：816 首名曲依作曲家排、726 位名家依樂器排，每一筆標出原本就有或這次補上，並附 548 張新增專輯的封面、批次、站上卡片與 Apple Music 連結。2026 年 12 月 26 日全部上架。可以搜尋、依時期或樂器篩選。白底黑字配黃色標記的唱片清單。">
 <style>
 @font-face{font-family:"Space Mono Digits";src:url(fonts/space-mono-digits.ttf);font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#111,#f3f3f3);--mute:light-dark(#5f5f5f,#a9a9a9);--line:light-dark(#dcdcdc,#383838);--soft:light-dark(#f3f3f3,#1e1e1e);--add:#ffe100;--num:"Space Mono Digits","Space Mono",monospace}
@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Helvetica Ne
 .in{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
 h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:clamp(24px,4vw,48px) 0 12px;letter-spacing:.02em}
 .lede{margin:0 0 22px;max-width:44em}
-/* 兩條滿版長條：已有／要補 */
+/* 兩條滿版長條：原本就有／這次補上 */
 .bars{display:grid;gap:2px}
 .bar{display:flex;gap:2px;line-height:1.15}
 .bar div{padding:12px max(16px,calc((100vw - 1240px)/2 + 16px)) 12px 16px;background:var(--ink);color:var(--bg);overflow:hidden}
@@ -53,7 +53,6 @@ ul{list-style:none;margin:0;padding:0}
 .nm small{font-weight:400;font-size:14px;color:var(--mute)}
 .tag{display:inline-block;font:400 13px/1 inherit;font-size:13px;line-height:1;padding:4px 6px;margin-right:8px;background:var(--add);color:#111;vertical-align:2px}
 .tag.h{background:none;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
-.tag.n{background:var(--soft);color:var(--mute)}
 .src{font-size:14px;color:var(--mute);line-height:1.5}
 .src p{margin:0 0 6px}
 .a{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start;color:var(--ink)}
@@ -64,11 +63,8 @@ ul{list-style:none;margin:0;padding:0}
 .a a i{font-style:normal;color:var(--mute);font-size:14px}
 .a a span{display:block;overflow-wrap:anywhere;text-indent:-.45em}
 .a small{display:block;font-size:13px;color:var(--mute);line-height:1.5}
-.a.x a{opacity:.5;text-decoration:line-through}
-.a.x .cv{filter:grayscale(1);opacity:.35}
-.a.x button{background:var(--ink);color:var(--bg)}
-.a button{font-size:14px;padding:0 12px}
-button:disabled{opacity:.45;cursor:default}
+.a .ap{display:flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);font-size:14px;white-space:nowrap}
+.a .ap:hover,.a .ap:focus-visible{border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 .grid .a+.a{margin-top:0}
 .grid .cv{width:72px;height:72px}.grid .a{grid-template-columns:72px minmax(0,1fr) auto}
@@ -88,28 +84,28 @@ button:disabled{opacity:.45;cursor:default}
 <body>
 <div class="in">
   <h1>古典擴充名單</h1>
-  <p class="lede">每首名曲、每位名家都列在這裡。卡池還缺的，挑了 548 張專輯來補，分 14 批上架。現在一張都還沒上架，不想要的按「不要」。</p>
+  <p class="lede">每首名曲、每位名家都列在這裡。站上原本缺的，挑了 548 張專輯補上，已經全部上架。點專輯名，直接看站上那張卡。</p>
 </div>
 <div class="bars" id="bars">
-  <div class="bar"><div style="width:55.5%"><b>453</b><span>首名曲已有</span></div><div style="width:44.5%"><b>363</b><span>首要補</span></div></div>
-  <div class="bar"><div style="width:54.3%"><b>394</b><span>位名家已有</span></div><div style="width:45.7%"><b>332</b><span>位要補</span></div></div>
+  <div class="bar"><div style="width:55.5%"><b>453</b><span>首名曲原本就有</span></div><div style="width:44.5%"><b>363</b><span>首這次補上</span></div></div>
+  <div class="bar"><div style="width:54.3%"><b>394</b><span>位名家原本就有</span></div><div style="width:45.7%"><b>332</b><span>位這次補上</span></div></div>
 </div>
-<div class="wall" role="img" aria-label="這次要補的部分專輯封面"></div>
+<div class="wall" role="img" aria-label="這次新增的部分專輯封面"></div>
 <div class="tools"><div class="in">
   <nav aria-label="切換名單">
     <button id="t-works" aria-pressed="true">名曲</button>
     <button id="t-people" aria-pressed="false">名家</button>
-    <button id="t-albums" aria-pressed="false">要補的專輯</button>
+    <button id="t-albums" aria-pressed="false">新增的專輯</button>
   </nav>
   <input id="q" type="search" placeholder="搜尋曲名、人名、專輯" aria-label="搜尋" autocomplete="off">
-  <select id="st" aria-label="狀態"><option value="">全部</option><option value="add">要補</option><option value="have">已有</option><option value="skip">不要的</option></select>
+  <select id="st" aria-label="狀態"><option value="">全部</option><option value="add">這次補上</option><option value="have">原本就有</option></select>
 </div></div>
 <div class="in">
-  <div class="sub"><select id="g" aria-label="分類"></select><p id="count">載入名單中…</p><p id="save" role="status">勾選功能連線中…</p></div>
+  <div class="sub"><select id="g" aria-label="分類"></select><p id="count">載入名單中…</p></div>
   <main id="list"></main>
   <div class="note">
-    <p>名曲「已有」，是卡池裡至少有一張卡收了這首。名家「已有」，是卡池裡有掛這個名字的卡；有 20 位沒有掛名，但在別張卡裡演出，也算已有，會寫明是哪一張。</p>
-    <p>548 張都在台灣 Apple Music 查到專輯和試聽，點專輯名就能去聽。曲目、作曲家和演出者也逐張跟 Apple Music 對過。年份是 Apple Music 標的，再版會比原始錄音晚，上架時逐張核對。</p>
+    <p>名曲「原本就有」，是這次擴充前站上至少有一張卡收了這首。名家也一樣算；有 20 位沒有掛名，但在別張卡裡演出，也算原本就有，會寫明是哪一張。</p>
+    <p>年份是上架時逐張核對過的首次發行年。查不到首發的填錄音年，好幾個年代收在一起的合輯填合輯發行年。每張都附台灣 Apple Music 的連結。</p>
     <p>你 11 月移出卡池的專輯都避開了，沒有加回來。</p>
   </div>
 </div>
@@ -121,25 +117,23 @@ const key=s=>s.normalize('NFD').replace(/[\u0300-\u036f・·]/g,'').toLowerCase(
 const ERA=['中世紀到巴洛克','古典時期','浪漫時期','近現代','當代','傳統與佚名'];
 const BATCH=['管弦樂名曲','巴洛克與古樂','鋼琴名曲','小提琴與大提琴','歌劇','歌曲、合唱與跨界','交響曲與交響詩','室內樂與管樂','二十世紀、吉他與管風琴','鋼琴與鍵盤名家','弦樂與室內樂名家','歌手與合唱名家','指揮與管樂名家','名版加收'];
 const UNIT={works:'首',people:'位',albums:'張'};
-const skip=new Set();
-let W=[],P=[],A=[],pos=[],tab='works',db=null;
+let W=[],P=[],A=[],pos=[],tab='works';
 
-/* 一張候選專輯：封面、連結、「不要」鍵。三種名單共用 */
+/* 一張新增的專輯：封面、站上的卡、Apple Music。三種名單共用 */
 const cover=a=>{const[b,i,rows]=pos[a[0]-1];return `background-image:url(covers/b${b}.webp);background-size:800% ${rows*100}%;background-position:${i%8/7*100}% ${rows>1?Math.floor(i/8)/(rows-1)*100:0}%`};
-const album=(n,more)=>{const a=A[n-1],x=skip.has(n);
-  return `<div class="a${x?' x':''}" data-n="${n}"><i class="cv" style="${cover(a)}"></i><div><a href="https://music.apple.com/tw/album/${+a[6]}" target="_blank" rel="noopener">${esc(a[2])}${a[3]?` <i>${esc(a[3])}</i>`:''}<span>《${esc(a[4])}》</span></a><small>${n} 號，第 ${a[1]} 批，Apple 標 ${a[5]} 年</small>${more||''}</div><button aria-pressed="${x}"${db?'':' disabled'}>${x?'放回':'不要'}</button></div>`};
+const album=(n,more)=>{const a=A[n-1];
+  return `<div class="a"><i class="cv" style="${cover(a)}"></i><div><a href="https://dipvinyl.tw/?album=${encodeURIComponent(a[10])}" target="_blank" rel="noopener">${esc(a[2])}${a[3]?` <i>${esc(a[3])}</i>`:''}<span>《${esc(a[4])}》</span></a><small>${a[5]} 年，第 ${a[1]} 批 ${n} 號</small>${more||''}</div><a class="ap" href="https://music.apple.com/tw/album/${+a[6]}" target="_blank" rel="noopener" aria-label="在 Apple Music 聽《${esc(a[4])}》">試聽</a></div>`};
 const haveText=h=>{const n=typeof h[h.length-1]==='number'?h[h.length-1]:0,l=n?h.slice(0,-1):h;return esc(l.join('、'))+(n?` 等 ${n} 張`:'')};
-const state=(have,add)=>have?'have':add.some(n=>!skip.has(n))?'add':'gone';
-const TAG={have:'<em class="tag h">已有</em>',add:'<em class="tag">要補</em>',gone:'<em class="tag n">不補</em>'};
-const tagOf=s=>TAG[s].replace(/em/g,'span');
-const row=(i,name,have,line,add)=>`<li data-i="${i}"><div class="nm"><span class="tg">${tagOf(state(have,add))}</span>${name}</div><div class="src">${line?`<p>${line}</p>`:''}${have&&add.length?'<p>這次再加：</p>':''}${add.map(n=>album(n)).join('')}</div></li>`;
+const state=have=>have?'have':'add';
+const TAG={have:'<span class="tag h">原本就有</span>',add:'<span class="tag">這次補上</span>'};
+const row=(name,have,line,add)=>`<li><div class="nm">${TAG[state(have)]}${name}</div><div class="src">${line?`<p>${line}</p>`:''}${have&&add.length?'<p>這次再加：</p>':''}${add.map(n=>album(n)).join('')}</div></li>`;
 const workName=i=>`${W[i][0]==='傳統與佚名'?'':W[i][0]}${/^《/.test(W[i][3])||W[i][0]==='傳統與佚名'?'':'：'}${W[i][3]}`;
 
 const views={
   works:{rows:()=>W,have:r=>r[4].length>0,add:r=>r[5],
     group:r=>r[0],
     head:(k,l,all)=>`<h2>${esc(k)}</h2><p>${esc(l[0][1])}</p>`,
-    item:(r,i)=>row(i,esc(r[3]),r[4].length>0,r[4].length?haveText(r[4]):'',r[5]),
+    item:r=>row(esc(r[3]),r[4].length>0,r[4].length?haveText(r[4]):'',r[5]),
     hay:r=>[r[0],r[1],r[3],r[4].join(' '),r[5].map(n=>A[n-1].slice(2,5).join(' ')).join(' ')].join(' '),
     pick:(r,v)=>v[0]==='e'?r[2]===+v.slice(1):r[0]===v.slice(1),
     options:()=>{const by=new Map();W.forEach(r=>{if(!by.has(r[2]))by.set(r[2],new Map());const m=by.get(r[2]);m.set(r[0],(m.get(r[0])||0)+1)});
@@ -147,7 +141,7 @@ const views={
   people:{rows:()=>P,have:r=>r[4].length+r[5].length>0,add:r=>r[6],
     group:r=>r[0],
     head:k=>`<h2>${esc(k)}</h2>`,
-    item:(r,i)=>row(i,`${esc(r[1])} <small>${esc(r[2])}</small>`,r[4].length+r[5].length>0,r[4].length?haveText(r[4]):r[5].length?`在 ${esc(r[5].join('、'))} 裡有演出`:'',r[6]),
+    item:r=>row(`${esc(r[1])} <small>${esc(r[2])}</small>`,r[4].length+r[5].length>0,r[4].length?haveText(r[4]):r[5].length?`在 ${esc(r[5].join('、'))} 裡有演出`:'',r[6]),
     hay:r=>[r[0],r[1],r[2],r[3],r[4].join(' '),r[5].join(' '),r[6].map(n=>A[n-1].slice(2,5).join(' ')).join(' ')].join(' '),
     pick:(r,v)=>v[0]==='r'?r[3]===v.slice(1):r[0]===v.slice(1),
     options:()=>{const k=new Map(),g=new Map();P.forEach(r=>{k.set(r[0],(k.get(r[0])||0)+1);if(r[3])g.set(r[3],(g.get(r[3])||0)+1)});
@@ -155,8 +149,8 @@ const views={
       return `<option value="">全部名家</option><optgroup label="樂器與聲部">${o(k,'k')}</optgroup><optgroup label="亞洲名家">${o(g,'r')}</optgroup>`}},
   albums:{rows:()=>A,have:()=>false,add:r=>[r[0]],
     group:r=>r[1],
-    head:(k,l,all)=>{const w=new Set(),p=new Set();all.forEach(r=>{r[7].forEach(i=>w.add(i));r[9].forEach(i=>p.add(i))});return `<h2>第 ${k} 批<br>${BATCH[k-1]}</h2><p>${all.length} 張${w.size?`，補 ${w.size} 首名曲`:''}${p.size?`，補 ${p.size} 位名家`:''}${!w.size&&!p.size?'，曲子和名家都已有，這是另一個名版':''}</p>`},
-    item:r=>album(r[0],`${r[7].length?`<small>補名曲：${esc(r[7].map(workName).join('、'))}</small>`:''}${r[9].length?`<small>補名家：${esc(r[9].map(i=>P[i][1]).join('、'))}</small>`:''}${!r[7].length&&r[8].length?`<small>曲目：${esc(r[8].map(workName).join('、'))}</small>`:''}`),
+    head:(k,l,all)=>{const w=new Set(),p=new Set();all.forEach(r=>{r[7].forEach(i=>w.add(i));r[9].forEach(i=>p.add(i))});return `<h2>第 ${k} 批<br>${BATCH[k-1]}</h2><p>${all.length} 張${w.size?`，補上 ${w.size} 首名曲`:''}${p.size?`，補上 ${p.size} 位名家`:''}${!w.size&&!p.size?'，曲子和名家原本都有，這是另一個名版':''}</p>`},
+    item:r=>album(r[0],`${r[7].length?`<small>補上名曲：${esc(r[7].map(workName).join('、'))}</small>`:''}${r[9].length?`<small>補上名家：${esc(r[9].map(i=>P[i][1]).join('、'))}</small>`:''}${!r[7].length&&r[8].length?`<small>曲目：${esc(r[8].map(workName).join('、'))}</small>`:''}`),
     hay:r=>[r[2],r[3],r[4],r[7].concat(r[8]).map(i=>W[i][0]+W[i][1]+W[i][3]).join(' '),r[9].map(i=>P[i][1]+P[i][2]).join(' ')].join(' '),
     pick:(r,v)=>r[1]===+v.slice(1),
     options:()=>'<option value="">全部 14 批</option>'+BATCH.map((b,i)=>`<option value="b${i+1}">第 ${i+1} 批 ${b}</option>`).join('')}
@@ -165,15 +159,15 @@ const views={
 function draw(){
   const v=views[tab],q=key($('q').value.trim()).split(/\s+/).filter(Boolean),s=$('st').value,g=$('g').value,groups=new Map();let n=0;
   v.rows().forEach((r,i)=>{
-    const add=v.add(r),st=state(v.have(r),add);
+    const st=state(v.have(r));
     if(g&&!v.pick(r,g))return;
-    if(s==='skip'?!add.some(x=>skip.has(x)):s&&st!==s)return;
+    if(s&&st!==s)return;
     if(q.length&&!q.every(w=>v.hays[i].includes(w)))return;
     const k=v.group(r);if(!groups.has(k))groups.set(k,[]);groups.get(k).push([r,i]);n++;
   });
   $('list').innerHTML=[...groups].map(([k,l])=>{const all=tab==='albums'?A.filter(r=>r[1]===k):l;
-    return `<section><header>${v.head(k,l.map(x=>x[0]),all)}</header>${tab==='albums'?`<div class="grid">${l.map(([r])=>v.item(r)).join('')}</div>`:`<ul class="rows">${l.map(([r,i])=>v.item(r,i)).join('')}</ul>`}</section>`}).join('')
-    ||`<p class="none">${s==='skip'?'還沒有勾「不要」的專輯。':'找不到符合的，換個字或把篩選改回「全部」。'}</p>`;
+    return `<section><header>${v.head(k,l.map(x=>x[0]),all)}</header>${tab==='albums'?`<div class="grid">${l.map(([r])=>v.item(r)).join('')}</div>`:`<ul class="rows">${l.map(([r])=>v.item(r)).join('')}</ul>`}</section>`}).join('')
+    ||'<p class="none">找不到符合的，換個字或把篩選改回「全部」。</p>';
   $('count').textContent=`列出 ${n} ${UNIT[tab]}`;
   try{sessionStorage.setItem('view',JSON.stringify([tab,g,s,$('q').value]))}catch{}
 }
@@ -184,22 +178,6 @@ function show(t,g='',keep){
   draw();
   if(!keep){const y=$('q').closest('.tools').offsetTop;if(scrollY>y)scrollTo(0,y)}
 }
-/* 勾選改變時只改畫面上那幾列，不重畫 */
-function paint(){
-  document.querySelectorAll('.a').forEach(e=>{const x=skip.has(+e.dataset.n),b=e.querySelector('button');e.classList.toggle('x',x);b.textContent=x?'放回':'不要';b.setAttribute('aria-pressed',x);b.disabled=!db});
-  if(tab!=='albums')document.querySelectorAll('.rows>li').forEach(e=>{const r=views[tab].rows()[+e.dataset.i];e.querySelector('.tg').innerHTML=tagOf(state(views[tab].have(r),views[tab].add(r)))});
-}
-const say=t=>{$('save').textContent=t};
-const saved=()=>say(skip.size?`不要 ${skip.size} 張，留下 ${A.length-skip.size} 張。選擇會自動存`:'選擇會自動存');
-
-$('list').addEventListener('click',async e=>{
-  const b=e.target.closest('.a button');if(!b||!db)return;
-  const n=+b.closest('.a').dataset.n,a=A[n-1],ref=db.collection('skip').doc('a'+a[6]);b.disabled=true;
-  try{
-    if(skip.has(n)){await ref.delete();skip.delete(n)}else{await ref.set({no:n,artist:a[2],album:a[4],at:Date.now()});skip.add(n)}
-    paint();saved();
-  }catch{b.disabled=false;say('這一下沒存到，請再按一次')}
-});
 let timer;$('q').addEventListener('input',()=>{clearTimeout(timer);timer=setTimeout(draw,150)});
 $('g').addEventListener('change',draw);$('st').addEventListener('change',draw);
 for(const k in views)$('t-'+k).addEventListener('click',()=>{show(k);try{history.replaceState(null,'','#'+k)}catch{}});
@@ -215,13 +193,6 @@ addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(views[t]&&t
   const h=location.hash.slice(1),t=views[h]?h:views[v[0]]?v[0]:'works';
   if(v[0]===t){$('st').value=v[2]||'';$('q').value=v[3]||''}
   show(t,v[0]===t?v[1]:'',true);
-  const late=setTimeout(()=>say('勾選功能暫時連不上，跟我說專輯編號也可以'),10000);
-  const off=()=>{clearTimeout(late);db=null;paint();say('這裡存不了勾選，跟我說專輯編號就好')};
-  try{
-    const d=await self.claude?.use?.('db');if(!d)return off();
-    const id=new Map(A.map(a=>['a'+a[6],a[0]]));
-    d.collection('skip').onSnapshot(s=>{clearTimeout(late);db=d;skip.clear();s.docs.forEach(x=>{if(id.has(x.id))skip.add(id.get(x.id))});paint();saved()},off);
-  }catch{off()}
 })();
 }
 </script>

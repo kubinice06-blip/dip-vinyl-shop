@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典擴充 548 張收尾：整批複查、名單頁改成「全部上架」版
+
+- 整批複查：14 份 manifest 的 `--published` gate 都是 0 error（548 張）；548 張的演出者在 `data/artist-intros/` 都有介紹；線上 seed 22,854 列、介紹 11,367 位。
+- 名單頁（只有店主看得到）改版：開頭寫明全部上架、專輯名連到站上的卡、年份與盤名改用上架定稿、封面重拼，拿掉「不要」勾選（店主沒有勾過任何一張）。新工具 `tools/page-done.py`。
+- 作曲家介紹：309 位補洞研究全部過機器檢查（4 位取頁次數超上限，記理由放行）；內文與約 113 位舊稿重寫，等店主看過 `composer-samples.md` 五篇試寫稿再做。
+- 主要檔案：`batch-progress/classical-canon-20261226/README.md`、`page/index.html`、`tools/page-done.py`、`rulings.md`、`desc-tools/batches/artist/research/ar-d-958-g1、959-g2、961-g1、965-g2.json`。
+- 驗證：名單頁桌機／手機、淺色／深色都看過，主控台 0 錯誤，篩選數字 453＋363、394＋332 對得上。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 14 批（最後一批 19 張）上架，548 張全部上完；演出者介紹 ar-d-956、957 上線
 
 接第 13 批，同一個工作階段。這批是 Barenboim＋Perlman＋馬友友《三重協奏曲》、Kempff 舒伯特、《戰地琴人》原聲帶、Perahia 蕭邦、Pires 舒曼、Corydon Singers 布魯克納經文歌、Lupu 布拉姆斯、Paray 夏布里耶、鄭京和柴可夫斯基／西貝流士、Stokowski《Francesca da Rimini》、Jessye Norman《最後四首歌》、Janet Baker＋Barbirolli 馬勒、Richter 拉二／柴一、Ashkenazy＋Previn 雙鋼琴組曲、Volodos 蒙波、Fassbaender《冬之旅》、Hendricks 黑人靈歌、Auger 情歌集、《Le maître de musique》原聲帶。
