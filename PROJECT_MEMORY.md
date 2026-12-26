@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 9 批（二十世紀、吉他與管風琴 36 張）上架
+
+接第 8 批，同一個工作階段。Parkening、Yepes、村治佳織、John Williams 的吉他，Virgil Fox、Chorzempa、Cochereau、Latry 的管風琴，Milhaud 自己指揮、Munch 與 Cluytens 的胡賽爾、Clara Rockmore 的特雷門琴、Rozhdestvensky 的謝德林《卡門組曲》、Previn 的蓋希文與華爾頓、Morton Gould 的葛羅菲、Bernstein 的史特拉汶斯基、Edo de Waart 的約翰·亞當斯等。
+
+- 稀有度：普通 12／稀有 14／獨特 5／史詩 4／傳奇 1；經典 2／3／4＝2／19／15；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核（見 `rulings.md`）。這批 18 位演出者的介紹已隨第 7 批上線。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b09.json`、`seed_cards.json`、`data/composers.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 36 筆與 KV 74 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 8 批（室內樂與管樂協奏曲 43 張）上架
 
 接第 7 批，同一個工作階段。Quartetto Italiano《雲雀》一系的海頓、Végh 的莫札特小夜曲、Galway 與 Laskine／Rampal 的長笛協奏曲、Szell 與布達佩斯四重奏、Wlach 布拉姆斯單簧管五重奏、Beaux Arts 舒伯特、Borodin 四重奏、Suk 三重奏、Argerich／Kremer／Maisky、Melos Ensemble、Pavel Haas 四重奏、Lindberg《The Virtuoso Trombone》、Bolling／Rampal《Suite for Flute and Jazz Piano Trio》等。
