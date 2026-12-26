@@ -12,6 +12,13 @@
 - 驗證：`sets.mjs` 檢查過（128 種各三份、384 張不重複、沒有唸到選項）；360／390／1100 三種寬度跑過切組、輪流給三張、改字、這份不行、重開，沒有錯誤。
 - 線上的測驗、`mood-quiz.json`、`mood-bank.json` 都沒動。剩五組跟第 21 題。
 
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-965 上線（33 位），缺介紹的 309 位全部補齊
+
+佛斯特、莫利、史提爾、吉松隆、小杉武久、鍾耀光、桑桐、奇拉爾、瓦爾德退費爾、巴達捷芙絲卡等。接下來重寫 `composer-restyle.txt` 的舊寫法。
+
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-965-out-*.json`、`research/ar-d-965-g1/g3.json`（補第二來源）、`progress.json`、`data/artist-intros/*`。
+- 驗證：`qa-artist.mjs out` 0 處，分片重建完成。
+
 ### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-962～964 上線（118 位）
 
 鄧雨賢、賀綠汀、林光、杜飛、舒茲、拉索、畢伯、蘇克、寇特·威爾、維爾納、菲爾德、凱魯碧尼、巴拉基列夫、李煥之等。
