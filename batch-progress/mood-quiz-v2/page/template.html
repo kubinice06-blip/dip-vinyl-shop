@@ -47,10 +47,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 #res{display:grid;gap:18px}
 #big{--w:min(58vw,236px,32svh)}
 .by{font:400 15px/1.5 var(--px);color:var(--dim);text-align:center}
-#that{margin-top:16px;font:400 17px/1.5 var(--px);color:var(--dim);text-align:center}
-#out{margin-top:2px;font:400 17px/1.5 var(--px);color:var(--dim);text-align:center;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
-#in{margin-top:2px;font:400 17px/1.5 var(--px);color:var(--dim);text-align:center}
-#mean{font:400 clamp(30px,8vw,40px)/1.25 var(--px);color:#fff3c8;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+#mean{margin-top:14px;font:400 clamp(30px,8vw,40px)/1.25 var(--px);color:#fff3c8;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
 @supports(width:1cqw){#tell{container-type:inline-size}#mean{font-size:min(clamp(30px,8vw,40px),calc(100cqw/var(--n,9)/1.09))}} /* 像素字一格是 1.083 個字寬；最長那段放得進一行，句號才不會掉到下一行 */
 #say{margin-top:20px;display:grid;gap:14px;font:400 16px/1.85 var(--sans);color:#f1ebd6;text-wrap:pretty}
 .go2{display:grid;gap:10px;margin-top:18px}
@@ -105,7 +102,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
  #ask1{max-width:540px;margin-inline:auto}
  #res{grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center;max-width:860px;margin-inline:auto}
  #big{--w:300px}
- .by,#that,#out,#in,#mean{text-align:left}
+ .by,#mean{text-align:left}
 }
 @media(prefers-reduced-motion:no-preference){.in{animation:in .3s steps(5)}@keyframes in{from{opacity:0;transform:translateY(10px)}}.pop{animation:pop .34s ease-out}@keyframes pop{from{transform:rotateY(90deg)}}}
 </style>
@@ -125,9 +122,6 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
       <div id="big"></div>
       <div id="tell">
         <p class="by" id="by"></p>
-        <p id="that"></p>
-        <p id="out"></p>
-        <p id="in">心裡那句是</p>
         <h2 id="mean"></h2>
         <div id="say" aria-live="polite"></div>
         <div class="go2"><button type="button" id="again">再算一次</button></div>
@@ -144,14 +138,14 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 </main>
 <main class="edit" id="editr" hidden>
   <h2>改內文</h2>
-  <p>先改這 11 份，最常被抽到的。改成你會講的話，不用全部改完，改幾份就跟我說一聲，剩下的我照你的改法重寫。</p>
+  <p>全部照五月最早那版的寫法重寫過：先斷一句，講你現在怎樣，中間夾那張專輯，最後講接下來會怎樣。先看這 11 份，最常抽到的，哪裡不對直接改。</p>
   <div id="l1"></div>
   <h2 class="more">其他的</h2>
   <p>照心情分，想改哪份就打開。</p>
   <div id="ls"></div>
-  <h2 class="more">牌</h2>
-  <p>解題最後面講專輯的那一段。先講這張專輯，再看情況挑一句接。</p>
-  <details><summary>__NC__ 張牌<em></em></summary><div id="la"></div></details>
+  <h2 class="more">專輯</h2>
+  <p>夾在中間講專輯的那一段。先講這張專輯，再講抽到它是什麼意思，看情況三句挑一句。</p>
+  <details><summary>__NC__ 張專輯<em></em></summary><div id="la"></div></details>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
 
@@ -168,13 +162,13 @@ let E = makeEngine(D);
 /* ── 每一塊字：q-題目、r-解題、c-牌。原本的字留一份，改過的蓋上去 ── */
 const T = {}; const reg = (id, base, put) => { T[id] = { base, put }; };
 for (const q of D.q) reg('q-' + q.id, [q.q, ...q.o], v => { q.q = v[0]; q.o = v.slice(1); });
-for (const k in D.read) D.read[k].forEach((x, i) => reg('r-' + k + i, [x.out, x.say, ...x.p], v => { [x.out, x.say] = v; x.p = v.slice(2); }));
+for (const k in D.read) D.read[k].forEach((x, i) => reg('r-' + k + i, [x.say, ...x.p], v => { x.say = v[0]; x.p = v.slice(1); }));
 for (const c of D.cards) reg('c-' + c.i, [c.s, c.n, c.g, c.p], v => { [c.s, c.n, c.g, c.p] = v; });
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 let ED = store.get('mt-edits1', {}), stale = true;      // 編號 → { was 原本, now 改成, no 不要, at 時間, dirty 還沒上傳, gone 改回原本了 }
 const live = id => { const e = ED[id]; return e && T[id] && !e.gone && same(e.was, T[id].base) ? e : null; }, noes = k => Object.keys(ED).filter(id => id.startsWith(k + '-') && live(id)?.no).map(id => id.slice(2));
 const apply = () => { for (const id in T) { const e = live(id), b = T[id].base; T[id].put(e ? b.map((x, i) => e.now[i].replace(/\s*\n\s*/g, '').trim() || x) : b); } E = makeEngine(D); stale = false; };
-let asked = store.get('mt-asked5', []), usedC = store.get('mt-used4', []), recent = store.get('mt-say6', []);
+let asked = store.get('mt-asked6', []), usedC = store.get('mt-used4', []), recent = store.get('mt-say7', []);
 
 /* ── 牌背：一張唱片，上面五顆星，答一題亮一顆 ── */
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), STAR = [[13, 31], [23, 19], [36, 14], [49, 19], [59, 31]];
@@ -201,36 +195,36 @@ const show = id => { for (const k of ['ask1', 'res']) $(k).hidden = k !== id; $(
 function ask() { const q = D.q[cur]; busy = false; $('step').textContent = `${A.length + 1} / 5`; $('back').hidden = !A.length; $('q').textContent = q.q; $('opts').innerHTML = shuf(q.o.map((t, i) => `<button type="button" data-o="${i}">${esc(t)}</button>`)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
 function start() { A = []; trail = []; R = got = null; cur = E.next(A, past()); ask(); }
 function give() {      // 答完直接給一張：那種心情的唱片裡挑一張最近沒出現過的
-  R = E.read(A, [...recent, ...noes('r')]); recent = [...recent, R.id].slice(-16); store.set('mt-say6', recent); let all = E.cards(R, A); const N = noes('c'), Y = all.filter(c => !N.includes(String(c.i))); if (Y.length) all = Y; const fresh = all.filter(c => !usedC.includes(c.i));
+  R = E.read(A, [...recent, ...noes('r')]); recent = [...recent, R.id].slice(-16); store.set('mt-say7', recent); let all = E.cards(R, A); const N = noes('c'), Y = all.filter(c => !N.includes(String(c.i))); if (Y.length) all = Y; const fresh = all.filter(c => !usedC.includes(c.i));
   $('step').textContent = ''; busy = false; read(shuf(fresh.length ? fresh : all)[0]);
 }
-const line = t => `「${t}」`, para = L => L.map(t => `<p>${esc(t)}</p>`).join('');
-const text = c => { $('that').textContent = E.head(R); $('out').textContent = `嘴巴上說${line(R.out)}`; $('mean').textContent = line(R.say); $('mean').style.setProperty('--n', Math.max(...line(R.say).split(/(?<=[，。？])(?!」)/).map(x => x.length))); $('say').innerHTML = para([...R.p, E.tell(c, R)]); };
+const para = L => L.map(t => `<p>${esc(t)}</p>`).join('');
+const text = c => { $('mean').textContent = R.say; $('mean').style.setProperty('--n', Math.max(...R.say.split(/(?<=[，。？])/).map(x => x.length))); $('say').innerHTML = para(E.flow(R, c)); };
 function read(c) {
   got = c; usedC = [...usedC.filter(i => i !== c.i), c.i].slice(-Math.floor(D.cards.length * .6)); store.set('mt-used4', usedC);
   $('big').innerHTML = face(c); $('by').textContent = `${c.a}《${c.b}》`; text(c); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
 }
-$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push([cur, +b.dataset.o]); trail.push(cur); asked = [...asked.filter(i => i !== cur), cur]; store.set('mt-asked5', asked); back($('one').firstElementChild, lit()); setTimeout(() => { if (A.length === 5) return give(); cur = E.next(A, past()); ask(); }, 420); });
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push([cur, +b.dataset.o]); trail.push(cur); asked = [...asked.filter(i => i !== cur), cur]; store.set('mt-asked6', asked); back($('one').firstElementChild, lit()); setTimeout(() => { if (A.length === 5) return give(); cur = E.next(A, past()); ask(); }, 420); });
 $('skip').onclick = () => { if (busy) return; asked = [...asked.filter(i => i !== cur), cur]; cur = E.next(A, past(), cur); ask(); };
 $('back').onclick = () => { if (busy || !A.length) return; A.pop(); cur = trail.pop(); ask(); };
 $('again').onclick = start;
 
 $('fixq').onclick = () => fix('q-' + D.q[cur].id); $('flag').onclick = () => fix('r-' + R.id);
 const redraw = () => {      // 改完回來玩，畫面上的字跟著換，進度不動
-  if (stale) apply(); if (R) { const k = R.k, x = D.read[k][+R.id.slice(k.length)]; Object.assign(R, { out: x.out, say: x.say, p: x.p }); if (got) text(got); } else { $('q').textContent = D.q[cur].q; for (const b of $('opts').children) b.textContent = D.q[cur].o[b.dataset.o]; }
+  if (stale) apply(); if (R) { const k = R.k, x = D.read[k][+R.id.slice(k.length)]; Object.assign(R, { say: x.say, p: x.p }); if (got) text(got); } else { $('q').textContent = D.q[cur].q; for (const b of $('opts').children) b.textContent = D.q[cur].o[b.dataset.o]; }
 };
 
 /* ── 改字的兩頁 ── */
 const NAME = { flame: '有衝勁的', restless: '煩的', still: '平靜的', lowtide: '沒力氣的', seeker: '想找新東西的', anchor: '想安穩的', hermit: '想一個人的', crowd: '想找人的', keeper: '什麼都要顧好的', drift: '放空的', balance: '還好的' };
-const FIRST = ['balance9', 'keeper0', 'drift8', 'lowtide8', 'hermit3', 'flame3', 'restless5', 'crowd5', 'still3', 'anchor7', 'seeker11'];
+const FIRST = ['crowd2', 'anchor1', 'restless5', 'flame2', 'lowtide3', 'keeper4', 'hermit5', 'still4', 'drift1', 'seeker0', 'balance2'];
 const val = (id, i) => (live(id)?.now || T[id].base)[i];
 const f = (id, i, lab, c = '') => `<textarea class="f ${c}" rows="1" id="f-${id}-${i}" data-id="${id}" data-i="${i}" aria-label="${esc(lab)}" placeholder="空著，我幫你重想" autocomplete="off" spellcheck="false">${esc(val(id, i))}</textarea>`;
 const lab = (id, i, t, c) => `<label class="lab" for="f-${id}-${i}">${esc(t)}</label>${f(id, i, t, c)}`;
 const acts = (id, t) => `<div class="acts"><button type="button" data-act="no" data-id="${id}" data-t="${t}" aria-pressed="false">${t}</button><button type="button" data-act="undo" data-id="${id}" hidden>改回原本的</button></div>`;
 const item = (id, h) => `<section class="item" id="i-${id}">${h}</section>`;
-const qi = (q, n) => item('q-' + q.id, `<h3>第 ${n + 1} 題</h3>${f('q-' + q.id, 0, '題目', 'big')}<div class="four">${[1, 2, 3, 4].map(i => f('q-' + q.id, i, '選項 ' + i, 'opt')).join('')}</div>${acts('q-' + q.id, '整題不要')}`);
-const ri = (k, i) => { const id = 'r-' + k + i, x = D.read[k][i]; return item(id, `<h3>${'給這種人：' + (x.t === '*' ? '看不出來在想什麼' : esc([...x.t].map(c => D.kind[c].replace('，', '')).join('、')))}</h3>${lab(id, 0, E.head(x) + '嘴巴上說')}${lab(id, 1, '心裡那句是', 'big')}<span class="lab">內文</span>${f(id, 2, '第一段')}${f(id, 3, '第二段')}${acts(id, '這份不要')}`); };
-const ci = c => { const id = 'c-' + c.i; return item(id, `<div class="cd"><img src="c/${c.i}.jpg" alt="" loading="lazy"><h3>${esc(c.a)}《${esc(c.b)}》</h3></div>${lab(id, 0, '這張專輯是什麼')}${lab(id, 1, '後面接：講那件事')}${lab(id, 2, '後面接：那件事是好事')}${lab(id, 3, '後面接：講他最近')}${acts(id, '這張不要')}`); };
+const qi = (q, n) => item('q-' + q.id, `<h3>第 ${n + 1} 題${['leave', 'bump', 'closet'].includes(q.id) ? '，新的' : ''}</h3>${f('q-' + q.id, 0, '題目', 'big')}<div class="four">${[1, 2, 3, 4].map(i => f('q-' + q.id, i, '選項 ' + i, 'opt')).join('')}</div>${acts('q-' + q.id, '整題不要')}`);
+const ri = (k, i) => { const id = 'r-' + k + i, x = D.read[k][i]; return item(id, `<h3>${'給這種人：' + (x.t === '*' ? '看不出來在想什麼' : esc([...x.t].map(c => D.kind[c].replace('，', '')).join('、')))}</h3>${lab(id, 0, '最上面那一句', 'big')}${lab(id, 1, '你現在怎樣')}<span class="lab">（中間是那張專輯，在最下面改）</span>${lab(id, 2, '接下來會怎樣')}${acts(id, '這份不要')}`); };
+const ci = c => { const id = 'c-' + c.i; return item(id, `<div class="cd"><img src="c/${c.i}.jpg" alt="" loading="lazy"><h3>${esc(c.a)}《${esc(c.b)}》</h3></div>${lab(id, 0, '這張專輯是什麼')}${lab(id, 1, '抽到它是什麼意思：那件事')}${lab(id, 2, '抽到它是什麼意思：那件事是好事')}${lab(id, 3, '抽到它是什麼意思：他最近')}${acts(id, '這張不要')}`); };
 const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 4 + 'px'; }, growAll = el => { for (const x of el.querySelectorAll('.f')) if (x.offsetParent) grow(x); };
 const split = s => { const k = s.replace(/\d+$/, ''); return [k, +s.slice(k.length)]; };
 function build() {
