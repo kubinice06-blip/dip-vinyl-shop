@@ -5,39 +5,39 @@
 期待已久的網購商品|E1 G1|seeker1 flame2
 @search|搜尋紀錄裡，你最不想被看到哪一筆？|二
 某個人的全名|H2 M1 K1|drift1 seeker1
-胸悶要看哪一科|N2 C1|lowtide1 anchor1|查
-離職要怎麼開口|A2 S1 C1|restless1 hermit1
-國中就教過的單字|N1|keeper1 still1
+香港腳治療|S1|still1 crowd1
+自己的全名或ID|N1 R1|keeper1 restless1
+某首羞恥歌單的歌|M1|crowd1 drift1|歌單
 @lie|你最常說的謊是哪一句？|三
-我都可以|P2 S1|still1 crowd1|都好啊
+我沒有生氣|S2|restless2|生氣
 我快到了|A1|drift1 restless1
 下次再約|C1 M1|hermit2
 剛剛沒看到訊息|C1 S1|hermit1 drift1
 @sulk|上次生悶氣，是在氣什麼？|四
-主管講的一句話|N1 S2|restless2
+同事講的一句話|N1 S2|restless2
 家裡人的一個臉色|S2 P1|keeper1 hermit1|[個麼]臉
-自己答應的那件事|P2 R1|lowtide1 restless1|答應
-冰箱裡被吃掉的布丁||crowd1 still1
-@fine|朋友問「最近怎樣」，你沒講的是哪一件？|五
-快做不下去的工作|C2 A1 S1|restless2
-剩沒多少的存款|N2 S1|anchor2
-健檢報告的紅字|N2 S1 A1|keeper1 anchor1|查
-講了像在炫耀的事|G2 S1|flame1 hermit1 still1
-@forget|最近一次說「算了」，是算了什麼？|一
-沒問出口的問題|S1 W1|anchor1 seeker1|沒問
-講了也沒用的事|C2 S1 R1|restless2 lowtide1|沒用
-看了很久的外套|A1|drift1 seeker1|外套
-沒人要倒的垃圾|P2 C1|keeper1 restless1|垃圾
+自己犯的錯|R2|lowtide1 restless1|犯
+冰箱裡被吃掉的排隊蛋糕||crowd1 still1|蛋糕
+@closet|衣櫃裡一直沒丟的，是哪一件？|五
+前任送的外套|H2 M1|drift1 lowtide1|前任
+瘦下來要穿的褲子|E1 A1|seeker1 flame1
+學生時期的制服|M2|still1 drift1|制服
+吊牌沒剪的特價品||crowd1 seeker1
+@leave|最近一次請假，是為了什麼？|一
+不想上班|C2 A1|lowtide1 drift1
+帶家人看醫生|P2 N1|keeper1 anchor1|醫生
+去面試別間公司|A2 S1|seeker1 restless1|面試
+搶到演唱會門票|G2 E1|flame1 crowd1|門票
 @unsent|打了又刪掉的訊息，是要傳給誰？|二
 很久沒聯絡的朋友|M2 S1 L1|crowd2|很久沒聯絡
-剛認識的那個人|K2 E1 W1|flame1 seeker1
-公司的群組|N1 S2|restless1 anchor1
-家裡的人|S2 P1|hermit1 keeper1
+剛認識的人|K2 E1 W1|flame1 seeker1
+公司的群組|N1 S1 C1|restless1 anchor1
+暗戀的人|K2 S1|hermit1 flame1|暗戀
 @askme|你最怕別人突然問你哪一句？|三
 你最近還好嗎|S2 C1|lowtide2
 現在在哪裡上班|A2 N1|drift1 seeker1
 你們後來怎麼了|H2 M1|hermit2|後來
-你記得我是誰嗎||drift1 still1
+你知道安麗嗎||crowd1 still1
 @bestie|以前最好的那個朋友，你們現在剩下什麼？|四
 互相按的愛心|M1 L1|still1 crowd1
 一年一次的生日快樂|M2|anchor1 still1
@@ -46,55 +46,55 @@
 @notice|你偷偷希望有人發現的是什麼？|五
 最近真的很累|C2 L1|lowtide2|有累
 頭髮剪了三公分|L1 E1|flame1 crowd1|頭髮
-每次都是你收尾|P2|keeper2 restless1|收尾
-故意坐在他旁邊|K2 S1|hermit1 flame1
+每次都是你扛下一切責任|P2 C1|keeper2 restless1|扛
+限動是發給他看的|K2 S1|hermit1 flame1|限動
 @praise|誰誇你一句，你會高興一整天？|一
 平常很兇的主管|N1 P1 S1|anchor1 keeper1 flame1
-不太講話的爸爸|S2 M1 L1|hermit1 lowtide1
-喜歡的那個人|K2|flame1 crowd1
-菜市場的阿姨|G1|still1 flame1
+不太講話的爸爸|S1 M1 L1|hermit1 lowtide1
+暗戀的對象|K2|flame1 crowd1|暗戀
+早餐店的阿姨|G1|still1 flame1
 @reread|你看了好幾遍的訊息，是哪一則？|二
 他只回一個「喔」|K2 W1|lowtide1 restless1|回一個字
 主管說「明天聊一下」|N2|anchor1 keeper1
-自己剛傳出去的那則|R1 W1 N1|keeper1 drift1
-戶頭入帳的通知|G1|anchor1 flame1
+剛傳出去的未讀訊息|W2 R1|restless1 keeper1|未讀
+伴侶說「我都知道了」|N1 S1 R1|hermit1 lowtide1|都知道
 @hear|你現在最想聽到哪一句話？|三
 你先去睡，我來弄|P2 C1|keeper2|交給
 錢我匯過去了|N1 W1|anchor1 flame1
 明天停班停課|C2|lowtide1 flame1
-那次是我不對|S1 R1|restless2
+是我的錯，對不起|S1 R1|restless2|對不起
 @after|聚會散了，回家的路上你在想什麼？|四
 剛剛是不是講太多話|R2 N1|keeper1 crowd1 lowtide1
 終於可以不用笑了|C2|hermit2
 還不想那麼早回家|L1 C1 S1|drift2|回家
 好久沒笑成這樣了|L1 G1 C1|crowd2
 @delay|你拖最久的是哪一件事？|五
-改期三次的牙醫|A1 N1|drift1 anchor1
-還沒跟家裡講的事|S2 N1|hermit2
-繳了錢沒去的健身房|A2 C1|flame1 drift1|健身房
-放太久不敢回的訊息|S2 R2|hermit1 keeper1
+報名日文初級班|A2 E1|seeker2
+構思五年的小說|A2 S1|drift1 hermit1|五年
+打掃房間|C1 M1|still1 drift1|掃
+出門跑步|A1 C1|flame1 restless1|跑步
 @cry|最近一次差點哭出來，是因為什麼？|一
 別人的一句「辛苦了」|C2 P1|lowtide1 keeper1|辛苦
-家裡打來的電話|N2 P1|anchor1 keeper1
-便利商店放的那首歌|M2 H1|drift2|那首歌
-電影裡的那隻狗||crowd1 drift1|狗
+老家打來的電話|P2 L1 N1|anchor1 keeper1|電話
+當年分手時放的歌|H2 M1|drift2|分手
+一部感人的電影||crowd1 drift1|電影
 @news|有好事發生，你第一個想傳給誰？|二
-置頂的那個人|G1 K1|crowd1 flame1
-家裡的群組|P1|keeper1 anchor1
-以前都會傳的那個人|H2 L1|drift2 lowtide1|要傳
-先不講，怕講了就沒了|S1 N1 E1|anchor1 hermit1 still1|一講
-@home|跟家裡講電話，你最常講哪一句？|三
-有啦，有吃||still2
-沒有啦，聲音本來就這樣|S2 C1|lowtide2
-錢夠用啦|S1 P2|keeper1 anchor1|錢夠
-先這樣，我在忙|C1 R1|hermit1 restless1
+摯友|G1 L1|crowd2
+家庭群組|P1 G1|keeper1 anchor1
+前任|H2 L1|drift2 lowtide1|前任
+誰都不想傳|S1 N1 L1|hermit2
+@bump|穿拖鞋下樓買宵夜，你最不想遇到誰？|三
+曖昧過的人|K1 H1 R1|drift1 hermit1|曖昧
+公司的主管|N1 C1|restless1 anchor1
+國中同學|M2 R1|lowtide1 still1|同學
+欠你錢的朋友|S2|restless1 crowd1|欠
 @vent|朋友跟你訴苦一個小時，你都在想什麼？|四
 我也有一件想講|S2|lowtide1 crowd1
 還好不是我|G1 N1|still1 hermit1
-他怎麼什麼都敢講|S2 A1|hermit1 seeker1
+真心為他感到難過|P2|keeper1 crowd1|難過
 等一下要吃什麼||drift2 still1
 @bday|生日那天，你都在等什麼？|五
 某個人的生日快樂|W2 H1 K1|drift1 lowtide1|生日
-壽星免費的那一餐|G1|seeker1 flame1|壽星
-有人問要怎麼過|S1 L1|crowd2
+壽星免費餐|G1|seeker1 flame1|壽星
+約晚上慶祝|G1 E1|crowd2|慶祝
 趕快變成明天|C1 S1 N1|hermit2
