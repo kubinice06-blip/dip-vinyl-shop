@@ -1621,3 +1621,11 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 退：Fischer-Dieskau《冬之旅》（Moore 伴奏，卡片是 Brendel 版）、Giulini《唐喬望尼》（1961 EMI，卡片是 1970 羅馬現場）、浜瀬元彦《Reminiscence》（2018 重錄）、Larrocha《Iberia》（EMI 早期錄音，卡片是 Decca）等。
   - Taj Mahal Travellers《August 1974》11-05 因「雙張合輯」撤過；依 12-25 定的「整張完整收錄就收」改收。
 - `sp-classical-retro.mjs` 遇到沒有計畫檔的手動波次會當掉，已修。
+
+- **w78（04:06 UTC 起，額度恢復後）**：新排序搜 280 張、命中 103 張（450 次呼叫）；另外 `sp-nearmiss` 用新專輯頁多找出二十幾張只差署名或譯名的（Gerard《虚実の城》、Pageant《夢の報酬》、
+  渡辺貞夫、寺下誠、Звуки Му、정태춘、Slot Machine、Ijahman、Elmo Hope 等）。寫入 104 張，讀回 104／104。
+  - 年份差 3 年以上的 15 張逐張比過曲目、版權與卡片簡介，都是同一張的再版。
+  - 退：Abbado《塞維亞理髮師》（維也納現場，卡片是倫敦交響 DG 1971）、Cziffra《匈牙利狂想曲》（10 首選集）、Synopsis 與 French Toast（同名別團）、Nadja《Bliss Torn from Emptiness》（2008 重錄版，卡片是 2005）、
+    Rubinstein 夜曲（只有 11 首）、Boulez／Klemperer 的別人指揮版、Golden Gate Quartet（1955–60 另一批錄音）等。
+  - 收：Edip Akbayram 1974（兩人合輯收齊原盤十首）、Mike Westbrook《Live》（同場現場加曲版）。
+  - w78 後分類：台灣不能播 98、舊編號失效 389、審退 491、清單完整卻沒有 808、清單被截斷 1,403、沒有藝人 ID 689（含已搜過的）。

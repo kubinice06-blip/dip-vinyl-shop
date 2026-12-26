@@ -150,42 +150,6 @@
   ]
  },
  {
-  "key": "cover6:the famous ward singers|in a gospel concert",
-  "card": "The Famous Ward Singers — In a Gospel Concert (1962)",
-  "sim": 0.93,
-  "id": "7rcZeQY4LaLtaxPuL2u9xl",
-  "name": "A Gospel Concert",
-  "year": 1961,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.93,
-    "id": "7rcZeQY4LaLtaxPuL2u9xl",
-    "name": "A Gospel Concert",
-    "year": 1961,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:sbb|ze słowem biegnę do ciebie",
-  "card": "SBB — Ze słowem biegnę do ciebie (1977)",
-  "sim": 0.93,
-  "id": "5hNqOvnnI4muifONyWCIg6",
-  "name": "Ze slowem biegne do ciebie",
-  "year": 1977,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.93,
-    "id": "5hNqOvnnI4muifONyWCIg6",
-    "name": "Ze slowem biegne do ciebie",
-    "year": 1977,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
   "key": "cover6:itzhak perlman|mendelssohn / bruch: violin concertos",
   "card": "Itzhak Perlman — Mendelssohn / Bruch: Violin Concertos (1973)",
   "sim": 0.92,
@@ -484,6 +448,24 @@
   ]
  },
  {
+  "key": "cover6:otto klemperer|mozart: symphonies 40 & 41",
+  "card": "Otto Klemperer — Mozart: Symphonies 40 & 41 (1963)",
+  "sim": 0.86,
+  "id": "34IenAnBD3uGoKu7P5nGkB",
+  "name": "Mozart: Symphonies Nos. 40 & 41 (Live)",
+  "year": 2026,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.86,
+    "id": "34IenAnBD3uGoKu7P5nGkB",
+    "name": "Mozart: Symphonies Nos. 40 & 41 (Live)",
+    "year": 2026,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:pepe romero|rodrigo: concierto de aranjuez",
   "card": "Pepe Romero — Rodrigo: Concierto de Aranjuez (1979)",
   "sim": 0.86,
@@ -595,31 +577,6 @@
   ]
  },
  {
-  "key": "cover6:roger désormière|debussy: pelléas et mélisande (1941)",
-  "card": "Roger Désormière — Debussy: Pelléas et Mélisande (1941) (1941)",
-  "sim": 0.85,
-  "id": "5zSIMlmtoadGlCjQh4AJmm",
-  "name": "Claude Debussy: Pelléas et Mélisande (1941), Volume 1",
-  "year": 2013,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.85,
-    "id": "5zSIMlmtoadGlCjQh4AJmm",
-    "name": "Claude Debussy: Pelléas et Mélisande (1941), Volume 1",
-    "year": 2013,
-    "type": "ALBUM"
-   },
-   {
-    "sim": 0.85,
-    "id": "6U0sZjM7rX7E0ZdRU0S0Sf",
-    "name": "DEBUSSY: PELLÉAT ET MÉLISANDE",
-    "year": 1996,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
   "key": "cover6:ryuichi sakamoto, david byrne and cong su|the last emperor: original motion picture soundtrack",
   "card": "Ryuichi Sakamoto, David Byrne and Cong Su — The Last Emperor: Original Motion Picture Soundtrack (1987)",
   "sim": 0.84,
@@ -640,6 +597,13 @@
     "id": "676FxUf8KIxyd45f2fvXaR",
     "name": "The Revenant (Original Motion Picture Soundtrack)",
     "year": 2015,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.78,
+    "id": "2dkx07UE8agFBo20vLzknv",
+    "name": "The Fortress (Original Motion Picture Soundtrack)",
+    "year": 2017,
     "type": "ALBUM"
    }
   ]
@@ -830,6 +794,24 @@
     "id": "6wG5NVxDf9FbpvTKx5VM3E",
     "name": "Mandrill Is",
     "year": 1972,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
+  "key": "cover6:pierre boulez|le marteau sans maître",
+  "card": "Pierre Boulez — Le Marteau sans maître (1964)",
+  "sim": 0.82,
+  "id": "1CVTjGs6RGDb7XoVfmTLhr",
+  "name": "Le Marteau sans maître / B-Partita",
+  "year": 2020,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.82,
+    "id": "1CVTjGs6RGDb7XoVfmTLhr",
+    "name": "Le Marteau sans maître / B-Partita",
+    "year": 2020,
     "type": "ALBUM"
    }
   ]
@@ -1290,24 +1272,6 @@
   ]
  },
  {
-  "key": "cover6:wanda warska|somnambulicy",
-  "card": "Wanda Warska — Somnambulicy (1961)",
-  "sim": 0.78,
-  "id": "79qOiSJqIdpZ8Wz6uBe6Zb",
-  "name": "Somnambulists",
-  "year": 0,
-  "type": "",
-  "cands": [
-   {
-    "sim": 0.78,
-    "id": "79qOiSJqIdpZ8Wz6uBe6Zb",
-    "name": "Somnambulists",
-    "year": 0,
-    "type": ""
-   }
-  ]
- },
- {
   "key": "cover6:the infinity project|feeling weird",
   "card": "The Infinity Project — Feeling Weird (1995)",
   "sim": 0.77,
@@ -1322,24 +1286,6 @@
     "name": "Feeling Very Weird",
     "year": 0,
     "type": ""
-   }
-  ]
- },
- {
-  "key": "cover6:jimmy riley|rydim driven",
-  "card": "Jimmy Riley — Rydim Driven (1981)",
-  "sim": 0.77,
-  "id": "4wqxMa5QmX3lIOfVlDhIb7",
-  "name": "Rydim Driven Deluxe",
-  "year": 1982,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.77,
-    "id": "4wqxMa5QmX3lIOfVlDhIb7",
-    "name": "Rydim Driven Deluxe",
-    "year": 1982,
-    "type": "ALBUM"
    }
   ]
  },
@@ -2018,24 +1964,6 @@
   ]
  },
  {
-  "key": "cover6:george szell|dvořák: slavonic dances",
-  "card": "George Szell — Dvořák: Slavonic Dances (1965)",
-  "sim": 0.71,
-  "id": "4NZei5Opkqwxj8ime5uqi9",
-  "name": "Dvorák: The Slavonic Dances (Remastered)",
-  "year": 2018,
-  "type": "ALBUM",
-  "cands": [
-   {
-    "sim": 0.71,
-    "id": "4NZei5Opkqwxj8ime5uqi9",
-    "name": "Dvorák: The Slavonic Dances (Remastered)",
-    "year": 2018,
-    "type": "ALBUM"
-   }
-  ]
- },
- {
   "key": "cover6:rien djamain|api asmara",
   "card": "Rien Djamain — Api Asmara (1975)",
   "sim": 0.71,
@@ -2158,6 +2086,24 @@
     "name": "Vollmilch",
     "year": 2012,
     "type": "EP"
+   }
+  ]
+ },
+ {
+  "key": "cover6:various artists|the big chill (original motion picture soundtrack)",
+  "card": "Various Artists — The Big Chill (Original Motion Picture Soundtrack) (1983)",
+  "sim": 0.7,
+  "id": "1pjkY8bn8zjqNCrwfqv8c8",
+  "name": "Quantum of Solace: Original Motion Picture Soundtrack",
+  "year": 2008,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.7,
+    "id": "1pjkY8bn8zjqNCrwfqv8c8",
+    "name": "Quantum of Solace: Original Motion Picture Soundtrack",
+    "year": 2008,
+    "type": "ALBUM"
    }
   ]
  },
@@ -3013,6 +2959,31 @@
   ]
  },
  {
+  "key": "cover6:sugar minott|roots lovers",
+  "card": "Sugar Minott — Roots Lovers (1980)",
+  "sim": 0.64,
+  "id": "4khnVySGs1m8dWR8waYSZp",
+  "name": "In a Lovers Roots Style",
+  "year": 2012,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.64,
+    "id": "4khnVySGs1m8dWR8waYSZp",
+    "name": "In a Lovers Roots Style",
+    "year": 2012,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.6,
+    "id": "5tXhmZK9O5yl4bYlWSV7A1",
+    "name": "The Roots Lover 1978 - 1983",
+    "year": 2006,
+    "type": "ALBUM"
+   }
+  ]
+ },
+ {
   "key": "cover6:arditti quartet|berio: the string quartets",
   "card": "Arditti Quartet — Berio: The String Quartets (2002)",
   "sim": 0.64,
@@ -3362,6 +3333,31 @@
   ]
  },
  {
+  "key": "cover6:various artists|reservoir dogs: music from the original motion picture soundtrack",
+  "card": "Various Artists — Reservoir Dogs: Music From the Original Motion Picture Soundtrack (1992)",
+  "sim": 0.62,
+  "id": "1pjkY8bn8zjqNCrwfqv8c8",
+  "name": "Quantum of Solace: Original Motion Picture Soundtrack",
+  "year": 2008,
+  "type": "ALBUM",
+  "cands": [
+   {
+    "sim": 0.62,
+    "id": "1pjkY8bn8zjqNCrwfqv8c8",
+    "name": "Quantum of Solace: Original Motion Picture Soundtrack",
+    "year": 2008,
+    "type": "ALBUM"
+   },
+   {
+    "sim": 0.6,
+    "id": "2F1JdxgqUEu1upZoNDRRCi",
+    "name": "The Wackness - Music From The Motion Picture",
+    "year": 2008,
+    "type": "COMPILATION"
+   }
+  ]
+ },
+ {
   "key": "cover6:james moody|james moody with strings",
   "card": "James Moody — James Moody With Strings (1951)",
   "sim": 0.62,
@@ -3642,24 +3638,6 @@
     "name": "Nielsen: Symphonies, Tone Poems & Concertos",
     "year": 2023,
     "type": "ALBUM"
-   }
-  ]
- },
- {
-  "key": "cover6:various artists|reservoir dogs: music from the original motion picture soundtrack",
-  "card": "Various Artists — Reservoir Dogs: Music From the Original Motion Picture Soundtrack (1992)",
-  "sim": 0.6,
-  "id": "2F1JdxgqUEu1upZoNDRRCi",
-  "name": "The Wackness - Music From The Motion Picture",
-  "year": 2008,
-  "type": "COMPILATION",
-  "cands": [
-   {
-    "sim": 0.6,
-    "id": "2F1JdxgqUEu1upZoNDRRCi",
-    "name": "The Wackness - Music From The Motion Picture",
-    "year": 2008,
-    "type": "COMPILATION"
    }
   ]
  },
