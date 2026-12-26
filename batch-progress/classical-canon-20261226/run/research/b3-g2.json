@@ -1,0 +1,726 @@
+[
+ {
+  "i": 97,
+  "artist": "Stephen Hough",
+  "album": "Hummel: Piano Concertos",
+  "year": {
+   "value": 1987,
+   "recorded": "1986-09",
+   "src": "https://www.chandos.net/products/catalogue/CHAN%208507"
+  },
+  "facts": [
+   {
+    "text": "這張是 Stephen Hough 彈胡麥爾（Hummel）A 小調與 B 小調兩首鋼琴協奏曲，Bryden Thomson 指揮 English Chamber Orchestra。",
+    "src": "https://www.chandos.net/products/catalogue/CHAN%208507",
+    "block": "what"
+   },
+   {
+    "text": "1986 年 9 月 22、23 日在倫敦 Tooting 的 All Saints' Church 錄音，1987 年 2 月由 Chandos 發行。",
+    "src": "https://www.chandos.net/products/catalogue/CHAN%208507",
+    "block": "what"
+   },
+   {
+    "text": "Hough 以發掘標準曲目以外較冷門的作曲家聞名，胡麥爾是其中之一。",
+    "src": "https://en.wikipedia.org/wiki/Stephen_Hough",
+    "block": "story"
+   },
+   {
+    "text": "樂評回憶，這張唱片出現時讓人吃驚：被長期忽視的胡麥爾在 Hough 手下顯得比大家以為的更有內容。（原文誤記為 1990 年代初發行。）",
+    "src": "https://musicwebinternational.com/2026/11/hummel-mathilde-von-guise-brilliant-classics/",
+    "block": "story"
+   },
+   {
+    "text": "B 小調協奏曲 1819 年在維也納寫成，風格預示了後來蕭邦、舒曼、李斯特的浪漫派寫法。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Concerto_No._3_(Hummel)",
+    "block": "what"
+   },
+   {
+    "text": "少年李斯特很喜歡彈這首 B 小調協奏曲。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Concerto_No._3_(Hummel)",
+    "block": "story"
+   },
+   {
+    "text": "B 小調協奏曲的慢樂章配器很稀，伴奏只有法國號、大提琴與低音提琴。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Concerto_No._3_(Hummel)",
+    "block": "sound"
+   },
+   {
+    "text": "《The Penguin Guide》稱讚 Hough 在這張的 A 小調協奏曲裡，除了炫目的技巧，音色也細緻講究，錄音一流。（單一指南的評語。）",
+    "src": "https://www.chandos.net/products/catalogue/CHAN%208507",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Chandos 商品頁標示這張獲 Gramophone Award（頁面未寫年份與項目）",
+    "src": "https://www.chandos.net/products/catalogue/CHAN%208507"
+   },
+   {
+    "text": "The Penguin Guide《1000 Greatest Classical Recordings 2011-12》收錄並稱為得獎唱片，A 小調「沒有人彈得更好」",
+    "src": "https://www.chandos.net/products/catalogue/CHAN%208507"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "sound 感覺類只有 Penguin Guide 一家（Chandos 頁轉引），ClassicsToday 的 Hough 胡麥爾評的是另一張奏鳴曲，不能用。試過：src.py q 兩組、ArkivMusic 商品頁（無樂評文字）、Chandos 商品頁、MusicWeb 歌劇評（順帶提及）、en 維基 Hough 與協奏曲條目。"
+ },
+ {
+  "i": 98,
+  "artist": "John O'Conor",
+  "album": "Field: 15 Nocturnes",
+  "year": {
+   "value": 1990,
+   "recorded": "",
+   "src": "https://music.apple.com/tw/album/nocturnes-of-john-field/1587719099"
+  },
+  "facts": [
+   {
+    "text": "愛爾蘭鋼琴家 John O'Conor 彈同鄉作曲家費爾德（John Field）的夜曲，Telarc 發行。",
+    "src": "https://en.wikipedia.org/wiki/John_O'Conor",
+    "block": "what"
+   },
+   {
+    "text": "O'Conor 熱心推廣費爾德，錄過他大部分主要作品，包括協奏曲、奏鳴曲與夜曲全部。",
+    "src": "https://en.wikipedia.org/wiki/John_O'Conor",
+    "block": "story"
+   },
+   {
+    "text": "這張夜曲錄音在 Billboard 古典榜上待了好幾週。",
+    "src": "https://en.wikipedia.org/wiki/John_O'Conor",
+    "block": "after"
+   },
+   {
+    "text": "O'Conor 的第一張費爾德唱片出乎意料地熱賣。",
+    "src": "https://www.classicstoday.com/review/john-field-according-stefan-irmer-vol-1/",
+    "block": "after"
+   },
+   {
+    "text": "費爾德公認是「夜曲」這個曲類的發明者：右手唱歌似的旋律，下面是分解和弦伴奏；蕭邦很欣賞這些曲子。",
+    "src": "https://en.wikipedia.org/wiki/John_Field_(composer)",
+    "block": "what"
+   },
+   {
+    "text": "O'Conor 彈得抒情、優美。",
+    "src": "https://www.classicstoday.com/review/review-3213/",
+    "block": "sound",
+    "src2": "https://www.classicstoday.com/review/a-distinctive-john-field-nocturne-cycle/"
+   },
+   {
+    "text": "和 Benjamin Frith 的版本相比，O'Conor 的圓滑奏（音與音相連）更流暢，速度通常也比 Frith 快一些。",
+    "src": "https://www.classicstoday.com/review/review-3213/",
+    "block": "sound"
+   },
+   {
+    "text": "第二號夜曲在他手下輕盈搖曳、聲部清透。",
+    "src": "https://www.classicstoday.com/review/john-field-according-stefan-irmer-vol-1/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday（David Vernier）把 O'Conor 的 Telarc 版列為 Reference Recording",
+    "src": "https://www.classicstoday.com/review/review-3213/"
+   },
+   {
+    "text": "Billboard 古典榜上榜多週",
+    "src": "https://en.wikipedia.org/wiki/John_O'Conor"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "錄音年月與地點查不到（MusicBrainz 無錄音資料）；1990 依 Apple ℗ 與 MusicBrainz。story 薄：為何錄、場合無來源。試過 audaud/candor/CT/MusicWeb/Arkiv、en 維基兩條目。「第一張熱賣」指第一張費爾德碟，是否即本 15 首版本需寫作層保守處理。"
+ },
+ {
+  "i": 99,
+  "artist": "Lang Lang 郎朗",
+  "album": "Piano Book",
+  "year": {
+   "value": 2019,
+   "recorded": "",
+   "src": "https://limelight-arts.com.au/reviews/piano-book-lang-lang/"
+  },
+  "facts": [
+   {
+    "text": "《Piano Book》是郎朗 2019 年在 Deutsche Grammophon 發行的鋼琴小品集，是他 2016 年以來第一張新專輯。",
+    "src": "https://limelight-arts.com.au/reviews/piano-book-lang-lang/",
+    "block": "what"
+   },
+   {
+    "text": "郎朗說這是回到他的「初戀」：當年讓他想當音樂家的那些曲子。",
+    "src": "https://limelight-arts.com.au/reviews/piano-book-lang-lang/",
+    "block": "story",
+    "src2": "https://www.classicalcalifornia.org/articles/lang-lang-channels-his-student-days-in-piano-book"
+   },
+   {
+    "text": "收的多是學琴的人很熟的曲子：巴赫 C 大調前奏曲、〈給愛麗絲〉、德布西〈月光〉、Joplin〈Maple Leaf Rag〉，連〈筷子華爾滋〉也在內。",
+    "src": "https://limelight-arts.com.au/reviews/piano-book-lang-lang/",
+    "block": "what"
+   },
+   {
+    "text": "也收了較少被拿來練的作品，例如 Max Richter、Yann Tiersen、Elena Kats-Chernin 的曲子。",
+    "src": "https://limelight-arts.com.au/reviews/piano-book-lang-lang/",
+    "block": "what"
+   },
+   {
+    "text": "36 歲的郎朗說，是時候重新彈這些曲子，鼓勵年輕一代用更藝術的方式對待它們。",
+    "src": "https://www.yourclassical.org/story/2019/05/08/new-classical-tracks-lang-lang-piano-book",
+    "block": "story"
+   },
+   {
+    "text": "2017 年 3 月到 7 月，郎朗因左臂受傷取消演出。",
+    "src": "https://en.wikipedia.org/wiki/Lang_Lang",
+    "block": "story"
+   },
+   {
+    "text": "中文維基記載這次傷是過度勞累造成的肌腱炎，他休整很久，2019 年秋天才正式復出。",
+    "src": "https://zh.wikipedia.org/wiki/%E9%83%8E%E6%9C%97",
+    "block": "story"
+   },
+   {
+    "text": "郎朗舉例：彈莫札特《小星星變奏曲》如果下手太重，就像大象在彈莫札特。（自述想法，不可當聽感。）",
+    "src": "https://www.yourclassical.org/story/2019/05/08/new-classical-tracks-lang-lang-piano-book",
+    "block": "story"
+   },
+   {
+    "text": "發行後串流超過 12 億次，在多國登上古典榜冠軍。",
+    "src": "https://en.wikipedia.org/wiki/Lang_Lang",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "多國古典榜冠軍、串流逾 12 億次",
+    "src": "https://en.wikipedia.org/wiki/Lang_Lang"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "手傷與本專輯的因果沒有來源直接說明，寫作時只能並列時間，不可寫成「因手傷而做這張」。中文維基的復出時間（2019 秋）晚於專輯發行（2019 春），說法可疑，建議只用 en 維基的取消演出期間。聽感：無兩個獨立樂評（Limelight 付費牆只見開頭；試 NPR 503、Pianist magazine 兩頁無內容、WRTI、classicalcalifornia、yourclassical、src.py、WebSearch 1 次）。錄音年地未查到。"
+ },
+ {
+  "i": 100,
+  "artist": "Rudolf Serkin",
+  "album": "Mendelssohn: Piano Concertos nos. 1 & 2",
+  "year": {
+   "value": 1960,
+   "recorded": "1957（第一號；另有來源作 1959）",
+   "src": "https://music.apple.com/tw/album/mendelssohn-piano-concertos-nos-1-2/1673809327"
+  },
+  "facts": [
+   {
+    "text": "Rudolf Serkin 彈孟德爾頌第一、第二號鋼琴協奏曲，Eugene Ormandy 指揮。",
+    "src": "https://music.apple.com/tw/album/mendelssohn-piano-concertos-nos-1-2/1673809327",
+    "block": "what"
+   },
+   {
+    "text": "第一號與費城管弦樂團合作；有樂評標為 1957 年，並認為可能是單聲道錄音。",
+    "src": "https://www.audaud.com/mendelssohn-piano-concerto-no-1-in-g-minor-op-25-rudolf-serkin-p-philadelphia-orchestraeugene-ormandy-1957concerto-for-piano-and-string-orchestra-in-a-minor-rena-kyriakou-p-vienna-sy/",
+    "block": "what"
+   },
+   {
+    "text": "Serkin（1903–1991）二次大戰爆發後移居美國，長年在費城 Curtis 音樂院教琴，並共同創辦 Marlboro 音樂節。",
+    "src": "https://en.wikipedia.org/wiki/Rudolf_Serkin",
+    "block": "story"
+   },
+   {
+    "text": "第一號協奏曲 1831 年在慕尼黑首演，由孟德爾頌自己彈。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Concerto_No._1_(Mendelssohn)",
+    "block": "story"
+   },
+   {
+    "text": "Serkin 彈得火熱猛烈，第一號第一樂章一路轟然向前。",
+    "src": "https://www.classicstoday.com/review/review-9318/",
+    "block": "sound",
+    "src2": "https://www.audaud.com/mendelssohn-piano-concerto-no-1-in-g-minor-op-25-rudolf-serkin-p-philadelphia-orchestraeugene-ormandy-1957concerto-for-piano-and-string-orchestra-in-a-minor-rena-kyriakou-p-vienna-sy/"
+   },
+   {
+    "text": "Serkin 這種拚勁十足的彈法，常被拿來和偏抒情的版本對照。",
+    "src": "https://musicwebinternational.com/2025/10/mendelssohn-piano-concerto-1-and-solo-pieces-forgotten-records/",
+    "block": "sound",
+    "src2": "https://www.classicstoday.com/review/review-9318/"
+   },
+   {
+    "text": "費城樂團的弦樂在 Ormandy 手下豐厚而俐落。",
+    "src": "https://www.classicstoday.com/review/review-9318/",
+    "block": "sound"
+   },
+   {
+    "text": "樂評把 Serkin 的這套孟德爾頌稱作同曲的火熱標竿版本。",
+    "src": "https://www.classicstoday.com/review/review-9318/",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday 稱 Serkin 版為「fiery reference versions」",
+    "src": "https://www.classicstoday.com/review/review-9318/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "⚠年份：audaud 寫第一號 1957（並稱可能是單聲道），en 維基錄音表列 1959；Apple 標 ℗1960。第二號 Apple 標為 Columbia Symphony Orchestra，錄音日期未查到，寫作不要寫年份或寫「1950 年代末」。試過 CT Serkin 全集評、MusicWeb Ormandy 盒、Arkiv。"
+ },
+ {
+  "i": 101,
+  "artist": "Evgeny Kissin",
+  "album": "Chopin: Piano Concertos (Moscow 1984)",
+  "year": {
+   "value": null,
+   "recorded": "1984-03-27",
+   "src": "https://en.wikipedia.org/wiki/Evgeny_Kissin"
+  },
+  "facts": [
+   {
+    "text": "1984 年 3 月 27 日，Kissin 在莫斯科與 Dmitri Kitayenko 指揮的莫斯科愛樂合作，為 Melodiya 錄下蕭邦兩首鋼琴協奏曲。",
+    "src": "https://en.wikipedia.org/wiki/Evgeny_Kissin",
+    "block": "what"
+   },
+   {
+    "text": "當時 Kissin 只有 12 歲（1971 年 10 月 10 日生）。",
+    "src": "https://en.wikipedia.org/wiki/Evgeny_Kissin",
+    "block": "story",
+    "src2": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D1%81%D0%B8%D0%BD,_%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9_%D0%98%D0%B3%D0%BE%D1%80%D0%B5%D0%B2%D0%B8%D1%87"
+   },
+   {
+    "text": "地點是莫斯科音樂院大演奏廳，他在那裡演出蕭邦第一、第二號協奏曲。",
+    "src": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D1%81%D0%B8%D0%BD,_%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9_%D0%98%D0%B3%D0%BE%D1%80%D0%B5%D0%B2%D0%B8%D1%87",
+    "block": "story"
+   },
+   {
+    "text": "外界就是從這場蕭邦協奏曲認識到他的才能。",
+    "src": "https://en.wikipedia.org/wiki/Evgeny_Kissin",
+    "block": "after",
+    "src2": "https://arkivmusic.com/products/evgeny-kissin-the-complete-rca-sony-classical"
+   },
+   {
+    "text": "Kissin 的啟蒙也是唯一的老師是 Anna Kantor。",
+    "src": "https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D1%81%D0%B8%D0%BD,_%D0%95%D0%B2%D0%B3%D0%B5%D0%BD%D0%B8%D0%B9_%D0%98%D0%B3%D0%BE%D1%80%D0%B5%D0%B2%D0%B8%D1%87",
+    "block": "story"
+   },
+   {
+    "text": "1985 年他首次出國演出（東歐），1986 年首次巡迴日本，1987 年在柏林藝術節作西歐首演。",
+    "src": "https://en.wikipedia.org/wiki/Evgeny_Kissin",
+    "block": "after"
+   },
+   {
+    "text": "1990 年他北美首演，彈的也是蕭邦這兩首協奏曲，與 Zubin Mehta 及紐約愛樂合作。",
+    "src": "https://en.wikipedia.org/wiki/Evgeny_Kissin",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒有查到具名獎項或榜單；唱片公司盒裝介紹稱 1984 年錄音讓他名聲大噪",
+    "src": "https://arkivmusic.com/products/evgeny-kissin-the-complete-rca-sony-classical"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "首次發行年未查到（Apple 的 ℗2008 是再版），value 留空。聽感零來源：試過 packet 六篇（皆他片）、src.py q 三組、Arkiv、en/ru 維基、pizzicato。「怎麼傳到西方」只查到上述時間線，沒有唱片如何流出的來源。"
+ },
+ {
+  "i": 102,
+  "artist": "Benjamin Grosvenor",
+  "album": "Chopin: Piano Concertos",
+  "year": {
+   "value": 2020,
+   "recorded": "2019-08",
+   "src": "https://www.audaud.com/chopin-piano-concertos-benjamin-grosvenor-elim-chan-decca/"
+  },
+  "facts": [
+   {
+    "text": "英國鋼琴家 Benjamin Grosvenor 與 Elim Chan 指揮的 Royal Scottish National Orchestra 合作蕭邦兩首鋼琴協奏曲，Decca 2020 年發行。",
+    "src": "https://theclassicreview.com/album-reviews/double-review-chopin-piano-concertos-grosvenor-yundi/",
+    "block": "what"
+   },
+   {
+    "text": "2019 年 8 月 4、5 日錄音，製作人 John Fraser。",
+    "src": "https://www.audaud.com/chopin-piano-concertos-benjamin-grosvenor-elim-chan-decca/",
+    "block": "what"
+   },
+   {
+    "text": "Grosvenor 2004 年 11 歲時拿下 BBC 年輕音樂家比賽鍵盤組，2011 年簽入 Decca。",
+    "src": "https://en.wikipedia.org/wiki/Benjamin_Grosvenor",
+    "block": "story"
+   },
+   {
+    "text": "指揮 Elim Chan 是 2014 年 Donatella Flick 指揮大賽首位女性冠軍。",
+    "src": "https://www.audaud.com/chopin-piano-concertos-benjamin-grosvenor-elim-chan-decca/",
+    "block": "story"
+   },
+   {
+    "text": "樂團伴奏很有力道、不退居背景，序奏裡銅管一開始就搶到前面。",
+    "src": "https://theclassicreview.com/album-reviews/double-review-chopin-piano-concertos-grosvenor-yundi/",
+    "block": "sound",
+    "src2": "https://www.audaud.com/chopin-piano-concertos-benjamin-grosvenor-elim-chan-decca/"
+   },
+   {
+    "text": "Grosvenor 的獨奏華麗、有衝勁。",
+    "src": "https://www.audaud.com/chopin-piano-concertos-benjamin-grosvenor-elim-chan-decca/",
+    "block": "sound",
+    "src2": "https://theclassicreview.com/album-reviews/double-review-chopin-piano-concertos-grosvenor-yundi/"
+   },
+   {
+    "text": "和同時期 Yundi 自彈自指的版本比，Grosvenor 的旋律彈性比較收斂，樂團細節交代得更多；第一樂章的樂團序奏，Yundi 版走得較寬、偏沉思。",
+    "src": "https://theclassicreview.com/album-reviews/double-review-chopin-piano-concertos-grosvenor-yundi/",
+    "block": "sound"
+   },
+   {
+    "text": "獲 Gramophone 協奏曲獎與法國 Diapason 年度金叉獎。",
+    "src": "https://en.wikipedia.org/wiki/Benjamin_Grosvenor",
+    "block": "after",
+    "src2": "https://www.audaud.com/chopin-piano-concertos-benjamin-grosvenor-elim-chan-decca/"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Gramophone Award 協奏曲類",
+    "src": "https://en.wikipedia.org/wiki/Benjamin_Grosvenor"
+   },
+   {
+    "text": "Diapason d'Or de l'année",
+    "src": "https://en.wikipedia.org/wiki/Benjamin_Grosvenor"
+   },
+   {
+    "text": "audaud 四星",
+    "src": "https://www.audaud.com/chopin-piano-concertos-benjamin-grosvenor-elim-chan-decca/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "story 薄：為何錄這兩首無來源。試過 packet 全部樂評、en 維基。"
+ },
+ {
+  "i": 103,
+  "artist": "Alexis Weissenberg",
+  "album": "Schumann: Album for the Young / Kinderszenen",
+  "year": {
+   "value": null,
+   "recorded": "",
+   "src": "https://musicwebinternational.com/2026/11/alexis-weissenberg-piano-the-complete-warner-classics-edition/"
+  },
+  "facts": [
+   {
+    "text": "Alexis Weissenberg 彈舒曼《少年曲集》與《兒時情景》，屬於他的 EMI 錄音遺產，現由 Warner Classics 發行。",
+    "src": "https://musicwebinternational.com/2026/11/alexis-weissenberg-piano-the-complete-warner-classics-edition/",
+    "block": "what"
+   },
+   {
+    "text": "《少年曲集》是舒曼 1848 年為自己的三個女兒寫的，初學的孩子也彈得來。",
+    "src": "https://en.wikipedia.org/wiki/Album_for_the_Young",
+    "block": "what"
+   },
+   {
+    "text": "《兒時情景》寫於 1838 年；舒曼寫信告訴 Clara，靈感來自她說他有時「像個小孩」。",
+    "src": "https://en.wikipedia.org/wiki/Kinderszenen",
+    "block": "story"
+   },
+   {
+    "text": "Weissenberg 生於保加利亞，1957 到 1965 年長期停下演奏去進修與教學，1966 年在巴黎復出。",
+    "src": "https://en.wikipedia.org/wiki/Alexis_Weissenberg",
+    "block": "story"
+   },
+   {
+    "text": "他是評價很兩極的鋼琴家，蕭邦常被批生硬，但同一樂評認為他的舒曼有說服力得多。",
+    "src": "https://musicwebinternational.com/2026/11/alexis-weissenberg-piano-the-complete-warner-classics-edition/",
+    "block": "story"
+   },
+   {
+    "text": "樂評認為他的《少年曲集》彈得出色而且可愛，「可愛」是談他時少見的形容。（單一樂評。）",
+    "src": "https://musicwebinternational.com/2026/11/alexis-weissenberg-piano-the-complete-warner-classics-edition/",
+    "block": "sound"
+   },
+   {
+    "text": "同一樂評認為他的《兒時情景》有些地方偏沉重。（單一樂評。）",
+    "src": "https://musicwebinternational.com/2026/11/alexis-weissenberg-piano-the-complete-warner-classics-edition/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "MusicWeb 全集評：他的《少年曲集》excellent and charming",
+    "src": "https://musicwebinternational.com/2026/11/alexis-weissenberg-piano-the-complete-warner-classics-edition/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "⚠錄音年份與首次發行年未查到（Apple ℗2021 是再版），不要寫年代。試過 MusicWeb 全集評、en/fr 維基、MusicBrainz 查詢（0 筆）、Warner 頁（無日期）、src.py q、Arkiv。停演年份依 en 維基。"
+ },
+ {
+  "i": 104,
+  "artist": "Myra Hess",
+  "album": "The Complete 1938–42 HMV Recordings",
+  "year": {
+   "value": 1994,
+   "recorded": "1938–1942",
+   "src": "https://music.apple.com/tw/album/schumann-ferguson-others-piano-works/1670670972"
+  },
+  "facts": [
+   {
+    "text": "英國鋼琴家 Myra Hess 1938 到 1942 年間為 HMV 灌的錄音合輯，Biddulph 1994 年轉製發行；有舒曼、布拉姆斯、巴赫、史卡拉第與 Howard Ferguson 的作品。",
+    "src": "https://music.apple.com/tw/album/schumann-ferguson-others-piano-works/1670670972",
+    "block": "what"
+   },
+   {
+    "text": "二戰爆發幾週後，Hess 在倫敦國家美術館辦起午間音樂會，週一到週五，持續六年半。",
+    "src": "https://en.wikipedia.org/wiki/Myra_Hess",
+    "block": "story",
+    "src2": "https://www.colinscolumn.com/myra-hess-national-treasure-a-new-biography-by-jessica-duchen/"
+   },
+   {
+    "text": "前後共 1698 場、82 萬多人次，她自己上場約 150 場，而且從不收酬勞。",
+    "src": "https://en.wikipedia.org/wiki/Myra_Hess",
+    "block": "story"
+   },
+   {
+    "text": "倫敦大轟炸期間音樂會照辦，英王喬治六世 1941 年因此封她為女爵士（DBE）。",
+    "src": "https://en.wikipedia.org/wiki/Myra_Hess",
+    "block": "story"
+   },
+   {
+    "text": "作曲家 Howard Ferguson 幫她籌辦國家美術館的音樂會；Hess 在 1942 年錄下他的鋼琴奏鳴曲。",
+    "src": "https://en.wikipedia.org/wiki/Howard_Ferguson_(composer)",
+    "block": "story"
+   },
+   {
+    "text": "她改編的巴赫〈耶穌，世人仰望的喜悅〉深受大眾喜愛。",
+    "src": "https://www.colinscolumn.com/myra-hess-national-treasure-a-new-biography-by-jessica-duchen/",
+    "block": "story"
+   },
+   {
+    "text": "1938 年這版舒曼《狂歡節》比較收著，衝勁與能量不如別的演奏。",
+    "src": "https://www.classicstoday.com/review/review-5134/",
+    "block": "sound",
+    "src2": "https://www.audaud.com/schumann-carnaval-op-9-brahms-piano-quintet-in-f-minor-op-34-myra-hess-piano-griller-string-quartet-apr/"
+   },
+   {
+    "text": "同一版裡她的句子像在唱歌，高潮處左手和弦很重。（單一樂評。）",
+    "src": "https://www.classicstoday.com/review/review-5134/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒有查到具名獎項或榜單",
+    "src": "https://music.apple.com/tw/album/schumann-ferguson-others-piano-works/1670670972"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "合輯。國家美術館音樂會（1939 起）與本批錄音只有時代重疊與 Ferguson 一曲的連結，沒有來源說錄音是為音樂會而做。《狂歡節》能量那句比較對象：CT 對 Rachmaninoff 版，audaud 對她 1950 年 BBC 版，只講 1938《狂歡節》一曲、不可代表整張。CT 同文抱怨的是 Naxos 轉製音質，非本版。"
+ },
+ {
+  "i": 105,
+  "artist": "Yves Nat",
+  "album": "Schumann: Piano Works",
+  "year": {
+   "value": 2014,
+   "recorded": "1950年代（1953–1956）為主",
+   "src": "https://fr.wikipedia.org/wiki/Yves_Nat"
+  },
+  "facts": [
+   {
+    "text": "法國鋼琴家 Yves Nat（1890–1956）彈的舒曼鋼琴作品合輯，數位版由 Mangora Classical 2014 年重新上架。",
+    "src": "https://music.apple.com/tw/album/schumann-oeuvres-pour-piano/949493911",
+    "block": "what"
+   },
+   {
+    "text": "Nat 的舒曼獨奏主要是 1950 年代為法國廠牌 Les Discophiles Français 錄的，涵蓋舒曼大部分鋼琴作品。",
+    "src": "https://fr.wikipedia.org/wiki/Yves_Nat",
+    "block": "what"
+   },
+   {
+    "text": "其中《幻想曲》與《交響練習曲》1953 年、《兒時情景》1954 年、《克萊斯勒魂》1955 年、《新事曲》1956 年。",
+    "src": "https://fr.wikipedia.org/wiki/Yves_Nat",
+    "block": "what"
+   },
+   {
+    "text": "這批錄音的錄音師是 André Charlin，後來由 EMI 再版。",
+    "src": "https://fr.wikipedia.org/wiki/Yves_Nat",
+    "block": "story"
+   },
+   {
+    "text": "Nat 1937 年從舞台退下，專心在巴黎音樂院教琴與作曲，1953 年才重返舞台。",
+    "src": "https://en.wikipedia.org/wiki/Yves_Nat",
+    "block": "story",
+    "src2": "https://www.audaud.com/yves-nat-in-recital-schubert-brahms-pristine-audio/"
+   },
+   {
+    "text": "復出後他和 Les Discophiles Français 合作，錄了整套貝多芬奏鳴曲以及布拉姆斯、舒伯特、舒曼、蕭邦。",
+    "src": "https://www.audaud.com/yves-nat-in-recital-schubert-brahms-pristine-audio/",
+    "block": "story"
+   },
+   {
+    "text": "以他那一代法國鋼琴家來說，專注德奧曲目很少見。",
+    "src": "https://en.wikipedia.org/wiki/Yves_Nat",
+    "block": "story",
+    "src2": "https://www.audaud.com/yves-nat-in-recital-schubert-brahms-pristine-audio/"
+   },
+   {
+    "text": "Nat 的最後一場音樂會在 1954 年首演他自己的鋼琴協奏曲，兩年後過世。",
+    "src": "https://en.wikipedia.org/wiki/Yves_Nat",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "EMI 2006 年舒曼套裝（含同一批錄音）獲 Diapason d'Or、Le Monde de la musique Choc、Télérama 4f、Répertoire 9 分",
+    "src": "https://fr.wikipedia.org/wiki/Yves_Nat"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠合輯混了年代：除 1950 年代 Discophiles 錄音外，Apple 曲目含與 Eugène Bigot 的協奏曲，是 1933 年 Columbia 錄音（fr 維基）；部分曲目可能也是 1930 年代版本，寫作不可說整張都是 1950 年代。Mangora 版的來源母帶未查到。聽感零：試過 packet、src.py q 兩組、pristine 評（講舒伯特布拉姆斯）、fr/en 維基（僅整體風格）。"
+ },
+ {
+  "i": 106,
+  "artist": "Murray Perahia",
+  "album": "Schumann: Davidsbündlertänze / Fantasiestücke",
+  "year": {
+   "value": 1973,
+   "recorded": "",
+   "src": "https://en.wikipedia.org/wiki/Murray_Perahia"
+  },
+  "facts": [
+   {
+    "text": "Murray Perahia 彈舒曼《大衛同盟舞曲》與《幻想小曲》，1973 年的 CBS（今 Sony）錄音。",
+    "src": "https://en.wikipedia.org/wiki/Murray_Perahia",
+    "block": "what",
+    "src2": "https://music.apple.com/tw/album/schumann-davidsb%C3%BCndlert%C3%A4nze-fantasiest%C3%BCcke/401467052"
+   },
+   {
+    "text": "這是他剛起步的時期：1972 年他拿下里茲鋼琴大賽冠軍，是第一位得冠的北美人。",
+    "src": "https://en.wikipedia.org/wiki/Murray_Perahia",
+    "block": "story"
+   },
+   {
+    "text": "1973 年起他成為 Columbia 專屬藝人，一直錄到 2010 年。",
+    "src": "https://en.wikipedia.org/wiki/Murray_Perahia",
+    "block": "story"
+   },
+   {
+    "text": "《大衛同盟舞曲》是舒曼 1837 年寫的 18 首小品，由他虛構的兩個分身對話：衝動的 Florestan 與抒情的 Eusebius。",
+    "src": "https://en.wikipedia.org/wiki/Davidsb%C3%BCndlert%C3%A4nze",
+    "block": "what"
+   },
+   {
+    "text": "Perahia 彈得即興感十足、放得開、有勁頭。",
+    "src": "https://arkivmusic.com/products/schumann-davidsbundlertanze-phantasiestucke-murray-perahia-261649",
+    "block": "sound",
+    "src2": "https://www.classicstoday.com/review/review-7689/"
+   },
+   {
+    "text": "第 6 首跳躍的三連音和第 8 首翻騰不停的織體，樂評拿他的衝勁（和 András Schiff 一樣）來對照偏溫和的版本。",
+    "src": "https://www.classicstoday.com/review/review-7689/",
+    "block": "sound"
+   },
+   {
+    "text": "他向來被視為重要的舒曼詮釋者。",
+    "src": "https://en.wikipedia.org/wiki/Murray_Perahia",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "The Penguin Guide 把這張選為「key」推薦錄音",
+    "src": "https://arkivmusic.com/products/schumann-davidsbundlertanze-phantasiestucke-murray-perahia-261649"
+   },
+   {
+    "text": "ClassicsToday（Jed Distler）以 Perahia（Sony）為《大衛同盟舞曲》的 Reference Recording",
+    "src": "https://www.classicstoday.com/review/review-14913/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "Apple ℗1973 與 en 維基唱片表 1973 一致；錄音月份地點未查到。story 薄。試過 src.py q 多組、Arkiv、CT 數篇。"
+ },
+ {
+  "i": 107,
+  "artist": "Krystian Zimerman",
+  "album": "Liszt: Piano Concertos / Totentanz",
+  "year": {
+   "value": 1988,
+   "recorded": "1987-04",
+   "src": "https://en.wikipedia.org/wiki/Krystian_Zimerman"
+  },
+  "facts": [
+   {
+    "text": "Krystian Zimerman 與小澤征爾指揮的波士頓交響樂團合作李斯特兩首鋼琴協奏曲與《死之舞》。",
+    "src": "https://en.wikipedia.org/wiki/Krystian_Zimerman",
+    "block": "what"
+   },
+   {
+    "text": "1987 年 4 月在波士頓錄音，1988 年由 Deutsche Grammophon 發行。",
+    "src": "https://en.wikipedia.org/wiki/Krystian_Zimerman",
+    "block": "what"
+   },
+   {
+    "text": "Zimerman 是 1975 年華沙蕭邦鋼琴大賽的冠軍。",
+    "src": "https://en.wikipedia.org/wiki/Krystian_Zimerman",
+    "block": "story"
+   },
+   {
+    "text": "第一號協奏曲李斯特斷續寫了很多年，1855 年在威瑪首演，李斯特彈琴、白遼士指揮。",
+    "src": "https://en.wikipedia.org/wiki/Piano_Concerto_No._1_(Liszt)",
+    "block": "story"
+   },
+   {
+    "text": "《死之舞》是拿中世紀聖歌〈震怒之日〉（Dies irae，安魂彌撒裡講末日審判的旋律）做的鋼琴與樂團變奏。",
+    "src": "https://en.wikipedia.org/wiki/Totentanz_(Liszt)",
+    "block": "what"
+   },
+   {
+    "text": "第一號協奏曲裡，Zimerman 版的附點節奏咬得緊、性格兇猛。（單一樂評的比較。）",
+    "src": "https://theclassicreview.com/album-reviews/review-liszt-piano-concertos-sonata-alexander-ullman-bbc-symphony-litton/",
+    "block": "sound"
+   },
+   {
+    "text": "後來的新版本被拿來和它比：Zimerman 有近乎天搖地動的雷霆力道。（單一樂評。）",
+    "src": "https://theclassicreview.com/album-reviews/review-liszt-piano-concertos-sonata-alexander-ullman-bbc-symphony-litton/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "The Classic Review 拿 Zimerman／小澤版當比較標竿（非正式首選）",
+    "src": "https://theclassicreview.com/album-reviews/review-liszt-piano-concertos-sonata-alexander-ullman-bbc-symphony-litton/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "聽感只有 The Classic Review 一篇。試過 src.py q（Zimerman Ozawa、Liszt Totentanz 等）、CT Brendel／Yundi 評、MusicWeb、Arkiv、en 維基（無獎項紀錄）。為何與小澤合作無來源。"
+ }
+]

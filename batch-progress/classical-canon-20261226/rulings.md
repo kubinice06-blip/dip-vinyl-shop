@@ -30,7 +30,37 @@
 | 96、116 | DG《Piano Lessons》教材系列的單片，MusicBrainz 只有 2021 年全集盒裝，走人工身分 |
 | 104 | Biddulph 1994 年的 Myra Hess 選輯，封面盤名是「The Complete 1938–42 HMV Recordings」，MusicBrainz 沒有，走人工身分 |
 | 118 | 換成 Pletnev 的雙 CD（Apple 696620004：《悲愴》他指揮、《四季》他彈琴），原本那張 Apple 查不到資料 |
-人工身分：11、25、43、47、96、104、116。
+| 129 | 盤名改《Duets for Two Violins》，照封面與 Apple |
+| 135 | 盤名改《Lalo: Symphonie espagnole / Sarasate: Carmen Fantasy》：這張是 Ricci Decca 全集第 6 集，比 1960 年原版多收拉羅 |
+| 137 | 換成 Sony 2022 年《The Art of David Oistrakh》（Apple 1648302658，20 軌，含孟許／波士頓的蕭頌《音詩》與聖桑《序奏與輪旋隨想曲》），原本那張是雜牌再版 |
+| 143 | 盤名改《Sarasate: The Complete Music for Violin & Orchestra》 |
+| 154 | 盤名改《Sibelius / Nielsen: Violin Concertos》 |
+| 168 | 盤名改《Lakatos》，照封面與 MusicBrainz |
+| 198 | MusicBrainz 登的是 Arkadia 版，同一份 1941 年錄音，釘那個 release-group；這張是 Naxos 轉製 |
+| 204 | Apple 封面是外國再版公司自製的，改用 Cover Art Archive 的 Decca 封面 |
+| 211 | 盤名改《Arie antiche: Se tu m'ami》，照封面與 Apple |
+| 217 | 盤名改《Schubert: Songs for Gretchen, Ellen & Suleika》 |
+| 221 | 盤名改《R. Strauss: Four Last Songs / Wagner: Arias》 |
+| 228 | 盤名改《Mussorgsky: The Nursery / Sunless / Songs and Dances of Death》：這張是全集的選輯，不是全集 |
+| 232 | 盤名改《Verdi & Puccini Arias》；MusicBrainz 是 1983 年原版 10 軌，Apple 是多 5 軌的再版 |
+| 234 | 盤名改《Tauber & Lehár》 |
+| 240 | 封面改用 Cover Art Archive 的 Erato 原版 |
+| 250 | 換成 Apple 1452218929（Prey／Engel，Philips 1974，10 軌）；原本那張有一半是 Quasthoff 唱的 |
+| 251 | 作曲家欄清空（原本只列貝多芬，會誤導） |
+| 255 | 盤名改《Mozart: Symphonies nos. 25 & 29 / Serenata notturna》 |
+| 257 | 換成 Apple 6771990903《Beethoven: Egmont》（Szell／維也納愛樂／Lorengar，Decca 1970） |
+| 259 | 換成 Apple 688389025（Beecham，EMI／Warner）；原本那張是雜牌再版 |
+| 260 | 盤名改《Schubert: The Schubert Recordings》 |
+| 264 | 盤名改《Liszt: Tasso / Les Préludes / Orpheus / Mazeppa》 |
+| 265 | 自動身分對到 1976 年波士頓那次（DG），改釘紐約愛樂 1960 年代的錄音 |
+| 266 | 盤名改《Wagner: The Legendary 1947/1956 London Records》 |
+| 268 | 盤名改《Bruckner: Symphonies nos. 5 & 6》 |
+| 277 | 自動身分對錯，改釘 |
+| 279 | MusicBrainz 的 release-group 只有《傑隆修斯之夢》，這張多收 Boult 指揮的《音樂創造者》 |
+| 286 | 盤名改《Shostakovich: The Execution of Stepan Razin / Symphonies nos. 4 & 9》 |
+人工身分：11、25、43、47、96、104、116、133、135、136、149、158、166、206、218、219、234、260、264、266、275、282、286、287。
+
+**自動身分對照會對錯**（對到同曲目的別的樂團、同一人的別次錄音：265、277、295、312、319）：`run/idlist.py` 標「auto」的也要逐筆核對演出者與樂團，不能只看盤名。
 
 ## 主線審稿
 ### 第 1 批（1–44）
@@ -43,6 +73,12 @@
 - 35：調句序，讓打賭的故事收尾。
 - 37：重寫（封面印的六十歲樂季當主線）。39：重寫（《弦樂慢板》聽起來怎樣、愛因斯坦葬禮、名盤單）。
 - 40：「首席指揮」改「音樂總監」。
+
+### 第 2 批（45–85）
+- 45–65：逐張對研究稿，沒有要改的。
+- 67：「原本常常只用管樂和鼓」改「常見的演法只有管樂和鼓」（1749 年首演的編制說法不一，不寫成「原本」）。
+- 70：「到 2000 年還被選為首選版本」改「過了三十多年，還是被列為首選」（只有一家評過，不寫死年份）。
+- 69「兩段自由發揮」、78「其中一首加古大提琴」：用 Apple 逐軌演出者核對，正確，不改。
 
 ## 獨奏會、選輯卡補作曲家欄（店主：「把演奏者 作曲家 分開介紹」）
 - 池裡 108 張歌手／演奏家獨奏會卡沒填作曲家，補了 78 張（`recital/fill.txt`，依據是 Apple 每軌作曲家、MusicBrainz 每軌掛名，或卡片固定簡介寫明的曲目），

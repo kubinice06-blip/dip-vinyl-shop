@@ -288,5 +288,215 @@
    "release:(myra hess schumann carnaval) AND artist:hess"
   ],
   "why": "MB 只有 Naxos、Philips、BBC 的 Myra Hess 選輯，曲目都不同，沒有 Biddulph 1994 年這一張"
+ },
+ "130": {
+  "rg": "5eb69984-0e88-4d6a-aa9d-36f0ff303595"
+ },
+ "133": {
+  "none": [
+   "release:(schumann cello concerto) AND artist:(leonard rose)",
+   "release:(schelomo) AND artist:(leonard rose)"
+  ],
+  "why": "MB 只有把兩首分開收在別的合輯裡的版本（The Royal Edition 第 71 集、Lalo／Tchaikovsky／Bloch／Fauré 合輯），沒有這張原版搭配"
+ },
+ "135": {
+  "none": [
+   "release:(lalo symphonie espagnole sarasate carmen) AND artist:ricci",
+   "release:(complete decca recordings) AND artist:ricci"
+  ],
+  "why": "MB 只有 1960 年《Carmen Fantaisie》原版四首（8beb28a7），這張多收安塞美指揮的拉羅《西班牙交響曲》，不是同一張"
+ },
+ "136": {
+  "none": [
+   "release:(magic bow) AND artist:rabin",
+   "release:(magic bow) AND artist:(michael rabin slatkin)"
+  ],
+  "why": "MB 只有 2015 年《Mosaics / The Magic Bow》兩張合一的再版，沒有單張"
+ },
+ "137": {
+  "rg": "130d7d0a-309e-4747-977f-9c4c9706b06a"
+ },
+ "147": {
+  "rg": "5fa78df2-5aaf-46a8-9754-6f7d32f2990f"
+ },
+ "149": {
+  "none": [
+   "release:(dvorak glazunov violin concertos) AND artist:milstein",
+   "release:(dvorak glazunov) AND artist:(milstein steinberg)"
+  ],
+  "why": "MB 只有 EMI 的 1957 匹茲堡版（加舒伯特第二號交響曲），沒有 Naxos 這張 1949–51 年錄音的選輯"
+ },
+ "158": {
+  "none": [
+   "release:(szymanowski scriabin) AND artist:(tetzlaff robertson)",
+   "release:(live powell hall) AND artist:(saint louis symphony)"
+  ],
+  "why": "樂團自有數位發行，MB 沒有登錄"
+ },
+ "161": {
+  "rg": "597c5cfb-37e1-34d7-aca7-e1bddbd79595"
+ },
+ "163": {
+  "rg": "a5550927-5af4-488b-a0d8-ef29e90f23f4",
+  "note": "MB 是 15 軌一般版，這張是加收曲目的版本"
+ },
+ "166": {
+  "none": [
+   "release:(schelomo) AND artist:piatigorsky",
+   "release:(walton cello concerto) AND artist:piatigorsky"
+  ],
+  "why": "MB 只有把華爾頓跟德弗札克配在一起的再版，沒有 1958 年這張原版搭配"
+ },
+ "169": {
+  "rg": "fac861ea-89c9-3758-ad3b-25f6c47a63de"
+ },
+ "184": {
+  "rg": "9029c603-c181-33f2-b9fc-1e5c8a938310"
+ },
+ "188": {
+  "rg": "6ff7a8b8-c663-34fe-a197-b1834dd5f574"
+ },
+ "189": {
+  "rg": "205cc932-2169-4f8a-b873-41c2894bdbe1"
+ },
+ "190": {
+  "rg": "f544df50-8c6c-3b19-bbf2-12da037c9644"
+ },
+ "192": {
+  "rg": "c80b4e58-318d-4a77-80ed-17996ddd9e42"
+ },
+ "194": {
+  "rg": "63632256-b0e3-33c0-9b49-c83165a70522"
+ },
+ "196": {
+  "rg": "f0e1e9c8-0850-33d2-8d48-30deaf50835d"
+ },
+ "198": {
+  "rg": "3061298f-7a0c-4057-8fb0-21160958f1e1",
+  "note": "MB 登的是 Arkadia 版，同一份 1941 年錄音；這張是 Naxos 轉製"
+ },
+ "206": {
+  "none": [
+   "release:(csardasfurstin) AND artist:(gedda rothenberger)",
+   "release:(csardasfurstin querschnitt) AND artist:mattes"
+  ],
+  "why": "MB 只有 1996 年 EMI 的全本（38 軌，同一批錄音），沒有這張選曲版"
+ },
+ "232": {
+  "rg": "efae3fea-1b46-3814-921e-49564753c865",
+  "note": "MB 是 1983 年原版 10 軌；Apple 是 Great Performances 再版，多 5 軌"
+ },
+ "235": {
+  "rg": "956fa923-3e2b-38b1-82fd-71d457168786"
+ },
+ "239": {
+  "rg": "160dc9ad-3d6f-370f-9054-33972d940b6f"
+ },
+ "241": {
+  "rg": "f6f7ec65-960c-3c8f-bc6e-23ad6dcd4b75"
+ },
+ "247": {
+  "rg": "f8efd04e-6620-4f73-8677-c8a9c4d135c3"
+ },
+ "250": {
+  "rg": "d296a59a-ee71-4649-9843-8baefc79d694"
+ },
+ "252": {
+  "rg": "24955549-2ad3-3630-bb7a-ccfc1e1cbc3d"
+ },
+ "240": {
+  "rg": "04d38da2-98ae-4a38-abd9-c32b22336bac"
+ },
+ "218": {
+  "none": [
+   "release:(のだめカンタービレ 巴里編) AND artist:(のだめオーケストラ)",
+   "release:(巴里編) AND artist:(のだめ)"
+  ],
+  "why": "MB 只有同名的動畫原聲帶（松谷卓，2008-11 發行，24 軌），沒有這張古典選曲"
+ },
+ "219": {
+  "none": [
+   "release:(mendelssohn lieder) AND artist:(peter schreier)",
+   "release:(mendelssohn lieder) AND artist:(schreier olbertz)"
+  ],
+  "why": "MB 有好幾張 Schreier 的歌曲集，沒有 Eterna 這張孟德爾頌"
+ },
+ "234": {
+  "none": [
+   "release:(tauber lehar) AND artist:(richard tauber)",
+   "release:(dein ist mein ganzes herz) AND artist:(richard tauber)"
+  ],
+  "why": "MB 有 Tauber 的多張選輯，沒有 EMI 2001 年這張"
+ },
+ "257": {
+  "rg": "b47c1fe1-5302-47ef-80cf-a69a69356e76"
+ },
+ "259": {
+  "rg": "29e7fc33-ce2f-37fb-9d0b-56b00c941506"
+ },
+ "265": {
+  "rg": "0346c425-e67a-4feb-ae18-5ac734d8b7fd",
+  "note": "自動對到的是 1976 年波士頓那次（DG），這張是紐約愛樂 1960 年代的錄音"
+ },
+ "271": {
+  "rg": "444b380e-218b-32be-aafe-fc122e8de0fc"
+ },
+ "274": {
+  "rg": "1ca41640-afb3-4adc-8b5a-8a967b802ed2"
+ },
+ "277": {
+  "rg": "6098b14a-eba1-3836-b45c-e71effe9a0c5"
+ },
+ "278": {
+  "rg": "9383d241-aaaa-48a9-b2d8-f27471ec8fe7"
+ },
+ "279": {
+  "rg": "d170a4d7-31cd-4b20-a6fe-4bc6e0758699",
+  "note": "MB 是只有《傑隆修斯之夢》的版本；這張多收 Boult 指揮的《音樂創造者》"
+ },
+ "285": {
+  "rg": "97d8d994-d82f-43c4-9673-22420518245d"
+ },
+ "264": {
+  "none": [
+   "release:(liszt preludes tasso) AND artist:(masur gewandhaus)",
+   "release:(liszt tasso orpheus mazeppa) AND artist:masur"
+  ],
+  "why": "MB 只有同樂團另一種編排的 4 軌版，沒有這張"
+ },
+ "260": {
+  "none": [
+   "release:(schubert recordings) AND artist:munchinger",
+   "release:schubert AND artist:(karl munchinger)"
+  ],
+  "why": "MB 沒有 Eloquence 這套 Münchinger 的舒伯特合輯"
+ },
+ "266": {
+  "none": [
+   "release:(wagner orchestral works) AND artist:knappertsbusch",
+   "release:wagner AND artist:(knappertsbusch wiener philharmoniker)"
+  ],
+  "why": "MB 沒有 Archipel 這張選輯"
+ },
+ "275": {
+  "none": [
+   "release:(also sprach zarathustra don quixote) AND artist:(clemens krauss)",
+   "release:(strauss krauss complete decca) AND artist:(clemens krauss)"
+  ],
+  "why": "MB 有同指揮的其他理察·史特勞斯唱片，沒有這個組合"
+ },
+ "282": {
+  "none": [
+   "release:(copland ives rachmaninoff) AND artist:(donald johanos)",
+   "release:(orchestral works) AND artist:(johanos dallas)"
+  ],
+  "why": "MB 沒有 Vox Box 這套雙 CD"
+ },
+ "286": {
+  "none": [
+   "release:(shostakovich symphonies execution stepan razin) AND artist:kondrashin",
+   "release:(stepan razin) AND artist:kondrashin"
+  ],
+  "why": "MB 沒有 Urania 這張再版"
  }
 }
