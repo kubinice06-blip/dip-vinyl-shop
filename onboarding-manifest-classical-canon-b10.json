@@ -1,0 +1,3556 @@
+{
+  "schemaVersion": 1,
+  "batch": "2026-12-26-classical-canon-b10",
+  "batchNote": "古典名曲名家補齊第 10 批",
+  "createdAt": "2026-12-26T09:49:39Z",
+  "albums": [
+    {
+      "artist": "Ignacy Jan Paderewski",
+      "album": "Schumann, Mendelssohn & Chopin (The Piano Library)",
+      "composer": "Chopin / Schumann / Mendelssohn / Brahms / Anton Rubinstein",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(paderewski piano library) AND artist:paderewski",
+            "release:(schumann mendelssohn chopin) AND artist:paderewski"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 的帕德雷夫斯基合輯都不是這組曲目（The Piano Library 1995）"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/schumann-mendelssohn-chopin-the-piano-library/500452518",
+          "https://en.wikipedia.org/wiki/Ignacy_Jan_Paderewski",
+          "https://polishmusic.usc.edu/research/composers/ignacy-jan-paderewski/",
+          "https://www.classicstoday.com/review/review-14448/"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1995,
+        "yearNote": "Mangora 合輯，Apple ℗1995；各曲錄音 1911–1938錄音 1911–1938（合輯內各曲年份未查到）。Apple ℗ 1995 Mangora Classical"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/9a/4e/81/mzi.vwppiiuu.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "500452518",
+        "evidenceUrl": "https://music.apple.com/tw/album/schumann-mendelssohn-chopin-the-piano-library/500452518",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "波蘭總理、當年音樂廳的大明星，1911–38 年老錄音的選輯"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "當過波蘭總理的人，錄過一整疊鋼琴唱片。Ignacy Jan Paderewski 是一百多年前音樂廳裡的大明星，1919 年當上總理兼外交部長，下台後又回去彈琴，還演過一部叫《Moonlight Sonata》的電影。他從 1911 年錄到 1938 年，那時錄音沒有剪接，彈錯了只能從頭再來。這張 1995 年的選輯收了舒曼、孟德爾頌、蕭邦、布拉姆斯和安東·魯賓斯坦的短曲，連《英雄》波蘭舞曲都有。舒曼過世四年他就出生了，這些曲子對他來說不是古典名曲，是上一代的新歌。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Ignacy_Jan_Paderewski",
+          "https://polishmusic.usc.edu/research/composers/ignacy-jan-paderewski/",
+          "https://www.classicstoday.com/review/review-14448/",
+          "https://www.audaud.com/paderewski-his-final-recordings-haydn-variations-in-f-minor-mozart-rondo-in-a-minor-beethoven-sonata-no-14-in-c-sharp-minor-moonlight-schubert-moment-musical-no-2-chopi/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/ec/71/61/mzm.klkmcrdt.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "500452518",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "伊格納西 · 帕德瑞夫斯基",
+        "appleCollectionName": "Schumann, Mendelssohn & Chopin: The Piano Library",
+        "trackName": "Fantasiestücke, Op.  12, No. 1 :  Des Abendes",
+        "note": "Apple 500452518「Schumann, Mendelssohn & Chopin: The Piano Library」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 370
+    },
+    {
+      "artist": "Marguerite Long",
+      "album": "Marguerite Long Plays Ravel, d'Indy & Beethoven",
+      "composer": "Beethoven / Ravel / d'Indy",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(marguerite long) AND artist:(marguerite long)",
+            "release:(ravel d’indy beethoven) AND artist:long"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 有同曲目的別家轉錄合輯，沒有 Dutton Vocalion 這張"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/marguerite-long-plays-ravel-dindy-beethoven/503884532",
+          "https://www.audaud.com/marguerite-long-plays-ravel-piano-concerto-in-g-beethoven-piano-concerto-no-3-dindy-symphony-on-a-french-mountain-air-marguerite-long-p-orch-cond-pedro-de-freitas-branco-ravel/",
+          "https://en.wikipedia.org/wiki/Piano_Concerto_(Ravel)",
+          "https://arkivmusic.com/products/chopin-debussy-milhaud-ravel-marguerite-long-vol-2-5024709160396"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1939,
+        "yearNote": "三首分別錄於 1932、1934、1939，用錄完那年錄音 1932–1939（拉威爾 1932-04、d'Indy 1934-05、貝多芬 1939-06）。Apple ℗ 1934 Vocalion Ltd"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/8e/fd/86/mzi.wunutveg.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "503884532",
+        "evidenceUrl": "https://music.apple.com/tw/album/marguerite-long-plays-ravel-dindy-beethoven/503884532",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "題獻對象首演三個月後錄下，拉威爾在場督導的歷史錄音"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "拉威爾把鋼琴協奏曲題獻給 Marguerite Long，由她首演，三個月後兩個人就進了錄音室。當年唱片上印著拉威爾親自指揮，其實拿指揮棒的是 Pedro de Freitas Branco，拉威爾在旁邊盯著。這版第一樂章彈得很快，爵士的味道特別明顯。另外兩首是不同時候錄的：1934 年丹第的《法國山歌交響曲》由 Paul Paray 指揮，1939 年貝多芬第三號由 Felix Weingartner 指揮。老錄音的樂團聽起來有點遠，但坐在鋼琴前的，就是首演那雙手。",
+        "sourceUrls": [
+          "https://www.audaud.com/marguerite-long-plays-ravel-piano-concerto-in-g-beethoven-piano-concerto-no-3-dindy-symphony-on-a-french-mountain-air-marguerite-long-p-orch-cond-pedro-de-freitas-branco-ravel/",
+          "https://en.wikipedia.org/wiki/Piano_Concerto_(Ravel)",
+          "https://arkivmusic.com/products/chopin-debussy-milhaud-ravel-marguerite-long-vol-2-5024709160396",
+          "https://www.audaud.com/ravel-piano-concerto-in-g-major-two-recordings-milhaud-piano-concerto-no-1-op-127-alfama-from-automne-op-115-no-2-paysandu-from-saudades-do-brasil-op-67-debussy-work/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/v4/db/bb/a5/dbbba585-f04f-954c-9aba-b63a11bd70c6/mzaf_5555161160805686793.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:50:39.754Z",
+        "appleCollectionId": "503884532",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Marguerite Long",
+        "appleCollectionName": "Marguerite Long Plays Ravel, d'Indy & Beethoven",
+        "trackName": "Piano Concerto in G Major: II. Adagio assai",
+        "note": "Apple 503884532「Marguerite Long Plays Ravel, d'Indy & Beethoven」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 371
+    },
+    {
+      "artist": "Mieczysław Horszowski",
+      "album": "Beethoven: Piano Sonata no. 29 Hammerklavier",
+      "composer": "Beethoven",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(hammerklavier) AND artist:horszowski",
+            "release:(beethoven sonata 29) AND artist:horszowski"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 沒有 Vox 1950 年這張"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/beethoven-piano-sonata-no-29-in-b-flat-major-op-106/1674180842",
+          "https://internet.beethoven.de/pdf-web/Beethoven_Diskographie_10.pdf",
+          "https://en.wikipedia.org/wiki/Mieczys%C5%82aw_Horszowski",
+          "https://www.audaud.com/schubert-violin-sonata-in-d-beethoven-two-violin-sonatas-alexander-schneider-v-schubert-joseph-szigeti-v-mieczyslaw-horszowski-p-idis/"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1950,
+        "yearNote": "二手商頁標 1950 年美版 Vox PL6750；貝多芬之家唱片目錄標 1959 年以前錄音 1959 以前（波昂貝多芬之家唱片目錄只記 vor 1959, Vox）。Apple ℗ 2023 (P) Vox"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/ef/fc/3d/effc3d69-ee64-ddc0-3644-92b75632d0f9/747313203086.png/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1674180842",
+        "evidenceUrl": "https://music.apple.com/tw/album/beethoven-piano-sonata-no-29-in-b-flat-major-op-106/1674180842",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 5,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "1950 年前後的 Vox 單聲道盤，查無樂評與名單"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 5、accessibility 4，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "彈琴彈到九十九歲的人，六十歲上下錄過貝多芬最難的一首奏鳴曲。第二十九號外號《槌子鍵琴》，全長四十多分鐘，最後是一大段又快又複雜的賦格，很多鋼琴家一輩子都躲著它。Mieczysław Horszowski 1892 年出生，九歲左右開始公開演出，早年跟蕭邦的學生學過；1950 年前後他替 Vox 錄下這首，也錄了貝多芬的《迪亞貝利變奏曲》。他最為人知的是九十幾歲替 Nonesuch 錄的那幾張，這張早了三十幾年，彈的又是最吃體力的曲子。單聲道的老錄音，所有聲音都從正中間出來。",
+        "sourceUrls": [
+          "https://internet.beethoven.de/pdf-web/Beethoven_Diskographie_10.pdf",
+          "https://en.wikipedia.org/wiki/Mieczys%C5%82aw_Horszowski",
+          "https://www.audaud.com/schubert-violin-sonata-in-d-beethoven-two-violin-sonatas-alexander-schneider-v-schubert-joseph-szigeti-v-mieczyslaw-horszowski-p-idis/",
+          "https://www.classicstoday.com/review/review-15361/",
+          "https://www.audaud.com/mieczyslaw-horszowski-vatican-recital-beethoven-masterworks-arbiter/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/9e/1f/b7/9e1fb76d-5fe6-7ce1-ebaf-bdd912e43778/mzaf_11487190864976860819.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:50:42.849Z",
+        "appleCollectionId": "1674180842",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "米奇斯拉夫 · 霍斯佐夫斯基",
+        "appleCollectionName": "Beethoven: Piano Sonata No. 29 in B-Flat Major, Op. 106 \"Hammerklavier\"",
+        "trackName": "Piano Sonata No. 29 in B-Flat Major, Op. 106 \"Hammerklavier\": IV. Largo. Allegro risoluto",
+        "note": "Apple 1674180842「Beethoven: Piano Sonata No. 29 in B-Flat Major, Op. 106 \"Hammerklavier\"」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 372
+    },
+    {
+      "artist": "Vlado Perlemuter",
+      "album": "Ravel: Piano Works",
+      "composer": "Ravel",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f2efa177-aa8e-4b4a-9760-4c79f2818330",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1979,
+        "yearNote": "錄音 1973。Apple ℗ 1979 Wyastone Estate Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music30/v4/c3/eb/ad/c3ebad89-c80f-968f-c9db-97ca04467a1e/190374643375.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1106005379",
+        "evidenceUrl": "https://music.apple.com/tw/album/ravel-piano-works/1106005379",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "拉威爾親自教過全部曲目，MusicWeb 稱他在 Nimbus 最好的錄音"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "拉威爾親口教過的彈法，留在這套唱片裡。Vlado Perlemuter 二十三歲那年，花六個月把全部鋼琴獨奏曲彈給拉威爾聽，一首一首改；1929 年他用兩場音樂會彈完全集，作曲家就坐在台下。這套是四十多年後的 1973 年錄的，由 Nimbus 發行。很多人彈拉威爾喜歡一片朦朧，像水彩暈開；Perlemuter 正好相反，每個音像一點一點畫上去。《夜之加斯巴》裡最出名的〈水妖〉，他也不大驚小怪，安安靜靜把故事說完。他留下的樂譜寫滿筆記，後來還有鋼琴家照著它錄全集。",
+        "sourceUrls": [
+          "https://arkivmusic.com/products/ravel-piano-works-vlado-perlemuter-51992",
+          "https://en.wikipedia.org/wiki/Vlado_Perlemuter",
+          "https://www.pizzicato.lu/vincent-larderet-startet-gesamtaufnahme-der-solowerke-von-ravel/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/40/5b/d1405beb-2dd1-2653-ad87-a7f08f2342b7/mzaf_15954445111679621751.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:50:45.529Z",
+        "appleCollectionId": "1106005379",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "弗拉多 · 培列姆特",
+        "appleCollectionName": "Ravel: Piano Works",
+        "trackName": "Pavane pour une Infante Défunte, M. 19",
+        "note": "Apple 1106005379「Ravel: Piano Works」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 373
+    },
+    {
+      "artist": "Tatiana Nikolayeva",
+      "album": "Shostakovich: 24 Preludes and Fugues",
+      "composer": "Shostakovich",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "6dd99aa0-8bef-3e57-a268-9f8eb912e66c",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動對到 DOREMI 的 1960 年代錄音，改釘 1991 年 Hyperion 版。"
+      },
+      "research": {
+        "suggestedYear": 1991,
+        "yearNote": "錄音 1990。Apple ℗ 1991 Hyperion Records Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/68/be/2e/68be2e88-54e6-aa93-3c07-a1b3fb0b5665/23UMGIM79244.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1698147430",
+        "evidenceUrl": "https://music.apple.com/tw/album/shostakovich-24-preludes-fugues-op-87/1698147430",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 5,
+        "obscurity": 3,
+        "accessibility": 4,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "題獻對象與首演者，1991 年 Gramophone 器樂獎"
+      },
+      "rarity": "legendary",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 5、obscurity 3、accessibility 4，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "作曲家聽她彈巴哈聽到著迷，回家寫了一整套新曲。1950 年萊比錫的巴哈大賽，Tatiana Nikolayeva 拿下首獎，評審席上的蕭士塔高維契大受感動，回莫斯科動筆寫《二十四首前奏與賦格》，一邊寫，一邊請她到家裡彈給他聽。這套曲子題獻給她，也由她首演。她前後錄過三次全集，這是第三次，1990 年替英國的 Hyperion 錄音，隔年拿下 Gramophone 器樂獎。跟年輕時的版本比，有些地方她放慢了。1993 年她在舊金山的音樂會上彈這套曲子時腦出血，九天後過世。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/24_Preludes_and_Fugues_(Shostakovich)",
+          "https://www.classicstoday.com/review/review-15639/",
+          "https://www.audaud.com/the-music-treasury-for-15-july-2018-tatiana-petrofina-nikolayeva-pianist/",
+          "https://en.wikipedia.org/wiki/Tatiana_Nikolayeva"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/98/c4/c298c470-7f0b-ec5b-ef38-e0ec9c9d2cb9/mzaf_9140173874072863834.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:50:48.372Z",
+        "appleCollectionId": "1698147430",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "塔提安・妮可拉耶娃",
+        "appleCollectionName": "Shostakovich: 24 Preludes & Fugues, Op. 87",
+        "trackName": "24 Preludes & Fugues, Op. 87: No. 7b, Fugue in A Major",
+        "note": "Apple 1698147430「Shostakovich: 24 Preludes & Fugues, Op. 87」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 374
+    },
+    {
+      "artist": "Gary Graffman",
+      "album": "Prokofiev: Piano Concertos nos. 1 & 3",
+      "composer": "Prokofiev",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "8462b07b-4f25-436e-a054-0cb235b7ccf9",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1966,
+        "yearNote": "錄音 協奏曲 1966；第三號奏鳴曲 1962-12。Apple ℗ Originally released 1966 SONY BMG MUSIC ENTERTAINMENT"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Features/05/db/3c/dj.scjuxyec.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "260832922",
+        "evidenceUrl": "https://music.apple.com/tw/album/prokofiev-piano-concertos-nos-1-and-3-sonata-no-3-in/260832922",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "ClassicsToday 標竿版本，一發行就成經典"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "為了錄音音質好一點，Gary Graffman 從 RCA 跳槽到 CBS。這張 1966 年的唱片大概沒有讓他失望：普羅高菲夫第一、第三號鋼琴協奏曲，George Szell 指揮克里夫蘭管弦樂團，鋼琴像敲在鋼板上，又亮又硬，樂團的每個重音都對得剛剛好。一般只聽得到鋼琴在衝，這版連木管在後面說什麼都聽得清楚，剛發行就成了大家比較的標準。後面加的第三號奏鳴曲是 1962 年錄的。1977 年 Graffman 傷到右手無名指，改彈只用左手的曲子，這樣的普羅高菲夫就成了絕響。",
+        "sourceUrls": [
+          "https://www.audaud.com/prokofiev-piano-concerto-no-3-in-c-major-op-26-piano-concerto-no-1-in-d-flat-major-op-10-piano-sonata-no-2-in-d-minor-op-14-piano-sonata-no-3-in-a-minor-op-28-gary-graffman-piano-c/",
+          "https://en.wikipedia.org/wiki/Gary_Graffman",
+          "https://www.classicstoday.com/review/review-13463/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/Music/e6/6e/03/mzm.fevumjfv.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:50:51.289Z",
+        "appleCollectionId": "260832922",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "克里夫蘭管弦樂團, 葛拉夫曼 & 喬治・塞爾",
+        "appleCollectionName": "Prokofiev: Piano Concertos Nos. 1 and 3 & Sonata No. 3 in A Minor, Op. 28",
+        "trackName": "Concerto No. 3 for Piano and Orchestra in C Major, Op. 26: III. Allegro Ma non Troppo",
+        "note": "Apple 260832922「Prokofiev: Piano Concertos Nos. 1 and 3 & Sonata No. 3 in A Minor, Op. 28」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 375
+    },
+    {
+      "artist": "Ingrid Haebler",
+      "album": "Mozart: Piano Concertos nos. 23 & 24",
+      "composer": "Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "8bd3b46f-ba75-4a96-b306-6c257feab2aa",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1965,
+        "yearNote": "兩首協奏曲的錄音年；Apple ℗2000 是再版錄音 1965（K.488、K.491）；兩首輪旋曲 1967-08。Apple ℗ 2000 Universal International Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/28/a7/a1/28a7a16c-da92-23bf-de77-87efc0cb3134/00028946817124.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452235355",
+        "evidenceUrl": "https://music.apple.com/tw/album/mozart-piano-concertos-nos-23-24/1452235355",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "Philips 莫札特協奏曲全集的一張，查無獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "維也納出生的 Ingrid Haebler，一輩子最出名的就是莫札特。1960 年代她替 Philips 錄完莫札特的鋼琴協奏曲，樂團都是倫敦交響樂團，指揮卻換過好幾位。這張第二十三號由 Witold Rowicki 帶，第二十四號換成年輕的 Colin Davis，都在 1965 年錄音。第二十四號是莫札特少數用小調寫的協奏曲，比前一首陰暗得多。同一時期也在錄全集的 Géza Anda 自己邊彈邊指揮，她則把樂團交出去，專心顧琴。後面還有兩首單樂章的輪旋曲。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/63cd315e-f34c-41b6-b432-36d88e9c938e",
+          "https://www.classicstoday.com/review/big-boxes-ingrid-haeblers-complete-philips-recordings/",
+          "https://www.pizzicato.lu/pianistin-ingrid-haebler-verstorben/",
+          "https://www.audaud.com/ingrid-haeber-plays-schubert-four-impromptus-piano-sonata-swr/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2e/92/20/2e92207d-d815-8218-f9ee-17f5f44dc805/mzaf_17827937296853422835.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:50:54.222Z",
+        "appleCollectionId": "1452235355",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "英格麗 · 海布勒, 阿爾西奧 · 蓋利耶拉, 倫敦交響樂團, 柯林・戴維斯爵士 & 維托德 · 羅威基",
+        "appleCollectionName": "Mozart: Piano Concertos Nos. 23 & 24",
+        "trackName": "Piano Concerto No. 24 in C Minor, K. 491: II. Larghetto",
+        "note": "Apple 1452235355「Mozart: Piano Concertos Nos. 23 & 24」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 376
+    },
+    {
+      "artist": "Ivan Moravec",
+      "album": "Chopin: Nocturnes",
+      "composer": "Chopin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "e514b1ce-b9dd-3048-96c5-33ddd0619ffa",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1966,
+        "yearNote": "錄音 1965-04（紐約）、1965-11（維也納）。Apple ℗ 2005 Rhino Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a6/e8/6d/a6e86d1b-26eb-202f-b56e-34fcf2ce0b3a/603497107469.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "83159713",
+        "evidenceUrl": "https://music.apple.com/tw/album/chopin-nocturnes-complete/83159713",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 5,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "ClassicsToday 標竿版本、紐約時報蕭邦兩百年五張代表錄音"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 5、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "哥倫比亞大學的一座教堂，被借來當錄音室。1965 年 4 月，捷克鋼琴家 Ivan Moravec 在紐約錄蕭邦夜曲，剩下的那年 11 月到維也納補完，隔年由美國小廠 Connoisseur Society 發行。當時還在冷戰，他在布拉格的演奏錄音帶流傳到美國，這家講究音質的公司聽了，跟捷克政府談好才把人請來。Moravec 每一句都先想好要多大聲，再輕輕放下去，起伏拿捏得很細。蕭邦兩百歲那年，《紐約時報》挑五張代表錄音，這套就在裡面。",
+        "sourceUrls": [
+          "https://www.nonesuch.com/albums/chopin-nocturnes",
+          "https://www.classicstoday.com/review/reference-recording-moravecs-peerless-chopin-nocturnes/",
+          "https://en.wikipedia.org/wiki/Ivan_Moravec",
+          "https://www.pizzicato.lu/die-tschechische-pianistenlegende-ivan-moravec/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/22/77/af/2277af0a-fd0b-69c0-e0d6-3a85466c9198/mzaf_11745487755912829485.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "83159713",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "伊凡 · 莫拉維茨",
+        "appleCollectionName": "Chopin: Nocturnes - Complete",
+        "trackName": "Nocturne for Piano No. 1 in B-Flat Minor, Op. 9/1, CT 109",
+        "note": "Apple 83159713「Chopin: Nocturnes - Complete」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 377
+    },
+    {
+      "artist": "Stephen Kovacevich",
+      "album": "Grieg & Schumann: Piano Concertos",
+      "composer": "Grieg / Schumann",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "c4ee74ca-ad04-3e7d-921f-be8890e6dfc4",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。6 軌，同一組葛利格＋舒曼；MB 只登錄 1985 年 CD。"
+      },
+      "research": {
+        "suggestedYear": 1971,
+        "yearNote": "錄音 葛利格 1971-01；舒曼錄音日期未查到。Apple ℗ 1971 Universal International Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/6e/f7/4e/6ef74e28-89bf-8daa-0814-a808fe19d65d/00028947848059.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452659949",
+        "evidenceUrl": "https://music.apple.com/tw/album/grieg-schumann-piano-concertos/1452659949",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 2,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "Philips 長年的標竿版本，The Classic Review 五大推薦"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 2、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "當年唱片上印的鋼琴家叫 Stephen Bishop，現在的樂迷不一定認得出來。Stephen Kovacevich 年輕時用繼父的姓演出，後來才改回本姓。1971 年他和 Colin Davis 指揮的 BBC 交響樂團，替 Philips 推出葛利格和舒曼的鋼琴協奏曲，兩首都是 A 小調，唱片常把它們放在一起。這兩首很容易彈得熱鬧，他偏偏收著，不炫技，慢樂章彈得很輕，像在唱歌。樂團也收得很清楚，連弦樂裡面的聲部都聽得出來。五十年來挑這兩首的唱片，這張總是名單上的一張。",
+        "sourceUrls": [
+          "https://theclassicreview.com/best-of/top-five-grieg-piano-concerto-the-best-recordings/",
+          "https://classicalcandor.blogspot.com/2010/10/grieg-and-schumann-piano-concertos-cd.html",
+          "https://en.wikipedia.org/wiki/Stephen_Kovacevich",
+          "https://classical-scene.com/2026/11/18/kovacevich-1940-2026/",
+          "https://www.classicstoday.com/review/review-6972/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1b/38/38/1b383883-fc82-7a58-6095-67087c5eae2a/mzaf_3412114730461099317.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:50:59.975Z",
+        "appleCollectionId": "1452659949",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "史蒂芬 · 寇瓦謝維契, BBC 交響樂團 & 柯林・戴維斯爵士",
+        "appleCollectionName": "Grieg & Schumann: Piano Concertos",
+        "trackName": "Piano Concerto in A Minor, Op. 16: II. Adagio",
+        "note": "Apple 1452659949「Grieg & Schumann: Piano Concertos」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 378
+    },
+    {
+      "artist": "Richard Goode",
+      "album": "Mozart: Piano Concertos nos. 23 & 24",
+      "composer": "Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "7536b818-8e1e-413c-86dc-4af7afdd9b6d",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1999,
+        "yearNote": "錄音 1997-02（K.488）、1997-12（K.491）。Apple ℗ 1999 Nonesuch"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/cd/6b/99/mzi.gzccgkma.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "95949801",
+        "evidenceUrl": "https://music.apple.com/tw/album/mozart-concerto-no-23-in-a-major-k-488-concerto-no/95949801",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "Goode 與 Orpheus 系列之一，ClassicsToday 稱各方面一流"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "台上沒有指揮，樂手看著彼此就開始了。紐約的 Orpheus 室內樂團演出不設指揮，1997 年跟鋼琴家 Richard Goode 錄下莫札特第二十三和第二十四號協奏曲，1999 年由 Nonesuch 發行。Goode 用現代的大鋼琴，聲音飽滿，卻不會把莫札特彈得太胖；第二十四號慢樂章的主題很簡單，他彈得像一首歌。別的版本常常是指揮和鋼琴誰帶著誰走，這裡兩邊平起平坐，鋼琴講一句，樂團馬上接一句。這張是 Goode 跟這個樂團一系列莫札特協奏曲裡的一張。",
+        "sourceUrls": [
+          "https://www.nonesuch.com/albums/mozart-piano-concertos-nos-23-24",
+          "https://www.classicstoday.com/review/review-3758/",
+          "https://en.wikipedia.org/wiki/Richard_Goode"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/35/58/dc/3558dce5-cdb2-96d4-7c3b-0be6eb552055/mzaf_10907791974206745275.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:51:04.155Z",
+        "appleCollectionId": "95949801",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "理查 · 古德 & 奧菲斯室內樂團",
+        "appleCollectionName": "Mozart: Concerto No. 23 in A Major, K. 488 - Concerto No. 24 in C Minor, K. 491",
+        "trackName": "Piano Concerto No. 23 in A Major, K. 488: II. Adagio",
+        "note": "Apple 95949801「Mozart: Concerto No. 23 in A Major, K. 488 - Concerto No. 24 in C Minor, K. 491」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 379
+    },
+    {
+      "artist": "André Watts",
+      "album": "Liszt: Piano Concerto no. 1 (Bernstein 1963)",
+      "composer": "Liszt",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(liszt) AND artist:(watts bernstein)",
+            "release:(liszt preludes) AND artist:bernstein"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 只有把這首跟蕭邦、拉赫曼尼諾夫湊在一起的 CD 合輯，沒有 1963 年 Columbia 原專輯（李斯特第一號＋前奏曲）"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/liszt-piano-concerto-no-1-in-e-flat-major-s-124-les/1276361583",
+          "https://en.wikipedia.org/wiki/Andr%C3%A9_Watts",
+          "https://www.pizzicato.lu/american-pianist-andre-watts-died-at-the-age-of-77/"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1963,
+        "yearNote": "錄音 1963。Apple ℗ 2018 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/18/31/ea/1831ea35-7964-93cf-bb17-a3ac33a5fd61/886446448251.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1276361583",
+        "evidenceUrl": "https://music.apple.com/tw/album/liszt-piano-concerto-no-1-in-e-flat-major-s-124-les/1276361583",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "頂替 Gould 一舉成名後的第一張，隔年葛萊美新人獎"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "Glenn Gould 臨時生病，Leonard Bernstein 找來一個十六歲的少年代打。André Watts 幾個星期前才在《Young People's Concert》彈過李斯特第一號鋼琴協奏曲，電視全國播出；1963 年 1 月 31 日他頂替 Gould 跟紐約愛樂同台，彈的還是同一首，一舉成名。Columbia 趕快幫他錄成第一張唱片，隔年他拿到葛萊美獎的新人獎。後來的名家彈這首多半老練，這版只有高中生的年紀，什麼都不怕。最後的《前奏曲》只有樂團，沒有他。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Andr%C3%A9_Watts",
+          "https://www.pizzicato.lu/american-pianist-andre-watts-died-at-the-age-of-77/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/b4/10/c3/b410c301-1665-57d5-1490-5353e5e8fc12/mzaf_5746178987194802283.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1276361583",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "安德烈 · 瓦茲, 李奧納德・伯恩斯坦 & 紐約愛樂",
+        "appleCollectionName": "Liszt: Piano Concerto No. 1 in E-Flat Major, S. 124 & Les Préludes, S. 97 ((Remastered))",
+        "trackName": "Piano Concerto No. 1 in E-Flat Major, S. 124: I. Allegro maestoso. Tempo giusto (2017 Remastered Version)",
+        "note": "Apple 1276361583「Liszt: Piano Concerto No. 1 in E-Flat Major, S. 124 & Les Préludes, S. 97 ((Remastered))」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 380
+    },
+    {
+      "artist": "Stanislav Bunin",
+      "album": "Haydn, Mozart & Chopin: Piano Sonatas",
+      "composer": "Chopin / Haydn / Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(haydn mozart chopin) AND artist:bunin",
+            "release:(bunin) AND artist:bunin"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 沒有這張 Melodiya（Mezhdunarodnaya Kniga）1991 年的獨奏專輯"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/haydn-mozart-chopin-piano-sonatas/1251018249",
+          "https://en.wikipedia.org/wiki/Stanislav_Bunin",
+          "https://ja.wikipedia.org/wiki/スタニスラフ・ブーニン"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1991,
+        "yearNote": "原始錄音年查不到，用 Apple ℗1991錄音 1980年代（推定，1988年離開蘇聯前）。Apple ℗ 1991 Mezhdunarodnaya Kniga"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music127/v4/4b/56/ad/4b56adaa-3645-eb2f-1aeb-6d2d7f3803af/191773301057.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1251018249",
+        "evidenceUrl": "https://music.apple.com/tw/album/haydn-mozart-chopin-piano-sonatas/1251018249",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "蘇聯時期舊錄音，查無樂評"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "十九歲在華沙拿到冠軍，迷上他的卻是一整個日本。1985 年，Stanislav Bunin 贏得蕭邦大賽，過程由 NHK 播出，很多從不聽古典的日本人從此追著他跑。他的祖父是莫斯科的名教授，父親也是鋼琴家；1988 年他離開蘇聯，去了西德。這張 1991 年由蘇聯的出版社掛名發行，收了三首奏鳴曲：海頓 F 大調、莫札特結尾有〈土耳其進行曲〉的那首，和蕭邦第三號。他是靠蕭邦出名的，這張卻從海頓排起，一路走到浪漫，剛好聽得出三個作曲家在他手上差在哪裡。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/haydn-mozart-chopin-piano-sonatas/1251018249",
+          "https://en.wikipedia.org/wiki/Stanislav_Bunin",
+          "https://ja.wikipedia.org/wiki/スタニスラフ・ブーニン"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/68/87/5e/68875e47-7a92-460f-ce38-c96365575c34/mzaf_12005088562901613287.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1251018249",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "斯坦尼斯拉夫 · 布寧",
+        "appleCollectionName": "Haydn, Mozart & Chopin: Piano Sonatas",
+        "trackName": "Piano Sonata No. 23 in F Major, Hob. XVI.23: I. Moderato",
+        "note": "Apple 1251018249「Haydn, Mozart & Chopin: Piano Sonatas」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 381
+    },
+    {
+      "artist": "Boris Berezovsky",
+      "album": "Liszt: Transcendental Études",
+      "composer": "Liszt",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "deec0e42-0425-4cfa-a3a1-8e71fd1ca20c",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 1996,
+        "yearNote": "錄音 1995–1996。Apple ℗ 1996 Teldec Classics International GMBH"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/ee/fa/01/mzi.fjejieip.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "145427177",
+        "evidenceUrl": "https://music.apple.com/tw/album/liszt-12-etudes-dex%C3%A9cution-transcendante-transcendental/145427177",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "柴可夫斯基大賽冠軍的全套，查無獎"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "李斯特十五歲就寫下草稿，改了又改，四十歲才肯定稿。這十二首《超技練習曲》題獻給老師徹爾尼，是鋼琴曲裡出了名的難。Boris Berezovsky 1969 年生在莫斯科，1990 年拿下柴可夫斯基大賽冠軍，1995 到 1996 年替 Teldec 錄下全套。很多鋼琴家只挑〈鬼火〉或〈馬捷帕〉這樣的名曲來秀，他十二首從頭彈到尾，聽得到李斯特把一種技巧寫成一個故事：狩獵、風雪、回憶、黃昏。日後他在現場再彈其中的〈黃昏的和聲〉，又比這版更放得開。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Transcendental_%C3%89tudes",
+          "https://en.wikipedia.org/wiki/Boris_Berezovsky_(pianist)",
+          "https://www.classicstoday.com/review/review-15461/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/94/80/db/9480db5f-b8a5-2cfb-663c-3c7b8505bd7f/mzaf_732001157341429737.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:51:12.746Z",
+        "appleCollectionId": "145427177",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "巴瑞佐夫斯基",
+        "appleCollectionName": "Liszt: 12 Etudes d'exécution transcendante [Transcendental Studies]",
+        "trackName": "12 Etudes d'exécution transcendante, S. 139: IV. Mazeppa",
+        "note": "Apple 145427177「Liszt: 12 Etudes d'exécution transcendante [Transcendental Studies]」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 382
+    },
+    {
+      "artist": "Alexandre Tharaud",
+      "album": "Couperin: Tic Toc Choc",
+      "composer": "Couperin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "2e5e4fb5-144c-3737-902d-073039e9810a",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2007,
+        "yearNote": "錄音 2006-07。Apple ℗ 2007 harmonia mundi"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/d5/0c/58/mzi.udeuphuz.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "214216997",
+        "evidenceUrl": "https://music.apple.com/tw/album/couperin-tic-toc-choc/214216997",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "ClassicsToday 10/10、Audiophile Audition 五星"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "滴答、滴答，曲名就叫《Tic-Toc-Choc》，是三百年前一個法國人寫給大鍵琴的小玩意。庫普蘭的這些小曲，Alexandre Tharaud 偏要用現代的大鋼琴彈，2006 年錄音，隔年由 harmonia mundi 發行。他不假裝自己在彈大鍵琴，踏板用得很省，卻放手用鋼琴的大小聲，把藏在裡面的旋律拉出來，有的聽起來居然像蕭邦。有一首兩隻手彈不來，他自己跟自己疊錄；另一首寫打仗，乾脆請人來打鼓。別人彈庫普蘭求像古代，他把古代彈成了現在。",
+        "sourceUrls": [
+          "https://www.audaud.com/tic-toc-choc-couperin-19-piano-pieces-duphly-la-pothouin-alexandre-tharaud-piano-harmonia-mundi/",
+          "https://www.classicstoday.com/review/review-13638/",
+          "https://fr.wikipedia.org/wiki/Alexandre_Tharaud"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bf/2f/29/bf2f2954-2a35-9d4f-6028-135471968d91/mzaf_14038591710557768325.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "214216997",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "亞歷山大・薩洛",
+        "appleCollectionName": "Couperin: Tic Toc Choc",
+        "trackName": "Pieces de clavecin, Book 2: Les Baricades Mistérieuses (6e Ordre)",
+        "note": "Apple 214216997「Couperin: Tic Toc Choc」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 383
+    },
+    {
+      "artist": "Paul Lewis",
+      "album": "Schubert: Works for Piano, Vol. 2",
+      "composer": "Schubert",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "21a85910-d31a-4c9f-bd03-adce9bdb07ed",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2012,
+        "yearNote": "Apple ℗ 2012 harmonia mundi"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/9b/b9/18/9bb91820-dd96-95e2-da27-8fb406e76f5e/3149020213605.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "574405604",
+        "evidenceUrl": "https://music.apple.com/tw/album/schubert-works-for-piano-vol-2/574405604",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "Lewis 舒伯特系列第二輯，本張查無獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "難到作曲家自己都彈不好，舒伯特氣得說，讓魔鬼去彈吧。那是《流浪者幻想曲》，四段不停連著彈，旋律取自他寫的一首歌。英國鋼琴家 Paul Lewis 錄完貝多芬的三十二首奏鳴曲，回頭把舒伯特人生最後六年的大曲子一首一首錄下來，這是 2012 年的第二輯，除了幻想曲，還有 A 小調奏鳴曲、即興曲和《樂興之時》。他的老師是 Alfred Brendel，也是彈舒伯特出名的。很多唱片只挑好聽的即興曲，這套大小曲子都收，聽完等於陪舒伯特走過最後那幾年。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/schubert-works-for-piano-vol-2/574405604",
+          "https://en.wikipedia.org/wiki/Paul_Lewis_(pianist)",
+          "https://www.classicstoday.com/review/review-16327/",
+          "https://www.paullewispiano.co.uk/biography",
+          "https://arkivmusic.com/products/paul-lewis-plays-schubert",
+          "https://en.wikipedia.org/wiki/Wanderer_Fantasy"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/b1/f5/96/b1f5963a-6bd7-e67a-6b17-7b184348a92b/mzaf_12857203719602694018.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:51:17.529Z",
+        "appleCollectionId": "574405604",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "保羅・路易斯",
+        "appleCollectionName": "Schubert: Works for Piano, Vol. 2",
+        "trackName": "6 Moments musicaux, Op. 94, D. 780: III. Allegretto moderato",
+        "note": "Apple 574405604「Schubert: Works for Piano, Vol. 2」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 384
+    },
+    {
+      "artist": "David Hirschfelder & David Helfgott",
+      "album": "Shine (Original Soundtrack)",
+      "composer": "David Hirschfelder / Rachmaninoff / Liszt / Chopin / Vivaldi / Beethoven / Schumann / Rimsky-Korsakov",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "26d1c9c4-95cc-3f7f-ba1f-490b92b5f619",
+        "upc": "028945471020",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1996,
+        "yearNote": "Apple ℗ 1996 Universal International Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/dd/e5/7a/dde57a90-a7f0-9c9e-4f21-8054f77047e6/00028945471020.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1443924283",
+        "evidenceUrl": "https://music.apple.com/tw/album/shine-soundtrack-from-the-motion-picture/1443924283",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 2,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "澳洲專輯榜第 14 名、金唱片，配樂入圍奧斯卡"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 2、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "《鋼琴師》這部片裡，鋼琴聲有一大半是本尊彈的。電影講澳洲鋼琴家 David Helfgott 的一生：爸爸嚴厲，他精神崩潰，多年後在伯斯的酒吧重新彈琴。Geoffrey Rush 演成年的他，拿下奧斯卡最佳男主角。1996 年的原聲帶把 David Hirschfelder 的配樂和古典名曲交錯放，拉赫曼尼諾夫第三號鋼琴協奏曲、李斯特的狂想曲都由 Helfgott 自己彈，另有幾段是別人代彈。這首拉三是電影的關鍵，聽別的版本會想到技巧，聽這張想到的是一個人。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/shine-soundtrack-from-the-motion-picture/1443924283",
+          "https://en.wikipedia.org/wiki/Shine_(film)",
+          "https://en.wikipedia.org/wiki/David_Helfgott",
+          "https://ja.wikipedia.org/wiki/シャイン_(映画)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/09/be/a6/09bea640-e924-01a8-ed21-b2471d1ac573/mzaf_11031498827015713262.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1443924283",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "David Hirschfelder",
+        "appleCollectionName": "Shine ((Soundtrack from the Motion Picture))",
+        "trackName": "With the Help of God, Shine",
+        "note": "Apple 1443924283「Shine ((Soundtrack from the Motion Picture))」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 385
+    },
+    {
+      "artist": "Denis Matsuev",
+      "album": "Unknown Rachmaninoff",
+      "composer": "Rachmaninoff",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "72c2d1d2-ccc6-4370-839d-0f39d5062821",
+        "upc": "886971559125",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2008,
+        "yearNote": "Apple ℗ 2008 Денис Мацуев / КА Интермеццо"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/3b/7f/f0/3b7ff0ac-f382-b0f8-02b1-c965ded70bce/cover.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1656172614",
+        "evidenceUrl": "https://music.apple.com/tw/album/unknown-rachmaninoff/1656172614",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "少見的 1891 年組曲鋼琴版，查無獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "題目叫《Unknown Rachmaninoff》，賣的就是沒聽過的拉赫曼尼諾夫。主角是一套 1891 年的組曲，他當時還是十幾歲的學生，寫給樂團，這裡是鋼琴版，一般唱片很少收。Denis Matsuev 是西伯利亞出身的鋼琴家，1998 年拿下柴可夫斯基大賽冠軍，後來當了拉赫曼尼諾夫基金會的藝術總監，還推動收購作曲家在瑞士湖邊的別墅。這張 2008 年發行，另外收了第二號奏鳴曲、《音畫練習曲》和幾首前奏曲。一般選輯都從最紅的曲子下手，這張是先給陌生的，再用熟悉的收尾。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/unknown-rachmaninoff/1656172614",
+          "https://en.wikipedia.org/wiki/Denis_Matsuev",
+          "https://en.wikipedia.org/wiki/List_of_compositions_by_Sergei_Rachmaninoff",
+          "https://de.wikipedia.org/wiki/Denis_Leonidowitsch_Mazujew",
+          "https://ru.wikipedia.org/wiki/Мацуев,_Денис_Леонидович",
+          "https://www.pizzicato.lu/accentus-music-is-releasing-a-dvd-and-blu-ray-box-with-chaillys-rachmaninov-from-lucerne/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/51/d4/e0/51d4e09b-89d4-f2e0-42ee-cb0e8a023039/mzaf_5520180419275246855.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1656172614",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "丹尼斯 · 馬祖耶夫",
+        "appleCollectionName": "Unknown Rachmaninoff",
+        "trackName": "Etudes-Tableaux Op. 39: No. 2 in A-Flat Major",
+        "note": "Apple 1656172614「Unknown Rachmaninoff」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 386
+    },
+    {
+      "artist": "Ronald Brautigam",
+      "album": "Beethoven: Complete Works for Solo Piano, Vol. 6",
+      "composer": "Beethoven",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f901fdc9-cf1e-30b0-8313-faa0e5160b34",
+        "upc": "7318599915739",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2008,
+        "yearNote": "錄音 2007-08。Apple ℗ 2008 BIS Records, a division of Platoon Ltd"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/a9/35/c4/a935c403-f171-d961-d943-5b51737f1394/7318599915739.png/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1727228198",
+        "evidenceUrl": "https://music.apple.com/tw/album/beethoven-l-van-piano-works-complete-vol-6-sonatas-nos-21-25/1727228198",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "ClassicsToday 10/10，〈華德斯坦〉列標竿版本"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "換一台兩百年前的鋼琴，貝多芬的低音就不再糊成一團。荷蘭鋼琴家 Ronald Brautigam 用古鋼琴錄貝多芬全部的鋼琴獨奏曲，這是第六輯，有〈華德斯坦〉和〈熱情〉兩首大奏鳴曲。為了它們，他特地換上一台照 1819 年的琴仿造的古鋼琴，力氣和音量都比前幾輯用的大。2007 年 8 月在瑞典的教堂錄音，隔年由 BIS 發行。現代大鋼琴彈低音的重複和弦容易混在一起，這台每一下都聽得清楚，高音和低音像不同的樂器；第二十二號的第二樂章他彈得特別快，快到有人爭論。",
+        "sourceUrls": [
+          "https://www.classicstoday.com/review/review-14597/",
+          "https://arkivmusic.com/products/beethoven-complete-works-for-solo-piano-vol-126914"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/fc/0a/cf/fc0acf91-ae27-5d21-0d22-c0aad1219b55/mzaf_17396562881661566415.plus.aac.ep.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1727228198",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "羅納德 · 布勞提岡",
+        "appleCollectionName": "Beethoven, L. Van: Piano Works (Complete), Vol. 6  - Sonatas Nos. 21-25",
+        "trackName": "Piano Sonata No. 21 in C Major, Op. 53 \"Waldstein\": I. Allegro con brio",
+        "note": "Apple 1727228198「Beethoven, L. Van: Piano Works (Complete), Vol. 6  - Sonatas Nos. 21-25」。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 387
+    },
+    {
+      "artist": "Haochen Zhang 張昊辰",
+      "album": "Schumann, Liszt, Janáček & Brahms",
+      "composer": "Schumann / Brahms / Janáček / Liszt",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "fc65962a-e835-4510-8ace-9082d1f69ba3",
+        "upc": "7318599922386",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2017,
+        "yearNote": "錄音 2016-02。Apple ℗ 2017 BIS Records, a division of Platoon Ltd"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/f4/1c/08/f41c08d7-e55a-5931-79f8-d420a99fe635/7318599922386.png/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1725557270",
+        "evidenceUrl": "https://music.apple.com/tw/album/schumann-liszt-jan%C3%A1%C4%8Dek-brahms-piano-works/1725557270",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "范·克萊本大賽金牌的第一張錄音室專輯，查無獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "拿下大賽冠軍，過了快七年才進錄音室。2009 年，十九歲的張昊辰和日本的辻井伸行並列范·克萊本大賽金牌，接著演出一場接一場，第一張錄音室專輯拖到 2016 年才錄，隔年由 BIS 發行。曲子是他自己挑的，整張偏向內心話：舒曼的《兒時情景》、李斯特第二號敘事曲、楊納傑克的奏鳴曲，最後是布拉姆斯晚年的三首間奏曲。別的大賽冠軍第一張常常選最難的曲子證明自己，他選了最安靜的。錄音地點在德國的 Neumarkt，那座音樂廳的回音很有名。",
+        "sourceUrls": [
+          "https://arkivmusic.com/products/schumann-liszt-janacek-brahms-zhang-83705",
+          "https://en.wikipedia.org/wiki/Zhang_Haochen",
+          "https://en.wikipedia.org/wiki/Van_Cliburn_International_Piano_Competition",
+          "https://www.audaud.com/haochen-zhang-gold-medalist-stravinsky-three-movements-from-petrouchka-chopin-24-preludes-op-28-bates-white-lies-fro-lomax-liszt-spanish-rhapsody-haochen-zhang-piano-harmonia-mundi__trashed/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/11/60/fb/1160fbec-6fa8-4c4d-ea14-19838020b63e/mzaf_11020386239973391707.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1725557270",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "張昊辰",
+        "appleCollectionName": "Schumann, Liszt, Janáček & Brahms: Piano Works",
+        "trackName": "Kinderszenen, Op. 15: No. 1, Von fremden Ländern und Menschen",
+        "note": "Apple 1725557270「Schumann, Liszt, Janáček & Brahms: Piano Works」。"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 388
+    },
+    {
+      "artist": "Chen Sa 陳薩",
+      "album": "Chopin: Piano Concertos",
+      "composer": "Chopin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "4ac3fcc6-5a92-4f03-9a79-ef1d87977332",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2008,
+        "yearNote": "錄音 2008-07。Apple ℗ 2008 Pentatone Music B.V."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3f/28/9b/3f289b1d-cb3a-1333-853f-d36a90ae358a/8720604703412_cover.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1740856099",
+        "evidenceUrl": "https://music.apple.com/tw/album/chopin-piano-concertos/1740856099",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 4,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "Audiophile Audition 四星，查無獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 4、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "重慶長大的陳薩，到里斯本錄了蕭邦的兩首鋼琴協奏曲。2000 年她在華沙的蕭邦大賽拿到第四名，還得了最佳波蘭舞曲獎，五年後在范·克萊本大賽又拿第三名；這張 2008 年由 Pentatone 發行，算是交出比賽之後的功課。指揮是 Lawrence Foster，樂團是葡萄牙的 Gulbenkian 管弦樂團。蕭邦寫這兩首的時候才二十歲上下，樂團只負責鋪底，主角從頭到尾都是鋼琴。比賽時大家彈的多半是第一號，她兩首都錄，慢樂章彈得收斂，不急著把感情全部倒出來。",
+        "sourceUrls": [
+          "https://www.audaud.com/chopin-piano-concerto-no-1-in-e-minor-op-11-no-2-in-f-minor-op-21-sa-chen-piano-gulbenkian-orchestra-lawrence-foster-pentatone/",
+          "https://en.wikipedia.org/wiki/Sa_Chen"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/17/be/3c17bef1-abcf-7920-cb92-996b9fed1521/mzaf_1330018657669764544.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:51:28.691Z",
+        "appleCollectionId": "1740856099",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "陳薩, Orquestra Gulbenkian & 勞倫斯 · 佛斯特",
+        "appleCollectionName": "Chopin: Piano Concertos",
+        "trackName": "Piano Concerto No. 1 in E Minor, Op. 11: II. Romanza - Larghetto",
+        "note": "Apple 1740856099「Chopin: Piano Concertos」。",
+        "popularity": "apple-star"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 389
+    },
+    {
+      "artist": "Bruce Liu 劉曉禹",
+      "album": "Chopin: Winner of the 18th International Chopin Competition",
+      "composer": "Chopin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "8dbdb121-2505-4df2-a9fb-dfb61aed51c6",
+        "upc": "028948615568",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2021,
+        "yearNote": "錄音 2021-10。Apple ℗ 2021 The Fryderyk Chopin Institute and Polish Radio Channel 2, under exclusive license to"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e4/f1/61/e4f1613b-56eb-3b3b-c585-aa67938033ef/21UM1IM27525.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1593023459",
+        "evidenceUrl": "https://music.apple.com/tw/album/winner-of-the-18th-international-fryderyk-chopin/1593023459",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 2,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "2021 年蕭邦大賽冠軍現場，波蘭金唱片"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 2、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "比賽現場彈的，一個音都沒有修。2021 年 10 月，因為疫情延了兩次的蕭邦大賽終於在華沙舉行，來自加拿大的劉曉禹（Bruce Liu）拿下冠軍，DG 隔月就把他各輪的演奏出成唱片。他用的是義大利的 Fazioli 鋼琴，彈得一點都不費力，音樂底下藏著的旋律也被他挑出來。裡頭最精彩的是蕭邦十七歲寫的變奏曲，主題借自莫札特的歌劇，彈得閃閃發亮。一般錄音室的蕭邦可以重來，這張只有一次機會，評審就坐在台下。",
+        "sourceUrls": [
+          "https://theclassicreview.com/album-reviews/review-bruce-liu-plays-chopin/",
+          "https://en.wikipedia.org/wiki/Bruce_Liu",
+          "https://www.classicstoday.com/review/bruce-lius-thoroughly-entertaining-chopin-debut/",
+          "https://en.wikipedia.org/wiki/XVIII_International_Chopin_Piano_Competition"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/01/13/0e/01130e69-eecb-a011-345e-6d8c29ef9ae3/mzaf_5070104455299579358.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1593023459",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "劉曉禹",
+        "appleCollectionName": "Winner of the 18th International Fryderyk Chopin Piano Competition Warsaw 2021 (Live)",
+        "trackName": "Andante spianato et Grande polonaise brillante, Op. 22: I. Andante spianato. Tranquillo (Live)",
+        "note": "Apple 1593023459「Winner of the 18th International Fryderyk Chopin Piano Competition Warsaw 2021 (Live)」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 390
+    },
+    {
+      "artist": "Rueibin Chen 陳瑞斌",
+      "album": "Rueibin Chen Recital",
+      "composer": "Tchaikovsky / Grieg / Piazzolla / Wagner",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(recital) AND artist:(rueibin chen)",
+            "release:(tchaikovsky grieg) AND artist:(chen ruei-bin)"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 沒有陳瑞斌的唱片"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/tchaikovsk-grieg-piazzolla-liszt/1460035900",
+          "https://www.thenewslens.com/article/47256",
+          "https://www.thenewslens.com/article/100211",
+          "https://www.nownews.com/news/6284551"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 2019,
+        "yearNote": "原始錄音年查不到，用 Apple ℗2019Apple ℗ 2019 Jingo Records"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/77/c4/fb/77c4fb9b-cff6-f8c3-8fce-4a56fd755570/4717681004352.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1460035900",
+        "evidenceUrl": "https://music.apple.com/tw/album/tchaikovsk-grieg-piazzolla-liszt/1460035900",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 5,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "改編曲獨奏專輯，查無樂評"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 5、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "不到十三歲，一句德文都不會，陳瑞斌就考進維也納的音樂院，一待十年。他是台南永康人，後來跟俄國鋼琴家 Lazar Berman 學琴。這張獨奏專輯收的幾乎都不是鋼琴曲：柴可夫斯基的《胡桃鉗》、葛利格的《皮爾金》本來是樂團曲，皮亞佐拉的天使系列本來是探戈樂隊的，最後是華格納歌劇《崔斯坦與伊索德》的〈愛之死〉，全部改成一台鋼琴。樂團有幾十種顏色，鋼琴只有一種，他要靠大小聲和手指把它們分出來；熟到不能再熟的旋律，換了樣子反而重新聽見。",
+        "sourceUrls": [
+          "https://music.apple.com/tw/album/tchaikovsk-grieg-piazzolla-liszt/1460035900",
+          "https://www.thenewslens.com/article/47256",
+          "https://www.thenewslens.com/article/100211",
+          "https://www.nownews.com/news/6284551"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview113/v4/a5/1b/a4/a51ba44f-ca07-dbf1-1513-34079aef6ad5/mzaf_701858631832572190.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1460035900",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Rueibin Chen",
+        "appleCollectionName": "Tchaikovsk, Grieg, Piazzolla, Liszt",
+        "trackName": "The Nutcracker Suite, Op. 71a : I. Miniature Overture - II. Characteristic Dances (Arr. for Piano)",
+        "note": "Apple 1460035900「Tchaikovsk, Grieg, Piazzolla, Liszt」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 391
+    },
+    {
+      "artist": "Chun-Chieh Yen 嚴俊傑",
+      "album": "Chun-Chieh Yen",
+      "composer": "Schumann / Haydn / Prokofiev",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(chun-chieh yen) AND artist:(yen)",
+            "release:(debut) AND artist:(嚴俊傑)"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 沒有嚴俊傑的唱片"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/debut-album/1619432542",
+          "https://zh.wikipedia.org/zh-tw/%E5%9A%B4%E4%BF%8A%E5%82%91",
+          "https://zh.wikipedia.org/zh-tw/%E7%AC%AC19%E5%B1%86%E5%82%B3%E8%97%9D%E9%87%91%E6%9B%B2%E7%8D%8E"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 2007,
+        "yearNote": "Apple ℗ 2007 Universal Music Taiwan Ltd."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/8f/7a/7d/8f7a7d5c-abf9-2393-5672-d70c2b3b6fe7/22UMGIM17997.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1619432542",
+        "evidenceUrl": "https://music.apple.com/tw/album/debut-album/1619432542",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "第 19 屆傳藝金曲獎最佳演奏獎"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "第一張專輯就拿下傳藝金曲獎的最佳演奏獎。嚴俊傑 1983 年生在台北，五歲左右學琴，十四歲在柴可夫斯基青少年大賽得到第三名，是當時台灣學琴的孩子最好的成績；十五歲去了德國漢諾威，跟 Vladimir Krainev 學。2007 年這張選了三首很不一樣的曲子：舒曼的《狂歡節》像一場化裝舞會，二十段小曲輪流上場，連蕭邦和帕格尼尼都被寫進去；海頓的奏鳴曲規矩又俏皮；最後是普羅高菲夫第七號，戰爭時寫的，結尾一路狂敲。新人第一張常常挑蕭邦，他一首都沒放，只讓舒曼筆下的蕭邦出來走一圈。",
+        "sourceUrls": [
+          "https://zh.wikipedia.org/zh-tw/%E5%9A%B4%E4%BF%8A%E5%82%91",
+          "https://zh.wikipedia.org/zh-tw/%E7%AC%AC19%E5%B1%86%E5%82%B3%E8%97%9D%E9%87%91%E6%9B%B2%E7%8D%8E"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/6e/9b/5a/6e9b5a11-0b19-7897-1b7f-5f1d4929c355/mzaf_16287035579447660503.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:51:39.889Z",
+        "appleCollectionId": "1619432542",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "嚴俊傑",
+        "appleCollectionName": "Debut Album",
+        "trackName": "Piano Sonata in E-Flat Major, Hob. XVI:49: III. Finale. Tempo di minuet",
+        "note": "Apple 1619432542「Debut Album」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 392
+    },
+    {
+      "artist": "Fuzjko Hemming フジコ・ヘミング",
+      "album": "La Campanella 奇蹟のカンパネラ",
+      "composer": "Liszt / Chopin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "7f5456cb-a377-3087-b7e9-30eb93bd661e",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1999,
+        "yearNote": "Apple ℗ Victor Entertainment, Inc."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/bb/20/65/bb2065bd-f35c-a617-7edc-7dab8c869b62/mzi.evlioete.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "162993860",
+        "evidenceUrl": "https://music.apple.com/tw/album/la-campanella/162993860",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "日本三個月賣三十萬張，日本金唱片大獎年度古典專輯"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "兩隻耳朵都失去過聽力，六十幾歲才出第一張唱片。Fuzjko Hemming 十六歲因為中耳炎，右耳聽不見，後來在維也納的獨奏會前感冒，連左耳也壞了，日後只恢復四成左右。她搬到斯德哥爾摩教琴，1990 年代才回日本。1999 年 2 月 NHK 播了她的紀錄片，半年後這張 CD 上市，三個月賣掉三十萬張，在日本的古典唱片裡很少見。大半是李斯特，主打〈鐘〉。別人彈這首比誰快，她彈得很小心，遇到難的地方也不硬衝；蕭邦也收著彈。很多人聽的不是手指，是她走過來的那段路。",
+        "sourceUrls": [
+          "https://ja.wikipedia.org/wiki/%E3%83%95%E3%82%B8%E3%82%B3%E3%83%BB%E3%83%98%E3%83%9F%E3%83%B3%E3%82%B0",
+          "https://www.classicstoday.com/review/review-15098/",
+          "https://en.wikipedia.org/wiki/Fujiko_Hemming"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ef/40/9d/ef409d2c-79cb-0761-f104-4ccd8f1f0edd/mzaf_583493304964069881.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:51:44.238Z",
+        "appleCollectionId": "162993860",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Fujiko Hemming",
+        "appleCollectionName": "La Campanella",
+        "trackName": "Die Forelle, S. 564 (1st Version) [After Schubert's D. 550]",
+        "note": "Apple 162993860「La Campanella」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 393
+    },
+    {
+      "artist": "Hiroko Nakamura 中村紘子",
+      "album": "Chopin: Valses",
+      "composer": "Chopin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(valses) AND artist:(hiroko nakamura)",
+            "release:(ワルツ) AND artist:(中村紘子)"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 沒有這張 CBS/Sony 的蕭邦圓舞曲"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/chopin-valses/6799924292",
+          "https://itunes.apple.com/lookup?id=6799924292&entity=song&country=jp",
+          "https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E7%B4%98%E5%AD%90"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1986,
+        "yearNote": "Apple ℗ 1986 Sony Music Labels Inc."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/b1/d9/f2b1d976-d0b7-7c00-1777-6c473eaf000e/4547366834192.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "6799924292",
+        "evidenceUrl": "https://music.apple.com/tw/album/chopin-valses/6799924292",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 2,
+        "obscurity": 4,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "日本國民鋼琴家的圓舞曲全集，查無獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 2、obscurity 4、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "手小、個子也小，中村紘子靠全身的重量把鋼琴彈響。1965 年她在華沙的蕭邦大賽得到第四名，也是那一屆最年輕的得獎人，冠軍是 Martha Argerich。這張 1986 年的專輯收蕭邦的圓舞曲，那時她得獎已經二十年，一輩子開過三千八百多場音樂會。蕭邦寫圓舞曲不是給人跳舞的，短短幾分鐘，輕巧、憂鬱、俏皮都有。很多選輯只挑最熱門的七、八首，這張一次收齊十四首，連他過世後才出版的也在裡面。她還會寫書，寫柴可夫斯基大賽的那本拿過大宅壯一非虛構文學獎。",
+        "sourceUrls": [
+          "https://itunes.apple.com/lookup?id=6799924292&entity=song&country=jp",
+          "https://ja.wikipedia.org/wiki/%E4%B8%AD%E6%9D%91%E7%B4%98%E5%AD%90"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/4d/a5/bb4da53d-7c2f-0963-d5e2-1dff531f6109/mzaf_14305735394291781084.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "6799924292",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "中村紘子",
+        "appleCollectionName": "Chopin: Valses",
+        "trackName": "Waltz No. 1 in E-Flat Major, Op. 18 \"Grande Valse Brillante\"",
+        "note": "Apple 6799924292「Chopin: Valses」。",
+        "popularity": "keep-no-signal"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 394
+    },
+    {
+      "artist": "Minoru Nojima 野島稔",
+      "album": "Nojima Plays Liszt",
+      "composer": "Liszt",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "434328f2-b2d9-4f0b-baf8-0b9cf1973ce0",
+        "upc": "030911102524",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1987,
+        "yearNote": "錄音 1986-12。Apple ℗ 2012 Reference Recordings"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music5/v4/7f/86/22/7f8622e8-582e-ca1c-2cc4-d99eb7f463b7/030911102524.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "995302161",
+        "evidenceUrl": "https://music.apple.com/tw/album/nojima-plays-liszt/995302161",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "Stereo Review 當月最佳錄音，發燒友常用名片"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "不愛錄音的人，留下一張被別人偷走的唱片。野島稔在范·克萊本大賽拿過第二名，同行很敬重他，可是他不喜歡進錄音室，唱片很少，一般樂迷不太認識。1986 年 12 月，他在加州花兩天錄下這張李斯特，有〈鐘〉、〈鬼火〉和三十分鐘的 B 小調奏鳴曲。鋼琴聲又開闊又紮實，音響差一點的反而會糊成一團，《Stereo Review》把它選為當月最佳錄音。2007 年英國爆出 Joyce Hatto 假唱片事件，有人把別人的錄音改掛她的名字賣，這張就在名單裡。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/1a829625-08dc-4039-a296-5763e0d90d81",
+          "https://en.wikipedia.org/wiki/Minoru_Nojima",
+          "https://referencerecordings.com/recording/nojima-plays-liszt/",
+          "https://ja.wikipedia.org/wiki/%E9%87%8E%E5%B3%B6%E7%A8%94",
+          "https://positive-feedback.com/reviews/hardware-reviews/steinmusic-acoustic-disc/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/57/30/bc/5730bc00-b34f-3bb1-0cf7-c952940acf43/mzaf_15558451119499501429.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "995302161",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Minoru Nojima",
+        "appleCollectionName": "Nojima Plays Liszt",
+        "trackName": "Der Tanz in der Dorfschenke, S. 514 \"Mephisto Waltz No. 1\"",
+        "note": "Apple 995302161「Nojima Plays Liszt」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 395
+    },
+    {
+      "artist": "Kyohei Sorita 反田恭平",
+      "album": "18th Chopin Piano Competition Warsaw",
+      "composer": "Chopin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(chopin) AND artist:(sorita warsaw)",
+            "release:(warsaw) AND artist:(sorita)"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 沒有 NIFC 這張第 18 屆蕭邦大賽實況"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/fr%C3%A9d%C3%A9ric-chopin-18th-chopin-piano-competition-warsaw/1631397880",
+          "https://itunes.apple.com/lookup?id=1631397880&country=pl",
+          "https://en.wikipedia.org/wiki/XVIII_International_Chopin_Piano_Competition",
+          "https://ja.wikipedia.org/wiki/%E5%8F%8D%E7%94%B0%E6%81%AD%E5%B9%B3"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 2022,
+        "yearNote": "錄音 2021-10。Apple ℗ 2021 Narodowy Instytut Fryderyka Chopina / Polskie Radio S.A."
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/68/f9/38/68f93891-30af-ac5a-0719-000fcf79b2d8/5906395034772.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1631397880",
+        "evidenceUrl": "https://music.apple.com/tw/album/fr%C3%A9d%C3%A9ric-chopin-18th-chopin-piano-competition-warsaw/1631397880",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "2021 年蕭邦大賽並列第二名現場"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "早就一票難求，二十七歲的反田恭平還是報名去比賽。他為了蕭邦大賽，從莫斯科轉到華沙的蕭邦音樂大學念書；2021 年 10 月拿下第二名，和 Alexander Gadjiev 並列，日本人上一次走到這麼前面，是五十一年前的內田光子。這張收的全是比賽現場：夜曲、練習曲、《葬禮》奏鳴曲、《英雄》波蘭舞曲，最後是決賽和華沙愛樂合作的第一號鋼琴協奏曲，指揮是 Andrzej Boreyko。冠軍劉曉禹的現場盤由 DG 出，這張由蕭邦研究院推出，兩張一起聽，就知道評審有多難選。",
+        "sourceUrls": [
+          "https://itunes.apple.com/lookup?id=1631397880&country=pl",
+          "https://en.wikipedia.org/wiki/XVIII_International_Chopin_Piano_Competition",
+          "https://ja.wikipedia.org/wiki/%E5%8F%8D%E7%94%B0%E6%81%AD%E5%B9%B3",
+          "https://www.colinscolumn.com/just-announced-after-much-delay-early-morning-3-oclock-in-warsaw-bruce-xiaoyu-liu-wins-the-18th-international-fryderyk-chopin-piano-competition-surprising/",
+          "https://en.wikipedia.org/wiki/Kyohei_Sorita"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/fe/e1/7d/fee17d2c-71a1-743d-0be4-09a5fecc4a88/mzaf_14254749068086955207.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1631397880",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "反田恭平",
+        "appleCollectionName": "Frédéric Chopin: 18th Chopin Piano Competition Warsaw",
+        "trackName": "Nocturnes, Op. 62: No. 1 in B Major",
+        "note": "Apple 1631397880「Frédéric Chopin: 18th Chopin Piano Competition Warsaw」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 396
+    },
+    {
+      "artist": "Mao Fujita 藤田真央",
+      "album": "Mozart: The Complete Piano Sonatas",
+      "composer": "Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "e80445b5-879f-4ad9-8feb-ba4e7067335c",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2022,
+        "yearNote": "Apple ℗ 2022 Sony Classical, a label of Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/91/79/e1/9179e15d-d1cc-9015-d9af-5b355774f3f2/196589185556.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1624527002",
+        "evidenceUrl": "https://music.apple.com/tw/album/mozart-the-complete-piano-sonatas/1624527002",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "ClassicsToday 9/10，稱足以和參考版並列"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "二十三歲，莫札特的鋼琴奏鳴曲就全部錄完了。藤田真央還在東京念音樂大學時，拿下瑞士的 Clara Haskil 大賽，2019 年又在柴可夫斯基大賽得到銀獎。2021 年他在瑞士的 Verbier 音樂節用五場音樂會彈完十八首，接著跟 Sony 簽約，隔年出了這套五張 CD 的錄音室版。他認為莫札特自己上台時常常即興，所以把樂譜當成起點，會自己加上裝飾音。手指乾淨俐落，有幾個樂章又故意收得小小的。很多全集是鋼琴家老了才總結一生，這套是二十出頭的人邊彈邊玩。",
+        "sourceUrls": [
+          "https://www.colinscolumn.com/mao-fujita-new-album-presentation-at-verbier-festival/",
+          "https://www.classicstoday.com/review/from-mao-to-mozart/",
+          "https://www.colinscolumn.com/pianist-mao-fujita-signs-exclusively-to-sony-classical/",
+          "https://theclassicreview.com/album-reviews/rachmaninoff-piano-concerto-3-sonatas-mao-fujita-nelsons/",
+          "https://ja.wikipedia.org/wiki/%E8%97%A4%E7%94%B0%E7%9C%9F%E5%A4%AE"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d9/05/ba/d905ba06-aee4-cb4c-af32-ac50226a33a8/mzaf_3163177984435925139.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:51:55.253Z",
+        "appleCollectionId": "1624527002",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "藤田真央",
+        "appleCollectionName": "Mozart: The Complete Piano Sonatas",
+        "trackName": "Piano Sonata No. 2 in F Major, K. 280: II. Adagio",
+        "note": "Apple 1624527002「Mozart: The Complete Piano Sonatas」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 397
+    },
+    {
+      "artist": "Hayato Sumino 角野隼斗",
+      "album": "Human Universe",
+      "composer": "Ravel / J.S. Bach / Purcell / Fauré / Chopin / Debussy",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "b415ea1f-27c2-4dc9-a992-e06d60b4ea33",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2024,
+        "yearNote": "Apple ℗ 2024 Sony Classical, a label of Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/6c/ab/4f/6cab4fa1-519e-cf7d-4ee2-31f3c81ec343/196871748568.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1755394950",
+        "evidenceUrl": "https://music.apple.com/tw/album/human-universe/1755394950",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 2,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "日本金唱片大獎年度古典專輯"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 2、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "東京大學的碩士，研究的是讓電腦自己採譜和編曲。角野隼斗在 YouTube 用 Cateen 這個名字彈琴，2021 年打進蕭邦大賽的準決賽，國外才開始注意他。這張 2024 年的《Human Universe》是他在 Sony Classical 的第一張，題目來自古希臘人的想像：天上的星星也會發出和聲。大鋼琴和直立鋼琴兩台都用，曲子從巴哈、蕭邦排到坂本龍一和電影《星際效應》，《波麗露》也被他改成一個人彈。古典新人的第一張多半是比賽曲目，這張比較像他自己排的歌單。",
+        "sourceUrls": [
+          "https://ja.wikipedia.org/wiki/%E8%A7%92%E9%87%8E%E9%9A%BC%E6%96%97",
+          "https://arkivmusic.com/products/hayato-sumino-human-universe",
+          "https://www.colinscolumn.com/pianist-hayato-sumino-guinness-world-records-certification/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/da/d0/8cdad008-22d0-5a1f-3089-6e18397cd02c/mzaf_17777107290074361246.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:51:58.625Z",
+        "appleCollectionId": "1755394950",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "角野隼斗",
+        "appleCollectionName": "Human Universe",
+        "trackName": "Day One (From \"Interstellar\") [Arr. for Piano by Hayato Sumino]",
+        "note": "Apple 1755394950「Human Universe」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 398
+    },
+    {
+      "artist": "Aimi Kobayashi 小林愛實",
+      "album": "Chopin: Preludes",
+      "composer": "Chopin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "42dee1a2-1450-4fd2-9116-43600f61acd2",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2021,
+        "yearNote": "Apple ℗ 2021 Parlophone Records Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a2/c6/a1/a2c6a14a-eb92-15ee-c426-093a46776d6b/190296689246.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1572666981",
+        "evidenceUrl": "https://music.apple.com/tw/album/chopin-preludes-piano-works/1572666981",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "2021 年蕭邦大賽並列第四名，本張查無獎"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "唱片上架兩個月後，小林愛實就站上華沙的比賽舞台。2021 年 10 月，她在蕭邦大賽拿到並列第四名；那是她第二次去，六年前就打進過決賽。《二十四首前奏曲》每一首換一個調，短的不到一分鐘，有的像嘆氣，有的像暴風；她說一直想錄完整套，因為每一首的顏色和個性都不一樣。她三歲學琴，七歲就跟樂團合奏，後來到美國的 Curtis 音樂院念書。很多蕭邦唱片只挑〈雨滴〉那樣的名曲，她從頭彈到尾，後面再放《幻想波蘭舞曲》和《幻想即興曲》，等於把比賽前的自己錄了下來。",
+        "sourceUrls": [
+          "https://www.warnerclassics.com/release/chopin-preludes-piano-works",
+          "https://en.wikipedia.org/wiki/XVIII_International_Chopin_Piano_Competition",
+          "https://en.wikipedia.org/wiki/Aimi_Kobayashi",
+          "https://theclassicreview.com/album-reviews/review-schubert-piano-sonata-d-958-impromptus-d-935-aimi-kobayashi/",
+          "https://ja.wikipedia.org/wiki/%E5%8F%8D%E7%94%B0%E6%81%AD%E5%B9%B3"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9e/e5/83/9ee5839b-f08e-e471-2bcd-4f73a2d49691/mzaf_16417836272998533299.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:02.918Z",
+        "appleCollectionId": "1572666981",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "小林愛實",
+        "appleCollectionName": "Chopin: Preludes & Piano Works",
+        "trackName": "24 Preludes, Op. 28: No. 4 in E Minor",
+        "note": "Apple 1572666981「Chopin: Preludes & Piano Works」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 399
+    },
+    {
+      "artist": "Yeol Eum Son 孫烈音",
+      "album": "Mozart (Marriner)",
+      "composer": "Mozart",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "346c86ee-9814-4af3-98a8-4129464581be",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2018,
+        "yearNote": "錄音 2016–2017。Apple ℗ 2018 PM Classics Ltd"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/05/be/b9/05beb9e5-9722-4027-285d-5162b279a216/880040418627.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1367471580",
+        "evidenceUrl": "https://music.apple.com/tw/album/yeol-eum-son-mozart/1367471580",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "Marriner 過世前幾天錄的協奏曲，Pizzicato 好評"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "指揮錄完幾天就過世，九十二歲的 Neville Marriner 沒有等到這張唱片。2016 年，韓國鋼琴家孫烈音和他帶的聖馬丁學院樂團錄下莫札特第二十一號鋼琴協奏曲，原本計畫錄一整套，這是第一張。她 2009 年在范·克萊本大賽、2011 年在柴可夫斯基大賽都拿銀獎，比賽時彈這首的影片在 YouTube 上很多人看過。樂團鋪得很厚，她的琴在上面清清楚楚；樂章尾端讓鋼琴自由發揮的段落，她不用現成的，自己寫。後面還有她獨奏的第十號奏鳴曲、一組變奏曲和 C 小調幻想曲。",
+        "sourceUrls": [
+          "https://www.pizzicato.lu/yeol-eum-sons-spannender-mozart-in-marriners-letzter-aufnahme/",
+          "https://en.wikipedia.org/wiki/Yeol_Eum_Son",
+          "https://www.colinscolumn.com/today-april-15-marks-sir-neville-marriners-centenary/",
+          "https://slippedisc.com/2017/11/sir-neville-marriners-last-recording/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/70/ab/95/70ab952d-5dc4-6fe0-3255-b4fccf3f1f92/mzaf_17032979411993348346.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:07.242Z",
+        "appleCollectionId": "1367471580",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "孫烈音, 內維爾・馬利納爵士 & 聖馬丁室內樂團",
+        "appleCollectionName": "Yeol Eum Son: Mozart",
+        "trackName": "Piano Concerto No. 21 in C Major, K. 467: II. Andante",
+        "note": "Apple 1367471580「Yeol Eum Son: Mozart」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 400
+    },
+    {
+      "artist": "George Malcolm",
+      "album": "The World of the Harpsichord",
+      "composer": "J.S. Bach / Rameau / Couperin / Rimsky-Korsakov",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(world harpsichord) AND artist:malcolm",
+            "release:(harpsichord) AND artist:(george malcolm)"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 沒有 Decca「The World of」系列這張"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/the-world-of-the-harpsichord/1452672262",
+          "https://itunes.apple.com/lookup?id=1452672262&entity=song&country=gb",
+          "https://en.wikipedia.org/wiki/George_Malcolm_(musician)"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1995,
+        "yearNote": "Decca 合輯發行年錄音 1950–1960年代。Apple ℗ 1995 Decca Music Group Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/1d/d9/fc/1dd9fc57-6058-79a1-c126-e796d94c2ed7/00028948313556.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452672262",
+        "evidenceUrl": "https://music.apple.com/tw/album/the-world-of-the-harpsichord/1452672262",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "讓很多人第一次認識大鍵琴的演奏家選輯"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "戰後在拍賣會買下一台大鍵琴，George Malcolm 從此換了一條路。他本來在教堂帶合唱團，當過倫敦西敏主教座堂的音樂總監。這張 1995 年的選輯把他的舊錄音收在一起，從巴哈的《義大利協奏曲》到拉摩的〈母雞〉、庫普蘭的〈戀愛中的夜鶯〉。現在的人多半用仿古的小琴，他彈的是裝了踏板的大型大鍵琴，照今天的標準不夠古，卻讓很多人第一次聽到這種樂器。最好玩的是結尾：〈Bach before the Mast〉把水手舞曲寫成巴哈的樣子，還有他改編的〈大黃蜂的飛行〉。",
+        "sourceUrls": [
+          "https://itunes.apple.com/lookup?id=1452672262&entity=song&country=gb",
+          "https://en.wikipedia.org/wiki/George_Malcolm_(musician)"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview124/v4/8c/04/ee/8c04eec8-b307-8cd7-d311-7169631420c9/mzaf_1170765574382196465.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:11.015Z",
+        "appleCollectionId": "1452672262",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "喬治 · 馬坎",
+        "appleCollectionName": "The World of the Harpsichord",
+        "trackName": "Italian Concerto in F Major, BWV 971: II. Andante",
+        "note": "Apple 1452672262「The World of the Harpsichord」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 401
+    },
+    {
+      "artist": "Mahan Esfahani",
+      "album": "Bach: Goldberg Variations",
+      "composer": "J.S. Bach",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "ce2d51e6-f106-4ac8-8cb4-e93393e6632e",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2016,
+        "yearNote": "Apple ℗ 2016 Deutschlandradio / Deutsche Grammophon GmbH, Berlin"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/68/c8/93/68c893c3-77a9-a550-9fe9-6c52a0b7ad77/00028947959311.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452502031",
+        "evidenceUrl": "https://music.apple.com/tw/album/bach-goldberg-variations-bwv-988/1452502031",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "ClassicsToday 稱有意思的選擇，不是新標準"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "台下有人鼓噪，逼他把曲子停在一半。那是 2016 年 2 月的科隆愛樂廳，Mahan Esfahani 用大鍵琴彈 Steve Reich 的現代曲，彈到一半只好換別首；半年後，DG 推出他的《郭德堡變奏曲》。他在德黑蘭出生、在美國長大，這套用的是仿古的大鍵琴，聲音清脆、金亮。他幾乎都彈得偏快，裝飾音和大家從 Glenn Gould 以來聽慣的很不一樣，還常故意讓拍子一拐一拐，或是整段突然換速度。一般的《郭德堡》求平穩，這套會讓人坐起來，聽熟的曲子又變得陌生。",
+        "sourceUrls": [
+          "https://itunes.apple.com/lookup?id=1452502031&country=de",
+          "https://en.wikipedia.org/wiki/Mahan_Esfahani",
+          "https://limelight-arts.com.au/reviews/bach-goldberg-variations-mahan-esfahani/",
+          "https://slippedisc.com/2016/02/noisy-dissent-disrupts-a-harpsichord-recital/",
+          "https://de.wikipedia.org/wiki/Mahan_Esfahani",
+          "https://slippedisc.com/2016/03/cologne-offers-apology-for-harpsichord-riot/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ca/8f/32/ca8f322e-5e88-4555-6ebd-0ea95e62a547/mzaf_12354704784952246661.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1452502031",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "馬漢・埃斯法哈尼",
+        "appleCollectionName": "Bach: Goldberg Variations, BWV 988",
+        "trackName": "Aria With 30 Variations, BWV 988 \"Goldberg Variations\": Aria",
+        "note": "Apple 1452502031「Bach: Goldberg Variations, BWV 988」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 402
+    },
+    {
+      "artist": "Jean Rondeau",
+      "album": "Vertigo",
+      "composer": "Rameau / Royer",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "fd42ff40-43d4-454f-a5a1-a75fef34969d",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2016,
+        "yearNote": "錄音 2015-05。Apple ℗ 2016 Parlophone Records Limited, a Warner Music Group Company"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/53/1a/27/531a2766-c27b-840a-17aa-ad524fd5dbe0/825646974559.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1076457092",
+        "evidenceUrl": "https://music.apple.com/tw/album/vertigo/1076457092",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "城堡古琴錄的拉摩與羅耶，Limelight 好評，查無獎"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "城堡裡一台老大鍵琴，低音厚得不像大鍵琴。2015 年 5 月，法國人 Jean Rondeau 在 Château d'Assas 用它錄了六天，彈的是兩個十八世紀的同鄉：拉摩和羅耶。那年他二十出頭，這是第二張獨奏專輯。他把兩位叫作魔術師，曲子排得像一齣戲：前奏曲之後，詩、音樂、舞蹈輪流進場，讓兩個人過招。專輯名是眩暈的意思，來自羅耶的一首曲子，一下子慢吞吞，一下子狂敲和弦，聽的人真的會頭昏。大鍵琴常給人叮叮噹噹、文文靜靜的印象，這張低音飽、中音暖，兇起來會嚇到人。",
+        "sourceUrls": [
+          "https://arkivmusic.com/products/vertigo-1",
+          "https://fr.wikipedia.org/wiki/Jean_Rondeau",
+          "https://limelight-arts.com.au/reviews/royer-rameau-vertigo-jean-rondeau/",
+          "https://en.wikipedia.org/wiki/Jean_Rondeau_(musician)",
+          "https://musicwebinternational.com/2026/08/royer-harpsichord-works-ambroise/",
+          "https://www.pizzicato.lu/kurzkritiken-short-reviews-by-remy-franck-48/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/fc/da/7f/fcda7f56-2993-5c6a-d605-92851594a1f8/mzaf_1823747595470540225.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:16.857Z",
+        "appleCollectionId": "1076457092",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "尚・隆多",
+        "appleCollectionName": "Vertigo",
+        "trackName": "Nouvelles Suites de Pièces de Clavecin (1727), Suite in G Major, RCT 6: No. 14 Les Sauvages",
+        "note": "Apple 1076457092「Vertigo」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 403
+    },
+    {
+      "artist": "Albert Schweitzer",
+      "album": "Bach: Organ Works",
+      "composer": "J.S. Bach",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "d3fef297-89e3-41dd-bed5-961870892eb8",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1936,
+        "yearNote": "1935 年 12 月倫敦、1936 年 10 月史特拉斯堡錄音，用錄完那年；Apple ℗1993 是轉製錄音 1935–1937。Apple A Warner Classics release, ℗ 1993 Parlophone Records Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music4/v4/2d/fb/c7/2dfbc718-f8a7-5b99-d702-9063f3e7872b/077776470351.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "688477076",
+        "evidenceUrl": "https://music.apple.com/tw/album/bach-organ-works/688477076",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "諾貝爾和平獎得主、巴哈學者 1930 年代的歷史錄音"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "拿諾貝爾和平獎的醫生，也是當年研究巴哈的權威。史懷哲（Albert Schweitzer）三十歲寫了一本巴哈專書，把巴哈叫作詩人音樂家，後來卻放下一切去讀醫科，到非洲的蘭巴雷內蓋醫院，回歐洲彈管風琴多半是為了籌錢。這是他 1935 年起替 Columbia 錄的巴哈，先在倫敦錄，後來照他的意思搬到史特拉斯堡，改用十八世紀的 Silbermann 老琴，因為他嫌新式管風琴刺耳。有〈D 小調觸技曲與賦格〉這樣的大曲，也有幾首安靜的聖詠。別人靠手指彈巴哈，他是先把書寫完才坐下來彈。",
+        "sourceUrls": [
+          "https://en.wikipedia.org/wiki/Albert_Schweitzer",
+          "https://www.audaud.com/j-s-bach-100-years-of-humanity-albert-schweitzer-in-lambarene-1913-2013-chorale-preludes-and-other-organ-pieces-calmus-vocal-ensemble-ullrich-bohme-organ-albert-sch/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/41/a6/30/41a63009-bd77-d0c2-e5fd-d93ff99fcf0e/mzaf_6482972852316895949.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:19.529Z",
+        "appleCollectionId": "688477076",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "阿爾伯特 · 史懷哲",
+        "appleCollectionName": "Bach: Organ Works",
+        "trackName": "Fugue in G Minor, BWV 578 \"Little\"",
+        "note": "Apple 688477076「Bach: Organ Works」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 404
+    },
+    {
+      "artist": "Peter Hurford",
+      "album": "The Organ at Sydney Opera House",
+      "composer": "J.S. Bach / Albinoni / Jeremiah Clarke / Mendelssohn / Franck / Widor",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "manual",
+        "rgMbid": "",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。",
+        "mbAbsenceProof": {
+          "queries": [
+            "release:(organ sydney) AND artist:hurford",
+            "release:(organ opera house) AND artist:(peter hurford)"
+          ],
+          "checkedAt": "2026-12-26T09:49:39Z",
+          "conclusion": "MB 的 Hurford 合輯都不是雪梨歌劇院這張"
+        },
+        "manualEvidenceUrls": [
+          "https://music.apple.com/tw/album/the-organ-at-sydney-opera-house/1454480369",
+          "https://www.eloquenceclassics.com/releases-archive/the-organ-at-sydney-opera-house/",
+          "https://en.wikipedia.org/wiki/Sydney_Opera_House_Grand_Organ",
+          "https://limelight-arts.com.au/reviews/james-odonnell-the-royal-organist-sydney-opera-house-presents/"
+        ],
+        "manualRuling": "2026-12-26 店主核可古典擴充名單「全補上」，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+      },
+      "research": {
+        "suggestedYear": 1983,
+        "yearNote": "錄音 1982-08。Apple ℗ 2019 Decca Music Group Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/bd/a8/04/bda80439-d8c4-525b-ece1-b70bfa7be0ac/00028948403523.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1454480369",
+        "evidenceUrl": "https://music.apple.com/tw/album/the-organ-at-sydney-opera-house/1454480369",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "世界最大機械式管風琴的名曲集，Gramophone 1983 年好評"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "雪梨歌劇院的音樂廳裡，藏著一台約一萬支音管的管風琴。它 1979 年完工，由澳洲人 Ronald Sharp 打造，是世界最大的機械式管風琴，按下琴鍵，靠連桿打開風門，不靠電。英國管風琴家 Peter Hurford 當過這台琴的顧問，1982 年 8 月花三天錄下這張，由 Argo 發行。他錄過巴哈管風琴全集，這裡挑的卻是大家哼得出來的曲子：〈D 小調觸技曲與賦格〉、孟德爾頌的〈結婚進行曲〉、魏多的〈觸技曲〉，一樣彈得一絲不苟。管風琴唱片多半在教堂裡錄，這張是在音樂廳。",
+        "sourceUrls": [
+          "https://www.eloquenceclassics.com/releases-archive/the-organ-at-sydney-opera-house/",
+          "https://en.wikipedia.org/wiki/Sydney_Opera_House_Grand_Organ",
+          "https://limelight-arts.com.au/reviews/james-odonnell-the-royal-organist-sydney-opera-house-presents/",
+          "https://en.wikipedia.org/wiki/Peter_Hurford"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/4e/7a/e7/4e7ae70d-ef59-9e88-8080-c8aa8c9b1c9a/mzaf_3259259868481329614.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:22.454Z",
+        "appleCollectionId": "1454480369",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Peter Hurford",
+        "appleCollectionName": "The Organ at Sydney Opera House",
+        "trackName": "Herz Und Mund Und Tat Und Leben Cantata, BWV 147: Jesu, Joy Of Man's Desiring (Arr. Peter Hurford)",
+        "note": "Apple 1454480369「The Organ at Sydney Opera House」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 405
+    },
+    {
+      "artist": "Olivier Latry",
+      "album": "Bach to the Future",
+      "composer": "J.S. Bach",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "34088f82-0970-47e4-90f2-76bb4d149913",
+        "upc": "3770001906973",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2019,
+        "yearNote": "錄音 2019-01。Apple ℗ 2024 La Prima Volta"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://coverartarchive.org/release-group/34088f82-0970-47e4-90f2-76bb4d149913/front-500",
+        "source": "caa",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "巴黎聖母院大火前最後一次管風琴錄音"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "錄完三個月，巴黎聖母院就燒了起來。Olivier Latry 從 1985 年起在這裡當管風琴師，2019 年 1 月，他用院裡的大管風琴錄下這張巴哈；4 月大火，管風琴保住了，這張成了它在火災前最後一次錄音。他沒有假裝自己活在巴哈的時代：琴是十九世紀法國人造的，音量大、音色多，教堂的回音長達七秒，〈D 小調觸技曲與賦格〉整個放開來彈，像一場風暴。跟流行的清瘦巴哈完全相反，選的也多是大曲子，最後收在〈帕薩卡利亞〉。現在再聽，回音裡的每一秒都是那座還沒燒過的教堂。",
+        "sourceUrls": [
+          "https://www.classicstoday.com/review/bach-before-the-fire-latry-on-notre-dames-cavaille-coll-organ/",
+          "https://www.audaud.com/bach-to-the-future-olivier-latry-organ-notre-dame-la-dolce-volta/",
+          "https://musicbrainz.org/release-group/34088f82-0970-47e4-90f2-76bb4d149913",
+          "https://theclassicreview.com/album-reviews/review-bach-to-the-future-olivier-latry-organ/",
+          "https://limelight-arts.com.au/reviews/bach-to-the-future-olivier-latry/",
+          "https://en.wikipedia.org/wiki/Olivier_Latry"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/88/32/2c/88322c91-0251-ceab-157c-e48d74d12567/mzaf_11083034764379756483.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:25.804Z",
+        "appleCollectionId": "1771835136",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "奧立佛 · 拉特利",
+        "appleCollectionName": "Bach to Notre-Dame",
+        "trackName": "Toccata and Fugue in D Minor, BWV 565",
+        "note": "Apple 1771835136「Bach to Notre-Dame」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 406
+    },
+    {
+      "artist": "Cameron Carpenter",
+      "album": "If You Could Read My Mind",
+      "composer": "Dupré / J.S. Bach / Scriabin / Bernstein / Rachmaninoff / Piazzolla",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "c6f7ab57-9ed1-48d2-944e-a9f29792be28",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2014,
+        "yearNote": "錄音 2013-11～12。Apple ℗ 2014 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music20/v4/9a/f0/ea/9af0ea93-9dc3-4904-7095-e611fac62868/dj.cgveewii.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "825514200",
+        "evidenceUrl": "https://music.apple.com/tw/album/if-you-could-read-my-mind/825514200",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "自費打造的巡迴管風琴第一次錄音，評價不一"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "管風琴搬不走，他就花兩百萬美元做一台帶得走的。美國管風琴家 Cameron Carpenter 的這台琴沒有音管，聲音是從世界各地的管風琴取樣來的，前後忙了大約十年；2014 年這張是它第一次錄音，在麻州的一座音樂廳錄成。曲子從巴哈、史克里亞賓到 Leonard Cohen 的歌都有，幾乎全是他自己改的。開頭那首把巴哈的大提琴組曲加油添醋，變成龐然大物，像老電影院裡失控的管風琴，低音很沉。一般的管風琴唱片是跑去某座教堂錄某台琴，這張反過來，琴跟著人走。",
+        "sourceUrls": [
+          "https://www.audaud.com/cameron-carpenter-organ-if-you-could-read-my-mind-tracklist-follows-sony-classical-cd-dvd/",
+          "https://classicalcandor.blogspot.com/2014/08/cameron-carpenter-if-you-could-read-my.html",
+          "https://en.wikipedia.org/wiki/Cameron_Carpenter",
+          "https://limelight-arts.com.au/reviews/if-you-could-read-my-mind-carpenter/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/37/fd/6e/37fd6e12-ba1e-b63c-8e4c-b78d6683e0f9/mzaf_13157548145572958649.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:28.479Z",
+        "appleCollectionId": "825514200",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "Cameron Carpenter",
+        "appleCollectionName": "If You Could Read My Mind",
+        "trackName": "Candide: Overture (Arranged for Organ by Cameron Carpenter)",
+        "note": "Apple 825514200「If You Could Read My Mind」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 407
+    },
+    {
+      "artist": "Richard Galliano",
+      "album": "Bach",
+      "composer": "J.S. Bach",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "36b50e75-f254-4ed9-b427-747bb8abd561",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2010,
+        "yearNote": "Apple ℗ 2010 Decca Records France"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/d0/73/af/d073af1d-c488-7094-df19-2cb688ff25fa/00028948037124.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1469548092",
+        "evidenceUrl": "https://music.apple.com/tw/album/richard-galliano-bach/1469548092",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "DG 第一張手風琴主角的唱片"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "DG 這塊古典老招牌，第一次讓手風琴當主角。Richard Galliano 四歲開始學琴，平常彈爵士、探戈和法國的 musette 圓舞曲，好友皮亞佐拉勸過他走自己的路。2010 年這張他改彈巴哈，旁邊是弦樂四重奏加低音提琴。巴哈寫給小提琴、長笛、雙簧管的旋律，全部換成手風琴來唱；他沒有加進爵士，照著原來的譜彈，只是多了風箱一推一拉的呼吸。〈G 弦之歌〉他換上探戈用的 bandoneon，〈Badinerie〉改用嘴吹的 accordina。比起合成器版的巴哈，這張有人味。",
+        "sourceUrls": [
+          "https://www.audaud.com/richard-galliano-bach-badinerie-violin-concerto-air-from-orch-suite-no-3-prelude-from-cello-suite-no-1-harpsichord-concerto-siciliano-allemande-concerto-for-oboe-and-violin-contrapunctu/",
+          "https://fr.wikipedia.org/wiki/Richard_Galliano",
+          "https://en.wikipedia.org/wiki/Richard_Galliano",
+          "https://www.audaud.com/richard-galliano-sentimentale-tracklist-follows-resonance-recordsrichard-galliano-richard-gallianonino-rota-tracklist-follows-dgg-2/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/00/0e/40/000e405e-e876-efe6-77c0-4be780e4e65b/mzaf_14152610764308176269.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1469548092",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "理查・蓋利安諾",
+        "appleCollectionName": "Richard Galliano-Bach",
+        "trackName": "Suite pour orchestre No. 2 en Si mineur, BWV 1067: Badinerie",
+        "note": "Apple 1469548092「Richard Galliano-Bach」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 408
+    },
+    {
+      "artist": "Cyprien Katsaris",
+      "album": "Beethoven: The Symphonies (transcr. Liszt)",
+      "composer": "Beethoven / Liszt",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "e8b782eb-e29c-4a24-8d4b-2e0d27618c59",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。原本那張 Apple 只收第三號與英雄變奏曲，換成九首全集。"
+      },
+      "research": {
+        "suggestedYear": 1989,
+        "yearNote": "分冊 ℗1982–1989，用出齊那年錄音 1980年代。Apple ℗ 1982 Teldec Classics International GMBH"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music/35/15/81/mzi.hnozqaev.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "403180741",
+        "evidenceUrl": "https://music.apple.com/tw/album/beethoven-arr-for-piano-by-liszt-symphonies-nos-1-9/403180741",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 4,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "第九號得 1984 年德國年度唱片獎，讓他成名的全集"
+      },
+      "rarity": "uncommon",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 4、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "一個人、一架鋼琴，要扛起貝多芬的整個樂團。李斯特把九首交響曲全部改成鋼琴版，1980 年代，法裔賽普勒斯鋼琴家 Cyprien Katsaris 替 Teldec 一首一首錄完，前後花了大約十年，也因此出名。教他的老師算起來是李斯特的徒孫。他不只照譜彈，還把李斯特省掉的樂器和歌聲加回去，第九號的〈快樂頌〉，合唱和樂團全都落在十根手指上，這一首 1984 年拿到德國的年度唱片獎。聽慣樂團版的人會少了銅管和定音鼓，卻忽然聽清楚旋律是怎麼一條一條疊上去的。",
+        "sourceUrls": [
+          "https://fr.wikipedia.org/wiki/Cyprien_Katsaris",
+          "https://de.wikipedia.org/wiki/Cyprien_Katsaris",
+          "https://musicbrainz.org/release/cd4d67b3-111d-4f7d-896b-6332e69ed6fe",
+          "https://en.wikipedia.org/wiki/Cyprien_Katsaris"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9f/86/95/9f8695e4-aa33-4339-7bc2-2cc13a44e802/mzaf_8188260566824646059.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "403180741",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "卡沙利斯",
+        "appleCollectionName": "Beethoven (Arr. for Piano by Liszt): Symphonies Nos. 1 - 9",
+        "trackName": "Symphony No. 1 in C Major, Op. 21: I. Adagio molto - Allegro con brio",
+        "note": "Apple 403180741「Beethoven (Arr. for Piano by Liszt): Symphonies Nos. 1 - 9」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 409
+    },
+    {
+      "artist": "Valentina Lisitsa",
+      "album": "Live at the Royal Albert Hall",
+      "composer": "Rachmaninoff / Beethoven / Liszt / Chopin / Scriabin",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "ee16fba2-b2c0-4925-8e2f-df0f73b383d8",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。自動比對：演出者、盤名與曲目數相符。"
+      },
+      "research": {
+        "suggestedYear": 2012,
+        "yearNote": "錄音 2012-06-19。Apple ℗ 2012 Decca Music Group Limited"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/1b/a2/2d/1ba22d80-9e00-9ae2-ce0c-5c69040c767f/00028947846406.rgb.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1452320823",
+        "evidenceUrl": "https://music.apple.com/tw/album/valentina-lisitsa-live-at-the-royal-albert-hall/1452320823",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 2,
+        "accessibility": 1,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "靠 YouTube 走紅的鋼琴家亞伯特廳現場"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 2、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "沒有唱片公司撐腰，她就把影片自己放上 YouTube。Valentina Lisitsa 1973 年生在基輔，三歲學琴，有好一陣子接不到演出；影片累積到五千萬次觀看，Decca 才來簽約。2012 年 6 月 19 日，她在倫敦的皇家亞伯特廳開獨奏會，網路同步直播，一個星期後唱片就上線了。曲子多半是大家認得的：〈月光〉、〈給愛麗絲〉、〈鐘〉、〈愛之夢〉。〈月光〉最後一個樂章火氣很大，卻不是亂敲；彈拉赫曼尼諾夫最自然，顏色很多。一般名曲集在錄音室慢慢修，這張就是那一個晚上。",
+        "sourceUrls": [
+          "https://www.audaud.com/valentina-lisitsa-live-at-the-royal-albert-hall-rachmaninov-beethoven-liszt-chopin-scriabin-decca/",
+          "https://en.wikipedia.org/wiki/Valentina_Lisitsa",
+          "https://limelight-arts.com.au/reviews/valentina-lisitsa-live-at-the-royal-albert-hall/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/cf/c2/1b/cfc21bfa-83bc-6008-6bfa-bcf7692fc121/mzaf_5385901989230953596.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:52:41.530Z",
+        "appleCollectionId": "1452320823",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "瓦倫提娜・李希特薩",
+        "appleCollectionName": "Valentina Lisitsa: Live At the Royal Albert Hall",
+        "trackName": "Piano Sonata No. 14 in C-Sharp Minor, Op. 27 No. 2 \"Moonlight\": III. Presto agitato",
+        "note": "Apple 1452320823「Valentina Lisitsa: Live At the Royal Albert Hall」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 410
+    },
+    {
+      "artist": "Lucas Debargue",
+      "album": "Scarlatti, Chopin, Liszt, Ravel",
+      "composer": "D. Scarlatti / Ravel / Chopin / Liszt / Grieg / Schubert",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "f5c9d2a1-32bb-467e-a127-e465e8865085",
+        "upc": "",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 2016,
+        "yearNote": "Apple ℗ 2016 Sony Music Entertainment"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music69/v4/c1/c9/cc/c1c9cc29-c6ee-b851-3222-552844a4ddf3/886445651898.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1090090086",
+        "evidenceUrl": "https://music.apple.com/tw/album/scarlatti-chopin-liszt-ravel/1090090086",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 3,
+        "accessibility": 2,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "2015 年柴可夫斯基大賽話題人物的第一張"
+      },
+      "rarity": "common",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "只拿第四名，卻搶走了冠軍的鋒頭。2015 年的柴可夫斯基大賽，法國人 Lucas Debargue 的彈法讓評審意見分裂，成了全場的話題。他十一歲才碰鋼琴，大學念的是文學，二十歲才決定靠音樂吃飯。隔年 Sony 就替他出了第一張專輯，收的是現場演奏：史卡拉第彈得像臨時想到的，蕭邦第四號敘事曲很自由，李斯特的〈梅菲斯特圓舞曲〉聲音又飽又透，像一場邪門的鬼戲。大賽選手多半求工整，他求好玩，最後一首還是自己拿史卡拉第寫的變奏。",
+        "sourceUrls": [
+          "https://www.pizzicato.lu/lucas-debargues-debut-cd-macht-appetit/",
+          "https://en.wikipedia.org/wiki/Lucas_Debargue",
+          "https://limelight-arts.com.au/reviews/scarlatti-52-sonatas-lucas-debargue/",
+          "https://fr.wikipedia.org/wiki/Lucas_Debargue"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/74/07/72/7407727a-c937-fce1-d576-40f13f09ea58/mzaf_6491166613526932505.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1090090086",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "魯卡斯・迪巴葛",
+        "appleCollectionName": "Scarlatti, Chopin, Liszt & Ravel",
+        "trackName": "Sonata in A Major, K. 208, L. 238 (Live)",
+        "note": "Apple 1090090086「Scarlatti, Chopin, Liszt & Ravel」。",
+        "popularity": "apple-star-multi"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 411
+    },
+    {
+      "artist": "Michel Béroff",
+      "album": "Prokofiev: Visions fugitives",
+      "composer": "Prokofiev",
+      "identity": {
+        "releaseType": "Album",
+        "identitySource": "pinned",
+        "rgMbid": "9e06e2b9-2ad2-413a-9ca3-c4f9aee3547d",
+        "upc": "5054197569982",
+        "aliasesChecked": true,
+        "aliasReview": "加收名單階段已比對卡池同曲、同演出者與不同掛名寫法，沒有同一張碟。"
+      },
+      "research": {
+        "suggestedYear": 1981,
+        "yearNote": "《Visions fugitives》錄音年；Apple 2023 是合輯錄音 1981-12。Apple A Warner Classics/Erato release, ℗ 2023 Warner Music France"
+      },
+      "genres": [
+        "classical"
+      ],
+      "cover": {
+        "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/96/a2/2d/96a22d9d-19bf-8f81-6664-473cac702f73/5054197569982.jpg/600x600bb.jpg",
+        "source": "apple-verified-collection",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "visuallyVerified": true,
+        "appleCollectionId": "1672696067",
+        "evidenceUrl": "https://music.apple.com/tw/album/prokofiev-visions-fugitives-sonates-pour-piano-nos-1-2-3-6-7/1672696067",
+        "note": "主線逐張目視。"
+      },
+      "ratings": {
+        "classic": 3,
+        "obscurity": 4,
+        "accessibility": 3,
+        "listeners": null,
+        "source": "manual:classical-rubric",
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "note": "1981 年巴黎錄音，本張查無樂評"
+      },
+      "rarity": "rare",
+      "apexAssessment": {
+        "eligible": false,
+        "tier": null,
+        "evidenceUrls": [],
+        "reason": "已評估：classic 3、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+      },
+      "description": {
+        "text": "一首只有一兩分鐘，普羅高菲夫把一閃而過的念頭都記了下來。《Visions fugitives》是他 1915 到 1917 年間寫的二十首小曲，詩人 Balmont 聽他彈完當場作詩，說在每個幻影裡看見了世界，曲名就這麼來的。法國鋼琴家 Michel Béroff 十七歲就在梅湘大賽拿第一名，1981 年 12 月在巴黎錄下全套。譜上直接寫著「滑稽」「兇猛」「如詩」，一首一個臉色。很多人只挑幾首來彈，他二十首全收，後面再加五首奏鳴曲，包括戰爭時寫的第六、第七號，大的小的都在。",
+        "sourceUrls": [
+          "https://musicbrainz.org/release/b21a34da-dc6b-421e-b573-b10d75357c95",
+          "https://en.wikipedia.org/wiki/Visions_fugitives",
+          "https://en.wikipedia.org/wiki/Michel_B%C3%A9roff",
+          "https://fr.wikipedia.org/wiki/Michel_B%C3%A9roff",
+          "https://musicwebinternational.com/2025/09/prokofiev-piano-concertos-warner-classics/",
+          "https://www.pizzicato.lu/kurt-masur-auf-70-cds/"
+        ],
+        "note": "研究→寫作→主線審稿。"
+      },
+      "preview": {
+        "status": "ready",
+        "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/86/4e/d9/864ed99a-1db4-53e2-67f3-f84de7121c08/mzaf_12223012665779930601.plus.aac.p.m4a",
+        "source": "apple",
+        "httpStatus": 200,
+        "checkedAt": "2026-12-26T09:49:39Z",
+        "appleCollectionId": "1672696067",
+        "storefront": "TW",
+        "collectionExplicitness": "notExplicit",
+        "appleArtistName": "米謝 · 貝羅夫",
+        "appleCollectionName": "Prokofiev: Visions fugitives & Sonates pour piano Nos. 1, 2, 3, 6 & 7",
+        "trackName": "Visions fugitives, Op. 22: No. 1, Lentamente",
+        "note": "Apple 1672696067「Prokofiev: Visions fugitives & Sonates pour piano Nos. 1, 2, 3, 6 & 7」。",
+        "popularity": "deezer-rank"
+      },
+      "published": {
+        "cardCatalog": true,
+        "descriptionKv": true,
+        "albumOverride": true,
+        "seedCards": true,
+        "apexPool": false
+      },
+      "_n": 412
+    }
+  ]
+}

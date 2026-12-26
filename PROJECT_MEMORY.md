@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 10 批（鋼琴與鍵盤名家 43 張）上架、ar-d-954 演出者介紹 33 位
+
+接第 9 批，同一個工作階段。老一輩的 Paderewski、Marguerite Long、Horszowski、Perlemuter、Nikolayeva，中生代的 Goode、Moravec、Kovacevich、Watts、Bunin、Berezovsky，《Shine》電影原聲，新一代的張昊辰、陳薩、劉曉禹、反田恭平、藤田真央、角野隼斗、小林愛實、孫烈音，台灣的陳瑞斌、嚴俊傑，大鍵琴的 Malcolm、Esfahani、Rondeau，管風琴的史懷哲、Hurford、Latry、Cameron Carpenter，Galliano 的手風琴巴哈，Katsaris 的李斯特改編貝多芬交響曲全集等。
+
+- 稀有度：普通 23／稀有 12／獨特 7／傳奇 1；經典 2／3／4／5＝5／23／13／2；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核；年份與不寫的事見 `rulings.md`「第 10 批」。
+- 演出者介紹 ar-d-954（第 11 批弦樂與室內樂名家 33 位）先上線，站上共 11,284 位。這批 40 位鋼琴家的介紹已隨第 8 批上線。
+- `data/composers.txt`：Paderewski 標 self（這張是他自己彈的演奏卡）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b10.json`、`seed_cards.json`、`data/composers.*`、`data/apple-audio-*.json`、`data/artist-intros/*`、`desc-tools/batches/artist/*`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 43 筆與 KV 99 鍵回讀一致、`--published` 0 error、情緒錨點 104/104、`qa-artist.mjs out ar-d-954` 0 處。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 9 批（二十世紀、吉他與管風琴 36 張）上架
 
 接第 8 批，同一個工作階段。Parkening、Yepes、村治佳織、John Williams 的吉他，Virgil Fox、Chorzempa、Cochereau、Latry 的管風琴，Milhaud 自己指揮、Munch 與 Cluytens 的胡賽爾、Clara Rockmore 的特雷門琴、Rozhdestvensky 的謝德林《卡門組曲》、Previn 的蓋希文與華爾頓、Morton Gould 的葛羅菲、Bernstein 的史特拉汶斯基、Edo de Waart 的約翰·亞當斯等。
