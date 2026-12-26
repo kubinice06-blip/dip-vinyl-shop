@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-965 上線（33 位），缺介紹的 309 位全部補齊
+
+佛斯特、莫利、史提爾、吉松隆、小杉武久、鍾耀光、桑桐、奇拉爾、瓦爾德退費爾、巴達捷芙絲卡等。接下來重寫 `composer-restyle.txt` 的舊寫法。
+
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-965-out-*.json`、`research/ar-d-965-g1/g3.json`（補第二來源）、`progress.json`、`data/artist-intros/*`。
+- 驗證：`qa-artist.mjs out` 0 處，分片重建完成。
+
 ### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-962～964 上線（118 位）
 
 鄧雨賢、賀綠汀、林光、杜飛、舒茲、拉索、畢伯、蘇克、寇特·威爾、維爾納、菲爾德、凱魯碧尼、巴拉基列夫、李煥之等。
