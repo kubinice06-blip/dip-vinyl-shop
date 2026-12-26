@@ -150,7 +150,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
   <p>照心情分，想改哪份就打開。</p>
   <div id="ls"></div>
   <h2 class="more">牌</h2>
-  <p>解題最後面講封面的那一段。前面接封面，後面看情況挑一句接。</p>
+  <p>解題最後面講專輯的那一段。先講這張專輯，再看情況挑一句接。</p>
   <details><summary>__NC__ 張牌<em></em></summary><div id="la"></div></details>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
@@ -230,7 +230,7 @@ const acts = (id, t) => `<div class="acts"><button type="button" data-act="no" d
 const item = (id, h) => `<section class="item" id="i-${id}">${h}</section>`;
 const qi = (q, n) => item('q-' + q.id, `<h3>第 ${n + 1} 題</h3>${f('q-' + q.id, 0, '題目', 'big')}<div class="four">${[1, 2, 3, 4].map(i => f('q-' + q.id, i, '選項 ' + i, 'opt')).join('')}</div>${acts('q-' + q.id, '整題不要')}`);
 const ri = (k, i) => { const id = 'r-' + k + i, x = D.read[k][i]; return item(id, `<h3>${'給這種人：' + (x.t === '*' ? '看不出來在想什麼' : esc([...x.t].map(c => D.kind[c].replace('，', '')).join('、')))}</h3>${lab(id, 0, E.head(x) + '嘴巴上說')}${lab(id, 1, '心裡那句是', 'big')}<span class="lab">內文</span>${f(id, 2, '第一段')}${f(id, 3, '第二段')}${acts(id, '這份不要')}`); };
-const ci = c => { const id = 'c-' + c.i; return item(id, `<div class="cd"><img src="c/${c.i}.jpg" alt="" loading="lazy"><h3>${esc(c.a)}《${esc(c.b)}》</h3></div>${lab(id, 0, '封面上有什麼')}${lab(id, 1, '後面接：講那件事')}${lab(id, 2, '後面接：那件事是好事')}${lab(id, 3, '後面接：講他最近')}${acts(id, '這張不要')}`); };
+const ci = c => { const id = 'c-' + c.i; return item(id, `<div class="cd"><img src="c/${c.i}.jpg" alt="" loading="lazy"><h3>${esc(c.a)}《${esc(c.b)}》</h3></div>${lab(id, 0, '這張專輯是什麼')}${lab(id, 1, '後面接：講那件事')}${lab(id, 2, '後面接：那件事是好事')}${lab(id, 3, '後面接：講他最近')}${acts(id, '這張不要')}`); };
 const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 4 + 'px'; }, growAll = el => { for (const x of el.querySelectorAll('.f')) if (x.offsetParent) grow(x); };
 const split = s => { const k = s.replace(/\d+$/, ''); return [k, +s.slice(k.length)]; };
 function build() {

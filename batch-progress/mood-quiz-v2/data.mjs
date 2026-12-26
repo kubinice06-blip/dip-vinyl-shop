@@ -13,7 +13,7 @@ const by = {}; for (const x of q) by[x.g] = (by[x.g] || 0) + 1; if (Object.keys(
 /* 解題：@心情|哪幾種心事（第一個是主要的）|嘴巴上說的|心裡那句，下面兩行是兩段話 */
 const read = {}; let cur; for (const l of lines('read.txt')) { if (l[0] === '@') { const [m, t, out, say] = l.slice(1).split('|'); cur = { t, out, say, p: [] }; (read[m] ??= []).push(cur); } else cur.p.push(l); }
 for (const m in read) for (const x of read[m]) if (x.p.length !== 2 || !x.out || !x.say || !(x.t === '*' || [...x.t].every(k => KIND[k]))) throw new Error('這份少一塊 ' + m + ' ' + x.say);
-/* 牌：編號|心情|封面上有什麼|那件事|那件事是好事的時候|講的是最近的你 */
+/* 牌：編號|心情|這張專輯是什麼（怎麼來的、在唱什麼，要查過）|那件事|那件事是好事的時候|講的是最近的你 */
 const fx = JSON.parse(T('albums.json')), cards = lines('cards.txt').map(l => { const [i, m, s, n, g, p] = l.split('|'), f = fx[i]; if (!p) throw new Error('這張牌少一塊 ' + i); return { i: +i, m, s, n, g, p, a: f.a, b: f.b, y: f.y, cover: f.cover }; });
 /* base：每題先扣掉「隨便按也會拿到」的分（不然每題都有的那種底永遠贏）；any：什麼都看不出來的人的門檻；calm：「還好」那幾份的心情分；lean：沒把握的時候往每個人都有一點的靠（累、怕、有話沒講），在等什麼、想有人陪的，要有把握才講 */
 export const data = { q, kind: KIND, moods: MS.map(m => ({ id: m, c: COLOR[m] })), read, cards, base: 1, any: .6, calm: 1.1, lean: { C: .4, N: .4, S: .4, E: -.4, W: -.4, L: -.4 } };
