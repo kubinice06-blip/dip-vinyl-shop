@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜移除 David Daniels《Handel: Operatic Arias》
+
+- 店主指示移除。照移出卡池的老規矩：seed 拿掉（22,854 → 22,853）、記進 `data/pool-removed.json`（之後不會被加回去），card_catalog 與 KV 不動；演出者介紹也撤下（11,367 → 11,366 位）。
+- 名單頁改成 547 張、這次補上的名家 331 位；頁面原本拿編號當順序找專輯，少一張會錯位，改成照編號查。
+- 作曲家試寫稿：〈少女的祈禱〉那句「有鋼琴的人家都能上手」照店主改成「有鋼琴的人都能上手」。寫法還在等店主看完五篇。
+- 主要檔案：`seed_cards.json`、`data/pool-removed.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`、`data/artist-intros/*`、`batch-progress/classical-canon-20261226/`。
+- 驗證：第 12 批 `--published` 0 error、錨點 104/104、座標 22,853 筆跟卡池一致；名單頁篩選 453＋363、394＋331 對得上，封面沒有錯位。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典擴充 548 張收尾：整批複查、名單頁改成「全部上架」版
 
 - 整批複查：14 份 manifest 的 `--published` gate 都是 0 error（548 張）；548 張的演出者在 `data/artist-intros/` 都有介紹；線上 seed 22,854 列、介紹 11,367 位。

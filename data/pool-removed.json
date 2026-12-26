@@ -10,6 +10,11 @@
    "at": "2026-12-26",
    "count": 7,
    "why": "古典整理：作曲家掛名、又跟池裡既有錄音重複或查不到演奏者的卡；理由見 batch-progress/classical-20261225/removed-seed-rows.json"
+  },
+  "owner-20261226": {
+   "at": "2026-12-26",
+   "count": 1,
+   "why": "店主指示移除"
   }
  },
  "entries": [
@@ -6306,6 +6311,12 @@
    "artist": "Anna Þorvaldsdóttir",
    "album": "AERIAL",
    "batch": "classical-20261225"
+  },
+  {
+   "key": "daviddaniels|handeloperaticarias",
+   "artist": "David Daniels",
+   "album": "Handel: Operatic Arias",
+   "batch": "owner-20261226"
   }
  ]
 }
