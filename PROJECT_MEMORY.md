@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 4 批（小提琴與大提琴 41 張）上架
+
+接第 3 批，同一個工作階段。Perlman 與 Zukerman 雙小提琴、Grumiaux 與 Haskil、Szeryng、Rostropovich 與 Argerich、Rabin、Milstein、林昭亮、鄭京和、Midori、寧峰、金本索里、張漢娜、秦立巍、楊文信、胡乃元等。
+
+- 稀有度：史詩 2、獨特 8、稀有 15、普通 16；經典 2／3／4／5＝2／20／13／6；頂點 0。封面逐張目視。
+- 簡介兩支寫作＋主線審稿，改 4 處（見 `rulings.md`）。新增作曲家達維多夫；第 7、10 批要用的陳其鋼、羅耶先加進表。
+- 第 1 批的 28、32 補修：拿掉評論網站的滿分／參考錄音，KV 與 manifest 同步。
+- 第 4–14 批自動比對到、已核對過的 118 個 release-group 寫進 `run/ident-pick.json`；第 5 批研究與評分大致完成，第 6 批研究進行中。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b04.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 41 筆與 KV 92 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜第 3 批演出者介紹 30 位上線（ar-d-946）
 
 接第 3 批（鋼琴名曲 43 張）。還沒有介紹的演出者 30 位補上，全部是鋼琴家（含 Gavrilov 與 Richter、Gilels 父女、Perahia 與 Lupu 三筆合掛名）。
