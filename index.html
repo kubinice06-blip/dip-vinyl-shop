@@ -43,8 +43,8 @@
   <link rel="preload" href="/data/shop/pending-meta.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=1">
-<link rel="stylesheet" href="site.css?v=8">
-<link rel="stylesheet" href="dip-pixel.css?v=6">
+<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="dip-pixel.css?v=7">
 </head>
 <body class="has-nav">
 
@@ -276,7 +276,7 @@
   <div class="aintro-box">
     <button class="aintro-close" type="button" data-aintro-close aria-label="關閉">✕</button>
     <div class="aintro-label">專輯介紹</div>
-    <div class="aintro-artist" id="aintroArtist"></div>
+    <div id="aintroArtist"></div>
     <div class="aintro-album" id="aintroAlbum"></div>
     <div class="aintro-year" id="aintroYear"></div>
     <div class="aintro-desc" id="aintroDesc" tabindex="0"></div>
@@ -314,7 +314,7 @@
 <script src="dip-tune-fly.js?v=13"></script>
 <script src="dip-sky.js?v=7"></script>
 <script src="dip-sky-play.js?v=4"></script>
-<script src="dip-artist-intro.js?v=5"></script>
+<script src="dip-artist-intro.js?v=6"></script>
 <script type="module" onerror="bootFail()">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
   import { getFirestore, collection, getDocs, doc, getDoc, setDoc, deleteDoc, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
@@ -1620,7 +1620,7 @@
         <div class="cd-gallery">${cdGalleryHtml(d)}</div>
         <div class="cd-info">
           <div class="cd-rarity rarity-${d.badge || 'common'}" id="cdRarity"${d.badge ? '' : ' hidden'}>${TIER_LABEL[d.badge] || ''}${c.coll?.count > 1 ? `　×${Number(c.coll.count)}` : ''}</div>
-          <div class="cd-artist" data-artist-intro="${escapeCollectionHtml(artist)}">${escapeCollectionHtml(artist)}</div>
+          <div id="cdBy">${creditHtml(artist, album, d.composer, 'cd-artist')}</div>
           <h2 class="cd-album">${escapeCollectionHtml(album)}</h2>
           <div class="cd-meta" id="cdMeta">${cdMetaHtml(d)}</div>
           <div id="cdBuy">${!r && d.from !== 'coll' && wasOnShelf(artist, album) ? CD_GONE : cdBuyHtml(r)}</div>
@@ -1706,6 +1706,8 @@
       if (!mine()) return;
       d.year = d.year || releaseYearOf(artist, album); d.composer = d.composer || composerOf(artist, album);
       el('cdMeta').innerHTML = cdMetaHtml(d);
+      const by = creditHtml(artist, album, d.composer, 'cd-artist');
+      if (by !== d.by) el('cdBy').innerHTML = d.by = by;
       paintSimilar(d);
       settleAt();
     }
@@ -1735,7 +1737,7 @@
   }
   function cdMetaHtml(d) {
     const g = (d.shop?.genres || []).map(DipShop.genreZh).join('、');
-    return [d.year, g].filter(Boolean).map(escapeCollectionHtml).join('・') + (d.composer ? `<br>作曲：${composerHtml(d.composer)}` : '');
+    return [d.year, g].filter(Boolean).map(escapeCollectionHtml).join('・');
   }
   // 價格與怎麼買。只在書店架上的只寫「到現場買」——要不要加預訂或詢問的按鈕由店主決定，這裡不自己加
   // 手機上這顆固定在畫面最下面，所以把價格也寫進去
@@ -2781,12 +2783,21 @@
   const COMPOSER_MAP = new Map();
   const composerOf = (artist, album) => COMPOSER_MAP.get(yearKeyOf(artist, album)) || '';
   // 作曲家對照表：短名 → [全名, 中文譯名, 時期, 別名…]。卡池第 8 欄放短名，多位用「 / 」隔開。
-  // 藝人名點開是演奏家的介紹、這裡點開是作曲家的介紹（同一個小視窗，dip-artist-intro.js 看到 data-artist-intro 就會接手）
   let COMPOSERS = {};
-  const composerHtml = c => c.split(' / ').map(n => {
-    const [full = n, zh = ''] = COMPOSERS[n] || [];
-    return `<span data-artist-intro="${escapeCollectionHtml(full)}">${escapeCollectionHtml(zh && !n.includes(zh) ? `${zh} ${n}` : n)}</span>`;
+  // 四位以上只寫中文名，不然手機上要折五六行；點開的小視窗裡有原文全名
+  const composerHtml = c => c.split(' / ').map((n, i, all) => {
+    const [full = n, zh = ''] = COMPOSERS[n] || [], both = s => escapeCollectionHtml(zh && !s.includes(zh) ? `${zh} ${s}` : s);
+    return `<span data-artist-intro="${escapeCollectionHtml(full)}" data-intro-role="作曲家" data-intro-name="${both(full)}">${all.length > 3 && zh ? escapeCollectionHtml(zh) : both(n)}</span>`;
   }).join('、');
+  // 古典卡有兩個主角，各有一篇介紹：演出的人、作曲的人。兩行排在一起、各自標明，點開的小視窗也寫是誰的介紹（dip-artist-intro.js 看 data-intro-role）。
+  // 作曲家自己掛名的（Steve Reich、Philip Glass）只有一行，標「作曲」；其他類型照舊只有藝人名、不加字。
+  function creditHtml(artist, album, composer, cls) {
+    const who = escapeCollectionHtml(artist || '');
+    const self = !composer && poolGenresOf(artist, album)[0] === 'classical' && Object.values(COMPOSERS).some(([full, , , ...alias]) => full === artist || alias.includes(artist));
+    if (!composer && !self) return `<div class="${cls}" data-artist-intro="${who}">${who}</div>`;
+    return `<div class="${cls} by">${self ? '作曲' : '演出'}：<span data-artist-intro="${who}" data-intro-role="${self ? '作曲家' : '演出者'}">${who}</span></div>`
+      + (composer ? `<div class="${cls} by">作曲：${composerHtml(composer)}</div>` : '');
+  }
   // 搜尋比對用的字：短名、全名、中文、別名都算
   const composerNames = c => c.split(' / ').flatMap(n => { const [full, zh, , ...alias] = COMPOSERS[n] || []; return [n, full, zh, ...alias]; }).filter(Boolean);
   // 年份、作曲家、曲風都在卡池檔裡，載卡池時一起記下來（loadCardPool）。
@@ -3758,7 +3769,7 @@ ${seenList}
       <div class="quiz-result">
         <div class="quiz-result-label">為你推薦</div>
         ${coverHtml}
-        <div class="quiz-result-artist" data-artist-intro="${escapeCollectionHtml(result.artist || '')}">${escapeCollectionHtml(result.artist || '')}</div>
+        ${creditHtml(result.artist, result.album, composerOf(qzDataArtist, qzDataAlbum), 'quiz-result-artist')}
         <div class="quiz-result-album" role="heading" aria-level="1" tabindex="-1" data-title aria-label="${escapeCollectionHtml(`抽到 ${result.artist || ''}《${result.album || ''}》`)}">${escapeCollectionHtml(result.album || '')}</div>
         <div class="quiz-result-year">${releaseYearOf(qzDataArtist, qzDataAlbum) || ''}</div>
         ${shopLineHtml(result._card?.artist || result.artist, result._card?.album || result.album)}
@@ -3827,9 +3838,7 @@ ${seenList}
   async function openAlbumIntro(artist, album) {
     const ov = document.getElementById('albumIntroOverlay');
     if (!ov || !artist || !album) return;
-    const _aiEl = document.getElementById('aintroArtist');
-    _aiEl.textContent = artist;
-    _aiEl.setAttribute('data-artist-intro', artist);   // 藝人介紹：dip-artist-intro.js 會把名字換成按鈕
+    document.getElementById('aintroArtist').innerHTML = creditHtml(artist, album, composerOf(artist, album), 'aintro-artist');   // 名字由 dip-artist-intro.js 換成按鈕
     document.getElementById('aintroAlbum').textContent = album;
     document.getElementById('aintroYear').textContent = releaseYearOf(artist, album) || '';
     const descEl = document.getElementById('aintroDesc');
@@ -5796,7 +5805,7 @@ ${seenList}
         ${gpTopBack}
         <div class="quiz-result-label">${quiz ? '為你推薦' : '為你挖出的那張'}</div>
         ${coverHtml}
-        <div class="quiz-result-artist" data-artist-intro="${escapeCollectionHtml(result.artist || '')}">${escapeCollectionHtml(result.artist || '')}</div>
+        ${creditHtml(result.artist, result.album, composerOf(gpDataArtist, gpDataAlbum), 'quiz-result-artist')}
         <div class="quiz-result-album" role="heading" aria-level="1" tabindex="-1" data-title aria-label="${escapeCollectionHtml(`抽到 ${result.artist || ''}《${result.album || ''}》`)}">${escapeCollectionHtml(result.album || '')}</div>
         <div class="quiz-result-year">${releaseYearOf(gpDataArtist, gpDataAlbum) || ''}</div>
         ${shopLineHtml(result._card?.artist || result.artist, result._card?.album || result.album)}
