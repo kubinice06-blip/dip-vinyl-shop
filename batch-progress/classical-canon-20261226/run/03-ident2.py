@@ -21,10 +21,11 @@ for c in C:
     k=str(c['cid']); 
     if R.get(k,{}).get('rg') or k in I2: continue
     v=V[k]; last=[norm(re.sub(r'[\u3000-\uffff]','',p)).split()[-1] for p in (c['people'] or [c['artist']]) if norm(re.sub(r'[\u3000-\uffff]','',p))][:2]
-    if not last: last=[norm(v['aa']).split()[-1]]
+    if not last: last=norm(v['aa']).split()[-1:]
     W=[w for w in dict.fromkeys(norm(re.sub(r'\(.*?\)|\[.*?\]','',v['an'])+' '+c['album']).split()) if w not in STOP and len(w)>2 and w not in last][:7]
     cand={}
-    for q in ([f"release:({' '.join(W)}) AND (artist:{l} OR creditname:{l})" for l in last]):
+    cjk=re.findall(r'[\u3040-\u9fff]{2,}',c['artist']+' '+c['album']+' '+v['an'])
+    for q in ([f"release:({' '.join(W)}) AND (artist:{l} OR creditname:{l})" for l in last] if last and W else [f'release:"{x}" OR artist:"{x}"' for x in dict.fromkeys(cjk[:3])]):
         for x in (mb('release/?'+urllib.parse.urlencode(dict(query=q,fmt='json',limit=25))).get('releases') or []):
             g=x['release-group']; T=set(norm(x['title']+' '+' '.join(a['name'] for a in x.get('artist-credit',[]))).split()); ov=sum(1 for w in W if w in T)/max(1,len(W)); s=ov*6+(4 if x.get('track-count')==c['tracks'] else 1.5 if abs((x.get('track-count') or 0)-c['tracks'])<=1 else 0)+(1 if c.get('py') and str(c['py']) in (x.get('date') or '') else 0)
             o=cand.get(g['id']); r=dict(s=round(s,1),rg=g['id'],rel=x['id'],t=x['title'],a=' '.join(a['name'] for a in x.get('artist-credit',[])),d=x.get('date'),n=x.get('track-count'),lab=((x.get('label-info') or [{}])[0].get('label') or {}).get('name'))

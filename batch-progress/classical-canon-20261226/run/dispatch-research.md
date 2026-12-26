@@ -7,7 +7,7 @@
 2. 缺的再查，順序：
    - `cd /home/user/dip-vinyl-shop/batch-progress/classical-canon-20261226/run && python3 src.py q "演出者姓 曲名關鍵字"`（同時搜十四個樂評站，印標題與網址），再 `python3 src.py read <網址>` 讀全文。不吃搜尋額度，換關鍵字多試幾次。
    - 維基百科（錄音、曲子、演出者的條目）用 WebFetch 或 curl（UA `dip-vinyl-shop/1.0 (+https://dipvinyl.tw)`）；中文、日文唱片查中文、日文來源。
-   - 都沒有才用 WebSearch（mode standard），**一組最多 4 次**，留給中文盤或完全查不到的。
+   - 都沒有才用 WebSearch（mode standard），**一組最多 1 次**（整條線共用額度），留給完全查不到的那一張。
    - 打不開、不要試：prestomusic、allmusic、gramophone、hyperion、naxos.com、nytimes、classicalsource、Discogs、stereophile、britannica。
 3. 要查到的東西（這張錄音為主，曲子背景與演奏者生平各最多一條）：
    - 誰演、哪個樂團、哪年哪裡錄的、首次發行年；為什麼錄、什麼場合、在演奏者生涯哪個階段。
