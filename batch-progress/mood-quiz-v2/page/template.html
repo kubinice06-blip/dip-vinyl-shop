@@ -53,6 +53,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 .go2{display:grid;gap:10px;margin-top:18px}
 .go2 button{min-height:52px;font:400 18px/1 var(--px);border:2px solid var(--line)}
 .go2 button:first-child{background:#fff3c8;color:var(--dark);border-color:#fff3c8}
+.two{display:flex;gap:28px}
 .flag{display:block;min-height:44px;margin-top:4px;font:400 16px/1.4 var(--px);color:var(--hot)}
 
 /* 分頁 */
@@ -125,7 +126,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
         <h2 id="mean"></h2>
         <div id="say" aria-live="polite"></div>
         <div class="go2"><button type="button" id="again">再算一次</button><button type="button" id="same">同樣的答案，換一張</button></div>
-        <button type="button" class="flag" id="flag">改這一份</button>
+        <div class="two"><button type="button" class="flag" id="bad" aria-pressed="false">這份不行</button><button type="button" class="flag" id="flag">改這一份</button></div>
       </div>
     </div>
   </div>
@@ -138,7 +139,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 </main>
 <main class="edit" id="editr" hidden>
   <h2>改內文</h2>
-  <p>第一組，192 份。照三題的答案分，打開就看得到那種答案的三份，各配一張專輯。不合的直接改，整份不要就按「這份不要」。</p>
+  <p>第一組，192 份。你改過的三份照你的字留著，另外 189 份我照你的改法重寫了。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
   <div id="ls"></div>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
@@ -191,12 +192,14 @@ function give() {
   R = { k, ...L[(n + i) % 3] }; turn[k] = (n + i + 1) % 3; store.set('mt-turn1', turn); $('step').textContent = ''; busy = false;
   $('big').innerHTML = face(R); $('by').textContent = `${R.a}《${R.b}》`; text(); show('res'); $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); scrollTo({ top: 0 });
 }
-const text = () => { $('mean').textContent = R.say; $('mean').style.setProperty('--n', Math.max(...R.say.split(/(?<=[，。？])/).map(x => x.length))); $('say').innerHTML = [R.now, R.al, R.next].map(t => `<p>${esc(t)}</p>`).join(''); };
+const text = () => { bad(); $('mean').textContent = R.say; $('mean').style.setProperty('--n', Math.max(...R.say.split(/(?<=[，。？])/).map(x => x.length))); $('say').innerHTML = [R.now, R.al, R.next].map(t => `<p>${esc(t)}</p>`).join(''); };
 $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; busy = true; b.classList.add('on'); A.push(+b.dataset.o); if (A.length === 2) new Image().src = `c/${A.join('')}.jpg`; back($('one').firstElementChild, lit()); setTimeout(() => A.length === 3 ? give() : ask(), 420); });
 $('back').onclick = () => { if (busy || !A.length) return; A.pop(); ask(); };
 $('again').onclick = start; $('same').onclick = give;
 
 $('fixq').onclick = () => fix('q-' + Q3[A.length].id); $('flag').onclick = () => fix(`n-${R.k}-${R.i}`);
+const bad = () => { const no = !!live(`n-${R.k}-${R.i}`)?.no; $('bad').textContent = no ? '記下來了' : '這份不行'; $('bad').setAttribute('aria-pressed', String(no)); };
+$('bad').onclick = () => { const id = `n-${R.k}-${R.i}`, e = live(id); set(id, [...(e?.now || T[id].base)], !e?.no); bad(); };      // 按一下就好，不用打字
 const redraw = () => {      // 改完回來玩，畫面上的字跟著換，進度不動
   if (stale) apply(); if (R) { R = { k: R.k, ...D.read[R.k].find(x => x.i === R.i) }; text(); } else { $('q').textContent = Q3[A.length].q; for (const b of $('opts').children) b.textContent = Q3[A.length].o[b.dataset.o]; }
 };
