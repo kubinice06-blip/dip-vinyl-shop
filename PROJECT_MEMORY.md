@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 2 批（巴洛克與古樂 41 張）上架
+
+接第 1 批，同一個工作階段。帕海貝爾〈卡農〉成名版（Paillard 1968）、阿雷格里《求主垂憐》、普賽爾、韋瓦第、泰勒曼、韓德爾、巴哈各種編制、佩爾戈萊西《聖母悼歌》、塔替尼〈魔鬼的顫音〉、波凱里尼小步舞曲、海頓《臨終七言》、莫札特《狄托的仁慈》等。
+
+- 稀有度：獨特 13、稀有 15、普通 13；經典 3／4／5＝9／28／4；頂點 0。封面逐張目視；換碟 2 張（52、70）、改名 1 張（81），理由見 `rulings.md`。
+- 簡介兩支寫作＋主線審稿，改 2 處（〈皇家煙火〉編制說法不寫死、「首選」改成不寫死年份）。
+- 同時先定好第 3–9 批的盤名、身分、封面；換掉的碟與改名都記在 `rulings.md`。教訓：自動身分對照會對到同曲目的別的樂團，標 auto 的也要逐筆核對演出者。
+- 新工具：`run/names.py`（卡片盤名對 Apple 盤名）、`run/alb.py`（Apple 逐軌與版權）、`run/swap.py`（換碟改名，順手清舊封面快取）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b02.json`、`seed_cards.json`、`data/composers.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 41 筆與 KV 82 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 1 批（管弦樂名曲 44 張）上架，獨奏會卡補作曲家欄 78 張
 
 店主：「全補上 用補充卡池skill」＋「線上目前好像還沒把演奏者 作曲家 分開介紹」。548 張分 14 批，在同一個工作階段接著跑。
