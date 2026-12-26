@@ -14,6 +14,7 @@ let next = files.length ? +files.at(-1).match(/\d+/)[0] + 1 : 0;
 const waves = fs.readdirSync(D).map(f => f.match(/^sp-applied-(w\d+)\.json$/)?.[1]).filter(Boolean).sort();
 const items = [];
 for (const w of waves) {
+  if (!fs.existsSync(D + `sp-plan-${w}.json`)) continue; // 12-26：w74 是手動單筆，沒有計畫檔
   const plan = JSON.parse(fs.readFileSync(D + `sp-plan-${w}.json`, 'utf8'));
   const applied = new Set(JSON.parse(fs.readFileSync(D + `sp-applied-${w}.json`, 'utf8')).map(x => x.key || x));
   for (const p of plan) {

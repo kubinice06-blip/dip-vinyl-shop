@@ -1605,3 +1605,27 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 刪掉的 7 張由正式站重建：Jill Scott、Ana Moura 找到台灣市場的現行版；Lunatic 只有封面；竹内まりや《Beginning》、Godspeed You! Black Emperor 三張查無，回空值，把原本的封面放回去、不放死連結（`kv-fix-20261225-deadcovers.json`，圖看過）。
   - 還原用：`sp-fix-dead-before-20261225.json`（`oldValues` 是跑之前的 167 筆現值）。
 - **「張璐」沒有改名，前面寫的「疑似張露誤字」是錯的。** 2026-11-17 sd-fix-1 已查清（`batch-progress/desc-severe-20261117/rulings.md`）：Discogs 33707097，台灣環球唱片 1977 年 LP（ULP-5125），封面印「張璐」；她是台灣歌手，跟上海時代曲的張露是兩個人，掛錯的是串流平台。店主回「對」是照著我寫錯的提問回的，所以沒有照改，已在回報中說明。Spotify 連結是同一批錄音，留著。
+
+
+## 12-26，店主：「繼續把Spotify連結補齊」
+
+- **結果**：w75 31 張、w76 9 張、w77 1 張，共 41 張。
+- **新方法（不花額度）**：藝人頁每區最多列 8 張，經典盤常沒列到，但「熱門歌所屬的專輯」會露出來。`sp-toptracks.mjs` 補抓 920 位藝人，`sp-crawl` 照舊比對。
+  直接命中不多，因為這條路找到的多半台灣不能播；同時查出十幾張只因 Spotify 署名寫法不同被擋的（The Staples、好客樂隊、N.EX.T、上田力等），看曲目與版權後收。
+- **為什麼還有這麼多接不上**（`gap-why.mjs`、`gap-class.mjs`，寫入後的分類）：台灣沒授權 103、舊編號失效又找不到現行版 389、審過不是同一張 494、
+  藝人頁清單完整卻沒有這張 812（多半沒上架）、清單被截斷還有機會 1,453、不知道藝人 ID 732。
+  - 台灣沒授權的例子：B-52's 首張、Stray Cats《Built for Speed》、高橋幸宏《Saravah!》、岡林信康《見るまえに跳べ》。不接，點了不能播。
+- **主線審稿**（sp-173～178，標 `rules: main-1226`，沒有另派反方代理）
+  - 收：Berman《旅行歲月》（DG 1977 全集）、Klemperer《漂泊的荷蘭人》、Holliger Zelenka（ECM 1999）、Szell《斯拉夫舞曲》、Désormière《佩利亞與梅麗桑》（1941 全劇）、
+    Miles Davis Vol. 2（前六首就是 BLP 5022）、Philippe Petit（單軌 43.5 分鐘，兩段併一軌）等。
+  - 退：Fischer-Dieskau《冬之旅》（Moore 伴奏，卡片是 Brendel 版）、Giulini《唐喬望尼》（1961 EMI，卡片是 1970 羅馬現場）、浜瀬元彦《Reminiscence》（2018 重錄）、Larrocha《Iberia》（EMI 早期錄音，卡片是 Decca）等。
+  - Taj Mahal Travellers《August 1974》11-05 因「雙張合輯」撤過；依 12-25 定的「整張完整收錄就收」改收。
+- `sp-classical-retro.mjs` 遇到沒有計畫檔的手動波次會當掉，已修。
+
+- **w78（04:06 UTC 起，額度恢復後）**：新排序搜 280 張、命中 103 張（450 次呼叫）；另外 `sp-nearmiss` 用新專輯頁多找出二十幾張只差署名或譯名的（Gerard《虚実の城》、Pageant《夢の報酬》、
+  渡辺貞夫、寺下誠、Звуки Му、정태춘、Slot Machine、Ijahman、Elmo Hope 等）。寫入 104 張，讀回 104／104。
+  - 年份差 3 年以上的 15 張逐張比過曲目、版權與卡片簡介，都是同一張的再版。
+  - 退：Abbado《塞維亞理髮師》（維也納現場，卡片是倫敦交響 DG 1971）、Cziffra《匈牙利狂想曲》（10 首選集）、Synopsis 與 French Toast（同名別團）、Nadja《Bliss Torn from Emptiness》（2008 重錄版，卡片是 2005）、
+    Rubinstein 夜曲（只有 11 首）、Boulez／Klemperer 的別人指揮版、Golden Gate Quartet（1955–60 另一批錄音）等。
+  - 收：Edip Akbayram 1974（兩人合輯收齊原盤十首）、Mike Westbrook《Live》（同場現場加曲版）。
+  - w78 後分類：台灣不能播 98、舊編號失效 389、審退 491、清單完整卻沒有 808、清單被截斷 1,403、沒有藝人 ID 689（含已搜過的）。

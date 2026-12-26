@@ -69,6 +69,15 @@
 - 檔案：`batch-progress/mood-quiz-v2/`（`data.mjs`、`engine.mjs`、`pieces.txt`、`read.txt`、`page/template.html`）、`MOOD_QUIZ_PLAN.md`。線上的測驗沒有動。
 - 驗證：試玩頁按鈕全部過；連玩 12 局沒有唸到玩家選的答案、沒有錯誤；七種螢幕大小選項都看得到。換題目以後沒有再做盲測。
 
+### 2026-12-26｜dip-vinyl-shop＋KV｜Spotify 連結再補 145 張，並查清剩下的為什麼接不上
+
+- 店主：「繼續把Spotify連結補齊」。w75～w78 寫入 KV 145 張。
+- 新增不花額度的來源：藝人頁「熱門歌所屬專輯」（`sp-toptracks.mjs`）；`inventory-refresh.mjs` 依現行卡池重盤（古典改名後舊鍵失效）；`gap-why.mjs`／`gap-class.mjs` 說明缺口原因。
+- 剩 3,890 張：台灣沒授權 98、舊編號失效 389、審過不是同一張 491、藝人清單完整但沒有這張 808，其餘約 2,100 張靠每天的 API 額度慢慢搜。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（HANDOFF、rulings、上述腳本、`sp-search.mjs` 排序、`sp-page.mjs`、`sp-crawl.mjs`）。
+- 驗證：KV 讀回 145／145 一致；`node --check` 通過。
+
+
 ### 2026-12-26｜dip-vinyl-shop｜星圖畫面那句介紹改回像素字，點進專輯後才用思源黑體
 
 - 店主（附 iPhone 截圖）：「星圖時可以用像素字 進去後才換成清楚字體」。同日稍早「全站內文換成思源黑體」那筆，把頻率光譜與星圖下方那句介紹也換了，這裡改回來。

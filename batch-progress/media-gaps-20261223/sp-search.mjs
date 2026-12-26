@@ -56,7 +56,12 @@ const cjk = s => /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(s);
 // 已下架 ID 的卡（上面 deadKnown）：專輯確定在 Spotify 上過，文字搜尋命中率高，排第二
 // 12-24：sp-search-priority.json（kvKey 陣列）列的卡排最前（店主點名的卡，例：伍佰《順流逆流》），沒有這個檔就照舊
 const PRIO = new Set(fs.existsSync(D + 'sp-search-priority.json') ? JSON.parse(fs.readFileSync(D + 'sp-search-priority.json', 'utf8')) : []);
-todo.sort((a, b) => PRIO.has(b.card.kvKey) - PRIO.has(a.card.kvKey) || (b.kvState === 'nourl') - (a.kvState === 'nourl') || deadKnown.has(b.card.kvKey) - deadKnown.has(a.card.kvKey) || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
+// 12-26：依 889 張的搜尋紀錄，Apple／Deezer 嚴格辨識過的（cls auto）命中 57%、其他 1～4%，排第二
+// 12-26：再依 gap-class.mjs 的分類（歷來命中：藝人清單被截斷 27%、清單完整 11%）；審過退掉、台灣不能播、舊編號失效的排最後
+const CLS = fs.existsSync(D + 'gap-class.json') ? JSON.parse(fs.readFileSync(D + 'gap-class.json', 'utf8')) : {};
+const rankOf = t => ({ truncated: 0, noArtist: 1, fullList: 2, rejected: 3, notTW: 4, dead: 5 })[CLS[t.card.kvKey]] ?? 2;
+const strict = t => idf.get(t.card.kvKey)?.cls === 'auto';
+todo.sort((a, b) => PRIO.has(b.card.kvKey) - PRIO.has(a.card.kvKey) || strict(b) - strict(a) || rankOf(a) - rankOf(b) || (b.kvState === 'nourl') - (a.kvState === 'nourl') || deadKnown.has(b.card.kvKey) - deadKnown.has(a.card.kvKey) || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
 console.log(`free-source finds not applied → back to search ${unresolvedN}`);
 console.log(`todo ${todo.length} (KV 有記錄沒連結 ${todo.filter(t => t.kvState === 'nourl').length}, 已下架 ID ${todo.filter(t => deadKnown.has(t.card.kvKey)).length}, with upc ${todo.filter(t => t.upc).length}), budget ${BUDGET}`);
 

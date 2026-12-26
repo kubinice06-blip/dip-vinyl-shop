@@ -50,6 +50,9 @@ for (const [a, v] of Object.entries(locA)) for (const x of v?.ids || []) {
   if (x.how === 'component') { if (!compIds.has(a)) compIds.set(a, new Set()); compIds.get(a).add(x.id); }
   else { if (!webNames.has(a)) webNames.set(a, new Set()); webNames.get(a).add(normalize(x.name)); }
 }
+// 12-26：試聽重選那批從已接連結的專輯頁收到的藝人 ID（sp-artists-linked.json）；命中仍要過藝人名＋盤名＋年份
+const lnA = fs.existsSync(D + 'sp-artists-linked.json') ? JSON.parse(fs.readFileSync(D + 'sp-artists-linked.json', 'utf8')) : {};
+for (const [a, l] of Object.entries(lnA)) for (const id of l) add(a, id);
 for (const f of ['sp-wd.jsonl', 'sp-search.jsonl']) for (const r of readJsonl(f)) if (r.found) {
   const p = fs.existsSync(`${D}sp-pages/${r.id}.json`) ? JSON.parse(fs.readFileSync(`${D}sp-pages/${r.id}.json`, 'utf8')) : null;
   const vars = nameVariants(r.artist, aliases);
