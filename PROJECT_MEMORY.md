@@ -1,5 +1,17 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop＋KV＋Firestore｜蕭泰然等台灣音樂家：新增 11 張、改名 1 張、補試聽 3 張、介紹 13 位
+
+- 店主：「增加蕭泰然等等左獨音樂家的曲目 給我看規劃名單」→「可破例」（《1947 序曲》那張只有 Spotify、沒有 Apple Music）。
+- **新增**：蕭泰然 4 張（含《1947 序曲》）、金希文 2 張、石青如 2 張、五位台灣作曲家三重奏《雋永 福爾摩沙》、鄭智仁詞曲《天頂的星》、高一生《鄒之春神》。
+- **改名**：《Piano Concerto in C minor》→《樂典05：蕭泰然》（簡文彬），年份 1992 → 2011；樂典 03／06／08 補上 Apple 試聽，樂典08 補作曲家。
+- 兩張沒有 Apple Music 的，試聽走 YouTube Music（做法在 `batch-progress/taiwan-classical-20261226/yt-add.mjs`）。
+- `data/composers.txt` 加 9 位；非古典卡也可以填作曲家欄（鄭智仁、高一生），卡片上會出現可以點的「作曲」。
+- YouTube 索引來源檔有 3 張還是舊名、一重建就會掉，已改成新名。**以後改卡名，`batch-progress/media-gaps-20261223/` 的 `yt-resolve.jsonl`、`yt-verdicts.json` 也要改。**
+- 待店主：古典擴充六批（約 240 張）還沒開工。
+- **主要檔案**：`seed_cards.json`、`data/composers.*`、`data/apple-audio-*.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`data/artist-intros/`、`data/mood/`、`genre-tree.json`、`card-subgenres.json`、`onboarding-manifest-taiwan-classical-20261226.json`、`batch-progress/taiwan-classical-20261226/`。
+- **驗證**：published gate 12 張 0 error；card_catalog 12 筆、KV 35 筆寫入後讀回一致；介紹檢查 0 處；情緒座標錨點 104／104 同格；手機版搜尋「蕭泰然」「高一生」「金希文」、點作曲家介紹都正常。
+
 ### 2026-12-26｜dip-vinyl-shop｜心情選歌第五版：第五題換掉、抽牌拿掉（還沒接進網站）
 
 - 店主看了試玩頁：**「這什麼爛題目？ 然後不要讓人抽三張 直接給他一張 選完測驗還要抽牌很多此一舉」**

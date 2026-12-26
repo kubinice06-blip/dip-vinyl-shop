@@ -1,5 +1,5 @@
 {
- "產出日期": "2026-12-25",
+ "產出日期": "2026-12-26",
  "minNode": 20,
  "genres": [
   {
@@ -1402,12 +1402,12 @@
   {
    "id": "classical",
    "zh": "古典",
-   "count": 1431,
+   "count": 1440,
    "children": [
     {
      "id": "contemporary",
      "zh": "當代與極簡",
-     "count": 514,
+     "count": 524,
      "children": [
       {
        "id": "avant",
@@ -1484,12 +1484,12 @@
   {
    "id": "folk",
    "zh": "民謠",
-   "count": 1300,
+   "count": 1302,
    "children": [
     {
      "id": "songwriter",
      "zh": "創作歌手",
-     "count": 595,
+     "count": 596,
      "children": [
       {
        "id": "indie",
@@ -1711,7 +1711,7 @@
     {
      "id": "tw-folk",
      "zh": "東亞民謠",
-     "count": 87,
+     "count": 88,
      "children": []
     }
    ]
