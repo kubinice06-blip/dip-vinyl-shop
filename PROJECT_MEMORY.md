@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop＋KV｜Spotify 連結再補 41 張，並查清剩下的為什麼接不上
+
+- 店主：「繼續把Spotify連結補齊」。w75～w77 寫入 KV 41 張。
+- 新增不花額度的來源：藝人頁「熱門歌所屬專輯」（`sp-toptracks.mjs`）；`inventory-refresh.mjs` 依現行卡池重盤（古典改名後舊鍵失效）；`gap-why.mjs`／`gap-class.mjs` 說明缺口原因。
+- 剩約 3,994 張：台灣沒授權 103、舊編號失效 389、審過不是同一張 494、藝人清單完整但沒有這張 812，其餘約 2,185 張靠每天的 API 額度慢慢搜。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（HANDOFF、rulings、上述腳本、`sp-search.mjs` 排序、`sp-page.mjs`、`sp-crawl.mjs`）。
+- 驗證：KV 讀回 41／41 一致；`node --check` 通過。
+
 ### 2026-12-26｜dip-vinyl-shop｜星圖畫面那句介紹改回像素字，點進專輯後才用思源黑體
 
 - 店主（附 iPhone 截圖）：「星圖時可以用像素字 進去後才換成清楚字體」。同日稍早「全站內文換成思源黑體」那筆，把頻率光譜與星圖下方那句介紹也換了，這裡改回來。

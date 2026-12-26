@@ -1605,3 +1605,19 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 刪掉的 7 張由正式站重建：Jill Scott、Ana Moura 找到台灣市場的現行版；Lunatic 只有封面；竹内まりや《Beginning》、Godspeed You! Black Emperor 三張查無，回空值，把原本的封面放回去、不放死連結（`kv-fix-20261225-deadcovers.json`，圖看過）。
   - 還原用：`sp-fix-dead-before-20261225.json`（`oldValues` 是跑之前的 167 筆現值）。
 - **「張璐」沒有改名，前面寫的「疑似張露誤字」是錯的。** 2026-11-17 sd-fix-1 已查清（`batch-progress/desc-severe-20261117/rulings.md`）：Discogs 33707097，台灣環球唱片 1977 年 LP（ULP-5125），封面印「張璐」；她是台灣歌手，跟上海時代曲的張露是兩個人，掛錯的是串流平台。店主回「對」是照著我寫錯的提問回的，所以沒有照改，已在回報中說明。Spotify 連結是同一批錄音，留著。
+
+
+## 12-26，店主：「繼續把Spotify連結補齊」
+
+- **結果**：w75 31 張、w76 9 張、w77 1 張，共 41 張。
+- **新方法（不花額度）**：藝人頁每區最多列 8 張，經典盤常沒列到，但「熱門歌所屬的專輯」會露出來。`sp-toptracks.mjs` 補抓 920 位藝人，`sp-crawl` 照舊比對。
+  直接命中不多，因為這條路找到的多半台灣不能播；同時查出十幾張只因 Spotify 署名寫法不同被擋的（The Staples、好客樂隊、N.EX.T、上田力等），看曲目與版權後收。
+- **為什麼還有這麼多接不上**（`gap-why.mjs`、`gap-class.mjs`，寫入後的分類）：台灣沒授權 103、舊編號失效又找不到現行版 389、審過不是同一張 494、
+  藝人頁清單完整卻沒有這張 812（多半沒上架）、清單被截斷還有機會 1,453、不知道藝人 ID 732。
+  - 台灣沒授權的例子：B-52's 首張、Stray Cats《Built for Speed》、高橋幸宏《Saravah!》、岡林信康《見るまえに跳べ》。不接，點了不能播。
+- **主線審稿**（sp-173～178，標 `rules: main-1226`，沒有另派反方代理）
+  - 收：Berman《旅行歲月》（DG 1977 全集）、Klemperer《漂泊的荷蘭人》、Holliger Zelenka（ECM 1999）、Szell《斯拉夫舞曲》、Désormière《佩利亞與梅麗桑》（1941 全劇）、
+    Miles Davis Vol. 2（前六首就是 BLP 5022）、Philippe Petit（單軌 43.5 分鐘，兩段併一軌）等。
+  - 退：Fischer-Dieskau《冬之旅》（Moore 伴奏，卡片是 Brendel 版）、Giulini《唐喬望尼》（1961 EMI，卡片是 1970 羅馬現場）、浜瀬元彦《Reminiscence》（2018 重錄）、Larrocha《Iberia》（EMI 早期錄音，卡片是 Decca）等。
+  - Taj Mahal Travellers《August 1974》11-05 因「雙張合輯」撤過；依 12-25 定的「整張完整收錄就收」改收。
+- `sp-classical-retro.mjs` 遇到沒有計畫檔的手動波次會當掉，已修。

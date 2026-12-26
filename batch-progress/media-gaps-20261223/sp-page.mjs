@@ -37,9 +37,12 @@ export async function spAlbum(id, { needTracks = false, needPlayable = false, ne
 }
 
 // 藝人公開頁 initialState：專輯／合輯／單曲各最多 8 張＋熱門 5 張（不完整，但經典專輯多半在熱門裡）。快取 sp-pages/artist-{id}.json
-export async function spArtist(id) {
+// 12-26：另收「熱門歌所屬的專輯」（sec: 'topTracks'）——藝人頁各區最多列 8 張，經典盤常只出現在熱門歌裡。
+//        舊快取沒有這區；needTop 時重抓一次（舊清單保留、併入新的）。
+export async function spArtist(id, { needTop = false } = {}) {
   const f = `${CDIR}artist-${id}.json`;
-  if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
+  let old = null;
+  if (fs.existsSync(f)) { old = JSON.parse(fs.readFileSync(f, 'utf8')); if (!needTop || old.gone || old.top) return old; }
   for (let i = 0; i < 4; i++) {
     const now = Date.now(); const at = Math.max(now, next); next = at + 800; if (at > now) await sleep(at - now);
     try {
@@ -56,7 +59,9 @@ export async function spArtist(id) {
       for (const sec of ['popularReleasesAlbums', 'albums', 'compilations', 'singles']) for (const x of disc[sec]?.items || []) {
         for (const a of (x.releases?.items || [x])) if (a?.uri) items.push({ id: a.uri.split(':').pop(), name: a.name, year: a.date?.year || 0, type: a.type, sec });
       }
-      const res = { id, name: v?.profile?.name || '', items };
+      for (const x of disc.topTracks?.items || []) { const a = x?.track?.albumOfTrack; if (a?.uri) items.push({ id: a.uri.split(':').pop(), name: a.name, year: 0, type: '', sec: 'topTracks' }); }
+      const have = new Set(items.map(x => x.id)); for (const x of old?.items || []) if (!have.has(x.id)) items.push(x);
+      const res = { id, name: v?.profile?.name || '', items, top: true };
       fs.writeFileSync(f, JSON.stringify(res));
       return res;
     } catch (e) { await sleep(3000 * (i + 1)); }
