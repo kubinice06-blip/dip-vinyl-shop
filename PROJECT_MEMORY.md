@@ -1,5 +1,16 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-26｜dip-vinyl-shop｜第 5 批演出者介紹 25 位上線（ar-d-948）
+
+接第 5 批（歌劇 41 張）。還沒有介紹的演出者 25 位補上（含十一筆合掛名）。
+
+- 主線逐位對研究稿審，改 1 處（《三聯劇》裡的一齣改用全店統一譯名《強尼．史基基》）。
+- 順手更正舊的 Renata Tebaldi 單人篇（`ar-d-112`）：Toscanini 稱她「天使之聲」是誤傳（義大利百科 Treccani），照查到的寫。
+- 作曲家介紹：缺的 313 位切成 8 批（`ar-d-958`～`965`），名冊、切批、萃取先做好；新腳本 `run/09-composer-roster.py`。內文等店主看過試寫稿再寫。
+- 第 14 批演出者的補洞派工檔也備好了（`ar-d-957`，11 位），還沒寫。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-948-out-*.json`、`desc-tools/batches/artist/progress.json`、`data/artist-intros/*`、`batch-progress/artist-intro/roster-composers-ar-d-958～965.json`。
+- 驗證：`qa-artist.mjs out ar-d-948` 0 處；`build-artist-intros.mjs` 11,118 位、64 個分片。
+
 ### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 5 批（歌劇 41 張）上架
 
 接第 4 批，同一個工作階段。Kleiber《魔彈射手》《蝙蝠》、Chailly 與 Bartoli《灰姑娘》、Sutherland 與 Pavarotti《聯隊之花》、Kempe 與 Keilberth 兩張《羅恩格林》、Sawallisch《唐懷瑟》、Abbado《馬克白》《西蒙．波卡涅拉》、Dessay《拉克美》、Solti《糖果屋》、Böhm《沒有影子的女人》、Cerquetti《喬宮達》、Lenya《三便士歌劇》等。
