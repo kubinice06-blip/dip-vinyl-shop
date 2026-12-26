@@ -64,6 +64,7 @@
     if (L.script) c.script = true;
     if (L.trick) c.trick = L.trick;                       // v9 換花樣：那一手騙的是哪一種（結果句）
     if ('apex' in L) c.apex = L.apex;
+    if (L.cat > 0) c.cat = L.cat;                         // v17：店貓擋掉的（算式那一行才對得起來）
     if (L.fx) { c.fx = 1; if (L.fxKey) c.fxKey = 1; }      // v15：那一手播的是剛洗好的那張（多 1 星；fxKey＝剛好差這 1 星）
     if (L.wear && typeof L.wear === 'object') c.wear = L.wear;   // v15 每出一次降一級：那一手剛掉到有雜音、快壞，或壞了（cond.js hitLine）
     if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry, any: !!L.enc.any };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）

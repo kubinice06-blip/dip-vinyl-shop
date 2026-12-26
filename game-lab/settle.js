@@ -83,6 +83,7 @@
     if (out.want) t.want = out.want;
     if (out.want2) t.want2 = out.want2;                // v16 挑戰打贏：另一樣
     if (out.up16) t.up = out.up16;
+    if (out.x17) t.x17 = out.x17;                      // v17 霓虹燈多給的、海報扣的、沙發多回的、拿回來的唱片
     if (o.again) t.again = 1;
     if (o.line) t.say = o.line;
     if (o.boss) t.boss = o.boss;
@@ -244,10 +245,16 @@
     return '<div class="tl-xp">' + (x ? '<b>' + esc(U('xp')) + '</b><span class="bar" aria-hidden="true"><i style="width:' + pct(x.from, x.need) + '%"></i></span>' + (t.lv ? '<span class="lv">' + esc(U('lv', { n: t.lv })) + '</span>' : '') : '<span class="bar no"></span>') + hp + '</div>';
   }
   function pct(a, b) { return b > 0 ? Math.max(0, Math.min(100, Math.round(a / b * 1000) / 10)) : 0; }
+  // v17：錢、聲望都已經算進上面的數字，這裡只講多了、少了什麼（一行）；押著的、借給樂評的拿回來了＝另一行
+  function x17Notes(t) {
+    var x = t.x17, V = (((C().v17 || {}).ui) || {}).settle; if (!x || !V) return [];
+    var a = [x.neon > 0 ? fill(V.neon, { n: mt(x.neon) }) : '', x.off > 0 ? fill(V.off, { n: mt(x.off) }) : '', x.sofa > 0 ? fill(V.sofa, { n: x.sofa }) : ''].filter(Boolean).join('・'), b = (x.back || []).filter(card).map(function (id) { return '《' + alb(id) + '》'; }).join('、');
+    return [a && { t: a }, b && { t: fill(V.back, { album: b }), bk: 1 }].filter(Boolean);
+  }
   function notesOf(t) { return [t.aceUp, t.rack, t.deep].filter(Boolean); }
   function dealHTML(t) {
     var q = dealOf(t), N = notesOf(t);
-    return (q ? '<p class="tl-deal' + (q.no ? ' no' : '') + '">' + cutHTML(q.t) + (q.ok ? ' <i class="ok">✓</i>' : '') + '</p>' : '') + N.map(function (x) { return '<p class="tl-note">' + esc(x) + '</p>'; }).join('');
+    return (q ? '<p class="tl-deal' + (q.no ? ' no' : '') + '">' + cutHTML(q.t) + (q.ok ? ' <i class="ok">✓</i>' : '') + '</p>' : '') + N.map(function (x) { return '<p class="tl-note">' + esc(x) + '</p>'; }).join('') + x17Notes(t).map(function (x) { return '<p class="tl-note x17' + (x.bk ? ' bk' : '') + '">' + esc(x.t) + '</p>'; }).join('');
   }
   function peekHTML(p) {
     if (!p || p.type !== 'reward' || p.kind !== 'loot' || !(p.cards || []).length) return '';
@@ -294,8 +301,8 @@
   //   小結算：三張蓋著的（有剩才露）→《專輯名》→ 封面縮小 →「最漂亮的一手」小字 → 洗片那列第二行。傳說：三格數字 → 小詞 → 送的那張封面
   //   hold＝這一頁開著、只換了洗片那一列：照現在的高重排，鏡頭不動
   function fit(s, hold, ms) {
-    var boss = s.classList.contains('boss'), own = boss && !qs('.tl-gv', s), ks = own ? ['k7', 'k1', 'k5', 'k2', 'k3', 'k4', 'k6'] : boss ? ['k1', 'k5', 'k2', 'k3', 'k4', 'k6'] : ['k1', 'k2', 'k3', 'k5', 'k4'], mx = hold ? Math.max(S.need, H.panelAt(S.need)) : H.maxPanel();   // k5＝唱片架、深耕那幾句（只留上面的數字）
-    ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'roomy', 'air', 'big', 'nt'].forEach(function (k) { s.classList.remove(k); }); s.style.removeProperty('--rg');
+    var boss = s.classList.contains('boss'), own = boss && !qs('.tl-gv', s), ks = own ? ['k7', 'k1', 'k5', 'k2', 'k3', 'k4', 'k6'] : boss ? ['k1', 'k5', 'k2', 'k3', 'k4', 'k6', 'k8'] : ['k1', 'k2', 'k3', 'k5', 'k4', 'k8'], mx = hold ? Math.max(S.need, H.panelAt(S.need)) : H.maxPanel();   // k5＝唱片架、深耕那幾句（只留上面的數字）
+    ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8', 'roomy', 'air', 'big', 'nt'].forEach(function (k) { s.classList.remove(k); }); s.style.removeProperty('--rg');
     var pk = qs('.tl-pk', s); if (pk) pk.classList.add('no');   // 先當作那一排不在，其他的排好再看放不放得下
     var nat = function () { return Math.ceil(H.naturalH(s)); }, h = nat(), high = function (n) { return hold ? mx : Math.max(n, H.panelAt(n)); };   // high＝要 n 這麼高，鏡頭停下來面板實際多高（高螢幕：鏡頭有上限，面板會比要的還高）
     for (var i = 0; i < ks.length && h > mx; i++) { s.classList.add(ks[i]); if (ks[i] === 'k1') s.classList.remove('k7'); h = nat(); }   // k7＝沒有「送你」那框：五格縮小、縫收緊，經驗那一列留著；還是放不下才照原本的順序收

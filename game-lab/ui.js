@@ -45,6 +45,7 @@
   var V15Q = QS.v15 != null ? QS.v15 : null;
   // v16（dev/v16/SPEC.md §0）：網址 ?v16=0＝新開的這一趟不要（開打前畫面、店裡的「！」、牆上的名盤、鑑定攤）；?v16=up,ev＝只開那幾塊；沒帶＝照 content C.v16。進行中的那一趟照它自己的快照（run.v16）；改版前開的（v15 有、v16 沒有）讀檔時換成現在的（fixRun）
   var V16Q = QS.v16 != null ? QS.v16 : null;
+  var V17Q = QS.v17 != null ? QS.v17 : null;                          // v17 每場中間（?v17=0 關；?v17=sup,cat 只開哪幾塊；沒帶＝照 C.v17）
   // v6 試玩捷徑（店主 11-28）：預覽站（*.pages.dev）或本機網址帶 ?try=1 才有左上角「試玩」小鈕（?try=0 關）；正式站 dipvinyl.tw 帶 ?try=1 也看不到、不動存檔（tryKit）
   var TRY = QS['try'] !== '0' && (function () { try { var h = W.location.hostname || ''; return /\.pages\.dev$/i.test(h) || (QS['try'] === '1' && !/(^|\.)dipvinyl\.tw$/i.test(h)); } catch (_) { return false; } })();
   var FAST = QS.fast === '1';
@@ -125,6 +126,10 @@
   function PR() { return W.DipLabPre || null; }                       // v16 開打前畫面（pre.js）
   function v16r(r, k) { return !!(r && r.prologue !== 'pending' && E && typeof E.v16Has === 'function' && E.v16Has(r, k)); }   // v16 哪一塊開著：up 開打前畫面＋挑戰、ev 店裡的「！」、wall 牆上的名盤、ap 鑑定攤
   function V16U(k, o) { var u = C && C.v16 && C.v16.ui, x = u && u[k]; return typeof x === 'string' ? fill(x, o) : x || ''; }
+  function EV7() { return W.DipLabEv17 || null; }                      // v17 每場中間的補給、留下來的人、三張換一張、櫃子、店貓、調轉速、你來放（events17.js）
+  function v17r(r, k) { return !!(r && r.prologue !== 'pending' && E && typeof E.v17Has === 'function' && EV7() && E.v17Has(r, k)); }   // 哪一塊開著：sup spin dj stay tri lock cat
+  function V17U(k, o) { var x = String(k).split('.').reduce(function (u, p) { return u == null ? u : u[p]; }, C && C.v17 && C.v17.ui); return typeof x === 'string' ? fill(x, o) : x || ''; }
+  function baseId(id) { return E && E.baseId ? E.baseId(id) : id; }    // 補給「同一張再來一張」：後來那張的 id 後面多 ~2；唱片櫃（存檔）一律記原本那張
   function cdOn(r) { var q = CD(); return !!(q && r && q.on(r)); }
   function cdRule() { var q = CD(), r = save && save.run; return !!q && (r && !r.over ? q.on(r) : CONDQ !== '0' && dkOn(null) && q.live()); }
   function V8U(k) { var U = (C && C.v8 && C.v8.ui) || {}; return U[k] == null ? '' : U[k]; }
@@ -514,7 +519,8 @@
     if (!Array.isArray(s.runs)) s.runs = [];
     if (!Array.isArray(s.relics)) s.relics = [];
     s.relics = s.relics.filter(function (id) { return C.relics && C.relics[id]; }); s.relics = s.relics.slice(0, s.relics.some(function (id) { return C.relics[id].type === 'slot'; }) ? 4 : 3);   // 側袋不佔三件的位子（keepRel）
-    fixRun(s.run);                                    // 第 I 波 I-2（SPEC-I §10）：上場／耐聽的鍵先整理（型別錯的修、不在包包的拿掉；開關關著＝整組拿掉），不判整趟不合法
+    s.cat17 = Math.min(100, nn(s.cat17));              // v17 店貓：0–100
+    fixRun(s.run, s);                                 // 第 I 波 I-2（SPEC-I §10）：上場／耐聽的鍵先整理（型別錯的修、不在包包的拿掉；開關關著＝整組拿掉），不判整趟不合法
     if (s.run && !validRun(s.run)) {
       // 不過＝先丟打到一半的對決再驗；還不過才丟整趟（SPEC-B §2.2）
       var r0 = s.run;
@@ -688,11 +694,11 @@
   // 唱片櫃：at＝哪一趟第一次認識（seedKey#runNo）；seen＝打開唱片櫃看過了沒（NEW 只標「這一趟新認識、還沒看過」的，ART-17）
   function runTag(r) { r = r || save.run; return r ? r.seedKey + '#' + (r.runNo || 1) : seedKey(); }
   function shelfAdd(id) {
-    if (!id || !card(id) || save.shelf[id]) return false;
+    id = baseId(id); if (!id || !card(id) || save.shelf[id]) return false;
     save.shelf[id] = { at: runTag(), seen: false };
     return true;
   }
-  function isNewOnShelf(id) { var s = save.shelf[id]; return !!(s && !s.seen && s.at === runTag()); }
+  function isNewOnShelf(id) { var s = save.shelf[baseId(id)]; return !!(s && !s.seen && s.at === runTag()); }
   // 擁有（從唱片櫃挑牌開局 §1 裁定 4）：src 'gift' 老闆送的（挑過那個王牌，那四張）、'run' 一趟留一張（店內取得：金框）、'boss' 打倒藏家拿到的王牌
   //   'start' 初始流派那張頂點卡（解鎖制，店主 11-16：新玩家第一次挑的那派；舊存檔＝save.lastAce 那派，loadSave 補）。
   //   已經擁有的不改來源。回傳這次是不是剛擁有
@@ -701,15 +707,15 @@
   //   'enc' 切磋贏來的（活店第二階段 SPEC-H §7.5、§8；唱片櫃模式收下的；不是金框、可當種子）
   var SHELF_SRC = ['gift', 'run', 'boss', 'start', 'daily', 'lexp', 'enc'];
   function shelfOwn(id, src) {
-    if (!id || !card(id)) return false;
+    id = baseId(id); if (!id || !card(id)) return false;
     shelfAdd(id);
     var e = save.shelf[id];
     if (e.own) return false;
     e.own = true; e.src = SHELF_SRC.indexOf(src) >= 0 ? src : 'gift'; e.ownAt = runTag();
     return true;
   }
-  function isOwned(id) { var e = save.shelf[id]; return !!(e && e.own); }
-  function isStore(id) { var e = save.shelf[id]; return !!(e && e.own && e.src === 'run'); }     // 店內取得（金框）
+  function isOwned(id) { var e = save.shelf[baseId(id)]; return !!(e && e.own); }
+  function isStore(id) { var e = save.shelf[baseId(id)]; return !!(e && e.own && e.src === 'run'); }     // 店內取得（金框）
   function isLexp(id) { var e = save.shelf[id]; return !!(e && e.own && e.src === 'lexp'); }     // 第 D 波：樂歷升級抽到的
   function isEncSrc(id) { var e = save.shelf[id]; return !!(e && e.own && e.src === 'enc'); }    // 活店：切磋贏來的
   function ownedIds() { return Object.keys(save.shelf).filter(function (id) { return card(id) && isOwned(id); }); }
@@ -1737,6 +1743,7 @@
       // 片況（2026-12-24）：背包裡那張照現在的樣子（有雜音＝少一顆星，跟台上、背包同一份）。會寫「片況」那一行（cond.js line）的才扣：外面少一顆、裡面卻是滿的，看起來像寫錯
       //   收藏的那張（cdShelf）照原本的；from 加 -e＝跟 cardinfo.js 說這不是背包裡那張，它就不扣星、不寫那一行
       if (c && cdOn(save.run) && CD().line(id7)) { var f7 = String((o && o.from) || ''); if (cdShelf(save.run)) o = Object.assign({}, o, { from: f7 + '-e' }); else if (!/-e$/.test(f7)) c = E.effCard(C, save.run, id7) || c; } }
+    if (id7 && sawYr7(id7) && UI.evEl && EV7()) later(function () { if (UI.evEl) EV7().draw(); }, 350);   // v17 櫃子：看過這張的唱片資訊＝這一碼記下來
     if (ace10() && qs('#panel > .lb-sheet.guess')) o = Object.assign({ plain: true }, o);   // v12：猜歌那一步只看唱片本身（還沒教王牌，不露王牌黃框、流派標、星數）
     return ci.open(c, o || {});
   }
@@ -2104,6 +2111,7 @@
     if (id === 'title' || id === 'night') dailyTick();
     if (id === 'night') warmBag();
     try { SCREENS[id](UI.params); } catch (e) { console.error(e); }
+    if (UI.screen === id) { stay17(); sync17(); }      // v17 留下來的人站好；櫃子、木箱、沙發…
     if (UI.screen === id) crowdSync(id, UI.params);   // 活店（SPEC-H §3.1）：畫面掛好才切導演模式（巢狀 go 已經切過就不再切）
     bgmSync();                                       // 第 I 波背景音樂：進／出輪播畫面（來客、領獎、說情）
     if (id === 'title') mediaKick();
@@ -2700,7 +2708,7 @@
   D.addEventListener('pointerdown', function (e) { var t = now(), d0 = downAt; if (e.isTrusted && !(d0 && t - d0.t < (stickN > 1 ? STICK_OK : STICK_MS) && Math.abs(e.clientX - d0.x) <= SPOT_PX && Math.abs(e.clientY - d0.y) <= SPOT_PX)) { stickAt = t; if (stickN > 1) { var sn = qs('.lb-stick', app()); if (sn) sn.remove(); } stickN = 0; } if (t - downLast >= SERIES_MS) downSeries = t; if (t - downLast >= SPOT_GAP) downRun = t; downLast = t; if (e.isTrusted) { downAt = { x: e.clientX, y: e.clientY, t: t }; popDown(e, d0); } }, true);
   // 小卡開著時點店裡（v12 主線補）：頭像、背包、委託那種小卡開著，點一下店裡是想關掉它，不是要走過去（點到對戰台＝馬上開打）。
   //   按下去那一刻看有沒有開著：有＝浮著的那種一起收掉，這一下不再當成點店裡的東西（onStageAction 開頭）。切磋邀請、要回答的那幾張照舊
-  var POP_PASS = /^(?:crate|bin):|^(?:counter|owner|talk:owner)$/;
+  var POP_PASS = /^(?:crate|bin|ev|x17):|^(?:counter|owner|talk:owner|ev-wash)$/;
   function popDown(e, d0) {                                                                // d0＝上一下按在哪裡
     UI.popTapAt = 0; UI.popPass = null; if (lidStill(e)) return;                           // 剛用手指關掉蓋在上面那一頁的同一串連點：底下的小卡不跟著收（lidOff 等一下會把這一下擋掉）
     var r = save && save.run, inStage = !!UI.stageHost && UI.stageHost.contains(e.target); if (UI.screen !== 'night' || !r) return;
@@ -2711,6 +2719,7 @@
     //   同一個地方連點兩下（老闆、收音機、試聽機、店門口）：第二下跟第一下是同一串，剛打開的小卡留著；改點別的地方（箱子、櫃檯…）照常
     if (d0 && Math.abs(e.clientX - d0.x) <= SPOT_PX && Math.abs(e.clientY - d0.y) <= SPOT_PX && L.some(function (s) { return now() - (s._shownAt || 0) < TWIN_MS; })) { UI.popTapAt = Date.now(); UI.popPass = null; return; }
     UI.popTapAt = Date.now(); UI.popPass = !(pl && !pl.pass) ? (own ? /^(?:crate|bin):|^counter$/ : POP_PASS) : null;   // popPass＝這一下還是算數的那幾種：點箱子、點櫃檯＝收掉、順便開那一箱（v143 試玩：中繼點那行說明開著點櫃檯，櫃檯亮起來卻沒開，連著三次）；點老闆也是（頭上浮出「老闆」兩個字卻沒打開）。點唱盤台、點客人照舊只收小卡（唱盤台一點就開打）
+    UI.popHot = UI.evEl && L.indexOf(UI.evEl) >= 0 ? UI.evHot : null;
     if (L.length) { L.forEach(function (s) { s.remove(); }); syncFloat(); if (BGM.zone) bgmResume(); }
   }
   function spotGuard(node) {
@@ -2763,7 +2772,7 @@
   ['pointerdown', 'pointerup', 'click'].forEach(function (k) {
     D.addEventListener(k, function (e) {
       if (FAST || !e.isTrusted || !ace10()) return;
-      var lid = e.target.closest && e.target.closest('#cardInfoMask,.lb-modal'), q = lidOff, t = now();
+      var lid = e.target.closest && e.target.closest('#cardInfoMask,.lb-modal,.lb-sheet.ev16'), q = lidOff, t = now();
       if (lid) { if (k === 'click' && e.detail) { lidOff = { x: e.clientX, y: e.clientY, t: t, n: 0, lid: lid }; } return; }
       if (!q || q.lid.isConnected) return;                       // 還開著（或只是點到它裡面的別的東西）＝不管
       if (t - q.t > TWIN_MS || q.n >= SPOT_N || Math.abs(e.clientX - q.x) > SPOT_PX || Math.abs(e.clientY - q.y) > SPOT_PX) { if (k !== 'pointerup') lidOff = null; return; }
@@ -4157,10 +4166,10 @@
   // 這一趟收進包包的唱片（結算那面牆；張數照 engine run.taken）：老闆送的、特價、獎勵、買的、藏家的王牌
   //   舊的 run（存檔、__lab 做的）沒有 r.got：用老闆送的＋包包＋獎勵＋買的湊
   function runGot(r) {
-    if (!Array.isArray(r.got)) r.got = [].concat(giftsFor(r.ace), r.bag || [], (r.stats && r.stats.taken) || [], (r.stats && r.stats.bought) || []).filter(function (id, i, a) { return a.indexOf(id) === i; });
+    if (!Array.isArray(r.got)) r.got = [].concat(giftsFor(r.ace), r.bag || [], (r.stats && r.stats.taken) || [], (r.stats && r.stats.bought) || []).map(baseId).filter(function (id, i, a) { return a.indexOf(id) === i; });
     return r.got;
   }
-  function gotCard(r, id) { if (!r || !id) return; var g = runGot(r); if (g.indexOf(id) < 0) g.push(id); }
+  function gotCard(r, id) { id = baseId(id); if (!r || !id) return; var g = runGot(r); if (g.indexOf(id) < 0) g.push(id); }
   // 收一張進包包：包包不限張數（店主 11-16「手牌不要只限八張，可以無限多直到結束才重置」）——不用先拿一張出來，直接收（engine take 不給 dropId）
   function takeCard(cardId) {
     var res = doChoose({ type: 'take', cardId: cardId });
@@ -4515,6 +4524,8 @@
     if (o.cond === false || (o.cond == null && CONDQ === '0')) nro.cond = false;              // 片況（?cond=0；沒帶不加這欄＝照 C.cond；2026-12-24）：engine newRun 快照進 run.cond；false＝這一趟照舊用聽膩
     if (o.v15 === false || (o.v15 == null && V15Q === '0')) nro.v15 = false;                 // v15（?v15=0；沒帶不加這欄＝照 C.v15）：engine newRun 快照進 run.v15；false＝這一趟照原本的
     if (o.v16 != null) nro.v16 = o.v16; else if (V16Q != null) nro.v16 = V16Q === '0' ? false : V16Q;   // v16（?v16=0；沒帶不加這欄＝照 C.v16）
+    if (o.v17 != null) nro.v17 = o.v17; else if (V17Q != null) nro.v17 = V17Q === '0' ? false : V17Q;   // v17（?v17=0；沒帶不加這欄＝照 C.v17）
+    if (save.cat17 > 0) nro.cat = save.cat17;                                                          // 店貓跟你多熟：跟著存檔走，換一趟也記得
     if (UI.fac) nro.fac = true;                        // 第 D 波棒二（?fac=1；CONTRACT §1）：存進 run.fac（序章那場引擎自己不給；之後續玩照 run，不看網址）。旗標關時不加這欄
     // 第 D 波棒三（build3/CONTRACT §3）：派樹（?fac=1 才給；關樂歷＝{}）。沒點過樹＝{}（＝棒二的 ?fac=1）
     if (UI.fac && E.treeArgs && careerOk()) { try { nro.facTal = E.treeArgs(C, save.career, o.ace) || {}; } catch (e) { console.error(e); } }
@@ -4953,6 +4964,14 @@
       walk(duel.e, 0); walk(duel.p, 0);
     } catch (e) { console.error(e); }
   }
+  // v17 倒轉：最後一手打輸、正在問「這一手重來？」的時候重新整理（手機把分頁收掉）→ 回來再問一次（原本直接當成輸了）。點旁邊、按 Esc 不算回答
+  function askBack17(d, o) {
+    var K = !FAST && !UI.auto && d.over && !d.over.win && E.pocketOf ? E.pocketOf(d) : null, U7 = V17U('duel') || {}; if (!K || K.k !== 'rewind' || !K.can) return false;
+    var m = modal('back17', '<span class="ic">' + (EV7() && EV7().icon ? EV7().icon('rewind') : '') + '</span><b>' + esc(U7.back) + '</b><div class="mfoot two"><button type="button" class="lb-btn" data-k="no">' + esc(U7.no) + '</button><button type="button" class="lb-btn pri" data-k="go">' + esc(U7.use) + '</button></div>', null, { foot: false });
+    m.addEventListener('click', function (e) { if (e.target === m) e.stopImmediatePropagation(); }, true); if (m._keyH) D.removeEventListener('keydown', m._keyH);
+    m.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-k]'); if (!b) return; stopEv(e); var go1 = b.getAttribute('data-k') === 'go' && E.pocketUse(d); UI.modal.close(); if (go1) { persist(); beginFight(o); } else onDuelEnd({ duel: d }); });
+    return true;
+  }
   function beginFight(o) {
     o = o || {};
     var r = save.run; if (!r) return go('title');
@@ -4969,7 +4988,7 @@
     if (!res.resumed) r.tut = tutorial;
     persist();
     preloadDuel(res.duel);
-    if (res.duel.over) return onDuelEnd({ duel: res.duel });           // 打完了但還沒結算（重新整理在結尾那 2 秒）
+    if (res.duel.over) { if (!askBack17(res.duel, o)) onDuelEnd({ duel: res.duel }); return; }   // 打完了但還沒結算（重新整理在結尾那 2 秒）
     UI.ending = null;
     var tutOn = r.tut === true && !save.tutorialDone && canTutorial() && o.overlay !== false;
     var enter = !!o.enter && !res.resumed;
@@ -6023,7 +6042,7 @@
     // 第 C 波（SPEC-C §4.1、§4.2）：pending 有 kind＝戰利品列（loot）／寶箱（chest），交給 loot.js 演；沒有 kind＝升版前存的舊形狀，照舊路
     var LT = p.type === 'reward' && p.kind && W.DipLabLoot && UI.lootOk ? W.DipLabLoot : null;
     var dropping = !LT && p.type === 'reward' && cards.length && !p.cardDone;      // 掉落旁白：他早一點轉身走，地上那張盤才看得到
-    later(function () { stg('door', 'open'); guestOut().then(function () { hideActor('f'); stg('door', 'close'); }); }, i15 ? 60 : LT ? 300 : dropping ? 900 : 1700);   // 戰利品列：0 秒他就轉身走（字幕同時出）
+    later(function () { var w17 = stayWalk(r); if (w17) { w17.then(function () { if (UI.screen === 'reward') stg('faceTo', 'f', 'ref'); }); return; } stg('door', 'open'); guestOut().then(function () { hideActor('f'); stg('door', 'close'); }); }, i15 ? 60 : LT ? 300 : dropping ? 900 : 1700);   // 戰利品列：0 秒他就轉身走（字幕同時出）
     var busy = false;
     // 面板（配件滿按「算了」回來時重畫這一張：sheet() 開新面板會把它拿掉；RT-1）
     function showSheet() {
@@ -6315,6 +6334,7 @@
     if (UI.screen !== 'night' || UI.atTable !== key || UI.going) return;
     var intro = C.lines[id] && C.lines[id].intro;
     if (!intro || qs('.ec-drawer', app())) return;
+    if (UI.evEl && UI.evEl.isConnected) { later(function () { tableIntro(key, id); }, 700 * speed()); return; }   // 店裡的面板開著：等關掉再說
     if (v9r(save.run, 'duel.board') && (nightFirstOn() || v12SayDue())) { later(function () { tableIntro(key, id); }, 300 * speed()); return; }   // v12 S-01：老闆那三句（或打贏回來那句）還沒講完：兩個泡泡一起出、點一下兩個一起收，就沒人看得完
     var wait = sayTill() - Date.now();                          // 活店（SPEC-H §5.2）：老闆或店裡有人正在跟你聊，等他講完
     var chatW = (+crowdCall('chatTill') || 0) - Date.now();    // 聊天（有 ▼ 的泡泡點了才換）可能提早收：每秒再看一次，不白等 20 秒
@@ -7182,37 +7202,40 @@
   // ---------------- v16 店裡的「！」（店主 2026-12-26「可以讓能互動的東西顯示一個提示泡泡框 用驚嘆號表示讓玩家想點」；dev/v16/SPEC.md §2）
   //   來客畫面一進來算一次 UI.bangL（每格讀的 bangNow 只回這一份）：先是這一位的小事（engine evOf），再補店裡本來就能做、現在做得起的：盲選、牆上的名盤、快壞的唱片。最多三顆
   //   點「！」＝那一件；點那個東西本身（貓、收音機、試聽機、那一箱、老闆）第一次也算，關掉沒做完＝東西恢復原本的用處，「！」還在
-  var EV_AT = { call: [275, 157], cat: [275, 168], song: [241, 88], skip: [47, 147] };
+  var EV_AT = { call: [275, 157], cat: [275, 168], song: [241, 88], skip: [47, 147], spin: [240, 167], dj: [221, 155] };
   var EV_OBJ = { cat: /^cat$/, song: /^radio$/, skip: /^(?:listen|booth)$/, quiz: /^(?:talk:owner|owner)$/ };
   function evLive(r) { return !!r && UI.screen === 'night' && !!EV() && !!E.evOf && v16r(r, 'ev') && !r.over && E.nextStep(r) === 'fight'; }
+  function evTitle(e) { return e.k === 'spin' || e.k === 'dj' ? V17U(e.k + '.t') : EV().title(e); }
   function evList(r) { return evLive(r) ? E.evOf(r, C).filter(function (e) { return e.st !== 2 && !(e.k === 'quiz' && UI.moodNo); }) : []; }
   function bangSeen(k) { var r = save.run, x = UI.bangSaw; return !!(x && x[k] === (k === 'wall' ? runTag(r) + '#' + r.round : tableKey(r))); }
   function bangSaw(k) { var r = save.run; if (!r) return; (UI.bangSaw || (UI.bangSaw = {}))[k] = k === 'wall' ? runTag(r) + '#' + r.round : tableKey(r); }
   function bangMake(r) {
     if (!evLive(r)) return null;
     var U = V16U('ev') || {}, L = evList(r).map(function (e) {
-      var b = { id: 'ev:' + e.i, action: 'ev:' + e.i, label: EV().title(e), k: e.k };
+      var b = { id: 'ev:' + e.i, action: 'ev:' + e.i, label: evTitle(e), k: e.k };
       if (e.k === 'sell' || e.k === 'swap') b.follow = 'e1'; else if (e.k === 'quiz') b.follow = 'o'; else if (EV_AT[e.k]) b.at = EV_AT[e.k]; else b.bin = e.b;
       if (e.k === 'call') b.ic = 'phone'; return b;
     });
-    var more = function (k, x) { if (L.length < 3 && x && !bangSeen(k)) L.push(Object.assign({ id: 'bang-' + k, k: k, label: U[k] || '' }, x)); };
+    L = bang17(r, L);                                              // v17 補給、留下來的人、櫃子、店貓、木箱：先後、最多幾顆都在那邊排
+    var more = function (k, x) { if (L.filter(function (b) { return !b.off; }).length < 3 && x && !bangSeen(k)) L.push(Object.assign({ id: 'bang-' + k, k: k, label: U[k] || '' }, x)); };
     var B = v8r(r, 'blind') && E.blindView ? E.blindView(r, C) : null, W0 = E.wallOf ? E.wallOf(r) : null;
     more('blind', B && !B.bought && B.can ? { at: [33, 206], action: 'bin:new' } : null);
     more('wall', W0 && W0.list.some(function (x) { return !x.sold; }) && r.money >= W0.price ? { at: [147, 48], action: 'bin:picks' } : null);
-    more('last', cdOn(r) && washN(r) > 0 && r.bag.some(function (id) { var q = E.condOf(r, id); return q && q.last && !q.fresh; }) ? { at: [220, 154], action: 'ev-wash' } : null);
+    more('last', cdOn(r) && washN(r) > 0 && r.bag.some(function (id) { var q = E.condOf(r, id); return q && q.last && !q.fresh; }) && !L.some(function (b) { return !b.off && b.at && Math.abs(b.at[0] - 220) < 26 && Math.abs(b.at[1] - 154) < 26; }) ? { at: [220, 154], action: 'ev-wash' } : null);
     return L;
   }
   function bangNow() { return UI.screen === 'night' && !UI.going ? UI.bangL || null : null; }
   // 畫面一進來：算有哪幾顆、來賣（來換）的人站好
   function evNight(r) {
-    UI.bangL = bangMake(r); var man = evList(r).filter(function (e) { return e.k === 'sell' || e.k === 'swap'; })[0];
-    if (man) { crowdCall('clearSpot', 'evman'); place('e1', 'evman', EV().look(man)); stg('faceTo', 'e1', 'p'); } else hideActor('e1');
+    sync17(); UI.bangL = bangMake(r); var man = evList(r).filter(function (e) { return e.k === 'sell' || e.k === 'swap'; })[0];
+    var ms17 = v17r(r, 'stay') && E.stayOf(r, C).length > 1 ? 'evman2' : 'evman';                  // v17：右下角站了兩位以上＝他改站唱盤台右邊
+    if (man) { crowdCall('clearSpot', ms17); place('e1', ms17, EV().look(man)); stg('faceTo', 'e1', 'p'); } else hideActor('e1');
     UI.offs.push(function () { UI.bangL = null; hideActor('e1'); });
     if (evList(r).some(function (e) { return e.k === 'quiz' && !e.id; }) && W.DipLabStalls && W.DipLabStalls.moodLoad) W.DipLabStalls.moodLoad().then(function (q) { UI.moodNo = !(q && W.DipLabStalls.mood().bank); if (UI.moodNo && UI.screen === 'night' && save.run === r) UI.bangL = bangMake(r); });   // 題庫先抓好；抓不到＝這一件不出
   }
   // 點到的是不是「！」那件（或那個東西本身，這一位第一次點）→ true＝開了，後面照舊的不做
   function evHit(action) {
-    var r = save.run; if (!evLive(r)) return false; var m = /^ev:(\d+)$/.exec(action), L = evList(r), e = null;
+    var r = save.run; if (!evLive(r)) return false; if (hit17(r, action)) return true; var m = /^ev:(\d+)$/.exec(action), L = evList(r), e = null;
     if (m) e = L.filter(function (x) { return x.i === +m[1]; })[0];
     else if (action === 'ev-wash') { bangSaw('last'); UI.bangL = bangMake(r); counterWash(); return true; }
     else {
@@ -7222,28 +7245,116 @@
     if (!e) return !!m; evOpen(e); return true;
   }
   function evOpen(e) {
+    if (e.k === 'spin' || e.k === 'dj') return open17({ w: 'ev', i: e.i }, 'ev:' + e.i, 'ev' + e.k);   // v17 調轉速、你來放：events17.js 畫
     var T0 = TUT(); if (T0 && T0.dismissSoft) try { T0.dismissSoft(); } catch (_) {}
     crowdCall('chatClose'); bangSaw('ev' + e.k); sfx('tick'); if (e.k === 'song') UI.nowHide = true;   // 猜歌：櫃檯 NOW 那個牌子不能把答案擺出來
-    var s = floatSheet('', 'ev16'); UI.evEl = s; UI.evDid = false; EV().open(s, e.i); evFocus(s, e.i);
+    var s = floatSheet('', 'ev16'); UI.evEl = s; UI.evHot = 'ev:' + e.i; UI.evDid = false; EV().open(s, e.i); evFocus(s, e.i);
   }
-  function evFocus(s, i) { var st = UI.stage; if (!st || !st.focus || !s.isConnected) return; Promise.resolve(st.focus('ev:' + i, { panelMin: s.offsetHeight, ms: 300 })).catch(function (x) { console.error(x); }); }
+  // 店面的高是一格一格跳的：面板剛好比留給它的矮一點，中間會露出底下半行字。算好店面會有多高（跟等一下對焦的鏡頭同一個算法），面板撐到接上
+  // 說的話斷在標點後面（「喝一杯再打。／下一位我也幫他倒了。」），不切在詞中間；這樣排行數會變多的，照原來的排
+  function say16(s) { s.querySelectorAll('.e16-s p').forEach(function (p) { if (p.children.length) return; var t = p.textContent, L = t.match(/[^，。！？…]+[，。！？…」]*/g) || [], h = p.offsetHeight; if (L.length < 2 || L.join('') !== t) return; p.innerHTML = L.map(function (x) { return '<span class="cl">' + esc(x) + '</span>'; }).join(''); if (p.offsetHeight > h) p.textContent = t; }); }
+  function tall16(s) { say16(s); s.classList.remove('tall'); s.style.minHeight = ''; var need = s.need16 = s.offsetHeight, h = 0; try { h = UI.stage.camCssH('full', { panelMin: need, noAuto: true }) || 0; } catch (e) { console.error(e); } var n = h ? app().clientHeight - UI.top.offsetHeight - h + 1 : 0; if (n > need) { s.style.minHeight = n + 'px'; s.classList.add('tall'); } }
+  function evFocus(s, i) { var st = UI.stage; if (!st || !st.focus || !s.isConnected) return; Promise.resolve(st.focus('ev:' + i, { panelMin: s.need16 || s.offsetHeight, ms: 300 })).catch(function (x) { console.error(x); }); }
+  // 店裡的面板開著、又點到店裡別的東西：做完的（只剩「回店裡」，沒有 ✕，popDown 不管）＝先收掉，再照點到的那一樣走；正在演結果＝這一下不算
+  function evAway() { if (!UI.evEl || !UI.evEl.isConnected) return true; if ((EV7() && EV7().busy && EV7().busy()) || (EV() && EV().busy && EV().busy())) return false; UI.evEl.remove(); syncFloat(); return true; }
   // 面板不在了（✕、點外面、回店裡）：有做到什麼＝重畫來客畫面（錢、聲望、背包、那個人走了）；沒有＝鏡頭回來就好
   function evShut() {
-    if (!UI.evEl || UI.evEl.isConnected) return; UI.evEl = null; EV().close(); if (UI.nowHide) { UI.nowHide = false; stg('setNow', null); }
+    if (!UI.evEl || UI.evEl.isConnected) return; UI.evEl = null; EV().close(); if (EV7()) EV7().close(); if (UI.nowHide) { UI.nowHide = false; stg('setNow', null); }
     if (BGM.zone) bgmResume(); if (UI.screen !== 'night' || UI.going) return;
     if (UI.evDid) { UI.keepP = true; go('night'); return; }
+    if (UI.bangL) UI.bangL = bangMake(save.run);                  // v17：看過就不再冒泡泡的（櫃子、店貓、木箱、留下來的人）
     if (UI.stage && UI.stage.unfocus) Promise.resolve(UI.stage.unfocus(300)).catch(function (x) { console.error(x); });
   }
+  // ---------------- v17 每一場中間（店主 2026-12-26 挑的十八樣；規格 dev/v17/SPEC.md；面板 events17.js、店裡的東西 shop-props17.js）
+  //   泡泡跟「！」同一份 UI.bangL：補給（圖）→ 店裡的小事（！）→ 剛留下來那位想做什麼（圖）→ 店貓叼東西來 → 櫃子有新提示 → 木箱第一次換得了；一次最多四顆（留下來的人、店貓叼來的照冒：過了就沒有）
+  //   點過就不再冒的記在 run.ui17（只有畫面看）；沒冒泡泡的一樣點得到（人、櫃子、木箱、店貓本身就是熱點）
+  var AT17 = { tea: [221, 156], pocket: [221, 156], rescue: [221, 156], sleeve: [273, 134], copy: [273, 134], polish: [273, 134], review: [25, 175], give: [24, 66], poster: [24, 66], reissue: [142, 232], borrow: [112, 52], decor: [122, 288] };   // decor＝唱盤台左邊的空地（右邊站著留下來的人）
+  function saw17(k, on) { var r = save.run, u = r && r.ui17 && typeof r.ui17 === 'object' ? r.ui17 : null; if (!r) return true; if (on) { u = r.ui17 = u || {}; u[k] = 1; } return !!(u && u[k]); }
+  function lockKey(L) { return 'lock' + L.id + '#' + L.n; }
+  function bang17(r, L) {
+    var A = [], B = [], n = function () { return A.length + L.length; };
+    if (v17r(r, 'sup')) E.supOf(r, C).forEach(function (e) { if (e.st !== 2 && AT17[e.k]) A.push({ id: 'x17:sup:' + e.i, action: 'x17:sup:' + e.i, label: V17U('sup.' + e.k + '.t'), k: 'sup' + e.i, at: e.k === 'reissue' && L.some(function (b) { return b.bin === 'jazz'; }) ? [176, 232] : AT17[e.k], pic: e.k }); });   // 爵士那一箱有「！」：重新發行讓到隔壁
+    var S = v17r(r, 'stay') ? E.stayOf(r, C) : [], nw = null;
+    S.forEach(function (e) { if (e.st !== 2 && !saw17('stay' + e.pos)) nw = e; });                    // 最後留下來、還沒聊過的那位
+    S.forEach(function (e, j) { if (j < 4) B.push({ id: 'x17:stay:' + e.i, action: 'x17:stay:' + e.i, label: (C.enemies[e.id] || {}).name || '', k: 'stay' + e.i, follow: 's' + j, man: true, pic: e.k, off: e !== nw }); });
+    var room = function () { return n() + B.filter(function (b) { return !b.off; }).length < 4; };
+    var M = v17r(r, 'cat') ? E.catOf(r) : null; if (M && (M.gift || (room() && !saw17('cat'))) && !L.some(function (b) { return b.k === 'call'; })) B.push({ id: 'x17:cat', action: 'x17:cat', label: V17U('cat.t'), k: 'cat', at: [276, 168], pic: 'cat' });   // 叼了唱片來：這一輪不拿就沒了，滿四顆照冒；電話就在牠旁邊，響著的時候讓給電話
+    var K = v17r(r, 'lock') ? E.lockOf(r) : null; if (K && !K.open && room() && (K.n >= 3 || !saw17(lockKey(K)))) B.push({ id: 'x17:lock', action: 'x17:lock', label: V17U('lock.t'), k: 'lock', at: [19, 273], pic: 'lock' });
+    var T = v17r(r, 'tri') ? E.triOf(r, C) : null; if (T && !T.got && T.can && room() && !saw17('tri')) B.push({ id: 'x17:tri', action: 'x17:tri', label: V17U('tri.t'), k: 'tri', at: [272, 294], pic: 'tri' });
+    return A.concat(L, B);
+  }
+  // 店裡多的那幾樣（stage.x17 每格讀）：換畫面、做完一件才重算，每格只回同一份
+  function sync17() {
+    var r = save && save.run, on = r && !r.over && !/^(?:title|home|taipei|end)$/.test(UI.screen) && (v17r(r, 'lock') || v17r(r, 'tri') || v17r(r, 'sup')), D7 = on && v17r(r, 'sup') && r.decor17 && typeof r.decor17 === 'object' ? r.decor17 : null, K = on && v17r(r, 'lock') ? E.lockOf(r) : null, T = on && v17r(r, 'tri') ? E.triOf(r, C) : null;
+    UI.x17S = on ? { lock: K ? { id: K.id, open: K.open, n: K.n, label: V17U('lock.t') } : null, tri: T ? { done: !!T.got, label: V17U('tri.t') } : null, sofa: !!(D7 && D7.sofa), lamp: !!(D7 && D7.lamp), neon: !!(D7 && D7.neon) } : null;
+  }
+  // 留下來的人：站在唱盤台兩邊（stay1…stay4），一直站到你打贏傳說藏家；標題、你家＝收起來
+  function stay17() {
+    var r = save && save.run, L = r && !/^(?:title|home|taipei|end)$/.test(UI.screen) && v17r(r, 'stay') ? E.stayOf(r, C) : [];
+    for (var j = 0; j < 4; j++) { var e = L[j], en = e && C.enemies[e.id]; if (en && UI.stage) { place('s' + j, 'stay' + (j + 1), enemySpr(en)); stg('faceTo', 's' + j, 'ref'); } else if (!UI.out17) hideActor('s' + j); }
+  }
+  // 剛打贏的那位：不出門，走去唱盤台旁邊站著（留下來的人滿了、傳說藏家＝照舊出門；打贏傳說藏家＝站著的那幾位跟著一起走）。回 Promise｜null（＝照舊走 guestOut）
+  function stayWalk(r) {
+    if (!r || !v17r(r, 'stay') || UI.auto) return null; var id = r.order[r.idx], en = C.enemies[id] || {}, L = E.stayOf(r, C);
+    if (en.boss) {
+      UI.out17 = true; L.slice(0, 4).forEach(function (e, j) { later(function () { stgP('walk', 's' + j, guestRoute('out'), 60).then(function () { hideActor('s' + j); }); }, 500 + j * 420); });
+      setTimeout(function () { UI.out17 = false; stay17(); }, 6000 / speed()); return null;
+    }
+    if (!E.STAY_K || !E.STAY_K[id] || L.length > 3) return null;
+    return stgP('walk', 'f', ['stay' + (L.length + 1)], 54);
+  }
+  // 點到的是不是 v17 的東西 → true＝開了
+  // 櫃子的提示：看過這張的年份＝這一碼記下來（從提示點進箱子、或打開它的唱片資訊）
+  function sawYr7(id) { var K = v17r(save.run, 'lock') && UI.screen === 'night' ? E.lockOf(save.run) : null; if (K && !K.open && K.q.some(function (q) { return q && q.id === id && q.d == null; })) { doChoose({ type: 'x17', w: 'lock', act: 'saw', id: id }); return true; } return false; }
+  function hit17(r, action) {
+    var m = /^x17:(sup|stay|lock|cat|tri)(?::(\d+))?$/.exec(action), w = m ? m[1] : action === 'cat' && v17r(r, 'cat') ? 'cat' : null, i = m && m[2] != null ? +m[2] : null; if (!w) return false;
+    if (w === 'sup') { var u = v17r(r, 'sup') ? E.supOf(r, C).filter(function (x) { return x.i === i && x.st !== 2; })[0] : null; if (u) open17({ w: 'sup', i: i }, action, 'sup' + i); return true; }
+    if (w === 'stay') {
+      var e = v17r(r, 'stay') ? E.stayOf(r, C).filter(function (x) { return x.i === i; })[0] : null; if (!e) return true;
+      if (e.st === 2) { var I = V17U('stay.idle') || []; if (I.length) { sfx('tick'); stageSay('s' + E.stayOf(r, C).indexOf(e), I[(e.pos + (UI.idle17 = (UI.idle17 | 0) + 1)) % I.length], null, 2200); } return true; }   // 聊過了：說一句「我留下來看你打」
+      saw17('stay' + e.pos, true); open17({ w: 'stay', i: i }, action, 'stay' + i); return true;
+    }
+    if (!v17r(r, w)) return true;
+    if (w === 'lock') { var K = E.lockOf(r); if (!K) return true; if (K.open) { sfx('tick'); return true; } saw17(lockKey(K), true); open17({ w: 'lock' }, 'x17-cab', 'lock'); return true; }
+    saw17(w, true); open17({ w: w }, w === 'cat' ? 'cat' : 'x17-tri', w); return true;
+  }
+  function open17(q, hot, k) {
+    var T0 = TUT(); if (T0 && T0.dismissSoft) try { T0.dismissSoft(); } catch (_) {}
+    crowdCall('chatClose'); bangSaw(k); sfx('tick'); persist();
+    var s = floatSheet('', 'ev16 ev17'); UI.evEl = s; UI.evHot = q.w === 'ev' ? 'ev:' + q.i : 'x17:' + q.w + (q.i != null ? ':' + q.i : ''); UI.evDid = false; UI.hot17 = hot; EV7().open(s, q); focus17(s);
+  }
+  function focus17(s) { var st = UI.stage; if (!st || !st.focus || !s.isConnected) return; Promise.resolve(st.focus(UI.hot17, { panelMin: s.need16 || s.offsetHeight, ms: 300 })).catch(function (x) { console.error(x); }); }
+  var PX17 = {};
+  function px17(spr, pose, n) {   // 小人的圖（events17.js 你來放那一格）
+    var H7 = W.DipLabChars; if (!H7) return ''; var f = (n | 0) % ((H7.POSES && H7.POSES[pose]) || 1), k = spr + '|' + pose + '|' + f;
+    if (PX17[k] == null) { try { PX17[k] = H7.toDataURL(H7.npc(spr), pose, f, { scale: 3 }) || ''; } catch (e) { PX17[k] = ''; } } return PX17[k];
+  }
+  function tag7(c) { var r = save && save.run; return (c && r && (r.bag || []).indexOf(c.id) >= 0 && v8TagOf(r, c.id)) || null; }   // 背包裡那張帶的籤
+  function configEv7(o) {
+    if (!EV7()) return;
+    EV7().config(Object.assign({}, o, {
+      choose: function (ch) { var x = doChoose(ch); if (x && x.ok) { UI.evDid = true; if (ch.w === 'cat') { var M = E.catOf(save.run); if (M) save.cat17 = M.n; } persist(); sync17(); } return x; },
+      still: function () { return !!(UI.modal || UI.page || (CI() && CI().isOpen())); },
+      person: function (id) { var en = C.enemies[id] || {}; return { spr: enemySpr(en), name: en.name || '' }; }, sprite: px17,
+      binName: function (b) { var x = C.bins && C.bins[b]; return x && x.zh ? '「' + x.zh + '」' : '店裡'; },
+      goBin: function (b, id) { if (UI.evEl) { UI.evEl.remove(); syncFloat(); } if (UI.screen === 'night' && save.run) later(function () { econCall('openBin', id ? { key: b, id: id } : b); if (id) later(function () { sawYr7(id); }, 900); }, 60); },   // 箱子裡就寫著年份：從提示點過來＝看到了
+      condZh: function (g) { return CD() ? CD().zh(g) : ''; },
+      music: { play: function (c, m) { var f = FX(); return f.music.play(c, Object.assign({ fadeMs: 300, exclusive: true, giveUpMs: 6000 }, m)); }, rate: function (x) { var f = FX(); try { return f.music.rate(x); } catch (_) { return false; } }, stop: function () { var f = FX(); try { if (f && f.music) f.music.stop({ fadeMs: 500 }); } catch (_) {} } },
+      drawn17: function (el, q, e, fin) { tall16(el); moreCue(el); if (fin && UI.bangL) UI.bangL.forEach(function (b) { if (b.id === (q.w === 'ev' ? 'ev:' + q.i : q.i != null ? 'x17:' + q.w + ':' + q.i : 'x17:' + q.w)) b.off = true; }); if (UI.evEl === el) focus17(el); }
+    }));
+  }
   function configEv() {
-    if (!EV()) return;
-    EV().config({ content: function () { return C; }, run: function () { return save && save.run; }, sfx: sfx, rm: rm, speed: speed,
+    if (!EV()) return; var CFG = configEv0(); EV().config(CFG); configEv7(CFG);
+  }
+  function configEv0() {
+    return ({ content: function () { return C; }, run: function () { return save && save.run; }, sfx: sfx, rm: rm, speed: speed,
       choose: function (ch) { var x = doChoose(ch); if (x && x.ok) { UI.evDid = true; persist(); } return x; },
-      head: function (spr, px) { return headHTML(spr === 'owner' ? 'owner' : spr, px); }, cover: function (c, o) { return coverHTML(c, Object.assign({ info: false, badge: false, frame: false }, o)); },
+      head: function (spr, px) { return headHTML(spr === 'owner' ? 'owner' : spr, px); }, cover: function (c, o) { return coverHTML(c, Object.assign({ info: false, badge: false, frame: false, tag: tag7(c) }, o)); }, tagName: function (c) { return v8TagName(tag7(c)); },
       stars: function (c) { var r = save.run; return r && r.bag.indexOf(c.id) >= 0 ? luStarsHTML(r, c.id) : starsHTML(c, v7r(r, 'a3') ? { v7: true } : null); },
       cond: function (g) { return CD() ? CD().stk(g, { cls: 'in' }) + '<span class="cz">' + esc(CD().zh(g)) + '</span>' : ''; }, info: function (id) { sfx('tick'); info(id, { from: 'event' }); },
       sound: function () { var f = FX(); try { return !!(f && f.music && f.soundState && f.soundState() !== 'off' && soundOn()); } catch (_) { return false; } },
       music: { play: function (c) { var f = FX(); return f.music.play(c, { fadeMs: 300, exclusive: true, giveUpMs: 6000 }); }, stop: function () { var f = FX(); try { if (f && f.music) f.music.stop({ fadeMs: 500 }); } catch (_) {} } },
-      drawn: function (el, e) { moreCue(el); if (e.st === 2 && UI.bangL) UI.bangL.forEach(function (b) { if (b.id === 'ev:' + e.i) b.off = true; }); if (UI.evEl === el) evFocus(el, e.i); }, close: function () { if (UI.evEl) { UI.evEl.remove(); syncFloat(); evShut(); } } });
+      drawn: function (el, e) { tall16(el); moreCue(el); if (e.st === 2 && UI.bangL) UI.bangL.forEach(function (b) { if (b.id === 'ev:' + e.i) b.off = true; }); if (UI.evEl === el) evFocus(el, e.i); }, close: function () { if (UI.evEl) { UI.evEl.remove(); syncFloat(); evShut(); } } });
   }
   // ---------------- v8 委託（dev/v8/SPEC.md §4、§6-4；施工筆記 dev/v8/build/NOTES-U2.md）
   //   存檔 save.v8＝{ told（聽過的那一件的鍵：「！」收掉、細條點了只講提示＋名字）, came（為那一件推門進來過：重畫不再推門）, lapse（過期那句講過的那一件） }；
@@ -7768,7 +7879,7 @@
   function luN() { return Math.max(1, ((E.luCfg ? E.luCfg(C) : C.lineup) || {}).n | 0 || 5); }
   function luMode() { return ((E.luCfg ? E.luCfg(C) : C.lineup) || {}).benchMode || 'worn'; }
   // 讀檔整理（SPEC-I §10 fixRun；validRun 之前）：上場鍵型別錯的修、不在包包的拿掉；開關關著＝這些鍵整組拿掉（退回現況）
-  function fixRun(r) { if (r && typeof r === 'object' && !Array.isArray(r) && Array.isArray(r.bag) && E.fixLineup) { try { E.fixLineup(r, C, { v16: V16Q == null ? true : V16Q }); } catch (e) { console.error(e); } } }   // v16＝改版前開的那一趟也換成現在的畫面（engine move16；?v16=0 不換）
+  function fixRun(r, s) { if (r && typeof r === 'object' && !Array.isArray(r) && Array.isArray(r.bag) && E.fixLineup) { try { if (E.dupSync) E.dupSync(C, r); E.fixLineup(r, C, { v16: V16Q == null ? true : V16Q, v17: V17Q == null ? true : V17Q, cat: ((s || save || {}).cat17 | 0) }); } catch (e) { console.error(e); } } }   // v16＝改版前開的那一趟也換成現在的畫面（engine move16；?v16=0 不換）
   // 一張唱片的耐聽：left＝還剩幾格、n＝聽膩幾層
   function wearOf(r, id) {
     var W0 = (E.wearCfg ? E.wearCfg(C) : C.wear) || {}, G = Math.max(1, W0.grooves | 0), mx = Math.max(0, W0.maxLayers | 0);
@@ -8835,7 +8946,7 @@
   }
   function onStageAction(action, hot) {
     if (!action) return;
-    if (UI.popTapAt && Date.now() - UI.popTapAt < 800) { UI.popTapAt = 0; if (!UI.popPass || !UI.popPass.test(action)) return; }   // v12：這一下是在關小卡（popDown）；點箱子、櫃檯、老闆例外：收掉、順便開那一個
+    if (UI.popTapAt && Date.now() - UI.popTapAt < 800) { UI.popTapAt = 0; if (!UI.popPass || !UI.popPass.test(action) || action === UI.popHot) return; }   // v12：這一下是在關小卡（popDown）；點箱子、櫃檯、老闆例外：收掉、順便開那一個
     if (action === 'duel' && UI.screen === 'night' && save.run && save.run.v9 && Date.now() - (UI.oSayOffAt || 0) < 450) return;   // v12：這一下是在點掉老闆那句，不要順便開打
     if ((UI.screen === 'duel' || UI.screen === 'reward') && ace10() && UI.stage && Date.now() - (UI.stage.waitTapAt || 0) < 450) return;   // v12：對決、領獎時這一下是在點掉台上那句話，不要順便點到後面的箱子（老闆又多一句「打完再翻。」，還要再點一次）
     var ci = CI(); if (ci && ci.isOpen()) return;
@@ -8843,6 +8954,7 @@
     var scr = UI.screen, m;
     if ((action === 'now' || (hot && hot.id === 'now')) && scr === 'scene' && ace10() && qs('#panel > .lb-sheet.guess')) return;   // v12：正在猜「現在播的是哪張」：櫃檯上寫 NOW 的那張先不能點（點開不是洩漏答案，就是看到另一張）
     if ((m = /^wall-record:(.+)$/.exec(action))) { info(m[1], { from: 'stage' + (condK(save.run) && !(hot && hot.id === 'now') ? '-e' : '') }); return; }
+    if (scr === 'night' && !evAway()) return;
     if (scr === 'night' && evHit(action)) return;                       // v16 店裡的「！」
     if ((m = /^wall-painted:(.+)$/.exec(action))) { info(paintedCard(m[1], hot && hot.label), { from: 'stage' }); return; }
     // 你家（聆聽室）：房間裡的熱點自己處理（走過去才開面板）；台北地圖的小房子＝回你家
@@ -8855,7 +8967,7 @@
     if ((m = /^talk:(?!owner$)([a-z0-9]+)$/.exec(action))) { talkWho(m[1], hot); return; }
     if (action === 'talk:owner' || action === 'owner') crowdCall('chatClose');   // 點老闆＝收掉客人的泡泡（同時只有一個人在講）
     // 今天的攤位（第 C 波 SPEC-C §4.3-6）：箱子、收音機、櫃檯、對戰台＝「先逛完今天的攤位。」；試聽機照開今日推薦、門口照看客人、老闆照聊
-    if (scr === 'night' && save.run && E.nextStep(save.run) === 'stall' && /^(?:(?:crate|bin):.+|radio|counter|duel)$/.test(action)) {
+    if (scr === 'night' && save.run && E.nextStep(save.run) === 'stall' && /^(?:(?:crate|bin|x17):.+|radio|counter|duel)$/.test(action)) {
       if (W.DipLabStalls && W.DipLabStalls.busy && W.DipLabStalls.busy(action)) return;
       if (save.run.v9 && Date.now() - (UI.oSayOffAt || 0) < 450) return;   // v12 S-08：這一下是在點掉老闆那句（泡泡在按下去時收），不要再跳吐司蓋住他的下一句
       sfx('tick'); toast(stallBusyText()); return;
@@ -10462,6 +10574,58 @@
     else if (k === 'wall') tryOnNight(function () { if (UI.screen === 'night' && save.run === r && econ() && econ().openBin) econ().openBin('picks'); });
     else if (k === 'ap') later(function () { var b = UI.screen === 'night' && save.run === r && qs('.st-mt[data-k=fortune]'); if (!b) return; b.click(); later(function () { var a = D.activeElement; if (a && a !== D.body && a.blur) a.blur(); }, 60); }, 1500);
   }
+  var TRY17_SUP = [['tea', 'copy'], ['pocket', 'sleeve'], ['poster', 'review'], ['borrow', 'polish'], ['reissue', 'give'], ['decor', 'rescue']];
+  var TRY17_K = ['sup', 'stay', 'lock', 'tri', 'cat', 'spin', 'dj'];
+  function TR17(k) { var t = V17U('try.' + k); return typeof t === 'string' ? t : ''; }
+  function try17Has() { return !!TR17('sec') && try16Has() && V17Q !== '0' && !!(E.v17Cfg && E.v17Cfg(C)) && !!EV7(); }
+  function tryPut17(r, k) {
+    if (r.hp > r.maxHp - 6) r.hp = Math.max(1, r.maxHp - 6); r.money = Math.max(r.money | 0, 9000); delete r.ask; r.ev16 = { pos: r.pos, L: [], h: [] }; delete r.ui17;
+    if (k === 'sup') {
+      var L = TRY17_SUP[tryCnt('sup17', 1) % TRY17_SUP.length];
+      if (L.indexOf('rescue') >= 0 && condK(r)) { var x = r.bag.filter(function (id) { var c = card(id); return c && !c.tier && id !== r.aceId; }).slice(-1)[0]; if (x && r.bag.length > 6) { r.bag.splice(r.bag.indexOf(x), 1); delete r.cond.c[x]; r.cond.lost = (r.cond.lost || []).concat([{ id: x, pos: r.pos - 1, pk: E.peak(card(x)), pw: E.peak(card(x)) }]); } }
+      E.supPut(r, C, L);
+    } else if (k === 'spin' || k === 'dj') { E.supPut(r, C, []); E.evPut(r, C, [k], 'try17' + k + tryCnt('ev17', 1)); }
+    else {
+      E.supPut(r, C, []);
+      if (k === 'tri') {   // 背包湊不到三張一樣星數的：補四張 3 星的進去，不然按了只看到「下次再來」
+        delete r.tri17; var q3 = E.triOf(r, C), n3 = tryCnt('tri17', 1);
+        if (q3 && !q3.can) Object.keys(C.cards).filter(function (id) { var c = C.cards[id]; return !c.tier && c.coverUrl && r.bag.indexOf(id) < 0 && E.peak(c) === 3; }).slice(n3 * 4 % 200).slice(0, 4).forEach(function (id) { r.bag.push(id); if (r.stats && r.stats.bought) r.stats.bought.push(id); });
+      }
+      if (k === 'cat') { save.cat17 = Math.min(100, Math.max(28, (save.cat17 | 0) + (r.tryc17 ? 30 : 0))); r.tryc17 = 1; r.cat17 = { n: save.cat17 }; }
+      if (k === 'lock' && r.lock17 && r.lock17.id && !r.lock17.open) { E.fixLineup(r, C, { v16: true, v17: true, cat: save.cat17 }); (E.lockOf(r) || { q: [] }).q.forEach(function (q) { if (q && q.id && q.d == null) E.choose(r, C, { type: 'x17', w: 'lock', act: 'saw', id: q.id }); }); }
+      E.fixLineup(r, C, { v16: true, v17: true, cat: save.cat17 });
+    }
+    persist();
+  }
+  function tryS17(k, again) {
+    var r = save.run;
+    if (!again) {
+      if (r && !r.over && r.tryc && UI.screen === 'night' && !UI.going && E.nextStep(r) === 'fight' && v17r(r, 'sup') && k !== 'lock' && k !== 'stay') { tryPut17(r, k); go('night'); return tryOpen17(r, k); }
+      if (r && !r.over && !inPrologue(r) && !r.tryc) tryCondMine(r);
+      if (r && r.over) endKeep(r);
+      leaveDuel(); UI.ending = null; UI.auto = null; save.run = null; return tryReload('s17:' + k);
+    }
+    trySeenPick(); save.seen.night = true;
+    r = createRun({ ace: tryNewbie(), prologue: false }); delete r.carryAsk; r.tryc = 1;
+    if (E.canBargainPick(r)) { var ch = E.bargainPolicy(r, C), res = E.choose(r, C, ch); if (res && res.ok) res.effects.forEach(function (x) { if (x.gainCard) gotCard(r, x.gainCard); }); }
+    var keep = {}; S15KEEP.forEach(function (x) { keep[x] = JSON.stringify(save[x]); });
+    try {
+      try15To(r, k === 'stay' || k === 'lock' ? 9 : 7); tryPut17(r, k);
+      if (condK(r)) { r.cond.news = []; r.bag.forEach(function (id) { if (E.condOf(r, id).star > 0) tryGr(r, id, Math.max(0, tryLow(r) - 1)); }); }
+    } catch (e) { console.error(e); }
+    S15KEEP.forEach(function (x) { if (x === 'seen') return; if (keep[x] === undefined) delete save[x]; else save[x] = JSON.parse(keep[x]); });
+    save.prologueDone = true; persist(); go('night'); tryOpen17(r, k);
+  }
+  // 按哪一顆就直接打開哪一樣（店裡最多冒四顆泡泡，櫃子、換片箱常常排不進去，只回到店裡會找不到）；補給、手下敗將留在店裡讓你自己點
+  function tryOpen17(r, k) {
+    if (k === 'sup' || k === 'stay') return;
+    tryOnNight(function () {
+      if (UI.screen !== 'night' || save.run !== r || UI.going || qs('.lb-sheet', app())) return;
+      var e = k === 'spin' || k === 'dj' ? E.evOf(r, C).filter(function (x) { return x.k === k && x.st !== 2; })[0] : null; if ((k === 'spin' || k === 'dj') && !e) return;
+      onStageAction(e ? 'ev:' + e.i : 'x17:' + k);
+      later(function () { var f = D.activeElement; if (f && f !== D.body && f.blur) f.blur(); }, 60);   // 不是手指點開的：✕ 不要框起來
+    });
+  }
   function tryS15(k, again) {
     var r0 = save.run;
     if (!again) {
@@ -10939,6 +11103,7 @@
     // 片況（2026-12-24）：最上面一段
     var CT = W.DipLabCond, own = !save.run || save.run.over || save.run.tryc ? tryCondMine() : null, s15 = !try15Has() ? '' : '<p class="sec">' + esc(TR15('try.sec')) + '</p>' + ['tally', 'boss', 'end'].map(function (k) { return row10('s15:' + k, TR15('try.' + k), TR15('try.' + k + 'Sub')); }).join('') +
       (own ? row10('cond:mine', CT.tryTx('mine'), CT.tryTx('mineSub', { pos: own.pos })) : '');      // v15 結算三顆排最上面；「回到原本那一趟」只出一顆，跟著最上面這一段
+    var s17 = !try17Has() ? '' : '<p class="sec">' + esc(TR17('sec')) + '</p>' + TRY17_K.map(function (k) { return row10('s17:' + k, TR17(k), TR17(k + 'Sub')); }).join('');   // v17 每場之間：排最上面
     var s16 = !try16Has() ? '' : '<p class="sec">' + esc(TR16('try.sec')) + '</p>' + ['pre', 'ev', 'wall', 'ap'].map(function (k) { return row10('s16:' + k, TR16('try.' + k), TR16('try.' + k + 'Sub')); }).join('');   // v16 四顆排最上面
     if (s15) own = null;
     var sCd = !CT || !(condK(save.run) || tryCondNew()) || !CT.tryTx('sec') ? '' : '<p class="sec">' + esc(CT.tryTx('sec')) + '</p>' +
@@ -10958,7 +11123,7 @@
     var dk = dkOn(null), dkBtn = !dk || !dkU('tryDeck') ? '' : '<p class="sec">' + esc(dkU('trySec')) + '</p><button type="button" class="lb-btn two wide" data-t="v7_deck">' + esc(dkU('tryDeck')) + '<span class="sub">' + esc(dkU('tryDeckSub')) + '</span></button>';
     var s7 = !tryV7Has() ? '' : dkBtn + '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].filter(function (k) { return !dk || (k !== 'lu' && k !== 'rest'); }).concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
-      '<div class="bg" hidden aria-live="polite"></div>' + s16 + s15 + sCd + sSw + s10 + s7 + s4 + s3 +
+      '<div class="bg" hidden aria-live="polite"></div>' + s17 + s16 + s15 + sCd + sSw + s10 + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].filter(function (k) { return !tryCondOn() || (k !== 'wear' && k !== 'back'); }).map(btn).join('') +
       '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +
@@ -10974,7 +11139,7 @@
       tryUnlock();
       tryPanel(false);
       if (/^v7_/.test(t)) tryV7(t.slice(3));
-      else if (/^cond:/.test(t)) tryCond(t.slice(5)); else if (/^s15:/.test(t)) tryS15(t.slice(4)); else if (/^s16:/.test(t)) tryS16(t.slice(4));
+      else if (/^cond:/.test(t)) tryCond(t.slice(5)); else if (/^s15:/.test(t)) tryS15(t.slice(4)); else if (/^s16:/.test(t)) tryS16(t.slice(4)); else if (/^s17:/.test(t)) tryS17(t.slice(4));
       else if (/^a10\d$/.test(t)) tryA10(+t.slice(3)); else if (t === 'ace2') tryAce2(); else if (t === 'tut10') replayTutorial(); else if (t === 'swap') trySwap();
       else if (t === 'skip') tryFresh(); else if (t === 'dig') tryDig(); else if (t === 'spar') trySparGo();
       else if (t === 'bgm') tryBgm(); else if (t === 'duel') tryDuel(); else if (t === 'hint') tryHint();
@@ -11000,7 +11165,7 @@
     if (UI.screen !== 'title' || !UI.stage || !UI.stallsOk || (n < 30 && C.poolLoaded && !C.mediaReady && !MEDIA.bad)) { if (n < 60) setTimeout(function () { tryResume(act, n + 1); }, 200); return; }
     if (act === 'fresh') toast(TK('skipOk'));
     else if (/^v7go:/.test(act)) tryV7Go(act.slice(5));
-    else if (/^cond:/.test(act)) tryCond(act.slice(5), true); else if (/^s15:/.test(act)) tryS15(act.slice(4), true); else if (/^s16:/.test(act)) tryS16(act.slice(4), true);
+    else if (/^cond:/.test(act)) tryCond(act.slice(5), true); else if (/^s15:/.test(act)) tryS15(act.slice(4), true); else if (/^s16:/.test(act)) tryS16(act.slice(4), true); else if (/^s17:/.test(act)) tryS17(act.slice(4), true);
     else if (act === 'dig') tryDig();
     else if (act === 'bgm') tryBgm();
     else if (act === 'spar') trySparGo();
@@ -11194,6 +11359,7 @@
     UI.econOk = true;
     stg('blind', blindNow);                           // v8 盲選：新進那箱上的牛皮紙小包
     stg('bang', bangNow);                             // v16 店裡的「！」：現在有哪幾顆
+    stg('x17', function () { return UI.x17S || null; });   // v17 櫃子、木箱、沙發、檯燈、霓虹燈
     stg('wall', wallNow);                             // v16 牆上的頂點名盤：這一趟掛的那十張
     try {
       X.configure({ content: C, engine: E, stage: UI.stage, ds12: ds12, run: function () { return save.run; }, choose: doChoose,
@@ -12418,7 +12584,7 @@
       return mediaJson(r, kick);
     }).then(function (m) {
       clearTimeout(tm); clearTimeout(cap);
-      return new Promise(function (res) { idle(function () { var n = 0; try { n = C.attachMedia(m); } catch (e) { console.error(e); } res(n); }, 0); });
+      return new Promise(function (res) { idle(function () { var n = 0; try { n = C.attachMedia(m); if (E && E.dupSync && save && save.run) E.dupSync(C, save.run); } catch (e) { console.error(e); } res(n); }, 0); });
     }).then(function (n) {
       MEDIA.busy = false;
       if (!n) { MEDIA.bad = true; console.warn('[media] cards-media.json 版本或列數跟 cards-pool.js 不合，不套（新卡先用專輯名字卡）'); mediaReady(); fin(false); return; }
@@ -12465,7 +12631,7 @@
     D.addEventListener('pointerdown', bgmTap, true); D.addEventListener('keydown', bgmTap, true); bgmTap();
     // 出了輪播畫面後的點擊（click＝iOS 認得的手勢）：audioSession 切回 'playback'、舊 iOS 的循環靜音 <audio> 再開（審查 M4）
     D.addEventListener('click', function () { if (!BGM.zone && f && f.sessionPlayback) try { f.sessionPlayback(); } catch (_) {} }, true);
-    if (PR()) PR().config({ content: function () { return C; }, head: headHTML });
+    if (PR()) PR().config({ content: function () { return C; }, head: headHTML, cover: function (id) { return coverHTML(card(id), { badge: false }); } });
     configEv();
     if (WT()) WT().config({ run: function () { return save && save.run; }, content: function () { return C; }, cover: function (c) { return coverHTML(c, { info: false, badge: false, frame: false }); }, relic: function (px) { return pix(LAB_ICONS.headphone, px); } });
     if (CD()) CD().config({ run: function () { return save && save.run; }, content: function () { return C; }, v15: V15Q === '0' ? false : null });   // 片況（cond.js；2026-12-24）：每一次都讀現在這一趟，讀檔、開新的一趟、放棄都跟得上（序章那一場它自己回「沒有」）

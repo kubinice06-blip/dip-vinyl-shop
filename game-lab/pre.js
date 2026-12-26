@@ -3,7 +3,8 @@
  *   點唱盤台、點站在那裡的客人、「就他了」、最下面「去唱盤台 ▸」都會先到這一頁：他是誰、兩個人的數字對照、他常出什麼、打贏要哪一樣、要不要挑戰，最下面「先不打」「開打 ▸」。
  *   這支只畫：數字從 engine preOf 拿、獎勵從 want.js（wantOf）拿、字在 content.js 的 C.v16.ui；進出、鏡頭、開打在 ui.js 的 SCREENS.pre。
  *   沒有 run.v16 的一趟（舊的、?v16=0、?v15=0、?v9=0）＝E.preOf 回 null＝這一頁不會出現，照原本的流程。
- *   ui.js 給：config({ content, head(spr, px)→HTML, relic(px)→HTML, axis(a)→'冷門' })
+ *   v17（dev/v17/SPEC.md）：這一場多的（茶、海報、借來的、不能用的、他第一手放哪張）＝他的聲望旁邊「＋3」、數字下面一排小籤；P.x17 沒有＝一個字都不多
+ *   ui.js 給：config({ content, head(spr, px)→HTML, relic(px)→HTML, axis(a)→'冷門', cover(id)→HTML })
  */
 (function () {
   'use strict';
@@ -58,8 +59,8 @@
   function vs(P) {
     var K = [['hp', U('hp'), ''], ['atk', U('atk'), U('atkSub')], ['def', U('def'), U('defSub')]], me = P.me, up = P.up && P.up.on ? P.up : null;
     var td = function (who, k) {
-      var a = who === 'he' ? P[k] : me[k], b = who === 'he' ? me[k] : P[k], hot = who === 'he' && up && up.k === k;
-      return '<span class="n' + (a < b ? ' lo' : '') + (hot ? ' hot' : '') + '" data-k="' + k + '">' + a + (who === 'me' && k === 'hp' ? '<small>/' + me.maxHp + '</small>' : '') + (hot ? '<em>＋' + up.n + '</em>' : '') + '</span>';
+      var a = who === 'he' ? P[k] : me[k], b = who === 'he' ? me[k] : P[k], add = who !== 'he' ? 0 : (up && up.k === k ? up.n : 0) + (k === 'hp' && P.x17 && P.x17.up > 0 ? P.x17.up : 0), hot = add > 0;
+      return '<span class="n' + (a < b ? ' lo' : '') + (hot ? ' hot' : '') + '" data-k="' + k + '">' + a + (who === 'me' && k === 'hp' ? '<small>/' + me.maxHp + '</small>' : '') + (hot ? '<em>＋' + add + '</em>' : '') + '</span>';
     };
     return '<div class="p16-vs"><i></i>' + K.map(function (q) { return '<span class="k">' + esc(q[1]) + (q[2] ? '<small>' + esc(q[2]) + '</small>' : '') + '</span>'; }).join('') +
       '<b class="w">' + esc(U('vs')) + '</b>' + K.map(function (q) { return td('he', q[0]); }).join('') +
@@ -70,6 +71,17 @@
     if (!P.main) return ''; var u = V().ui || {};
     return '<div class="p16-m"><span>' + fillAx(u.main || '', P.main) + '</span><span>' + fillAx((P.beat ? u.beat : u.beat0) || '', P.ctr).replace('{n}', P.beat) + '</span></div>';
   }
+  // ---- v17 這一場多的：一樣一個小籤（最多就是上一站拿的那兩樣＋他第一手放哪張） ----
+  function U7(k, o) { var t = ((C().v17 || {}).ui || {}).pre, s = t && t[k]; return typeof s === 'string' ? esc(s).replace(/\{(\w+)\}/g, function (m, q) { var v = o && o[q]; return v == null ? m : q === 'a' && ZH[v] ? ax(v) : esc(v); }) : ''; }
+  function more(P) {
+    var x = P.x17; if (!x) return ''; var L = [], cv = function (id) { return CFG.cover && (C().cards || {})[id] ? CFG.cover(id) : ''; }, al = function (id) { return ((C().cards || {})[id] || {}).album || ''; }, no = [];
+    if (x.tip) L.push('<span class="c tp">' + cv(x.tip.id) + '<span>' + U7('tip', { album: al(x.tip.id) }) + '</span></span>');
+    if (x.star) Object.keys(x.star).forEach(function (a) { L.push('<span class="c">' + U7('star', { a: a, n: x.star[a] }) + '</span>'); });
+    if (x.lend) { L.push('<span class="c">' + cv(x.lend.id) + '<span>' + U7('lend') + '</span></span>'); no.push(x.lend.dep); }
+    (x.hold || []).forEach(function (id) { no.push(id); }); if (no.length) L.push('<span class="c no">' + no.map(cv).join('') + '<span>' + U7('no') + '</span></span>');
+    if (x.star && x.pay < 1) L.push('<span class="c no">' + U7('pay') + '</span>');
+    return L.length ? '<div class="p16-x">' + L.join('') + '</div>' : '';
+  }
   function chal(P) {
     var x = P.up; if (!x) return '';
     return '<button type="button" class="p16-up' + (x.on ? ' on' : '') + '" data-a="up" role="switch" aria-checked="' + !!x.on + '"><i class="sw" aria-hidden="true"></i><span class="x"><b>' + esc(U('up')) + '<span class="g">' + esc(upGain(x)) + '</span></b><small>' + esc(upText(x)) + '</small></span></button>';
@@ -78,7 +90,7 @@
   // ---- 整頁 ----  o：{ name, spr, tags [字…], line 名字下面那行, ace }
   function html(P, w, o) {
     return '<div class="p16-who"><span class="hd">' + (CFG.head ? CFG.head(o.spr, 48) : '') + '</span><div class="t"><b class="nm">' + esc(o.name) + '</b>' + (o.tags || []).map(function (t) { return '<span class="gtag">' + esc(t) + '</span>'; }).join('') +
-      (o.line ? '<small>' + esc(o.line) + '</small>' : '') + '</div></div>' + vs(P) + habit(P) + '<div class="p16-pz">' + prize(w, P, o) + '</div>' + chal(P) +
+      (o.line ? '<small>' + esc(o.line) + '</small>' : '') + '</div></div>' + vs(P) + habit(P) + more(P) + '<div class="p16-pz">' + prize(w, P, o) + '</div>' + chal(P) +
       '<div class="p16-f"><button type="button" class="lb-btn big key" data-a="stay">' + esc(U('stay')) + '</button><button type="button" class="lb-btn pri big key" data-a="fight" data-tut="pre-go">' + esc(U('fight')) + '</button></div>';
   }
   // 只換會變的那幾塊（開關挑戰、換一樣）：頭像、鈕不重畫
@@ -88,7 +100,7 @@
     var b = box.querySelector('.p16-up'); if (b && P.up) { b.classList.toggle('on', !!P.up.on); b.setAttribute('aria-checked', String(!!P.up.on)); }
   }
   // 矮螢幕放不下：先收說明小字，再收間距
-  function fit(box, ok) { ['t1', 't2', 't3'].some(function (k) { if (ok()) return true; box.classList.add(k); return false; }); }
+  function fit(box, ok) { ['t1', 't2', 't3', 't4', 't5', 't6'].some(function (k) { if (ok()) return true; box.classList.add(k); return false; }); }
 
   // ---- 來客畫面最下面那一顆 ----  o：{ name, spr, again, late 他還沒走進來（傳說藏家） }
   function door(o) {

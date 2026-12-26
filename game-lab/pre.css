@@ -25,6 +25,11 @@
 /* 他常出什麼、你剋得到幾張 */
 .p16-m{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font:400 14px/22px var(--zh);}
 .p16-m .ax{display:inline-block;margin:0 2px;padding:0 5px;font:700 13px/19px var(--zh);color:#fff;background:var(--bc);}
+/* v17 這一場多的：小籤一排；拿不到、不能用的＝橘 */
+.p16-x{display:flex;flex-wrap:wrap;gap:5px 6px;margin-top:-2px;} .p16-x .c{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:26px;box-sizing:border-box;padding:1px 7px;font:700 13px/20px var(--zh);border:1.5px solid var(--ink);background:#fffbe9;}
+.p16-x .c.no{color:#c25700;border-color:#c25700;background:#fff8f1;} .p16-x .c .ax{margin:0 2px;padding:0 5px;font:700 12px/18px var(--zh);color:#fff;background:var(--bc);}
+.p16-x .c .lb-cv{flex:none;width:22px;height:22px;margin-left:-5px;border-width:0;box-shadow:none;} .p16-x .c .lb-cv+.lb-cv{margin-left:0;} .p16-x .c .lb-cv .alt{display:none;}
+.p16-x .tp>span:last-child{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
 /* 打贏要哪一樣 */
 .p16-ask h4{margin:0 0 5px;font:700 15px/20px var(--zh);letter-spacing:.02em;}
 .p16-ask.up h4{color:#c25700;}
@@ -72,6 +77,9 @@
 .pre16.t2 .p16-who small{margin-top:0;line-height:16px;} .pre16.t2 .p16-who .nm{line-height:23px;font-size:19px;}
 .pre16.t3 .p16-c .x small{display:none;}
 .pre16.t3 .p16-c{min-height:50px;}
+.pre16.t4 .p16-ask h4{display:none;} .pre16.t4{gap:5px;} .pre16.t4 .p16-x{gap:3px 4px;} .pre16.t4 .p16-x .c{min-height:22px;gap:4px;padding:0 5px;font-size:12px;line-height:18px;border-width:1px;} .pre16.t4 .p16-x .c .lb-cv{width:18px;height:18px;margin-left:-4px;} .pre16.t4 .p16-x .c .lb-cv+.lb-cv{margin-left:0;} .pre16.t4 .p16-x .c .ax{padding:0 3px;line-height:16px;}
+.pre16.t5{gap:4px;} .pre16.t5 .p16-who{min-height:38px;} .pre16.t5 .p16-who .hd{width:38px;height:38px;} .pre16.t5 .p16-who .hd svg{-webkit-transform:translateX(-50%) scale(1.08);transform:translateX(-50%) scale(1.08);} .pre16.t5 .p16-vs{padding:0;} .pre16.t5 .p16-up{min-height:42px;padding-top:1px;padding-bottom:1px;} .pre16.t5 .p16-c{min-height:46px;} .pre16.t5 .p16-f .lb-btn{min-height:44px;}
+.pre16.t6 .p16-x{flex-wrap:nowrap;overflow:hidden;} .pre16.t6 .p16-x .c{white-space:nowrap;flex:none;} .pre16.t6 .p16-x .c.tp{flex:0 1 auto;min-width:0;}
 @media (max-width:379px){.p16-c{gap:6px;padding-left:6px;} .p16-c .x b{font-size:15px;letter-spacing:-.01em;}}
 /* 高的螢幕：面板放大一點，不要整塊縮在最下面 */
 @media (min-height:800px){

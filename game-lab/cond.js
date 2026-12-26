@@ -55,7 +55,7 @@
   // n＝只寫洗過幾次（唱片醫生那頁：整新還洗得乾淨，不能寫「洗不動了」）；full＝洗滿了：現在還乾淨也先講，不要等有雜音了才發現
   // 手上有「全部洗好」（run.cond.tk＝2）：洗不動的也洗得動＝不能寫「洗不動了」，掉到有雜音的都寫「找老闆洗」
   function allFree(r) { r = run(r); return on(r) && r.cond.tk === 2; }
-  function washedTx(q, n) { return !q || !(q.washed > 0) ? '' : !n && (q.spent || q.full) ? ui('washMax', { n: q.washed }) : q.washed === 1 ? ui('wash1') : ui('washN', { n: q.washed }); }
+  function washedTx(q, n) { return q && q.fin ? ((C().v17 || {}).ui || {}).fin || '' : !q || !(q.washed > 0) ? '' : !n && (q.spent || q.full) ? ui('washMax', { n: q.washed }) : q.washed === 1 ? ui('wash1') : ui('washN', { n: q.washed }); }
 
   // ---- 對決（duel.js）：卡上帶著引擎給的 c.cnd；沒有＝'' ----
   //   v15：cnd.fx＝這張剛洗好、這場還沒播（三種屬性已經各多 1 星）；播過了引擎就把 fx 拿掉＝換回普通的貼紙
@@ -115,7 +115,7 @@
   function downTx(down, r) {
     var A = (Array.isArray(down) ? down : []).filter(function (x) { return x && x.id && card(x.id).album; }), D = A.filter(function (x) { return kind(x.g, r); }), F = D.filter(function (x) { return kind(x.g, r) === 'fair'; }), V = F.length ? F : D;
     if (!V.length) return !A.length ? '' : ui(A.length > 1 ? 'gotDownN' : 'gotDown', { album: card(A[0].id).album, k: A.length, from: A[0].from, g: A[0].g });
-    var can = V.some(function (x) { var q = of(x.id, r); return q && (q.to && !q.spent || allFree(r)); });
+    var can = V.some(function (x) { var q = of(x.id, r); return q && (q.to && !q.spent || allFree(r) && !q.fin); });
     return ui((F.length ? 'gotFAIR' : V.length === 1 && V[0].n === 0 ? 'gotVG0' : 'gotVG') + (V.length > 1 ? 'n' : ''), { album: card(V[0].id).album || '', k: V.length }) + (can ? '，' + ui('gotWash') : '');
   }
   // 那行小字放不下時由長到短：從最後一句開始收（片名裡的逗號不算），最後只剩張數

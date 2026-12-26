@@ -545,13 +545,14 @@
             // 換首這一下才切 session（正在放的那首不切）；v6-6：背景音樂也用 'playback'（BGM_MUTE_SWITCH）
             if (ambient && BGM_MUTE_SWITCH) audioSessionAmbient(); else sessionPlaybackType();
             const src = buf && buf.fake ? fakeSrc() : c.createBufferSource(); if (!src.fake) src.buffer = buf;
+            if (!src.fake && opts.loop) src.loop = true; if (!src.fake && opts.rate > 0) { try { src.playbackRate.value = opts.rate; } catch (_) {} }   // v17 調轉速：循環播、一開始就是跑掉的轉速
             const g = c.createGain(); const t = c.currentTime, d = Math.max(0.02, fadeMs / 1000);
             g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(Math.max(0.0001, M.vol), t + d);
             const tn = typeof opts.tone === 'function' ? opts.tone() : opts.tone;   // 函式＝真的開始放的這一刻才決定（慢網路晚到的那首，門可能已經關了）
             if (ROOM.on && tn) ROOM.tone = tn;
             const rm = (ROOM.on || ROOM.level) && !src.fake ? roomChain(c, src, buf, !ROOM.on ? 'near' : tn || (ambient ? ROOM.tone : 'near')) : null;   // 玩家自己點的試聽＝全開
             (rm ? rm.out : src).connect(g); g.connect(c.destination); src.start(t);
-            const me = { ctx: c, src, g, card, rm, maxT: 0, ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), endAt: (!src.fake && buf && buf.duration > 0) ? t + buf.duration : 0, inEnd: t + d };
+            const me = { ctx: c, src, g, card, rm, maxT: 0, ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), endAt: (!src.fake && !opts.loop && buf && buf.duration > 0) ? t + buf.duration : 0, inEnd: t + d };
             tailFade(me);
             // 自然放完（不是被換掉、不是被 maxMs 收掉）才通知：讓對決畫面接著放下一張，不留 20 秒的空白
             src.onended = () => { if (M.cur === me) { M.cur = null; armIdle(0); M.endCbs.forEach(cb => { try { cb(card); } catch (e) { console.error(e); } }); } };
@@ -599,6 +600,8 @@
       return v;
     },
     volume() { return M.vol; },
+    // v17 調轉速：正在放的那首換轉速（1＝原本；音高跟著變）。替身、沒在放＝不做事
+    rate(r) { const cur = M.cur; if (!cur || !cur.src || cur.src.fake || !cur.src.playbackRate || !(r > 0)) return false; try { cur.src.playbackRate.value = r; return true; } catch (_) { return false; } },
     // 正在放的那首是哪一種 session：'ambient'（背景音樂）｜'playback'（玩家點的、勝利曲、劇本）｜null（沒在放）。唱片資訊關掉時接回原本那首要照原本的 session（第 I 波 §4.2-7）
     session() { return M.cur ? (M.cur.ambient ? 'ambient' : 'playback') : null; },
     // 原始檔快取留幾首：max(6, min(12, n))（n＝背景音樂佇列長度）

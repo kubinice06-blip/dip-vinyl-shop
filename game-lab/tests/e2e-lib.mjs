@@ -33,28 +33,32 @@ const V9_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerCa
 //   做法：頁面載入 content.js 的那一刻把 C.v16 關掉（或只留那幾塊）＝這一頁不管從哪裡開新的一趟（畫面、seedRun、測項自己叫 E.newRun）都一樣
 export const V16_DEFAULT = process.env.LAB_V16 == null ? '0' : String(process.env.LAB_V16);
 const V16_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerCase());
+// v17（dev/v17/SPEC.md：六個互動＋十二種補給）：既有的 e2e 量的是店裡原本那幾樣東西的位置、泡泡、錢，所以預設不帶（環境變數 LAB_V17，沒設＝'0'）。
+//   '1'＝照 content（新測項 e2e-v17.mjs 用這個）；'sup,cat'＝只開那幾塊。newPage 的 opts.v17、seedRun 的 o.v17 收一樣的值；要有 v16 的「！」（v16＝'1' 或含 ev）引擎才會帶
+export const V17_DEFAULT = process.env.LAB_V17 == null ? '0' : String(process.env.LAB_V17);
 // 提示刪減（店主 2026-12-26「整體不用這麼多提示」；C.quiet）：既有的 e2e 很多是在驗那些提示有沒有照時機出來，所以預設把舊的全部開回來（環境變數 LAB_HINTS，沒設＝'1'）。
 //   '0'＝照 content＝玩家真的會看到的樣子（只剩 C.quiet.keep 那幾則）；newPage 的 opts.hints 收一樣的值
 export const HINTS_DEFAULT = process.env.LAB_HINTS == null ? '1' : String(process.env.LAB_HINTS);
 // 對決放音樂（店主 2026-12-26 起預設開；C.duelMusic）：既有的對決測項不需要音樂，開著每一場會真的去抓好幾首試聽，所以預設關（環境變數 LAB_MU，沒設＝'0'）。
 //   '1'＝照 content＝玩家真的會遇到的樣子（e2e-duelmusic.mjs 用這個）；newPage 的 opts.mu 收一樣的值
 export const MU_DEFAULT = process.env.LAB_MU == null ? '0' : String(process.env.LAB_MU);
-// 自己開 context 的測項（不走 newPage）也要叫這一支：頁面載入 content.js 的那一刻照開關改 C.v16、C.quiet、C.duelMusic。網址自己寫了 v16=／hints=／mu= 的不動
+// 自己開 context 的測項（不走 newPage）也要叫這一支：頁面載入 content.js 的那一刻照開關改 C.v16、C.v17、C.quiet、C.duelMusic。網址自己寫了 v16=／v17=／hints=／mu= 的不動
 export async function labSwitches(ctx, opts = {}) {
-  const v16q = opts.v16 != null ? String(opts.v16) : V16_DEFAULT, hq = opts.hints != null ? String(opts.hints) : HINTS_DEFAULT, mq = opts.mu != null ? String(opts.mu) : MU_DEFAULT;
-  if (V16_KEEP(v16q) && hq !== '1' && mq !== '0') return;
-  await ctx.addInitScript(([v, h, on, m]) => {
+  const v16q = opts.v16 != null ? String(opts.v16) : V16_DEFAULT, hq = opts.hints != null ? String(opts.hints) : HINTS_DEFAULT, mq = opts.mu != null ? String(opts.mu) : MU_DEFAULT, v17q = opts.v17 != null ? String(opts.v17) : V17_DEFAULT;
+  if (V16_KEEP(v16q) && V16_KEEP(v17q) && hq !== '1' && mq !== '0') return;
+  await ctx.addInitScript(([v, h, on, m, v7, on7]) => {
     try {
       if (!/\/game-lab\/(index\.html|dev\/[\w-]*harness\.html)?$/.test(location.pathname)) return;
-      const u16 = !on && !/[?&]v16=/.test(location.search), uh = h === '1' && !/[?&]hints=/.test(location.search), um = m === '0' && !/[?&]mu=/.test(location.search); if (!u16 && !uh && !um) return;
+      const u16 = !on && !/[?&]v16=/.test(location.search), uh = h === '1' && !/[?&]hints=/.test(location.search), um = m === '0' && !/[?&]mu=/.test(location.search), u17 = !on7 && !/[?&]v17=/.test(location.search); if (!u16 && !uh && !um && !u17) return;
       let c; const keep = v.split(',').map(x => x.trim());
       Object.defineProperty(window, 'DipLabContent', { configurable: true, enumerable: true, get: () => c, set(x) {
         c = x; const X = x && x.v16;
         if (uh && x && x.quiet) x.quiet.on = false; if (um && x && x.duelMusic) x.duelMusic.on = false;
+        const Y = x && x.v17; if (u17 && Y) { if (v7 === '0') Y.on = false; else { const k7 = v7.split(',').map(q => q.trim()); for (const k of ['sup', 'spin', 'dj', 'stay', 'tri', 'lock', 'cat', 'late']) if (!k7.includes(k)) delete Y[k]; } }
         if (!u16 || !X) return; if (v === '0') X.on = false; else for (const k of ['up', 'ev', 'wall', 'ap']) if (!keep.includes(k)) delete X[k];
       } });
     } catch (_) {}
-  }, [v16q, hq, V16_KEEP(v16q), mq]);
+  }, [v16q, hq, V16_KEEP(v16q), mq, v17q, V16_KEEP(v17q)]);
 }
 export const ALLOWED_LS = new Set(['dipGameLab_v1', 'dipGameLab_v1.bringKey', 'dipGameLab_v1.daily', 'dipGameLab_v1.bak6', 'dipGameLab_v1.bak7', 'dipGameLab_v1.bak8', 'dip:autoplay', 'dip:autoplay-consent', 'dipAutoplayHintSeen', 'dip:autoplay-hint']);
 export const results = [];
@@ -258,6 +262,7 @@ export async function seedRun(page, o = {}) {
     nro.v7 = o.v7 == null || o.v7 === '0' || o.v7 === 0 ? false : (o.v7 === '1' || o.v7 === 1 ? true : o.v7);
     nro.v9 = o.v9 == null || o.v9 === '0' || o.v9 === 0 ? false : (o.v9 === '1' || o.v9 === 1 ? true : o.v9);
     if (o.v16 != null && !['', '1', 'on', 'true'].includes(String(o.v16))) nro.v16 = o.v16 === false || String(o.v16) === '0' ? false : o.v16;   // v16：沒給＝跟著這一頁的 content（newPage 的 opts.v16／LAB_V16）
+    if (o.v17 != null && !['', '1', 'on', 'true'].includes(String(o.v17))) nro.v17 = o.v17 === false || String(o.v17) === '0' ? false : o.v17;   // v17：沒給＝跟著這一頁的 content（newPage 的 opts.v17／LAB_V17）
     if (o.v15 === false) nro.v15 = false;     // v15（dev/v15/SPEC.md）：沒給＝照 content（新牌桌的一趟就有）；false＝舊的一趟（片況舊數字、舊的結算與獎勵；＝網址 ?v15=0 開的那一種）
     if (o.cond === false) nro.cond = false;   // 片況（v144）：沒給＝照 content（新牌桌的一趟就有）；false＝舊規則（聽膩）的一趟，專門驗聽膩的測項用
     const r = E.newRun(C, nro);

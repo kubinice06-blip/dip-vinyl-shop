@@ -179,6 +179,20 @@ await section('容錯只在沒命中時；點在植物上＝null；停用的前�
   eq(idOf(pick(hots, 247, 195, { enabled: onlyRack })), null, '只開 rack:*／now：櫃檯正面 → null');
 });
 
+await section('v17 店裡多擺的東西（shop-props17.js）：沙發、檯燈、霓虹燈、店貓不擋手指；櫃子、木箱擺出來才點得到（店主 2026-12-26 補給 26、互動 10、11）', () => {
+  const X = ['x17cab', 'x17tri', 'x17sofa', 'x17lamp', 'x17neon', 'x17pet'], cp = () => JSON.parse(JSON.stringify(dip)), bare = cp(); bare.props = bare.props.filter(o => !X.includes(o.type));
+  eq(dip.props.filter(o => X.includes(o.type)).map(o => o.type).sort(), X.slice().sort(), '六樣都在 dip.json');
+  const map = (d, x17, o) => { const hs = DS.buildHotList(d, PROPS, Object.assign({}, S0, { state: { x17 } })), out = []; for (let y = 0; y < dip.size[1]; y++) for (let x = 0; x < dip.size[0]; x++) out.push(idOf(pick(hs, x, y, o))); return out; };
+  const diff = (A, B) => { const m = {}; A.forEach((v, i) => { if (v !== B[i]) { const k = v + '→' + B[i]; m[k] = (m[k] || 0) + 1; } }); return m; };
+  const base = map(bare, null), none = map(cp(), null), deco = map(cp(), { sofa: true, lamp: true, neon: true, pet: 1 });
+  eq(diff(base, none), {}, '什麼都沒擺：店裡每一格點到的跟以前一模一樣');
+  eq(diff(base, deco), {}, '擺了沙發、檯燈、霓虹燈、貓坐在腳邊：後面的櫃檯、對戰台、試聽機照樣點得到');
+  const full = map(cp(), { lock: { id: 'x', open: false, n: 1, label: 'a' }, tri: { done: false, label: 'b' } }), d = diff(base, full);
+  ok(Object.keys(d).every(k => /→x17-(cab|tri)$/.test(k)) && ['cab', 'tri'].every(k => full.filter(v => v === 'x17-' + k).length > 700), '櫃子、木箱擺出來：只多了它們自己點得到的那一塊', d);
+  const L2 = { lock: { id: 'x', open: false, n: 1, label: 'a' }, tri: { done: false, label: 'b' } }, d0 = diff(map(bare, null, { r: 0 }), map(cp(), L2, { r: 0 }));
+  eq(Object.keys(d0).sort(), ['null→x17-cab', 'null→x17-tri'], '……真的碰得到別的東西的地方一格都沒被蓋掉（只借走空地上的容錯）：' + JSON.stringify(d0));
+});
+
 await section('老闆熱點的深度跟著他的 y（站到箱子前面就擋住箱子）', () => {
   const at = { x: dip.spots.dig1[0], y: dip.spots.dig1[1] };
   const hots = DS.buildHotList(JSON.parse(JSON.stringify(dip)), PROPS, Object.assign({}, S0, { actor: id => id === 'o' ? at : null }));

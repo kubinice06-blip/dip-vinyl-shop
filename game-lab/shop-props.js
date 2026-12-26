@@ -1966,6 +1966,15 @@
     P.r(x - 1, t + 14, 3, 1, '#111111'); P.p(x, t + 14, '#fffbe9'); P.p(x, t + 15, '#111111');
     P.r(x - 1, t + 2, 3, 5, '#111111'); P.r(x - 1, t + 7, 3, 1, '#111111'); P.r(x - 1, t + 9, 3, 2, '#111111');
   }
+  // v17：泡泡裡放小圖（icons17.js；補給、留下來的人、櫃子、木箱、店貓）：22×22 的框、18×18 的圖
+  function picBub(P, x, y, k) {
+    var l = x - 11, t = y - 26, I = window.DipLabIcons, cv = I && I.canvas ? I.canvas(k) : null;
+    P.a(0.35, function () { P.r(l + 1, t + 22, 22, 1, '#1b0e05'); });
+    P.r(l + 1, t, 20, 22, '#111111'); P.r(l, t + 1, 22, 20, '#111111'); P.r(l + 1, t + 1, 20, 20, '#fffbe9');
+    P.r(x - 2, t + 21, 5, 1, '#fffbe9'); P.r(x - 3, t + 21, 1, 2, '#111111'); P.r(x + 3, t + 21, 1, 2, '#111111'); P.r(x - 1, t + 22, 3, 1, '#fffbe9');
+    P.p(x - 2, t + 22, '#111111'); P.p(x + 2, t + 22, '#111111'); P.p(x - 2, t + 23, '#111111'); P.p(x + 2, t + 23, '#111111'); P.r(x - 1, t + 23, 3, 1, '#fffbe9'); P.p(x - 1, t + 24, '#111111'); P.p(x + 1, t + 24, '#111111'); P.p(x, t + 24, '#fffbe9'); P.p(x, t + 25, '#111111');
+    if (cv) P.img(cv, l + 2, t + 2, 18, 18); else if (I && I.paint) I.paint(k, function (c, a, b, w, h) { P.r(l + 2 + a * 0.75, t + 2 + b * 0.75, w * 0.75, h * 0.75, c); });
+  }
   function bangPhone(P, x, y, rt, rm) {   // 轉盤電話 13×10：x, y＝左上；響＝左右抖、兩邊兩條線
     var on = !rm && Math.floor(rt / 0.9) % 2 === 0, dx = on ? (Math.floor(rt / 0.06) % 2 ? 1 : 0) : 0;
     P.a(0.4, function () { P.r(x, y + 10, 13, 1, '#1b0e05'); });
@@ -1983,12 +1992,19 @@
     glow: function (P, o, S) {
       var B = S.state && S.state.bang; if (!B) return;
       B.list.forEach(function (b) { if (b.ic === 'phone' && !b.off) bangPhone(P, BANG_PHONE[0], BANG_PHONE[1], S.rt || 0, B.rm); });
-      B.list.forEach(function (b, i) { if (!b.off) bangBub(P, b.x, b.y - bangUp(B, S.rt || 0, i)); });
+      B.list.forEach(function (b, i) { if (!b.off) (b.pic ? picBub : bangBub)(P, b.x, b.y - bangUp(B, S.rt || 0, i), b.pic); });
     },
-    hkey: function (o, S) { var B = S && S.state && S.state.bang; return B ? B.list.map(function (b) { return [b.id, b.x, b.y, b.action, b.label].join(','); }).join('|') : ''; },
+    hkey: function (o, S) { var B = S && S.state && S.state.bang; return B ? B.list.map(function (b) { return [b.id, b.x, b.y, b.action, b.label, b.off ? 1 : 0].join(','); }).join('|') : ''; },
     hots: function (o, S) {
       var B = S && S.state && S.state.bang; if (!B) return [];
-      return B.list.map(function (b) { return { id: b.id, main: true, rect: [b.x - 11, b.y - BANG_H - 4, 23, BANG_H + (b.man ? 48 : 6)], label: b.label, noLabel: true, action: b.action, pri: 9, noSparkle: true }; });
+      // v17：站在店裡的人拆成兩塊——泡泡（pri 10）一定贏過身體（pri 9）：四個人站在一起，前面那位的身體不會蓋掉後面那位的泡泡；泡泡收掉的只剩身體；身體一樣大、照腳底前後排（一樣大＝排後面的贏＝站前面的贏）
+      var out = [], men = [];
+      B.list.forEach(function (b) {
+        var w = b.pic ? 28 : 23, l = b.x - (b.pic ? 14 : 11), t = b.y - (b.pic ? 30 : BANG_H + 4), one = function (id, rect, pri) { return { id: id, main: true, rect: rect, label: b.label, noLabel: true, action: b.action, pri: pri, noSparkle: true }; };
+        if (b.man) men.push({ y: b.y, h: one(b.off ? b.id : b.id + ':body', [b.x - 14, b.y - 2, 28, 50], 9) });
+        if (!b.man || !b.off) out.push(one(b.id, [l, t, w, b.y - t + (b.man ? 2 : b.pic ? 6 : 2)], 10));
+      });
+      return men.sort(function (a, b) { return a.y - b.y; }).map(function (m) { return m.h; }).concat(out);
     }
   });
   defO('duelfx', {

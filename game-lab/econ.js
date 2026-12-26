@@ -499,8 +499,9 @@
     setTimeout(function () { el.classList.remove('ec-wake'); }, ms);
   }
 
-  function openBin(key) {
+  function openBin(key) {   // key 也可以給 { key, id }：打開就停在那一張（v17 櫃子的提示）
     if (!ok('openBin')) return Promise.resolve();
+    if (key && typeof key === 'object') { binAt9 = { key: key.key, id: key.id, i: 0 }; key = key.key; }
     if (key === 'sale') return openBargain();
     var r = liveRun();
     if (busy(r)) { sayBusy(); return Promise.resolve(); }
@@ -876,6 +877,7 @@
   }
   // 櫃檯「賣給老闆」分頁（第 A 波 5）：包包每一張（engine.sellQuote）；點一張＝選，底下那條問一次才賣（engine.choose sell）
   //   排法：能換錢的 → 櫃裡帶來的 → 老闆送的（同一類照包包順序）；包包剩 5 張（bagMin）全停用、說明變紅
+  function held7(r, id) { var X = E().nxOf ? E().nxOf(r) : null, U = ((C().v17 || {}).ui || {}).held || {}; return X && X.lend && X.lend.dep === id ? U.dep : U.hold; }
   function counterSellHTML() {
     var r = liveRun();
     if (!r) return headHTML(S.label);
@@ -892,8 +894,9 @@
         '<span class="ec-sv' + (fd ? ' ec-found' : '') + '">+' + esc(money(q.ok ? q.earn : n9() ? worth9(r, id) : E().sellValue(C(), c))) + (fd ? '<small>' + esc(wcUi('foundTag')) + '</small>' : '') + '</span>';
       var tag = gift ? ui('giftTag') : seed ? ui('seedTag') : fd ? wcUi('foundTag') : '', lo = back ? '' : lowTag9(r, id);
       if (lo) { tag = lo; lab = '<span class="ec-sv ec-found ec-low9">+' + esc(money(q.ok ? q.earn : worth9(r, id))) + '<small>' + esc(lo) + '</small></span>'; }   // 片況（2026-12-24）：有雜音、洗過的老闆出不高，價錢下面寫為什麼
+      var hl = !q.ok && q.error === 'held' ? held7(r, id) : ''; if (hl) { tag = hl + '，' + ((C().v17.ui.held || {}).say || ''); lab = '<span class="ec-sv ec-held">' + esc(hl) + '</span>'; }   // v17 押著的、借出去的：打完下一場才拿回來
       return '<button type="button" class="ec-tile ec-spick ec-cs' + (on ? ' sel' : '') + (gift ? ' gift' : '') + (seed ? ' seed' : '') + '" data-a="cpick" data-cid="' + esc(id) + '" aria-pressed="' + on + '"' + (q.ok ? '' : ' disabled') +
-        (back ? ' data-back="1"' : '') + ' aria-label="' + esc(c.artist + '《' + c.album + '》' + (v8Tag(r, id) ? '・' + v8TagName(v8Tag(r, id)) : '') + bagAria9(id, r) + favAria(id) + (tag ? '（' + tag + '）' : '') + '：' + (back ? ui('reclaimTag') : '+' + money(q.ok ? q.earn : worth9(r, id)))) + '">' +
+        (back ? ' data-back="1"' : '') + ' aria-label="' + esc(c.artist + '《' + c.album + '》' + (v8Tag(r, id) ? '・' + v8TagName(v8Tag(r, id)) : '') + bagAria9(id, r) + favAria(id) + (tag ? '（' + tag + '）' : '') + (hl ? '' : '：' + (back ? ui('reclaimTag') : '+' + money(q.ok ? q.earn : worth9(r, id))))) + '">' +
         '<span class="ec-tcv">' + coverImg(c) + (on ? '<span class="ec-chk" aria-hidden="true">✓</span>' : '') + luTagHTML(id) + bagStk(id, r) + v8TagHTML(r, id) + favHTML(id) + '</span>' + lab + luStarsHTML(c, { col: true }) + earHTML(id) + '</button>';
     }).join('');
     if (n9()) return sellHTML9(r, tiles, atMin, order);
@@ -989,12 +992,12 @@
   function washTile9(x, i, r, K, one) {
     var c = card(x.id) || {}, w = S.w9, D = x.done, fx = D && w.fx && w.fx.ids.indexOf(x.id) >= 0 ? w.fx : null, on = w.sel.indexOf(x.id) >= 0, v7 = v7run('a3') ? { v7: true } : {};
     var row = function (t, cls, c1) { return '<b class="' + cls + '">' + esc(t) + '</b>' + (c1 ? starsHTML(c1, Object.assign({ worn: c1.wornAxis }, v7)) : luStarsHTML(c, {})); };
-    var now = D ? row(K.ui('washOk'), 'ok') : x.spent ? row(K.ui('washSpent'), 'no') : row(K.ui('washTo', { from: x.g, to: x.to }), 'to');
+    var no17 = x.fin ? ((C().v17 || {}).ui || {}).finS || K.ui('washSpent') : K.ui('washSpent'), now = D ? row(K.ui('washOk'), 'ok') : x.spent ? row(no17, 'no') : row(K.ui('washTo', { from: x.g, to: x.to }), 'to');
     // 正在洗的那格：洗好的樣子先畫好，舊的（.o9）蓋在上面，演到一半換掉（econ.css）；--wt＝這一格還要等多久（負的＝重畫時接著演）
     var was = fx ? row(K.ui('washTo', { from: D.from, to: D.to }), 'to', D.c0) : '', tg = v8Tag(r, x.id);
     return '<button type="button" class="ec-tile ec-wt' + (on ? ' sel' : '') + (D ? ' done' : x.spent ? ' spent' : '') + (fx ? ' fx' : '') + '" data-a="wpick" data-cid="' + esc(x.id) + '" aria-pressed="' + on + '"' + (D || x.spent ? ' aria-disabled="true"' : '') +   // 不用 disabled：停用的鈕收不到點——正在洗的那格點了要能略過、長按要能看唱片資訊
         (fx ? ' style="--wt:' + (fx.ids.indexOf(x.id) * fx.gap - (Date.now() - fx.t0)) + 'ms"' : '') +
-        ' aria-label="' + esc(c.artist + '《' + c.album + '》' + K.aria(x.g) + (tg ? '・' + v8TagName(tg) : '') + favAria(x.id) + '：' + (D ? K.ui('washOk') : x.spent ? K.ui('washSpent') : K.ui('washAria', { from: x.g, to: x.to }))) + '">' +
+        ' aria-label="' + esc(c.artist + '《' + c.album + '》' + K.aria(x.g) + (tg ? '・' + v8TagName(tg) : '') + favAria(x.id) + '：' + (D ? K.ui('washOk') : x.spent ? no17 : K.ui('washAria', { from: x.g, to: x.to }))) + '">' +
       '<span class="ec-wc"><span class="ec-tcv">' + coverImg(c) + (on ? '<span class="ec-chk" aria-hidden="true">✓</span>' : '') + K.stk(x.g, { cls: fx ? 'n9' : '', fresh: K.isFresh(x.id, r) }) + (fx ? K.stk(D.from, { cls: 'o9' }) : '') + v8TagHTML(r, x.id) + favHTML(x.id) + (fx ? '<span class="ec-wdisc" aria-hidden="true"></span>' : '') + '</span>' +
         (fx ? '<span class="ec-wdrop" aria-hidden="true"></span>' : '') + '</span>' +
       '<span class="ec-wm">' + (one ? '<span class="ec-al">' + esc(c.album) + '</span><span class="ec-ar">' + esc(c.artist) + '</span>' : '') +

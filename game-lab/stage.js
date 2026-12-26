@@ -213,6 +213,7 @@
       shop.onTick(blindTick);                              // v8 盲選：新進那箱上的牛皮紙小包（每格讀一次 BLD.src）
       shop.onTick(wallTick); wallTick();                   // v16 牆上的頂點名盤：這一趟掛的那十張
       shop.onTick(bangTick); bangTick();                   // v16 店裡的「！」
+      shop.onTick(x17Tick); x17Tick();                     // v17 櫃子、木箱、沙發、檯燈、霓虹燈
       shop.onTick(plantTick); plantTick();                 // v9 盆栽養成：那一小盆現在的樣子（每格讀一次 PLT.src；掛上去就先讀一次，第一格就是對的樣子）
       applyInteract();
       return shop;
@@ -817,9 +818,20 @@
       var L1 = a.map(function (b) {
         var at = b.at; if (b.follow) { var p = shop.pos(b.follow); if (!p || p.hidden) return null; at = [Math.round(p.x) + (b.dx | 0), Math.round(p.y) - 46]; }
         if (b.bin) { var q = shapeOf('bin:' + b.bin); if (!q) return null; at = [Math.round(q[0] + (q[2] > 40 ? 35 : q[2] / 2)), q[1] + 17]; }   // 那一箱：名牌右邊，不蓋住箱子的名字
-        return at ? { id: b.id, x: at[0], y: at[1], action: b.action, label: b.label || '', ic: b.ic || null, off: !!b.off, man: !!b.follow && b.follow !== 'o' } : null;   // 老闆：只有泡泡是這一件，身體照舊（點他＝聊聊、賣唱片）
+        return at ? { id: b.id, x: at[0], y: at[1], action: b.action, label: b.label || '', ic: b.ic || null, pic: b.pic || null, off: !!b.off, man: !!b.follow && b.follow !== 'o' } : null;   // 老闆：只有泡泡是這一件，身體照舊（點他＝聊聊、賣唱片）
       }).filter(Boolean);
       shop.state.bang = L1.length ? { rm: reduced(), list: L1 } : null;
+    }
+
+    // ---------------- v17 店裡多的那幾樣（dev/v17/SPEC.md；畫在 shop-props17.js）：x17(src)：src()→ { lock:{id,open,n,label}, tri:{done,label}, sofa, lamp, neon }｜null；每格讀一次填 shop.state.x17
+    //   pet(n)：對決裡跟著你的店貓（1＝坐在你腳邊、2＝跳上桌幫你擋、0＝沒有；duel.js 叫）
+    var X17 = { src: null, pet: 0, petAt: 0 };
+    function x17Tick() {
+      if (!shop) return;
+      var s = null;
+      if (X17 && X17.src) { try { s = X17.src(); } catch (e) { console.error(e); } }
+      if (X17.pet) s = s || {};
+      shop.state.x17 = s ? Object.assign({ rm: reduced(), pet: X17.pet, petAt: X17.petAt }, s) : null;
     }
 
     // ---------------- v9 盆栽養成（dev/v9/SPEC.md §4）：plant(src)：src()→ 畫面要的樣子（ui.js plantNow：階段、乾濕、花苞顏色、現在點不點得到、頭上的泡泡與動畫）｜null
@@ -955,6 +967,10 @@
       bang: function (src) { BNG.src = typeof src === 'function' ? src : null; bangTick(); return stage; },
       bangState: function () { return (shop && shop.state.bang) || null; },
       wallState: function () { return (shop && shop.state.wall) || null; },
+      // v17 櫃子、木箱、沙發、檯燈、霓虹燈：來源（見上面 x17Tick）；null＝收掉。x17State()＝現在畫的（測試用）
+      x17: function (src) { X17.src = typeof src === 'function' ? src : null; x17Tick(); return stage; },
+      pet: function (n) { X17.pet = n | 0; X17.petAt = shop ? shop.state.rt : 0; x17Tick(); return stage; },
+      x17State: function () { return (shop && shop.state.x17) || null; },
       blindState: function () {
         var B = shop && shop.state.blind; if (!B) return null;
         var o = (L.props || []).filter(function (p) { return p.type === 'blindPack' && (!p.crate || p.crate === B.bin); })[0] || null;

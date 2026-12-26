@@ -205,11 +205,29 @@
 .dl .ab.ace .aw{font:700 12px var(--dl-zh);color:var(--cream-ink,#5a4a10);margin-right:6px;letter-spacing:.06em}
 .dl .ab:active{transform:scale(.95)}
 
+/* v17 口袋小物（duel.js k7HTML…）：你那一列的黑框小方塊；用掉了＝變淡；倒轉可以用而且上一手剛虧＝黃框亮兩下。小框裡有「用掉」（這一種才收點擊） */
+.dl .relics .rl.k17{width:22px;height:22px;border:2px solid var(--ink,#111);background:#fff;margin-right:6px}
+.dl .relics .rl.k17 svg{width:18px;height:18px;max-width:18px;max-height:18px}
+.dl .relics .rl.k17.used{opacity:.32}
+.dl .relics .rl.k17.hot{-webkit-animation:k17hot .7s ease-in-out .3s 2;animation:k17hot .7s ease-in-out .3s 2}
+@-webkit-keyframes k17hot{0%,100%{box-shadow:0 0 0 0 rgba(255,213,74,0)}50%{box-shadow:0 0 0 5px rgba(255,213,74,.95)}}
+@keyframes k17hot{0%,100%{box-shadow:0 0 0 0 rgba(255,213,74,0)}50%{box-shadow:0 0 0 5px rgba(255,213,74,.95)}}
+.dl .u17{background:#ffd54a!important;color:#111!important}
+.dl .rw17{position:absolute;inset:0;z-index:40;display:grid;place-items:center;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(255,255,255,.9) 0 3px,rgba(255,255,255,.72) 3px 6px)}
+.dl .rw17 svg{width:96px;height:96px;display:block}
+.dl .ask17{position:absolute;left:12px;right:12px;top:50%;z-index:60;margin-top:-84px;box-sizing:border-box;padding:14px;display:grid;grid-template-columns:48px 1fr;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink,#111);box-shadow:0 0 0 100vmax rgba(255,255,255,.55)}
+.dl .ask17 .ic svg{width:48px;height:48px;display:block}.dl .ask17>b{font:700 19px/26px var(--dl-zh);text-wrap:balance}
+.dl .ask17 .bt{grid-column:1/3;display:flex;gap:8px}.dl.asking17 .dl-p .hand{opacity:0!important}
+.dl .ask17 .bt button{flex:1 1 0;text-align:center;min-height:50px;font:700 17px/1 var(--dl-zh);background:#fff;color:var(--ink,#111);border:2px solid var(--ink,#111)}.dl .ask17 .bt .go{flex:2 1 0;background:var(--ink,#111);color:#fff}
+
 /* 發燒配件說明（點圖示） */
 .dl .dl-pop{position:absolute;z-index:30;max-width:230px;background:#fff;border:1px solid var(--gold,#b8860b);box-shadow:0 4px 14px rgba(0,0,0,.18);padding:5px 8px;font-size:12px;line-height:1.5;white-space:normal}
 .dl .dl-pop b{display:block;font-size:12px;color:var(--cream-ink,#5a4a10)}
 /* 12-10 回饋六：小說明框真人玩不再計時收（留到下一次點畫面）→ 不吃點擊，蓋到的東西照常點得到（那一下同時把它收掉） */
 .dl .dl-pop{pointer-events:none}
+.dl .dl-pop.k17p{pointer-events:auto;z-index:45;min-width:150px;padding:9px 10px 10px;border:2px solid var(--ink,#111);font-size:14px;line-height:20px}
+.dl .dl-pop.k17p b{font-size:16px;line-height:22px;color:var(--ink,#111)}.dl .dl-pop.k17p span{display:block}.dl .dl-pop.k17p .ud{display:block;margin-top:4px;font-style:normal;color:var(--gray2,#777)}
+.dl .dl-pop.k17p .go17{display:block;text-align:center;width:100%;min-height:44px;margin-top:8px;font:700 16px/1 var(--dl-zh);color:#fff;background:var(--ink,#111);border:0}
 
 /* 結束大章（整個盤面上） */
 .dl .kost{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-4deg);z-index:25;display:none;pointer-events:none;text-align:center;padding:10px 18px 9px;border:3px solid currentColor;background:rgba(255,255,255,.96);white-space:nowrap;box-shadow:0 8px 30px rgba(0,0,0,.18)}

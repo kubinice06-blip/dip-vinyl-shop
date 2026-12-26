@@ -200,7 +200,7 @@ for (const [W, H] of SIZES) {
     for (const [k, src] of [['cat', "h.id==='cat'||h.action==='cat'"], ['song', "h.action==='radio'"], ['skip', "h.action==='listen'||h.action==='booth'"], ['quiz', "h.action==='talk:owner'||h.action==='owner'"], ['odd', '']]) {
       if (!(await put(page, k, 2))) { rec(11, false, { k, 出不來: 1 }); continue; } await sleep(1400);
       const bin = await C(page, () => window.__lab.run.ev16.L[0].b), f = new Function('h', 'return ' + (src || `h.action==='bin:${bin}'||h.action==='crate:${bin}'`)), a = await tapTry(page, f), op = await until(page, () => !!document.querySelector('.lb-sheet.ev16'), null, 4000); await sleep(400);
-      await C(page, () => { const e = document.querySelector('.ev16 [data-a=close]'); if (e) e.click(); }); await until(page, () => !document.querySelector('.lb-sheet.ev16'), null, 4000); await sleep(800); const l = await bang(page), c = await tapHot(page, f); await sleep(1100); const other = await C(page, () => !document.querySelector('.lb-sheet.ev16'));
+      await C(page, () => { const e = document.querySelector('.ev16 [data-a=close]'); if (e) e.click(); }); await until(page, () => !document.querySelector('.lb-sheet.ev16'), null, 4000); await sleep(800); const l = await bang(page), c = await tapHot(page, f); await sleep(1100); const other = await C(page, k => { const S7 = window.DipLabEv17 && window.DipLabEv17.state(); return !document.querySelector('.lb-sheet.ev16') || (k === 'cat' && !!window.__lab.run.v17 && !!S7 && S7.w === 'cat'); }, k);   // v17：店貓本人＝把牠養熟那一頁
       rec(11, !!a && op && /ev:0/.test(l) && (!c || other) && !errs(page).length, { k, 點: a && a.action, op, 關掉後: l, 再點是原本的用處: other, e: errs(page) }); await again(page);
     }
   });
@@ -214,7 +214,8 @@ for (const [W, H] of SIZES) {
   await item(12, W, H, { runNo: 1, pos: 2, seen: { ev16: false }, patch: 's.runs = []; r.v16.first = 1; E.jumpTo(r, C, 2);' }, '', async page => {
     await sleep(6000); const told = await C(page, () => [...document.querySelectorAll('.ds-say, .lb-toast, #tutTip .tut-tip:not([hidden])')].map(e => e.innerText).filter(t => /驚嘆號/.test(t))), l = await bang(page); if (SHOT) await page.screenshot({ path: `${SHOT}/v16-12-${SZ}.png` });
     const L = await C(page, () => { const E = window.DipLabEngine, Cn = window.DipLabContent, r = JSON.parse(JSON.stringify(window.__lab.run)), o = []; for (let i = 1; i <= 6; i++) { E.jumpTo(r, Cn, i); o.push(((r.ev16 && r.ev16.L) || []).map(e => e.k).join('+')); } return o; });
-    rec(12, !told.length && /ev:0/.test(l) && L[0] === '' && L[1] === 'cat' && L[2] === 'corner' && L[3] === 'sell' && L[4] === 'odd' && !errs(page).length, { 叫人去點: told, 泡泡: l, L, e: errs(page) });
+    const F = await C(page, () => (window.__lab.run.v17 && window.__lab.run.v17.sup ? window.DipLabContent.v17.sup.lead : ['cat', 'corner', 'sell', 'odd']));   // v17：貓、怪聲音讓給新的那幾樣（C.v17.sup.lead）
+    rec(12, !told.length && /ev:0/.test(l) && L[0] === '' && F.length === 4 && F.every((k, i) => L[i + 1] === k) && !errs(page).length, { 叫人去點: told, 泡泡: l, L, e: errs(page) });
   });
   // ---------------------------------------------------------------- 13 頂點名盤
   await item(13, W, H, { money: 31000 }, '', async page => {

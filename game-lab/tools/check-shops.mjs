@@ -109,6 +109,7 @@ export function loadLib() {
   const sb = { window: win, console, Math, JSON, Object, Array, String, Number, Promise, RegExp, parseInt, parseFloat, isFinite };
   vm.createContext(sb);
   vm.runInContext(fs.readFileSync(path.join(LAB, 'shop-props.js'), 'utf8'), sb, { filename: 'shop-props.js' });
+  if (fs.existsSync(path.join(LAB, 'shop-props17.js'))) vm.runInContext(fs.readFileSync(path.join(LAB, 'shop-props17.js'), 'utf8'), sb, { filename: 'shop-props17.js' });   // v17 櫃子、木箱、沙發、檯燈、霓虹燈
   const PropsO = win.DipPropsO || null;
   const sw = { location: { search: '', href: 'http://localhost/game-lab/' } };
   const sb2 = { window: sw, document: {}, location: sw.location, URLSearchParams, console, Promise, JSON, Object, Array, String, RegExp, setTimeout, clearTimeout };

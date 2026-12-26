@@ -244,7 +244,8 @@
 .tally.boss.roomy .tl-gv .cv{width:112px;height:112px;}
 .tally.boss.roomy .tl-gv .gt b{font-size:20px;line-height:27px;}
 /* 唱片架、深耕那幾句：放不下就只留上面的數字 */
-.tally.k5 .tl-note{display:none;}
+.tally.k5 .tl-note:not(.x17){display:none;}
+.tally.k8 .tl-note.bk{display:none;}.tally.k8:not(.boss) .tl-cv{width:86px;height:86px;}.tally.k8 .tl-note{margin-top:3px;}.tally.k8 .tl-w{margin-top:6px;}.tally.boss.k8 .tl-b5{margin:7px 0 3px;}.tally.boss.k8 .tl-b5 .c{flex:0 1 38px;}.tally.boss.k8 .tl-b5.n1{display:none;}.tally.boss.k8 .tl-gv{margin-top:4px;}   /* v17「拿回來了」那一行：全收完還放不下才收；錢為什麼變了那一行一直在 */
 /* 高螢幕：封面放大、字放大一級，下面才不會空一大塊 */
 @media (min-height:800px){
   .tl-cv{width:156px;height:156px;}

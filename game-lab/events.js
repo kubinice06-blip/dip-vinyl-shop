@@ -35,6 +35,7 @@
   function btn(act, label, o) { o = o || {}; return '<button type="button" class="lb-btn big key' + (o.pri ? ' pri' : '') + (o.cls ? ' ' + o.cls : '') + '" data-ev="' + act + '"' + (o.off ? ' disabled' : '') + '>' + esc(label) + '</button>'; }
   function foot(a) { return '<div class="e16-f">' + a.join('') + '</div>'; }
   function cover(id, o) { return H.cover ? H.cover(card(id), o || {}) : ''; }
+  function tagTx(id) { var t = H.tagName ? H.tagName(card(id)) : ''; return t ? '・' + t : ''; }   // 帶的籤（讀屏字；封面左下角那一行是 aria-hidden）
   // 一張唱片：封面＋名字＋三個數字＋片況
   function rec(id, o) {
     var c = card(id); if (!c) return '';
@@ -44,7 +45,7 @@
   function prize(g, k) { return '<span class="wn">' + esc(T(k || 'if')) + chip(g) + '</span>'; }   // 「猜中 +$600」
   function pick(id, o) {   // 可以點的一張
     var c = card(id); if (!c) return ''; o = o || {};
-    return '<button type="button" class="e16-p' + (o.on ? ' on' : '') + (o.cls ? ' ' + o.cls : '') + '" data-pick="' + esc(id) + '"' + (o.sel != null ? ' aria-pressed="' + !!o.on + '"' : '') + (o.off ? ' disabled' : '') + ' aria-label="' + esc(c.album + '，' + c.artist) + '">' + cover(id) +
+    return '<button type="button" class="e16-p' + (o.on ? ' on' : '') + (o.cls ? ' ' + o.cls : '') + '" data-pick="' + esc(id) + '"' + (o.sel != null ? ' aria-pressed="' + !!o.on + '"' : '') + (o.off ? ' disabled' : '') + ' aria-label="' + esc(c.album + '，' + c.artist + tagTx(id)) + '">' + cover(id) +
       (o.name === false ? '' : '<b>' + esc(c.album) + '</b>' + (o.artist ? '<small>' + esc(c.artist) + '</small>' : '')) + (o.more || '') + '</button>';
   }
 
@@ -179,10 +180,12 @@
   function draw() {
     if (!S || !S.el.isConnected) return; stop();
     var e = S.e = get(S.i); if (!e) { H.close && H.close(); return; }
-    S.el.innerHTML = html(e); S.el.scrollTop = 0; S.busy = false;
+    S.el.innerHTML = html(e); S.el.scrollTop = 0; S.busy = S.lock = false;
     if (e.st !== 2) { if (e.k === 'skip') needle(e); else if (e.k === 'cat') tail(e); }
     if (H.drawn) H.drawn(S.el, e);
   }
+  // 結果算好了、正在演＝先不能關（✕ 收起來，點店裡也不收；ui.js evAway 問 busy），不然看不到結果
+  function hold() { S.busy = S.lock = true; var x = S.el.querySelector('.hd .x'); if (x) { x.removeAttribute('data-a'); x.style.visibility = 'hidden'; } }
   function act(a, x) {
     if (!S || S.busy) return null; var r = H.choose(Object.assign({ type: 'ev', i: S.i, act: a }, x || {}));
     if (!r || !r.ok) { console.warn('[events]', a, r && r.error); if (S) draw(); return null; }
@@ -199,7 +202,7 @@
   function hit() {
     if (!S || S.busy || !S.z) return; var x = S.nx, z = S.z, ok = x >= z[0] - 1.5 && x <= z[0] + z[1] + 1.5; cancelAnimationFrame(S.raf); S.raf = 0;
     var g = S.el.querySelector('.e16-gr'); if (g) g.classList.add(ok ? 'ok' : 'no'); sfx(ok ? 'readHit' : 'skip');
-    var r = act(ok ? 'hit' : 'miss'); if (!r) return; S.say = ok ? '' : T('skip', 'miss'); S.busy = true;
+    var r = act(ok ? 'hit' : 'miss'); if (!r) return; S.say = ok ? '' : T('skip', 'miss'); hold();
     S.t1 = setTimeout(function () { if (!S) return; S.busy = false; if (get(S.i).st === 2) finish(ok); else draw(); }, ms(ok ? 520 : 480));
   }
   // 貓：尾巴甩一陣子、放下來一下子；放下來的時候摸才算
@@ -213,7 +216,7 @@
   }
   function pet() {
     if (!S || S.busy) return; var ok = S.still, n0 = S.e.n | 0; clearTimeout(S.t1); var b = S.el.querySelector('.e16-cat');
-    var r = act(ok ? 'pet' : 'scare'); if (!r) return; S.busy = true;
+    var r = act(ok ? 'pet' : 'scare'); if (!r) return; hold();
     if (b) { b.classList.remove('mv'); b.classList.add(ok ? 'nice' : 'bad'); } sfx(ok ? 'pop' : 'hurt', ok ? { q: 1 + n0 * 0.15 } : undefined);
     if (ok) S.say = A('cat', 'pet', n0);
     S.t1 = setTimeout(function () { if (!S) return; S.busy = false; if (get(S.i).st === 2) finish(ok); else draw(); }, ms(ok ? 620 : 520));
@@ -228,8 +231,8 @@
   }
   function choose(id) {
     var e = S.e, r;
-    if (e.k === 'call' || e.k === 'swap') { S.sel = S.sel === id ? null : id; sfx('select'); draw(); return; }
-    r = act('pick', { cardId: id }); if (!r) return; var ok = !!get(S.i).got, b = S.el.querySelector('[data-pick="' + (W.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); S.busy = true;
+    if (e.k === 'call' || e.k === 'swap') { if (S.sel === id && Date.now() - (S.selAt || 0) < 400) return; S.selAt = Date.now(); S.sel = S.sel === id ? null : id; sfx('select'); draw(); return; }
+    r = act('pick', { cardId: id }); if (!r) return; var ok = !!get(S.i).got, b = S.el.querySelector('[data-pick="' + (W.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); hold();
     if (b) b.classList.add(ok ? 'yes' : 'bad'); sfx(ok ? 'readHit' : 'skip'); S.t1 = setTimeout(function () { if (S) { S.busy = false; finish(ok); } }, ms(560));
   }
   function answer(i) {
@@ -255,6 +258,7 @@
 
   W.DipLabEv = {
     config: function (o) { for (var k in o || {}) H[k] = o[k]; }, look: look, title: title,
+    kit: { esc: esc, mt: mt, fill: fill, ax: ax, says: says, btn: btn, foot: foot, cover: cover, rec: rec, pick: pick, tagTx: tagTx },   // events17.js 共用的幾塊
     // el＝ui.js 開好的那張浮動面板（空的）；i＝第幾件
     open: function (el, i) {
       S = { el: el, i: i, sel: null, say: '', q: null, on: false, busy: false }; draw(); if (!S) return;
@@ -264,6 +268,7 @@
       if (S.e && S.e.k === 'quiz' && W.DipLabStalls && W.DipLabStalls.moodLoad) { var tok = S; W.DipLabStalls.moodLoad().then(function () { if (S === tok && !S.busy) draw(); }); }
     },
     close: function () { if (!S) return; stop(); if (S.e && S.e.k === 'song' && H.music) H.music.stop(); S = null; },
+    busy: function () { return !!(S && S.lock); },
     state: function () { return S && S.e ? { i: S.i, k: S.e.k, st: S.e.st, still: !!S.still, nx: S.nx, z: S.z || null, sel: S.sel, busy: S.busy } : null; }
   };
 })();

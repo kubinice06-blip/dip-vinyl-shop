@@ -1529,7 +1529,7 @@
         if (h.main) ownMain = true;
         out.push(h);
       });
-      if (!mains.length && !ownMain && ly !== 'wall' && ly !== 'bg') {
+      if (!mains.length && !ownMain && !sp.thru && ly !== 'wall' && ly !== 'bg') {   // sp.thru（v17）＝只是擺飾：不擋手指
         var ob = propVisBox(o, PROPS, S);
         // 0 寬／0 高的框擋不到任何一格：不列（v8 盲選小包 box 刻意 0 寬＝點小包就是點那一箱，不當遮擋物）
         if (ob[2] > 0 && ob[3] > 0) out.push({ id: '~' + (o.id || (o.type + idx)), occluder: true, rect: ob, shape: [ob.slice()], depth: depth, prop: o, order: idx, enabled: false });
