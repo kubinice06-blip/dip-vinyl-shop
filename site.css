@@ -319,6 +319,11 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 .cd-asof { margin-top: 2px; font-size: .8125rem; color: var(--gray); }
 .cd-artist .artist-intro-btn, .quiz-result .artist-intro-btn { position: relative; }
 .cd-artist .artist-intro-btn::before, .quiz-result .artist-intro-btn::before { content: ''; position: absolute; inset: -9px 0; }
+/* 古典卡：演出、作曲各一行（作曲家多會折行）。行高 32 就是每個名字的可按高度，上下行不重疊 */
+.by { line-height: 32px; }
+.by:last-child { margin-bottom: 6px; }
+.by .artist-intro-btn { margin: 0; padding: 0; }
+.by .artist-intro-btn::before { inset: 0; }
 .cd-twin { display: inline-block; padding: 8px 0; color: var(--black); font-size: .875rem; }
 .cd-bits { color: var(--gray); }
 .btn-cart, .btn-checkout { display: block; width: 100%; min-height: 52px; margin-top: 12px; border: 1px solid #111; background: #111; color: #fff; font-family: var(--mono); font-size: .9375rem; font-weight: 700; cursor: pointer; }

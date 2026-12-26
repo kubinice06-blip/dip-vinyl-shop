@@ -146,6 +146,7 @@ body.game-page .cd-thumbs button { border-color: var(--px-line); background: #0d
 body.game-page .cd-thumbs button.on { border-color: #fff3c8; }
 body.game-page .cd-rarity { font-size: var(--t2); }
 body.game-page .cd-artist { margin-bottom: 6px; font-size: var(--t2); line-height: 24px; color: var(--px-hot); }
+body.game-page .by { line-height: 32px; }
 body.game-page .cd-album { font-size: var(--t4); font-weight: 400; line-height: 32px; color: var(--px-head); }
 body.game-page .cd-meta { font-size: var(--t2); line-height: 24px; }
 body.game-page .cd-buy { border-top: 2px solid var(--px-line); border-bottom: 2px solid var(--px-low); }
