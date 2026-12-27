@@ -15,6 +15,7 @@ function parse(f) { const M = new Map(), err = []; let k;
   return { M, err }; }
 function apply(x, m, wikiText) { let t = x.desc; const p = [];
   for (const [a, b] of m.e) { const c = t.split(a).length - 1; if (c !== 1) { p.push(`原文找到 ${c} 次：「${a.slice(0, 24)}」`); continue; } t = t.replace(a, () => b); }
+  t = t.replace(/班鳩琴|班卓琴/g, '斑鳩琴');
   if (m.v === 'keep' && m.e.length) p.push('keep 不該有改動'); if (m.v !== 'keep' && t === x.desc) p.push('說要改，但沒有改到');
   if (m.v !== 'keep' && !m.w) p.push('沒寫理由');
   const r = m.v === 'keep' ? { p: [], s: [], n: 0 } : check({ desc: x.desc + ' ' + (x.facts || []).map(f => f.text).join(' ') + ' ' + wikiText, artist: x.artist, album: x.album, year: x.year, genres: x.genres }, t);
