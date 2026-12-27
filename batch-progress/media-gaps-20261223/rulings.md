@@ -1629,3 +1629,14 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     Rubinstein 夜曲（只有 11 首）、Boulez／Klemperer 的別人指揮版、Golden Gate Quartet（1955–60 另一批錄音）等。
   - 收：Edip Akbayram 1974（兩人合輯收齊原盤十首）、Mike Westbrook《Live》（同場現場加曲版）。
   - w78 後分類：台灣不能播 98、舊編號失效 389、審退 491、清單完整卻沒有 808、清單被截斷 1,403、沒有藝人 ID 689（含已搜過的）。
+
+
+## 12-27，續跑「繼續把Spotify連結補齊」：w79 170 張
+
+- 盲搜 90 張中 1 張（Brigitte Fontaine & Areski《Le Bonheur》）就停，改成先辨識新卡 464 張（auto 123、review 284），再搜 381 張。
+- 主線審 211 張：收 169、退 42（標 `rules: main-1227`，沒有另派反方代理）。
+  - 其中 89 張是上架清單記的「℗ 年份＋廠牌」、演出者、盤名都與 Spotify 一致，程式先分出來、主線逐行看過；其餘 122 張逐張看曲目、演出者、版權與卡片簡介。
+  - 退的主要原因：同曲不同錄音（Stravinsky《浪子的歷程》1953 不是 1964、Previn 蓋希文 1971 不是 1960、梁祝是群馬交響版不是 Kenneth Jean 版、Fischer 匈牙利舞曲是 Hungaroton 舊錄音）、
+    只有第一集（Podger《La Stravaganza》、Gigli《Andrea Chénier》）、同名不同盤（山本剛《Misty》不是 Live at the Misty）、混音或單曲。
+  - 收而曲目不完全相同的：Steve Lacy《Dreams》（盒裝收齊整張）、Collard 佛瑞（整套含這張）、Barbirolli《傑隆修斯之夢》（主曲同錄音，少了附收的《音樂創造者》）、Thủy Triều Đỏ《Nắng mới》（十首歌齊，少兩首器樂版）。
+- **發現**：`ALBUM_ONBOARDING.md` 沒有「接 Spotify 連結」這一步，新卡上架後多半是灰的。要不要加，等店主決定。

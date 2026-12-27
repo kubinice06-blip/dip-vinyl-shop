@@ -8151,10 +8151,6 @@
   "verdict": "accept",
   "reason": "這是匈牙利原文盤名《Az ördög álarcosbálja》，7 首曲目與 1972 年原盤完全一致，1993 年是 CD 再發。｜反方：1993 年重發版的 7 首曲目與順序和 1972 年原盤一致，收尾都是〈In the Bosom of a Shout〉，只是改成匈英雙語標題，屬同一錄音的再版。"
  },
- "cover6:marie-claire alain|franck: organ works": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 這張是巴哈管風琴作品，不是法朗克管風琴作品。"
- },
  "cover6:gautier capuçon|saint-saëns: cello concerto": {
   "verdict": "reject",
   "reason": "reject：Spotify 這張是海頓大提琴協奏曲，而且被標為合輯，不是聖桑大提琴協奏曲。"
@@ -9963,10 +9959,6 @@
   "verdict": "reject",
   "reason": "reject：Spotify 為另一張 Showcase，曲目不含 More She Love It，非 1981 年原專輯。"
  },
- "cover6:géza anda|mozart: piano concertos (自彈自指)": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 為 Gulda 等人的鋼琴協奏曲合輯，非 Anda 自彈自指的莫札特協奏曲。"
- },
  "cover6:jan kubelík|violin recordings": {
   "verdict": "reject",
   "reason": "reject：Spotify 為早期聲學錄音合輯，標題與年份皆不符，無法視為同一張。"
@@ -10058,10 +10050,6 @@
  "cover6:paavo berglund|sibelius: the symphonies": {
   "verdict": "reject",
   "reason": "reject：卡片是 1997 年與歐洲室內樂團的交響曲全集（試聽 23 軌）；這張另收交響詩，共 32 軌，是另一套錄音。"
- },
- "cover6:little richard|little richard": {
-  "verdict": "reject",
-  "reason": "reject：《Here's Little Richard》是 1957 年的首張專輯，卡片是 1958 年的第二張同名專輯。"
  },
  "cover6:vladimir sofronitsky|scriabin: piano works": {
   "verdict": "reject",
@@ -11349,10 +11337,6 @@
   "verdict": "accept",
   "reason": "同為 Bamboo 2004 年首張專輯，曲目（Noypi、Hudas、Masaya 等）一致，標題差異只是元資料問題。｜反方：2004 年首張專輯 10 首曲目相符，盤名取自同名曲〈As the Music Plays the Band〉，是同一張碟。"
  },
- "cover6:nathan milstein|bach: sonatas & partitas for solo violin": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是現場錄音，也沒收齊六首，不是 Milstein 1975 年 DG 錄音室全集。"
- },
  "cover6:elph vs coil|worship the glitch": {
   "verdict": "accept",
   "reason": "就是 ELpH vs Coil 1995 年《Worship the Glitch》原專輯，曲目相符。｜反方：1995 年 Eskaton 原盤 16 首與 Spotify 16 軌相符，盤名只是把 ELpH vs Coil 的掛名併進標題。"
@@ -11849,10 +11833,6 @@
  "cover6:charles lloyd|soundtrack": {
   "verdict": "accept",
   "reason": "主線（12-24 曲名重查，逐首比對 MB 原盤曲目與 Spotify 公開頁）：4 首曲名、秒數逐首相符（639／546／162／1028 秒），2005 年再發，掛名 Charles Lloyd Quartet 是同一組人。"
- },
- "cover6:santa esmeralda|don't let me be misunderstood": {
-  "verdict": "reject",
-  "reason": "主線（12-24 曲名重查，逐首比對 MB 原盤曲目與 Spotify 公開頁）：卡片是 1977 年 5 軌專輯（主打 477 秒長版），Spotify 是 2011 年 2 軌單曲。"
  },
  "cover6:beyond|再見理想": {
   "verdict": "reject",
@@ -14467,7 +14447,9 @@
  },
  "retro:cover6:sarah chang 張永宙|violin concertos": {
   "verdict": "reject",
-  "reason": "reject：卡片是 1998 年專輯，這張是 2009 年與馬舒爾合作的布魯赫與布拉姆斯，錄音不同。"
+  "reason": "主線審（12-27）：布魯赫／布拉姆斯，卡片是西貝流士／孟德爾頌",
+  "rules": "main-1227",
+  "id": "7eC5PP49rVA8HAQMCjEACP"
  },
  "retro:cover6:kate soper|the romance of the rose": {
   "verdict": "accept",
@@ -15268,11 +15250,6 @@
   "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
   "rules": "main-1225"
  },
- "cover6:坂本龍一|thousand knives": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
-  "rules": "main-1225"
- },
  "cover6:梁靜茹|燕尾蝶": {
   "verdict": "accept",
   "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、演出者，與卡片相符",
@@ -15400,11 +15377,6 @@
   "rules": "main-1225"
  },
  "cover6:joe tex|i gotcha": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
-  "rules": "main-1225"
- },
- "cover6:david oistrakh|beethoven: violin concerto": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
   "rules": "main-1225"
@@ -20414,11 +20386,6 @@
   "verdict": "reject",
   "reason": "reject：Spotify 是 2018 年另外編的精選《Through The Years》，不是 1980 年的《Greatest Hits》。"
  },
- "cover6:kenny rogers|kenny rogers' greatest hits": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：2001 年的另一張精選（The King of Oak Street 等 First Edition 時期曲目），不是 1980 年那張",
-  "rules": "main-1225"
- },
  "cover6:the three sounds|the 3 sounds": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：曲目是 1958 年《Introducing the 3 Sounds》，不是卡片的 1971 年專輯",
@@ -20530,11 +20497,6 @@
   "rules": "main-1225"
  },
  "cover6:今田勝トリオ|one for duke": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
- },
- "cover6:今田勝トリオ|green caterpillar": {
   "verdict": "reject",
   "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
   "rules": "main-1225"
@@ -21389,18 +21351,6 @@
   "rules": "main-1226",
   "id": "6tDowFXR6DtCQpPqvmy24h"
  },
- "cover6:sarah chang 張永宙|violin concertos": {
-  "verdict": "reject",
-  "reason": "主線審（12-26）：1995 年 Lalo／Vieuxtemps，不是 1998 年那張",
-  "rules": "main-1226",
-  "id": "4OuqOHOs5q5Z3cAQh7kD4r"
- },
- "cover6:崎元仁|vagrantstory original soundtrack": {
-  "verdict": "reject",
-  "reason": "主線審（12-26）：FINAL FANTASY XIII 原聲帶",
-  "rules": "main-1226",
-  "id": "5GkUPRHDvq179CmE9zXh4g"
- },
  "retro:cover6:alan hovhaness|mysterious mountain": {
   "verdict": "accept",
   "reason": "主線審（12-26）：作曲家卡，Schwarz／Seattle 完整錄音",
@@ -21973,5 +21923,2078 @@
   "reason": "主線審（12-26）：1974 年十首全數收錄（兩人合輯，前後各五首）",
   "rules": "main-1226",
   "id": "374mbeHgYxSbCTNKExsi1w"
+ },
+ "prev:cover6:marie-claire alain|franck: organ works:1v5hDEZQsKfaBdjB6IC460": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這張是巴哈管風琴作品，不是法朗克管風琴作品。",
+  "movedBy": "rv-items sp new id 1TU3RIjYXPwdJFSNnyb5QA"
+ },
+ "prev:cover6:géza anda|mozart: piano concertos (自彈自指):59EoYO5PaLz6mH6rLPxV2I": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為 Gulda 等人的鋼琴協奏曲合輯，非 Anda 自彈自指的莫札特協奏曲。",
+  "movedBy": "rv-items sp new id 1SzTmhUpBiAJUjtNUYK4Zr"
+ },
+ "prev:cover6:santa esmeralda|don't let me be misunderstood:0WnNgZd2HH4wbI9Kt1tWNe": {
+  "verdict": "reject",
+  "reason": "主線（12-24 曲名重查，逐首比對 MB 原盤曲目與 Spotify 公開頁）：卡片是 1977 年 5 軌專輯（主打 477 秒長版），Spotify 是 2011 年 2 軌單曲。",
+  "movedBy": "rv-items sp new id 4o63NldmBGI3MNjrN25aR8"
+ },
+ "prev:cover6:nathan milstein|bach: sonatas & partitas for solo violin:15JNFZ4dV7jHqfpucHG4WL": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是現場錄音，也沒收齊六首，不是 Milstein 1975 年 DG 錄音室全集。",
+  "movedBy": "rv-items sp new id 5yNW2HH4Q7O8Y2RSh9njR2"
+ },
+ "prev:cover6:sarah chang 張永宙|violin concertos:4OuqOHOs5q5Z3cAQh7kD4r": {
+  "verdict": "reject",
+  "reason": "主線審（12-26）：1995 年 Lalo／Vieuxtemps，不是 1998 年那張",
+  "rules": "main-1226",
+  "id": "4OuqOHOs5q5Z3cAQh7kD4r",
+  "movedBy": "rv-items sp new id 7eC5PP49rVA8HAQMCjEACP"
+ },
+ "prev:cover6:little richard|little richard:18tV6PLXYvVjsdOVk0S7M8": {
+  "verdict": "reject",
+  "reason": "reject：《Here's Little Richard》是 1957 年的首張專輯，卡片是 1958 年的第二張同名專輯。",
+  "movedBy": "rv-items sp new id 4diOfrmH79fPY3zCnBlg8Z"
+ },
+ "prev:cover6:kenny rogers|kenny rogers' greatest hits:2Y4DxtYLADhr33RTLWa7iM": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：2001 年的另一張精選（The King of Oak Street 等 First Edition 時期曲目），不是 1980 年那張",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 3b3xKNoWtZLWdxuaL0sKCs"
+ },
+ "prev:cover6:崎元仁|vagrantstory original soundtrack:5GkUPRHDvq179CmE9zXh4g": {
+  "verdict": "reject",
+  "reason": "主線審（12-26）：FINAL FANTASY XIII 原聲帶",
+  "rules": "main-1226",
+  "id": "5GkUPRHDvq179CmE9zXh4g",
+  "movedBy": "rv-items sp new id 6BUaUV4g19n1zwF6iwkh4C"
+ },
+ "prev:cover6:坂本龍一|thousand knives:5dRQvIJJCfpI4Qi7BEzBbr": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：盤名相近但不是同一張",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 0EwjDAYbgBNtS3zY7uPCh7"
+ },
+ "prev:cover6:david oistrakh|beethoven: violin concerto:6qrboiklrWvQlXqMWUvTum": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認是卡片那一次錄音",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 0h74x34PKsgelstX4ASusp"
+ },
+ "prev:cover6:今田勝トリオ|green caterpillar:4oeDD5B5xmIdA6Dqwbyryu": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225",
+  "movedBy": "rv-items sp new id 4aiG0EfhoUvteeQ34q51kU"
+ },
+ "retro:cover6:michael rabin|the magic bow": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "5Lxjr1lhYB78EVKFIjHAc9"
+ },
+ "retro:cover6:otto klemperer|bruckner: symphonies nos. 5 & 6": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3MqdzwAKItHcyZ10TOC31h"
+ },
+ "retro:cover6:fritz reiner|the reiner sound": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1ssi6ppU844V98YdQOqZZN"
+ },
+ "retro:cover6:lang lang 郎朗|dragon songs": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "45zJWxM0dx1BLBCTJmc6Um"
+ },
+ "retro:cover6:hayato sumino 角野隼斗|human universe": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1lQFEZutkw8GBJACT06LM3"
+ },
+ "retro:cover6:sayaka shoji 庄司紗矢香|tchaikovsky & mendelssohn: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1rwwdFjgXLcdCnTi7nNswf"
+ },
+ "retro:cover6:clara-jumi kang 姜珠美|modern solo": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "76G4y9scE4b5Bnoxrbquuu"
+ },
+ "retro:cover6:paul huang 黃俊文|kaleidoscope": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1IMn8AcHeXJpqHHB3OSaOo"
+ },
+ "retro:cover6:trey lee 李垂誼|seasons interrupted": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2L9EqMJJymZD7sz1sGfaCf"
+ },
+ "retro:cover6:shanghai quartet 上海四重奏|the flowing stream: chinese folk songs and tone poems": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1tzJLeGGnDk5ODLloV3dob"
+ },
+ "retro:cover6:taipei chamber singers 台北室內合唱團|bach cantatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2xaixpgPjHhXqH3jK6ToPc"
+ },
+ "retro:cover6:naoko yoshino 吉野直子|baroque harp": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6bWeQpqoX8nd4Mkn4M2rn3"
+ },
+ "retro:cover6:alice sara ott|nightfall": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "0Mbkl6nlKMXhmVeoSCQntV"
+ },
+ "retro:cover6:philip martin|the maiden's prayer: piano music from the 19th-century salon": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3MgewC10wN5u6DpfOLm4eY"
+ },
+ "retro:cover6:isaac stern|lalo: symphonie espagnole / bruch: violin concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "4yPqsEkCvu1o9LEXnvmbKH"
+ },
+ "retro:cover6:augustin hadelich|recuerdos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3uMmPFhKpSoQNF2cDfsF34"
+ },
+ "retro:cover6:julia fischer|russian violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "0hb88xa3lpCyNS6BTmp8uN"
+ },
+ "retro:cover6:patricia kopatchinskaja|rapsodia": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "66oJRVfJS24mAr3chs4UzR"
+ },
+ "retro:cover6:lisa batiashvili|echoes of time": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6hs7QBi7cTFXoMXzMc4XEJ"
+ },
+ "retro:cover6:nicola benedetti|the silver violin": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "47VlUP2jxeitw3MaAtIPQn"
+ },
+ "retro:cover6:natalie dessay|delibes: lakmé": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "169D4vCeCjydlJ4D8SvAnG"
+ },
+ "retro:cover6:samuel ramey|date with the devil": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "77H6tfeigXMcXHw4ZWBkZl"
+ },
+ "retro:cover6:netania davrath|canteloube: songs of the auvergne": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1EGOergSrIRPyjjNgacpIB"
+ },
+ "retro:cover6:philippe jaroussky|opium: mélodies françaises": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1733sdggNMvIQrKnsdyeSY"
+ },
+ "retro:cover6:andré rieu|strauss & co.": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "10kpNJDL14pZsp8tjyCEb1"
+ },
+ "retro:cover6:karl jenkins|the armed man: a mass for peace": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1CgJvRQcoKATvHRis0T3He"
+ },
+ "retro:cover6:eric whitacre|light & gold": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2hnquPCPDsr3Srk64rdeVS"
+ },
+ "retro:cover6:rafael frühbeck de burgos|mendelssohn: elijah": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "7xxFE8IJvH7lWIwfqX00Ws"
+ },
+ "retro:cover6:donald johanos|copland, ives & rachmaninoff: orchestral works": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3GMcFtwoOD4YZYIx89dBwQ"
+ },
+ "retro:cover6:sergei nakariakov|no limit": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6EA3AySZ4A16XcEMRZLkF5"
+ },
+ "retro:cover6:miloš karadaglić|mediterráneo": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "59wykB5aKaXRudvU8VTo6h"
+ },
+ "retro:cover6:clara rockmore|the art of the theremin": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2xKN9n6ocYAPKePP3AyGUp"
+ },
+ "retro:cover6:stanislav bunin|haydn, mozart & chopin: piano sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1IYw4QOUBwfPoT1ZvWN7Zv"
+ },
+ "retro:cover6:denis matsuev|unknown rachmaninoff": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3qtlSUPUE5xu8IMVWtBYqN"
+ },
+ "retro:cover6:peter hurford|the organ at sydney opera house": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "0MboFtlopD6QeeJN8Wjrxy"
+ },
+ "retro:cover6:wolfgang schneiderhan|beethoven: violin concerto / mozart: violin concerto no. 5": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6D0I5S6L5wbefuClA8TU3B"
+ },
+ "retro:cover6:artemis quartet|the piazzolla project": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6s5oVkH73zy1Knt2eM9A4H"
+ },
+ "retro:cover6:quatuor ébène|debussy, fauré & ravel: string quartets": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2ZzP0NJ3dB7SNYT7zhO5pn"
+ },
+ "retro:cover6:emmanuelle haïm|lamenti": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "4OdF6Kn1yYxcbTMzMyszpR"
+ },
+ "retro:cover6:jakub józef orliński|anima sacra": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "4Tit9M9H0kwSulTalfeWun"
+ },
+ "retro:cover6:rolando villazón|italian opera arias": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6dBnA5EAedxVuWTpYw51Op"
+ },
+ "retro:cover6:paul robeson|live at carnegie hall": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "47j4i31D2EK88kNzB1sbvC"
+ },
+ "retro:cover6:the king's singers|madrigals & songs from the renaissance": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3FsfjxnQZNbpyobo48UudL"
+ },
+ "retro:cover6:voces8|lux": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "7L9qteIW4h28p8aa2NvU6D"
+ },
+ "retro:cover6:libera|angel voices": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "18DvjIQgOiE27YJkcLZv94"
+ },
+ "retro:cover6:eugene rousseau|ibert / glazunov / villa-lobos / dubois: saxophone concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "7pWMUd0BsfzpVxA5RaDMFG"
+ },
+ "retro:cover6:sharon isbin|dreams of a world": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2seyqIITVPNXexNxTaVfCp"
+ },
+ "retro:cover6:brigitte fassbaender|schubert: winterreise": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "4vIAxbQFeyVriwYbWDKjRF"
+ },
+ "retro:cover6:barbara hendricks|negro spirituals": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "4Wtypm4w57z7P3jidThwjZ"
+ },
+ "retro:cover6:melos ensemble|ravel: introduction and allegro / debussy: sonata for flute, viola and harp": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6YYmrCCnSM3drV8YN6iwGC"
+ },
+ "retro:cover6:jean rondeau|vertigo": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6WmlfjXdtaCaazyh0ZLJ8e"
+ },
+ "retro:cover6:cameron carpenter|if you could read my mind": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "5slvazj5lehQeB07T6F1yk"
+ },
+ "retro:cover6:stephen hough|hummel: piano concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1D3iRke9l3eUb37KY5aBSc"
+ },
+ "retro:cover6:riccardo muti|donizetti: don pasquale": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3XkttNmuDfu6MeOtjnj5gO"
+ },
+ "retro:cover6:chen sa 陳薩|chopin: piano concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "4nDfw1tlsXhO1aBLzktRzX"
+ },
+ "retro:cover6:angela gheorghiu & roberto alagna|gounod: roméo et juliette": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "0lYRMIrUgWIepVnxeP1HZr"
+ },
+ "retro:cover6:kirill petrenko|tchaikovsky: symphony no. 6 pathétique": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "0WfaymotWN6xYdLD8uqZ52"
+ },
+ "retro:cover6:kyung-wha chung 鄭京和|con amore": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "73yFQjwvyJDCjG3D7BiuR3"
+ },
+ "retro:cover6:nai-yuan hu 胡乃元|violin favorites i": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "5MfSc3AmJDNvxW8jWa9E17"
+ },
+ "retro:cover6:luciano pavarotti|o holy night": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "15nFu56Jrdm4hZb6eiPZJL"
+ },
+ "retro:cover6:lang lang 郎朗|piano book": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1XORY4rQNhqkZxTze6Px90"
+ },
+ "retro:cover6:barry tuckwell, itzhak perlman & vladimir ashkenazy|brahms: horn trio / franck: violin sonata": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6CS4WT8G9x8ErwmRWUVHEh"
+ },
+ "cover6:joshua rifkin|scott joplin: piano rags": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3EKlROHx6QjV1V8ABeckbb"
+ },
+ "cover6:bruno walter|mozart: the last six symphonies": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6omFurK3a59LB7jkRUqORb"
+ },
+ "cover6:arcadi volodos|volodos plays mompou": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "5efnEJ4EPBnmC7WQAgCvVI"
+ },
+ "cover6:maria joão pires|schumann: kinderszenen / waldszenen / bunte blätter": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "33xqDfwbdFoF9JzODICq8g"
+ },
+ "cover6:kyung-wha chung 鄭京和|tchaikovsky / sibelius: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2iqT78CFblebCdW0ceUV44"
+ },
+ "cover6:edo de waart|john adams: the chairman dances": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "0GeEcfKoJNsSCZMFz3DlZ8"
+ },
+ "cover6:jussi björling & robert merrill|operatic duets": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "10eAS8VePUCWjM9XBrAZW4"
+ },
+ "cover6:arthur rubinstein|franck: symphonic variations / saint-saëns: piano concerto no. 2 / liszt: piano concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "7pPYxCaZ7a5Yd0elfKGKgk"
+ },
+ "cover6:zino francescatti|walton: violin concerto / lalo: symphonie espagnole": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1DUkcsaNyFy0w1uJX8GJk5"
+ },
+ "cover6:quartetto italiano|haydn: the bird / hoffstetter: serenade": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1U9Ii0skQkXi6Yto0a0zuC"
+ },
+ "cover6:philip jones brass ensemble|fanfare": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "7qNtsOi0mDaZi66Qqk7jtG"
+ },
+ "cover6:han-na chang 張漢娜|tchaikovsky: rococo variations / saint-saëns: cello concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "4bcvfasZ0gi0aE1t8A0gwK"
+ },
+ "cover6:kyohei sorita 反田恭平|18th chopin piano competition warsaw": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6fqQDYaIQAUMJ18vt2HHzE"
+ },
+ "cover6:nikolai lugansky|rachmaninoff: études-tableaux": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3dlzBeRwtSQrctJuDatiMy"
+ },
+ "cover6:maurice duruflé|duruflé: requiem": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2lM7o7ZCeYRL11dDDPRvrK"
+ },
+ "cover6:kurt masur|liszt: tasso / les préludes / orpheus / mazeppa": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1yR86ixAAUBUA2vXFlUAfl"
+ },
+ "cover6:václav talich|dvořák: stabat mater / suk: asrael": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "5LUS9tVuEy9mXRtVI1jUBW"
+ },
+ "cover6:boskovsky ensemble|dances of old vienna": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "34VcQbGtds7S3HGD6XZ85C"
+ },
+ "cover6:pierre cochereau|vierne: symphony no. 2 / dupré: symphonie-passion": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6Kd55rlyLwMeSCkb5Yu9aX"
+ },
+ "cover6:marguerite long|marguerite long plays ravel, d'indy & beethoven": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1PNmDVfXBVgY5Fsaxs3D3e"
+ },
+ "cover6:michel béroff|prokofiev: visions fugitives": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "16F3DY7vteRJfNcKJsbNrJ"
+ },
+ "cover6:ivry gitlis|tchaikovsky & sibelius: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3gJr2joAaD31KumxpTd6xC"
+ },
+ "cover6:isabelle faust|berg / beethoven: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "14560QvOeuVuSn6geqYlzH"
+ },
+ "cover6:heinrich schiff|bach: cello suites": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "33g2FUrWEN7ArOyp3fOAfw"
+ },
+ "cover6:giovanni antonini|haydn 2032 no. 1: la passione": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "416oBt7UVOv3Da0IeF6ExC"
+ },
+ "cover6:diana damrau|arie di bravura": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3Doh2VTKh0wy8mZgLONkkp"
+ },
+ "cover6:daniel harding|mahler: symphony no. 6": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6OiZFkooAFR7zwcyNsqiDz"
+ },
+ "retro:cover6:benny goodman|meeting at the summit": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2b4TMar8w6Ly21H0FaBrTP"
+ },
+ "retro:cover6:ying huang 黃英|soprano arias": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4IOJ601hdEsP0yiyUSE2qq"
+ },
+ "retro:cover6:gregor piatigorsky|walton: cello concerto / bloch: schelomo": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4Vimm2oXqvFwdAthEC5et8"
+ },
+ "retro:cover6:gian carlo menotti|amahl and the night visitors": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1987 皇家歌劇院重錄，卡片是 1952 年 NBC 原班",
+  "rules": "main-1227",
+  "id": "3woM8lXvGyGBvZnSWLtmHQ"
+ },
+ "retro:cover6:richard tauber|tauber & lehár": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "08tMjkpzVrzoo3lklcOLSn"
+ },
+ "retro:cover6:václav neumann|dvořák: symphonies nos. 7–9": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7zgbH67Z8xfXAMtEgzcCJd"
+ },
+ "retro:cover6:suk trio|tchaikovsky: piano trio in a minor": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "50JVLCDL1ub13iVbpJWpc5"
+ },
+ "retro:cover6:virgil fox|encores": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2CpTEM6MRJ3d9PF8dgUZvo"
+ },
+ "retro:cover6:albert schweitzer|bach: organ works": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1Sq09qTPoJdIf64prvBDyh"
+ },
+ "retro:cover6:david garrett|encore": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5gqdQP43q7XA63N60PrNOC"
+ },
+ "retro:cover6:florence foster jenkins|the glory (????) of the human voice": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "50fBejY8dTUG23lYAmv74k"
+ },
+ "retro:cover6:maurice andré|music for trumpet": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6VIX5rE7Yn938BZeO02iVS"
+ },
+ "retro:cover6:alison balsom|sound the trumpet: royal music of purcell & handel": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "36vRlcajJWkbNSf0PCo6sj"
+ },
+ "retro:cover6:antonio pappano|puccini: tosca": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "27XeVy9MBsm9cZgqyEF2Wh"
+ },
+ "retro:cover6:nicolai gedda|bizet: les pêcheurs de perles": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1uzTljM6PMUVgx1BdlzCCp"
+ },
+ "retro:cover6:angela gheorghiu & roberto alagna|puccini: la rondine": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7eSbYerP9dGEjujwt0mm7N"
+ },
+ "retro:cover6:elisabeth schwarzkopf & gerald moore|songs you love": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0Wvqhsw9v0ztPns6ZPS3gG"
+ },
+ "retro:cover6:végh quartet|bartók: complete string quartets": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2NqCEdcthRYGlm7Dqdd1uk"
+ },
+ "retro:cover6:l'arpeggiata & christina pluhar|la tarantella: antidotum tarantulae": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6ECphCvmflZk7N1JcUwyKx"
+ },
+ "retro:cover6:janet baker & john barbirolli|mahler: kindertotenlieder / 5 rückert-lieder / lieder eines fahrenden gesellen": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3MmRWXch0NLjfujFsig2gb"
+ },
+ "retro:cover6:david oistrakh|the art of david oistrakh": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5bbTUboA6FJGTqt3IAEq5c"
+ },
+ "retro:cover6:joshua bell|romance of the violin": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5g9hBtEf61kmuQkDCd2zHs"
+ },
+ "retro:cover6:joan sutherland & luciano pavarotti|donizetti: la fille du régiment": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "61JiDhJiJL2u7XRiRybV5o"
+ },
+ "retro:cover6:leopold stokowski|fantasia": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6yiERKWqeJIEC9OQzhyRcu"
+ },
+ "cover6:rudolf kempe|wagner: lohengrin": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3R6nf8Pj6h6flZLkmFUdQd"
+ },
+ "cover6:victoria de los ángeles & pierre monteux|massenet: manon": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6uQ05qz221oIxYhI7CQgdo"
+ },
+ "cover6:秋山一将, 大村憲司, 鈴木茂, 竹田和夫, 松木恒秀, 松原正樹, 水谷公生, 矢島賢|new york": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6OcrBKLUWO72Y2nyKS9rrJ"
+ },
+ "retro:cover6:秋山一将, 大村憲司, 鈴木茂, 竹田和夫, 松木恒秀, 松原正樹, 水谷公生, 矢島賢|new york": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6OcrBKLUWO72Y2nyKS9rrJ"
+ },
+ "cover6:benjamin britten & copenhagen boys' choir|britten: a ceremony of carols": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：劍橋三一學院版，卡片是布瑞頓自己指揮",
+  "rules": "main-1227",
+  "id": "2wdkBTaimj5dxhjOculPAX"
+ },
+ "retro:cover6:benjamin britten & copenhagen boys' choir|britten: a ceremony of carols": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：劍橋三一學院版，卡片是布瑞頓自己指揮",
+  "rules": "main-1227",
+  "id": "2wdkBTaimj5dxhjOculPAX"
+ },
+ "cover6:zino francescatti|franck / debussy: violin sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7BhgMFX9lBv7noMmRPSdHC"
+ },
+ "cover6:the composers quartet|carter: string quartets nos. 1 & 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5yCluUu5xDqEuQGOyCwqq0"
+ },
+ "cover6:marie-claire alain|franck: organ works": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1TU3RIjYXPwdJFSNnyb5QA"
+ },
+ "cover6:claude bolling & jean-pierre rampal|suite for flute and jazz piano trio": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3mJigbmu7UYww3riSZlOkS"
+ },
+ "cover6:géza anda|mozart: piano concertos (自彈自指)": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1SzTmhUpBiAJUjtNUYK4Zr"
+ },
+ "cover6:ganelin trio|live in east germany": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4veiP8atjzT0YaoIdWy0Pl"
+ },
+ "retro:cover6:ganelin trio|live in east germany": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4veiP8atjzT0YaoIdWy0Pl"
+ },
+ "cover6:nathan milstein|dvořák / glazunov: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6miNUMd1ta4cLL4qsIUNkj"
+ },
+ "cover6:양희은|양희은 고운노래 모음": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7dd24Uvx7scOhzx6xvQsoj"
+ },
+ "retro:cover6:양희은|양희은 고운노래 모음": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7dd24Uvx7scOhzx6xvQsoj"
+ },
+ "cover6:santa esmeralda|don't let me be misunderstood": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有同名曲的各種混音，缺 B 面",
+  "rules": "main-1227",
+  "id": "4o63NldmBGI3MNjrN25aR8"
+ },
+ "retro:cover6:santa esmeralda|don't let me be misunderstood": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有同名曲的各種混音，缺 B 面",
+  "rules": "main-1227",
+  "id": "4o63NldmBGI3MNjrN25aR8"
+ },
+ "cover6:nathan milstein|bach: sonatas & partitas for solo violin": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5yNW2HH4Q7O8Y2RSh9njR2"
+ },
+ "cover6:sarah chang 張永宙|violin concertos": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：布魯赫／布拉姆斯，卡片是西貝流士／孟德爾頌",
+  "rules": "main-1227",
+  "id": "7eC5PP49rVA8HAQMCjEACP"
+ },
+ "cover6:zoltán kocsis|bartók: romanian folk dances / dance suite / suite no. 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5JBcvFHrIRZarXVCtzEVUC"
+ },
+ "cover6:frank sinatra|songs by sinatra": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：聖誕歌合輯",
+  "rules": "main-1227",
+  "id": "4XbPmVHP7EYBMoE7ZVjKCU"
+ },
+ "retro:cover6:frank sinatra|songs by sinatra": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：聖誕歌合輯",
+  "rules": "main-1227",
+  "id": "4XbPmVHP7EYBMoE7ZVjKCU"
+ },
+ "cover6:little richard|little richard": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2024 精選，不是同名第二張",
+  "rules": "main-1227",
+  "id": "4diOfrmH79fPY3zCnBlg8Z"
+ },
+ "retro:cover6:little richard|little richard": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2024 精選，不是同名第二張",
+  "rules": "main-1227",
+  "id": "4diOfrmH79fPY3zCnBlg8Z"
+ },
+ "cover6:dimitri mitropoulos|mahler: symphony no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7ueBOkmwEhB52tnbF2ifiE"
+ },
+ "cover6:bernard haitink|mahler: symphony no. 7": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：布魯克納第七，卡拉揚",
+  "rules": "main-1227",
+  "id": "641TZuqNeVpzvWgoy6Rbp2"
+ },
+ "retro:cover6:bernard haitink|mahler: symphony no. 7": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：布魯克納第七，卡拉揚",
+  "rules": "main-1227",
+  "id": "641TZuqNeVpzvWgoy6Rbp2"
+ },
+ "cover6:andré navarra & john barbirolli|elgar: symphony no. 1 / cello concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：杜普蕾版，卡片是 Navarra",
+  "rules": "main-1227",
+  "id": "5cP82ZEUSCSoHu5lp1t63F"
+ },
+ "retro:cover6:andré navarra & john barbirolli|elgar: symphony no. 1 / cello concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：杜普蕾版，卡片是 Navarra",
+  "rules": "main-1227",
+  "id": "5cP82ZEUSCSoHu5lp1t63F"
+ },
+ "cover6:kenny rogers|kenny rogers' greatest hits": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Dolly Parton 的精選",
+  "rules": "main-1227",
+  "id": "3b3xKNoWtZLWdxuaL0sKCs"
+ },
+ "retro:cover6:kenny rogers|kenny rogers' greatest hits": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Dolly Parton 的精選",
+  "rules": "main-1227",
+  "id": "3b3xKNoWtZLWdxuaL0sKCs"
+ },
+ "cover6:daniel barenboim, itzhak perlman & yo-yo ma|beethoven: triple concerto / choral fantasy": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：卡拉揚／慕特版",
+  "rules": "main-1227",
+  "id": "6SG2romzHhm4sLlxYEkogf"
+ },
+ "retro:cover6:daniel barenboim, itzhak perlman & yo-yo ma|beethoven: triple concerto / choral fantasy": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：卡拉揚／慕特版",
+  "rules": "main-1227",
+  "id": "6SG2romzHhm4sLlxYEkogf"
+ },
+ "cover6:崎元仁|vagrantstory original soundtrack": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是 FFXII 原聲帶",
+  "rules": "main-1227",
+  "id": "6BUaUV4g19n1zwF6iwkh4C"
+ },
+ "retro:cover6:崎元仁|vagrantstory original soundtrack": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是 FFXII 原聲帶",
+  "rules": "main-1227",
+  "id": "6BUaUV4g19n1zwF6iwkh4C"
+ },
+ "cover6:alicia de larrocha & rafael frühbeck de burgos|falla: nights in the gardens of spain / albéniz: rapsodia española": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有《西班牙庭園之夜》，缺其他曲",
+  "rules": "main-1227",
+  "id": "2yOgASNZPbsTx3jnbrLVHb"
+ },
+ "retro:cover6:alicia de larrocha & rafael frühbeck de burgos|falla: nights in the gardens of spain / albéniz: rapsodia española": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有《西班牙庭園之夜》，缺其他曲",
+  "rules": "main-1227",
+  "id": "2yOgASNZPbsTx3jnbrLVHb"
+ },
+ "cover6:adrian boult|elgar: symphonies nos. 1 & 2 / in the south": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5l9xijI4glULTYPiECa4GR"
+ },
+ "cover6:john williams (guitarist)|john williams plays the movies": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是作曲家 John Williams",
+  "rules": "main-1227",
+  "id": "0atVhrfpor5swRU8yoljae"
+ },
+ "retro:cover6:john williams (guitarist)|john williams plays the movies": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是作曲家 John Williams",
+  "rules": "main-1227",
+  "id": "0atVhrfpor5swRU8yoljae"
+ },
+ "cover6:james galway|mozart: flute concertos / flute and harp concerto": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7peHJ6zz6B42bbfg847ssm"
+ },
+ "cover6:igor stravinsky|the rake's progress": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1953 年大都會版，卡片是 1964 年版",
+  "rules": "main-1227",
+  "id": "5FTgNXIqRwBtu8F7oYHXFW"
+ },
+ "retro:cover6:igor stravinsky|the rake's progress": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1953 年大都會版，卡片是 1964 年版",
+  "rules": "main-1227",
+  "id": "5FTgNXIqRwBtu8F7oYHXFW"
+ },
+ "cover6:george szell|beethoven: egmont": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Praga 合輯，不是 1970 Decca 那張",
+  "rules": "main-1227",
+  "id": "5E9fBpPw2mnVFsToMh6CB6"
+ },
+ "retro:cover6:george szell|beethoven: egmont": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Praga 合輯，不是 1970 Decca 那張",
+  "rules": "main-1227",
+  "id": "5E9fBpPw2mnVFsToMh6CB6"
+ },
+ "cover6:andré previn|gershwin: concerto in f / rhapsody in blue": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1971 年倫敦交響版，卡片是 1960 年版",
+  "rules": "main-1227",
+  "id": "5KleOGTWeTGuehgK9ZkaX6"
+ },
+ "retro:cover6:andré previn|gershwin: concerto in f / rhapsody in blue": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1971 年倫敦交響版，卡片是 1960 年版",
+  "rules": "main-1227",
+  "id": "5KleOGTWeTGuehgK9ZkaX6"
+ },
+ "cover6:sviatoslav richter|rachmaninoff: piano concerto no. 2 / tchaikovsky: piano concerto no. 1": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Mravinsky／Sanderling 版，卡片是 DG 版",
+  "rules": "main-1227",
+  "id": "670foAoQCVF5wwgtb7Xtv5"
+ },
+ "retro:cover6:sviatoslav richter|rachmaninoff: piano concerto no. 2 / tchaikovsky: piano concerto no. 1": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Mravinsky／Sanderling 版，卡片是 DG 版",
+  "rules": "main-1227",
+  "id": "670foAoQCVF5wwgtb7Xtv5"
+ },
+ "cover6:charles gayle|touchin' on trane": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "58Vk5AVpYbevEfn4HwPU8M"
+ },
+ "retro:cover6:charles gayle|touchin' on trane": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "58Vk5AVpYbevEfn4HwPU8M"
+ },
+ "cover6:thomas beecham|schubert: symphonies nos. 3, 5 & 6": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0D9ewgYo9BOcXY4g0nLS9I"
+ },
+ "cover6:のだめオーケストラ|のだめカンタービレ 巴里編": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "17UHJVKRKBSXX7cQL5I42K"
+ },
+ "cover6:hiroko nakamura 中村紘子|chopin: valses": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6ZkkGERUrqohoDuJPcDORO"
+ },
+ "cover6:takako nishizaki 西崎崇子|the butterfly lovers violin concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：群馬交響樂團版，卡片是 Kenneth Jean 指揮捷克斯洛伐克廣播交響",
+  "rules": "main-1227",
+  "id": "0NedU6m0N41HySNgKxDBUL"
+ },
+ "retro:cover6:takako nishizaki 西崎崇子|the butterfly lovers violin concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：群馬交響樂團版，卡片是 Kenneth Jean 指揮捷克斯洛伐克廣播交響",
+  "rules": "main-1227",
+  "id": "0NedU6m0N41HySNgKxDBUL"
+ },
+ "cover6:alexandrov ensemble|the red army choir": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3pzeurUsHJK1ueinchI4MB"
+ },
+ "cover6:sol gabetta|il progetto vivaldi": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是第二集",
+  "rules": "main-1227",
+  "id": "4FQidD9N8OzURNulck0vom"
+ },
+ "retro:cover6:sol gabetta|il progetto vivaldi": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是第二集",
+  "rules": "main-1227",
+  "id": "4FQidD9N8OzURNulck0vom"
+ },
+ "cover6:avi avital|vivaldi": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：不同專輯",
+  "rules": "main-1227",
+  "id": "4vVktXFc9gDbGI91oh1JUK"
+ },
+ "retro:cover6:avi avital|vivaldi": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：不同專輯",
+  "rules": "main-1227",
+  "id": "4vVktXFc9gDbGI91oh1JUK"
+ },
+ "cover6:葉啟田|愛拚才會贏": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有 DJ Remix 兩軌",
+  "rules": "main-1227",
+  "id": "0gap88llni9rxbSvZ6mea1"
+ },
+ "retro:cover6:葉啟田|愛拚才會贏": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有 DJ Remix 兩軌",
+  "rules": "main-1227",
+  "id": "0gap88llni9rxbSvZ6mea1"
+ },
+ "cover6:山本剛トリオ|live at the misty": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是錄音室專輯《Misty》，不是現場那張",
+  "rules": "main-1227",
+  "id": "0yWUcyWGk94ECS4FY0AlvZ"
+ },
+ "retro:cover6:山本剛トリオ|live at the misty": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是錄音室專輯《Misty》，不是現場那張",
+  "rules": "main-1227",
+  "id": "0yWUcyWGk94ECS4FY0AlvZ"
+ },
+ "cover6:sasha & john digweed|northern exposure 2": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2026 年的 Redux，不同選曲",
+  "rules": "main-1227",
+  "id": "3T1fZ3kWFALXPCNVk40abL"
+ },
+ "retro:cover6:sasha & john digweed|northern exposure 2": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2026 年的 Redux，不同選曲",
+  "rules": "main-1227",
+  "id": "3T1fZ3kWFALXPCNVk40abL"
+ },
+ "cover6:ian bostridge|schumann: liederkreis / dichterliebe": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "25S92Lrw48B9nFgz6pzXBa"
+ },
+ "cover6:luis alberto spinetta|artaud": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1973 年現場，不是錄音室專輯",
+  "rules": "main-1227",
+  "id": "5CbY6UpjMyIllLdB9VPxv4"
+ },
+ "retro:cover6:luis alberto spinetta|artaud": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1973 年現場，不是錄音室專輯",
+  "rules": "main-1227",
+  "id": "5CbY6UpjMyIllLdB9VPxv4"
+ },
+ "cover6:steve lacy|dreams": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3Szwew2Dx6EkEOHbkPUmdd"
+ },
+ "retro:cover6:steve lacy|dreams": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3Szwew2Dx6EkEOHbkPUmdd"
+ },
+ "cover6:venetian snares|winnipeg is a frozen shithole": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有三軌的 Vol.1",
+  "rules": "main-1227",
+  "id": "73NWZsUWr0aGROmAWHeECw"
+ },
+ "retro:cover6:venetian snares|winnipeg is a frozen shithole": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有三軌的 Vol.1",
+  "rules": "main-1227",
+  "id": "73NWZsUWr0aGROmAWHeECw"
+ },
+ "cover6:various artists|the house sound of chicago": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：不同合輯",
+  "rules": "main-1227",
+  "id": "4HpulLChKi7UhVCsQ4udgM"
+ },
+ "retro:cover6:various artists|the house sound of chicago": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：不同合輯",
+  "rules": "main-1227",
+  "id": "4HpulLChKi7UhVCsQ4udgM"
+ },
+ "cover6:various artists|platinum breakz": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是第四集",
+  "rules": "main-1227",
+  "id": "5dRsZKH7gVhjKeRZCwsTdU"
+ },
+ "retro:cover6:various artists|platinum breakz": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是第四集",
+  "rules": "main-1227",
+  "id": "5dRsZKH7gVhjKeRZCwsTdU"
+ },
+ "cover6:the enid|the stand": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "63FljPqNwZj3DnIf4epVsI"
+ },
+ "retro:cover6:the enid|the stand": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "63FljPqNwZj3DnIf4epVsI"
+ },
+ "cover6:various artists|éthiopiques 25: 1971 > 1975 modern roots": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4ladUC9sBPL8sISbbSpFcD"
+ },
+ "retro:cover6:various artists|éthiopiques 25: 1971 > 1975 modern roots": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4ladUC9sBPL8sISbbSpFcD"
+ },
+ "cover6:john barbirolli|elgar: the dream of gerontius": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1lA3S3eu4Nt5rGRVq6myeV"
+ },
+ "cover6:antal doráti|respighi: ancient airs and dances": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "342yymLDKB45ESLdTKJDDL"
+ },
+ "cover6:rené jacobs|handel: giulio cesare": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4JZpsfEjKHxtdZroypVBHI"
+ },
+ "cover6:sigiswald kuijken|bach: brandenburg concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4fZ1b2y8u1o9dA52j8KMwq"
+ },
+ "cover6:rachel podger|vivaldi: la stravaganza": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有第一集，卡片是全套十二首",
+  "rules": "main-1227",
+  "id": "3rhUrzvhxFj6IVLmOKoY0h"
+ },
+ "retro:cover6:rachel podger|vivaldi: la stravaganza": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有第一集，卡片是全套十二首",
+  "rules": "main-1227",
+  "id": "3rhUrzvhxFj6IVLmOKoY0h"
+ },
+ "cover6:rafael kubelík|mahler: symphony no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0yCd9jo8WCyobDO5czYl7c"
+ },
+ "cover6:sabine liebner|feldman: triadic memories": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5rO4pPB5TUAZWtU0FwSiaB"
+ },
+ "cover6:ian bostridge|britten: serenade": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4QBhPz2ynqvAS7Oq5RQbTB"
+ },
+ "cover6:simon rattle|gershwin: porgy and bess": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0F4UefyCYoPn2y7lKrjMyJ"
+ },
+ "cover6:wolfgang sawallisch|schumann: symphonies": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "64PvBqkk1iEjSUXezgznc8"
+ },
+ "cover6:yves montand|à l'étoile": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1953 年獨唱會，卡片是 1962 年場次",
+  "rules": "main-1227",
+  "id": "7oOviDp9oNAgU5s61MzSq7"
+ },
+ "retro:cover6:yves montand|à l'étoile": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：1953 年獨唱會，卡片是 1962 年場次",
+  "rules": "main-1227",
+  "id": "7oOviDp9oNAgU5s61MzSq7"
+ },
+ "cover6:marc coppey|dutilleux: tout un monde lointain / caplet: épiphanie": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "43OmG7DYrwWVIwIi2sGket"
+ },
+ "cover6:жанна бичевская|поет жанна бичевская": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "21d9vfk5M6nSNLokUK3bUd"
+ },
+ "retro:cover6:жанна бичевская|поет жанна бичевская": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "21d9vfk5M6nSNLokUK3bUd"
+ },
+ "cover6:эдуард артемьев|солярис": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：三部電影的合輯，不是《索拉里斯》原聲帶",
+  "rules": "main-1227",
+  "id": "4xzo1a6JCiN2rIWE4Q0in3"
+ },
+ "retro:cover6:эдуард артемьев|солярис": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：三部電影的合輯，不是《索拉里斯》原聲帶",
+  "rules": "main-1227",
+  "id": "4xzo1a6JCiN2rIWE4Q0in3"
+ },
+ "cover6:franco & le tpok jazz|mario 2": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2010 合輯，無法確認收齊〈Mario 2〉那張",
+  "rules": "main-1227",
+  "id": "2TtV8DWKOOHkvAaBPHeyRA"
+ },
+ "retro:cover6:franco & le tpok jazz|mario 2": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2010 合輯，無法確認收齊〈Mario 2〉那張",
+  "rules": "main-1227",
+  "id": "2TtV8DWKOOHkvAaBPHeyRA"
+ },
+ "cover6:aka|reflection": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：同名的別人",
+  "rules": "main-1227",
+  "id": "70vq9MvzYH1BXIVOBU3qSB"
+ },
+ "retro:cover6:aka|reflection": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：同名的別人",
+  "rules": "main-1227",
+  "id": "70vq9MvzYH1BXIVOBU3qSB"
+ },
+ "cover6:barry brown|far east": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有單曲",
+  "rules": "main-1227",
+  "id": "1kqWgQuhix2IsRrn7qqqWD"
+ },
+ "retro:cover6:barry brown|far east": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有單曲",
+  "rules": "main-1227",
+  "id": "1kqWgQuhix2IsRrn7qqqWD"
+ },
+ "cover6:samson françois|chopin: nocturnes et préludes": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1M2zQlptpDYVQAdYu2trSj"
+ },
+ "cover6:maria callas|puccini: tosca (1953)": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "14ULf3KkU9Id7c32GUoJ3n"
+ },
+ "cover6:art blakey and the jazz messengers|new year's eve at sweet basil": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "65GLabJvqDFjXcJCPqtQqa"
+ },
+ "retro:cover6:art blakey and the jazz messengers|new year's eve at sweet basil": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "65GLabJvqDFjXcJCPqtQqa"
+ },
+ "cover6:silicon scally|mr. machine": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是 2023 年的 PT 2",
+  "rules": "main-1227",
+  "id": "5DWozzYM0A8Fk2AZbSqSmZ"
+ },
+ "retro:cover6:silicon scally|mr. machine": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是 2023 年的 PT 2",
+  "rules": "main-1227",
+  "id": "5DWozzYM0A8Fk2AZbSqSmZ"
+ },
+ "cover6:kyoko tabe 田部京子|yoshimatsu: pleiades dances": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1K5TYwj11QQqmPO3J0bSSS"
+ },
+ "cover6:bruce liu 劉曉禹|chopin: winner of the 18th international chopin competition": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：華沙協會發行的另一張選曲，卡片是 DG 那張",
+  "rules": "main-1227",
+  "id": "2jXcGVRlbHBG8jcGFJYav2"
+ },
+ "retro:cover6:bruce liu 劉曉禹|chopin: winner of the 18th international chopin competition": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：華沙協會發行的另一張選曲，卡片是 DG 那張",
+  "rules": "main-1227",
+  "id": "2jXcGVRlbHBG8jcGFJYav2"
+ },
+ "cover6:richard lin 林品任|winner of the 5th sendai international music competition": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4TzsAueLnhpso80dfR9GJR"
+ },
+ "cover6:kazuhito yamashita 山下和仁|bach: complete suites for solo cello (guitar version), vol. 1": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：魯特琴作品，卡片是大提琴組曲",
+  "rules": "main-1227",
+  "id": "4IVSMovNNLQBzUw5rtZHms"
+ },
+ "retro:cover6:kazuhito yamashita 山下和仁|bach: complete suites for solo cello (guitar version), vol. 1": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：魯特琴作品，卡片是大提琴組曲",
+  "rules": "main-1227",
+  "id": "4IVSMovNNLQBzUw5rtZHms"
+ },
+ "cover6:choir of king's college, cambridge & david willcocks|handel: coronation anthems": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2001 Cleobury 版，卡片是 1963 Willcocks",
+  "rules": "main-1227",
+  "id": "4c8lcNQ6aSjGJ2pJEWACw8"
+ },
+ "retro:cover6:choir of king's college, cambridge & david willcocks|handel: coronation anthems": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2001 Cleobury 版，卡片是 1963 Willcocks",
+  "rules": "main-1227",
+  "id": "4c8lcNQ6aSjGJ2pJEWACw8"
+ },
+ "cover6:yves nat|schumann: piano works": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2004 Archipel 選集，內容對不上",
+  "rules": "main-1227",
+  "id": "5iNNDRZdZLBAbCcei8XVQZ"
+ },
+ "retro:cover6:yves nat|schumann: piano works": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：2004 Archipel 選集，內容對不上",
+  "rules": "main-1227",
+  "id": "5iNNDRZdZLBAbCcei8XVQZ"
+ },
+ "cover6:jean-philippe collard|fauré: barcarolles, impromptus & dolly": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6NvUsKuzE2N7c0MFUvFscU"
+ },
+ "cover6:mikhail pletnev|tchaikovsky: symphony no. 6 \"pathétique\" / the seasons": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2iXaHzQmO94tpNmhSQor2v"
+ },
+ "cover6:beniamino gigli|giordano: andrea chénier": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有第一集",
+  "rules": "main-1227",
+  "id": "1ruMaoop0qlVnfwlHohLlQ"
+ },
+ "retro:cover6:beniamino gigli|giordano: andrea chénier": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有第一集",
+  "rules": "main-1227",
+  "id": "1ruMaoop0qlVnfwlHohLlQ"
+ },
+ "cover6:tito gobbi & victoria de los ángeles|puccini: il trittico": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5ERg6laKnu9VGAulEja6fJ"
+ },
+ "cover6:susan graham|la belle époque: the songs of reynaldo hahn": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3bZlXQ9AUvOfIzfn8CUQEE"
+ },
+ "cover6:georg tintner|bruckner: symphony no. 3 (1873 version)": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "617yJ0kies3G3pX6EIzCwZ"
+ },
+ "cover6:jiří bělohlávek|dvořák: stabat mater": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：布拉格交響舊錄音，卡片是 2016 捷克愛樂",
+  "rules": "main-1227",
+  "id": "7sJHu10XCt4TGW82SKl3sN"
+ },
+ "retro:cover6:jiří bělohlávek|dvořák: stabat mater": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：布拉格交響舊錄音，卡片是 2016 捷克愛樂",
+  "rules": "main-1227",
+  "id": "7sJHu10XCt4TGW82SKl3sN"
+ },
+ "cover6:mstislav rostropovich & galina vishnevskaya|shostakovich: symphony no. 14": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2WvJ07mJAaQ9R3NlMjtiJd"
+ },
+ "cover6:hildegard behrens & herbert von karajan|r. strauss: salome": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "13oUIMVm8cpoBiB8OdlOLp"
+ },
+ "cover6:radek baborák|mozart: horn concertos & quintet": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7BX2fQCV2TXviTAOQBQUEX"
+ },
+ "cover6:nikolai golovanov|great conductors of the 20th century: nikolai golovanov": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "537Mly8KzrYzdnNsnj6aYL"
+ },
+ "cover6:iván fischer|brahms: hungarian dances": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Hungaroton 舊錄音，卡片是 1998 Philips",
+  "rules": "main-1227",
+  "id": "3uPQbLpfKv99fpAWIe4OEC"
+ },
+ "retro:cover6:iván fischer|brahms: hungarian dances": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Hungaroton 舊錄音，卡片是 1998 Philips",
+  "rules": "main-1227",
+  "id": "3uPQbLpfKv99fpAWIe4OEC"
+ },
+ "cover6:ensemble organum|machaut: messe de nostre dame": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7g5MR7T0Z21IVXBvePjRma"
+ },
+ "cover6:bernhard kontarsky|zimmermann: requiem für einen jungen dichter": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6fvwi9Dp2gg6l9QM8U9DkM"
+ },
+ "cover6:中村照夫|unicorn": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6AaaAqcYlPTxwabEkiaWft"
+ },
+ "retro:cover6:中村照夫|unicorn": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6AaaAqcYlPTxwabEkiaWft"
+ },
+ "cover6:鈴木勲クァルテット|blue city": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2cjGsvdZW2U91q6VPP8avz"
+ },
+ "retro:cover6:鈴木勲クァルテット|blue city": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2cjGsvdZW2U91q6VPP8avz"
+ },
+ "cover6:thủy triều đỏ|nắng mới": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4krdIySwAV7exLL7roJeud"
+ },
+ "retro:cover6:thủy triều đỏ|nắng mới": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4krdIySwAV7exLL7roJeud"
+ },
+ "cover6:坂本龍一|thousand knives": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0EwjDAYbgBNtS3zY7uPCh7"
+ },
+ "cover6:david oistrakh|beethoven: violin concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是三重協奏曲",
+  "rules": "main-1227",
+  "id": "0h74x34PKsgelstX4ASusp"
+ },
+ "retro:cover6:david oistrakh|beethoven: violin concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是三重協奏曲",
+  "rules": "main-1227",
+  "id": "0h74x34PKsgelstX4ASusp"
+ },
+ "cover6:今田勝トリオ|green caterpillar": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4aiG0EfhoUvteeQ34q51kU"
+ },
+ "retro:cover6:今田勝トリオ|green caterpillar": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4aiG0EfhoUvteeQ34q51kU"
+ },
+ "retro:cover6:joshua rifkin|scott joplin: piano rags": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3EKlROHx6QjV1V8ABeckbb"
+ },
+ "retro:cover6:bruno walter|mozart: the last six symphonies": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6omFurK3a59LB7jkRUqORb"
+ },
+ "retro:cover6:arcadi volodos|volodos plays mompou": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "5efnEJ4EPBnmC7WQAgCvVI"
+ },
+ "retro:cover6:maria joão pires|schumann: kinderszenen / waldszenen / bunte blätter": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "33xqDfwbdFoF9JzODICq8g"
+ },
+ "retro:cover6:kyung-wha chung 鄭京和|tchaikovsky / sibelius: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2iqT78CFblebCdW0ceUV44"
+ },
+ "retro:cover6:edo de waart|john adams: the chairman dances": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "0GeEcfKoJNsSCZMFz3DlZ8"
+ },
+ "retro:cover6:jussi björling & robert merrill|operatic duets": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "10eAS8VePUCWjM9XBrAZW4"
+ },
+ "retro:cover6:arthur rubinstein|franck: symphonic variations / saint-saëns: piano concerto no. 2 / liszt: piano concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "7pPYxCaZ7a5Yd0elfKGKgk"
+ },
+ "retro:cover6:zino francescatti|walton: violin concerto / lalo: symphonie espagnole": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1DUkcsaNyFy0w1uJX8GJk5"
+ },
+ "retro:cover6:quartetto italiano|haydn: the bird / hoffstetter: serenade": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1U9Ii0skQkXi6Yto0a0zuC"
+ },
+ "retro:cover6:philip jones brass ensemble|fanfare": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "7qNtsOi0mDaZi66Qqk7jtG"
+ },
+ "retro:cover6:han-na chang 張漢娜|tchaikovsky: rococo variations / saint-saëns: cello concerto no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "4bcvfasZ0gi0aE1t8A0gwK"
+ },
+ "retro:cover6:kyohei sorita 反田恭平|18th chopin piano competition warsaw": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6fqQDYaIQAUMJ18vt2HHzE"
+ },
+ "retro:cover6:nikolai lugansky|rachmaninoff: études-tableaux": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3dlzBeRwtSQrctJuDatiMy"
+ },
+ "retro:cover6:maurice duruflé|duruflé: requiem": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "2lM7o7ZCeYRL11dDDPRvrK"
+ },
+ "retro:cover6:kurt masur|liszt: tasso / les préludes / orpheus / mazeppa": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1yR86ixAAUBUA2vXFlUAfl"
+ },
+ "retro:cover6:václav talich|dvořák: stabat mater / suk: asrael": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "5LUS9tVuEy9mXRtVI1jUBW"
+ },
+ "retro:cover6:boskovsky ensemble|dances of old vienna": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "34VcQbGtds7S3HGD6XZ85C"
+ },
+ "retro:cover6:pierre cochereau|vierne: symphony no. 2 / dupré: symphonie-passion": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6Kd55rlyLwMeSCkb5Yu9aX"
+ },
+ "retro:cover6:marguerite long|marguerite long plays ravel, d'indy & beethoven": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "1PNmDVfXBVgY5Fsaxs3D3e"
+ },
+ "retro:cover6:michel béroff|prokofiev: visions fugitives": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "16F3DY7vteRJfNcKJsbNrJ"
+ },
+ "retro:cover6:ivry gitlis|tchaikovsky & sibelius: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3gJr2joAaD31KumxpTd6xC"
+ },
+ "retro:cover6:isabelle faust|berg / beethoven: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "14560QvOeuVuSn6geqYlzH"
+ },
+ "retro:cover6:heinrich schiff|bach: cello suites": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "33g2FUrWEN7ArOyp3fOAfw"
+ },
+ "retro:cover6:giovanni antonini|haydn 2032 no. 1: la passione": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "416oBt7UVOv3Da0IeF6ExC"
+ },
+ "retro:cover6:diana damrau|arie di bravura": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "3Doh2VTKh0wy8mZgLONkkp"
+ },
+ "retro:cover6:daniel harding|mahler: symphony no. 6": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：廠牌、℗ 年份、演出者、盤名與上架核對紀錄一致",
+  "rules": "main-1227",
+  "id": "6OiZFkooAFR7zwcyNsqiDz"
+ },
+ "retro:cover6:rudolf kempe|wagner: lohengrin": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3R6nf8Pj6h6flZLkmFUdQd"
+ },
+ "retro:cover6:victoria de los ángeles & pierre monteux|massenet: manon": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6uQ05qz221oIxYhI7CQgdo"
+ },
+ "retro:cover6:zino francescatti|franck / debussy: violin sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7BhgMFX9lBv7noMmRPSdHC"
+ },
+ "retro:cover6:the composers quartet|carter: string quartets nos. 1 & 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5yCluUu5xDqEuQGOyCwqq0"
+ },
+ "retro:cover6:marie-claire alain|franck: organ works": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1TU3RIjYXPwdJFSNnyb5QA"
+ },
+ "retro:cover6:claude bolling & jean-pierre rampal|suite for flute and jazz piano trio": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3mJigbmu7UYww3riSZlOkS"
+ },
+ "retro:cover6:géza anda|mozart: piano concertos (自彈自指)": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1SzTmhUpBiAJUjtNUYK4Zr"
+ },
+ "retro:cover6:nathan milstein|dvořák / glazunov: violin concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6miNUMd1ta4cLL4qsIUNkj"
+ },
+ "retro:cover6:nathan milstein|bach: sonatas & partitas for solo violin": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5yNW2HH4Q7O8Y2RSh9njR2"
+ },
+ "retro:cover6:zoltán kocsis|bartók: romanian folk dances / dance suite / suite no. 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5JBcvFHrIRZarXVCtzEVUC"
+ },
+ "retro:cover6:dimitri mitropoulos|mahler: symphony no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7ueBOkmwEhB52tnbF2ifiE"
+ },
+ "retro:cover6:adrian boult|elgar: symphonies nos. 1 & 2 / in the south": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5l9xijI4glULTYPiECa4GR"
+ },
+ "retro:cover6:james galway|mozart: flute concertos / flute and harp concerto": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7peHJ6zz6B42bbfg847ssm"
+ },
+ "retro:cover6:thomas beecham|schubert: symphonies nos. 3, 5 & 6": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0D9ewgYo9BOcXY4g0nLS9I"
+ },
+ "retro:cover6:のだめオーケストラ|のだめカンタービレ 巴里編": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "17UHJVKRKBSXX7cQL5I42K"
+ },
+ "retro:cover6:hiroko nakamura 中村紘子|chopin: valses": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6ZkkGERUrqohoDuJPcDORO"
+ },
+ "retro:cover6:alexandrov ensemble|the red army choir": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3pzeurUsHJK1ueinchI4MB"
+ },
+ "retro:cover6:ian bostridge|schumann: liederkreis / dichterliebe": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "25S92Lrw48B9nFgz6pzXBa"
+ },
+ "retro:cover6:john barbirolli|elgar: the dream of gerontius": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1lA3S3eu4Nt5rGRVq6myeV"
+ },
+ "retro:cover6:antal doráti|respighi: ancient airs and dances": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "342yymLDKB45ESLdTKJDDL"
+ },
+ "retro:cover6:rené jacobs|handel: giulio cesare": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4JZpsfEjKHxtdZroypVBHI"
+ },
+ "retro:cover6:sigiswald kuijken|bach: brandenburg concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4fZ1b2y8u1o9dA52j8KMwq"
+ },
+ "retro:cover6:rafael kubelík|mahler: symphony no. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0yCd9jo8WCyobDO5czYl7c"
+ },
+ "retro:cover6:sabine liebner|feldman: triadic memories": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5rO4pPB5TUAZWtU0FwSiaB"
+ },
+ "retro:cover6:ian bostridge|britten: serenade": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4QBhPz2ynqvAS7Oq5RQbTB"
+ },
+ "retro:cover6:simon rattle|gershwin: porgy and bess": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0F4UefyCYoPn2y7lKrjMyJ"
+ },
+ "retro:cover6:wolfgang sawallisch|schumann: symphonies": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "64PvBqkk1iEjSUXezgznc8"
+ },
+ "retro:cover6:marc coppey|dutilleux: tout un monde lointain / caplet: épiphanie": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "43OmG7DYrwWVIwIi2sGket"
+ },
+ "retro:cover6:samson françois|chopin: nocturnes et préludes": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1M2zQlptpDYVQAdYu2trSj"
+ },
+ "retro:cover6:maria callas|puccini: tosca (1953)": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "14ULf3KkU9Id7c32GUoJ3n"
+ },
+ "retro:cover6:kyoko tabe 田部京子|yoshimatsu: pleiades dances": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "1K5TYwj11QQqmPO3J0bSSS"
+ },
+ "retro:cover6:richard lin 林品任|winner of the 5th sendai international music competition": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "4TzsAueLnhpso80dfR9GJR"
+ },
+ "retro:cover6:jean-philippe collard|fauré: barcarolles, impromptus & dolly": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6NvUsKuzE2N7c0MFUvFscU"
+ },
+ "retro:cover6:mikhail pletnev|tchaikovsky: symphony no. 6 \"pathétique\" / the seasons": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2iXaHzQmO94tpNmhSQor2v"
+ },
+ "retro:cover6:tito gobbi & victoria de los ángeles|puccini: il trittico": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "5ERg6laKnu9VGAulEja6fJ"
+ },
+ "retro:cover6:susan graham|la belle époque: the songs of reynaldo hahn": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "3bZlXQ9AUvOfIzfn8CUQEE"
+ },
+ "retro:cover6:georg tintner|bruckner: symphony no. 3 (1873 version)": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "617yJ0kies3G3pX6EIzCwZ"
+ },
+ "retro:cover6:mstislav rostropovich & galina vishnevskaya|shostakovich: symphony no. 14": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "2WvJ07mJAaQ9R3NlMjtiJd"
+ },
+ "retro:cover6:hildegard behrens & herbert von karajan|r. strauss: salome": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "13oUIMVm8cpoBiB8OdlOLp"
+ },
+ "retro:cover6:radek baborák|mozart: horn concertos & quintet": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7BX2fQCV2TXviTAOQBQUEX"
+ },
+ "retro:cover6:nikolai golovanov|great conductors of the 20th century: nikolai golovanov": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "537Mly8KzrYzdnNsnj6aYL"
+ },
+ "retro:cover6:ensemble organum|machaut: messe de nostre dame": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "7g5MR7T0Z21IVXBvePjRma"
+ },
+ "retro:cover6:bernhard kontarsky|zimmermann: requiem für einen jungen dichter": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "6fvwi9Dp2gg6l9QM8U9DkM"
+ },
+ "retro:cover6:坂本龍一|thousand knives": {
+  "verdict": "accept",
+  "reason": "主線審（12-27）：演出者、曲目、錄音與卡片一致",
+  "rules": "main-1227",
+  "id": "0EwjDAYbgBNtS3zY7uPCh7"
  }
 }
