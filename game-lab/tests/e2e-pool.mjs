@@ -319,7 +319,7 @@ async function P3(w, h, size) {
       got.push(ok);
       if (!ok) record('P3-' + name, size, false, `收到 ${JSON.stringify(r.bring)}（要 ${JSON.stringify(exp)}）、存檔 ${JSON.stringify(r.stored)}、小鍵 ${JSON.stringify(r.bk)}、網址 ${r.url}、吐司 ${JSON.stringify(r.toast)}`);
     }
-    record('P3-1', size, got.every(Boolean) && !errs(page).length, `?card= ${cases.length} 種寫法（" ' 中文 空白 +編碼 +沒編碼 %編碼 %沒編碼 & 大小寫 舊slug 不在卡池 銘盤）全對 ${got.filter(Boolean).length}／${cases.length}；${errTxt(page)}`);
+    record('P3-1', size, got.every(Boolean) && !errs(page).length, `?card= ${cases.length} 種寫法（" ' 中文 空白 +編碼 +沒編碼 %編碼 %沒編碼 & 大小寫 舊slug 不在卡池 名盤）全對 ${got.filter(Boolean).length}／${cases.length}；${errTxt(page)}`);
     // 主站那行產生的連結
     const mOk = [];
     for (const id of MAIN_CASES) {
@@ -980,7 +980,7 @@ async function P2(w, h, size) {
     const ok = oldN > 0 && m.v === 8 && slugHits(m.raw).length === 0 && m.cont && !!m.shelf[known] && !own(known) && C.gifts.hall.every(id => own(id, 'gift')) && C.gifts.heresy.every(id => own(id, 'gift')) &&
       own(boss1, 'boss') && own(bossRun, 'boss') && own(ACE.heresy) && Object.keys(m.shelf).every(k => k.includes('|')) && !errs(page).length;
     record('P2', size, ok, `v5（${oldN} 個舊 slug）→ v ${m.v}、剩 ${slugHits(m.raw).length}；認識 ${known} 沒擁有 ${!own(known)}；殿堂／異端送的 src gift ${C.gifts.hall.every(id => own(id, 'gift')) && C.gifts.heresy.every(id => own(id, 'gift'))}；` +
-      `藏家銘盤 ${boss1}／${bossRun} src boss ${own(boss1, 'boss') && own(bossRun, 'boss')}；lastAce 那派 ${own(ACE.heresy)}；鍵全是 catalogId ${Object.keys(m.shelf).every(k => k.includes('|'))}；${errTxt(page)}`);
+      `藏家名盤 ${boss1}／${bossRun} src boss ${own(boss1, 'boss') && own(bossRun, 'boss')}；lastAce 那派 ${own(ACE.heresy)}；鍵全是 catalogId ${Object.keys(m.shelf).every(k => k.includes('|'))}；${errTxt(page)}`);
   } finally { await ctx.close(); }
 }
 async function P11(w, h, size) {
@@ -1077,7 +1077,7 @@ async function P13(w, h, size) {
     await page.evaluate(() => { document.querySelector('.lb-page .lb-scroll').scrollTop = 0; });
     const info = await page.evaluate(() => { const cv = document.querySelector('.lb-wall.known .lb-cv[data-cid]'); if (!cv) return false; cv.click(); return true; }) && await page.waitForSelector('#cardInfoMask', { timeout: 2500 }).then(() => true, () => false);
     record('P13', size, a.own === 120 && a.known === 120 && !!a.h && +a.h[1] === nKnown && b.own === nOwn && b.known === nKnown && b.more === 0 && c.known === 1 && c.own === nOwn && info && !errs(page).length,
-      `開頁 我的收藏 ${a.own}／認識過 ${a.known} 張（標題 ${a.h && a.h[1]}）→ 捲到底 ${b.own}／${b.known}（要 ${nOwn}／${nKnown}）→ 切銘盤 認識 ${c.known}、收藏 ${c.own}；點封面開唱片資訊 ${info}；${errTxt(page)}`);
+      `開頁 我的收藏 ${a.own}／認識過 ${a.known} 張（標題 ${a.h && a.h[1]}）→ 捲到底 ${b.own}／${b.known}（要 ${nOwn}／${nKnown}）→ 切名盤 認識 ${c.known}、收藏 ${c.own}；點封面開唱片資訊 ${info}；${errTxt(page)}`);
   } finally { await ctx.close(); }
 }
 // P14 對決複本的封面（驗收）：媒體 404 時開打（存檔裡他那副牌的精選新卡沒有封面）→ 重新整理、媒體正常 → 繼續打（真點出牌）→ 他出那幾張時畫封面、不是專輯名字卡

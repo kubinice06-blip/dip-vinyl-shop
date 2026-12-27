@@ -207,7 +207,7 @@
   // ------------------------------------------------------------------ 字
   // 盤面上的字：content.duelText 有就用（lint 掃 content.js），沒有就用這份（同一套字，SPEC-v4 §2.2.7）
   const DT0 = {
-    hintLabel: '提示', sleeve: '蓋著', rounds: '第 {n}／{max} 手', hp: '聲望', aceSlot: '銘盤', aceWord: '銘盤',
+    hintLabel: '提示', sleeve: '蓋著', rounds: '第 {n}／{max} 手', hp: '聲望', aceSlot: '名盤', aceWord: '名盤',
     he: '他・', you: '你・', slotE: '他丟的', slotP: '你丟的', lastPrefix: '上一手', pileLeft: '他還有 {n} 張',
     counter: '{a}剋{b}，剋中！', countered: '{b}剋{a}，被剋了。',
     blockedYou: '{a}剋{b}，但他高你 2 星以上，剋不動。比星數，', blockedHim: '{b}剋{a}，但你高他 2 星以上，他剋不動。比星數，',
@@ -2022,7 +2022,7 @@
       if (ta9) w9 = { raise: tagOf9({ i, attr: ta9 }, 'raise'), may: w9.may ? tagOf9({ i, attr: ta9 }, 'may') : null };
       const wa = v9WordsAria(w9);
       return `<div class="tile${isAce ? ' ace' + encCls(v) : ''}${wm.cls}${rn > 0 ? ' v7rest' : ''}${tg ? ' v8tg' : ''}" data-tut="${isAce ? 'hand-ace' : 'hand-' + i}" data-card="${esc(c.id)}" data-i="${i}">`
-        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '銘盤：' : '') + title(c) + ta + ea + wm.aria + ra + wa)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${(V7 || V9B) && !isAce ? chipHTML(c, pzT, w9) : ''}${V9B && isAce && !v.apex ? `<span class="v9aw" aria-hidden="true">${v9WordsHTML(w9)}</span>` : ''}${rn > 0 ? restTagHTML(rn, i) : ''}${CD && !isAce ? CD.tileStk(c) : ''}${tg}</div>`;   // 片況貼紙排在籤前面：籤自己站到它上面（cond.css .cnd~.v8t）
+        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '名盤：' : '') + title(c) + ta + ea + wm.aria + ra + wa)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${(V7 || V9B) && !isAce ? chipHTML(c, pzT, w9) : ''}${V9B && isAce && !v.apex ? `<span class="v9aw" aria-hidden="true">${v9WordsHTML(w9)}</span>` : ''}${rn > 0 ? restTagHTML(rn, i) : ''}${CD && !isAce ? CD.tileStk(c) : ''}${tg}</div>`;   // 片況貼紙排在籤前面：籤自己站到它上面（cond.css .cnd~.v8t）
     }
     // 新牌桌：手牌屬性標底下的詞（SPEC D4、D12、D17；v12 D-1 起讀 tag）。實線＝對他說要出的那張、虛線（.d）＝對也可能那張；剋他綠底白字、難剋與比星灰底深字、被剋白底橘框橘字；
     //   'unk'（也可能那張蓋著）＝「？」。兩顆底下留一格給天賦的「本」（.v9h：佔位、不畫）
@@ -2303,7 +2303,7 @@
       if (sel.i === 'ace') {
         const a = aceAx(v);
         const n = aceStarOf(v, c, a);                     // 第 I 波翻面：回到手上的那張 6 星
-        return `<button type="button" class="ab ace top ${a}${v.aceStar != null && n !== starOf(c, a) ? ' enc' : ''}" data-tut="chip-ace" data-i="ace" data-a="${a}" aria-label="${esc('銘盤 ' + ZH[a] + ' ' + n + ' 星：丟出')}"><span class="aw">${esc(T('aceWord'))}</span><i>${ZH1[a]}</i><b class="key">${n}</b></button>`;
+        return `<button type="button" class="ab ace top ${a}${v.aceStar != null && n !== starOf(c, a) ? ' enc' : ''}" data-tut="chip-ace" data-i="ace" data-a="${a}" aria-label="${esc('名盤 ' + ZH[a] + ' ' + n + ' 星：丟出')}"><span class="aw">${esc(T('aceWord'))}</span><i>${ZH1[a]}</i><b class="key">${n}</b></button>`;
       }
       const top = topOf(c);
       // 第 I 波 I-2：聽膩的那張，主打軸（wornAxis）那顆星數旁紅字「−n」（星數已經是扣過的）

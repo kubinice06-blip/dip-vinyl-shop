@@ -209,7 +209,7 @@ async function walk(browser, o) {
         T.guess = { money: G.money, guess: G.guess, line: G.lines.filter(x => /猜中的有賞/.test(x)).length, toast: G.toasts.filter(x => x === K.toast).length, toastAt: iT >= 0 ? G.toastAt[iT] : null, next: iR >= 0 && G.lines[iR + 1] === K.o9 };
         if (!(K.bonus > 0 && !K.hasO8g && G.money === K.start + K.bonus && G.guess === K.bonus && T.guess.line === 0 && T.guess.toast === 1 && T.guess.toastAt === 'O8r' && T.guess.next))
           issue('猜中有賞', J(T.guess) + '（要：開局 ' + (K.start + K.bonus) + '、「' + K.gone + '」不念（劇本沒有 O8g ' + !K.hasO8g + '）、「眼光真不錯」下一句是 O9、吐司「' + K.toast + '」一次而且在 O8r 出）');
-        if (G.ace !== K.tier) issue('序章', '銘盤不是今晚那一派 ' + G.ace + ' ≠ ' + K.tier);
+        if (G.ace !== K.tier) issue('序章', '名盤不是今晚那一派 ' + G.ace + ' ≠ ' + K.tier);
       } else
       if (!(await prologueToDuel(page, 'direct'))) throw new Error('序章沒有進到對決');
       R.resumed = await C(page, () => { const r = window.__lab.run, d = window.__lab.rawDuel && window.__lab.rawDuel(); return r ? { scr: window.__lab.screen(), pos: r.pos, prologue: r.prologue, v7: !!r.v7, rules: r.v7 ? Object.keys(r.v7.rules).filter(k => r.v7.rules[k]).length : 0, dv7: !!(d && d.v7), cls: (document.querySelector('.dl') || {}).className || '', runNo: r.runNo } : null; });
@@ -228,7 +228,7 @@ async function walk(browser, o) {
         const rows = await C(page, () => { clearInterval(window.__tutIv); return window.__tutRows || []; }).catch(() => []);
         const ix = { c: 0, o: 1, h: 2 };
         T.hands = (W.hands || []).map(x => x.kind + (x.toE ? ' −' + x.toE : '') + (x.blocked ? '（' + x.blocked + '）' : ''));
-        T.plays = rows.map(r => (r.ace ? '銘盤' : r.pId) + '＝' + r.pAttr + (r.ace ? '' : r.ps[ix[r.pAttr]]) + (r.ace ? '' : '／' + r.ps.join('')));
+        T.plays = rows.map(r => (r.ace ? '名盤' : r.pId) + '＝' + r.pAttr + (r.ace ? '' : r.ps[ix[r.pAttr]]) + (r.ace ? '' : '／' + r.ps.join('')));
         T.learned = (W.learned || []).length;
         if ((W.hands || []).length !== 6) issue('教學', '沒有打滿六手：' + J(W.hands));
         (W.hands || []).forEach((x, i) => { const e = ex[i] || {}; if (x.kind !== e.kind || (e.toE != null && x.toE !== e.toE) || (e.blocked && x.blocked !== e.blocked)) issue('教學第 ' + (i + 1) + ' 手', '結果 ' + J(x) + ' ≠ expect ' + J(e)); });
@@ -301,7 +301,7 @@ async function walk(browser, o) {
     if (o.v7) {
       const a = R.order.indexOf('apxpick'), c = R.order.indexOf('v7carry');
       if (c < 0) issue('開局', '帶一件面板沒有出來（面板順序 ' + J(R.order) + '）');
-      else if (a < 0 || a > c) issue('開局', '挑銘盤面板沒有排在帶一件前面（' + J(R.order) + '）');
+      else if (a < 0 || a > c) issue('開局', '挑名盤面板沒有排在帶一件前面（' + J(R.order) + '）');
     } else if (R.order.indexOf('v7carry') >= 0) issue('開局', '舊規則出現帶一件面板');
     }
     const runV7 = await C(page, () => { const r = window.__lab.run; return r ? { v7: !!r.v7, rules: r.v7 ? Object.keys(r.v7.rules).filter(k => r.v7.rules[k]).length : 0, relics: r.relics.slice(), from: r.lineupFrom } : null; });
@@ -494,7 +494,7 @@ async function walk(browser, o) {
           if (pre.hideOn) {
             if (pre.hidDom.length !== pre.hidView || pre.hidView > 1) issue(W, `蓋著的色背 畫面 ${pre.hidDom.length} 格 ≠ view ${pre.hidView} 格`);
             if (pre.hidView && pre.hidKeys !== 'hid') issue(W, 'view 蓋著那一格多了別的鍵：' + pre.hidKeys);
-            for (const x of pre.hidDom) if (x.a || /(^|\s)(c|o|h|ace|seal)(\s|$)/.test(x.cls) || /經典|冷門|硬蕊|銘盤/.test(x.tx)) issue(W, '蓋著那一格看得出顏色：' + J(x));
+            for (const x of pre.hidDom) if (x.a || /(^|\s)(c|o|h|ace|seal)(\s|$)/.test(x.cls) || /經典|冷門|硬蕊|名盤/.test(x.tx)) issue(W, '蓋著那一格看得出顏色：' + J(x));
             if (pre.n === 1 && pre.hidView !== 1) issue(W, '第 1 手沒有蓋著的那一張');
             if (pre.hidView) R.hidSeen = (R.hidSeen || 0) + 1; else R.hidNone = (R.hidNone || 0) + 1;
           } else if (pre.hidDom.length || pre.hidView) issue(W, '這一趟沒有開蓋一張，卻有蓋著的色背');
@@ -525,9 +525,9 @@ async function walk(browser, o) {
         // 王牌：策略說要發動就真的點王牌、點「發動」
         if (act.apex && pre.canApex) {
           await tapAt(page, 'dt:card-ace'); await sleep(500);
-          await station('銘盤能力框');
+          await station('名盤能力框');
           if (await tapReady(page, '.dl .apx-box .go', 3000)) { R.ace++; await sleep(o.fast ? 900 : 1800); await tipWait(); }
-          else issue(W, '銘盤能力框的「發動」點不到');
+          else issue(W, '名盤能力框的「發動」點不到');
         }
         const key = act.ace ? 'ace' : act.i;
         // 打開那張
@@ -595,7 +595,7 @@ async function walk(browser, o) {
   return R;
 }
 
-const sumTxt = R => `走到第 ${R.maxPos} 位、${R.duels} 場 ${R.hands} 手、揭曉停住 ${R.holds} 次、色背逐手檢查 ${R.backsChecked} 次（有一張蓋著 ${R.hidSeen || 0} 手、沒有蓋著的 ${R.hidNone || 0} 手）、有牌休息的手 ${R.restSeen}（真的點休息中的牌 ${R.restTaps} 次）、銘盤發動 ${R.ace} 次、小提示 ${R.tips} 次（點掉 ${R.tipTaps || 0}）、老闆等點的句子點掉 ${R.sayTaps || 0} 次、開場對白點 ${R.dqTaps || 0} 下；`
+const sumTxt = R => `走到第 ${R.maxPos} 位、${R.duels} 場 ${R.hands} 手、揭曉停住 ${R.holds} 次、色背逐手檢查 ${R.backsChecked} 次（有一張蓋著 ${R.hidSeen || 0} 手、沒有蓋著的 ${R.hidNone || 0} 手）、有牌休息的手 ${R.restSeen}（真的點休息中的牌 ${R.restTaps} 次）、名盤發動 ${R.ace} 次、小提示 ${R.tips} 次（點掉 ${R.tipTaps || 0}）、老闆等點的句子點掉 ${R.sayTaps || 0} 次、開場對白點 ${R.dqTaps || 0} 下；`
   + `開局面板 ${J(R.order)}；帶一件 ${R.carry ? R.carry.pick + '（三選一 ' + J(R.carry.rows) + '；身上 ' + J(R.carry.run) + '）' : '沒有'}；上場 ${J(R.lu)}；買 ${J(R.bought)}；領獎 ${J(R.loot.map(l => l.pos + ':' + l.mode + (l.picked ? '✓' : '')))}；`
   + `色背的詞 ${J(R.wordsSeen)}；結果框壓縮 ${J(R.cx)}；console／pageerror ${R.errN}${R.errN ? ' ' + J(R.errs) : ''}；問題 ${R.issues.length}${R.issues.length ? '：' + R.issues.slice(0, 8).join('｜') : ''}；${Math.round(R.ms / 1000)} 秒${R.why ? '；' + R.why : ''}`;
 

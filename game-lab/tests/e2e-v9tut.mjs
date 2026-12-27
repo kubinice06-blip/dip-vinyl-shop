@@ -104,7 +104,7 @@ async function oneSize(browser, w, h, tier) {
         const a = await page.evaluate(() => { const A = window.DipLabDuel.api(), D = A.duel(), q = x => document.querySelector(x), t = x => { const e = q(x); return e ? e.textContent.replace(/\s+/g, '') : null; };
           return { n: D.n, hp: D.p.hp, ehp: D.e.hp, used: !!D.p.aceUsed, go: t('.dl [data-tut="apex-go"]'), page: !!q('.dl .a10go'), hand: D.p.hand.map(c => c && c.id), words: [...document.querySelectorAll('.dl .tile:not(.gone):not([data-i="ace"]) .v9w')].map(x => x.textContent), sleeves: t('.dl .v9s') }; });
         A6[s.id] = a;
-        if (s.id === 's6b' && (a.page || a.used)) bad.v11.push('s6b 之前銘盤那一頁就開著或已經用掉 ' + J(a));
+        if (s.id === 's6b' && (a.page || a.used)) bad.v11.push('s6b 之前名盤那一頁就開著或已經用掉 ' + J(a));
         if (s.id === 's6c' && !(a.page && a.go && a.go.includes('播這張') && !a.used)) bad.v11.push('s6c 大封面 ' + J(a));
         if (s.id === 's6d') { if (!(a.used && !a.page && a.n === 6 && a.ehp === A6.s6b.ehp)) bad.v11.push('s6d 播完 ' + J(a));
           if (tier === 'hall' && !(a.hp > A6.s6b.hp)) bad.v11.push(`聲望沒有回來 ${A6.s6b.hp} → ${a.hp}`);
@@ -124,7 +124,7 @@ async function oneSize(browser, w, h, tier) {
     record('V6', size, !bad.v6.length, bad.v6.length ? bad.v6.join('；') : '第 1 手三條淡、第 2–6 手要出那兩步亮那一條、s4f 相剋圖在結果框左邊三條亮');
     const lesson = rvs.filter(r => r.bump === 'lesson').map(r => r.n).join(','), want7 = '2,3,4,5,6';
     record('V7', size, lesson === want7 && rvs.length >= 6, `揭曉不自己撞的手 ${lesson}（要 ${want7}）；${J(rvs)}`);
-    record('V11', size, !bad.v11.length && !!A6.s6d, bad.v11.length ? bad.v11.join('；') : `第 6 手的銘盤：大封面「${A6.s6c && A6.s6c.go}」、播完不佔手；聲望 ${A6.s6b && A6.s6b.hp} → ${A6.s6d && A6.s6d.hp}；最後出唱片、他的聲望歸零`);
+    record('V11', size, !bad.v11.length && !!A6.s6d, bad.v11.length ? bad.v11.join('；') : `第 6 手的名盤：大封面「${A6.s6c && A6.s6c.go}」、播完不佔手；聲望 ${A6.s6b && A6.s6b.hp} → ${A6.s6d && A6.s6d.hp}；最後出唱片、他的聲望歸零`);
     const all = order && steps.every(s => s.when || seen.includes(s.id));
     record('V8', size, all && learned && !bad.scroll.length && !errs(page).length, `步驟 ${seen.length}／${steps.length}、學會六張 ${learned}、捲動 ${J(bad.scroll)}、錯誤 ${J(errs(page))}`);
   } catch (e) { record('V*', size, false, 'exception ' + e.message); }

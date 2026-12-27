@@ -107,12 +107,12 @@ S.W4 = [['W4 演出中點一下', async (W, H, ok) => {
   if (hitI != null && hitI !== 'ace') { await page.touchscreen.tap(B[0] + B[2] / 2, B[1] + B[3] / 2); await sleep(330); await page.touchscreen.tap(B[0] + B[2] / 2, B[1] + B[3] / 2); await sleep(900); c = await rd(page); }
   ok('手指沒移動連點兩下不會換掉', c == null || (JSON.stringify(c.hand) === JSON.stringify(a.hand) && c.left === 1 && !errs.length), { hitI, left: c && c.left, errs }); await ctx.close();
 }]];
-S.W5 = [['W5 先播銘盤', async (W, H, ok) => {
+S.W5 = [['W5 先播名盤', async (W, H, ok) => {
   const { ctx, page, errs } = await mk(W, H), a = await rd(page); await tapAt(page, '.dl .hand .tile.ace .cvw'); await sleep(560); const x = await rd(page); await tapAt(page, '.dl .v9o .a10go'); await sleep(2200); const m = await rd(page); await openI(page, 4); const o = await rd(page); await tapAt(page, '.dl .v9sw'); await sleep(1500); const c = await rd(page);
-  ok('銘盤那一頁沒有這顆鈕；播完還能換', x.open && !x.btn && m.n === 1 && m.hp > a.hp && !!m.strip && !!o.btn && c.hand[4] === a.pile[0] && c.n === 1 && !errs.length, { ace: x.open, btn: x.btn, hp: [a.hp, m.hp], strip: !!m.strip, hand: c.hand[4], errs }); await ctx.close();
+  ok('名盤那一頁沒有這顆鈕；播完還能換', x.open && !x.btn && m.n === 1 && m.hp > a.hp && !!m.strip && !!o.btn && c.hand[4] === a.pile[0] && c.n === 1 && !errs.length, { ace: x.open, btn: x.btn, hp: [a.hp, m.hp], strip: !!m.strip, hand: c.hand[4], errs }); await ctx.close();
 }], ['W5 先換再播', async (W, H, ok) => {
   const { ctx, page, errs } = await mk(W, H), a = await rd(page); await openI(page, 0); await tapAt(page, '.dl .v9sw'); await sleep(1500); await tapAt(page, '.dl .v9o .v9cv'); await sleep(500); await tapAt(page, '.dl .hand .tile.ace .cvw'); await sleep(560); await tapAt(page, '.dl .v9o .a10go'); await sleep(2200); const c = await rd(page);
-  ok('換完還能播銘盤', c.hand[0] === a.pile[0] && c.hp > a.hp && c.n === 1 && c.nSw === 0 && !errs.length, { hp: [a.hp, c.hp], n: c.n, errs }); await ctx.close();
+  ok('換完還能播名盤', c.hand[0] === a.pile[0] && c.hp > a.hp && c.n === 1 && c.nSw === 0 && !errs.length, { hp: [a.hp, c.hp], n: c.n, errs }); await ctx.close();
 }]];
 S.W6 = [['W6', async (W, H, ok) => {
   const { ctx, page, q, errs } = await mk(W, H), a = await rd(page); await back(page, q); const r1 = await rd(page); await openI(page, 2); const o = await rd(page);

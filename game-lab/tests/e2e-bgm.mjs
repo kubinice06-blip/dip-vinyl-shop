@@ -285,7 +285,7 @@ async function runSize(browser, w, h) {
         await C(page, a => { const r = window.__lab.run; a.forEach(id => { const k = r.bag.lastIndexOf(id); if (k >= 0) r.bag.splice(k, 1); }); }, aceIds);
         const bad3 = got3.filter(id => id === sold || aceIds.indexOf(id) >= 0);
         if (want(3)) record('3b', size, !!sold && got3.every(Boolean) && !bad3.length && plBag3.indexOf(sold) < 0 && aceIds.every(id => plBag3.indexOf(id) < 0),
-          `賣掉 ${sold} → 之後 ${got3.length} 首沒放它；銘盤 ${aceIds.join('、')} 塞進包包：佇列沒有、沒放；放到 ${bad3.join('、') || '沒有不該放的'}`);
+          `賣掉 ${sold} → 之後 ${got3.length} 首沒放它；名盤 ${aceIds.join('、')} 塞進包包：佇列沒有、沒放；放到 ${bad3.join('、') || '沒有不該放的'}`);
       }
       // #5 抓不到（快取裡的不會再抓：用剛收進包包、還沒下載過的；剛收的排最前面）
       await page.clock.fastForward(130000);                 // 讓「隔 2 分鐘」成立：看失敗那首不出泡泡、成功那首才出
@@ -1146,7 +1146,7 @@ async function runSize(browser, w, h) {
       for (let i = 0; i < n + 3; i++) got.push(await next(page));
       const bad = got.filter(id => info.apex.indexOf(id) >= 0 || id === info.ace);
       record(36, size, info.apex.length === 3 && info.open && got.every(Boolean) && !bad.length && got.indexOf(info.plain) >= 0,
-        `唱片櫃：頂點卡 ${info.apex.length} 張＋一般 1 張（${info.plain}）、銘盤 ${info.ace}；包包 ${n} 張、連放 ${got.length} 首：頂點卡／銘盤放到 ${bad.join('、') || '0'}、唱片櫃一般那張放到 ${got.indexOf(info.plain) >= 0}`);
+        `唱片櫃：頂點卡 ${info.apex.length} 張＋一般 1 張（${info.plain}）、名盤 ${info.ace}；包包 ${n} 張、連放 ${got.length} 首：頂點卡／名盤放到 ${bad.join('、') || '0'}、唱片櫃一般那張放到 ${got.indexOf(info.plain) >= 0}`);
     } catch (e) { record(36, size, false, 'threw: ' + (e && e.stack || e)); }
     finally { await ctx.close(); }
   }

@@ -1849,7 +1849,7 @@
   function rulesHTML() {
     var R = C.rules || {};
     // 頂點卡試做（?apex=1）：第 6 行的「王牌 7 星，一場用一次。」換成輔助卡那句、頁尾第 2 行換成打贏回 winHeal（C.rules 本身一字不動；旗標關照舊）
-    var apx = function (s, i) { return !UI.apex ? s : String(s).replace('銘盤 7 星，一場用一次。', ace10() ? AT(noFlip10() ? 'ruleSpar' : 'rule') : AU('rule')); };   // 六行逐字（店主拍板）：翻面例外寫在翻面那段的開頭（encRuleHTML）
+    var apx = function (s, i) { return !UI.apex ? s : String(s).replace('名盤 7 星，一場用一次。', ace10() ? AT(noFlip10() ? 'ruleSpar' : 'rule') : AU('rule')); };   // 六行逐字（店主拍板）：翻面例外寫在翻面那段的開頭（encRuleHTML）
     var cap = ruleCapped() && R.end;   // 這一場（這一趟）還有六手上限＝第 6 行最後一句換回原本那句
     var lines = (R.lines || []).map(function (s, i) { s = apx(s, i); if (cap) s = s.replace(R.end.open, R.end.cap); return '<li><span class="n">' + (i + 1) + '</span><div>' + (i === 0 ? colorZh(s) : i === 2 ? tintBeats(s) : esc(s)) + '</div></li>'; }).join('');
     var foot = (R.foot || []).slice();
@@ -7807,7 +7807,7 @@
     return bagLineInner0(r) + (counterNew7(r) ? '<button type="button" class="v7ct" data-a="counter" aria-label="' + esc(V7U('counterNewAria')) + '"><span>' + esc(V7U('counterNew')) + '</span></button>' : '');
   }
   // 背包那顆前面放王牌的小封面（v10）：兩位客人之間也看得到你帶著哪一張
-  function bagAceHTML(r) { var c = ace10() ? card(aceIdOf(r)) : null; return c ? '<img class="bga" alt="銘盤《' + esc(c.album) + '》" draggable="false" src="' + esc(coverSrc(c)) + '" onerror="DipCoverErr(this)">' : ''; }
+  function bagAceHTML(r) { var c = ace10() ? card(aceIdOf(r)) : null; return c ? '<img class="bga" alt="名盤《' + esc(c.album) + '》" draggable="false" src="' + esc(coverSrc(c)) + '" onerror="DipCoverErr(this)">' : ''; }
   // 片況（2026-12-24）：背包裡有快壞的（FAIR，再出一次就壞；舊的一趟打贏才算）＝背包那顆改寫「快壞 n 張」、橘字，點了照舊開背包；沒有＝''。結構跟平常那顆一樣（數字包 <b>、「張」是後面那段字），fitBagLine 才量得到、排不下時才收得掉「張」
   function bagFairHTML(r) {
     var d = cdOn(r) ? CD().dirty(r) : null, n = d ? d.last : 0, t = n > 0 ? CD().ui('fairN') : '', k, noisy = !!d && !n && d.can > 0 && CD().k15();
@@ -8667,7 +8667,7 @@
     var shop = E.canShop(r), cd = cdOn(r), wn = washN(r);           // 片況（2026-12-24）：每張左下一顆貼紙、最上面一顆「洗片　n 張有雜音」（有得洗才出）、說明換成講左下角那顆
     var fx = ace10() ? (aceAbOf(aceIdOf(r), 1) || {}).short || '' : '';   // v10：王牌不拿來比星數，封面下寫它會做什麼，不寫三個星數
     var swA = ace10() && shop && canSwapAny(r) && (E.canSwitchAce(r, C) || E.canSwapAce(r, C));   // v10：手上有第二張（或這一趟還沒開打、解鎖了別派）＝王牌下面放「換王牌」，跟點老闆那顆同一條路
-    var tiles = tileHTML(card(aceIdOf(r)), { text: false, stars: fx ? false : undefined, cls: 'acet', extra: (fx ? '<span class="afx">' + esc(fx) + '</span>' : '') + tag('at', '銘盤') + (swA ? '<button type="button" class="lb-pickb key a10sw" data-aceswap="1">' + esc(T2().bag || '') + '</button>' : '') }) + r.bag.map(function (id) {
+    var tiles = tileHTML(card(aceIdOf(r)), { text: false, stars: fx ? false : undefined, cls: 'acet', extra: (fx ? '<span class="afx">' + esc(fx) + '</span>' : '') + tag('at', '名盤') + (swA ? '<button type="button" class="lb-pickb key a10sw" data-aceswap="1">' + esc(T2().bag || '') + '</button>' : '') }) + r.bag.map(function (id) {
       var c = card(id); if (!c) return '';
       var sd = E.isSeed(r, C, id), gf = !sd && E.isGift(r, C, id);   // 從唱片櫃帶來的（種子）：小籤「櫃裡帶來」；老闆送的：逛店時標「老闆送的」
       return tileHTML(c, { text: false, store: isStore(id), starCard: luCardOf(r, id), v7: v7r(r, 'a3'), cnd: cd ? CD().g(id, r) : '', cndf: cd && CD().isFresh(id, r), tag: v8TagOf(r, id), fav: talFav(r, id), cls: (sd ? 'seed' : gf ? 'gift' : '') + luBagCls(r, id), extra: luBagTag(r, id) + (sd ? tag('', SHU('seedTag')) : gf ? tag('gf', SHU('giftTag')) : '') + luBagExtra(r, id) });
@@ -8788,7 +8788,7 @@
     var a = card(aceIdOf(r)) || {}, A = aceAbOf(a.id, 1) || {}, n = ace2Left(r.ace), swap = canSwapAny(r), ch = swap ? choicesOf(r) : null;
     var other = ch && !(ch.tiers.length > 1 && E.canSwitchAce(r, C)) ? (ch.apex || []).filter(function (id) { return id !== a.id && E.tierOfApex(C, id) === r.ace; })[0] : null;
     var html = '<div class="hd"><h3>' + esc(TU('owner')) + '</h3><button type="button" class="x" data-a="close" aria-label="關閉">✕</button></div>' +
-      '<div class="ow-ace">' + coverHTML(a, { badge: false }) + '<div class="t"><b class="k">銘盤</b><div class="al">' + esc(a.album || '') + '</div>' +
+      '<div class="ow-ace">' + coverHTML(a, { badge: false }) + '<div class="t"><b class="k">名盤</b><div class="al">' + esc(a.album || '') + '</div>' +
       '<p class="tx">' + esc(AT('pickAb', { name: '\u0001', text: A.text || '' })).replace('\u0001', '<b>' + esc(A.name || '') + '</b>') + '</p>' +
       (n > 0 ? '<p class="lf">' + esc(fill(T2().left || '', { n: n })) + '</p>' : '') + '</div></div>' +
       '<div class="two lb-ownermenu"><button type="button" class="lb-btn big key" data-a="talk">' + esc(TU('aceTalk')) + '</button>' +
@@ -9887,7 +9887,7 @@
       '<section class="lb-own"><div class="lb-h2">' + esc(SU('shelfOwn', { n: own.length })) + '<small>' + esc(SU('shelfOwnSub')) + '</small></div>' +
       (own.length ? '<div class="lb-wall own"></div><div class="lb-wmore" data-more="own" aria-hidden="true"></div>' : '<p class="sub">' + esc(SU('shelfOwnEmpty')) + '</p>') + '</section>' +
       '<section class="lb-known"><div class="lb-h2">' + esc(SU('shelfKnown', { n: ids.length, total: total })) + '<small>' + esc(SU('shelfKnownSub')) + '</small></div>' +
-      '<div class="lb-filters">' + [['all', '全部'], ['new', TU('shelfNew')], ['ace', '銘盤']].map(function (f) { return '<button type="button" class="lb-btn' + (filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="lb-filters">' + [['all', '全部'], ['new', TU('shelfNew')], ['ace', '名盤']].map(function (f) { return '<button type="button" class="lb-btn' + (filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>'; }).join('') + '</div>' +
       '<div class="lb-kw"></div>' +
       '<p class="sub" style="margin-top:14px">點封面＝唱片資訊。</p></section></div>';
     pg.appendChild(body);

@@ -215,7 +215,7 @@ S.D4 = async (page, size) => {
     ['gapAce', { n: 2, pAttr: 'o', eAttr: 'c', pStar: 2, eStar: 7, pBase: 2, kind: 'mirrorLose', toE: 0, toP: 5, blocked: 'gap', by: 'e', bluff: true, trick: 'again', hint: H('h'), enc: { give: 'again', mode: 'apex', any: true }, notes: [] }, '你猜對了他要唬你，可惜他高你 5 星。', 'Q', /剋不動/],
     ['said', { n: 3, pAttr: 'h', eAttr: 'c', pStar: 4, eStar: 5, pBase: 4, kind: 'countered', toE: 0, toP: 5, blocked: null, bluff: true, why: 'read', rel: 'mirror', hint: H('o'), notes: [] }, '他唬你！他說冷門，出的是經典。', 'O'],
     ['saw', { n: 3, pAttr: 'o', eAttr: 'c', pStar: 5, eStar: 5, pBase: 5, kind: 'counter', toE: 5, toP: 0, blocked: null, bluff: true, trick: 'again', hint: H('o'), notes: [] }, '你看穿了！他說冷門，出的是經典。', 'Q'],
-    ['open', { n: 3, pAttr: 'h', eAttr: 'c', pStar: 4, eStar: 5, pBase: 4, kind: 'countered', toE: 0, toP: 5, blocked: null, bluff: true, why: 'read', rel: 'mirror', hint: H('o'), apex: { op: 'reveal', hit: true, dE: 0, dP: 0 }, notes: [{ apex: 'x', op: 'reveal', hit: true, text: '銘盤：掀開他那張' }] }, '他說冷門，其實出經典。', 'Q']   // 王牌掀開的：不算你看穿、也不算他唬到你（C.v9.ace.ui.opened）
+    ['open', { n: 3, pAttr: 'h', eAttr: 'c', pStar: 4, eStar: 5, pBase: 4, kind: 'countered', toE: 0, toP: 5, blocked: null, bluff: true, why: 'read', rel: 'mirror', hint: H('o'), apex: { op: 'reveal', hit: true, dE: 0, dP: 0 }, notes: [{ apex: 'x', op: 'reveal', hit: true, text: '名盤：掀開他那張' }] }, '他說冷門，其實出經典。', 'Q']   // 王牌掀開的：不算你看穿、也不算他唬到你（C.v9.ace.ui.opened）
   ];
   const bad = [], tx = [];
   for (const [k, cl, w3, col, rule] of cases) {
@@ -276,7 +276,7 @@ const lpLook = () => {
 S.D12 = async (page, size) => {
   await toDuel(page, { pos: 3, ace: 'pearl', aceId: 'barney wilen|zodiac', ownAces: ['pearl'], ownIds: ['barney wilen|zodiac'], hp: 24, maxHp: 24, seedKey: '20261105' }, { q: Q('&fast=1'), settle: 300 }); let r = null;
   for (let k = 0; k < 40 && !r; k++) r = await page.evaluate(() => { const E = window.DipLabEngine, C = window.DipLabContent, D = window.DipLabDuel.api(), d = D.duel(); if (d.over) return 'over'; const q = JSON.parse(JSON.stringify(d)); if (!E.apexWhy(q) && d.log.length) { E.activateApex(q); const w = E.view(q).words; if (w && w.some(x => x && x.alt)) { D.rerender(); return { ok: 1 }; } } E.resolveTurn(d, E.policies.thoughtful(d, E.makeRng(7), {}, C)); return null; });
-  if (!r || r === 'over') return record('D12', size, false, '找不到銘盤換得到屬性的那一手');
+  if (!r || r === 'over') return record('D12', size, false, '找不到名盤換得到屬性的那一手');
   await sleep(300); await tapAt(page, '.dl .hand .tile.ace .cvw'); await sleep(450); await tapAt(page, '.dl .v9o .a10go'); await sleep(2600); await shot(page, 'd12-gold');
   const x = await page.evaluate(() => {
     const txt = e => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect(); }, bad = [], n = { d: 0, z: 0 };

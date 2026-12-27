@@ -91,7 +91,7 @@ const FULL = process.env.LAB_FULL === '1';
 //   7 星王牌那幾項（#54 點老闆三選一換王牌）釘 ?apex=0。關掉 C.assist＝照舊
 const ASSIST = (() => { const Cn = createRequire(import.meta.url)(path.join(LAB, 'content.js')); return Cn.assist && Cn.assist.on === true ? Cn.assist : null; })();
 const GIFT_N = ASSIST && ASSIST.gift5 ? 5 : 4;
-const shownRule = (l, i) => ASSIST && i === 5 ? l.replace('銘盤 7 星，一場用一次。', ASSIST.ui.rule) : l;
+const shownRule = (l, i) => ASSIST && i === 5 ? l.replace('名盤 7 星，一場用一次。', ASSIST.ui.rule) : l;
 const LAYOUT = new Set([1, 3, 4, 6, 10, 16, 17, 18, 19, 20, 22, 27, 29, 33, 35, 36, 39, 40, 41, 42, 45, 46, 48, 49, 50, 51, 52, 54, 55, 57]);
 const SHOTS = process.env.LAB_SHOTS || '';      // 設了就把 #55 的挑種子面板、唱片資訊截圖存到這個資料夾（給店主看）
 const ECON = process.env.LAB_ECON || (fs.existsSync(path.join(LAB, 'econ.js')) ? 'real' : 'stub');
@@ -103,7 +103,7 @@ const RULE_LINES = [
   '冷門剋經典、經典剋硬蕊、硬蕊剋冷門：剋中，就用你那個屬性的星數扣他聲望。',
   '被剋的一方高 2 星以上，剋不動，改成比星數。',
   '沒有相剋就比星數，高的扣差額；一樣大不扣。',
-  '提示會暗示他這手的打算，但有些人會唬你。銘盤 7 星，一場用一次。打到其中一方聲望歸零為止。'
+  '提示會暗示他這手的打算，但有些人會唬你。名盤 7 星，一場用一次。打到其中一方聲望歸零為止。'
 ];
 // 第 6 行最後一句：店主 2026-12-22 取消六手 → content 換成上面那句；這支照舊規則跑（網址 v9=0，還有六手上限）＝畫面要換回原本那句；LAB_V9=1＝新規則，照 content 那句
 const RULE_CAP = l => process.env.LAB_V9 === '1' ? l : l.replace('打到其中一方聲望歸零為止。', '六手內沒分出勝負，比誰的聲望條剩得多。');
@@ -467,7 +467,7 @@ async function run() {
           const c3 = !!rr.v7c3 && r.relics.length >= 2;
           const relOk = c3 ? JSON.stringify(rr.relics) === JSON.stringify(r.relics.slice(0, 1)) && JSON.stringify(rr.carryAsk) === JSON.stringify(r.relics) : JSON.stringify(rr.relics) === JSON.stringify(r.relics);
           record(13, size, !sawAce && a2 === last.want && rr.ace === last.tier && rr.lastAce === last.tier && sawSeeds === expSeeds && n2 && rr.prologue == null && rr.runNo === 2 && rr.pos === 1 && rr.hp === YOU_HP && rr.bag === GIFT_N + 3 && rr.picked && relOk,
-            `再挑戰一趟 → 挑銘盤面板 ${sawAce}（不該有）→ 老闆「${a2}」（要「${last.want}」）→ 挑種子（先不挑）${sawSeeds}（該不該開 ${expSeeds}）→ night ${n2} (${ms} ms); 銘盤 ${rr.ace}＝上一趟 ${last.tier}; ${JSON.stringify(rr)}; relics last run ${JSON.stringify(r.relics)}（${c3 ? '兩件以上：帶第一件、carryAsk＝上一趟那幾件' : '照帶'} ${relOk}）`);
+            `再挑戰一趟 → 挑名盤面板 ${sawAce}（不該有）→ 老闆「${a2}」（要「${last.want}」）→ 挑種子（先不挑）${sawSeeds}（該不該開 ${expSeeds}）→ night ${n2} (${ms} ms); 名盤 ${rr.ace}＝上一趟 ${last.tier}; ${JSON.stringify(rr)}; relics last run ${JSON.stringify(r.relics)}（${c3 ? '兩件以上：帶第一件、carryAsk＝上一趟那幾件' : '照帶'} ${relOk}）`);
         }
         if (want(11)) {
           const ks = await page.evaluate(() => ({ keys: [...new Set(window.__lsKeys)], v: JSON.parse(localStorage.getItem('dipGameLab_v1')).v }));
@@ -1302,7 +1302,7 @@ async function run() {
             unl: window.DipLabEngine.unlockedTiers(C, id => !!(S.shelf[id] && S.shelf[id].own), { start: S.lastAce }).slice().sort().join() }; });
         // 解鎖制：lastAce（hall）那派預設那張補記成擁有（src 'start'）；自己挑過的 pearl（一晚版那趟）照舊只是認識（流派解鎖照 lastAce ∪ 擁有頂點卡的派：hall、heresy）
         const lgOk = lg.v === 8 && lg.heresy && lg.heresy.own === true && lg.heresy.src === 'boss' && lg.pearl && !lg.pearl.own && lg.hall && lg.hall.own === true && lg.hall.src === 'start' && lg.unl === 'hall,heresy';
-        record(53, size, ok && lgOk, `解鎖制：lastAce 那張 ${JSON.stringify(m.shelf[ref.start])}、舊 run 補快照 ${m.unlock}（收了 ${m.won} 張）、第二份存檔解鎖 ${lg.unl}；一晚版 clear 那晚的藏家銘盤 ${JSON.stringify(lg.heresy)}、自己挑的 ${JSON.stringify(lg.pearl)}、dead 那晚 ${JSON.stringify(lg.hall)}；v${m.v}（localStorage 還是 v${m.stored}：下一次寫入才換）；認識那張 own=${own(ref.known)}；hall／heresy 送的 own；pearl（一晚版那趟）own=${ref.gifts.pearl.every(own)}；藏家銘盤 ${ref.boss1} ${JSON.stringify(m.shelf[ref.boss1])}、這一趟打倒的 ${ref.bossRun} ${JSON.stringify(m.shelf[ref.bossRun])}、第 3 位就倒的那趟 ${ref.boss2} own=${own(ref.boss2)}；進行中的 run 留著 ${m.run}`);
+        record(53, size, ok && lgOk, `解鎖制：lastAce 那張 ${JSON.stringify(m.shelf[ref.start])}、舊 run 補快照 ${m.unlock}（收了 ${m.won} 張）、第二份存檔解鎖 ${lg.unl}；一晚版 clear 那晚的藏家名盤 ${JSON.stringify(lg.heresy)}、自己挑的 ${JSON.stringify(lg.pearl)}、dead 那晚 ${JSON.stringify(lg.hall)}；v${m.v}（localStorage 還是 v${m.stored}：下一次寫入才換）；認識那張 own=${own(ref.known)}；hall／heresy 送的 own；pearl（一晚版那趟）own=${ref.gifts.pearl.every(own)}；藏家名盤 ${ref.boss1} ${JSON.stringify(m.shelf[ref.boss1])}、這一趟打倒的 ${ref.bossRun} ${JSON.stringify(m.shelf[ref.bossRun])}、第 3 位就倒的那趟 ${ref.boss2} own=${own(ref.boss2)}；進行中的 run 留著 ${m.run}`);
       } catch (e) { record(53, size, false, 'error ' + e.message); }
       await ctx.close();
     }
@@ -1385,7 +1385,7 @@ async function run() {
         const lateOk = !midFight && !!hot2 && late.pos === 2 && !late.menu && !late.pick && late.sell && !late.can && late.eng === 'notNow' && late.ace === 'pearl' && !late.toasts.includes(U.aceHint);
         record(54, size, hintOk && menuOk && talkOk && swOk && sameOk && lateOk,
           `提示 ${hintOk} ${JSON.stringify(hint.toasts)}；點老闆 ${hot && hot.id} → 選單 ${menuOk} ${JSON.stringify(menu)} ${JSON.stringify(scM)}；聊聊 ${talkOk} ${JSON.stringify(talk.said)}；` +
-          `換銘盤面板 ${pickUp}「${pk.h3}」sel ${pk.sel} 鎖住 ${pk.locked}（點了 ${JSON.stringify(lockTap)}）${JSON.stringify(scP)} → ${swOk} ${JSON.stringify({ ace: sw.ace, bag: sw.bag, lastAce: sw.lastAce, own: sw.own, said: sw.said, toasts: sw.toasts, bagN: sw.bagN })}；` +
+          `換名盤面板 ${pickUp}「${pk.h3}」sel ${pk.sel} 鎖住 ${pk.locked}（點了 ${JSON.stringify(lockTap)}）${JSON.stringify(scP)} → ${swOk} ${JSON.stringify({ ace: sw.ace, bag: sw.bag, lastAce: sw.lastAce, own: sw.own, said: sw.said, toasts: sw.toasts, bagN: sw.bagN })}；` +
           `同一張 ${sameOk}；打過第 1 位 ${lateOk} ${JSON.stringify({ midFight, pos: late.pos, menu: late.menu, sell: late.sell, said: late.said, can: late.can, eng: late.eng })}`);
       } catch (e) { record(54, size, false, 'error ' + e.message); }
       await ctx.close();
@@ -1483,7 +1483,7 @@ async function run() {
         record(55, size, aOk && b0.bring && b0.bring.id === BR && !b0.toasts.length && sdOk && runOk && ciOk && badOk && twoOk,
           `收下 ${aOk}（網址 ${a.search}、吐司 ${JSON.stringify(a.toasts)}）、重新整理 ${JSON.stringify(b0)}；挑種子 ${sdOk} ${JSON.stringify(sd && { first: sd.tiles[0], n: sd.tiles.length, sel: sd.sel, badge: sd.badge, badgeIn: sd.badgeIn, cnt: sd.cnt })} ${JSON.stringify(scS)}；` +
           `開局 ${runOk} ${JSON.stringify({ bag0: rr.bag[0], n: rr.bag.length, seeds: rr.seeds, bring: rr.bring, shelf: rr.shelf })}；唱片資訊 ${ciOk} ${JSON.stringify(ci)} 新分頁 ${popUrl} 聲音 ${JSON.stringify(snd0)}→${JSON.stringify(snd1)}；` +
-          `銘盤／舊 slug／第二次 ${badOk} ${JSON.stringify(bad.toasts)} ${g1.bring && g1.bring.id} ${JSON.stringify(g2.toasts)}；` +
+          `名盤／舊 slug／第二次 ${badOk} ${JSON.stringify(bad.toasts)} ${g1.bring && g1.bring.id} ${JSON.stringify(g2.toasts)}；` +
           `兩個分頁 ${twoOk} ${JSON.stringify({ c: c7 && c7.id, aLs: a7.ls && a7.ls.id, aMem: a7.mem && a7.mem.id, first: sd7.first, sel: sd7.sel, ls: sd7.ls && sd7.ls.id })}`);
       } catch (e) { record(55, size, false, 'error ' + e.message); }
       await ctx.close();

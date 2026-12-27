@@ -73,11 +73,11 @@ for (const ace of Object.keys(ACES)) (S.A1 = S.A1 || []).push(['A1 ' + ace, asyn
   const a = await rd(page), txt = await page.evaluate(id => window.DipLabEngine.abilityOf(window.DipLabContent, id).text, ACES[ace][1]);
   await openAce(page); const o = await rd(page); await fire(page); const c = await rd(page), n = +(/→ (\d+)/.exec(o.now || '') || [])[1], flat = x => String(x || '').replace(/\s+/g, '');
   const did = { okc: c.hp === n && n - a.hp >= 2, exo: c.tape.filter(x => /不准出/.test(x)).length === 1, zod: /正在播/.test(c.tile), tak: c.tape.filter(x => /拿走了/.test(x)).length === 1 && a.ehp - c.ehp === 3, fil: c.flags.some(x => /真的要出/.test(x)), kol: c.tape.filter(x => /拿走了/.test(x)).length === 2 }[ace];
-  ok('格子、大封面頁、金鈕', /^銘盤/.test(a.tile) && a.tile.length > 6 && o.abk.join() === 'can,lock' && /播這張/.test(o.go) && !o.off && flat(o.cap) === flat(txt) && /^現在播/.test(o.now), { tile: a.tile, now: o.now, cap: o.cap, ab: o.ab });
+  ok('格子、大封面頁、金鈕', /^名盤/.test(a.tile) && a.tile.length > 6 && o.abk.join() === 'can,lock' && /播這張/.test(o.go) && !o.off && flat(o.cap) === flat(txt) && /^現在播/.test(o.now), { tile: a.tile, now: o.now, cap: o.cap, ab: o.ab });
   ok('按下去：寫的那件事真的發生、還是同一手', did && c.n === a.n && !/可以/.test(c.tile), { now: o.now, hp: [a.hp, c.hp], ehp: [a.ehp, c.ehp], tape: c.tape, flags: c.flags, tile: c.tile });
   const act = await page.evaluate(() => { const v = window.DipLabDuel.api().view(), i = v.hand.findIndex(Boolean); return { i, attr: Object.keys(v.hand[i].attrs || {}).sort((x, y) => v.hand[i].attrs[y] - v.hand[i].attrs[x])[0] || null }; });
   await tapAt(page, `.dl .hand .tile[data-i="${act.i}"] .cvw`); await sleep(450); await tapAt(page, '.dl .v9o .v9go'); await sleep(2700); const r = await rd(page);
-  ok('照樣出一張、結果框寫銘盤做了什麼、不捲', !!r.box && r.box.w <= 1 && r.box.chips.some(x => /^銘盤：/.test(x[0]) && x[1] && x[2] <= W) && r.sc[0] <= 0 && r.sc[1] <= 0 && !errs.length, { box: r.box, sc: r.sc, errs }); await ctx.close();
+  ok('照樣出一張、結果框寫名盤做了什麼、不捲', !!r.box && r.box.w <= 1 && r.box.chips.some(x => /^名盤：/.test(x[0]) && x[1] && x[2] <= W) && r.sc[0] <= 0 && r.sc[1] <= 0 && !errs.length, { box: r.box, sc: r.sc, errs }); await ctx.close();
 }]);
 S.A2 = [['A2', async (W, H, ok) => {
   const { ctx, page, pl, errs } = await mk(W, H, 'exo', { seed: { pos: 8, maxHp: 30, hp: 30 }, want: "return st.p.enc && st.p.enc.lit != null && st.p.enc.state === 'idle' && st.e.hand.length === 3 && !E.apexWhy(st)" });
@@ -113,7 +113,7 @@ for (const ace of ['okc', 'zod', 'tak']) (S.A6 = S.A6 || []).push(['A6 ' + ace, 
     want: `if (!st.plan || !st.plan.bluff || E.apexWhy(st) || ${NOENC}) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); const ev = E.resolveTurn(q, { i: a.i, attr: a.attr }), c = ev.find(e => e.t === 'clash'); return !q.over && c && ev.some(e => e.t === 'encore') && (c.notes || []).some(n => n && n.apex); }) || false` });
   if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
   await openAce(page); await fire(page); await throwIt(page, pl.act); await sleep(2700); const a = await rd(page), ch = (a.box && a.box.chips) || [], see = ch.filter(x => x[1] && x[2] <= W);
-  ok('播銘盤那一手又看穿他：做了什麼＋翻到 B 面都看得到、不出框', see.some(x => /^銘盤：/.test(x[0])) && see.some(x => /B 面/.test(x[0])) && a.box.w <= 1 && !(a.box.lim && a.box.lim.over > 0), a.box); await ctx.close();
+  ok('播名盤那一手又看穿他：做了什麼＋翻到 B 面都看得到、不出框', see.some(x => /^名盤：/.test(x[0])) && see.some(x => /B 面/.test(x[0])) && a.box.w <= 1 && !(a.box.lim && a.box.lim.over > 0), a.box); await ctx.close();
 }]);
 for (const ace of ['fil', 'zod']) (S.A7 = S.A7 || []).push(['A7 ' + ace, async (W, H, ok) => {
   const { ctx, page, pl } = await mk(W, H, ace, { seed: { pos: 18, maxHp: 30, hp: 30, seedKey: '20270001' }, seeds: 60, tries: 4, want: 'const v = E.view(st); return v.raise == null && !E.apexWhy(st)' });
@@ -140,7 +140,7 @@ S.A9 = [['A9', async (W, H, ok) => {
 }]];
 S.A10 = [['A10 背包', async (W, H, ok) => {
   const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 3 }, patch: 's.seen.ace2={hall:1}' }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(500);
-  const a = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.bag .a10sw'); return e && { t: e.textContent, h: e.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(e).fontSize) }; }); ok('有第二張：背包裡銘盤底下有「換銘盤」', !!a && a.t === '換銘盤' && a.h >= 36 && a.fs >= 12, a);
+  const a = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.bag .a10sw'); return e && { t: e.textContent, h: e.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(e).fontSize) }; }); ok('有第二張：背包裡名盤底下有「換名盤」', !!a && a.t === '換名盤' && a.h >= 36 && a.fs >= 12, a);
   await tapAt(page, '.lb-sheet.bag .a10sw'); await sleep(700); await jsClick(page, '.apx-c[data-cid*="exodus"]'); await sleep(200); await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); const s = await saveOf(page); ok('換過去了', s.run.aceId === ACES.exo[1], s.run.aceId); await ctx.close();
   const m = await mk(W, H, 'okc', { seed: { pos: 3 } }); await waitScreen(m.page, 'night', 20000); await sleep(1500); await clearSay(m.page); await jsClick(m.page, '.bag[data-a=bag]'); await sleep(500); ok('只有一張：沒有那顆', !!(await m.page.$('.lb-sheet.bag')) && !(await m.page.$('.a10sw'))); await m.ctx.close();
 }], ['A10 老闆給', async (W, H, ok) => {

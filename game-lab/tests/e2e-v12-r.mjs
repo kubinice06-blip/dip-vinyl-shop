@@ -293,7 +293,7 @@ S.R9 = [['R9 三級與順序', async (W, H, ok) => {
     ok('只差一點點（九成對十成）剋中＝不蓋「翻盤」', !h.big && !h.snd.some(x => x[1] === 'ding') && !errs.length, { big: h.big, s: h.snd, errs }); await ctx.close(); }   // v12 主線：落後兩成以上才算
   { const { ctx, page, errs } = await mk(W, H); await big(page); await rec9(page); await page.evaluate(() => { const d = window.DipLabDuel.api().duel(); d.p.hp = 200; }); const used = await page.evaluate(async () => { const A = window.DipLabDuel.api(), r = await A.apex(false); return { r, enc: A.duel().p.enc || null, at: A.duel().stats.apexAt || null }; }); await sleep(1500); await duelReady(page, 15000);
     await force(page, { kind: 'counter', toE: 3, caught: true }); const h = await hand9(page, 0); const s = h.snd.filter(x => x[0] > 100).map(x => x[1]);
-    ok('銘盤翻到 B 面：翻一下、叮一聲', h.enc && s.indexOf('flip') >= 0 && s.indexOf('ding') > s.indexOf('flip') && !errs.length, { used, enc: h.enc, s: h.snd, errs }); await ctx.close(); }
+    ok('名盤翻到 B 面：翻一下、叮一聲', h.enc && s.indexOf('flip') >= 0 && s.indexOf('ding') > s.indexOf('flip') && !errs.length, { used, enc: h.enc, s: h.snd, errs }); await ctx.close(); }
 }]];
 
 // ---------------- R13、R15 ----------------

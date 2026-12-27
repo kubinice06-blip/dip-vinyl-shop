@@ -256,7 +256,7 @@ async function runSize(browser, w, h) {
       const r1 = await C(page, () => { const r = window.__lab.run; return r ? { ace: r.ace, fac: r.fac ? JSON.parse(JSON.stringify(r.fac)) : null, prologue: r.prologue } : null; });
       const w1 = [];
       if (!flag) w1.push('__lab.fac() 不是 true');
-      if (!up || !s0) w1.push('挑銘盤面板沒出來');
+      if (!up || !s0) w1.push('挑名盤面板沒出來');
       else {
         if (!s0.fac) w1.push('不是派系卡（.acepick.fac）');
         if (s0.cards.length !== 3 || !s0.cards.every(c => c.fxc && c.cover)) w1.push(`派系卡 ${s0.cards.length} 張`);

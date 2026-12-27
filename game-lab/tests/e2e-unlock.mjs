@@ -139,7 +139,7 @@ async function runSize(browser, w, h) {
         menu && !menu.swap && menu.none === x.aceSwapNone + x.aceLocked && menu.dis && menu.inView && /^close,talk,osell(,owash)?$/.test(menu.a) && menu.osell && sellTab === 'sell' &&
         scrollOk(scM) && !after.pick && after.eng === 'locked' && line === wantLine;
       record(1, size, ok && !errs(page).length, `遷移吐司 ${JSON.stringify(told)}、流亡那張 ${JSON.stringify(st.e)} v${st.stored}；解鎖 ${JSON.stringify(u0)}；` +
-        `換銘盤提示 ${hint.toasts.includes(x.aceHint)}（seen ${hint.seen}）、流派鎖著的吐司 ${JSON.stringify(hint.toasts)}（seen ${hint.lockSeen}）；點老闆 ${JSON.stringify(menu)} ${JSON.stringify(scM)} → 點了 ${JSON.stringify(after)}；再點老闆 → 賣給老闆 tab ${sellTab}；唱片櫃「${line}」（要「${wantLine}」）；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
+        `換名盤提示 ${hint.toasts.includes(x.aceHint)}（seen ${hint.seen}）、流派鎖著的吐司 ${JSON.stringify(hint.toasts)}（seen ${hint.lockSeen}）；點老闆 ${JSON.stringify(menu)} ${JSON.stringify(scM)} → 點了 ${JSON.stringify(after)}；再點老闆 → 賣給老闆 tab ${sellTab}；唱片櫃「${line}」（要「${wantLine}」）；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
     } catch (e) { record(1, size, false, 'error ' + e.message); }
     await ctx.close();
   }

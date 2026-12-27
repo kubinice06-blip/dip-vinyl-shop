@@ -237,7 +237,7 @@ async function fullRun(browser, mode) {
   let back = 0; for (let i = 1; i < beforeGive.length; i++) if (beforeGive[i].strip < beforeGive[i - 1].strip) back++;
   const hole = inScene.filter(s => s.gap > 0 && !s.fly), lie = inScene.filter(s => s.strip > 0 && s.lab !== s.strip), top0 = Math.max(0, ...beforeGive.map(s => s.strip));
   check('P1 ' + label, o9 && o14pre && before.length && before.every(s => s.strip === 0) && !back && !hole.length && !lie.length && (tap || V9B ? top0 >= 1 + NGIFT : top0 === STRIP_N),
-    '挑銘盤前 0 格 ' + before.every(s => s.strip === 0) + '（取樣 ' + before.length + '）、變少 ' + back + ' 次、空格 ' + hole.length + '、張數不等於格數 ' + lie.length + '、O14 之前最多 ' + top0 + ' 格（取樣 ' + beforeGive.length + '）');
+    '挑名盤前 0 格 ' + before.every(s => s.strip === 0) + '（取樣 ' + before.length + '）、變少 ' + back + ' 次、空格 ' + hole.length + '、張數不等於格數 ' + lie.length + '、O14 之前最多 ' + top0 + ' 格（取樣 ' + beforeGive.length + '）');
   // P2：第一張封面（王牌）起飛時老闆站在 counter（≤4）、底下還是 0 格；最後一張落位前 O14 的 ▼ 不亮
   const fly0 = S.find(s => s.fly > 0);
   if (fly0) check('P2 ' + label + ' 起飛位置', dist(fly0.o, SP.counter) <= 4 && fly0.strip === 0, '老闆離 counter ' + dist(fly0.o, SP.counter).toFixed(1) + '、那時底下 ' + fly0.strip + ' 格');
@@ -366,7 +366,7 @@ async function fullRun(browser, mode) {
     const playsBefore11 = M.filter(x => x.m === 'play' && x.t < o11.t);
     const other = playsBefore11.filter(x => x.id !== TONIGHT);
     check('P12 不換歌', playsBefore11.length >= 1 && !other.length && S.filter(s => s.t >= play0.t + 2500 && s.t < o11.t).every(s => s.music === TONIGHT),
-      '猜歌面板、挑銘盤都不換歌（O11 之前 play ' + playsBefore11.length + ' 次、別張 ' + other.length + ' 次；current() 一直是今晚那張）');
+      '猜歌面板、挑名盤都不換歌（O11 之前 play ' + playsBefore11.length + ' 次、別張 ' + other.length + ' 次；current() 一直是今晚那張）');
     const at10 = S.filter(s => s.beat === 'O10' && s.nx);
     check('P12 O10 還在播', o10next && at10.length && at10.every(s => s.music === TONIGHT), '「私人收藏」那句打完、▼ 亮著的時候還在播（' + at10.length + ' 個取樣）');
     const stop = M.find(x => x.m === 'stop' && x.t >= o11.t - 5);
@@ -393,7 +393,7 @@ async function tapRun(browser) {
   await page.evaluate(() => document.querySelector('#panel > .lb-sheet [data-pick]').click());
   await waitFor(x => !x.sheet, 4000); await sleep(200); await skip();
   s = await waitFor(x => x.beat === 'O9' && x.choice);
-  check(label + ' ⏩ 停在 O9', !!s, '⏩ 停在 O9（挑銘盤）');
+  check(label + ' ⏩ 停在 O9', !!s, '⏩ 停在 O9（挑名盤）');
   await page.evaluate(() => document.querySelector('.lb-dq').click());
   await waitFor(x => /acepick/.test(x.sheet || '')); await sleep(450);
   await page.evaluate(() => document.querySelector('#panel > .lb-sheet [data-a=ok]').click());

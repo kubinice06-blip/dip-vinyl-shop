@@ -26,7 +26,7 @@
   const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : ''));
   // 字：content.duelText 的 rc*（lint 掃 content.js）；沒有就用這份（同一套字）
   const RT0 = {
-    he: '他・', you: '你・', aceWord: '銘盤', hintLabel: '提示', hitE: '他 −{n}', hitP: '你 −{n}',
+    he: '他・', you: '你・', aceWord: '名盤', hintLabel: '提示', hitE: '他 −{n}', hitP: '你 −{n}',
     rcHand: '第 {n} 手', rcOf: '／{max}', rcList: '這場紀錄', rcCount: '{n} 手', rcAll: '全部', rcEmpty: '第 1 手揭曉後才有紀錄。',
     rcAfter: '這手打完　你 {p}／{pm}　他 {e}／{em}', rcVs: '對', rcNone: '不扣',
     rcCounter: '你剋中', rcCountered: '被他剋', rcGapYou: '剋不動', rcGapHim: '他剋不動', rcMirrorWin: '比星贏', rcMirrorLose: '比星輸', rcTie: '平手',

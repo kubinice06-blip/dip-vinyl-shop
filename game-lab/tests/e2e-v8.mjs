@@ -265,7 +265,7 @@ async function runSize(browser, w, h) {
         await C(page, () => window.DipLabDuel.api().select(null)); await sleep(300);
         record('U1', size, ok && snap.v8 && okTiles && tagged.length === 3 && opens.every(o => o.ok) && !errs(page).length,
           `快照 tag ${snap.v8}、種的籤 ${snap.pTag} 張；疊著：${a.tiles.filter(t => t.i !== 'ace').map(t => `${t.i}:${t.m ? `${t.m.tx}${t.m.v ? '(直)' : ''} ${t.m.fs}px ${t.m.vis ? '看得到' : '被蓋'}` : '—'}`).join('、')}；` +
-          `顏色 ${J([...new Set(tagged.map(t => t.m && t.m.color))])}；讀屏 ${tagged.every(t => t.aria.includes('・' + t.name))}；銘盤沒有 ${a.tiles.filter(t => t.i === 'ace').every(t => !t.m)}\n      ／打開：${opens.map(o => o.d).join('；')}；${errTxt(page)}`);
+          `顏色 ${J([...new Set(tagged.map(t => t.m && t.m.color))])}；讀屏 ${tagged.every(t => t.aria.includes('・' + t.name))}；名盤沒有 ${a.tiles.filter(t => t.i === 'ace').every(t => !t.m)}\n      ／打開：${opens.map(o => o.d).join('；')}；${errTxt(page)}`);
       }
       // ---- U2 結果框：首版剋中 → 近全新被剋 → 簽名剋中
       const res = [];
@@ -331,9 +331,9 @@ async function runSize(browser, w, h) {
               await tapGo(page);
               // v8.2 S6：真的因簽名翻面（tag.flip）＝那一行「簽名：王牌翻面」＋翻面那行；簽名不再蓋「看穿」的章（他照實出＝也不是看穿）
               okE = !!ev && ev.via === 'sign' && !!m.tag && m.tag.flip === true && ln.s === U.signLine && !!ln.e && ln.sIn && ln.eIn && ln.order && !m.big.includes(await C(page, () => window.DipLabContent.v7.ui.bigSaw));
-              dE = `銘盤出過之後簽名剋中（他照實出）：翻面 ${J(ev)}、結果框「${ln.s}」＋「${ln.e}」都在框裡 ${ln.sIn && ln.eIn}、簽名那句在上 ${ln.order}、章 ${J(m.big)}`;
+              dE = `名盤出過之後簽名剋中（他照實出）：翻面 ${J(ev)}、結果框「${ln.s}」＋「${ln.e}」都在框裡 ${ln.sIn && ln.eIn}、簽名那句在上 ${ln.order}、章 ${J(m.big)}`;
             } else dE = '簽名那張造不出剋中' + J(await C(page, () => { const d = window.__lab.rawDuel(); return { over: d.over, n: d.n }; }));
-          } else { okE = false; dE = `這一場銘盤沒有「看穿」翻面：${J(enc0)}`; }
+          } else { okE = false; dE = `這一場名盤沒有「看穿」翻面：${J(enc0)}`; }
           res.push({ k: 'enc', ok: okE, d: dE });
           record('U2', size, res.length === 4 && res.every(r => r.ok) && !errs(page).length, res.map(r => (r.ok ? '' : '✗') + r.d).join('\n      ／') + '；' + errTxt(page));
         }
@@ -1966,7 +1966,7 @@ async function runSizeU5(browser, w, h) {
       const s4 = await st(), l4 = await look(j, 'sign-done');
       const lk = (l, want) => !!l && l.tx === want && l.b === U.tag.sign && l.k.includes('sign');
       const ok = okD && !!enc0 && si >= 0 && s1 === 'on' && lk(l1, SL.on) && s2 === 'none' && lk(l2, SL.none) && s3 === 'on' && lk(l3, SL.on) && !!ev && ev.via === 'sign' && s4 === 'done' && lk(l4, SL.done) && !errs(page).length;
-      record('U25', size, ok, `銘盤翻面 ${J(enc0)}；第 ${si} 張掛簽名：還沒丟銘盤（${s1}）「${l1 && l1.tx}」／這場銘盤不翻面（${s2}）「${l2 && l2.tx}」／銘盤丟過等條件（${s3}）「${l3 && l3.tx}」` +
+      record('U25', size, ok, `名盤翻面 ${J(enc0)}；第 ${si} 張掛簽名：還沒丟名盤（${s1}）「${l1 && l1.tx}」／這場名盤不翻面（${s2}）「${l2 && l2.tx}」／名盤丟過等條件（${s3}）「${l3 && l3.tx}」` +
         `→ 簽名剋中翻面 ${J(ev)} → 第 ${j} 張掛簽名（${s4}）「${l4 && l4.tx}」（要「${SL.done}」）；${errTxt(page)}`);
     } catch (e) { record('U25', size, false, 'exception ' + e.stack); }
     await ctx.close();
@@ -2733,7 +2733,7 @@ async function runSizeU7(browser, w, h) {
       const ok = okR && rt.k === 'sign' && st === 'done' && under === SL.on && i1.open && i1.tx === SL.done && stN === 'none' && i2.open && i2.tx === SL.none && !!got && /(^| )v8got( |$)/.test(got.cls) &&
         !L.some(t => t.tx.includes(U.signDone) || t.tx.includes(U.signNone)) && night && st2 === 'done' && !!i3 && i3.tx === SL.done && !errs(page).length;
       record('U39', size, ok, `戰利品列第 ${rt.ti} 張帶${U.tag[rt.k] || rt.k}（v8SignState ${st}）：星數下面「${under}」（要通用「${SL.on}」）、點封面唱片資訊「${i1.tx}」（要「${SL.done}」）；` +
-        `銘盤不會翻面（${stN}）＝「${i2.tx}」（要「${SL.none}」）；收下吐司 ${J(L.map(t => t.tx))}（要「${wantGot}」）；來客畫面（${st2}）包包點那張「${i3 && i3.tx}」；${errTxt(page)}`);
+        `名盤不會翻面（${stN}）＝「${i2.tx}」（要「${SL.none}」）；收下吐司 ${J(L.map(t => t.tx))}（要「${wantGot}」）；來客畫面（${st2}）包包點那張「${i3 && i3.tx}」；${errTxt(page)}`);
     } catch (e) { record('U39', size, false, 'exception ' + e.stack); }
     await ctx.close();
   }
