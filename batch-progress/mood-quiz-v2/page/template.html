@@ -196,8 +196,10 @@ let A = [], R = null, busy = false, MIX = true, deck = [], C = [], ci = 0;
 const POOL = KEYS.flatMap(k => D.read[k].map(x => { x.k = k; x.id = `n-${k}-${x.i}`; x.src = [...k.slice(-3)].map((c, n) => [D.sets[gi(k)][n], +c]); return x; }));
 function deal() { if (deck.length < 3) deck = [...deck, ...shuf(SET.flat().filter(q => !deck.includes(q)))]; Q3 = deck.splice(0, 3); }
 function find() {      // 分數接近的裡面，先給還沒看過的
-  for (const x of POOL) x.no = !!live(x.id)?.no; const seen = store.get('mt-seen1', []), L = match(POOL, Q3.map((q, i) => [q.id, A[i]]), D.no, 12), top = L.filter((c, i) => i < 3 || c.s >= L[0].s - 2).map(c => c.x); ci = 0;
-  C = [...top.filter(x => !seen.includes(x.id)), ...top.filter(x => seen.includes(x.id))]; }
+  for (const x of POOL) x.no = !!live(x.id)?.no; const seen = store.get('mt-seen1', []), L = match(POOL, Q3.map((q, i) => [q.id, A[i]]), D.no, 16), top = L.filter((c, i) => i < 3 || c.s >= L[0].s - 2); ci = 0;
+  const order = [...top.filter(c => !seen.includes(c.x.id)), ...top.filter(c => seen.includes(c.x.id))], out = []; let love = store.get('mt-love1', 0) ? 1 : 0;      // 同一局三張最多一張講感情，也不連兩局都先給感情
+  const calm = order.filter(c => !c.love), hot = order.filter(c => c.love); if (love && calm.length) out.push(calm.shift()); else { const c = order[0]; out.push(c); (c.love ? hot : calm).shift(); }
+  if (!out[0].love && hot.length) calm.splice(1, 0, hot.shift()); C = [...out, ...calm, ...hot].map(c => c.x); store.set('mt-love1', out[0].love ? 1 : 0); }
 const show = id => { for (const k of ['ask1', 'res']) $(k).hidden = k !== id; $('one').hidden = id !== 'ask1'; const el = $(id); el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 function ask() { const q = Q3[A.length]; busy = false; $('step').textContent = `${A.length + 1} / 3`; $('back').hidden = !A.length; $('q').textContent = q.q; $('opts').innerHTML = shuf(q.o.map((t, i) => `<button type="button" data-o="${i}">${esc(t)}</button>`)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
 function start() { A = []; R = null; if (MIX) deal(); else Q3 = SET[G]; ask(); }
