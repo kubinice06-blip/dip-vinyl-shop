@@ -84,6 +84,8 @@
     if (out.want2) t.want2 = out.want2;                // v16 挑戰打贏：另一樣
     if (out.up16) t.up = out.up16;
     if (out.tag18 > 0) t.tag18 = out.tag18;              // v18 標價貼紙多賺的（已經算在上面的錢裡）
+    if (out.look20 > 0) t.look20 = out.look20;           // v20 他喜歡你這一身，多給的（已經算在上面的錢裡）
+    if (o.got20) t.got20 = o.got20;                    // v20 第一次打贏他：他的東西 {slot, id}
     if (out.x17) t.x17 = out.x17;                      // v17 霓虹燈多給的、海報扣的、沙發多回的、拿回來的唱片
     if (o.again) t.again = 1;
     if (o.line) t.say = o.line;
@@ -248,7 +250,7 @@
   function pct(a, b) { return b > 0 ? Math.max(0, Math.min(100, Math.round(a / b * 1000) / 10)) : 0; }
   // v17：錢、聲望都已經算進上面的數字，這裡只講多了、少了什麼（一行）；押著的、借給樂評的拿回來了＝另一行
   function x17Notes(t) {
-    var U = ((C().v18 || {}).ui) || {}, c18 = t.tag18 > 0 && U.cash ? fill(U.cash, { n: mt(t.tag18) }) : '', x = t.x17, V = (((C().v17 || {}).ui) || {}).settle; if (!x || !V) return c18 ? [{ t: c18 }] : [];
+    var U = ((C().v18 || {}).ui) || {}, c18 = t.tag18 > 0 && U.cash ? fill(U.cash, { n: mt(t.tag18) }) : '', U20 = ((C().v20 || {}).ui) || {}, l20 = t.look20 > 0 && U20.cash ? fill(U20.cash, { n: mt(t.look20) }) : '', x = t.x17, V = (((C().v17 || {}).ui) || {}).settle; if (l20) c18 = [l20, c18].filter(Boolean).join('・'); if (!x || !V) return c18 ? [{ t: c18 }] : [];
     var a = [c18, x.neon > 0 ? fill(V.neon, { n: mt(x.neon) }) : '', x.off > 0 ? fill(V.off, { n: mt(x.off) }) : '', x.sofa > 0 ? fill(V.sofa, { n: x.sofa }) : ''].filter(Boolean).join('・'), b = (x.back || []).filter(card).map(function (id) { return '《' + alb(id) + '》'; }).join('、');
     return [a && { t: a }, b && { t: fill(V.back, { album: b }), bk: 1 }].filter(Boolean);
   }
@@ -256,6 +258,11 @@
   function dealHTML(t) {
     var q = dealOf(t), N = notesOf(t);
     return (q ? '<p class="tl-deal' + (q.no ? ' no' : '') + '">' + cutHTML(q.t) + (q.ok ? ' <i class="ok">✓</i>' : '') + '</p>' : '') + N.map(function (x) { return '<p class="tl-note">' + esc(x) + '</p>'; }).join('') + x17Notes(t).map(function (x) { return '<p class="tl-note x17' + (x.bk ? ' bk' : '') + '">' + esc(x.t) + '</p>'; }).join('');
+  }
+  // v20 第一次打贏他：他的東西（一直留著）。小人穿著的圖＋「穿上」
+  function gotHTML(t) {
+    var g = t.got20, U = ((C().v20 || {}).ui) || {}, x = g && H.got20 ? H.got20(g) : null; if (!x) return '';
+    return '<div class="tl-got"><span class="pic" aria-hidden="true">' + x.pic + '</span><b>' + esc(fill(U.got, { t: x.label })) + '</b><button type="button" class="lb-btn key" data-a="wear20"' + (x.on ? ' disabled' : '') + '>' + esc(x.on ? U.worn : U.wear) + '</button></div>';
   }
   function peekHTML(p) {
     if (!p || p.type !== 'reward' || p.kind !== 'loot' || !(p.cards || []).length) return '';
@@ -277,7 +284,7 @@
       '<span class="tl-al">' + (b ? '《' + esc(alb(b.p)) + '》' : '') + '</span>' +
       '<span class="tl-cl">' + cashHTML(t) + totHTML() + '</span></div>' +
       '</div>' +
-      xpHTML(t) + dealHTML(t) + rowHTML(t) + peekHTML(o.p) + footHTML(o);
+      xpHTML(t) + dealHTML(t) + gotHTML(t) + rowHTML(t) + peekHTML(o.p) + footHTML(o);
   }
   function roundOf(t) {
     var r = H.run(), L = (Array.isArray(r.set) ? r.set : []).filter(function (x) { return x && x.r === t.round && x.p <= t.pos; });
@@ -295,7 +302,7 @@
       '<div class="tl-b5 n' + L.length + '">' + c5 + '</div>' +
       (B.id && card(B.id) && !B.own ? '<div class="tl-gv"><span class="cv">' + H.coverHTML(card(B.id), { badge: false }) + '</span><span class="gt"><b>' + esc(U('give', { album: alb(B.id) })) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></div>' : '') +
       '<div class="tl-row">' + cashHTML(t) + totHTML() + xpHTML(t) + '</div>' +
-      dealHTML(t) + rowHTML(t) + footHTML(o);
+      dealHTML(t) + gotHTML(t) + rowHTML(t) + footHTML(o);
   }
 
   // ------------------------------------------------------------------ 擺得下：店景最矮有底（鏡頭），面板最多就那麼高；照規格的順序一樣一樣收
@@ -486,6 +493,7 @@
     var b = e.target.closest && e.target.closest('[data-a]'), a = b && b.getAttribute('data-a'), real = e.isTrusted && !!e.detail;
     if (real && H.mash && H.mash(S.el)) { shake(S.el); return; }   // 從最後一手一路連點過來的：停一下再點才算
     if (a === 'next') return next();
+    if (a === 'wear20') { if (b.disabled) return; H.wear20(S.t.got20); sfx('stamp'); b.disabled = true; b.textContent = (((C().v20 || {}).ui) || {}).worn || ''; return; }
     if (a === 'wash') {
       if (b.disabled) return;
       var hid = !!b.closest('.pre'); finishNow();                 // 還沒亮出來就點到＝只到齊

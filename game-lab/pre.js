@@ -74,7 +74,7 @@
   // ---- v17 這一場多的：一樣一個小籤（最多就是上一站拿的那兩樣＋他第一手放哪張） ----
   function U7(k, o) { var t = ((C().v17 || {}).ui || {}).pre, s = t && t[k]; return typeof s === 'string' ? esc(s).replace(/\{(\w+)\}/g, function (m, q) { var v = o && o[q]; return v == null ? m : q === 'a' && ZH[v] ? ax(v) : esc(v); }) : ''; }
   function more(P) {
-    var x = P.x17; if (!x) return ''; var L = [], cv = function (id) { return CFG.cover && (C().cards || {})[id] ? CFG.cover(id) : ''; }, al = function (id) { return ((C().cards || {})[id] || {}).album || ''; }, no = [];
+    var lk = P.look20 > 0 ? '<span class="c lk">' + esc((((C().v20 || {}).ui || {}).chip || '').replace('{n}', mt(P.look20))) + '</span>' : '', x = P.x17; if (!x) return lk ? '<div class="p16-x">' + lk + '</div>' : ''; var L = lk ? [lk] : [], cv = function (id) { return CFG.cover && (C().cards || {})[id] ? CFG.cover(id) : ''; }, al = function (id) { return ((C().cards || {})[id] || {}).album || ''; }, no = [];
     if (x.tip) L.push('<span class="c tp">' + cv(x.tip.id) + '<span>' + U7('tip', { album: al(x.tip.id) }) + '</span></span>');
     if (x.star) Object.keys(x.star).forEach(function (a) { L.push('<span class="c">' + U7('star', { a: a, n: x.star[a] }) + '</span>'); });
     if (x.lend) { L.push('<span class="c">' + cv(x.lend.id) + '<span>' + U7('lend') + '</span></span>'); no.push(x.lend.dep); }

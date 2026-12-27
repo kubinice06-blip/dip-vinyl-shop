@@ -2324,3 +2324,17 @@ html.v9c .lb-sheet.owner .lb-btn.col .sub{flex:none;} .lb-sheet.owner .wsh .lb-b
 @media (max-height:600px){ .rx12:has([data-rx=cond]):has(.r:nth-child(11)) .r{padding:0;} }
 /* 「店內取得」那條上面有貼紙又有唱片籤：貼紙站在那條上面、籤再站到貼紙上面（上面 html.v9c 那一條比 cond.css 重，這裡補回來） */
 html.v9c .lb-cv .badge.store~.cnd~.v8t,html.v9c .lb-cv .badge.lexp~.cnd~.v8t{bottom:32px;}
+
+/* v160 來客畫面下面那一條（店主 2026-12-27）：平常五個小頭像，點了往上拉開 */
+.lb-night.p16{position:relative;padding:0;}
+.lb-night .nmini{display:flex;align-items:center;gap:8px;width:100%;height:44px;padding:0 10px;border:0;background:#fff;cursor:pointer;font-family:var(--zh);color:var(--ink,#111);}
+.lb-night .nmini .ms{display:flex;align-items:center;gap:7px;}
+.lb-night .nmini .mh{position:relative;display:grid;place-items:end center;width:30px;height:30px;border:1px solid #b9b9b9;background:#fff;overflow:hidden;box-sizing:border-box;}
+.lb-night .nmini .mh.done{background:#111;border-color:#111;} .lb-night .nmini .mh.done svg{opacity:.3;} .lb-night .nmini .mh i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 14px/1 var(--zh);font-style:normal;}
+.lb-night .nmini .mh.boss{border:2px solid #c25700;} .lb-night .nmini .mh.cur{width:36px;height:36px;border:2px solid var(--gold,#b8860b);box-shadow:0 0 0 2px #f6e3ad;}
+.lb-night .nmini .mq{display:grid;place-items:center;width:22px;height:24px;margin-left:auto;border:1.5px solid #111;background:#fffbe9;font:900 14px/1 var(--zh);}
+.lb-night .nmini .mu{margin-left:auto;font:700 12px/1 var(--zh);color:var(--gray2,#555);} .lb-night .nmini .mq + .mu{margin-left:0;} .lb-night .nmini.on .mu{transform:rotate(180deg);}
+.lb-night .nmini:focus-visible{outline:2px solid var(--gold,#b8860b);outline-offset:-2px;}
+.lb-night .nbox{position:absolute;left:0;right:0;bottom:100%;z-index:12;padding:9px 10px 10px;background:#fff;border-top:1.5px solid var(--ink,#111);}
+.lb-night .nbox[hidden]{display:none;} .lb-panel.n20{z-index:4;}
+.lb-night .go20{position:absolute;left:0;bottom:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:none;} .lb-night .go20:focus-visible{width:auto;height:44px;right:0;left:auto;z-index:13;padding:0 14px;clip-path:none;background:#111;color:#fff;font:700 14px/44px var(--zh);}

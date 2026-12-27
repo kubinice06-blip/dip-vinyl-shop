@@ -131,4 +131,48 @@
       P.a(0.8 * flick, function () { P.p(x + 8, t + 3, '#e8fdff'); P.p(x + 3, t + 8, '#e8fdff'); P.p(x + 17, t + 12, '#fffbe0'); });
     }
   });
+  // ================================================================ v160（店主 2026-12-27）：店面往下加大多出來的東西
+  // 唱盤台上面的唱片泡泡：點了去開打前畫面（跟點唱盤台一樣）
+  defO('x20bub', {
+    dyn: true, thru: true,
+    foot: function (o) { return [o.x, o.y - 1, 22, 1]; },
+    box: function (o) { return [o.x - 1, o.ty - 2, 24, 27]; },
+    hkey: key('bub'),
+    hots: function (o, S) { var v = X(S); return v && v.bub ? [{ id: 'x20-bub', main: true, rect: [o.x - 5, o.ty - 4, 32, 30], label: v.bub.label || '', noLabel: true, action: 'duel', pri: 5, noSparkle: true }] : []; },
+    draw: function (P, o, S) {
+      var v = X(S); if (!v || !v.bub) return; var x = o.x, y = o.ty + (v.rm ? 0 : Math.round(Math.sin((S.rt || 0) * 2.4))), a = v.rm ? 0 : Math.floor((S.rt || 0) * 4) % 4;
+      P.r(x + 1, y, 20, 20, '#1d1712'); P.r(x, y + 1, 22, 18, '#1d1712'); P.r(x + 2, y + 2, 18, 16, '#fffbe9'); P.r(x + 9, y + 20, 4, 2, '#1d1712'); P.r(x + 10, y + 18, 2, 3, '#fffbe9'); P.r(x + 10, y + 22, 2, 1, '#1d1712');
+      P.r(x + 2, y + 2, 18, 1, '#e8b23a'); P.r(x + 2, y + 17, 18, 1, '#e8b23a'); P.r(x + 2, y + 2, 1, 16, '#e8b23a'); P.r(x + 19, y + 2, 1, 16, '#e8b23a');
+      P.ell(x + 10, y + 10, 6, 6, '#1d1712'); P.ell(x + 10, y + 10, 2, 2, '#c25700');
+      [[7, 7], [13, 7], [13, 13], [7, 13]].slice(a, a + 1).forEach(function (q) { P.p(x + q[0], y + q[1], '#8a8078'); });   // 反光繞著轉
+      P.r(x + 15, y + 4, 1, 7, '#7a7066'); P.r(x + 13, y + 11, 3, 1, '#7a7066');
+    }
+  });
+  function mirHot(o, S, r) { return [{ id: o.id, main: true, rect: r, label: '穿衣鏡', action: 'x20:mirror', pri: 3 }]; }
+  // 穿衣鏡：26 寬 54 高
+  defO('x20mirror', {
+    foot: function (o) { return [o.x, o.y - 6, 26, 6]; },
+    box: function (o) { return [o.x - 1, o.y - 57, 28, 57]; },
+    hots: function (o, S) { return mirHot(o, S, [o.x - 2, o.y - 57, 31, 58]); },
+    draw: function (P, o) {
+      var x = o.x, y = o.y, t = y - 53, W0 = '#3d2614', i;
+      sh(P, x - 2, y - 1, 31, 3, 0.45); P.r(x + 1, y - 4, 3, 4, W0); P.r(x + 22, y - 4, 3, 4, W0);
+      P.r(x + 1, t, 24, 50, '#8a6410'); P.r(x + 1, t, 24, 1, '#f3d98a'); P.r(x + 2, t + 1, 22, 48, '#c9a24a'); P.r(x + 4, t + 3, 18, 44, '#5d4710');
+      P.r(x + 5, t + 4, 16, 42, '#b8d3d8'); P.r(x + 5, t + 30, 16, 16, '#a9845c'); P.r(x + 5, t + 30, 16, 1, '#7c5a38');
+      P.a(0.55, function () { for (i = 0; i < 12; i++) P.r(x + 7 + i, t + 24 - i, 2, 1, '#ffffff'); for (i = 0; i < 8; i++) P.r(x + 12 + i, t + 26 - i, 1, 1, '#ffffff'); });
+      P.r(x + 10, t - 3, 6, 3, '#c9a24a'); P.r(x + 11, t - 3, 4, 1, '#f3d98a');
+    }
+  });
+  // 衣架：四件衣服、兩頂帽子、底下一雙鞋
+  defO('x20rack', {
+    foot: function (o) { return [o.x, o.y - 6, 40, 6]; },
+    box: function (o) { return [o.x - 1, o.y - 49, 42, 49]; },
+    hots: function (o, S) { return mirHot(o, S, [o.x - 1, o.y - 49, 43, 50]); },
+    draw: function (P, o) {
+      var x = o.x, y = o.y, t = y - 46;
+      sh(P, x - 1, y - 1, 43, 3, 0.45); P.r(x + 2, t + 4, 2, 41, '#2c2725'); P.r(x + 36, t + 4, 2, 41, '#2c2725'); P.r(x, t + 5, 40, 2, '#4a423c'); P.r(x, t + 5, 40, 1, '#8a8078'); P.r(x, y - 3, 8, 2, '#2c2725'); P.r(x + 32, y - 3, 8, 2, '#2c2725'); P.r(x + 3, y - 9, 34, 2, '#4a423c');
+      [['#1d1712', '#c9c9cf', 5], ['#a8443a', '#e4c98e', 13], ['#3f6fa6', '#ffffff', 21], ['#e8b23a', '#a8443a', 29]].forEach(function (c) { var a = x + c[2]; P.p(a + 3, t + 7, '#c9c9cf'); P.r(a + 1, t + 8, 5, 1, '#c9c9cf'); P.r(a, t + 9, 7, 20, c[0]); P.r(a - 1, t + 10, 1, 9, c[0]); P.r(a + 7, t + 10, 1, 9, c[0]); P.r(a + 3, t + 9, 1, 20, c[1]); P.r(a, t + 28, 7, 1, 'rgba(0,0,0,0.3)'); });
+      P.r(x + 4, t + 1, 10, 3, '#5a3a20'); P.r(x + 6, t - 2, 6, 3, '#7a5230'); P.r(x + 24, t + 1, 9, 4, '#2e7d52'); P.r(x + 25, t, 6, 2, '#43a06c'); P.r(x + 11, y - 13, 8, 4, '#d86a4a'); P.r(x + 21, y - 12, 8, 3, '#efe8d6');
+    }
+  });
 })();

@@ -157,6 +157,17 @@
       if (typeof opts.sfx === 'function') { try { opts.sfx(n, o); } catch (e) { console.error(e); } return; }
       var f = W.DipLabFx; if (f && typeof f.sfx === 'function') try { f.sfx(n, o); } catch (e) { console.error(e); }
     }
+    // 你的表情（v160；對決裡被剋中皺眉、贏了瞇眼笑）：只換眉眼，不加嘴巴（店主 2026-12-27「笑臉不好看 風格差太多」）；過了 ms 就換回來；ms 0＝留到下一次換
+    var MOOD = { bad: { eyes: 'dot', brow: 'angry' }, good: { eyes: 'line', brow: 'none', marks: 'blush' }, sad: { eyes: 'dot', brow: 'worry' } }, mood = null, moodT = 0;
+    function moodOf(av) {
+      var m = MOOD[mood], CH = W.DipLabChars; if (!m || !CH || !CH.normalize) return av;
+      try {
+        var a = Object.assign({}, 'head' in av || 'shirt' in av ? CH.fromDipChar(av) : av, m);
+        if (mood !== 'good' && a.glasses && a.glasses !== 'none') a.marks = 'sweat';   // 戴眼鏡遮住眉眼：改冒一滴汗
+        return CH.normalize(a);
+      } catch (_) { return av; }
+    }
+    function moodLook() { try { if (shop && shop.has && shop.has('p')) shop.sprite('p', 'player'); } catch (e) { console.error(e); } }
     function avatarRowsOf(av) { return (typeof W.avatarRows === 'function') ? W.avatarRows(av) : null; }
     function resolveSprite(spr) {
       if (spr === 'player') {
@@ -200,7 +211,7 @@
         sprites: opts.sprites,
         spritePal: opts.spritePal || (typeof PIX_PAL !== 'undefined' ? PIX_PAL : null),   // eslint-disable-line no-undef
         resolveSprite: resolveSprite,
-        resolveAvatar: function (spr) { if (spr !== 'player') return null; var pl = typeof opts.player === 'function' ? opts.player() : opts.player; return (pl && typeof pl === 'object' && !Array.isArray(pl)) ? pl : { head: 'neat' }; },
+        resolveAvatar: function (spr) { if (spr !== 'player') return null; var pl = typeof opts.player === 'function' ? opts.player() : opts.player; return moodOf((pl && typeof pl === 'object' && !Array.isArray(pl)) ? pl : { head: 'neat' }); },
         sparkle: opts.sparkle !== false && !QS.nosparkle,
         fixedTime: QS.shopT != null ? +QS.shopT : undefined,
         speed: speed,
@@ -232,7 +243,7 @@
     // 這個鏡頭在現在的可視高下，舞台會是幾 CSS px 高（ui.js 對決進場時先把盤面定在最後的高度）
     function camCssH(name, o) {
       o = o || {};
-      var cams = L.cameras || {}, nm = o.noAuto ? name : pickCamera(name, cams, visH()), c = cams[nm] || cams.full || { y: 0, h: L.size[1] };
+      var cams = L.cameras || {}, nm = o.noAuto ? name : pickCamera(name, cams, visH()), c = cams[nm] || cams.full || { y: 0, h: L.core || L.size[1] };
       var v = shop.view(), t = fitCam(nm, c, o), dev = t.dev || v.baseDev || v.dev;
       return Math.round(t.h * dev / (v.dpr || 1));
     }
@@ -253,7 +264,7 @@
       lastCam = { name: name, o: { screen: o.screen, panelMin: o.panelMin, noAuto: o.noAuto, growPanel: o.growPanel } };
       var cams = L.cameras || {};
       if (!o.noAuto) name = pickCamera(name, cams, visH());
-      var c = cams[name] || cams.full || { y: 0, h: L.size[1] };
+      var c = cams[name] || cams.full || { y: 0, h: L.core || L.size[1] };
       camName = name;
       shop.sparkle(opts.sparkle !== false && !QS.nosparkle && !/^strip/.test(name));
       if (typeof shop.strip === 'function') shop.strip(/^strip/.test(name));   // 唱盤區橫條：泡泡避開中間（strip 的 grow 讓高螢幕的橫條變高，shop 不能只看可視列數）
@@ -271,8 +282,8 @@
     }
     // 對焦一箱（抽屜開著時，SPEC-v4 §2.3.8）：full 的鏡頭規則、面板最少 panelMin，再把 y 移到形狀整個在畫面裡（上下各留 6 格）
     function focusView(hid, o) {
-      var c = (L.cameras || {}).full || { y: 0, h: L.size[1] }, tgt = fitCam('full', c, { panelMin: o.panelMin, screen: o.screen });
-      var r = shapeOf(hid), H = L.size[1];
+      var c = (L.cameras || {}).full || { y: 0, h: L.core || L.size[1] }, tgt = fitCam('full', c, { panelMin: o.panelMin, screen: o.screen });
+      var r = shapeOf(hid), H = L.core || L.size[1];
       if (r) {
         var m = 6, y = tgt.y, h = tgt.h;
         if (r[1] - m < y) y = r[1] - m;
@@ -697,7 +708,7 @@
     // 這支螢幕這個鏡頭看得到的美術座標框（camera() 同一套矮螢幕規則；strip 在可視高 <600 換 stripS、高螢幕往上長）。o＝{ screen, panelMin, growPanel, noAuto }
     function camRect(name, o) {
       o = o || {};
-      var cams = L.cameras || {}, nm = o.noAuto ? name : pickCamera(name, cams, visH()), c = cams[nm] || cams.full || { y: 0, h: L.size[1] };
+      var cams = L.cameras || {}, nm = o.noAuto ? name : pickCamera(name, cams, visH()), c = cams[nm] || cams.full || { y: 0, h: L.core || L.size[1] };
       if (o.growPanel != null) c = Object.assign({}, c, { grow: Object.assign({}, c.grow || {}, { panel: o.growPanel }) });
       var t = shop ? fitCam(nm, c, o) : { y: c.y, h: c.h };
       return { x: 0, y: t.y, w: L.size[0], h: t.h, name: nm };
@@ -925,6 +936,7 @@
         return stage;
       },
       emote: function (id, kind, ms) { shop.emote(id, kind, ms); return stage; },
+      mood: function (k, ms) { k = MOOD[k] ? k : null; clearTimeout(moodT); if (k !== mood) { mood = k; moodLook(); } if (mood && ms > 0) moodT = setTimeout(function () { mood = null; moodLook(); }, ms); return stage; },
       door: function (mode, o) { if ((mode === 'open' || mode === 'swing') && !(o && o.quiet)) sfx('bell'); shop.door(mode); return stage; },   // o.quiet：門照晃、不響鈴（開頭旁白已經響過）
       play: function (on) { shop.play(on); return stage; },
       // 第 I 波 §4.3：櫃檯唱盤的封面＝正在放的那張（key＝卡 id；null／不認得＝回 layout 寫死的那張）；熱點「正在放：《專輯》」跟著換。沒有櫃檯（你家）＝不做

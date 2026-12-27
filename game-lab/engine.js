@@ -5267,13 +5267,14 @@
     //   舊的一趟：打贏的那一場才耗。v15（run.cond.k.v15；店主 12-25「每次出牌都會降耐久度」）：輸贏都算，次數跟對決裡看到的一模一樣；輸了的那一場在下面說情、結束都定好之後才寫（看是不是這一趟結束）
     const cndOn = !prologue && !!duel.condOn && condOn(run); let cnd = win && cndOn ? condRecord(run, content, duel.p.plays, null, duel.p.cond) : null;
     const pleaUp = run.pleaUp | 0; if ('pleaUp' in run) delete run.pleaUp;   // 第 D 波棒三「老客人的面子」這場加了幾（choose retry 記；打完就清）
-    let tag18 = 0, x17 = null, wd = null, wd2 = null, up16 = null, earn = 0, heal = 0, ups = 0, aceWon = null, aceFirst = false, aceNew = false, aceUnlock = null, extra = null, lowHeal = 0, deepHeal = 0, rackUp = null;
+    let look20 = 0, tag18 = 0, x17 = null, wd = null, wd2 = null, up16 = null, earn = 0, heal = 0, ups = 0, aceWon = null, aceFirst = false, aceNew = false, aceUnlock = null, extra = null, lowHeal = 0, deepHeal = 0, rackUp = null;
     if (duel.p.fac && duel.stats.fac) { if (!S.fac || typeof S.fac !== 'object') S.fac = {}; S.fac.fights = (S.fac.fights | 0) + 1; for (const k of Object.keys(duel.stats.fac)) S.fac[k] = (S.fac[k] | 0) + duel.stats.fac[k]; }   // 第 D 波棒二：一趟的派別觸發累計（run.stats.fac；sim、上線後記）
     if (win) {
       S.wins++;
       earn = Math.max(0, econ(content).win[cls] | 0);
       if (run.payMul > 1) earn = Math.round(earn * run.payMul);   // 第 D 波樂歷「酬勞」：打贏的錢 +10%／級
       if (!prologue && v17On(run)) { x17 = earn17(run, earn); earn = x17.n; }   // v17 霓虹燈多給、海報少收
+      const lk = run.look20, lkN = !prologue && isPlain(lk) && lk.p === pos && lk.ok === 1 ? Math.max(0, ((content.v20 || {}).cash) | 0) : 0; if (lkN > 0) { earn += lkN; look20 = lkN; }   // v20 他喜歡你這一身（run.look20＝開打那一刻畫面寫的 {p 第幾位, ok}）
       const px18 = prologue || !duel.p.t18 ? 0 : (duel.log || []).reduce((t, l) => t + rTags(l).reduce((a, x) => a + (x.cash | 0), 0), 0); if (px18 > 0) { earn += px18; tag18 = px18; }   // v18 標價貼紙：打贏才拿得到
       run.money += earn; S.earned += earn;
       if (prologue) {
@@ -5408,6 +5409,7 @@
     if (growCfg(content) && duel.apexMode && !prologue) out.aceXp = win && duel.stats && duel.stats.apexAt > 0 ? 1 : 0;   // v6 第 3 段王牌養成：這張王牌有發動、這場打贏＝1 點（畫面記進存檔；序章、切磋不算）
     if (worn) out.effects = worn.map(x => ({ t: 'worn', id: x.id, n: x.n }));
     if (cnd) out.cond = cnd;
+    if (look20) out.look20 = look20;                         // v20 他喜歡你這一身，多給的（已含在 earn 裡）
     if (tag18) out.tag18 = tag18;                            // v18 標價貼紙多拿的（已含在 earn 裡）
     if (rackUp) out.effects = (out.effects || []).concat([rackUp]);   // v6 第 4 段 gear2 唱片架：{t:'rack', n:1, k:加到第幾, max}（C.gear2.ui.rackUp）
     if (duel.p.enc) out.encCarry = encCarry;
@@ -6131,6 +6133,11 @@
   }
   const upStats = run => (isPlain(run.stats.up16) ? run.stats.up16 : (run.stats.up16 = { on: 0, win: 0 }));
   // 開打前畫面要的（只讀）：他是誰、他的數字（挑戰開著的已經加上去；base＝沒開的）、你的數字、他常出哪一種、你背包裡剋得到的幾張 → {…}｜null（沒有這一套、不是準備開打）
+  // v20：這一位這一場的牌組裡有沒有這張唱片（你身上印著它的封面，他才會說「我今天也帶了」）
+  function carries(run, content, cardId) {
+    const id = run && !run.over && run.prologue !== 'pending' ? current(run, content) : null; if (!id || !cardOf(content, cardId)) return false;
+    try { return (guestDef(run, content, id, run.pos).deck || []).some(c => (c && c.id || c) === cardId); } catch (_) { return false; }
+  }
   function preOf(run, content) {
     if (!v16Has(run, 'up') || run.over || run.duel || run.pending || run.prologue === 'pending') return null;
     const id = current(run, content), pos = run.pos; if (!id) return null;
@@ -11803,7 +11810,7 @@
     v7RelicCfg, v7RelicFx, relicV7, relicInfo, handPlusOf,   // v7 C4
     deckOn, deckLive, deckBack, freshOf, docFresh, slotOn,   // v9 整包輪流（duel.deck）
     v15On, v15Cfg, v15Live,   // v15（content C.v15；run.v15）
-    v16On, v16Has, v16Cfg, v16Roll, fix16, upOf, upLive, preOf, EV_K, evOf, evPut, evMood, evAsk, evPass, evPolicy, apOn, apCan, apList, wallOn, wallOf, wallCard, wallGot, wallIs, wallSample, wallPool, TAG_FULL,   // v16（content C.v16；run.v16）
+    carries, v16On, v16Has, v16Cfg, v16Roll, fix16, upOf, upLive, preOf, EV_K, evOf, evPut, evMood, evAsk, evPass, evPolicy, apOn, apCan, apList, wallOn, wallOf, wallCard, wallGot, wallIs, wallSample, wallPool, TAG_FULL,   // v16（content C.v16；run.v16）
     v17On, v17Has, v17Cfg, v17Roll, fix17, supOf, supPut, SUP_K, PK_K, DECOR_K, STAY_K, stayOf, triOf, triLook, lockOf, catOf, catLv, nxOf, held17, src17, slvOf, decor17, pocketOf, pocketUse, pocketPolicy, rewindPolicy, x17Policy, t17Off, djNow, baseId, dupSync, raw17,   // v17（content C.v17；run.v17）
     wantOf: wantNow, wantGot, wantRoll, wantCheck, wantHis, wantLoot, wantChest, fixWant,   // v15 打贏他，你要哪一樣（run.want15；wantOf(run, content)、wantGot(duel, run) 給畫面，其他給測試）
     condOn, condCfg, condLive, condNumOk, condK, condOf, condOffer, condWashQuote, condWashList, condFree, condWasher, condCanWash, condFreshN, condFx, condFxOff, condFxIds, condWear, condBare, condDress, bagKeep, condWorse, condFind, condLost, condJust, condOut, condSeen, tagZh, condRound, condPolicy, fixCond,   // 片況（run.cond）

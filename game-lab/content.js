@@ -3262,6 +3262,25 @@
       try: { sec: '這次加的：標籤、配件', tag: '換標籤', tagSub: '每按一次，背包換一批標籤', strip: '移除標籤', stripSub: '直接走到櫃檯', gear: '換配件', gearSub: '每按一次換三件新的' }   // relic
     }
   };
+  // v20（dev/v20/SPEC.md；店主 2026-12-27「捏人物我要 4、5、6、7、9、11」）：客人認得你穿什麼、打贏誰就拿到他的東西
+  //   like[id]＝{ t 他喜歡什麼（點他頭像看得到）, say 看到了說的, on 哪些零件算（槽位→id；art 'own'＝自己畫的那件） }；穿到＝打贏多給 cash。文青同好每次都跟你穿一樣的上衣
+  //   own＝你身上穿的就是他的東西；odd＝沒穿到他喜歡的，看到特別的一趟各講一次（{t}＝身上印的那張專輯，他這一場真的帶著才講）
+  C.v20 = {
+    cash: 200,
+    like: {
+      copycat: { t: '帆布袋、底片相機', say: '「你也背這個？我也有。」', on: { bag: ['tote', 'camera'] } },
+      already: { t: '棒球帽、帽 T、社團外套', say: '「學弟妹？來來來。」', on: { hat: ['cap', 'capback', 'trucker'], top: ['hoodie', 'varsity', 'club'] } },
+      needle: { t: '耳機，哪一種都行', say: '「耳機戴著進來？行家。」', on: { hat: ['phones', 'bigphones', 'neckphones', 'gphones'], ear: ['buds', 'wired'] } },
+      skip: { t: '格紋襯衫、開襟衫、皮衣', say: '「這件有年份了吧？好看。」', on: { top: ['flannel', 'cardigan', 'leather'] } },
+      broke: { t: '背著吉他', say: '「等一下彈一段？」', on: { bag: ['guitar', 'eguitar'] } },
+      buyer: { t: '怪一點的眼鏡', say: '「眼鏡哪裡找的？夠怪。」', on: { glasses: ['threed', 'goggles', 'shield', 'patch', 'half', 'star', 'heart'] } },
+      label: { t: '自己畫的 T 恤', say: '「衣服自己畫的？可以拿來當封面了。」', on: { top: ['labeltee'], art: 'own' } },
+      critic: { t: '貝雷帽、西裝、領結', say: '「穿得像樣，我喜歡。」', on: { hat: ['beret'], top: ['suit', 'tux'], neck: ['bowtie', 'tie'] } },
+      boss: { t: '高禮帽', say: '「帽子不錯。哪裡買的？」', on: { hat: ['tophat', 'ghat'] } }
+    },
+    odd: { own: '「等等，這不是我的嗎？」', cover: '「《{t}》？我今天也帶了。」', copy: '「你也穿這件？」', art: '「衣服自己畫的？」', horn: '「等一下吹一段？」', mohawk: '「頭髮梳多久？」', afro: '「後面的人看得到嗎？」', tired: '「昨晚沒睡？」', shut: '「醒醒，換你了。」', helmet: '「進來店裡，安全帽可以拿下來。」' },
+    ui: { like: '喜歡：{t}', chip: '他喜歡你這一身：打贏多給 ${n}', cash: '喜歡你這一身，多給 ${n}', got: '拿到他的{t}', wear: '穿上', worn: '穿上了', man: '他的{t}你留著，那邊的穿衣鏡可以換上。' }
+  };
   C.v18Tag = '新';
   C.v17Tag = '新';
 

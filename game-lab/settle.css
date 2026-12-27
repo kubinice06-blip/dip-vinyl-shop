@@ -266,3 +266,9 @@
 /* 同一個地方一直點過來、按了回不來的那種鈕（ui.js stickNo）：鈕上面寫一下，1.6 秒後自己不見 */
 .lb-stick{position:absolute;z-index:60;padding:2px 9px;background:var(--ink);color:#fff;font:700 13px/22px var(--zh);letter-spacing:.04em;white-space:nowrap;pointer-events:none;animation:tlUp .16s ease-out both;}
 @media (prefers-reduced-motion:reduce){.lb-stick{animation:none;}}
+
+/* v160 第一次打贏他：他的東西 */
+.tl-got{display:flex;align-items:center;gap:8px;margin-top:6px;padding:3px 3px 3px 6px;border:1.5px solid var(--ink);font:700 14px/20px var(--zh);color:var(--ink);background:#fff;}
+.tl-got .pic{flex:none;width:36px;height:30px;overflow:hidden;display:flex;justify-content:center;} .tl-got b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.tl-got .lb-btn{flex:none;min-height:34px;padding:0 14px;font-size:14px;}
+.tally.k5 .tl-got,.tally.k8 .tl-got{margin-top:3px;padding-top:0;padding-bottom:0;border-width:1px;}

@@ -45,7 +45,7 @@ section('check-shops 全綠（schema、熱點、spots、別名、卡池、圖釘
 section('schema：本店＝斜俯視 3/4（P2）', () => {
   eq(dip.kind, 'shop', 'kind');
   eq(dip.projection, 'oblique34', 'projection');
-  eq(dip.size, [292, 322], '畫布 292×322 美術格');
+  eq([dip.size, dip.core], [[292, 406], 322], '畫布 292×406 美術格（v160 往下加大；唱盤區以上照舊 322）');
   eq(KS, 3, '小人 ×3（16×16 → 48 格）');
   eq(PERSON, 48, '人 48 格高（1.70 m）');
   ok(Math.abs(PERSON / dip.pxPerM - 1.7) < 0.01, '48 格＝1.70 m', PERSON / dip.pxPerM);

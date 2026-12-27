@@ -3936,7 +3936,10 @@
     const thud9 = lv => say9('slam', { q: HIT9[lv][0] });
     // 撞上那一刻：slam 墊底 → 剋中＝readHit（連續剋中一次比一次高）、比星贏＝低一點的 readHit、你被扣＝hurt（照扣幾點大小聲）、平手＝mirror；再照級數停格、晃、震
     //   own＝教學那幾手（老闆講到才撞，slam 在那裡出）：這裡只出判定那一聲，不停格不晃
+    // 你的表情（v160）：被剋中、比星輸了被扣＝皺眉；剋中、比星贏＝笑
+    function moodHit(cl) { stg('mood', (cl.toP | 0) > 0 ? 'bad' : cl.kind === 'counter' || cl.kind === 'mirrorWin' ? 'good' : null, 2200 / S.speed); }
     function hitFeel(cl, lv, own) {
+      moodHit(cl);
       const f = Fx(), crit = !!(cl.fac && (cl.fac.crit || cl.fac.crit2)), H = HIT9[lv];
       let stop = H[1], px = H[2], ms = H[3], vib = H[6];
       if (!own) thud9(lv);
@@ -3982,6 +3985,7 @@
       });
     }
     function stageFallbackHit(cl) {   // 沒有舞台時：受擊＋頭上飄字
+      moodHit(cl);
       if (cl.toE > 0) { stg('pose', 'f', 'hurt', 200); stg('float', 'f', '−' + cl.toE); }
       if (cl.toP > 0) { stg('pose', 'p', 'hurt', 200); stg('float', 'p', '−' + cl.toP, 'r'); }
     }
@@ -4483,6 +4487,7 @@
       setPhase('over');
       root.classList.add('over');
       renderPop(); renderHint(v1); renderRec(v1);
+      stg('mood', win ? 'good' : 'sad', 0);
       if (result.by === 'hp') stg('pose', win ? 'f' : 'p', 'ko', V9B && (q15 || holdOn()) ? 0 : 700);   // 新牌桌：躺到玩家點掉大章才爬起來（v12 D-9）
       sfx('ko');
       // 打完他說一句（只說一次，COPY-02）：序章男子的 E2／E3、藏家輸了的 C1 由接下來的對白講，盤面不冒泡泡；其他人在這裡說，挑唱片／說情畫面不再重複

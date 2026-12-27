@@ -90,7 +90,7 @@ export function routeHitsFeet(DS, pts, feet) {
   for (let i = 1; i < pts.length; i++) for (const [id, f] of feet) if (hits(pts[i - 1], pts[i], f)) return { seg: [pts[i - 1], pts[i]], id, foot: f };
   return null;
 }
-const ACTION_RE = /^(door|listen|radio|counter|duel|cat|talk:owner|poster:event|now|locked|home|shelf:own|deck:play|tune|plant|wall-record:.+|wall-painted:.+|crate:[a-z0-9]+|shop:[a-z0-9-]+)$/;
+const ACTION_RE = /^(door|listen|radio|counter|duel|cat|talk:owner|poster:event|now|locked|home|shelf:own|deck:play|tune|plant|wall-record:.+|wall-painted:.+|crate:[a-z0-9]+|shop:[a-z0-9-]+|x20:mirror)$/;
 // 小人看得到的列數 × 每格場景像素（斜俯視：人整格 16×spriteScale＝48 格；腳底在第 14 列）
 export function charH(L) { return L && L.projection ? 16 * (L.spriteScale || 3) : CHAR_H * ((L && L.fine && L.spriteScale) || 1); }
 // 本店箱子的卡池：v2 content.pools.crate[key]（陣列）；v3 content.bins[key].ids
@@ -206,7 +206,7 @@ export function checkOblique(L, file, lib, cards, content) {
     if (c.anchor != null && !['bottom', 'top', 'center'].includes(c.anchor)) bad('cameras.' + n + '.anchor ' + c.anchor);
   }
   if (cams.strip && cams.stripS && cams.stripS.h > cams.strip.h) bad('stripS 要比 strip 矮');
-  for (const n of ['full', 'scene', 'map']) if (cams[n] && cams[n].y + cams[n].h !== H) bad('cameras.' + n + ' 要看到地板最下緣' + (room ? '' : '（唱盤區）'));
+  for (const n of ['full', 'scene', 'map']) if (cams[n] && cams[n].y + cams[n].h !== H && cams[n].y + cams[n].h !== L.core) bad('cameras.' + n + ' 要看到地板最下緣' + (room ? '' : '（唱盤區）'));
   // spots
   const spots = L.spots || {};
   for (const [k, s] of Object.entries(spots)) {

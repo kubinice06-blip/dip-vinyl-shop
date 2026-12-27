@@ -2139,6 +2139,10 @@
       if (cam.dev) dev = Math.min(dev, cam.dev);
       k = dev; scale = k / dpr; T.k = k;
       vy = clamp(Math.round(cam.y), 0, H - 1); vh = clamp(Math.round(cam.h), 1, H - vy);
+      // v160 店面往下加大（layout.core＝原本的底 322，size 高 406）：鏡頭停在原本的底、面板下面還有空＝先多露出真的店面，整間都露完了才接延伸地板
+      var core = L.core || H, more = 0; extPx = extCss;
+      if (extCss > 0 && core < H && vy + vh === core) { var h0 = Math.round((vy + vh) * k); more = Math.min(H - core, Math.max(0, Math.floor(extCss * dpr / k + 1e-6))); vh += more; more = (Math.round((vy + vh) * k) - h0) / dpr; extPx = Math.max(0, extCss - more); if (extPx * dpr < k) extPx = 0; }
+      extSeen = more;
       // 高＝鏡頭上下緣各自取整後相減（跟背景快取 round(H·k) 對齊）：倍率不是整數時，round(vh·k) 可能比快取剩下的多一列，
       //   最後一列沒畫到＝店景與延伸地板之間一條 1 裝置像素的暗線（RH-4：430×932 @2 開面板時 831 列）
       bw = Math.round(W * k); bh = Math.max(1, Math.round((vy + vh) * k) - Math.round(vy * k));
@@ -2151,14 +2155,15 @@
       host.style.setProperty('--ds-scale', scale);
       render();
       var ex = fitExt(cssW, cssH);
+      extSeen += ex;
       if (opts.sizeHost !== false) host.style.height = (cssH + ex) + 'px';
       layoutOverlay();
     }
     // 地板往下延伸（V03：高螢幕上店景已經整面寬、不能再大，鏡頭看到店的最下面時，剩下的高接著畫木地板，不在店景下面留白）。
     //   extCss＝要延伸幾 CSS px（外殼量完面板的空位再給，0＝不延伸）；同一套 bg 道具（地板、後牆左右收邊）照同一個種子往下畫，打光照店景最下面那一列
-    var ext = null, extCss = 0;
+    var ext = null, extCss = 0, extPx = 0, extSeen = 0;   // extCss＝要延伸幾 CSS px；extPx＝扣掉多露出來的真店面之後，地板還要接多少；extSeen＝現在總共多了多少
     function fitExt(cssW, cssH) {
-      var px = (vy + vh >= H && extCss > 0) ? Math.round(extCss) : 0;
+      var px = (vy + vh >= H && extPx > 0) ? Math.round(extPx) : 0;
       if (!px) { if (ext) ext.style.display = 'none'; return 0; }
       if (!ext) { ext = document.createElement('canvas'); ext.className = 'ds-floorx'; ext.setAttribute('aria-hidden', 'true'); host.insertBefore(ext, overlay); }
       var dpr = dprNow(), eh = Math.max(1, Math.round(px * dpr)), rows = Math.ceil(eh / k) + 1;
@@ -2853,9 +2858,9 @@
       },
       setView: function (v) { if (tween) { tween.cancel = true; var r = tween.res; tween = null; if (r) r(); } setView(v); return api; },
       tweenView: tweenView,
-      view: function () { return { y: vy, h: vh, x: 0, w: W, scale: scale, dev: k, baseDev: baseDev(), dpr: dprNow(), ext: (vy + vh >= H && extCss > 0) ? Math.round(extCss) : 0 }; },
+      view: function () { return { y: vy, h: vh, x: 0, w: W, scale: scale, dev: k, baseDev: baseDev(), dpr: dprNow(), ext: Math.round(extSeen) }; },
       // 地板往下延伸幾 CSS px（V03；鏡頭看到店的最下面時才畫）；回現在畫出來的
-      floorExt: function (px) { px = Math.max(0, Math.round(+px || 0)); if (px !== extCss) { extCss = px; fit(); } return (vy + vh >= H && extCss > 0) ? extCss : 0; },
+      floorExt: function (px) { px = Math.max(0, Math.round(+px || 0)); if (px !== extCss) { extCss = px; fit(); } return Math.round(extSeen); },
       camera: function (name) { var c = (L.cameras || {})[name]; if (c) api.setView({ y: c.y, h: c.h, dev: null }); return api; },
       // 看得到的排前面（矮螢幕鏡頭從牆頂裁掉一截時，先給畫面裡點得到的）；同一級照 layout 的順序
       hotspots: function () {

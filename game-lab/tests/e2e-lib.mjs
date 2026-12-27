@@ -548,9 +548,26 @@ export const lootState = page => page.evaluate(() => {
     sheet: !!document.querySelector('#panel .lb-sheet.reward'), loot: L };
 });
 // 真點一顆剛出來的鈕：面板剛升起（.arming，約 0.3 秒）時真的點擊會被吃掉（防連點）、遮罩還蓋著時會點到遮罩，等它可以按了再點。回 false＝等不到
+// 點唱盤台上面的唱片泡泡（v160）
+export async function tapBub(page, ms = 5000) {
+  const h = await page.waitForFunction(() => {
+    const L = window.__lab, st = L && L.stage, S = st && st.shop; if (!S || L.screen() !== 'night' || document.querySelector('.lb-night .arming')) return null;
+    const x = S.hotspots().find(q => q.id === 'x20-bub'), v = S.view(), c = document.querySelector('#stage canvas, .ds-canvas'); if (!x || !c || x.off) return null;
+    const r = c.getBoundingClientRect(), X = r.left + (x.rect[0] + x.rect[2] / 2 - v.x) * v.scale, Y = r.top + (x.rect[1] + x.rect[3] / 2 - v.y) * v.scale, t = document.elementFromPoint(X, Y);
+    return t && (t === c || c.parentNode.contains(t)) ? [X, Y] : null;
+  }, null, { timeout: ms }).then(x => x.jsonValue(), () => null);
+  if (!h) return false;
+  if (await page.evaluate(() => 'ontouchstart' in window)) await page.touchscreen.tap(h[0], h[1]); else await page.mouse.click(h[0], h[1]);
+  return true;
+}
 export async function tapReady(page, sel, ms = 5000) {
   // 第 I 波 I-2（修正棒 11-22）：上場制開著（出貨）時，換輪／跳位之後來客畫面先開上場面板、蓋住「下一位」——要點「下一位」時先照預設（幫我挑）按「就這五張」
   if (/\[data-a=go\]/.test(sel)) { if (await page.$('.lb-sheet.tally:not(.gone)')) await passTally(page); if (await page.$('#panel > .lb-sheet.lineup [data-a=luGo]')) await luSkip(page, 100); }   // v15：小結算還開著＝先過
+  // v160：來客畫面平常只有一條小頭像。要點的東西收在裡面＝先點那一條拉開；「去唱盤台」那顆鈕沒了＝點唱盤台上面浮著的唱片泡泡
+  if (await page.$('.lb-night .nmini')) {
+    if (/\[data-a="?go"?\]/.test(sel) && !(await page.$('.lb-sheet [data-a=go]'))) { if (await tapBub(page, ms)) return true; }
+    else if (await page.evaluate(s => { const b = document.querySelector('.lb-night .nbox'), e = b && b.querySelector(s.replace(/^.*(\.lb-night|\[data-tut="?night"?\])\s+/, '')); return !!e && b.hidden; }, sel).catch(() => false)) { await tapAt(page, '.lb-night .nmini'); await sleep(350); }
+  }
   // 也等到真的點得到（解鎖那段的遮罩、轉場蓋在上面時點下去會落在遮罩上）
   const ok = await page.waitForFunction(s => {
     const e = document.querySelector(s); if (!e || e.disabled || e.closest('.arming')) return false;

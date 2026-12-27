@@ -13580,6 +13580,22 @@ section('84 v18（店主 2026-12-27：標籤、配件、移除標籤、店長私
     ok(!W.bad.length && W.n > 20 && W.tags.size >= 8, '三派亂走到第 24 位，背包貼滿標籤：打得完、星數不出 1–7、存檔整理不動', [W.n, [...W.tags], W.bad]); }
 });
 // @84-end
+// @85
+section('85 v20（店主 2026-12-27 捏人物 9、7）：他喜歡你這一身＝打贏多給 $200；你印著的封面他這一場有沒有帶（content C.v20；dev/v20/SPEC.md）', () => {
+  EN.setCtx(null);
+  const K = Object.assign({}, C0V18, { cards: CARDS, bins: BINS }), S = JSON.stringify, cl = o => JSON.parse(S(o)), V = K.v20;
+  const settle = r => { for (let g = 0; g < 60 && (r.pending || EN.canBargainPick(r)); g++) { const ch = r.pending ? EN.cPolicy(r, K, { preferRelic: false }) || EN.runPolicy(r, K) : EN.bargainPolicy(r, K); if (!ch || !EN.choose(r, K, ch).ok) break; } return r; };
+  const at = (sk, pos) => { const r = settle(EN.newRun(K, { seedKey: sk, runNo: 2, ace: 'hall', prologue: false })); r.relics = []; r.pos = pos; r.idx = (pos - 1) % 5; return r; };
+  const end = (r, win) => { ok(!!EN.startFight(r, K, {}), '（開打）'); const d = r.duel; d.log = d.log || []; d.p.plays = d.p.plays || {}; if (win) { d.e.hp = 0; d.over = { win: true, by: 'hp' }; } else { d.p.hp = 0; d.e.hp = 5; d.over = { win: false, by: 'hp' }; } return EN.finishFight(r, K); };
+  ok(V.cash === 200 && Object.keys(V.like).length >= 9 && Object.values(V.like).every(x => x.t && x.say && x.on), 'C.v20：$200、每一位都有喜歡的東西與一句話');
+  const run = (lk, win) => { const r = at('w85-a', 7); if (lk) r.look20 = lk; const m = r.money, o = end(r, win); return { o, d: r.money - m }; };
+  const base = run(null, true), yes = run({ p: 7, ok: 1, k: '' }, true);
+  ok(yes.o.look20 === 200 && yes.o.earn === base.o.earn + 200 && yes.d === base.d + 200 && base.o.look20 === undefined, '穿到他喜歡的、打贏：多 $200，只多這一筆', [base.o.earn, yes.o.earn, base.d, yes.d]);
+  for (const [n, lk] of [['沒穿到', { p: 7, ok: 0 }], ['上一位留下來的', { p: 6, ok: 1 }], ['亂寫', 'x'], ['亂寫二', { p: 7, ok: true }]]) { const x = run(lk, true); ok(x.o.earn === base.o.earn && x.o.look20 === undefined, n + '：不多給', x.o.earn); }
+  { const x = run({ p: 7, ok: 1 }, false); ok(!x.o.look20, '輸了不給', x.o.look20); }
+  { const r = at('w85-b', 7), s0 = S(r), A = Object.keys(K.cards).filter(k => EN.carries(r, K, k)); ok(A.length >= 5 && A.length <= 12 && S(r) === s0, 'carries：他這一場帶的那幾張；只讀', A.length); const f = EN.startFight(cl(r), K, {}).duel, ids = new Set(f.e.hand.concat(f.e.draw || [], f.e.deck || []).filter(Boolean).map(c => c.id || c)); ok([...ids].filter(k => K.cards[k] && !K.cards[k].tier).every(k => A.includes(k)), 'carries 跟真的開打那一副一樣', [[...ids], A]); ok(!EN.carries(r, K, 'nope|x') && !EN.carries(null, K, A[0]) && !EN.carries(Object.assign(cl(r), { over: true }), K, A[0]), '不存在的／沒有一趟／這一趟結束了＝false'); }
+});
+// @85-end
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }
