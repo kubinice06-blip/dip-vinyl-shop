@@ -106,7 +106,7 @@ section('schema：本店＝斜俯視 3/4（P2）', () => {
   eq(JSON.stringify(BJ.feature.front), JSON.stringify(propById('wall-feature').cards), 'feature front＝牆上那 4 格');
   eq(BJ.picks.front, propById('wall-picks').cards.concat(propById('shelving').cards, [propById('booth').stack]), 'picks front＝牆上 10＋高櫃 2＋試聽桌 1（照道具順序）');
   ok(CC.runCovers().problems.length === 0, 'check-covers 0 problems', CC.runCovers().problems.slice(0, 5));
-  ok(!dip.props.some(p => /rug/i.test(p.type)), '沒有地毯（店主）');
+  eq(dip.props.filter(p => /rug/i.test(p.type)).map(p => p.id + '@' + p.layer), ['rug-deck@bg', 'rug-lounge@bg'], '地毯只有唱盤台下面、沙發區兩塊，都在地板層（店主 2026-12-27）');
   ok(!dip.bg, '沒有背景圖：全部是程式畫的');
   // 地下室（格子版）照舊
   eq(basement.kind, 'shop', 'basement kind');
@@ -1031,7 +1031,7 @@ section('LP3 路線（§4.2、§4.3）：左排走 in、右排走後走道、跨
   eq(CS.routeTouches(chain('counter', ['stSnack']).pts, st), ['c-rock', 'c-elec', 'c-listen'], '老闆去宵夜攤 counter→stSnack 穿 c-rock、c-elec、c-listen（攤位讓站主要清）');
   // 抓得到：跨排改走前面（frontleft）、主線客人走回舊路
   const p1 = (() => { const L = JSON.parse(JSON.stringify(dip)); L.crowd.via.cross = ['frontleft']; return CS.checkLayout(L, 'shops/dip.json', lib, cards, content).problems; })();
-  ok(p1.some(p => /crowd 路線 c-rock→c-elec（跨排） 走到 y296/.test(p)), '跨排改從前面繞 → 抓得到 y>250', p1.slice(0, 2));
+  ok(p1.some(p => /crowd 路線 c-rock→c-elec（跨排） 走到 y294/.test(p)), '跨排改從前面繞 → 抓得到 y>250', p1.slice(0, 2));
   const p2 = (() => { const L = JSON.parse(JSON.stringify(dip)); L.crowd.guest.in = ['in', 'duelE']; return CS.checkLayout(L, 'shops/dip.json', lib, cards, content).problems; })();
   ok(p2.some(p => /crowd\.guest\.in（主線客人的路）身體框碰到停留點 c-soul、c-citypop、c-world/.test(p)), '主線客人走回舊路 → 抓得到', p2);
 });

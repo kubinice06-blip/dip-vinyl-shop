@@ -2098,7 +2098,7 @@
   function closetOf() { var c = save.closet; if (!c || typeof c !== 'object') c = save.closet = {}; if (!c.got || typeof c.got !== 'object') c.got = {}; if (!Array.isArray(c.arts)) c.arts = []; return c; }
   function closetNow() {
     var c = closetOf(), r = save.run, seen = {};
-    return { got: c.got, arts: c.arts.slice(0, 6), who: function (id) { return (C.enemies[id] || {}).name || ''; }, onArts: function (a) { closetOf().arts = a.slice(0, 6); persist(); },
+    return { got: c.got, caps: !!(E.v21Cfg && E.v21Cfg(C)), arts: c.arts.slice(0, 6), who: function (id) { return (C.enemies[id] || {}).name || ''; }, onArts: function (a) { closetOf().arts = a.slice(0, 6); persist(); },
       covers: r && !r.over && r.bag ? r.bag.filter(function (id) { return !seen[id] && (seen[id] = 1); }).map(function (id) { var x = card(id) || {}; return { id: id, t: x.album || '', a: x.artist || '', src: coverAbs(x) }; }) : [] };
   }
   function openCharEdit(o) {
@@ -7340,10 +7340,16 @@
     if (UI.bangL) UI.bangL = bangMake(save.run);                  // v17：看過就不再冒泡泡的（櫃子、店貓、木箱、留下來的人）
     if (UI.stage && UI.stage.unfocus) Promise.resolve(UI.stage.unfocus(300)).catch(function (x) { console.error(x); });
   }
+  // ---------------- v21 店面重排多的三樣（店主 2026-12-27；dev/v21/SPEC.md；面板在 events17.js 後半、店裡的東西 shop-props21.js）
+  function x21Now(r) { return !!r && !!E.v21On && E.v21On(r, C); }
+  function capsHave() { var CH = W.DipLabChars, L = CH && CH.CAPS ? Object.keys(CH.CAPS) : [], g = closetOf().got, ids = L.filter(function (k) { return g[k]; }); return { ids: ids, n: ids.length, m: L.length }; }
+  function capSpec(id) { var CH = W.DipLabChars, k = CH && CH.CAPS && CH.CAPS[id], s = mySpec(); if (!k || !s) return null; var n = Object.assign({}, s); n[k.slot] = k.id; if (k.slot === 'top') { delete n.art; delete n.pat; n.topColor = 'auto'; } ({ hat: ['hatColor', 'hat2Color'], neck: ['neckColor'], bag: ['bagColor', 'bag2Color'], glasses: ['glassesColor'], ear: ['earColor'] }[k.slot] || []).forEach(function (q) { n[q] = 'auto'; }); return { k: k, on: s[k.slot] === k.id, spec: CH.normalize(n) }; }
+  function capView(id) { var v = capSpec(id); return v ? { label: v.k.label, on: v.on, pic: sprHTML(v.spec, 104) } : null; }
+  function capWear(id) { var v = capSpec(id); if (!v) return; ensurePlayer(); save.player.avatar = v.spec; persist(); if (UI.stage && stg('has', 'p')) stg('sprite', 'p', 'player'); }
   // ---------------- v17 每一場中間（店主 2026-12-26 挑的十八樣；規格 dev/v17/SPEC.md；面板 events17.js、店裡的東西 shop-props17.js）
   //   泡泡跟「！」同一份 UI.bangL：補給（圖）→ 店裡的小事（！）→ 剛留下來那位想做什麼（圖）→ 店貓叼東西來 → 櫃子有新提示 → 木箱第一次換得了；一次最多四顆（留下來的人、店貓叼來的照冒：過了就沒有）
   //   點過就不再冒的記在 run.ui17（只有畫面看）；沒冒泡泡的一樣點得到（人、櫃子、木箱、店貓本身就是熱點）
-  var AT17 = { tea: [221, 156], pocket: [221, 156], rescue: [221, 156], sleeve: [273, 134], copy: [273, 134], polish: [273, 134], review: [25, 175], give: [24, 66], poster: [24, 66], reissue: [142, 232], borrow: [112, 52], decor: [122, 288] };   // decor＝唱盤台左邊的空地（右邊站著留下來的人）
+  var AT17 = { tea: [221, 156], pocket: [221, 156], rescue: [221, 156], sleeve: [249, 352], copy: [273, 134], polish: [249, 352], review: [25, 175], give: [24, 66], poster: [24, 66], reissue: [142, 232], borrow: [112, 52], decor: [196, 332] };   // v162：換內袋、拋一次搬到工作檯；decor＝沙發區上面
   function saw17(k, on) { var r = save.run, u = r && r.ui17 && typeof r.ui17 === 'object' ? r.ui17 : null; if (!r) return true; if (on) { u = r.ui17 = u || {}; u[k] = 1; } return !!(u && u[k]); }
   function lockKey(L) { return 'lock' + L.id + '#' + L.n; }
   function bang17(r, L) {
@@ -7356,17 +7362,22 @@
     var M = v17r(r, 'cat') ? E.catOf(r) : null; if (M && (M.gift || (room() && !saw17('cat'))) && !L.some(function (b) { return b.k === 'call'; })) B.push({ id: 'x17:cat', action: 'x17:cat', label: V17U('cat.t'), k: 'cat', at: [276, 168], pic: 'cat' });   // 叼了唱片來：這一輪不拿就沒了，滿四顆照冒；電話就在牠旁邊，響著的時候讓給電話
     var K = v17r(r, 'lock') ? E.lockOf(r) : null; if (K && !K.open && room() && (K.n >= 3 || !saw17(lockKey(K)))) B.push({ id: 'x17:lock', action: 'x17:lock', label: V17U('lock.t'), k: 'lock', at: [19, 273], pic: 'lock' });
     var T = v17r(r, 'tri') ? E.triOf(r, C) : null; if (T && !T.got && T.can && room() && !saw17('tri')) B.push({ id: 'x17:tri', action: 'x17:tri', label: V17U('tri.t'), k: 'tri', at: [272, 294], pic: 'tri' });
+    if (x21Now(r)) [['rack', [274, 214], 'rack#' + r.round], ['caps', [48, 276], 'caps'], ['bench', [249, 346], 'bench']].forEach(function (q) {   // v21：轉架一輪一次、扭蛋機和工作檯第一次看到才冒
+      if (saw17(q[2]) || !room() || B.some(function (b) { return b.n21; }) || (q[0] === 'bench' && A.some(function (b) { return b.at[1] === 352; }))) return;
+      B.push({ id: 'x21:' + q[0], action: 'x21:' + q[0], label: C.v21.ui[q[0]].t, k: q[0], at: q[1], n21: 1 });
+    });
     return A.concat(L, B);
   }
   // 店裡多的那幾樣（stage.x17 每格讀）：換畫面、做完一件才重算，每格只回同一份
   function sync17() {
     var r = save && save.run, on = r && !r.over && !/^(?:title|home|taipei|end)$/.test(UI.screen) && (v17r(r, 'lock') || v17r(r, 'tri') || v17r(r, 'sup')), D7 = on && v17r(r, 'sup') && r.decor17 && typeof r.decor17 === 'object' ? r.decor17 : null, K = on && v17r(r, 'lock') ? E.lockOf(r) : null, T = on && v17r(r, 'tri') ? E.triOf(r, C) : null;
     UI.x17S = on ? { lock: K ? { id: K.id, open: K.open, n: K.n, label: V17U('lock.t') } : null, tri: T ? { done: !!T.got, label: V17U('tri.t') } : null, sofa: !!(D7 && D7.sofa), lamp: !!(D7 && D7.lamp), neon: !!(D7 && D7.neon) } : null;
+    if (UI.x17S && x21Now(r)) { var U21 = C.v21.ui, S21 = E.singlesOf(r, C); UI.x17S.bench = { label: U21.bench.t }; UI.x17S.caps = { label: U21.caps.t }; UI.x17S.rack = { label: U21.rack.t, L: S21 ? S21.L : null }; }
   }
   // 留下來的人：站在唱盤台兩邊（stay1…stay4），一直站到你打贏傳說藏家；標題、你家＝收起來
   function stay17() {
     var r = save && save.run, L = r && !/^(?:title|home|taipei|end)$/.test(UI.screen) && v17r(r, 'stay') ? E.stayOf(r, C) : [];
-    for (var j = 0; j < 4; j++) { var e = L[j], en = e && C.enemies[e.id]; if (en && UI.stage) { place('s' + j, 'stay' + (j + 1), enemySpr(en)); stg('faceTo', 's' + j, 'ref'); } else if (!UI.out17) hideActor('s' + j); }
+    for (var j = 0; j < 4; j++) { var e = L[j], en = e && C.enemies[e.id]; if (en && UI.stage) { var up = UI.screen === 'duel', sit = !up && (j < 3 || E.decor17(r, 'sofa') > 0); place('s' + j, (up ? 'watch' : 'stay') + (j + 1), enemySpr(en)); stg('faceTo', 's' + j, 'ref'); stg('pose', 's' + j, sit ? 'sit' : null); } else if (!UI.out17) hideActor('s' + j); }
   }
   // 剛打贏的那位：不出門，走去唱盤台旁邊站著（留下來的人滿了、傳說藏家＝照舊出門；打贏傳說藏家＝站著的那幾位跟著一起走）。回 Promise｜null（＝照舊走 guestOut）
   function stayWalk(r) {
@@ -7382,6 +7393,7 @@
   // 櫃子的提示：看過這張的年份＝這一碼記下來（從提示點進箱子、或打開它的唱片資訊）
   function sawYr7(id) { var K = v17r(save.run, 'lock') && UI.screen === 'night' ? E.lockOf(save.run) : null; if (K && !K.open && K.q.some(function (q) { return q && q.id === id && q.d == null; })) { doChoose({ type: 'x17', w: 'lock', act: 'saw', id: id }); return true; } return false; }
   function hit17(r, action) {
+    var m21 = /^x21:(rack|bench|caps)$/.exec(action); if (m21) { if (!x21Now(r)) return true; saw17(m21[1] === 'rack' ? 'rack#' + r.round : m21[1], true); open17({ w: m21[1] }, 'x21-' + m21[1], m21[1]); return true; }
     var m = /^x17:(sup|stay|lock|cat|tri)(?::(\d+))?$/.exec(action), w = m ? m[1] : action === 'cat' && v17r(r, 'cat') ? 'cat' : null, i = m && m[2] != null ? +m[2] : null; if (!w) return false;
     if (w === 'sup') { var u = v17r(r, 'sup') ? E.supOf(r, C).filter(function (x) { return x.i === i && x.st !== 2; })[0] : null; if (u) open17({ w: 'sup', i: i }, action, 'sup' + i); return true; }
     if (w === 'stay') {
@@ -7396,7 +7408,7 @@
   function open17(q, hot, k) {
     var T0 = TUT(); if (T0 && T0.dismissSoft) try { T0.dismissSoft(); } catch (_) {}
     crowdCall('chatClose'); bangSaw(k); sfx('tick'); persist();
-    var s = floatSheet('', 'ev16 ev17'); UI.evEl = s; UI.evHot = q.w === 'ev' ? 'ev:' + q.i : 'x17:' + q.w + (q.i != null ? ':' + q.i : ''); UI.evDid = false; UI.hot17 = hot; EV7().open(s, q); focus17(s);
+    var s = floatSheet('', 'ev16 ev17'); UI.evEl = s; UI.evHot = q.w === 'ev' ? 'ev:' + q.i : (/^(?:rack|bench|caps)$/.test(q.w) ? 'x21:' : 'x17:') + q.w + (q.i != null ? ':' + q.i : ''); UI.evDid = false; UI.hot17 = hot; EV7().open(s, q); focus17(s);
   }
   function focus17(s) { var st = UI.stage; if (!st || !st.focus || !s.isConnected) return; Promise.resolve(st.focus(UI.hot17, { panelMin: s.need16 || s.offsetHeight, ms: 300 })).catch(function (x) { console.error(x); }); }
   var PX17 = {};
@@ -7413,9 +7425,11 @@
       person: function (id) { var en = C.enemies[id] || {}; return { spr: enemySpr(en), name: en.name || '' }; }, sprite: px17,
       binName: function (b) { var x = C.bins && C.bins[b]; return x && x.zh ? '「' + x.zh + '」' : '店裡'; },
       goBin: function (b, id) { if (UI.evEl) { UI.evEl.remove(); syncFloat(); } if (UI.screen === 'night' && save.run) later(function () { econCall('openBin', id ? { key: b, id: id } : b); if (id) later(function () { sawYr7(id); }, 900); }, 60); },   // 箱子裡就寫著年份：從提示點過來＝看到了
+      washN: function () { var r = save.run; return washMenu(r) ? washN(r) : null; }, goWash: function () { if (UI.evEl) { UI.evEl.remove(); syncFloat(); } if (UI.screen === 'night' && save.run) later(function () { econCall('openWash', { at: 'bench' }); }, 60); },
+      capsHave: capsHave, capView: capView, capWear: capWear, capGot: function (id) { closetOf().got[id] = 1; persist(); },
       condZh: function (g) { return CD() ? CD().zh(g) : ''; },
       music: { play: function (c, m) { var f = FX(); return f.music.play(c, Object.assign({ fadeMs: 300, exclusive: true, giveUpMs: 6000 }, m)); }, rate: function (x) { var f = FX(); try { return f.music.rate(x); } catch (_) { return false; } }, stop: function () { var f = FX(); try { if (f && f.music) f.music.stop({ fadeMs: 500 }); } catch (_) {} } },
-      drawn17: function (el, q, e, fin) { tall16(el); moreCue(el); if (fin && UI.bangL) UI.bangL.forEach(function (b) { if (b.id === (q.w === 'ev' ? 'ev:' + q.i : q.i != null ? 'x17:' + q.w + ':' + q.i : 'x17:' + q.w)) b.off = true; }); if (UI.evEl === el) focus17(el); }
+      drawn17: function (el, q, e, fin) { tall16(el); moreCue(el); if (fin && UI.bangL) UI.bangL.forEach(function (b) { if (b.id === UI.evHot) b.off = true; }); if (UI.evEl === el) focus17(el); }
     }));
   }
   function configEv() {
@@ -8354,7 +8368,7 @@
     var ask20 = pre16 ? askBarHTML(r) : '', mini = pre16 ? '<button type="button" class="nmini" data-a="more" aria-expanded="false" aria-controls="nbox" aria-label="' + esc(TU('round', { r: r.round }) + '：這一輪的五位，點開看') + '"><span class="ms">' + E.roundGuests(r, C).map(function (g) {
       var en = C.enemies[g.id] || {}; return '<span class="mh' + (g.done ? ' done' : '') + (g.cur ? ' cur' : '') + (g.cls === 'boss' ? ' boss' : '') + '">' + headHTML(enemySpr(en), 30) + (g.done ? '<i>✓</i>' : '') + '</span>'; }).join('') + '</span>' +
       (ask20 ? '<b class="mq" aria-label="有委託">!</b>' : '') + '<span class="mu" aria-hidden="true">▲</span></button>' : '';
-    UI.bub20 = pre16 && waits ? r : null;
+    UI.bub20 = pre16 && (waits || (nen.boss && E.nextStep(r) === 'fight')) ? r : null;   // v162：傳說藏家還在門外也要有泡泡（大鈕拿掉以後，第 10 位店裡看不出要點唱盤台）
     var h = '<div class="lb-night' + (luRow ? ' lu' : '') + (a3 ? ' v7a' : '') + (flowT('seven') ? ' ten' : '') + (w15 ? ' wt' : '') + (pre16 ? ' p16' : '') + '" data-tut="night-box">' + (pre16 ? mini + '<div class="nbox" id="nbox" hidden>' : '') + '<div class="nh"><b>' + esc(TU('round', { r: r.round })) + '</b>' + tierTagHTML(r) + (flowT('cpInfo') ? '<button type="button" class="sub" data-a="cpinfo" aria-expanded="false">' : '<span class="sub">') +
         esc([again ? FLU('againSub') : toCp != null ? TU('toCheckpoint', { n: toCp }) : '', pleaText(r)].filter(Boolean).join('・')) + (flowT('cpInfo') ? '<i class="ni" aria-hidden="true">i</i></button>' : '</span>') + '</div>' +
       '<div class="nrow" data-tut="night">' + row + '</div>' + luRow + (w15 || (pre16 ? ask20 : askBarHTML(r)) + (pre16 ? '' :   // v8 委託：「下一位」上面那條細條（沒有委託＝空字串）；v15 的一趟＝整塊換成那兩顆鈕（want.js），委託縮成標題右邊的小框
@@ -10706,6 +10720,7 @@
   }
   function tryPut17(r, k) {
     if (/^18/.test(k)) return tryPut18(r, k.slice(2));
+    if (/^21/.test(k)) { r.money = Math.max(r.money | 0, 9000); if (r.hp > r.maxHp - 6) r.hp = Math.max(1, r.maxHp - 6); delete r.sg21; delete r.bn21; delete r.cp21; if (r.nx17) delete r.nx17.sg; r.ev16 = { pos: r.pos, L: [], h: [] }; E.supPut(r, C, []); persist(); return; }
     if (r.hp > r.maxHp - 6) r.hp = Math.max(1, r.maxHp - 6); r.money = Math.max(r.money | 0, 9000); delete r.ask; r.ev16 = { pos: r.pos, L: [], h: [] }; delete r.ui17;
     if (k === 'sup') {
       var L = TRY17_SUP[tryCnt('sup17', 1) % TRY17_SUP.length];
@@ -10750,7 +10765,7 @@
     tryOnNight(function () {
       if (UI.screen !== 'night' || save.run !== r || UI.going || qs('.lb-sheet', app())) return;
       var e = k === 'spin' || k === 'dj' ? E.evOf(r, C).filter(function (x) { return x.k === k && x.st !== 2; })[0] : null; if ((k === 'spin' || k === 'dj') && !e) return;
-      onStageAction(e ? 'ev:' + e.i : 'x17:' + k);
+      onStageAction(e ? 'ev:' + e.i : /^21/.test(k) ? 'x21:' + k.slice(2) : 'x17:' + k);
       later(function () { var f = D.activeElement; if (f && f !== D.body && f.blur) f.blur(); }, 60);   // 不是手指點開的：✕ 不要框起來
     });
   }
@@ -11233,6 +11248,7 @@
       (own ? row10('cond:mine', CT.tryTx('mine'), CT.tryTx('mineSub', { pos: own.pos })) : '');      // v15 結算三顆排最上面；「回到原本那一趟」只出一顆，跟著最上面這一段
     var s17 = !try17Has() ? '' : '<p class="sec">' + esc(TR17('sec')) + '</p>' + TRY17_K.map(function (k) { return row10('s17:' + k, TR17(k), TR17(k + 'Sub')); }).join('');   // v17 每場之間：排最上面
     var s18 = !try18Has() ? '' : '<p class="sec">' + esc(C.v18.ui.try.sec) + '</p>' + ['tag', 'strip', 'gear'].map(function (k) { return row10('s17:18' + k, C.v18.ui.try[k], C.v18.ui.try[k + 'Sub']); }).join('');
+    var s21 = !try17Has() || !(E.v21Cfg ? E.v21Cfg(C) : C.v21) ? '' : '<p class="sec">' + esc(C.v21.ui.try.sec) + '</p>' + ['rack', 'bench', 'caps'].map(function (k) { return row10('s17:21' + k, C.v21.ui.try[k], C.v21.ui.try[k + 'Sub']); }).join('');
     var s16 = !try16Has() ? '' : '<p class="sec">' + esc(TR16('try.sec')) + '</p>' + ['pre', 'ev', 'wall', 'ap'].map(function (k) { return row10('s16:' + k, TR16('try.' + k), TR16('try.' + k + 'Sub')); }).join('');   // v16 四顆排最上面
     if (s15) own = null;
     var sCd = !CT || !(condK(save.run) || tryCondNew()) || !CT.tryTx('sec') ? '' : '<p class="sec">' + esc(CT.tryTx('sec')) + '</p>' +
@@ -11253,7 +11269,7 @@
     var s7 = !tryV7Has() ? '' : dkBtn + '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].filter(function (k) { return !dk || (k !== 'lu' && k !== 'rest'); }).concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
       (errLog().length ? '<div class="bg info"><div><b>出錯紀錄（截圖給我就好）</b></div>' + errLog().map(function (s) { return '<div>' + esc(s) + '</div>'; }).join('') + '</div>' : '') +
-      '<div class="bg" data-bg hidden aria-live="polite"></div>' + s18 + s17 + s16 + s15 + sCd + sSw + s10 + s7 + s4 + s3 +
+      '<div class="bg" data-bg hidden aria-live="polite"></div>' + s21 + s18 + s17 + s16 + s15 + sCd + sSw + s10 + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].filter(function (k) { return !tryCondOn() || (k !== 'wear' && k !== 'back'); }).map(btn).join('') +
       '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +

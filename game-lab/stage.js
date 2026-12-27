@@ -283,9 +283,10 @@
     // 對焦一箱（抽屜開著時，SPEC-v4 §2.3.8）：full 的鏡頭規則、面板最少 panelMin，再把 y 移到形狀整個在畫面裡（上下各留 6 格）
     function focusView(hid, o) {
       var c = (L.cameras || {}).full || { y: 0, h: L.core || L.size[1] }, tgt = fitCam('full', c, { panelMin: o.panelMin, screen: o.screen });
-      var r = shapeOf(hid), H = L.core || L.size[1];
+      var r = shapeOf(hid), H = L.core || L.size[1]; if (r && r[1] + r[3] + 6 > H) H = L.size[1];   // v162：下半間（沙發、工作檯、扭蛋機）在 core 底下，鏡頭要能往下移
       if (r) {
         var m = 6, y = tgt.y, h = tgt.h;
+        if (H > (L.core || H)) { var v = shop.view(), see = Math.floor((visH() - 32 - (o.panelMin || 0)) / ((tgt.dev || v.baseDev) / (v.dpr || 1))); if (see > 60 && see < h) h = see; }   // 矮手機：畫面最少 250 格，底下那截被面板蓋住；看下半間時照真的看得到的高算
         if (r[1] - m < y) y = r[1] - m;
         if (r[1] + r[3] + m > y + h) y = r[1] + r[3] + m - h;
         if (r[3] + 2 * m > h) y = r[1] - m;   // 比畫面還高：上緣優先

@@ -96,12 +96,15 @@
         g2.appendChild(b);
       });
     }
-    // ③ 打贏拿到的
-    var ids = Object.keys(CH.LOCKS), n = ids.filter(function (id) { return got[id]; }).length;
-    var S3 = sec('打贏拿到的', n + '／' + ids.length), g3 = EL('div', 'ce-grid ce-m3'); S3.appendChild(g3);
+    // ③ 打贏拿到的 ④ 扭蛋機轉到的（v162）：同一套畫法，沒拿到的是黑影
+    gots('打贏拿到的', CH.LOCKS, function (id) { return C.who ? C.who(id) : id; }, '打贏');
+    if (CH.CAPS && C.caps) gots('扭蛋機轉到的', CH.CAPS, function () { return '扭蛋機'; }, '');
+    function gots(title, SRC, whoOf, pre) {
+    var ids = Object.keys(SRC), n = ids.filter(function (id) { return got[id]; }).length;
+    var S3 = sec(title, n + '／' + ids.length), g3 = EL('div', 'ce-grid ce-m3'); S3.appendChild(g3);
     ids.sort(function (a, b) { return (got[b] ? 1 : 0) - (got[a] ? 1 : 0); }).forEach(function (id) {
-      var L = CH.LOCKS[id], have = !!got[id], on = have && (s[L.slot] === L.id), who = C.who ? C.who(id) : id;
-      var b = EL('button', 'ce-opt ce-got' + (on ? ' on' : '') + (have ? '' : ' no')); b.type = 'button'; b.dataset.got = id; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', have ? L.label + '（' + who + '的）' : '還沒拿到：打贏' + who);
+      var L = SRC[id], have = !!got[id], on = have && (s[L.slot] === L.id), who = whoOf(id);
+      var b = EL('button', 'ce-opt ce-got' + (on ? ' on' : '') + (have ? '' : ' no')); b.type = 'button'; b.dataset.got = id; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', have ? L.label + (pre ? '（' + who + '的）' : '') : '還沒拿到：' + pre + who);
       var sp = Object.assign({}, s); delete sp.art; if (L.slot !== 'hat') sp.hat = 'none'; if (L.slot !== 'bag') sp.bag = 'none'; if (L.slot !== 'glasses') sp.glasses = 'none'; if (L.slot !== 'neck') sp.neck = 'none'; delete sp.hold; if (L.slot !== 'top') { sp.top = 'tee'; delete sp.pat; }
       sp[L.slot] = L.id; ({ hat: ['hatColor', 'hat2Color'], top: ['top2Color'], neck: ['neckColor'], bag: ['bagColor', 'bag2Color'], glasses: ['glassesColor'], ear: ['earColor'] }[L.slot] || []).forEach(function (k) { sp[k] = 'auto'; });
       var crop = L.slot === 'top' || L.slot === 'neck' || L.slot === 'bag' ? 'bag' : 'head', cv = A.thumb(CH.normalize(sp), crop, 64);
@@ -111,10 +114,11 @@
         for (var i = 0; i < D.length; i += 4) { var df = D[i] !== no[i] || D[i + 1] !== no[i + 1] || D[i + 2] !== no[i + 2] || D[i + 3] !== no[i + 3], v = df && D[i + 3] ? [27, 27, 27] : [205, 196, 178]; D[i] = v[0]; D[i + 1] = v[1]; D[i + 2] = v[2]; }
         g.putImageData(im, 0, 0);
       }
-      b.appendChild(cv); b.appendChild(EL('b', '', have ? esc(L.label) : '？？？')); b.appendChild(EL('small', '', have ? esc(who) : '打贏' + esc(who)));
+      b.appendChild(cv); b.appendChild(EL('b', '', have ? esc(L.label) : '？？？')); b.appendChild(EL('small', '', have ? esc(who) : pre + esc(who)));
       if (have) b.onclick = function () { A.snd('select'); A.set(L.slot, on ? (L.slot === 'top' ? 'tee' : 'none') : L.id); A.refill(); }; else b.disabled = true;
       g3.appendChild(b);
     });
+    }
   }
   function wear(A, art) { var s = Object.assign({}, A.spec()); s.art = art; if (!A.CH.PRINT[s.top]) s.top = 'tee'; if (A.CH.MOTIF[s.pat]) delete s.pat; s.bag = 'none'; s.neck = 'none'; delete s.hold; return A.CH.normalize(s); }
 

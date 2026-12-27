@@ -76,6 +76,7 @@
   function more(P) {
     var lk = P.look20 > 0 ? '<span class="c lk">' + esc((((C().v20 || {}).ui || {}).chip || '').replace('{n}', mt(P.look20))) + '</span>' : '', x = P.x17; if (!x) return lk ? '<div class="p16-x">' + lk + '</div>' : ''; var L = lk ? [lk] : [], cv = function (id) { return CFG.cover && (C().cards || {})[id] ? CFG.cover(id) : ''; }, al = function (id) { return ((C().cards || {})[id] || {}).album || ''; }, no = [];
     if (x.tip) L.push('<span class="c tp">' + cv(x.tip.id) + '<span>' + U7('tip', { album: al(x.tip.id) }) + '</span></span>');
+    if (x.sg) { var W21 = ((C().v21 || {}).ui) || {}, f21 = ((W21.rack || {}).fx || {})[x.sg.k]; if (f21) L.push('<span class="c">' + esc(((W21.pre || {}).sg || '').replace('{x}', f21[0])).replace('{fx}', esc(f21[1]).replace('{n}', mt(x.sg.n)).replace('{a}', ax(x.sg.a))) + '</span>'); }
     if (x.star) Object.keys(x.star).forEach(function (a) { L.push('<span class="c">' + U7('star', { a: a, n: x.star[a] }) + '</span>'); });
     if (x.lend) { L.push('<span class="c">' + cv(x.lend.id) + '<span>' + U7('lend') + '</span></span>'); no.push(x.lend.dep); }
     (x.hold || []).forEach(function (id) { no.push(id); }); if (no.length) L.push('<span class="c no">' + no.map(cv).join('') + '<span>' + U7('no') + '</span></span>');

@@ -1,5 +1,5 @@
 /* shop-props17.js：v17 店裡多的幾樣東西（dev/v17/SPEC.md）。畫法跟 shop-props.js 斜俯視那一段同一套（DipShop.defO；座標、比例見那邊）。
- *   x17cab 鎖起來的櫃子（左下角，對戰台旁邊看得到裡面那張）｜x17tri 三張換一張的木箱（右下角）｜x17sofa 沙發｜x17lamp 對戰台上的檯燈｜x17neon 櫃檯前面的霓虹燈
+ *   x17cab 鎖起來的櫃子（左下角，對戰台旁邊看得到裡面那張）｜x17tri 三張換一張的木箱（右下角）｜x17sofa 單人沙發｜x17lamp 對戰台上的檯燈｜x17neon 櫃檯前面的霓虹燈
  *   全部讀 S.state.x17（stage.js x17Tick 每格填；ui.js x17Now 給）：{ rm, lock:{id,open,n 有幾個提示,label}, tri:{done,label}, sofa, lamp, neon, pet 店貓 1 坐著｜2 跳上桌 }；沒有＝一格都不畫、也點不到
  *   thru＝只是擺飾，不擋手指：後面的櫃檯、對戰台照樣點得到（shop.js propHots；櫃子、木箱自己有熱點的時候才接手指）
  */
@@ -85,18 +85,16 @@
   });
 
   // ================================================================ 店裡多擺一樣
-  defO('x17sofa', {
+  defO('x17sofa', {   // v162 改成單人沙發，擺在沙發區右邊（三人沙發是店裡本來就有的）
     dyn: true, thru: true,
-    foot: function (o) { return [o.x, o.y - 7, 40, 7]; },
-    box: function (o) { return [o.x, o.y - 26, 40, 26]; },
+    foot: function (o) { return [o.x, o.y - 7, 30, 7]; },
+    box: function (o) { return [o.x - 1, o.y - 29, 32, 30]; },
     draw: function (P, o, S) {
-      var v = X(S); if (!v || !v.sofa) return; var x = o.x, y = o.y, t = y - 26;
-      sh(P, x - 1, y - 1, 43, 3, 0.45);
-      P.r(x + 3, y - 3, 3, 3, '#2b1a0e'); P.r(x + 34, y - 3, 3, 3, '#2b1a0e');
-      P.r(x + 4, t, 32, 14, '#8f4a14'); P.r(x + 5, t, 30, 13, '#cf7426'); P.r(x + 5, t, 30, 1, '#e89a4c'); P.r(x + 19, t + 2, 1, 11, '#a95a18'); P.p(x + 12, t + 6, '#a95a18'); P.p(x + 27, t + 6, '#a95a18');   // 靠背
-      P.r(x + 5, t + 13, 30, 5, '#e2892f'); P.r(x + 5, t + 13, 30, 1, '#f3ab58'); P.r(x + 19, t + 14, 1, 4, '#a95a18'); P.r(x + 5, t + 18, 30, 5, '#b7631c'); P.r(x + 5, t + 22, 30, 1, '#8f4a14');   // 坐墊、前緣
-      [[x, 1], [x + 33, 0]].forEach(function (a) { P.r(a[0], t + 7, 7, 17, '#8f4a14'); P.r(a[0] + 1, t + 7, 5, 15, '#d67c2a'); P.r(a[0] + 1, t + 7, 5, 2, '#f0a24e'); });   // 扶手
-      P.r(x + 9, t + 9, 7, 7, '#efe3c6'); P.r(x + 9, t + 9, 7, 1, '#ffffff'); P.r(x + 10, t + 12, 5, 1, '#3f6fa6');                                                    // 靠枕
+      var v = X(S); if (!v || !v.sofa) return; var x = o.x, y = o.y, t = y - 29;
+      sh(P, x - 1, y - 1, 33, 3, 0.45); P.r(x + 3, y - 3, 3, 3, '#2b1a0e'); P.r(x + 24, y - 3, 3, 3, '#2b1a0e');
+      P.r(x + 3, t, 24, 18, '#1f3d5c'); P.r(x + 4, t, 22, 17, '#3f6fa6'); P.r(x + 4, t, 22, 1, '#86aed6'); P.r(x + 14, t + 7, 2, 2, '#2a5079');
+      P.r(x + 5, t + 16, 20, 5, '#5a88bd'); P.r(x + 5, t + 16, 20, 1, '#9cc0e2'); P.r(x + 5, t + 21, 20, 6, '#2f5a88'); P.r(x + 5, t + 26, 20, 1, '#1f3d5c');
+      [x, x + 23].forEach(function (a) { P.r(a, t + 8, 7, 19, '#1f3d5c'); P.r(a + 1, t + 8, 5, 17, '#4b7cb3'); P.r(a + 1, t + 8, 5, 2, '#86aed6'); });
     }
   });
   defO('x17lamp', {   // 站在對戰台左後角：o.x 燈座中間、o.y＝排在對戰台前面畫；o.top＝台面

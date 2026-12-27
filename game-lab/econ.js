@@ -552,13 +552,14 @@
   }
   function openCounterSell(o) { return openRelicShop({ tab: 'sell', price: o && o.price | 0, back: o && o.back }); }   // price＝為了買那張（片況的一趟）：上面那行寫還差多少；back＝從哪一箱來的（湊夠了「回去買」）
   // 片況（2026-12-24；店主「可以靠找老闆洗片恢復一些」）：找老闆洗片。走到櫃檯、開、關、收場都跟賣給老闆同一套，只是自己一頁（kind 'wash'；內容在 washHTML）
-  function openWash() {
+  function openWash(at) {   // at {at:'bench'}＝在工作檯洗（v162）：走到工作檯、鏡頭看工作檯
     if (!ok('openWash')) return Promise.resolve();
     var r = liveRun(), K = K9(r); if (!K) return Promise.resolve();
     if (busy(r)) { sayBusy(); return Promise.resolve(); }
     if (!canShop(r)) return Promise.resolve();
     var st = ST(), o = st && st.pos ? st.pos('o') : null;
-    return begin('wash', { key: 'counter', hotId: 'counter', label: K.ui('wash'), stand: st && st.spot ? st.spot('pay') : null, mode: 'buy', dig: false, face: o ? [o.x, o.y] : null });
+    var bn = at && at.at === 'bench' && st && st.spot ? st.spot('bench') : null;
+    return begin('wash', { key: 'counter', hotId: bn ? 'x21-bench' : 'counter', label: K.ui('wash'), stand: bn || (st && st.spot ? st.spot('pay') : null), mode: 'buy', dig: false, face: bn ? null : o ? [o.x, o.y] : null });
   }
 
   // v18 移除標籤：走位、開關都跟洗片同一套，自己一頁（stripHTML）

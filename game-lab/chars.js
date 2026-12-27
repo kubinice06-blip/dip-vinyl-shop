@@ -447,6 +447,31 @@
     { id: 'wired', label: '有線耳機', lock: 'man', dc: 'w', a: [K(10, 13, 'VV..........................VV/VV..........................VV/.V..........................V./.V..........................V./.V..........................V./..V........................V../..V........................V../...V......................V.../...VV....................VV.../.....VV................VV...../.......VVV..........VVV......./..........VVVV..VVVV........../..............VV............../..............VV............../..............VV............../.............VVVV............./.............VkkV............./.............VVVV.............')], as: [K(21, 13, 'VVV......./VVV......./.V......../.V......../.V......../.V......../..V......./...VV...../.....VV.../.......V../.......V../.......V..')] },
     { id: 'pen', label: '樂評的紅筆', lock: 'critic', dc: 'r', a: [K(33, 5, '....kk/....rr/...rr./...rr./...rr./..rr../..rr../..rr../.ww.../.k....')], as: [K(16, 9, 'k................/rrrrrrrrrrrr...../..rrrrrrrrrrrrww./...............wk')] }
   ];
+  // v162 扭蛋機才有的（店主 2026-12-27「試做後給我看預覽」的 D；cap＝第幾號，放在 save.closet.got）
+  HATS.push(
+    { id: 'disc', label: '唱片帽', cap: 'cap01', f: Z(0, 1, '...kkkkkkkk.../kkkkkrrrrkkkkk/kkdkkryyrkkdkk/...kkkkkkkk...'), cut: 3, sd: Z(0, 1, '...kkkkkkkk/kkkkkrrrrkkkkk/kkdkkryyrkkdkk/...kkkkkkkk') },
+    { id: 'note', label: '音符髮夾', cap: 'cap02', dc: 'y', f: Z(-3, 5, '.AAAAAA/.A....A/AA...AA/AA...AA'), cut: -9, sd: Z(-3, 5, '.AAAAAA/.A....A/AA...AA/AA...AA') },
+    { id: 'horn', label: '留聲機喇叭', cap: 'cap03', f: Z(-3, 3, 'gyyyyyyyyg/.gyyyyyyg./..gyyyyg../...gggg...'), cut: -9, sd: Z(-3, 3, 'gyyyyyyyyg/.gyyyyyyg./..gyyyyg../...gggg...') },
+    { id: 'catnap', label: '頭上睡一隻貓', cap: 'cap04', f: Z(-2, 2, '.o.o......../.ooooo....oo/.okoko..ooo./.ooooooooooo/.owwoooowwo.'), cut: 1, a: [K(24, -1, 'tt..tt..tt')], back: Z(-2, 2, '........o.o./oo....ooooo./.ooo..ooooo./ooooooooooo./.owwoooowwo.'), sd: Z(-2, 2, '.......o.o/oo....ooooo/.ooo..okoko/ooooooooooo/.owwoooowwo') },
+    { id: 'opensign', label: '營業中燈牌', cap: 'cap05', f: Z(-2, 4, 'kkkkkkkk/kcccccck/kcccccck/kkkkkkkk'), cut: 1, a: [K(16, -3, 'www.www.www.w..w/w.w.w.w.w...ww.w/w.w.www.ww..w.ww/w.w.w...w...w..w/www.w...www.w..w')], sd: Z(-2, 4, 'kkkkkkkk/kcccccck/kcccccck/kkkkkkkk') }
+  );
+  GLASSES.push(
+    { id: 'discshade', label: '唱片墨鏡', cap: 'cap06', dc: 'k', a: lens('.kkkkk./kkkkkkk/kkkyykk/kkkyykk/kkkkkkk/.kkkkk.', 10, 'kk'), as: lensS('.kkkkk./kkkkkkk/kkkyykk/kkkyykk/kkkkkkk/.kkkkk.', 10, 'k') },
+    { id: 'vushade', label: '音量墨鏡', cap: 'cap07', dc: 'k', a: [K(11, 10, 'kkkkkkkkkkkkkkkkkkkkkkkkkk/kkknn..kkkkkkkkkkkkoo.kkkk/kkknnknnkoo.kkknn.knoo.kkk/kkknnknnkookkknnknnkookkkk/kkknnknnkookkknnknnkookkkk/kkkkkkkkkkkkkkkkkkkkkkkkkk'.replace(/[.]/g, 'k'))], as: [K(18, 10, 'kkkkkkkkkkkkkkkkkkk/kkkkkkkkkkkkkkookkk/kkkkkkkknnkkkkookkk/kkkkkkkknnknnkookkk/kkkkkkkknnknnkookkk/kkkkkkkkkkkkkkkkkkk')] }
+  );
+  TOPS.push(
+    { id: 'eqtee', label: '音量條 T', cap: 'cap08', sl: 1, arm: 'k', f: Z(7, 4, T5.replace(/T/g, 'k')), a: [K(14, 22, '.........rr........./.........rr........./..................../...yy....yy....yy.../...yy.yy.yy....yy.../..................../nn.nn.nn.nn.nn.nn.../nn.nn.nn.nn.nn.nn.nn/..................../nn.nn.nn.nn.nn.nn.nn/nn.nn.nn.nn.nn.nn.nn')], as: [K(25, 23, 'nn.rr.yy/nn.yy.yy/......../nn.nn.nn/nn.nn.nn/......../nn.nn.nn/nn.nn.nn')], sd: Z(7, 5, S5.replace(/T/g, 'k')) },
+    { id: 'tapetee', label: '卡帶 T', cap: 'cap09', dc: 'o', sl: 1, f: Z(7, 4, T5), a: [K(15, 22, 'kkkkkkkkkkkkkkkkkk/kwwwwwwwwwwwwwwwwk/kwrrrrrrrrrrrrrrwk/kwwwwwwwwwwwwwwwwk/kwwkkkwwwwwwkkkwwk/kwwkwkwwwwwwkwkwwk/kwwkkkwwwwwwkkkwwk/kwwwwwwwwwwwwwwwwk/kkkkeeeeeeeeeekkkk/kkkkkkkkkkkkkkkkkk')], as: [K(26, 23, 'kkkkkkkk/kwwwwwwk/krrrrrrk/kwwkkwwk/kwwkkwwk/kwwwwwwk/kkkkkkkk')], sd: Z(7, 5, S5) }
+  );
+  NECKS.push(
+    { id: 'adapter', label: '轉接頭項鍊', cap: 'cap10', dc: 'y', a: [K(15, 21, 'kk..............kk/.kk............kk./..kk..........kk../...kk..NNNN..kk.../....kkNNNNNNkk..../......NNkkNN....../......NkkkkN....../......NNkkNN....../......NNNNNN....../.......NNNN.......')], as: [K(24, 21, 'kk......./.kk....../..kkNNNN./...NNNNNN/...NNkkNN/...NNNNNN/....NNNN.')] }
+  );
+  BAGS.push(
+    { id: 'discpack', label: '唱片背包', cap: 'cap11', dc: 'k', dc2: 'r', fb: Z(4, 0, '...MMMMMMMMMM.../.MMMMMMMMMMMMMM./.MMMMMMMMMMMMMM./MMMMMMMMMMMMMMMM/MMMMMMMMMMMMMMMM/MMMMMMMMMMMMMMMM/.MMMMMMMMMMMMMM./.MMMMMMMMMMMMMM.'), f: Z(7, 5, 'M....M/M....M/M....M'), back: Z(5, 2, '...MMMMMM.../.MMMMMMMMMM./MMMMQQQQMMMM/MMMQQwwQQMMM/MMMQQwwQQMMM/MMMMQQQQMMMM/.MMMMMMMMMM./...MMMMMM...'), sd: Z(7, 5, 'MMQ/MMQ/MMM'), sdb: Z(5, 1, '.MMM/MMMM/MMMM/MMMM/MMMM/.MMM') }
+  );
+  EARS.push(
+    { id: 'discear', label: '唱片耳環', cap: 'cap12', dc: 'k', a: [K(6, 16, '.kkk./kkkkk/kkykk/kkkkk/.kkk.'), K(37, 16, '.kkk./kkkkk/kkykk/kkkkk/.kkk.')], as: [K(19, 16, '.kkk./kkkkk/kkykk/kkkkk/.kkk.')] }
+  );
   // 鞋：畫法在 shoeArt；hi＝蓋住小腿那一列
   var SHOES = [
     { id: 'plain', label: '皮鞋' }, { id: 'sneak', label: '運動鞋' }, { id: 'canvas', label: '帆布鞋' }, { id: 'high', label: '高筒球鞋', hi: 1 }, { id: 'boots', label: '馬汀靴', hi: 1 }, { id: 'rain', label: '雨鞋', hi: 1 },
@@ -1364,7 +1389,7 @@
     function pick(a) { return a[Math.floor(R() * a.length)]; }
     function chance(p) { return R() < p; }
     function wpick(list) { var tot = 0; list.forEach(function (x) { tot += x[1]; }); var v = R() * tot; for (var i = 0; i < list.length; i++) { v -= list[i][1]; if (v < 0) return list[i][0]; } return list[0][0]; }
-    function free(x) { return !x.lock || (opt && opt.got && opt.got[x.lock]); }
+    function free(x) { var k = x.lock || x.cap; return !k || (opt && opt.got && opt.got[k]); }
     var natural = ['k', 'k', 'choco', 'choco', 'u', 'auburn', 'y', 'plat', 'ash', 'd', 'o'];
     var fun = ['r', 'm', 'p', 'lilac', 'b', 'c', 'n', 'w'];
     var s = { v: 2 };
@@ -1418,8 +1443,8 @@
     eyeColor: clist(['k', 'choco', 'u', 'n', 'forest', 'c', 'b', 'navy', 'p', 'm', 'r', 'g', 'd']), eyes: plist(EYES), brow: plist(BROWS), mouth: plist(MOUTHS), marks: plist(MARKS), ear: plist(EARS), dye: plist(DYES), pat: plist(PATS), bpat: plist(BPATS), shoes: plist(SHOES), wrist: plist(WRISTS), hold: plist(HOLDS)
   };
   // 打贏那一位才拿得到的：{ 對手: { slot, id, label } }；GOTS＝同一份反查 'slot:id' → 對手
-  var LOCKS = {}, GOTS = {};
-  [['hair', HAIR], ['hat', HATS], ['glasses', GLASSES], ['facial', FACIAL], ['top', TOPS], ['bottom', BOTTOMS], ['neck', NECKS], ['bag', BAGS], ['ear', EARS]].forEach(function (p) { p[1].forEach(function (x) { if (x.lock) { LOCKS[x.lock] = { slot: p[0], id: x.id, label: x.label }; GOTS[p[0] + ':' + x.id] = x.lock; } }); });
+  var LOCKS = {}, GOTS = {}, CAPS = {};   // CAPS＝扭蛋機才有的 { 編號: { slot, id, label } }
+  [['hair', HAIR], ['hat', HATS], ['glasses', GLASSES], ['facial', FACIAL], ['top', TOPS], ['bottom', BOTTOMS], ['neck', NECKS], ['bag', BAGS], ['ear', EARS]].forEach(function (p) { p[1].forEach(function (x) { if (x.lock) { LOCKS[x.lock] = { slot: p[0], id: x.id, label: x.label }; GOTS[p[0] + ':' + x.id] = x.lock; } if (x.cap) { CAPS[x.cap] = { slot: p[0], id: x.id, label: x.label }; GOTS[p[0] + ':' + x.id] = x.cap; } }); });
   var PRINT = {}; TOPS.forEach(function (t) { if (t.pr) PRINT[t.id] = 1; });
   // 每一款的預設色（換款式時捏人畫面帶上招牌色用）
   var DEFAULTS = {};
@@ -1445,7 +1470,7 @@
   return {
     render: render, compose: compose, runs: function (spec, pose, frame, opts) { return runsOf(compose(spec, pose, frame, opts)); }, toCanvas: toCanvas, toDataURL: toDataURL, rows: rows, svg: svg, anchor: anchor,
     npc: npc, cast: cast, fromDipChar: fromDipChar, toDipChar: toDipChar, random: random, normalize: normalize, isSpec: isSpec,
-    parts: parts, DEFAULTS: DEFAULTS, SECOND: SECOND, DEFAULT: DEFAULT, DEF20: DEF20, LOCKS: LOCKS, GOTS: GOTS, PRINT: PRINT, marksOf: marksOf, artOK: artOK, MOTIF: PATS.reduce(function (o, p) { if (p.a) o[p.id] = 1; return o; }, {}), POSES: POSES, DIRS: DIRS.slice(), ARM: ARM, P2POSE: P2POSE, swatch: swatch, legacyParity: legacyParity,
+    parts: parts, DEFAULTS: DEFAULTS, SECOND: SECOND, DEFAULT: DEFAULT, DEF20: DEF20, LOCKS: LOCKS, GOTS: GOTS, CAPS: CAPS, PRINT: PRINT, marksOf: marksOf, artOK: artOK, MOTIF: PATS.reduce(function (o, p) { if (p.a) o[p.id] = 1; return o; }, {}), POSES: POSES, DIRS: DIRS.slice(), ARM: ARM, P2POSE: P2POSE, swatch: swatch, legacyParity: legacyParity,
     SCALE: { sprite: 16, art: 48, x: 3 }, OUTLINE: OUTLINE,
     _internal: { LP: LP, LHEADS: LHEADS, LBODY: LBODY, LSPR: LSPR, legacyRows: legacyRows, HAIR: HAIR, HATS: HATS, GLASSES: GLASSES, FACIAL: FACIAL, TOPS: TOPS, BOTTOMS: BOTTOMS, NECKS: NECKS, BAGS: BAGS, EYES: EYES, BROWS: BROWS, MOUTHS: MOUTHS, MARKS: MARKS, EARS: EARS, SHOES: SHOES, WRISTS: WRISTS, HOLDS: HOLDS, PATS: PATS, DYES: DYES, NPCS: NPCS, PAL: PAL, SIDE: SIDE, SIDE_HEAD: SIDE_HEAD, SARMS: SARMS, build: build, buildSide: buildSide, resolver: resolver, clear: function () { memo = {}; memoN = 0; cvCache = {}; } },
     version: '5.0'

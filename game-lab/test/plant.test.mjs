@@ -216,6 +216,8 @@ section('聽了幾手（AUX-impl 6.3）：三個屬性的票數加起來＝手�
 // ---------------------------------------------------------------- 店裡那一盆：畫法與熱點（跑真的 shop.js／shop-props.js）
 const lib = CS.loadLib();
 const dip = CS.readJSON('shops/dip.json');
+ok((p => p && p.x === 80 && p.y === 354)(dip.props.find(o => o.id === 'plant')), 'v162：小盆搬到沙發旁邊');
+dip.props = dip.props.filter(o => !/^x21/.test(o.type)); Object.assign(dip.props.find(o => o.id === 'plant'), { x: 276, y: 258 });   // 下面驗的是畫法、框、讓位的規則，照舊位置（右牆邊）驗
 const DS = lib.DipShop, PROPS = DS.O34.PROPS, PO = lib.PropsO;
 const small = dip.props.find(o => o.id === 'plant'), big = dip.props.find(o => o.id === 'plant-big');
 // 記下畫了什麼（每一筆指令）

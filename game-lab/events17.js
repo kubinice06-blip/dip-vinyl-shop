@@ -19,7 +19,7 @@
   function rm() { return !!(H.rm && H.rm()); }
   function ms(n) { return n / ((H.speed && H.speed()) || 1); }
   function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
-  function at(p) { return String(p).split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, U()); }
+  function at(p) { p = String(p); var o0 = U(); if (p.charAt(0) === '@') { p = p.slice(1); o0 = (C().v21 && C().v21.ui) || {}; } return p.split('.').reduce(function (o, k) { return o == null ? o : o[k]; }, o0); }   // '@…'＝v21 那一份字
   // T('sup.tea.get', {hp:4})：跳脫好的字；{a}＝那一派的色塊
   function T(p, o) { var s = at(p); return typeof s === 'string' ? F(s, o) : ''; }
   function F(s, o) { return esc(s).replace(/\{(\w+)\}/g, function (m, k) { var v = o && o[k]; return v == null ? m : k === 'a' && ZH[v] ? K().ax(v) : esc(typeof v === 'number' ? mt(v) : v); }); }
@@ -29,13 +29,15 @@
   function by(L, k) { return L.slice().sort(function (x, y) { var a = top(x), b = top(y); return k * (b.n - a.n) || (a.a < b.a ? -1 : a.a > b.a ? 1 : 0) || (x < y ? -1 : 1); }); }
 
   // ================================================================ 共用的幾塊
+  var V21W = { rack: 'singlesOf', bench: 'benchOf', caps: 'capsOf' };
   function get() {
     var q = S.q, r = R(), c = C(), L = q.w === 'sup' ? E().supOf(r, c) : q.w === 'stay' ? E().stayOf(r, c) : q.w === 'ev' ? E().evOf(r, c) : null;
     if (L) { for (var i = 0; i < L.length; i++) if (L[i].i === q.i) return L[i]; return null; }
+    if (V21W[q.w]) return E()[V21W[q.w]](r, c);
     return q.w === 'tri' ? E().triOf(r, c) : q.w === 'lock' ? E().lockOf(r) : q.w === 'cat' ? E().catOf(r) : null;
   }
   function act(x, quiet) {
-    if (!S) return null; var q = S.q, r = H.choose(Object.assign(q.w === 'ev' ? { type: 'ev', i: q.i } : q.i != null ? { type: 'x17', w: q.w, i: q.i } : { type: 'x17', w: q.w }, x || {}));
+    if (!S) return null; var q = S.q, r = H.choose(Object.assign(V21W[q.w] ? { type: 'x21' } : q.w === 'ev' ? { type: 'ev', i: q.i } : q.i != null ? { type: 'x17', w: q.w, i: q.i } : { type: 'x17', w: q.w }, x || {}));
     if (!r || !r.ok) { if (!quiet) { console.warn('[events17]', q.w, x, r && r.error); draw(); } return null; }
     return r;
   }
@@ -310,6 +312,52 @@
     later(function () { S.busy = false; if (now.st === 2) { sfx(now.got && now.got.cash ? 'win' : 'skip'); draw(); } else S.e = now; }, now.st === 2 ? 2100 : 1500);
   }
 
+  // ================================================================ v21（店主 2026-12-27）：七吋單曲轉架、工作檯、扭蛋機。字在 C.v21.ui，規則在 engine singlesOf／benchOf／capsOf（choose {type:'x21'}）
+  function sgFx(e) { var f = (at('@rack.fx') || {})[e.k] || ['', '']; return F(f[1], { n: e.n, a: e.a }); }
+  function sgName(e) { return ((at('@rack.fx') || {})[e.k] || [''])[0]; }
+  function disc7(a, cls) { return '<span class="e21-d' + (cls ? ' ' + cls : '') + '" style="color:var(--' + a + ')">' + icon('single') + '</span>'; }
+  function rackBody(e) {
+    if (S.done) { var g = e.L[S.done.i]; return end(disc7(g.a, 'big'), T('@rack.got'), esc(sgName(g)) + '：' + sgFx(g)); }
+    var on = e.on != null ? e.L[e.on] : null, sel = S.sel != null && !on ? e.L[+S.sel] : null, m = R().money;
+    return K().says(H.head ? H.head('owner', 40) : '', T(on ? '@rack.full' : '@rack.say')) + '<div class="e17-op n3 e21-rk">' + e.L.map(function (x) {
+      var here = on && on.i === x.i; return '<button type="button" class="' + (String(S.sel) === String(x.i) && sel ? 'on' : '') + (here ? ' here' : '') + '" data-sel="' + x.i + '" aria-pressed="' + !!(sel && sel.i === x.i) + '"' + (x.st || on ? ' disabled' : '') + '>' + disc7(x.a, x.st ? 'gone' : '') + '<b>' + esc(sgName(x)) + '</b><small>' + sgFx(x) + '</small><em>' + (here ? T('@rack.on') : x.st ? T('@rack.gone') : '$' + mt(x.price)) + '</em></button>';
+    }).join('') + '</div><p class="e17-nt">' + T('@rack.no') + '</p>' + (on ? foot([btn('back', at('back'), { pri: true, cls: 'wide' })]) : foot([btn('no', at('no')), btn('go', !sel ? at('pickOne') : m < sel.price ? at('poor') : K().fill(at('@rack.go'), { n: mt(sel.price) }), { pri: true, off: !sel || m < sel.price })]));
+  }
+  function mintFx() { try { return E().v8TagInfo(R(), C(), 'mint', { plain: true }).fx || ''; } catch (x) { return ''; } }
+  function benchBody(e) {
+    if (S.done) { var k0 = S.done.k; return end(K().cover(S.done.id), T('@bench.got.' + k0), T('@bench.gotSub.' + k0, { album: alb(S.done.id), n: (e.sleeve || {}).n })); }
+    var k = S.sub;
+    if (k) {
+      var x = e[k], ids = by(x.ids, 1); if (S.sel && ids.indexOf(S.sel) < 0) S.sel = null; var can = R().money >= x.price;
+      return '<h4>' + T('@bench.pick.' + k) + '</h4>' + row(ids) + gp(T('@bench.get.' + k, { n: x.n, fx: mintFx() }), T('@bench.pay.' + k, { n: x.price })) + foot([btn('up', at('@bench.back')), btn('go', !S.sel ? at('pick') : !can ? at('poor') : K().fill(at('@bench.go.' + k), { n: mt(x.price) }), { pri: true, off: !S.sel || !can })]);
+    }
+    var w = H.washN ? H.washN() : null, one = function (id, ic, t, s, off, pr) { return '<button type="button" data-bn="' + id + '"' + (off ? ' disabled' : '') + '>' + icon(ic) + '<b>' + t + '</b><small>' + s + '</small>' + (pr ? '<em>' + pr + '</em>' : '') + '</button>'; }, L = [];
+    if (w != null) L.push(one('wash', 'wash', T('@bench.wash'), w ? T('@bench.washN', { n: w }) : T('@bench.washNo'), !w, ''));
+    ['sleeve', 'flat'].forEach(function (q) { var y = e[q]; if (y) L.push(one(q, q, T('@bench.' + q), y.done ? T('@bench.done') : y.ids.length ? T('@bench.' + q + 'S', { n: y.n }) : T('@bench.none'), y.done || !y.ids.length, y.done ? '' : '$' + mt(y.price))); });
+    return '<div class="e17-op n' + L.length + ' e21-bn">' + L.join('') + '</div>' + foot([btn('back', at('back'), { cls: 'wide' })]);
+  }
+  function capPic(cls) { return '<div class="e21-cp' + (cls ? ' ' + cls : '') + '">' + icon('capB', 'b') + icon('capT', 'a') + '</div>'; }
+  function capsBody(e) {
+    var N = H.capsHave ? H.capsHave() : { n: 0, m: 0 }, g = S.done, again = foot([btn('back', at('back')), btn('go', e.left < 1 ? at('@caps.out') : e.can ? K().fill(at(g ? '@caps.again' : '@caps.go'), { n: mt(e.price) }) : at('poor'), { pri: true, off: !e.can })]);
+    var set = '<p class="e17-nt">' + T('@caps.set', N) + '<span class="sp"></span>' + (e.left > 0 ? T('@caps.left', { n: e.left }) : '') + '</p>';
+    if (!g) return K().says(H.head ? H.head('owner', 40) : '', T('@caps.say')) + capPic() + set + again;
+    var pic, t, sub, bt = '';
+    if (g.wear) { var v = H.capView(g.wear) || { label: '', pic: '' }; pic = v.pic; t = esc(v.label); sub = T('@caps.gotSub'); bt = '<button type="button" class="lb-btn key e21-w" data-ev="wear21"' + (v.on ? ' disabled' : '') + '>' + T(v.on ? '@caps.worn' : '@caps.wear') + '</button>'; }
+    else if (g.pk) { pic = icon(g.pk, 'big'); t = esc(at('pk.' + g.pk)[0]); sub = T('@caps.pk') + '：' + F(at('pk.' + g.pk)[1], { n: C().v17.sup.pocket.brush }); }
+    else if (g.hp) { pic = capPic('open s'); t = T('@caps.hp'); sub = T('hp', { n: g.hp }); }
+    else { pic = capPic('open s'); t = T('@caps.cash', { n: g.cash }); sub = T('@caps.cashSub'); }
+    return '<div class="e21-g"><div class="pi">' + pic + '</div><div class="x"><b>' + t + '</b><span>' + sub + '</span>' + bt + '</div></div>' + set + again;
+  }
+  function go21() {
+    var w = S.q.w, x, id = S.sel;
+    if (w === 'rack') { x = +S.sel; if (!act({ w: 'single', i: x })) return; S.done = { i: x }; sfx('needle'); return draw(); }
+    if (w === 'bench') { if (!act({ w: S.sub, id: id })) return; S.done = { k: S.sub, id: id }; sfx(S.sub === 'flat' ? 'slam' : 'pocket'); return draw(); }
+    // 扭蛋：先搖、掉下來、打開，再看是什麼
+    if (S.busy) return; var r = act({ w: 'caps', have: H.capsHave ? H.capsHave().ids : [] }); if (!r) return; var g = (r.effects.filter(function (q) { return q.x21 === 'caps'; })[0] || {}).got; S.done = g; if (g && g.wear && H.capGot) H.capGot(g.wear);
+    var h0 = S.el.offsetHeight, k = S.el.querySelector('.e16'); hold(); S.el.style.minHeight = h0 + 'px'; k.innerHTML = K().says(H.head ? H.head('owner', 40) : '', T('@caps.say')) + capPic('go'); sfx('crate');
+    later(function () { sfx('pop'); var c = S.el.querySelector('.e21-cp'); if (c) c.classList.add('open'); }, rm() ? 60 : 900); later(function () { S.busy = false; sfx(g && g.wear ? 'win' : 'ding'); draw(); }, rm() ? 260 : 1300);
+  }
+
   // ================================================================ 手勢、計時：全部掛在這一次打開上，關掉就一起收
   function later(fn, n) { var tok = S, t = setTimeout(function () { if (S === tok) fn(); }, ms(n)); S.t.push(t); return t; }
   function every(fn, n) { var tok = S, ep = S.ep, go1 = function () { if (S !== tok || S.ep !== ep) return; fn(); S.t.push(setTimeout(go1, n)); }; S.t.push(setTimeout(go1, n)); }
@@ -327,13 +375,13 @@
 
   // ================================================================ 面板
   function title(q, e) {
-    q = q || S.q; e = e || S.e; if (q.w === 'sup') return at('sup.' + e.k + '.t') || ''; if (q.w === 'stay') return H.person(e.id).name; if (q.w === 'ev') return at(e.k + '.t') || ''; return at(q.w + '.t') || '';
+    q = q || S.q; e = e || S.e; if (q.w === 'sup') return at('sup.' + e.k + '.t') || ''; if (q.w === 'stay') return H.person(e.id).name; if (q.w === 'ev') return at(e.k + '.t') || ''; return at((V21W[q.w] ? '@' : '') + q.w + '.t') || '';
   }
-  function ended(e) { return S.q.w === 'tri' ? !!(e.got && S.fresh) : S.q.w === 'lock' ? e.open : e.st === 2; }
+  function ended(e) { return V21W[S.q.w] ? !!S.done && S.q.w !== 'caps' : S.q.w === 'tri' ? !!(e.got && S.fresh) : S.q.w === 'lock' ? e.open : e.st === 2; }
   function draw() {
     if (!S || !S.el.isConnected) return; S.ep++; var e = S.e = get(); if (!e) { if (H.close) H.close(); return; }
     S.el.style.minHeight = ''; S.lock = false; var w = S.q.w, sc = S.el.querySelector('.e17-pk'), x0 = sc ? sc.scrollLeft : 0, gd = S.el.querySelector('.e17-gd'), y0 = gd ? gd.scrollTop : 0, fin = ended(e), keep = S.flo || [];
-    var body = w === 'sup' ? supBody(e) : w === 'stay' ? stayBody(e) : w === 'tri' ? triBody(e) : w === 'lock' ? lockBody(e) : w === 'cat' ? catBody(e) : e.k === 'spin' ? spinBody(e) : djBody(e);
+    var body = w === 'sup' ? supBody(e) : w === 'stay' ? stayBody(e) : w === 'tri' ? triBody(e) : w === 'lock' ? lockBody(e) : w === 'cat' ? catBody(e) : w === 'rack' ? rackBody(e) : w === 'bench' ? benchBody(e) : w === 'caps' ? capsBody(e) : e.k === 'spin' ? spinBody(e) : djBody(e);
     S.el.innerHTML = '<div class="hd"><h3>' + esc(title()) + '</h3>' + (fin ? '' : '<button type="button" class="x" data-a="close" aria-label="關閉">✕</button>') + '</div><div class="e16 e17 w-' + w + ' k-' + (e.k || w) + (fin ? ' end' : '') + '">' + body + '</div>';
     keep.forEach(function (f) { if (f.parentNode !== S.el) S.el.appendChild(f); }); S.flo = keep.filter(function (f) { return f.isConnected; });
     sc = S.el.querySelector('.e17-pk'); if (sc && x0) sc.scrollLeft = x0; gd = S.el.querySelector('.e17-gd'); if (gd && y0) gd.scrollTop = y0;
@@ -341,10 +389,11 @@
     if (H.drawn17) H.drawn17(S.el, S.q, e, fin);
   }
   function onClick(ev) {
-    var b = ev.target.closest && ev.target.closest('[data-ev],[data-pick],[data-sel],[data-a3],[data-tri],[data-off],[data-cl],[data-tool],.e16-r'); if (!b || !S || S.busy || b.disabled) return;
+    var b = ev.target.closest && ev.target.closest('[data-ev],[data-pick],[data-sel],[data-bn],[data-a3],[data-tri],[data-off],[data-cl],[data-tool],.e16-r'); if (!b || !S || S.busy || b.disabled) return;
     if (ev.detail && b.matches('[data-pick],[data-sel],[data-tri],[data-off]')) { var tp = S.tp, nw = Date.now(); if (tp && nw - tp.t < 400 && Math.abs(ev.clientX - tp.x) < 24 && Math.abs(ev.clientY - tp.y) < 24) return; S.tp = { t: nw, x: ev.clientX, y: ev.clientY }; }   // 同一個地方連點兩下＝算一次（不然選了又取消，看起來像點不到）
     if (b.hasAttribute('data-pick')) { var id = b.getAttribute('data-pick'); S.sel = S.sel === id ? null : id; sfx('select'); return draw(); }
     if (b.hasAttribute('data-sel')) { var v = b.getAttribute('data-sel'); S.sel = S.sel === v ? null : v; sfx('select'); return draw(); }
+    if (b.hasAttribute('data-bn')) { var bn = b.getAttribute('data-bn'); if (bn === 'wash') { if (H.goWash) H.goWash(); return; } S.sub = bn; S.sel = null; sfx('select'); return draw(); }
     if (b.hasAttribute('data-a3')) return dare(b.getAttribute('data-a3'));
     if (b.hasAttribute('data-tri')) return triTap(b.getAttribute('data-tri'));
     if (b.hasAttribute('data-off')) return triTap(b.getAttribute('data-off'));
@@ -353,6 +402,9 @@
     if (b.classList.contains('e16-r')) { if (H.info) H.info(b.getAttribute('data-cid')); return; }
     var a = b.getAttribute('data-ev'), w = S.q.w;
     if (a === 'back' || a === 'no') { if (a === 'no') sfx('tick'); if (H.close) H.close(); return; }
+    if (a === 'up') { S.sub = null; S.sel = null; sfx('tick'); return draw(); }
+    if (a === 'wear21') { if (S.done && H.capWear) { H.capWear(S.done.wear); sfx('stamp'); draw(); } return; }
+    if (a === 'go' && V21W[w]) return go21();
     if (a === 'stop') { if (act({ act: 'stop' })) { sfx('ding'); draw(); } return; }
     if (a === 'toss') return toss();
     if (a === 'take' || a === 'leave') { if (act({ act: a === 'take' ? 'gift' : 'no' })) { sfx(a === 'take' ? 'crate' : 'tick'); draw(); } return; }

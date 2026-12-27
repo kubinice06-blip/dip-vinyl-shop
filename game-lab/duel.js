@@ -512,7 +512,7 @@
       if (h && h.k !== 'fx') { ct.wr15 = h.t; ct.wr15k = h.k; ct.wr15g = c.wear.g; } else if (h) { ct.fx15 = h.t; if (c.fxKey) ct.fx15Key = true; }
       if (ct && c && T17) {   // v17
         const U = (U17().duel || {}), K = T17().pk;
-        if (c.lay > 0) ct.lay17 = fillU(U.lay, { n: c.lay, x: [(c.n | 0) === 1 && T17().lamp > 0 ? (((U17().decor || {}).lamp || [])[0]) : '', K && K.used === (c.n | 0) ? pkTx(K.k)[0] : ''].filter(Boolean).join('、') });
+        if (c.lay > 0) ct.lay17 = fillU(U.lay, { n: c.lay, x: [(c.n | 0) === 1 && T17().lamp > 0 ? (((U17().decor || {}).lamp || [])[0]) : '', (c.n | 0) === 1 && T17().sg > 0 ? ((((C.v21 || {}).ui || {}).rack || {}).fx || { intro: [''] }).intro[0] : '', K && K.used === (c.n | 0) ? pkTx(K.k)[0] : ''].filter(Boolean).join('、') });
         if (c.slv && !ct.wr15 && !ct.fx15) ct.slv17 = U.slv; if (c.cat > 0) ct.cat17 = U.cat;
       }
       if (ct && c && T18) {   // v18：標籤、配件讓這一張多（少）幾星＝一行；回聲望、標價貼紙、拆封、自動回臂＝一行

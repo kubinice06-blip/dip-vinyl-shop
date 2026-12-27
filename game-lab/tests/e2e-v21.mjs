@@ -1,0 +1,78 @@
+// v162（dev/v21/SPEC.md）：店面重排、唱盤台地毯、沙發區（留下來的人坐著）、七吋單曲轉架、工作檯、扭蛋機
+// LAB_BASE=… LAB_SIZES=393x671 node tests/e2e-v21.mjs　V21_ONLY=1,2…
+import { launch, newPage, openTitle, Q, SEED, jsClick, waitScreen, seedRun, sleep, tapReady } from './e2e-lib.mjs';
+const SZ = (process.env.LAB_SIZES || '390x664,375x548,430x932,360x640,393x671').split(',').map(s => s.split('x').map(Number)), ONLY = process.env.V21_ONLY ? process.env.V21_ONLY.split(',').map(Number) : null, want = n => !ONLY || ONLY.includes(n);
+const R = []; const rec = (n, sz, ok, d) => { R.push(!!ok); console.log((ok ? 'PASS' : 'FAIL') + ` V21-${n} ${sz} ` + JSON.stringify(d).slice(0, 700)); };
+const SEEN = { night: true, glass: true, guide: true, binHint: true, lotAll: true, lotHint: true, deckIn: true };
+const b = await launch();
+async function shop(W, H, patch, pos) {
+  const { ctx, page } = await newPage(b, W, H, { v9: '1', v16: '1', v17: '1', hints: '0' }); page.setDefaultTimeout(12000); const errs = []; page.on('pageerror', e => errs.push(String(e))); page.on('console', m => { if (m.type() === 'error' && !/Failed to load|net::/.test(m.text())) errs.push(m.text().slice(0, 200)); });
+  await openTitle(page, Q('')); await seedRun(page, { v7: '1', v9: '1', ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: pos || 8, money: 9250, seen: SEEN });
+  if (patch) await page.evaluate(p => { const s = JSON.parse(localStorage.dipGameLab_v1); new Function('r', 'E', 'C', 's', p)(s.run, window.DipLabEngine, window.DipLabContent, s); localStorage.dipGameLab_v1 = JSON.stringify(s); }, patch);
+  await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(1500); return { ctx, page, errs };
+}
+const saved = page => page.evaluate(() => JSON.parse(localStorage.dipGameLab_v1));
+// 真的用手指點店裡的東西（點熱點中間、看不到就算沒過）
+const spot = (page, id) => page.evaluate(id => { const st = window.__lab.stage, sh = st.shop, hb = st.host.getBoundingClientRect(), q = sh.hotPoints().find(z => z.id === id); if (!q) return null; const x = hb.left + q.x, y = hb.top + q.y; return document.elementFromPoint(x, y) === sh.canvas ? [x, y] : null; }, id);
+const open = async (page, id) => { const p = await spot(page, id); if (!p) return false; await page.mouse.click(...p); try { await page.waitForSelector('.lb-sheet.ev17', { timeout: 4000 }); } catch (e) { return false; } await sleep(450); return true; };
+// 面板：整塊在畫面裡、不用捲、沒有小於 12px 的字、沒有字被切掉、店裡那一樣看得到（不被面板蓋住）
+const fit = (page, id) => page.evaluate(id => {
+  const s = document.querySelector('.lb-sheet.ev17'); if (!s) return ['沒有面板']; const bad = [], q = s.getBoundingClientRect(); if (q.bottom > innerHeight + 1 || q.top < 0) bad.push('出畫面'); if (s.scrollHeight > s.clientHeight + 1) bad.push('要捲 ' + s.scrollHeight + '>' + s.clientHeight);
+  s.querySelectorAll('.e17 *, .e16 *').forEach(x => { if (x.closest('.lb-cv, .lb-cd, .v9m')) return; if ([...x.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) { const f = parseFloat(getComputedStyle(x).fontSize); if (f < 12) bad.push(f + 'px ' + x.textContent.slice(0, 10)); if (getComputedStyle(x).display !== 'inline' && x.scrollWidth > x.clientWidth + 1 && !x.closest('.e17-row, .rw')) bad.push('切字 ' + x.className + ' ' + x.textContent.slice(0, 12)); } });
+  const S = window.__lab.stage.shop, h = S.hotspots().find(z => z.id === id), v = S.view(), c = S.canvas.getBoundingClientRect(); if (h) { const t = c.y + (h.rect[1] - v.y) * v.scale, b0 = c.y + (h.rect[1] + h.rect[3] - v.y) * v.scale, mid = (t + b0) / 2; if (mid > q.top || mid < 0) bad.push('店裡那一樣被蓋住 ' + Math.round(mid) + '>' + Math.round(q.top)); }
+  return bad; }, id);
+const x = async page => { await page.locator('.lb-sheet.ev17 [data-ev=back], .lb-sheet.ev17 [data-ev=no], .lb-sheet.ev17 .x').first().click(); await sleep(500); };
+for (const [W, H] of SZ) {
+  const sz = W + 'x' + H, jobs = []; const item = (n, fn) => { if (want(n)) jobs.push(fn().catch(e => rec(n, sz, false, String(e).slice(0, 300)))); };
+  // 1 轉架：三張、買一張扣錢、下一場的籤在開打前畫面、同一場不能再買；重新整理還在
+  item(1, async () => {
+    const { ctx, page, errs } = await shop(W, H), o = await open(page, 'x21-rack'), f = await fit(page, 'x21-rack'), m = (await saved(page)).run.money, n = await page.locator('[data-sel]').count(); await page.locator('[data-sel="1"]').click(); await sleep(150); await page.locator('[data-ev=go]').click(); await sleep(500);
+    const f2 = await fit(page, 'x21-rack'), s = (await saved(page)).run; await page.locator('.lb-sheet.ev17 .lb-btn').last().click(); await sleep(500); await open(page, 'x21-rack'); const no = await page.locator('[data-sel]:not([disabled])').count(), here = await page.locator('.here').count(); await x(page);
+    await tapReady(page, '[data-a=go]'); await waitScreen(page, 'pre'); await sleep(700); const t = await page.evaluate(() => document.querySelector('#app, body').innerText), name = await page.evaluate(k => window.DipLabContent.v21.ui.rack.fx[k][0], s.nx17.sg.k);
+    rec(1, sz, o && n === 3 && !f.length && !f2.length && s.money < m && s.sg21.got.join() === '1' && no === 0 && here === 1 && t.includes(name) && !errs.length, { o, n, f, f2, m: [m, s.money], sg: s.nx17.sg, no, here, name, pre: t.includes(name), errs }); await ctx.close();
+  });
+  // 2 工作檯：換內袋、壓平，各一次；鏡頭看得到工作檯；洗唱片走到這裡
+  item(2, async () => {
+    const { ctx, page, errs } = await shop(W, H, 'r.bag.slice(0,3).forEach(function(id){r.cond.c[id].h=2;});'), bad = [], o = await open(page, 'x21-bench'); bad.push(...await fit(page, 'x21-bench'));
+    for (const k of ['sleeve', 'flat']) { if (k === 'flat') await open(page, 'x21-bench'); await page.locator(`[data-bn=${k}]`).click(); await sleep(500); await page.locator('[data-pick]').first().click(); await sleep(450); bad.push(...(await fit(page, 'x21-bench')).map(q => k + ' ' + q)); await page.locator('[data-ev=go]').click(); await sleep(500); await page.locator('.lb-sheet.ev17 .lb-btn').last().click(); await sleep(500); }
+    const s = (await saved(page)).run; await open(page, 'x21-bench'); const dis = await page.evaluate(() => [...document.querySelectorAll('[data-bn]')].map(q => q.dataset.bn + (q.disabled ? 0 : 1)).join()); await page.locator('[data-bn=wash]').click(); await sleep(2600);
+    const w = await page.evaluate(() => { const q = document.querySelector('.ec-wash'), p = window.__lab.stage.pos('p'); return [!!q, p && Math.round(p.x), p && Math.round(p.y)]; });
+    rec(2, sz, o && !bad.length && s.bn21.sleeve === 1 && s.bn21.flat === 1 && Object.values(s.slv17 || {}).includes(2) && Object.values(s.tag || {}).includes('mint') && dis === 'wash1,sleeve0,flat0' && w[0] && Math.abs(w[1] - 206) < 4 && !errs.length, { o, bad, bn: s.bn21, dis, w, errs }); await ctx.close();
+  });
+  // 3 扭蛋：三次、衣服進衣櫃、穿上、衣櫃那頁看得到；第四次轉不了
+  item(3, async () => {
+    const { ctx, page, errs } = await shop(W, H, 's.closet={got:{},arts:[]};'), o = await open(page, 'x21-caps'), bad = await fit(page, 'x21-caps'); let worn = null; const got = [];
+    for (let i = 0; i < 3; i++) { await page.locator('[data-ev=go]').click(); await sleep(1900); bad.push(...(await fit(page, 'x21-caps')).map(q => i + ' ' + q)); got.push(await page.locator('.e21-g .x b').innerText()); if (!worn && await page.locator('[data-ev=wear21]').count()) { await page.locator('[data-ev=wear21]').click(); await sleep(250); worn = await page.locator('[data-ev=wear21]').innerText(); } }
+    const off = await page.locator('[data-ev=go]').isDisabled(), s = await saved(page), caps = Object.keys(s.closet.got).filter(k => /^cap/.test(k)); await x(page); await page.mouse.click(...await spot(page, 'x20-mirror')); await page.waitForSelector('.ce'); await sleep(500);
+    const c = await page.evaluate(() => [document.querySelectorAll('.ce-got[data-got^=cap]').length, document.querySelectorAll('.ce-got[data-got^=cap]:not([disabled])').length, document.querySelectorAll('.ce-got.on[data-got^=cap]').length]);
+    rec(3, sz, o && !bad.length && off && s.run.cp21.n === 3 && caps.length >= 1 && worn && c[0] === 12 && c[1] === caps.length && c[2] >= 1 && !errs.length, { o, bad, got, worn, off, caps, c, errs }); await ctx.close();
+  });
+  // 4 沙發區：留下來的人坐著（第 10 位時四位都在、彼此不疊、唱盤台上有泡泡）；對決時站在旁邊看、不擋兩個對決的人
+  const P = page => page.evaluate(() => { const s = window.__lab.stage; return ['s0', 's1', 's2', 's3', 'p', 'f'].map(k => { const q = s.pos(k); return q && !q.hidden ? [Math.round(q.x), Math.round(q.y)] : null; }); });
+  const STAY = "var L=['copycat','already','needle','critic'].slice(0,r.idx); r.decor17={sofa:1,lamp:1,neon:1}; r.stay17={r:r.round,L:L.map(function(id,i){return {id:id,pos:r.pos-L.length+i,k:E.STAY_K[id],st:0};})};";
+  item(4, async () => {
+    const { ctx, page, errs } = await shop(W, H, STAY, 10), a = await P(page), S4 = a.slice(0, 4), ok = S4.every(q => q && q[1] >= 370) && S4.every((q, i) => S4.every((z, j) => i === j || Math.abs(q[0] - z[0]) >= 28)), bub = await spot(page, 'x20-bub');
+    if (bub) await page.mouse.click(...bub); await sleep(1200); const go = await page.evaluate(() => window.__lab.screen());
+    rec(4, sz, ok && !!bub && go !== 'night' && !errs.length, { a, bub, go, errs }); await ctx.close();
+  });
+  item(6, async () => {
+    const { ctx, page, errs } = await shop(W, H, STAY, 9), a = await P(page); await page.mouse.click(...await spot(page, 'x20-bub')); await waitScreen(page, 'pre'); await tapReady(page, '[data-a=fight]'); await waitScreen(page, 'duel'); await sleep(4000); if (process.env.V21_SHOT) await page.screenshot({ path: process.env.V21_SHOT + sz + '.png' });
+    const d = await P(page), W3 = d.slice(0, 3); rec(6, sz, a.slice(0, 3).every(q => q && q[1] >= 370) && W3.every(q => q && q[1] < 330 && d.slice(4).every(z => z && Math.hypot(q[0] - z[0], q[1] - z[1]) > 20)) && !errs.length, { a, d, errs }); await ctx.close();
+  });
+  // 7 盆栽搬到沙發旁邊：水滴點得到、澆得到水、點盆出特寫小卡（整張在畫面裡）；五朵全開點它＝分株確認單，兩顆鈕按得到
+  item(7, async () => {
+    const { ctx, page, errs } = await shop(W, H, STAY + "r.ev16={pos:r.pos,L:[],h:[]};", 9), pl = () => page.evaluate(() => { const L = window.__lab.plant, p = L.save(), e = document.querySelector('.pl-pop'), q = e && e.getBoundingClientRect(); return { w: p && p.w, st: p && p.st, pop: !!L.pop(), r: q && [q.left, q.top, q.right, q.bottom].map(Math.round) }; });
+    await page.evaluate(() => window.__lab.plant.set({ st: 2, g: 0, w: 0 })); await sleep(600); const d = await spot(page, 'plant-drop'); if (d) await page.mouse.click(...d); await sleep(1500); const a = await pl(); await page.mouse.click(W - 40, 60); await sleep(5200);
+    const q = await spot(page, 'plant'); if (q) await page.mouse.click(...q); await sleep(600); const c = await pl(), inn = r => r && r[0] >= 0 && r[1] >= 0 && r[2] <= W && r[3] <= H; await page.mouse.click(W - 40, 60); await sleep(400);
+    await page.evaluate(() => window.__lab.plant.set({ st: 5, g: 0, w: 0, buds: ['c', 'c', 'o', 'h', 'c'], col: 'c' })); await sleep(700); const z = await spot(page, 'plant'); if (z) await page.mouse.click(...z); await sleep(700); if (process.env.V21_SHOT) await page.screenshot({ path: process.env.V21_SHOT + sz + '-plant.png' });
+    const y = await page.evaluate(() => ['plYes', 'plNo'].map(k => { const b = document.querySelector('[data-a=' + k + ']'); if (!b) return 0; const r = b.getBoundingClientRect(), e = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return b.contains(e) ? 1 : 0; }).join('')); if (y === '11') await page.locator('[data-a=plYes]').click(); await sleep(3200); const f = await pl();
+    rec(7, sz, !!d && a.w === 3 && !!q && c.pop && inn(c.r) && !!z && y === '11' && f.st < 5 && !errs.length, { d, a, q, c, z, y, f, errs }); await ctx.close();
+  });
+  // 5 改版前的一趟（沒有 v17）：三樣都不能點、店照樣開得起來
+  item(5, async () => {
+    const { ctx, page, errs } = await newPage(b, W, H, { v9: '1', v16: '1', v17: '0', hints: '0' }).then(async ({ ctx, page }) => { const errs = []; page.on('pageerror', e => errs.push(String(e))); await openTitle(page, Q('&v17=0')); await seedRun(page, { v7: '1', v9: '1', ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: 8, money: 9250, seen: SEEN, v17: false }); await openTitle(page, Q('&v17=0')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(1000); return { ctx, page, errs }; });
+    const h = await page.evaluate(() => [!!window.__lab.run.v17, window.__lab.stage.shop.hotspots().filter(q => /^x21/.test(q.id)).length]); rec(5, sz, !h[0] && h[1] === 0 && !errs.length, { h, errs }); await ctx.close();
+  });
+  await Promise.all(jobs);
+}
+await b.close(); console.log(`${R.filter(Boolean).length}/${R.length} ${R.every(Boolean) && R.length ? 'PASS' : 'FAIL'}`); process.exit(R.every(Boolean) && R.length ? 0 : 1);

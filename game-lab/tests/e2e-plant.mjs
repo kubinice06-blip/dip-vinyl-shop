@@ -62,7 +62,10 @@ import { launch, newPage as newPage0, openTitle, Q, SIZES, SEED, record, results
   duelReady, resolveHands, passLoot, prologueToDuel, clearStall, ALLOWED_LS } from './e2e-lib.mjs';
 // 合進對決線（2026-12-14）：對決線的 e2e-lib 開頁預設補 &v9=0（LAB_V9；既有的 e2e 照「沒有 v9」的畫面寫），那會連盆栽、天賦一起關掉。
 //   這一支是照「網址不帶 v9＝照 content」寫的（預覽分支的 e2e-lib 沒有這個預設），所以開頁預設 v9 '1'（＝不補網址）；個別測項自己給 opts.v9 或網址寫 &v9= 的照舊
-const newPage = (browser, w, h, opts) => newPage0(browser, w, h, Object.assign({ v9: '1' }, opts || {}));
+// v162：盆栽搬到店裡下半間（沙發旁邊），只有現在的來客畫面照得到。這一支照舊的來客畫面寫（驗澆水、長大、開花、分株那一套規則），所以把小盆放回舊位置、拿掉後來擺的東西；
+//   新位置真點、澆水、特寫小卡、分株確認單在 e2e-v21.mjs 第 7 項
+const OLD_SHOP = (() => { const L = JSON.parse(fs.readFileSync(new URL('../shops/dip.json', import.meta.url), 'utf8')); L.props = L.props.filter(o => !/^x21/.test(o.type)); const p = L.props.find(o => o.id === 'plant'); p.x = 276; p.y = 258; return JSON.stringify(L); })();
+const newPage = async (browser, w, h, opts) => { const r = await newPage0(browser, w, h, Object.assign({ v9: '1' }, opts || {})); if (!(opts && opts.head)) await r.ctx.route(/shops\/dip\.json/, (q, req) => /head|89\d\d\/head/.test(req.url()) ? q.continue() : q.fulfill({ contentType: 'application/json', body: OLD_SHOP })); return r; };
 
 const PARTS = new Set((process.env.PLANT_PARTS || 'A,B,D,X,O,R,S,T,H,V,W,E').split(',').filter(Boolean));
 const SHOTS = process.env.PLANT_SHOTS || '';

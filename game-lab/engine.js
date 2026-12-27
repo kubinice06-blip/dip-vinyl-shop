@@ -5050,7 +5050,7 @@
     }
     const U16 = upLive(run, pos); if (U16) { d[U16.k] = (d[U16.k] | 0) + U16.n; d.up = U16.k; }   // v16 挑戰開著：他聲望／品味／底氣多 n（來客那排、開打前畫面、開打都從這裡拿）
     { const L = late17(run, pos); if (L) { d.hp += L.hp; d.atk += L.atk; } }                    // v17 走得遠的客人也跟著強一點（C.v17.late）
-    { const X = nxOf(run); if (X && X.pos === pos && (X.up | 0) > 0) { d.hp += X.up; d.tea = X.up; } }   // v17 茶：他也喝了一杯
+    { const X = nxOf(run); if (X && X.pos === pos && (X.up | 0) > 0) { d.hp += X.up; d.tea = X.up; } if (X && X.pos === pos && isPlain(X.sg) && X.sg.k === 'warm') d.hp = Math.max(1, d.hp - (X.sg.n | 0)); }   // v17 茶：他也喝了一杯；v21 暖場曲：他聲望少幾點
     { const T = tipLive(run, pos); if (T && (d.deck || []).some(c => c && c.id === T.id)) d.sig = { id: T.id, n: 1 }; }   // v17 偷講的第一手＝照實放那一張
     return d;
   }
@@ -5304,6 +5304,7 @@
           if (deepHeal > 0) { winHeal += deepHeal; if (S.fac && typeof S.fac === 'object') S.fac.deep = (S.fac.deep | 0) + deepHeal; }
         }
         const SF17 = decor17(run, 'sofa'); if (SF17 > 0) { winHeal += SF17; if (x17) x17.sofa = SF17; }   // v17 沙發：打贏多回
+        const SW21 = sgOf(run, 'slow'); if (SW21 > 0) { winHeal += SW21; if (x17) x17.slow = SW21; }   // v21 慢歌
         run.hp = Math.min(run.maxHp, Math.max(1, duel.p.hp) + winHeal);   // 打贏回 3（不超過上限）
         heal = run.hp - Math.max(1, duel.p.hp);
         ups = gainXp(run, T, T.xp[cls] | 0);
@@ -5416,7 +5417,7 @@
     if (extra) out.packetCash = extra.packet && extra.packet.kind === 'cash' ? extra.packet.n : 0;   // 第 C 波：紅包那筆（已入帳；畫面 cashAfter 起點要扣回、再演第二段）
     if (extra && extra.kind === 'chest' && extra.dareCash) out.dareCash = extra.dareCash;
     if (lowHeal) out.lowHeal = lowHeal;                      // 第 D 波棒二：熟客多回的那幾點（已含在 heal 裡；畫面可以補一句）
-    if (x17 && (x17.neon || x17.off || x17.sofa || x17.back)) out.x17 = x17;   // v17：{n 最後幾塊, neon 霓虹燈多給的, off 海報少收的, sofa 多回的, back:[回到背包的]}（錢、聲望都已經算進去）
+    if (x17 && (x17.neon || x17.off || x17.sofa || x17.back || x17.hit || x17.slow)) out.x17 = x17;   // v17：{n 最後幾塊, neon 霓虹燈多給的, off 海報少收的, sofa 多回的, back:[回到背包的]}（錢、聲望都已經算進去）
     if (wd) out.want = Object.assign({}, wd);                 // v15：講好的那一樣 {k, ok, a?, id?, n?, c?, all?}
     if (wd2) out.want2 = Object.assign({}, wd2);              // v16 挑戰打贏的另一樣
     if (up16) out.up16 = Object.assign({}, (run.pending || {}).up16 || { k: up16.k, n: up16.n });
@@ -6300,7 +6301,8 @@
   function src17(run, src) {
     const X = nxOf(run); if (!X) return src;
     const no = held17(run), bag = src.bag.filter(id => !no.includes(id)), L = isPlain(X.lend) ? X.lend.id : null; if (L && !bag.includes(L)) bag.push(L);
-    return Object.assign({}, src, { bag }, isPlain(X.star) ? { star17: X.star } : {}, L ? { lend17: L } : {});
+    const st = isPlain(X.star) ? Object.assign({}, X.star) : {}; if (isPlain(X.sg) && X.sg.k === 'theme') st[X.sg.a] = (st[X.sg.a] | 0) + (X.sg.n | 0);   // v21 主打歌：跟海報疊
+    return Object.assign({}, src, { bag }, Object.keys(st).length ? { star17: st } : {}, L ? { lend17: L } : {});
   }
   // 海報：最高的那一派加幾星（夾在 7）
   function up17(c, S) { const p = peak(c), x = Object.assign({}, c); for (const a of ATTRS) if ((S[a] | 0) > 0 && star(c, a) === p) x[a] = Math.max(p, Math.min(7, p + (S[a] | 0))); return x; }
@@ -6418,10 +6420,10 @@
   }
   // 打贏這一位的錢（finishFight）：霓虹燈先加，海報再打折 → {n 最後幾塊, neon, off 海報少給的}
   const decor17 = (run, k) => (v17Has(run, 'sup') && isPlain(run.decor17) && run.decor17[k] ? run.v17.sup.decor[k] : 0);
-  function earn17(run, n) { const neon = decor17(run, 'neon'), X = nxOf(run), all = n + neon, to = X && rate01(X.pay) ? Math.round(all * X.pay) : all; return { n: to, neon, off: all - to }; }
+  function earn17(run, n) { const neon = decor17(run, 'neon'), X = nxOf(run), all = n + neon, h21 = sgOf(run, 'hit'), to = X && rate01(X.pay) ? Math.round(all * X.pay) : all; return h21 > 0 ? { n: to + h21, neon, off: all - to, hit: h21 } : { n: to, neon, off: all - to }; }   // v21 熱門曲：另外多給，海報不扣它
   // 帶進這一場對決的（fightSetup → opts.x17）：檯燈、口袋小物、貓（傳說藏家那一場）→ {…}｜null
   function opts17(run) {
-    const o = {}, lamp = decor17(run, 'lamp'); if (lamp > 0) o.lamp = lamp;
+    const o = {}, lamp = decor17(run, 'lamp'), sg = sgOf(run, 'intro'); if (lamp > 0) o.lamp = lamp; if (sg > 0) o.sg = sg;   // sg＝v21 開場曲：第一手多幾星，跟檯燈疊
     if (v17Has(run, 'sup') && PK_K.includes(run.pk17)) { o.pk = { k: run.pk17 }; o.brush = run.v17.sup.pocket.brush; }
     if (classAt(run.pos) === 'boss' && catLv(run) >= 2) o.cat = 1;
     return Object.keys(o).length ? o : null;
@@ -6430,7 +6432,7 @@
   function pre17(run) {
     if (!v17On(run)) return null;
     const X = nxOf(run), T = tipLive(run, run.pos), O = opts17(run) || {}, o = {};
-    if (X) { if ((X.up | 0) > 0) o.up = X.up; if (isPlain(X.star)) { o.star = Object.assign({}, X.star); o.pay = X.pay; } if (isPlain(X.lend)) o.lend = Object.assign({}, X.lend); const H = (X.hold || []).filter(id => run.bag.includes(id)); if (H.length) o.hold = H; }
+    if (X) { if ((X.up | 0) > 0) o.up = X.up; if (isPlain(X.star)) { o.star = Object.assign({}, X.star); o.pay = X.pay; } if (isPlain(X.sg)) o.sg = Object.assign({}, X.sg); if (isPlain(X.lend)) o.lend = Object.assign({}, X.lend); const H = (X.hold || []).filter(id => run.bag.includes(id)); if (H.length) o.hold = H; }
     if (T) o.tip = { id: T.id, who: T.who };
     if (O.pk) o.pk = O.pk.k; if (O.lamp) o.lamp = O.lamp; if (O.cat) o.cat = 1;
     return Object.keys(o).length ? o : null;
@@ -6599,6 +6601,76 @@
     const err = F(run, content, ch, effects, enter); return err ? fail(err) : { ok: true, effects };
   }
 
+  // ============================================================================================================================
+  // v21 店裡重排多的三樣（店主 2026-12-27「試做後給我看預覽」；規格 dev/v21/SPEC.md；數字、字在 content.v21）：七吋單曲轉架、工作檯、扭蛋機
+  //   有 v17 補給的一趟才有（v17Has sup）；不開新快照：存檔裡只多 run.sg21、run.bn21、run.cp21，沒有就當還沒用過。亂數走 v17H 那種雜湊，不碰 run.rng
+  // ============================================================================================================================
+  const SG_K = ['intro', 'warm', 'hit', 'slow', 'theme'];
+  function v21Cfg(content) {
+    const c = content && content.v21; if (!isPlain(c) || c.on !== true || !isPlain(c.single) || !isPlain(c.bench) || !isPlain(c.caps)) return null;
+    const S = c.single, B = c.bench, G = c.caps;
+    return SG_K.every(k => isPlain(S[k]) && nat(S[k].price) && posInt(S[k].n)) && posInt(S.per) && S.per <= SG_K.length && isPlain(B.sleeve) && nat(B.sleeve.price) && posInt(B.sleeve.n) && isPlain(B.flat) && nat(B.flat.price) &&
+      nat(G.price) && posInt(G.max) && rate01(G.wear) && posInt(G.hp) && posInt(G.cash) && posInt(G.cash0) && G.cash0 < G.price && Array.isArray(G.ids) ? c : null;
+  }
+  const v21On = (run, content) => v17Has(run, 'sup') && !!v21Cfg(content);
+  const v21H = (run, s) => hash01(run.seedKey + '#v21#' + s + '#' + run.runNo);
+  // 七吋單曲：一輪三張，買一張＝下一場放；一場只放一張。→ { L:[{i, k, a 封面哪一派（主打歌＝加哪一派）, n 多少, price, st 0｜1 買走了}], on 下一場要放的那張 i｜null }
+  function singlesOf(run, content) {
+    if (!v21On(run, content)) return null;
+    const N = v21Cfg(content).single, R = run.round | 0, G = isPlain(run.sg21) && run.sg21.r === R && Array.isArray(run.sg21.got) ? run.sg21.got : [], X = nxOf(run);
+    const L = SG_K.slice().sort((a, b) => v21H(run, 'sg#' + R + '#' + a) - v21H(run, 'sg#' + R + '#' + b)).slice(0, N.per), A = ATTRS.slice().sort((a, b) => v21H(run, 'sa#' + R + '#' + a) - v21H(run, 'sa#' + R + '#' + b));
+    return { L: L.map((k, i) => ({ i, k, a: A[i % 3], n: N[k].n, price: N[k].price, st: G.includes(i) ? 1 : 0 })), on: X && isPlain(X.sg) ? X.sg.i : null };
+  }
+  // 工作檯：洗唱片（走原本的 wash）、換新內袋（一位客人一次）、壓平（一位客人一次；下一場不能用）→ { sleeve:{ids, price, n, done}, flat:{ids, price, done} }；沒有那個規則＝null
+  function benchOf(run, content) {
+    if (!v21On(run, content)) return null;
+    const N = v21Cfg(content).bench, D = isPlain(run.bn21) && run.bn21.pos === run.pos ? run.bn21 : {}, held = held17(run), room = src17(run, run).bag.length > CFG.handSize;
+    const mid = isPlain(run.sup17) && Array.isArray(run.sup17.L) ? run.sup17.L.filter(x => x && x.k === 'polish' && x.st === 1).map(x => x.id) : [], ok = id => !held.includes(id) && !mid.includes(id);
+    return { sleeve: condOn(run) && run.cond.k.v15 ? { ids: run.bag.filter(id => rec17(run, content, id) && ok(id) && !slvOf(run, id)), price: N.sleeve.price, n: N.sleeve.n, done: !!D.sleeve } : null,
+      flat: v8On(run, 'tag') ? { ids: room ? run.bag.filter(id => own17(run, content, id) && ok(id) && !tagOf(run, id)) : [], price: N.flat.price, done: !!D.flat } : null };
+  }
+  // 扭蛋機：一位客人最多轉幾次 → { price, max, left, can, got 最後一顆 }
+  function capsOf(run, content) {
+    if (!v21On(run, content)) return null;
+    const G = v21Cfg(content).caps, D = isPlain(run.cp21) && run.cp21.pos === run.pos ? run.cp21 : { n: 0 }, left = Math.max(0, G.max - (D.n | 0));
+    return { price: G.price, max: G.max, left, can: left > 0 && run.money >= G.price, got: D.got || null };
+  }
+  // choose {type:'x21', w:'single', i}｜{w:'sleeve'｜'flat', id}｜{w:'caps', have:[衣櫃裡已經有的]}；錯誤碼 off｜notNow｜badPick｜money｜done｜one（這一場已經有一張了）
+  function x21Choose(run, content, ch, effects0) {
+    const fail = error => ({ ok: false, error, effects: [] }), C1 = v21Cfg(content), effects = effects0; if (!v21On(run, content)) return fail('off'); if (!canShop(run)) return fail('notNow');
+    const pay = p => { run.money -= p; run.stats.spent += p; }, ok = o => { effects.push(Object.assign({ x21: ch.w }, o)); x17Stat(run, 'v21_' + ch.w); return { ok: true, effects }; };
+    if (ch.w === 'single') {
+      const S = singlesOf(run, content), e = S.L[ch.i]; if (!e || !Number.isInteger(ch.i)) return fail('badPick'); if (e.st) return fail('done'); if (S.on != null) return fail('one'); if (run.money < e.price) return fail('money');
+      pay(e.price); if (!(isPlain(run.sg21) && run.sg21.r === run.round && Array.isArray(run.sg21.got))) run.sg21 = { r: run.round, got: [] }; run.sg21.got.push(e.i); nxNew(run).sg = { i: e.i, k: e.k, a: e.a, n: e.n };
+      return ok({ k: e.k, a: e.a, n: e.n, spend: e.price });
+    }
+    if (ch.w === 'sleeve' || ch.w === 'flat') {
+      const e = benchOf(run, content)[ch.w]; if (!e) return fail('off'); if (e.done) return fail('done'); if (!e.ids.includes(ch.id)) return fail('badPick'); if (run.money < e.price) return fail('money');
+      if (ch.w === 'flat') { const t = tagSet(run, content, ch.id, 'mint'); if (!t.ok) return fail(t.error); const Y = nxNew(run); Y.hold = (Array.isArray(Y.hold) ? Y.hold : []).concat(ch.id); effects.push({ tagCard: ch.id, k: 'mint' }); }
+      else { if (!isPlain(run.slv17)) run.slv17 = {}; run.slv17[ch.id] = e.n; }
+      pay(e.price); if (!(isPlain(run.bn21) && run.bn21.pos === run.pos)) run.bn21 = { pos: run.pos }; run.bn21[ch.w] = 1; return ok({ id: ch.id, spend: e.price });
+    }
+    if (ch.w === 'caps') {
+      const e = capsOf(run, content), G = C1.caps; if (e.left < 1) return fail('done'); if (!e.can) return fail('money');
+      const n = G.max - e.left, h = s => v21H(run, 'cp#' + run.pos + '#' + n + '#' + s), have = Array.isArray(ch.have) ? ch.have : [], W = G.ids.filter(id => !have.includes(id)); let got;
+      pay(e.price);
+      if (W.length && h('w') < G.wear) got = { wear: W[Math.floor(h('id') * W.length) % W.length] };
+      else {
+        const K = ['cash']; if (!run.pk17) K.push('pk'); if (run.hp < run.maxHp) K.push('hp'); const k = K[Math.floor(h('k') * K.length) % K.length];
+        if (k === 'pk') { run.pk17 = PK_K[Math.floor(h('pk') * PK_K.length) % PK_K.length]; got = { pk: run.pk17 }; } else if (k === 'hp') { const was = run.hp; run.hp = Math.min(run.maxHp, run.hp + G.hp); got = { hp: run.hp - was }; } else { const c = W.length ? G.cash : G.cash0; run.money += c; run.stats.earned = (run.stats.earned | 0) + c; got = { cash: c }; }   /* 衣服都轉齊了＝錢比轉一次少，不能拿來賺錢 */
+      }
+      run.cp21 = { pos: run.pos, n: n + 1, got }; return ok({ got, spend: e.price });
+    }
+    return fail('badAct');
+  }
+  // 讀檔整理：形狀不對就拿掉（當還沒用過）；沒有 v17 補給的一趟＝整套拿掉
+  function fix21(run) {
+    const on = v17Has(run, 'sup'), bad = (k, ok) => { if (k in run && !(on && isPlain(run[k]) && ok(run[k]))) delete run[k]; };
+    bad('sg21', V => Number.isInteger(V.r) && Array.isArray(V.got) && V.got.every(nat)); bad('bn21', V => Number.isInteger(V.pos)); bad('cp21', V => Number.isInteger(V.pos) && nat(V.n) && (V.got == null || isPlain(V.got)));
+    const X = run.nx17; if (isPlain(X) && 'sg' in X && !(isPlain(X.sg) && SG_K.includes(X.sg.k) && ATTRS.includes(X.sg.a) && nat(X.sg.i) && posInt(X.sg.n))) delete X.sg;
+  }
+  const sgOf = (run, k) => { const X = nxOf(run); return X && isPlain(X.sg) && X.sg.k === k ? X.sg.n | 0 : 0; };
+
   // ---- 對決裡的（fightSetup 的 opts.x17 → duel.p.t17＝{ lamp? 第一手多幾星, brush 刷子多幾星, pk? {k 口袋裡那樣, used? 第幾手用的}, cat? 1＝還能幫你擋一次, catN? 第幾手擋的, on? {n 第幾手, add 多幾星, any? 1＝改哪一派都行} }）----
   //   只在主線（序章、切磋沒有）。沒有這一份＝下面每一支都不動。on 只管那一手：加的星直接寫在台上那幾張的拷貝上（c.t17＝原本三個星數），換手、放回背包最底下之前拿掉
   function t17Off(c) { if (!c || !isPlain(c.t17)) return c; const x = Object.assign({}, c); for (const a of ATTRS) if (Number.isInteger(c.t17[a])) x[a] = c.t17[a]; delete x.t17; delete x.m18; delete x.l18; return x; }
@@ -6610,7 +6682,7 @@
     return x;
   }
   function t17Sync(st) {
-    const P = st.p, T = P.t17; if (!T && !P.t18) return; if (T && st.n === 1 && T.lamp > 0 && !T.on) T.on = { n: 1, add: T.lamp };
+    const P = st.p, T = P.t17; if (!T && !P.t18) return; if (T && st.n === 1 && (T.lamp | 0) + (T.sg | 0) > 0 && !T.on) T.on = { n: 1, add: (T.lamp | 0) + (T.sg | 0) };
     const on = T && isPlain(T.on) && T.on.n === st.n ? T.on : null; P.hand = P.hand.map(c => (!c ? c : t17Up(st, c, on)));
   }
   // ---- v18 標籤與配件的星數（duel.p.t18＝{ eq? 哪一派, eqN, stand, puck, late, lateFrom, arm }；startDuel 照身上的配件算好）----
@@ -9557,7 +9629,7 @@
     if (deckMove(run, content)) run.fresh = ids(run.lineupFresh);
     if ('v15' in run || 'want15' in run || 'crate15' in run || (isPlain(run.pending) && 'want15' in run.pending) || (isPlain(run.cond) && 'tk' in run.cond)) fixWant(run, content);   // v15 打贏他你要哪一樣（要在 deckMove、fixCond 之後）
     fix16(run, content, o ? o.v16 : null);                         // v16 挑戰、店裡的小事、牆上的名盤（要在 fixWant 之後）；o.v16 有給＝舊的一趟換成現在的
-    fix17(run, content, o ? o.v17 : null, o ? o.cat : 0); fix18(run, content, o ? o.v18 : null);          // v17 補給、留下來的人、櫃子、貓（要在 fix16 之後）；o.v17 有給＝舊的一趟換成現在的、o.cat＝存檔記著的貓
+    fix17(run, content, o ? o.v17 : null, o ? o.cat : 0); fix18(run, content, o ? o.v18 : null); fix21(run);          // v17 補給、留下來的人、櫃子、貓（要在 fix16 之後）；o.v17 有給＝舊的一趟換成現在的、o.cat＝存檔記著的貓
     const DK = deckOn(run), on = !DK && (o && o.on != null ? !!o.on : !!luCfg(content).on);   // 整包輪流的一趟沒有上場制＝那幾個鍵拿掉
     if ((on || won) && !(Number.isInteger(run.lineupFrom) && run.lineupFrom > 0)) run.lineupFrom = luCfg(content).from | 0;
     // 修正棒 11-22：攤位 pending 不再帶 lineup 鍵。施工期間的存檔停在「上場那一步」（有 lineup 鍵、q 走完、選過組、沒站在開）＝當成收攤
@@ -10120,6 +10192,7 @@
         run.up16.on = ch.on ? 1 : 0; return { ok: true, effects: [{ up: run.up16.k, on: run.up16.on }] };
       }
       case 'ev': return evChoose(run, content, ch, enter, effects);   // v16 店裡的「！」（見 EV_K 那一段）
+      case 'x21': return x21Choose(run, content, ch, effects);            // v21 七吋單曲、工作檯、扭蛋機
       case 'x17': return x17Choose(run, content, ch, enter, effects);   // v17 補給、留下來的人、三張換一張、櫃子、貓
       case 'retry': {
         if (!p || p.type !== 'retry') return fail('noRetry');
@@ -11811,6 +11884,7 @@
     deckOn, deckLive, deckBack, freshOf, docFresh, slotOn,   // v9 整包輪流（duel.deck）
     v15On, v15Cfg, v15Live,   // v15（content C.v15；run.v15）
     carries, v16On, v16Has, v16Cfg, v16Roll, fix16, upOf, upLive, preOf, EV_K, evOf, evPut, evMood, evAsk, evPass, evPolicy, apOn, apCan, apList, wallOn, wallOf, wallCard, wallGot, wallIs, wallSample, wallPool, TAG_FULL,   // v16（content C.v16；run.v16）
+    v21Cfg, v21On, singlesOf, benchOf, capsOf, SG_K,   // v21（dev/v21/SPEC.md）
     v17On, v17Has, v17Cfg, v17Roll, fix17, supOf, supPut, SUP_K, PK_K, DECOR_K, STAY_K, stayOf, triOf, triLook, lockOf, catOf, catLv, nxOf, held17, src17, slvOf, decor17, pocketOf, pocketUse, pocketPolicy, rewindPolicy, x17Policy, t17Off, djNow, baseId, dupSync, raw17,   // v17（content C.v17；run.v17）
     wantOf: wantNow, wantGot, wantRoll, wantCheck, wantHis, wantLoot, wantChest, fixWant,   // v15 打贏他，你要哪一樣（run.want15；wantOf(run, content)、wantGot(duel, run) 給畫面，其他給測試）
     condOn, condCfg, condLive, condNumOk, condK, condOf, condOffer, condWashQuote, condWashList, condFree, condWasher, condCanWash, condFreshN, condFx, condFxOff, condFxIds, condWear, condBare, condDress, bagKeep, condWorse, condFind, condLost, condJust, condOut, condSeen, tagZh, condRound, condPolicy, fixCond,   // 片況（run.cond）

@@ -48,7 +48,7 @@ await section('buildHotList：主熱點、子熱點、跟著人走、遮擋物�
   eq(['indierock', 'indiepop', 'blues'].map(k => hots.filter(h => /^rack:/.test(h.id) && h.parent === 'bin:' + k).length), [4, 4, 7], '後牆三櫃的封面（4＋4＋7）父熱點＝bin:indierock／bin:indiepop／bin:blues');
   eq([byId(hots, 'now').parent, byId(hots, 'cat').parent], ['counter', 'counter'], '櫃檯 now／cat 的父熱點＝counter');
   const occ = hots.filter(h => h.occluder).map(h => h.prop.type).sort();
-  eq(occ, ['plant', 'plant', 'shelving', 'stool'], '遮擋物＝沒有主熱點的站立道具（植物、凳子、高櫃；窗下矮櫃改成藍調櫃了；唱盤台第 A 波起是「對戰台」熱點）');
+  eq(occ, ['plant', 'plant', 'shelving', 'stool', 'x21bench', 'x21sofa', 'x21table'], '遮擋物＝沒有主熱點的站立道具（植物、凳子、高櫃；窗下矮櫃改成藍調櫃了；唱盤台第 A 波起是「對戰台」熱點；v162 沙發、矮桌、工作檯——工作檯的熱點要一趟有 v17 才有）');
   { const dk = byId(hots, 'deck'); ok(!!dk && dk.action === 'duel' && dk.label === '唱盤台' && !dk.occluder, '唱盤台熱點（action duel；第 A 波 1：客人在這裡等你，點了走過去開打）', dk && [dk.action, dk.label]); }
   ok(hots.filter(h => h.occluder).every(h => h.enabled === false && h.depth === h.prop.y), '遮擋物不能點、深度＝o.y');
   eq(byId(hots, 'poster-event').depth, -1, '沒有 follow 的 layout 熱點（公告）＝牆層 −1');
@@ -352,7 +352,7 @@ try {
     const shop = mountL(dip);
     shop.put('o', 'counter', 'owner');
     const pts = shop.hotPoints(), v = shop.view();
-    const want = shop.hotspots().map(h => h.id);
+    const want = shop.hotspots().filter(h => h.rect[1] < v.y + v.h).map(h => h.id);   // v161 起店面往下加大：這個鏡頭（0–322）看不到的（穿衣鏡、衣架）沒有點
     eq(pts.map(p => p.id).sort(), want.slice().sort(), '每個啟用熱點都有一點（' + want.length + ' 個）');
     for (const p of pts) {
       const ax = Math.floor(p.x / v.scale), ay = Math.floor(p.y / v.scale) + v.y;   // fromEvent 的換算（host 與畫布同寬、左緣 0）

@@ -58,6 +58,7 @@
 //   --dbase <json>  現況對照（同 n、同旗標、--wc off 跑出來的 --json 檔）：D1（新帳號）／D3（--returning）照它判；沒給就只列參考
 //   深度＝run.pos（備份盤不上，沒有 run.far）
 //   --v16 off｜up,ev,wall,ap  v16（dev/v16/SPEC.md；＝網址 ?v16=0）：新的一趟不要這一套｜只要這幾塊。沒給＝照 content C.v16
+//   --x21 on   v21（dev/v21/SPEC.md）模擬玩家每位客人前：錢夠（留 $1,000）就買一張單曲（主打歌＞開場曲＞暖場曲＞慢歌＞熱門曲）；沒給＝不碰（對照）
 //   --v18 off  v18（dev/v18/SPEC.md；＝網址 ?v18=0）：不要新標籤、新配件、店長私藏
 //   --v17 off｜sup,spin,dj,stay,tri,lock,cat  v17（dev/v17/SPEC.md；＝網址 ?v17=0）：同上。--x17no <哪幾樣>＝開著但模擬玩家不碰（sup、stay、tri、lock、cat，或某一種補給 tea…）；--cat <0–100>＝開局時貓跟你多熟（跨趟記著的那個數）
 //   --up never|always|smart  挑戰開不開（沒給＝smart：聲望夠厚才開）；--wall never 不買牆上的名盤；--ap never 不去鑑定攤；--ev never 不碰店裡的小事
@@ -1561,6 +1562,10 @@ function runOnce(pol, flow, i, A, X) {
       if (SRC) { const B = srcBuy(), n = srcTag('shop'); if (B) { if (ch.type === 'buy') { B.shop += n; B.shopSpent += m0 - run.money; } else if (ch.type === 'sell') B.sold++; } }
       for (const e of r.effects) if (e.reclaim) EP.reclaim[e.reclaim]++;
       if (ch.type === 'buy') { if (LS) { LS.buy++; if (ch.key === 'feature') LS.buyF++; } if (WS && wantSet.has(ch.cardId)) WS.bought++; if (TX && EN.favHit(run, C, ch.cardId)) TX.shopFav++; }
+    }
+    if (arg('x21', null) === 'on' && flow === 'smart' && EN.canShop(run) && EN.v21On(run, C)) {   // v21：買一張單曲
+      const S = EN.singlesOf(run, C), O = ['theme', 'intro', 'warm', 'slow', 'hit'], e = S && S.on == null ? S.L.map((x, i) => ({ x, i })).filter(q => !q.x.st && run.money >= q.x.price + 1000).sort((a, b) => O.indexOf(a.x.k) - O.indexOf(b.x.k))[0] : null;
+      if (e) ok(EN.choose(run, C, { type: 'x21', w: 'single', i: e.i }), 'x21', e);
     }
     if (BOARD_SWAP && flow === 'smart' && EN.canShop(run) && EN.swapInfo(run, C).ok) {   // v9 天賦「換一批」：買完還能換就換、再買一次（等於每輪多看一排配件）
       ok(EN.choose(run, C, { type: 'relicSwap' }), 'relicSwap', {});

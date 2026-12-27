@@ -251,7 +251,7 @@
   // v17：錢、聲望都已經算進上面的數字，這裡只講多了、少了什麼（一行）；押著的、借給樂評的拿回來了＝另一行
   function x17Notes(t) {
     var U = ((C().v18 || {}).ui) || {}, c18 = t.tag18 > 0 && U.cash ? fill(U.cash, { n: mt(t.tag18) }) : '', U20 = ((C().v20 || {}).ui) || {}, l20 = t.look20 > 0 && U20.cash ? fill(U20.cash, { n: mt(t.look20) }) : '', x = t.x17, V = (((C().v17 || {}).ui) || {}).settle; if (l20) c18 = [l20, c18].filter(Boolean).join('・'); if (!x || !V) return c18 ? [{ t: c18 }] : [];
-    var a = [c18, x.neon > 0 ? fill(V.neon, { n: mt(x.neon) }) : '', x.off > 0 ? fill(V.off, { n: mt(x.off) }) : '', x.sofa > 0 ? fill(V.sofa, { n: x.sofa }) : ''].filter(Boolean).join('・'), b = (x.back || []).filter(card).map(function (id) { return '《' + alb(id) + '》'; }).join('、');
+    var a = [c18, x.neon > 0 ? fill(V.neon, { n: mt(x.neon) }) : '', x.off > 0 ? fill(V.off, { n: mt(x.off) }) : '', x.sofa > 0 ? fill(V.sofa, { n: x.sofa }) : '', x.hit > 0 ? fill((((C().v21 || {}).ui) || {}).settle.hit, { n: mt(x.hit) }) : '', x.slow > 0 ? fill((((C().v21 || {}).ui) || {}).settle.slow, { n: x.slow }) : ''].filter(Boolean).join('・'), b = (x.back || []).filter(card).map(function (id) { return '《' + alb(id) + '》'; }).join('、');
     return [a && { t: a }, b && { t: fill(V.back, { album: b }), bk: 1 }].filter(Boolean);
   }
   function notesOf(t) { return [t.aceUp, t.rack, t.deep].filter(Boolean); }

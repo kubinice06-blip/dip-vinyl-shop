@@ -4633,28 +4633,28 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | （畫面字） | （本店） | 本規格新寫 | `shops/dip.json.district` |
-| （畫面字） | 門口 | 本規格新寫 | `shops/dip.json.props[3].hot.label` |
-| （畫面字） | 店長推薦精選 | 本規格新寫 | `shops/dip.json.props[4].bin.label` |
-| （畫面字） | 店長推薦 | 本規格新寫 | `shops/dip.json.props[5].bin.label` |
-| （畫面字） | 獨立搖滾 | 本規格新寫 | `shops/dip.json.props[12].bin.label` |
-| （畫面字） | 獨立流行 | 本規格新寫 | `shops/dip.json.props[13].bin.label` |
-| （畫面字） | 藍調 | 本規格新寫 | `shops/dip.json.props[14].bin.label` |
-| （畫面字） | 收音機 | 本規格新寫 | `shops/dip.json.props[17].hot.label` |
-| （畫面字） | 搖滾 | 本規格新寫 | `shops/dip.json.props[18].bin.label` |
-| （畫面字） | 電子 | 本規格新寫 | `shops/dip.json.props[19].bin.label` |
-| （畫面字） | 靈魂放克 | 本規格新寫 | `shops/dip.json.props[20].bin.label` |
-| （畫面字） | 嘻哈 R&B | 本規格新寫 | `shops/dip.json.props[21].bin.label` |
-| （畫面字） | 城市流行 | 本規格新寫 | `shops/dip.json.props[22].bin.label` |
-| （畫面字） | 古典 | 本規格新寫 | `shops/dip.json.props[23].bin.label` |
-| （畫面字） | 世界 | 本規格新寫 | `shops/dip.json.props[24].bin.label` |
-| （畫面字） | 民謠 | 本規格新寫 | `shops/dip.json.props[25].bin.label` |
-| （畫面字） | 爵士 | 本規格新寫 | `shops/dip.json.props[26].bin.label` |
-| （畫面字） | 台灣 | 本規格新寫 | `shops/dip.json.props[27].bin.label` |
-| （畫面字） | 試聽機 | 本規格新寫 | `shops/dip.json.props[28].hot.label` |
-| （畫面字） | 新進 | 本規格新寫 | `shops/dip.json.props[30].bin.label` |
-| （畫面字） | 特價區 | 本規格新寫 | `shops/dip.json.props[32].bin.label` |
-| （畫面字） | 櫃檯 | 本規格新寫 | `shops/dip.json.props[33].hot.label` |
-| （畫面字） | 唱盤台 | 本規格新寫 | `shops/dip.json.props[35].hot.label` |
+| （畫面字） | 門口 | 本規格新寫 | `shops/dip.json.props[5].hot.label` |
+| （畫面字） | 店長推薦精選 | 本規格新寫 | `shops/dip.json.props[6].bin.label` |
+| （畫面字） | 店長推薦 | 本規格新寫 | `shops/dip.json.props[7].bin.label` |
+| （畫面字） | 獨立搖滾 | 本規格新寫 | `shops/dip.json.props[14].bin.label` |
+| （畫面字） | 獨立流行 | 本規格新寫 | `shops/dip.json.props[15].bin.label` |
+| （畫面字） | 藍調 | 本規格新寫 | `shops/dip.json.props[16].bin.label` |
+| （畫面字） | 收音機 | 本規格新寫 | `shops/dip.json.props[19].hot.label` |
+| （畫面字） | 搖滾 | 本規格新寫 | `shops/dip.json.props[20].bin.label` |
+| （畫面字） | 電子 | 本規格新寫 | `shops/dip.json.props[21].bin.label` |
+| （畫面字） | 靈魂放克 | 本規格新寫 | `shops/dip.json.props[22].bin.label` |
+| （畫面字） | 嘻哈 R&B | 本規格新寫 | `shops/dip.json.props[23].bin.label` |
+| （畫面字） | 城市流行 | 本規格新寫 | `shops/dip.json.props[24].bin.label` |
+| （畫面字） | 古典 | 本規格新寫 | `shops/dip.json.props[25].bin.label` |
+| （畫面字） | 世界 | 本規格新寫 | `shops/dip.json.props[26].bin.label` |
+| （畫面字） | 民謠 | 本規格新寫 | `shops/dip.json.props[27].bin.label` |
+| （畫面字） | 爵士 | 本規格新寫 | `shops/dip.json.props[28].bin.label` |
+| （畫面字） | 台灣 | 本規格新寫 | `shops/dip.json.props[29].bin.label` |
+| （畫面字） | 試聽機 | 本規格新寫 | `shops/dip.json.props[30].hot.label` |
+| （畫面字） | 新進 | 本規格新寫 | `shops/dip.json.props[32].bin.label` |
+| （畫面字） | 特價區 | 本規格新寫 | `shops/dip.json.props[34].bin.label` |
+| （畫面字） | 櫃檯 | 本規格新寫 | `shops/dip.json.props[35].hot.label` |
+| （畫面字） | 唱盤台 | 本規格新寫 | `shops/dip.json.props[38].hot.label` |
 | （畫面字） | 公告 | 本規格新寫 | `shops/dip.json.hotspots[0].label` |
 | （畫面字） | 老闆 | 本規格新寫 | `shops/dip.json.hotspots[1].label` |
 

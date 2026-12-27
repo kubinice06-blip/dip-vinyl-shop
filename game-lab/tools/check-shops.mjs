@@ -90,7 +90,7 @@ export function routeHitsFeet(DS, pts, feet) {
   for (let i = 1; i < pts.length; i++) for (const [id, f] of feet) if (hits(pts[i - 1], pts[i], f)) return { seg: [pts[i - 1], pts[i]], id, foot: f };
   return null;
 }
-const ACTION_RE = /^(door|listen|radio|counter|duel|cat|talk:owner|poster:event|now|locked|home|shelf:own|deck:play|tune|plant|wall-record:.+|wall-painted:.+|crate:[a-z0-9]+|shop:[a-z0-9-]+|x20:mirror)$/;
+const ACTION_RE = /^(door|listen|radio|counter|duel|cat|talk:owner|poster:event|now|locked|home|shelf:own|deck:play|tune|plant|wall-record:.+|wall-painted:.+|crate:[a-z0-9]+|shop:[a-z0-9-]+|x20:mirror|x21:(?:bench|rack|caps))$/;
 // 小人看得到的列數 × 每格場景像素（斜俯視：人整格 16×spriteScale＝48 格；腳底在第 14 列）
 export function charH(L) { return L && L.projection ? 16 * (L.spriteScale || 3) : CHAR_H * ((L && L.fine && L.spriteScale) || 1); }
 // 本店箱子的卡池：v2 content.pools.crate[key]（陣列）；v3 content.bins[key].ids
@@ -110,6 +110,7 @@ export function loadLib() {
   vm.createContext(sb);
   vm.runInContext(fs.readFileSync(path.join(LAB, 'shop-props.js'), 'utf8'), sb, { filename: 'shop-props.js' });
   if (fs.existsSync(path.join(LAB, 'shop-props17.js'))) vm.runInContext(fs.readFileSync(path.join(LAB, 'shop-props17.js'), 'utf8'), sb, { filename: 'shop-props17.js' });   // v17 櫃子、木箱、沙發、檯燈、霓虹燈
+  if (fs.existsSync(path.join(LAB, 'shop-props21.js'))) vm.runInContext(fs.readFileSync(path.join(LAB, 'shop-props21.js'), 'utf8'), sb, { filename: 'shop-props21.js' });
   const PropsO = win.DipPropsO || null;
   const sw = { location: { search: '', href: 'http://localhost/game-lab/' } };
   const sb2 = { window: sw, document: {}, location: sw.location, URLSearchParams, console, Promise, JSON, Object, Array, String, RegExp, setTimeout, clearTimeout };
@@ -394,7 +395,8 @@ export function checkOblique(L, file, lib, cards, content) {
   }
   for (const k of ['deckE', 'deckP', 'clash', 'rug']) if (D[k]) bad('duel.' + k + ' 是 v3 兩台唱盤的資料，v4 刪掉');
   if (spots.ref && !inside(spots.ref[0], spots.ref[1])) bad('spots.ref 在畫布外');
-  if (props.some(o => /rug/i.test(o.type))) bad('店主：不要地毯');
+  // 店主 2026-12-27「對戰台那邊 地上可以放地毯」：只准唱盤台下面與沙發區那兩塊（畫在地板層，不擋路），其他照舊不要
+  if (props.some(o => /rug/i.test(o.type) && !(o.type === 'x21rug' && o.layer === 'bg' && /^rug-(?:deck|lounge)$/.test(o.id || '')))) bad('店主：地毯只准唱盤台下面、沙發區那兩塊');
   // 腳下範圍的設定（layout.footprints，FIXLIST 1）：groups＝{名字: [道具 id…]}（合成一塊，欄間的縫 ≤2 格）；behind＝老闆站在它後面的口袋（櫃檯、唱盤台）
   const FP = L.footprints || {}, byId = new Map(props.filter(o => o.id).map(o => [o.id, o])), inGroup = new Map();
   const standingProp = (o) => { const sp = OP[o.type], ly = o.layer || (sp && sp.layer); return sp && !o.hidden && !['wall', 'bg', 'fx'].includes(ly); };
