@@ -147,7 +147,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 </main>
 <main class="edit" id="editr" hidden>
   <h2>改內文</h2>
-  <p>最上面是剛改好的 20 份，下面附原本的給你比。七組一共 1,344 份，新的第七組跟第六組在上面。混著抽的時候，也是從這裡面挑。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
+  <p>最上面是剛改好的 21 份，下面附原本的給你比。七組一共 1,344 份，新的第七組跟第六組在上面。混著抽的時候，也是從這裡面挑。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
   <div id="ls"></div>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
@@ -242,7 +242,7 @@ const opt = (g, i, c) => SET[g][i].o[c];
 function build() {
   $('lq').innerHTML = [...ORD.flatMap(g => SET[g]), ...D.q.filter(q => !D.sets.flat().includes(q.id))].map(qi).join('');
   const fk = Object.keys(D.fresh), was = f => `<p class="was"><b>原本</b>${D.fresh[f].map(esc).join('<br>')}</p>`;      // 剛改好的放最上面，原本的寫在下面給他比
-  $('ls').innerHTML = `<h2 class="more">先改的 ${fk.length} 份</h2><details id="fresh" open><summary><span>原本講感情的，換成別的事</span><em></em></summary><div>${fk.map(f => { const [k, i] = f.split('-'); return ni(k, D.read[k].find(x => x.i === +i)).replace(/<\/section>$/, was(f) + '</section>'); }).join('')}</div></details>` + ORD.map(g => SET[g][0].o.map((o, a) => `<h2 class="more">第${NUM[g]}組　${esc(o)}</h2>` + KEYS.filter(k => gi(k) === g && +k.at(-3) === a).map(k => `<details><summary><span>${esc(opt(g, 1, k.at(-2)))}<br>${esc(opt(g, 2, k.at(-1)))}</span><em></em></summary><div>${D.read[k].filter(x => !D.fresh[`${k}-${x.i}`]).map(x => ni(k, x)).join('')}</div></details>`).join('')).join('')).join('');
+  $('ls').innerHTML = `<h2 class="more">先改的 ${fk.length} 份</h2><details id="fresh" open><summary><span>講感情的換成別的事，結尾不再硬編劇情</span><em></em></summary><div>${fk.map(f => { const [k, i] = f.split('-'); return ni(k, D.read[k].find(x => x.i === +i)).replace(/<\/section>$/, was(f) + '</section>'); }).join('')}</div></details>` + ORD.map(g => SET[g][0].o.map((o, a) => `<h2 class="more">第${NUM[g]}組　${esc(o)}</h2>` + KEYS.filter(k => gi(k) === g && +k.at(-3) === a).map(k => `<details><summary><span>${esc(opt(g, 1, k.at(-2)))}<br>${esc(opt(g, 2, k.at(-1)))}</span><em></em></summary><div>${D.read[k].filter(x => !D.fresh[`${k}-${x.i}`]).map(x => ni(k, x)).join('')}</div></details>`).join('')).join('')).join('');
 }
 const undone = {};
 function mark(id, fill) {      // 只動這一塊的樣子；正在打字的那格不碰
