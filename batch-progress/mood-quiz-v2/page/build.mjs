@@ -3,7 +3,7 @@
 import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url'; import { sets, NO } from '../sets.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(here, '../../..'), OUT = path.resolve(process.argv[2] || 'mood-quiz-v2-site'); fs.mkdirSync(path.join(OUT, 'c'), { recursive: true }); fs.mkdirSync(path.join(OUT, 'raw'), { recursive: true });
 for (const k in sets.read) for (const c of sets.read[k]) c.r = (k.length > 3 ? k[0] + '-' : '') + c.i;      // 封面檔名：第二組前面加組號
-const all = Object.values(sets.read).flat(), D = { ...sets, read: Object.fromEntries(Object.entries(sets.read).map(([k, L]) => [k, L.map(({ cover, r, ...x }) => x)])) };
+const all = Object.values(sets.read).flat(), D = { ...sets, fresh: JSON.parse(fs.readFileSync(new URL('../retry20.json', import.meta.url), 'utf8')), read: Object.fromEntries(Object.entries(sets.read).map(([k, L]) => [k, L.map(({ cover, r, ...x }) => x)])) };
 const stars = fs.readFileSync(path.join(ROOT, 'dip-pixel.css'), 'utf8').match(/--stars: (url\("data:image\/svg\+xml,[\s\S]*?"\));/)[1];
 let h = fs.readFileSync(path.join(here, 'template.html'), 'utf8'); const put = (a, b) => { if (h.split(a).length !== 2) throw new Error('佔位 ' + a + ' ' + (h.split(a).length - 1)); h = h.replace(a, () => b); };
 put('--hot:#ffd166;', '--hot:#ffd166;--stars:' + stars + ';'); D.no = NO; put('/*MIX*/', fs.readFileSync(path.join(here, '../mix.mjs'), 'utf8').replace(/^export /gm, '')); put('/*DATA*/null', JSON.stringify(D).replace(/</g, '\\u003c'));
