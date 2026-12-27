@@ -7556,7 +7556,7 @@
   function nightFits(box) {
     var st = UI.stage; if (!st || typeof st.camCssH !== 'function') return true;
     var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight, nat = naturalH(box), sh = 0;
-    try { sh = st.camCssH('night', { screen: 'map', panelMin: Math.max(170, Math.ceil(nat + 6)) }); } catch (e) { console.error(e); return true; }
+    try { sh = st.camCssH(box.mini20 ? 'night' : 'night0', { screen: 'map', panelMin: Math.max(170, Math.ceil(nat + 6)) }); } catch (e) { console.error(e); return true; }
     return !(sh > 0) || 32 + sh + nat <= vh + 0.5;
   }
   function askFit(box) {
@@ -8373,7 +8373,7 @@
     evNight(r);         // v16 店裡的「！」：有哪幾顆、來賣唱片的人站好
     // 鏡頭 night（layout 有才用；沒有 stage 退回 full）：放不下整間店時從牆頂往下裁、留下面（第 A 波 1：客人在對戰台等你，唱盤區要看得到；
     //   原本 anchor top 留門口牆 FEATURE／PICKS 的名牌）。minH 290：375×548 門口牆的封面、門照樣點得到，名牌被裁掉
-    cam('night', 'map', 600, pre16 ? Math.ceil(naturalH(box) + 4) : Math.max(170, Math.ceil(naturalH(box) + 6)));
+    cam(pre16 ? 'night' : 'night0', 'map', 600, pre16 ? Math.ceil(naturalH(box) + 4) : Math.max(170, Math.ceil(naturalH(box) + 6)));
     box.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-a],[data-i]'); if (!b || UI.going) return;
       if (b.hasAttribute('data-i')) { sfx('tick'); guestSheet(+b.getAttribute('data-i')); return; }
