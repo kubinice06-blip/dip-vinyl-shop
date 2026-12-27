@@ -96,3 +96,17 @@
   - 只抄到其中一邊：Don Byron、Ronnie Boykins、Mighty Ryeders、Brigitte Fontaine，別的樂評說的剛好相反。
 - **搜尋摘要不可靠**：這次自己也差點中招，摘要把兩家唱片行的話安到別人頭上，打開原頁才發現。之後聽感一律以原頁為準。
 - The Three Sounds《Black Orchid》：「Harris 開口唱」只來自內頁一句「Gene vocalizes beautifully」，樂手名單沒有人唱，MusicBrainz 標成純演奏，拿掉。
+
+## 2026-12-27 100 張試做
+
+- 寫錯 5 張：
+  - Opeth《Morningrise》「大部分時間都很沉重」，AllMusic 說可能是他們最不重的一張。
+  - Manic Street Preachers《The Holy Bible》「厚厚一大片吉他聲」，樂評說編曲比前一張簡單。
+  - The KLF《Chill Out》「聲音幾乎都是剪來的」，其實有自己的合成器和請人彈的鋼棒吉他。
+  - Zodiac《Disco Alliance》「鼓機」，專輯列的是真人鼓手。
+  - Grachan Moncur III《Evolution》「長號不負責帶動節奏」，找不到出處，像是從他另一張專輯的說明搞混來的。
+- 拿掉開頭那句之後，一律用原稿裡已有的事補新的第一句，不另外編。
+- 只有一位樂評說的感覺，即使看起來很像真的（Ella 的嗓子像絲綢），照樣拿掉。
+- 解釋曲風用的「陰暗」（dark ambient、drone）是在講這種音樂叫什麼，留著。
+- 89 張沒有逐張開樂評原頁；「不用動」的意思是裡面沒有感覺類的句子，故事與年份沒有重查。維基引的樂評沒有再開原文。
+- 年份待店主看（沒動）：Eliane Elias《Solos and Duets》卡 1995、維基 1994；Amadou & Mariam《Sou Ni Tilé》卡 1998、維基 1999。
