@@ -1,0 +1,136 @@
+# 聽感改稿時順手記下的疑點（2026-12-27）
+
+卡片欄位（年份、標籤）一律沒動，等店主看。內文疑點裡能確定的 16 張已在 `followup.txt` 修掉。
+
+## 年份對不上（62 張）
+
+- Dollar Brand《African Piano》：年份：卡 1970、現行稿寫隔年發行，維基說錄音後四年才發行黑膠
+- Fila Brazillia《Maim That Tune》：年份：卡 1995，維基同一條目裡 1995、1996 都出現過
+- Gas《Zauberberg》：年份：卡 1998，維基說黑膠 1997 年 12 月、CD 1998 年 2 月
+- World Saxophone Quartet《W.S.Q.》：年份：卡 1981，維基 1980
+- Brigitte Fontaine & Areski Belkacem《L'Incendie》：年份：卡 1974，維基 1973
+- Selena《Ven Conmigo》：年份：卡 1991，現行稿和維基都是 1990
+- Daniel Ponce《Arawe》：年份：卡 1987，維基藝人條目寫 Arawe 是 1983（前一張寫 1982）；研究稿也是 1987
+- Psí vojáci《Nalej čistého vína, pokrytče》：年份：卡 1991，維基 1990
+- John Fahey《The Dance of Death & Other Plantation Favorites》：年份：卡 1964，維基 1965
+- Hercules & Love Affair《Hercules & Love Affair》：年份：卡 2007，現行稿寫 2008
+- Papa Wemba《Le Voyageur》：年份：維基說 1991 年先由 EarthBeat 發行，1992 年才由 Real World／Virgin 發行
+- Günter Sommer《Hörmusik》：年份：卡寫 1980（1979 年錄、隔年發行），維基寫 FMP 1979 年發行
+- Pharoah Sanders《Elevation》：年份：卡寫 1973 年錄、隔年發行，維基寫 1973 年發行
+- Mildred Bailey《The Rockin' Chair Lady》：年份：卡 2019，維基列的同名專輯是 1994 年 GRP 出版
+- Angel Olsen《Half Way Home》：年份：《Strange Cacti》卡寫 2010，維基寫 2011
+- Alice Coltrane《Lord of Lords》：年份：卡 1972 是錄音年，維基寫 1973 年才發行
+- Evan Parker《The Snake Decides》：年份：卡 1986（錄音年），維基說 1988 年發行
+- The Smashing Pumpkins《MACHINA/the machines of God》：年份：卡 1999，維基與內文都是 2000
+- Ornette Coleman《The Empty Foxhole》：年份：卡 1967，維基 1966
+- The Weathermen《Ten Deadly Kisses》：年份：卡 1987，維基作品列表寫 1986
+- James Moody《James Moody With Strings》：年份：卡 1951，維基作品列表寫 Blue Note 1952
+- Trinity Roots《True》：年份：卡 2002，維基 2001
+- Champion Jack Dupree《Natural & Soulful Blues》：年份：卡 1961，維基藝人條目寫 1959
+- Luke Abbott《Holkham Drones》：年份：卡 2010，維基同一條目裡 2010 和 2011 都有寫
+- Freddie McGregor《Bobby Bobylon》：年份：卡 1980，維基 1979
+- Jimmy Smith《At Club "Baby Grand" Wilmington, Delaware, Volume 1》：年份：卡寫 1956 年錄、隔年出版，維基說 1956 年當年就出版
+- Ruhi Su《Seferberlik Türküleri Ve Kuvayi Milliye Destanı》：年份：卡 1971，維基 1972；如果是 1972，第一句的「五十九歲」也要跟著改
+- The Young Tradition《Galleries》：年份：卡 1968，維基藝人條目的唱片列表看起來是 1969
+- Patricio Manns《Entre mar y cordillera》：年份：卡 1966，維基內文寫 1966，唱片列表寫 1965
+- Orchestra Baobab《Mouhamadou Bamba》：年份：卡 1980，維基 1981
+- Jacques Brel《Ces gens-là》：年份：卡 1965，維基寫 1966 年發行（大多 1965 年錄音）
+- John Scofield《Blue Matter》：年份：現行稿寫 1986 年錄音、隔年發行，卡和維基都是 1986
+- Cassandra Wilson《New Moon Daughter》：年份：卡 1996，維基 1995
+- R.D. Burman《Amar Prem》：年份：卡 1971，維基和研究稿 1972
+- William Basinski《The Garden of Brokenness》：年份：卡 2005，維基 2006
+- Astral Projection《Trust in Trance》：年份與名稱：卡是 1996 年的《Trust in Trance》，維基列表 1996 年那張叫《Trust in Trance 3》
+- Cecil Taylor《Jazz Advance》：年份：卡 1957，維基藝人條目寫 1956 發行，研究稿寫 1956 錄音、1957 發行
+- Jean-Luc Ponty Experience《Open Strings》：年份：卡 1972，維基作品列表寫 1971
+- Nortt《Ligfærd》：年份：卡 2005，維基 2006
+- Simon Finn《Pass the Distance》：年份：卡片標 1970、內文寫 1971，維基 1970
+- Doves《Kingdom of Rust》：日期：卡寫主打歌比專輯早一個月推出，維基說早一週（2009 年 3 月）
+- León Gieco《De Ushuaia a La Quiaca》：年份：卡寫第二、三集隔年出，維基三集都列 1985
+- Archie Shepp《The Magic of Ju-Ju》：年份：卡 1967（錄音年），維基發行是 1968 年 5 月
+- Tinariwen《Kel Tinariwen》：卡帶年份：卡寫隔年（1992）在馬利流通，維基說 1991 年當年就發行
+- Acetone《York Blvd.》：年份：卡 2000，維基寫 2001 年 1 月 16 日發行；Richie Lee 是 2001 年 7 月過世，照維基就不是「隔年」
+- Nurse With Wound《Homotopy to Marie》：年份：卡 1981，現行稿與維基都是 1982
+- Lonnie Liston Smith《Renaissance》：年份：卡 1976，維基 1977
+- John Zorn & Sato Michihiro《Ganryu Island》：年份：卡 1985，維基 1984
+- J.B. Lenoir《Alabama Blues》：年份：卡 1966，維基作品列表寫 1965。
+- The Meters《Look-Ka Py Py》：年份：卡 1970，現行稿寫 1969。
+- Étienne de Crécy《Super Discount》：年份：卡片標 1997，現行稿和維基都是 1996 年 10 月
+- Vladislav Delay《Rakka》：年份：現行稿寫五年沒發片，維基說上一張個人專輯是 2014 年的《Visa》，算起來將近六年
+- Horace Silver And The Jazz Messengers《Horace Silver And The Jazz Messengers》：年份：卡 1955，維基說這張 12 吋是 1956 年 10 月發行，內容合併 1955 年的兩張 10 吋
+- Thomas Köner《Unerforschtes Gebiet》：年份：卡 2002，維基 2001（黑膠限量版）、2003（CD）
+- Nils Petter Molvær《Khmer》：年份：卡 1997，維基說錄音 1996–1997、ECM 1998 發行
+- Larry Young《Unity》：年份：卡 1965 是錄音年，維基說 1966 年 8 月發行
+- Emil Gilels《Beethoven: Piano Concertos (Szell)》：年份：卡 1968，維基的 Gilels 條目也寫 1968，MusicWeb 另一篇說是 1968 到 1970 年錄的
+- Tori Amos《Little Earthquakes》：年份：卡 1991，維基說 1992 年 1 月在英國發行，現行稿寫 1992
+- Joe Pass《Virtuoso》：年份：卡 1974，維基 1973
+- Jeff Mills《Waveform Transmission Vol. 1》：年份：卡 1993，維基和現行稿 1992
+- Sarah Vaughan《Sarah Vaughan with Clifford Brown》：年份：卡 1990，維基 1955（1991 年用現在的名字重出）
+- Underworld《Dubnobasswithmyheadman》：年份：卡 1993，維基和現行稿 1994
+
+## 其他（65 條）
+
+- The Rolling Stones《Between the Buttons》：〈Ruby Tuesday〉和現行稿說的開場曲〈Let's Spend the Night Together〉只收在美國版，英國版沒有
+- Betty Wright《This Time for Real》：「到了第六張才開始唱自己寫的歌」沒有資料可以對，她更早的歌可能就有參與寫作，請再查
+- Anita O'Day《Anita Sings the Most》：維基樂手名單多列一位鼓手 Milt Holland，現行稿寫後面只有四個人
+- BeBe & CeCe Winans《Different Lifestyles》：現行稿寫伴奏由 Keith Thomas 負責，維基上他只製作十二首裡的七首，另外還有 Rhett Lawrence 和 BeBe Winans
+- Shellac《Dude Incredible》：第幾張：卡寫第五張，維基寫第六張
+- Sufjan Stevens《Michigan》：樂器：卡寫法國號，維基名單（只附到一半）寫的是英國管 English horn，沒看到法國號
+- Two Door Cinema Club《Tourist History》：維基寫最早是 2010 年 2 月 17 日在日本發行，英國是 3 月 1 日
+- Dronny Darko《Outer Tehom》：第一句「召喚被時間遺忘的古神」應該是專輯自己的設定，附的資料對不到，先留著
+- Alex Somers《Siblings 2》：最後一句稱 Jónsi 是「朋友和伴侶」，這時候兩人是不是還在一起，附的資料沒有寫，請再查
+- J. Cole《4 Your Eyez Only》：維基另引 J. Cole 自己說，這個角色是把兩個一起長大的朋友合成一個人；現行稿第一句寫「一位 22 歲就過世的好友」，請再查
+- Terje Rypdal《Odyssey》：樂器：現行稿寫「模仿弦樂的合成器」，維基寫 mellotron，已照維基改，有唱片內頁可再核一次
+- Kool & the Gang《Light of Worlds》：維基自己前後不一：開頭說第五張錄音室專輯，背景段又說是第七張原創專輯
+- Warren Zevon《Transverse City》：維基列的吉他來賓有四位，多一位 Tom Petty 樂團的 Mike Campbell，現行稿說三位
+- Nina Hagen Band《Nina Hagen Band》：歌詞：卡寫全是 Nina Hagen 自己寫的，維基說〈Pank〉是她和 The Slits 主唱 Ari Up 一起寫的
+- John Maus《We Must Become the Pitiless Censors of Ourselves》：經歷：卡寫發行時正在夏威夷大學念博士，維基寫他 2009 年就搬離夏威夷，到明尼蘇達的小屋寫這張
+- Sasha《Airdrawndagger》：張數：維基說這是第二張專輯，1994 年還有《The Qat Collection》，現行稿沒寫第幾張
+- DJ Koze《Knock Knock》：發行順序：卡寫第二張錄音室專輯，維基寫第三張
+- Saafi Brothers《Midnight's Children》：發行順序：卡寫第二張，維基在 1997 年列了兩張（《Internal Code Error》《Mystic Cigarettes》）
+- blink-182《Blink-182》：樂器：卡寫〈I Miss You〉用低音提琴，維基樂手名單第 3 首寫的是木貝斯（acoustic bass guitar）
+- Henry Cow《Western Culture》：錄音時間：維基說〈½ the Sky〉是 1978 年 1 月錄的，其他才是夏天錄
+- Julius Katchen《Brahms: Complete Piano Works》：補的那句是一般常識，附的資料裡沒有，請主線看一眼
+- Supersilent《6》：研究稿裡引了 Uncut、Pitchfork、NPR 等好幾家，但都是唱片公司網頁轉引；如果主線認為可以各算一個，「慢、暗」可以放回來
+- Dark Sanctuary《De lumière et d'obscurité》：發行順序：卡寫第一張專輯，維基說是第二張，第一張是 1999 年的《Royaume Mélancolique》
+- Наутилус Помпилиус《Князь тишины》：「寂靜的王子」是照俄文曲名直譯，附的資料裡沒有，請順手確認
+- Patrice Rushen《Pizzazz》：維基寫這張是她在 Elektra 的第二張，現行稿「這張就是換公司後做的」容易讓人以為是第一張
+- Shedir《Falling Time》：這張沒有維基也沒有研究稿，「像搭一班往上開的車」沒辦法確認是不是她自己的設定，全拿掉會不到 150 字才留著
+- The Mars Volta《Frances the Mute》：日記的故事維基用「據說」，後面還有一句「不過在 2023 年⋯」被截斷，可能有人出來推翻，請再查
+- The Irresistible Force《Global Chillage》：現行稿說最後一首〈Manifesto〉才有清楚的節奏，維基引的報紙卻說〈Sunstroke〉和〈Waveform〉跟其他首不一樣，請再查
+- Big Thief《Capacity》：維基寫的是樂團替人看家的農舍，現行稿寫紐約州北部雪地裡的錄音室，兩邊可能是同一個地方，請再查
+- Alcest《Écailles de Lune》：歌詞內容：卡寫的是現在的他怎麼跟記憶相處，維基引 Neige 說是一個男人決定離開一個世界、去另一個世界
+- The Modern Jazz Quartet《Music from Odds Against Tomorrow》：維基簡介說這張是四重奏加二十二人樂團一起錄的，研究稿和維基的樂手名單都只有四個人，沒有改
+- International Observer《Heard》：順序：現行稿寫第二張，維基寫第三張
+- Lamb of God《Ashes of the Wake》：發行順序：卡寫第四張，維基寫第三張（可能差在有沒有算改名前那張）
+- Alan Stivell《À l'Olympia》：歌的語言：卡寫用布列塔尼語唱，維基沒寫唱哪種語言，只說曲目走遍凱爾特各地，可能不全是布列塔尼語
+- Yusef Lateef《The Blue Yusef Lateef》：維基的樂手名單寫女子合唱只出現在第 1、5 首，現行稿沒有交代
+- Keith Sweat《Make It Last Forever》：〈I Want Her〉三週冠軍：維基寫的三週冠軍是專輯在 R&B 專輯榜，單曲只寫拿過冠軍，請再查
+- Benga《Diary of an Afro Warrior》：卡寫第一張錄音室專輯，維基寫第二張
+- Night Lovell《Concept Vague》：卡寫專輯，維基列在 mixtape
+- Big Mama Thornton《Big Mama Thornton with the Muddy Waters Blues Band》：標籤：卡有 hiphop，內容是藍調
+- Jawbox《For Your Own Special Sweetheart》：廠牌：卡寫「原本的小公司 DeSoto」，維基寫他們原本在 Dischord
+- TOKiMONSTA《Midnight Menu》：發行順序：卡寫「後來」才簽 Brainfeeder，維基寫這張就是 Brainfeeder 發行的
+- Bee Gees《Spirits Having Flown》：六首連續冠軍：卡寫「一年半左右」，維基寫 one-year period（一年內）
+- Om《Advaitic Songs》：印度手鼓：維基只列第 5 首，原稿說開場曲〈Addis〉也有，這裡照維基
+- Lycia《Wake》：類型：卡寫 EP，維基寫第一張錄音室專輯
+- Miguel《All I Want Is You》：時間：卡寫 2007 年就錄好、拖了將近三年，維基寫 2007 年簽約後才錄、擱了兩年
+- Scott Walker + Sunn O)))《Soused》：最後一張：維基說 Walker 之後還出過電影配樂，卡寫「生前用自己名字出的最後一張專輯」，可改成「配樂不算」
+- Camera Obscura《Underachievers Please Try Harder》：維基樂手名單只有小號，沒有弦樂手；現行稿說第一張是 Stuart Murdoch 製作、弦樂也是他寫的，附的資料查不到，請再查
+- Ian William Craig《Centres》：「之前的唱片以鋼琴為主」附的資料沒有，請再查
+- JPEGMAFIA《I LAY DOWN MY LIFE FOR YOU》：歌詞主題：現行稿寫孤立、藥癮、感情破裂，維基寫資本主義、徵兵、反毒戰爭、愛國和政治，請再查
+- Fila Brazillia《A Touch of Cloth》：曲風：卡說比較硬的放克和吉他到這張都少了，維基引 Exclaim! 說這張有 hard funk 和吉他的成分
+- Bill Evans《Bill Evans at the Montreux Jazz Festival》：原稿寫成貝斯手 Gómez 也只跟他搭檔很短的時間，維基沒提；改成「三個人湊在一起的時間很短」，請主線留意。
+- Elegi《Bånsull》：「Bånsull 是挪威語的搖籃曲」是字面翻譯，附的資料沒有寫，請再看一眼
+- Art Blakey《Holiday for Skins, Volume 1》：人數：卡 14，維基上下兩集合起來的名單 15
+- Anna von Hausswolff《Ceremony》：曲風：現行稿寫「算是搖滾」，維基寫主要是 gothic pop
+- Derrick Harriott《The Undertaker》：掛名：維基說這張是 Harriott 的樂團 The Crystalites 的專輯
+- Shawn Mendes《Handwritten》：18 歲以前上榜的人數：卡寫只有五位做到冠軍，維基寫他是第十位，兩邊算法可能不同
+- Blut Aus Nord《The Work Which Transforms God》：鼓：維基名單寫 W.D. Feld 打鼓和打擊樂，Teeth of the Divine 寫一直用鼓機，現行稿的「鼓機」沒動
+- Guruh Gipsy《Guruh Gipsy》：再版：2006 年 Shadoks 也出過黑膠，但樂團說沒有授權，後來停印
+- Serge Chaloff《Blue Serge》：病情：維基裡 AllMusic 說錄音時已經得病，傳記說還沒，這裡採用傳記
+- The Mars Volta《De-Loused in the Comatorium》：製作人：卡只寫 Rick Rubin，維基寫他和吉他手 Omar Rodríguez-López 一起製作
+- Ennio Morricone《The Mission (Original Sound Track From the Film)》：維基兩個條目說法不同：〈The Mission〉配樂條目說主題是〈Falls〉，〈Gabriel's Oboe〉條目說它自己是主題
+- Ennio Morricone《The Mission (Original Sound Track From the Film)》：〈Ave Maria Guaraní〉寫「由原住民合唱團唱」，維基的錄音名單只列英國的 Barnet Schools Choir；可能是講電影裡的畫面，沒查到，沒有改
+- ROSALÍA《El Mal Querer》：獎項：維基列年度專輯、當代流行演唱專輯、錄音工程、包裝設計四個獎；查不到第五個跟這張有關的獎
+- Trouble《Psalm 9》：標籤有 hiphop，這是 doom metal，應該是掛錯
+- Jacqueline du Pré《Haydn: Cello Concertos》：曲目：「另外還有兩首協奏曲」是後來 CD 的內容，其中海頓 D 大調那首是 Barbirolli 指揮倫敦交響樂團，不是 Barenboim
