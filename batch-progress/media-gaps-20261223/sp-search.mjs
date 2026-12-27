@@ -8,6 +8,7 @@ import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { normalize, titleMatch, nameVariants, langOf } from '../spotify-fill-20261106/match.mjs';
+import { plausible } from './sp-upc-plausible.mjs';
 import { spAlbum } from './sp-page.mjs';
 import { kvBulk } from './kv-bulk.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
@@ -38,11 +39,15 @@ const inReview = new Set([...(fs.existsSync(D + 'sp-risky.json') ? JSON.parse(fs
 const deadKnown = new Set(skippedNow.filter(x => String(x.why || '').startsWith('dead-id')).map(x => x.key));
 let unresolvedN = 0;
 for (const x of skippedNow) if (resolved.has(x.key) && !appliedKeys.has(x.key) && !manualKeys.has(x.key) && !inReview.has(x.key)) { resolved.delete(x.key); unresolvedN++; }
-const done = new Set(readJsonl('sp-search.jsonl').filter(r => !r.err).map(r => r.kvKey));
 const idf = new Map(readJsonl('identify.jsonl').map(r => [r.kvKey, r]));
-const todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !resolved.has(r.kvKey) && !done.has(r.kvKey)).map(card => {
+// 12-27：待審卡（cls review）的 Deezer 候選若歌手、盤名都合理，只用 UPC 查一次（upcRev）；條碼沒中不算「搜過」，以後仍可文字搜
+const srows = readJsonl('sp-search.jsonl').filter(r => !r.err), upcTried = new Set(srows.filter(r => r.upcRev).map(r => r.kvKey));
+const revDz = card => { const r = idf.get(card.kvKey); if (r?.cls !== 'review' || upcTried.has(card.kvKey)) return null; const d = r.best?.dz || r.dz; return plausible(card, d, aliases) ? d : null; };
+const done = new Set(srows.filter(r => !r.upcRev || r.found || (r.near || []).length).map(r => r.kvKey));
+const todo = inv.filter(r => r.spotify !== 'url' && !rejected.has(r.kvKey) && !resolved.has(r.kvKey) && (!done.has(r.kvKey) || revDz(r))).map(card => {
   const r = idf.get(card.kvKey);
   const dz = r?.cls === 'auto' ? (r.best?.dz || r.dz) : null;
+  const rv = revDz(card); if (rv) return { card, upc: rv.upc, upcRev: true, titles: [card.album], artists: [card.artist, aliases[card.artist]].filter(Boolean) };
   return { card, upc: dz?.upc || '', titles: [card.album, dz?.title, r?.cls === 'auto' ? r.best?.collectionName : ''].filter(Boolean), artists: [card.artist, dz?.artist, r?.cls === 'auto' ? r.best?.artistName : '', aliases[card.artist]].filter(Boolean) };
 });
 // 12-23 09:32：花額度前先整批讀 KV（讀不花 Spotify 額度）——正式站已補上連結的跳過；
@@ -61,9 +66,9 @@ const PRIO = new Set(fs.existsSync(D + 'sp-search-priority.json') ? JSON.parse(f
 const CLS = fs.existsSync(D + 'gap-class.json') ? JSON.parse(fs.readFileSync(D + 'gap-class.json', 'utf8')) : {};
 const rankOf = t => ({ truncated: 0, noArtist: 1, fullList: 2, rejected: 3, notTW: 4, dead: 5 })[CLS[t.card.kvKey]] ?? 2;
 const strict = t => idf.get(t.card.kvKey)?.cls === 'auto';
-todo.sort((a, b) => PRIO.has(b.card.kvKey) - PRIO.has(a.card.kvKey) || strict(b) - strict(a) || rankOf(a) - rankOf(b) || (b.kvState === 'nourl') - (a.kvState === 'nourl') || deadKnown.has(b.card.kvKey) - deadKnown.has(a.card.kvKey) || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
+todo.sort((a, b) => PRIO.has(b.card.kvKey) - PRIO.has(a.card.kvKey) || strict(b) - strict(a) || (!!b.upcRev) - (!!a.upcRev) || rankOf(a) - rankOf(b) || (b.kvState === 'nourl') - (a.kvState === 'nourl') || deadKnown.has(b.card.kvKey) - deadKnown.has(a.card.kvKey) || (!!b.upc) - (!!a.upc) || cjk(b.card.artist + b.card.album) - cjk(a.card.artist + a.card.album) || known(a.card.artist) - known(b.card.artist));
 console.log(`free-source finds not applied → back to search ${unresolvedN}`);
-console.log(`todo ${todo.length} (KV 有記錄沒連結 ${todo.filter(t => t.kvState === 'nourl').length}, 已下架 ID ${todo.filter(t => deadKnown.has(t.card.kvKey)).length}, with upc ${todo.filter(t => t.upc).length}), budget ${BUDGET}`);
+console.log(`todo ${todo.length} (KV 有記錄沒連結 ${todo.filter(t => t.kvState === 'nourl').length}, 已下架 ID ${todo.filter(t => deadKnown.has(t.card.kvKey)).length}, with upc ${todo.filter(t => t.upc).length}, 待審條碼 ${todo.filter(t => t.upcRev).length}), budget ${BUDGET}`);
 
 let token = '', tokenAt = 0, calls = 0;
 function getToken() {
@@ -100,10 +105,11 @@ for (const t of todo) {
   // Spotify 的 upc 欄位是 13 碼 EAN：Deezer 給 12 碼 UPC-A 時要補前導 0（2026-12-23 實測：Daft Punk Discovery 724384960650 查無、0724384960650 命中）
   if (t.upc) qs.push('upc:' + (t.upc.length === 12 ? '0' + t.upc : t.upc));
   const ttl = t.card.album.replace(/"/g, '');
-  for (const a of [...new Set(t.artists)].slice(0, 2)) qs.push(`album:"${ttl}" artist:"${a.replace(/"/g, '')}"`);
+  if (!t.upcRev) for (const a of [...new Set(t.artists)].slice(0, 2)) qs.push(`album:"${ttl}" artist:"${a.replace(/"/g, '')}"`);
   // 中日韓卡：Spotify 常用羅馬拼音藝人名（伍佰 & China Blue → Wu Bai），只用盤名再查一次，藝人改用前綴關係＋年份把關
-  if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(t.card.album)) qs.push(`album:"${ttl}"`);
+  if (!t.upcRev && /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(t.card.album)) qs.push(`album:"${ttl}"`);
   const row = { kvKey: t.card.kvKey, artist: t.card.artist, album: t.card.album, year: t.card.year, spotify: t.card.spotify, found: false, via: '', q: '', near: [] };
+  if (t.upcRev) row.upcRev = true;
   let stop = '';
   for (const q of qs) {
     const j = await search(q, langOf(t.card.artist + ' ' + t.card.album));
