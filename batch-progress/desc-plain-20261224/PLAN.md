@@ -57,7 +57,7 @@
 
 店主看過 100 張後說「改吧」：先把 121 張上線，再用同一套做法改完剩下的。
 
-- **結果**：改 1,754 張（寫錯 125、改成有根據的寫法 231、拿掉沒把握的 1,398），不用動 454 張；平均 222 → 215 字。連同前面的 121 張，一共改 1,875 張，全部上線，KV 與前台逐張對過。
+- **結果**：改 1,754 張（寫錯 125、改成有根據的寫法 231、拿掉沒把握的 1,398），不用動 454 張；平均 222 → 215 字。連同前面的 121 張，加上收尾小修多動的 2 張，一共改 1,877 張，全部上線，KV 與前台逐張對過。
 - **流程**：`tools/sound-wiki.mjs`＋`sound-wiki2.mjs` 抓英文維基 → `sound-pack.mjs` 切份（非 5 分 55 張一份共 36 份、5 分 25 張一份共 10 份）→ 代理照 `prompt-sound.md` 改 → `sound-apply.mjs check` 自查 → 主線用 `sound-review.sh` 逐張審換上的字 → `sound-apply.mjs rows` → `pub.mjs put／verify／manifest`。
 - 花費：每份約 13–25 萬 token；5 分的多上網一步，每份 WebSearch 最多 12 次。
 - 稿：`rows/sound3–10.json`（`sound9a` 是主線收尾小修 16 張，內容見 `sound/followup.txt`）；逐張理由與來源 `sound/log3–10.json`；代理原稿 `s2/out/`；還原用 `kv-before-sound*.json`。
