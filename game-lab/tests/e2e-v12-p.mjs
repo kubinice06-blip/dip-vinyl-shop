@@ -233,6 +233,7 @@ S.D = async (W, H, ok) => {
 S.E = async (W, H, ok) => {
   const { ctx, page, errs } = await open(W, H, '1', '&intro=1'); await push(page); for (let i = 0; i < 160 && !(await page.$('.lb-intro.edit .ce .ce-opt')); i++) { if (i % 5 === 0) await tap(page, '.lb-intro'); await sleep(80); } await sleep(800);
   const snd = async (sel, n = 0) => { const k = await page.evaluate(() => window.__spy.sfx.length); await tap(page, sel, n); await sleep(140); return page.evaluate(k => window.__spy.sfx.slice(k).map(x => x[1]).join(), k); };
+  await tap(page, '.ce .ce-tab', 2); await sleep(300);   // v160 第一頁是整身的「造型」，先切到頭髮
   const s = { opt: await snd('.ce .ce-opt', 3), tab: await snd('.ce .ce-tab', 1), col: await snd('.ce .ce-c', 2), rand: await snd('.ce .ce-rand'), done: await snd('.ce .ce-done') };
   ok('捏人：換一個、換顏色、隨機、完成都有聲音，而且不一樣', s.opt === 'select' && s.tab === 'tick' && s.col === 'select' && s.rand === 'flip' && s.done.split(',')[0] === 'ding', s);
   await walk(page, z => z.menu); const g = await dimTap(page, '.lb-dqopt', 0), m = await page.evaluate(() => document.querySelectorAll('.lb-dqopt').length); await lit(page, '.lb-dqopt'); ok('選單：剛講完話先淡，馬上點不算', g.hit && m >= 2, { g, m }); await tap(page, '.lb-dqopt', 0);
