@@ -40,7 +40,7 @@ const COMBOS = [];
 for (let a = 0; a < POOL.length; a++) for (let b = a + 1; b < POOL.length; b++) for (let c = b + 1; c < POOL.length; c++) COMBOS.push([POOL[a], POOL[b], POOL[c]]);
 const IDS = ['m1', 'm2', 'm3', 'm4', 'm5', 'k0', 'k1', 'k2', 'k3', 'c0', 'c1', 'c2', 'c3', 'h0', 'h1', 'h2', 'h3', 'h4', 'b0', 'b1', 'b2', 'b3', 'b4', 'a1', 'a2', 'a3'];   // v5 教學（店主 11-12）：第 2–5 手前面加說明（讀提示）、第 3–5 手結算再講一次、第 4 手指相剋圖
 const LEARN_AT = { m4: 'L1', k3: 'L2', c3: 'L3', h3: 'L4', b3: 'L5', a3: 'L6' };
-const LEARNED = { L1: '同色比星數', L2: '冷門剋經典：大家都聽過的不稀奇', L3: '經典剋硬蕊：比不過百大專輯', L4: '硬蕊剋冷門：稀有不等於有料', L5: '差 2 星以上：剋不動', L6: '名盤 7 星，一場用一次' };   // §2.5.5；L2–L5 店主 11-12 改
+const LEARNED = { L1: '同色比星數', L2: '冷門剋經典：大家都聽過的不稀奇', L3: '經典剋硬蕊：經得起時間', L4: '硬蕊剋冷門：稀有不等於有料', L5: '差 2 星以上：剋不動', L6: '名盤 7 星，一場用一次' };   // §2.5.5；L2–L5 店主 11-12 改
 const TRI = { k1: ['oc'], k2: ['oc'], c1: ['ch'], c2: ['ch'], h1: ['ho'], h2: ['ho'], h4: ['oc', 'ch', 'ho'], b1: ['oc'], b2: ['oc'] };
 
 // 教學那場：跟 ui.js 一樣用 startFight(run, C, {tutorial:true})；包包＝老闆四張＋特價箱挑的三張（照挑的順序）

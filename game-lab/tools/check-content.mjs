@@ -1271,7 +1271,7 @@ export function tutorialProblems(C) {
   const steps = T.steps || [];
   if (!ok(steps.length > 0, 'tutorial.steps：沒有步驟')) return bad;
   ok(new Set(steps.map(s => s.id)).size === steps.length, 'tutorial.steps：id 重複');
-  const LEARN = { L1: '同色比星數', L2: '冷門剋經典：大家都聽過的不稀奇', L3: '經典剋硬蕊：比不過百大專輯', L4: '硬蕊剋冷門：稀有不等於有料', L5: '差 2 星以上：剋不動', L6: '名盤 7 星，一場用一次' };   // L6：FIXLIST 2；L2–L5 店主 11-12（v5 教學）
+  const LEARN = { L1: '同色比星數', L2: '冷門剋經典：大家都聽過的不稀奇', L3: '經典剋硬蕊：經得起時間', L4: '硬蕊剋冷門：稀有不等於有料', L5: '差 2 星以上：剋不動', L6: '名盤 7 星，一場用一次' };   // L6：FIXLIST 2；L2–L5 店主 11-12（v5 教學）
   ok(JSON.stringify(T.learned) === JSON.stringify(LEARN), 'tutorial.learned 要＝§2.5.5 的 L1–L6');
   ok(T.ui && ['who', 'learnedPrefix', 'wrong', 'skipTut', 'replay', 'learnedTitle'].every(k => typeof T.ui[k] === 'string' && T.ui[k]), 'tutorial.ui 的鍵');
   let hand = 1, thrown = false;
