@@ -77,7 +77,7 @@ for (const ace of Object.keys(ACES)) (S.A1 = S.A1 || []).push(['A1 ' + ace, asyn
   ok('按下去：寫的那件事真的發生、還是同一手', did && c.n === a.n && !/可以/.test(c.tile), { now: o.now, hp: [a.hp, c.hp], ehp: [a.ehp, c.ehp], tape: c.tape, flags: c.flags, tile: c.tile });
   const act = await page.evaluate(() => { const v = window.DipLabDuel.api().view(), i = v.hand.findIndex(Boolean); return { i, attr: Object.keys(v.hand[i].attrs || {}).sort((x, y) => v.hand[i].attrs[y] - v.hand[i].attrs[x])[0] || null }; });
   await tapAt(page, `.dl .hand .tile[data-i="${act.i}"] .cvw`); await sleep(450); await tapAt(page, '.dl .v9o .v9go'); await sleep(2700); const r = await rd(page);
-  ok('照樣出一張、結果框寫銘盤做了什麼、不捲', !!r.box && r.box.w <= 1 && r.box.chips.some(x => /^王牌：/.test(x[0]) && x[1] && x[2] <= W) && r.sc[0] <= 0 && r.sc[1] <= 0 && !errs.length, { box: r.box, sc: r.sc, errs }); await ctx.close();
+  ok('照樣出一張、結果框寫銘盤做了什麼、不捲', !!r.box && r.box.w <= 1 && r.box.chips.some(x => /^銘盤：/.test(x[0]) && x[1] && x[2] <= W) && r.sc[0] <= 0 && r.sc[1] <= 0 && !errs.length, { box: r.box, sc: r.sc, errs }); await ctx.close();
 }]);
 S.A2 = [['A2', async (W, H, ok) => {
   const { ctx, page, pl, errs } = await mk(W, H, 'exo', { seed: { pos: 8, maxHp: 30, hp: 30 }, want: "return st.p.enc && st.p.enc.lit != null && st.p.enc.state === 'idle' && st.e.hand.length === 3 && !E.apexWhy(st)" });
@@ -113,7 +113,7 @@ for (const ace of ['okc', 'zod', 'tak']) (S.A6 = S.A6 || []).push(['A6 ' + ace, 
     want: `if (!st.plan || !st.plan.bluff || E.apexWhy(st) || ${NOENC}) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); const ev = E.resolveTurn(q, { i: a.i, attr: a.attr }), c = ev.find(e => e.t === 'clash'); return !q.over && c && ev.some(e => e.t === 'encore') && (c.notes || []).some(n => n && n.apex); }) || false` });
   if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
   await openAce(page); await fire(page); await throwIt(page, pl.act); await sleep(2700); const a = await rd(page), ch = (a.box && a.box.chips) || [], see = ch.filter(x => x[1] && x[2] <= W);
-  ok('播銘盤那一手又看穿他：做了什麼＋翻到 B 面都看得到、不出框', see.some(x => /^王牌：/.test(x[0])) && see.some(x => /B 面/.test(x[0])) && a.box.w <= 1 && !(a.box.lim && a.box.lim.over > 0), a.box); await ctx.close();
+  ok('播銘盤那一手又看穿他：做了什麼＋翻到 B 面都看得到、不出框', see.some(x => /^銘盤：/.test(x[0])) && see.some(x => /B 面/.test(x[0])) && a.box.w <= 1 && !(a.box.lim && a.box.lim.over > 0), a.box); await ctx.close();
 }]);
 for (const ace of ['fil', 'zod']) (S.A7 = S.A7 || []).push(['A7 ' + ace, async (W, H, ok) => {
   const { ctx, page, pl } = await mk(W, H, ace, { seed: { pos: 18, maxHp: 30, hp: 30, seedKey: '20270001' }, seeds: 60, tries: 4, want: 'const v = E.view(st); return v.raise == null && !E.apexWhy(st)' });

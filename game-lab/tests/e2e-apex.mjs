@@ -539,7 +539,7 @@ async function runSize(browser, w, h) {
           const t = document.getElementById('tut'), b = t && t.querySelector('.tut-bub'), on = !!(t && /\bon\b/.test(t.className) && b && !b.hidden), toast = !!document.querySelector('.lb-toast');
           if (document.querySelector('.lb-sheet.apxpick')) panel = true;
           const ms = Math.round(performance.now() - t0);
-          if (on || ms > 12000) { clearInterval(iv); const it = (window.__sayT || []).filter(x => /王牌不上場比星/.test(x[1])).pop();
+          if (on || ms > 12000) { clearInterval(iv); const it = (window.__sayT || []).filter(x => /銘盤不上場比星/.test(x[1])).pop();
             done({ at: on ? ms : null, afterSay: on && it ? Math.round(performance.now() - it[0]) : null, toastNow: toast, panel, tx: on ? (b.querySelector('.tx') || {}).textContent || '' : '', said: (window.__said || []).map(x => x.t), toasts: window.__toasts.slice() }); }
         }, 25);
       })) : null;

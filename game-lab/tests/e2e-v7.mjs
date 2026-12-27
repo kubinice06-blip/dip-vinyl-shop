@@ -478,11 +478,15 @@ async function runSize(browser, w, h) {
       //   所以拍之前等字型都抓完（沒有任何一塊還在抓）、再多等一格重畫。等不到（8 秒）就照拍，差多少照實寫
       const fontsDone = async () => { const ok = await page.waitForFunction(() => document.fonts.status === 'loaded' && [...document.fonts].every(f => f.status !== 'loading'), null, { timeout: 8000 }).then(() => true, () => false); await sleep(200); return ok; };
       const fr1 = await fontsDone();
+      // 底圖拍的時候這種牌還叫「王牌」（店主 12-27 改叫銘盤）：這一項比的是版面，拍之前把這兩個字換回去再比
+      const oldName = () => C(page, () => { const w = document.createTreeWalker(document.querySelector('.dl'), NodeFilter.SHOW_TEXT); while (w.nextNode()) if (w.currentNode.data.includes('銘盤')) w.currentNode.data = w.currentNode.data.replace(/銘盤/g, '王牌'); });
+      await oldName();
       const shot1 = (await page.screenshot()).toString('base64');
       await tapAt(page, 'dt:card-1'); await sleep(500);
       const fr2 = await fontsDone();
       const fonts = await C(page, () => { const c = { all: 0, loaded: 0, error: 0, loading: 0 }; for (const f of document.fonts) { c.all++; if (c[f.status] != null) c[f.status]++; } return c; });
       const b = await C(page, () => { const dl = document.querySelector('.dl'), leg = dl.querySelector('.trileg'); return { leg: !leg.hidden && !!leg.offsetParent, legTx: leg.textContent, wd: dl.querySelectorAll('.wd').length }; });
+      await oldName();
       const shot2 = (await page.screenshot()).toString('base64');
       const cls1 = await v7Classes(page);
       // 逐像素（舞台橫條有動畫：只比盤面上緣以下）
