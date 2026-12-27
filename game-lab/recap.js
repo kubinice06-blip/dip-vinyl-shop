@@ -26,7 +26,7 @@
   const fill = (t, o) => String(t).replace(/\{(\w+)\}/g, (m, k) => (o && o[k] != null ? o[k] : ''));
   // 字：content.duelText 的 rc*（lint 掃 content.js）；沒有就用這份（同一套字）
   const RT0 = {
-    he: '他・', you: '你・', aceWord: '王牌', hintLabel: '提示', hitE: '他 −{n}', hitP: '你 −{n}',
+    he: '他・', you: '你・', aceWord: '銘盤', hintLabel: '提示', hitE: '他 −{n}', hitP: '你 −{n}',
     rcHand: '第 {n} 手', rcOf: '／{max}', rcList: '這場紀錄', rcCount: '{n} 手', rcAll: '全部', rcEmpty: '第 1 手揭曉後才有紀錄。',
     rcAfter: '這手打完　你 {p}／{pm}　他 {e}／{em}', rcVs: '對', rcNone: '不扣',
     rcCounter: '你剋中', rcCountered: '被他剋', rcGapYou: '剋不動', rcGapHim: '他剋不動', rcMirrorWin: '比星贏', rcMirrorLose: '比星輸', rcTie: '平手',
@@ -68,16 +68,18 @@
     if (L.fx) { c.fx = 1; if (L.fxKey) c.fxKey = 1; }      // v15：那一手播的是剛洗好的那張（多 1 星；fxKey＝剛好差這 1 星）
     if (L.wear && typeof L.wear === 'object') c.wear = L.wear;   // v15 每出一次降一級：那一手剛掉到有雜音、快壞，或壞了（cond.js hitLine）
     if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry, any: !!L.enc.any };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
-    if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = Object.assign({ k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 }, L.tag.flip === true ? { flip: true } : {});   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤；v8.2 S6 簽名那手真的翻面＝flip）
+    if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = Object.assign({ k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 }, L.tag.flip === true ? { flip: true } : {});
+    if (Array.isArray(L.tags)) c.tags = L.tags; if (L.l18) c.l18 = L.l18; if (L.arm) c.arm = 1; if (L.un) c.un = 1;   // v18   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤；v8.2 S6 簽名那手真的翻面＝flip）
     return c;
   }
   // v8 唱片籤（dev/v8/SPEC.md §6-2；v8.1 R8，dev/v8/build/NOTES-U3.md）：那手的 log 有 tag（引擎只在這一場有 v8 快照、籤真的生效時才記）＝
   //   跟結果框同一種小籤（.v8c「首版 +2」「近全新 −3」；n＝實際加減，照扣的那一邊寫正負）與簽名剋中那一行（.v8s）。duel.js v8Ct 的同一套：字照 content.v8.ui（chip、tag、signLine），不另外造字。
   //   沒有 tag（v8 關、舊存檔、這手沒生效）＝null（畫面一個元素都不多）
   //   nm（片況 2026-12-24；ctx.o.tag，cond.js tagMap）：有片況的一趟「近全新」叫「平整」；沒給＝照 v8.ui.tag，一字不變
-  function v8Of(t, nm) {
+  function v8Of(t, nm, all) {
     const Cn = window.DipLabContent, U = Cn && Cn.v8 && Cn.v8.ui;
     if (!t || !U || !U.tag || !U.tag[t.k]) return null;
+    if (Array.isArray(all) && all.length > 1) { const T = all.map(x => v8Of(x, nm)).filter(Boolean), ch = T.map(x => x.chip).filter(Boolean).join('・'), ln = (T.find(x => x.line) || {}).line; return T.length ? Object.assign({ k: 'full', name: Cn.v18.ui.tags3 }, ch ? { chip: ch } : {}, ln ? { line: ln } : {}) : null; }   // v18 三個標籤
     const name = String((nm && nm[t.k]) || U.tag[t.k]);
     //   v8.2 S6（dev/v8/build/MAIN.md 第三輪；BUGS C；NOTES-U5）：簽名只在那手真的因簽名翻面（log.tag.flip）才算（列表那顆「簽名」、詳情那一行「簽名：王牌翻面」）；沒翻＝null（跟結果框同一條）
     if (t.k === 'sign') return t.flip === true && U.signLine ? { k: 'sign', name, line: String(U.signLine) } : null;
@@ -95,7 +97,7 @@
       const c = clashOf(L, ctx.hintLines), ct = F.clashText(c, ctx.T, ctx.hints, 'apex' in c ? ctx.U : undefined, ctx.o);   // ctx.o＝v7 的場 { v7: true }（結果框的字同一套；沒給＝舊算法）
       const hx = c.hint ? F.hintOf(ctx.hints, c.hint, ctx.hintLines) : null;
       const pc = L.pId ? cardOf(L.pId) : null, hl = (c.fx || c.wear) && window.DipLabCond ? window.DipLabCond.hitLine(c, pc && pc.album) : null;   // v15 結果框多的那一行（一手最多一行）：wr＝降級的那種
-      return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '', v8: v8Of(c.tag, ctx.o && ctx.o.tag), fx: hl && hl.k === 'fx' ? hl.t : '', wr: hl && hl.k !== 'fx' ? hl : null,
+      return { n: L.n, L, ct, hint: hx && hx.text ? hx.text : '', v8: v8Of(c.tag, ctx.o && ctx.o.tag, c.tags), fx: hl && hl.k === 'fx' ? hl.t : '', wr: hl && hl.k !== 'fx' ? hl : null,
         e: { card: L.eId ? cardOf(L.eId) : null, attr: L.eAttr, star: L.eStar, ace: !!L.eAce },
         p: { card: L.pId ? cardOf(L.pId) : null, attr: L.pAttr, star: L.pStar, ace: !!L.ace },
         hp: { p: L.pHp, e: L.eHp, pm: ctx.pMax, em: ctx.eMax } };

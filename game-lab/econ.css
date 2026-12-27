@@ -412,3 +412,9 @@ html.v9c .ec-pt.free s{font-size:12px;}
 @keyframes ecWStamp{0%{transform:scale(2.4) rotate(-9deg);opacity:0;}60%{opacity:1;}100%{transform:none;opacity:1;}}
 @keyframes ecWGlow{0%{transform:scale(1.07);box-shadow:0 0 0 3px #f0c75e,0 0 34px 8px rgba(240,199,94,.95);}100%{transform:none;box-shadow:3px 3px 0 rgba(0,0,0,.18),0 0 0 2px var(--gold,#b8860b);}}
 @media (prefers-reduced-motion:reduce){.ec-wall.pop .ec-wtag b,.ec-wall.pop .ec-cv{animation:none;}}
+/* ---------- v18（店主 2026-12-27）：店長私藏釋出（一般唱片＋三個標籤）、移除標籤 ---------- */
+.ec-cv.r-tri{border-color:#8a6508;} .ec-th.r-tri .ec-thc{border:2px solid #6b6350;}
+.ec-wtag.tri{display:block;} .ec-wtag.tri p{display:flex;align-items:baseline;gap:6px;margin:0 0 2px;} .ec-wtag.tri p b{min-width:52px;text-align:center;} .ec-wtag.tri p span{margin:0;min-width:0;}
+.ec-st18{display:flex;align-items:center;gap:8px;min-height:40px;} .ec-st18 .v8n{flex:none;padding:0 5px;background:#fff;box-shadow:0 0 0 1px rgba(17,17,17,.35);font:700 13px/20px var(--zh,sans-serif);color:var(--ink,#111);}
+.ec-wall .ec-wtag{min-height:66px;align-content:flex-start;}   /* 頂點跟一般唱片翻來翻去，抽屜一樣高 */
+@media (max-height:600px){.ec-flip.ec-wall{gap:3px;padding-top:4px;} .ec-wall .ec-wtag{min-height:54px;} .ec-wtag.tri p{line-height:18px;margin:0;} .ec-wtag.tri p b{line-height:16px;} .ec-wall .ec-meta{gap:2px;} .ec-rot{display:none;}}

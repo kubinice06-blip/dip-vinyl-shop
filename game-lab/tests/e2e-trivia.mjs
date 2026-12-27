@@ -104,7 +104,7 @@ async function runSize(browser, w, h) {
         seg.every(x => x.hold === ace) && holds.some(x => x[1] === ace) && holds[holds.length - 1][1] === null &&
         reg.tv && reg.tv.first === true && JSON.stringify(reg.tv.said) === JSON.stringify([ace + '#0']) &&
         seg2.length && seg2.every(x => !x.quote && !x.hold) && seg2[0].cat === 'hello' && !errs(page).length;
-      record('T1 第一次點熟客保證講', size, ok, `王牌 ${ace}：${seg.map(x => (x.quote ? '「' + x.text + '」〔' + x.src + '〕' : x.text)).join('｜')}；舉 ${JSON.stringify(holds.slice(-3))}；存檔 ${JSON.stringify(reg.tv)}；` +
+      record('T1 第一次點熟客保證講', size, ok, `銘盤 ${ace}：${seg.map(x => (x.quote ? '「' + x.text + '」〔' + x.src + '〕' : x.text)).join('｜')}；舉 ${JSON.stringify(holds.slice(-3))}；存檔 ${JSON.stringify(reg.tv)}；` +
         `泡泡 ${JSON.stringify(q.map(x => x.b))}；之後阿凱 ${seg2.map(x => x.text).join('｜')}；錯誤 ${errs(page).length}` + (errs(page).length ? ' ' + errs(page).slice(0, 2).join(' | ') : ''));
     } catch (e) { record('T1 第一次點熟客保證講', size, false, 'error ' + e.message); }
     // 截圖：再叫一次（試玩鈕的強制段，停在冷知識那泡）
@@ -218,7 +218,7 @@ async function runSize(browser, w, h) {
         const [a, b, c] = segs, inBin = id => Object.values(info.bins).some(x => Array.isArray(x) && x.includes(id));
         const ownOk = c && c[0] && c[0].hold && (() => { const cd = CT.cards[c[0].hold], R = CT.regulars[c[0].who]; return cd && ((R.likes || []).map(s => s.replace(/^c-/, '')).includes(cd.bin) || R.enc.deck.includes(c[0].hold)); })();
         record('T5 試玩 三種來源', size, qOk(a) && qOk(b) && qOk(c) && a[0].hold === info.ace && inBin(b[0].hold) && ownOk && !errs(page).length,
-          `包包 ${a[0] && a[0].who}:${a[0] && a[0].hold}（王牌 ${info.ace}）；架上 ${b[0] && b[0].who}:${b[0] && b[0].hold}（在箱子裡 ${b[0] && inBin(b[0].hold)}）；他帶的 ${c[0] && c[0].who}:${c[0] && c[0].hold}（他口味 ${ownOk}）；錯誤 ${errs(page).length}`);
+          `包包 ${a[0] && a[0].who}:${a[0] && a[0].hold}（銘盤 ${info.ace}）；架上 ${b[0] && b[0].who}:${b[0] && b[0].hold}（在箱子裡 ${b[0] && inBin(b[0].hold)}）；他帶的 ${c[0] && c[0].who}:${c[0] && c[0].hold}（他口味 ${ownOk}）；錯誤 ${errs(page).length}`);
       } catch (e) { record('T5 試玩 三種來源', size, false, 'error ' + e.message); }
       await ctx.close();
     }
@@ -233,7 +233,7 @@ async function runSize(browser, w, h) {
         const ace = await C(page, () => window.__lab.aceId ? window.__lab.aceId() : window.DipLabContent.aces[window.__lab.save.run.ace]);
         const hello0 = [].concat(CT.chat.find(l => l.id === 'xiaoyu-hello-01').text)[0];
         record('T5 試玩 第一次見面保證', size, s[0] && s[0].who === 'xiaoyu' && s[0].text === hello0 && s[0].cat === 'hello' && qOk(s) && s[0].hold === ace && !errs(page).length,
-          `${JSON.stringify(s.map(x => x.text))}（舉 ${s[0] && s[0].hold}、王牌 ${ace}）；錯誤 ${errs(page).length}`);
+          `${JSON.stringify(s.map(x => x.text))}（舉 ${s[0] && s[0].hold}、銘盤 ${ace}）；錯誤 ${errs(page).length}`);
       } catch (e) { record('T5 試玩 第一次見面保證', size, false, 'error ' + e.message); }
       await ctx.close();
     }

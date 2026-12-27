@@ -183,7 +183,7 @@ async function wrong(browser, w, h) {
     await goTo(page, w, h, 's1c'); let b = await look(page), T = await tagsOf(page); const tgt = +String(b.point).replace(/\D+/g, '');
     expect('x1', '點背景', await poke(page, { x: w / 2, y: 60 }), null, b); await sleep(330);
     for (const x of T) if (x.i !== tgt) { const r = await poke(page, await stripXY(page, x.i)); expect('x1', '第 1 手點' + (x.tag === 'win' ? '別張剋他' : '別張'), r, x.tag === 'win' ? SAY.later : BASE, b); if (r.open) bad.x1.push('別張被打開了'); if (r.point !== b.point) bad.x1.push('手指跑到 ' + r.point); await sleep(330); }
-    expect('x1', '第 1 手點王牌', await poke(page, await stripXY(page, 'ace')), SAY.ace, b); await shotTo(page, `wrong-${TIER}-${w}x${h}-1ace`); await sleep(330);
+    expect('x1', '第 1 手點銘盤', await poke(page, await stripXY(page, 'ace')), SAY.ace, b); await shotTo(page, `wrong-${TIER}-${w}x${h}-1ace`); await sleep(330);
     await goTo(page, w, h, 's1d'); b = await look(page);
     for (const x of T) if (x.i !== tgt) { const r = await poke(page, await midXY(page, `.dl .v9tab[data-i="${x.i}"]`)); expect('x1', '第 1 手打開後點底下' + (x.tag === 'win' ? '剋他' : '別張'), r, x.tag === 'win' ? SAY.later : BASE, b); if (r.go !== b.go) bad.x1.push('大封面換成別張了'); await sleep(330); }
     expect('x1', '第 1 手點改出', await poke(page, await midXY(page, '.dl .v9alt')), BASE, b); await sleep(330);
@@ -196,7 +196,7 @@ async function wrong(browser, w, h) {
     r = await poke(page, await stripXY(page, second.i)); expect('x2', '第 4 手再點' + second.tag, r, reply(second), b); await sleep(420); r = await look(page); await shotTo(page, `wrong-${TIER}-${w}x${h}-4b`);
     const ws = []; for (const x of W) ws.push(await stripXY(page, x.i));
     if (!r.hand || r.point !== 't:win') bad.x2.push('第二次點錯手指沒伸出來 ' + J(r)); else if (!ws.some(q => r.hand[2] > q.l && r.hand[0] < q.r && (r.hand[0] + r.hand[2]) / 2 > q.l - 6 && (r.hand[0] + r.hand[2]) / 2 < q.r + 22)) bad.x2.push('手指不在寫「剋他」的那張上 ' + J(r.hand) + ' ' + J(ws));
-    expect('x2', '第 4 手點王牌', await poke(page, await stripXY(page, 'ace')), SAY.ace, b); await sleep(330);
+    expect('x2', '第 4 手點銘盤', await poke(page, await stripXY(page, 'ace')), SAY.ace, b); await sleep(330);
     // 冷門流只收星數最多的那張「剋他」（另一張留到第 5 手會多一張「剋他」）：點少的那張＝說清楚為什麼，不打開
     const less = TIER === 'pearl' ? W.filter(x => x.star < Math.max(...W.map(y => y.star))) : [];
     for (const x of less) { r = await poke(page, await stripXY(page, x.i)); expect('x2', '第 4 手點星數少的剋他', r, SAY.less, b); if (r.open) bad.x2.push('星數少的那張打開了'); await shotTo(page, `wrong-${TIER}-${w}x${h}-4less`); await sleep(330); }

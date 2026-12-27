@@ -105,7 +105,7 @@
   function fxHTML(i, down) {
     if (!fxRow()) return '';
     var x = fxOf(i);
-    return (x ? '<div class="lt-tx ' + esc(x.k) + '"' + (down ? ' aria-hidden="true"' : '') + '>' + (x.html || esc(x.line)) + '</div>' : '') + '<i class="lt-sp" aria-hidden="true"></i>';
+    return (x ? '<div class="lt-tx ' + esc(/\+/.test(x.k) ? 'full' : x.k) + '"' + (down ? ' aria-hidden="true"' : '') + '>' + (x.html || esc(x.line)) + '</div>' : '') + '<i class="lt-sp" aria-hidden="true"></i>';
   }
   function tileUpInner(i) {
     var id = S.p.cards[i], c = card(id); if (!c) return '';

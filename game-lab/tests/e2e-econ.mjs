@@ -946,7 +946,7 @@ async function runIndex(browser, w, h) {
         l1.bag === '背包24張' && l1.money === '$' + (3000 + pick.earn).toLocaleString('en-US') && l1.saved === 3000 + pick.earn;
       const errs = page._errors.slice();
       record(29, size, ok0 && okSell && !errs.length,
-        `包包條「${l0.bag}」→ 面板「${p0.h3}」${p0.money}、${p0.n} 格（王牌＋24）、在畫面裡 ${p0.top >= 0 && p0.bottom <= p0.vh + 1}、橫向 ${p0.docW}/${p0.vw}、賣鈕 ${p0.sells} 個、說明「${p0.note}」、送的 ${p0.gifts.length} 張「${p0.gifts[0]}」、點封面＝唱片資訊 ${info}；` +
+        `包包條「${l0.bag}」→ 面板「${p0.h3}」${p0.money}、${p0.n} 格（銘盤＋24）、在畫面裡 ${p0.top >= 0 && p0.bottom <= p0.vh + 1}、橫向 ${p0.docW}/${p0.vw}、賣鈕 ${p0.sells} 個、說明「${p0.note}」、送的 ${p0.gifts.length} 張「${p0.gifts[0]}」、點封面＝唱片資訊 ${info}；` +
         `點老闆 → 選單 ${menu.join('／')} →「賣給老闆」：分頁 sell ${opened}、你在櫃檯前 ${at}、${ps}、算看過提示 ${seen}；賣《${pick.album}》+$${mtv} → $${mid.money}、包包 ${mid.bag}；關掉 → 包包條「${l1.bag}」${l1.money}、存檔 $${l1.saved}；` +
         `主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 3).join(' / ') : ''}`);
     });
@@ -1086,7 +1086,7 @@ async function runIndex(browser, w, h) {
       record(31, size, okA && okB && okC && okD && okE && okF && okG && !errs.length,
         `包包 9 張：不提示 ${okA}；包包 12 張（舊存檔 seen.bagSell）：${b.at} ms 老闆「！」＋櫃檯描框 ${b.nud}、吐司「${U.hint}」${b.ts.includes(U.hint) || b2.ts.includes(U.hint)}、存檔記下 ${b2.stored}、點櫃檯開 ${bTab}；` +
         (s3 ? `流派還鎖著那則（v8.3 一位一則）：同一位只講它、櫃檯提示不出 ${g && JSON.stringify(g.g1)}、再進來同一位兩則都不出 ${g && JSON.stringify(g.g2)}、下一位輪到櫃檯提示 ${g && JSON.stringify(g.g3)}（${okG}）；`
-          : `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；`) + `再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換王牌的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 ${lines.length} 句「${lines[lines.length - 1] || ''}」、蓋到對戰台 ${JSON.stringify(cover)}、${n9 ? '最後一句點了才收＋看過' : '點別處整則收掉＋看過'} ${eAway} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
+          : `流派還鎖著那則：同一次不疊 ${!b2.lock && !b2.lockSeen}、再進來輪到它 ${c.lock && c.lockSeen}；`) + `再進來不出 ${okC}；只點開包包不算、先自己打開「賣給老闆」＝看過 ${d.seen}、之後不出 ${!d.ts.includes(U.hint)}；換銘盤的提示那一次讓位 ${okF}；第一次來客的提示 ${lines.length} 句、第 1 句「${lines[0] || ''}」第 ${lines.length} 句「${lines[lines.length - 1] || ''}」、蓋到對戰台 ${JSON.stringify(cover)}、${n9 ? '最後一句點了才收＋看過' : '點別處整則收掉＋看過'} ${eAway} ${okE}；主控台錯誤 ${errs.length}${errs.length ? '：' + errs.slice(0, 2).join(' / ') : ''}`);
     });
     return true;
   } finally {

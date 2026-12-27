@@ -83,6 +83,7 @@
     if (out.want) t.want = out.want;
     if (out.want2) t.want2 = out.want2;                // v16 挑戰打贏：另一樣
     if (out.up16) t.up = out.up16;
+    if (out.tag18 > 0) t.tag18 = out.tag18;              // v18 標價貼紙多賺的（已經算在上面的錢裡）
     if (out.x17) t.x17 = out.x17;                      // v17 霓虹燈多給的、海報扣的、沙發多回的、拿回來的唱片
     if (o.again) t.again = 1;
     if (o.line) t.say = o.line;
@@ -247,8 +248,8 @@
   function pct(a, b) { return b > 0 ? Math.max(0, Math.min(100, Math.round(a / b * 1000) / 10)) : 0; }
   // v17：錢、聲望都已經算進上面的數字，這裡只講多了、少了什麼（一行）；押著的、借給樂評的拿回來了＝另一行
   function x17Notes(t) {
-    var x = t.x17, V = (((C().v17 || {}).ui) || {}).settle; if (!x || !V) return [];
-    var a = [x.neon > 0 ? fill(V.neon, { n: mt(x.neon) }) : '', x.off > 0 ? fill(V.off, { n: mt(x.off) }) : '', x.sofa > 0 ? fill(V.sofa, { n: x.sofa }) : ''].filter(Boolean).join('・'), b = (x.back || []).filter(card).map(function (id) { return '《' + alb(id) + '》'; }).join('、');
+    var U = ((C().v18 || {}).ui) || {}, c18 = t.tag18 > 0 && U.cash ? fill(U.cash, { n: mt(t.tag18) }) : '', x = t.x17, V = (((C().v17 || {}).ui) || {}).settle; if (!x || !V) return c18 ? [{ t: c18 }] : [];
+    var a = [c18, x.neon > 0 ? fill(V.neon, { n: mt(x.neon) }) : '', x.off > 0 ? fill(V.off, { n: mt(x.off) }) : '', x.sofa > 0 ? fill(V.sofa, { n: x.sofa }) : ''].filter(Boolean).join('・'), b = (x.back || []).filter(card).map(function (id) { return '《' + alb(id) + '》'; }).join('、');
     return [a && { t: a }, b && { t: fill(V.back, { album: b }), bk: 1 }].filter(Boolean);
   }
   function notesOf(t) { return [t.aceUp, t.rack, t.deep].filter(Boolean); }

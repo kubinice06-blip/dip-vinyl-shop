@@ -84,7 +84,7 @@ S.A = async (W, H, ok) => {
   // ---- P-2 挑王牌
   await walk(page, s => /acepick/.test(s.sheet)); const p0 = await page.evaluate(() => document.querySelector('.lb-sheet.acepick .lb-ct.sel').dataset.tier), oth = p0 === 'heresy' ? 'hall' : 'heresy';
   const g1 = await dimTap(page, `.lb-sheet.acepick .lb-ct[data-tier="${oth}"] .lb-cv`, 0, '.lb-sheet.acepick [data-a=ok]'), s1 = await page.evaluate(() => document.querySelector('.lb-sheet.acepick .lb-ct.sel').dataset.tier); await lit(page, '.lb-sheet.acepick [data-a=ok]');
-  ok('挑王牌：「就這張」還淡著就點封面＝選到那張（v143：不算的話，旁邊「就這張」亮著預設那派，一按就收到別派）', g1.hit && s1 === oth, { g1, p0, oth, s1 });
+  ok('挑銘盤：「就這張」還淡著就點封面＝選到那張（v143：不算的話，旁邊「就這張」亮著預設那派，一按就收到別派）', g1.hit && s1 === oth, { g1, p0, oth, s1 });
   const see = [];
   for (const t of ['hall', 'heresy', 'pearl']) {
     await tap(page, `.lb-sheet.acepick .lb-ct[data-tier="${t}"] .lb-cv`); await sleep(260);
@@ -111,7 +111,7 @@ S.A = async (W, H, ok) => {
   const ln = [];
   for (const i of [0, 1, 2]) { await tap(page, '.ec-drawer .ec-tile .ec-tcv', i); await sleep(170); ln.push(await page.evaluate(i => ({ id: document.querySelectorAll('.ec-tile')[i].dataset.cid, tx: document.querySelector('.ec-line').innerText, cut: document.querySelector('.ec-line').scrollHeight - document.querySelector('.ec-line').clientHeight, fs: getComputedStyle(document.querySelector('.ec-line .pt') || document.querySelector('.ec-line')).fontSize }), i)); }
   ok('點哪張，下面就是那張的名字和老闆那句', ln.every(x => { const c = C.cards[x.id]; return x.tx.includes(nm(c)) && (!c.pitch || x.tx.includes(c.pitch)) && x.cut <= 1 && parseFloat(x.fs) >= 12; }), ln);
-  ty.push(await tiny(page, '.ec-drawer')); ok('猜歌、挑王牌、老闆送的、特價區：字都 12 px 以上', ty.length === 4 && none(ty), ty);
+  ty.push(await tiny(page, '.ec-drawer')); ok('猜歌、挑銘盤、老闆送的、特價區：字都 12 px 以上', ty.length === 4 && none(ty), ty);
   const sel0 = await page.evaluate(() => [...document.querySelectorAll('.ec-tile.sel')].map(x => x.dataset.cid)); await tap(page, '.ec-drawer .ec-tile .ec-tcv', 3); await sleep(150);
   const four = await page.evaluate(() => { const l = document.querySelector('.ec-line'), d = document.querySelector('.ec-drawer'); return { sel: [...document.querySelectorAll('.ec-tile.sel')].map(x => x.dataset.cid), tx: l.innerText, col: getComputedStyle(l.querySelector('.n')).color, over: d.scrollHeight - d.clientHeight }; });
   const [r, g, bl] = four.col.match(/\d+/g).map(Number);
@@ -210,9 +210,9 @@ const audit = page => page.evaluate(() => { const m = document.querySelector('#c
   const c = m.querySelector('#ciClose').getBoundingClientRect(), sb = [...m.querySelectorAll('.streaming-btn')].map(e => Math.round(e.getBoundingClientRect().top)); return { cls: m.className, small, cut, x: m.scrollWidth - m.clientWidth, scroll: m.scrollHeight - m.clientHeight, close: c.bottom <= innerHeight + 1 && c.height >= 44, row: new Set(sb).size, ace: m.querySelectorAll('.apx, .apxns, .acebadge').length, stats: m.querySelectorAll('.stats').length }; });
 S.I = async (W, H, ok) => {
   const { ctx, page, errs } = await open(W, H); await push(page); await walk(page, s => / guess/.test(s.sheet)); await lit(page, '.lb-sheet.guess .lb-ct'); await tap(page, '.lb-sheet.guess .lb-cv', 0); await page.waitForSelector('#cardInfoMask', { timeout: 4000 }); await sleep(400); const g = await audit(page);
-  ok('猜歌那一步的唱片資訊：不露王牌（黃框、「王牌不比星。」、徽章、星數都沒有）；字 ≥12、不切字', g && !g.ace && !g.stats && !g.small.length && !g.cut.length && g.x <= 0 && g.close && g.row === 1, g); await jsClick(page, '#ciClose'); await sleep(200);
+  ok('猜歌那一步的唱片資訊：不露銘盤（黃框、「銘盤不比星。」、徽章、星數都沒有）；字 ≥12、不切字', g && !g.ace && !g.stats && !g.small.length && !g.cut.length && g.x <= 0 && g.close && g.row === 1, g); await jsClick(page, '#ciClose'); await sleep(200);
   await walk(page, s => /acepick/.test(s.sheet)); await lit(page, '.lb-sheet.acepick .lb-ct'); await tap(page, '.lb-sheet.acepick .lb-ct[data-tier="pearl"] .p12i'); await page.waitForSelector('#cardInfoMask', { timeout: 4000 }); await sleep(400); const a = await audit(page);
-  ok('挑王牌的小 i：王牌黃框照出；字 ≥12、不切字', a && a.ace >= 2 && a.stats === 1 && !a.small.length && !a.cut.length && a.x <= 0 && a.close && a.row === 1, a); await jsClick(page, '#ciClose'); await sleep(200);
+  ok('挑銘盤的小 i：銘盤黃框照出；字 ≥12、不切字', a && a.ace >= 2 && a.stats === 1 && !a.small.length && !a.cut.length && a.x <= 0 && a.close && a.row === 1, a); await jsClick(page, '#ciClose'); await sleep(200);
   const id = Object.keys(C.cards).find(k => C.cards[k].pitch && !C.cards[k].tier && C.cards[k].tune && !C.cards[k].painted); await page.evaluate(id => { window.DipLabCardInfo.open(id, { attr: 'c' }); }, id); await sleep(400); const n = await audit(page);
   ok('一般的唱片：字 ≥12、不切字、四顆平台鈕一行', n && n.stats === 1 && !n.small.length && !n.cut.length && n.x <= 0 && n.close && n.row === 1 && !errs.length && !page._errors.length, { id, n, errs }); await ctx.close();
 };
@@ -222,7 +222,7 @@ S.D = async (W, H, ok) => {
   ok('?v9=0：唱片資訊照舊（字的大小、猜歌那一步也有星數）', ci.cls === 'drawmask' && ci.stats === 1 && ci.f === '10px,9px,8px,7px', ci); await guess(page, true); await walk(page, s => s.beat === 'O8w' && s.nx); const t = await page.evaluate(() => [...document.querySelectorAll('.lb-toast')].map(e => e.textContent));
   await walk(page, s => /acepick/.test(s.sheet)); const p = await page.evaluate(() => { const s = document.querySelector('.lb-sheet.acepick'); return { cls: s.className, i: s.querySelectorAll('.p12i').length, nb: !!s.querySelector('.lb-cv .nbtag, .lb-ct > .nbtag'), al: s.querySelectorAll('.al1').length }; });
   await walk(page, s => s.ec); await sleep(500); const ln = await page.evaluate(() => { const l = document.querySelector('.ec-line'), o = l.className + '|' + l.innerText.trim(); for (const i of [0, 1, 2, 3]) document.querySelectorAll('.ec-tile')[i].click(); return [o, [...document.querySelectorAll('.ec-tile')].map(e => +e.classList.contains('sel')).join(''), document.querySelector('.ec-line').querySelectorAll('.pt').length]; });
-  ok('?v9=0：猜歌、挑王牌、特價區照舊（沒有先淡、猜錯沒有那行、第四張照舊換掉最早那張）', !/talk/.test(a) && !t.some(x => /播的是/.test(x)) && !/p12/.test(p.cls) && !p.i && !p.al && ln[0] === 'ec-line|' && ln[1].startsWith('0111') && !ln[2], { a, t, p, ln });
+  ok('?v9=0：猜歌、挑銘盤、特價區照舊（沒有先淡、猜錯沒有那行、第四張照舊換掉最早那張）', !/talk/.test(a) && !t.some(x => /播的是/.test(x)) && !/p12/.test(p.cls) && !p.i && !p.al && ln[0] === 'ec-line|' && ln[1].startsWith('0111') && !ln[2], { a, t, p, ln });
   await walk(page, s => s.scr === 'duel', { menu: 1 }); await sleep(1400); await page.evaluate(() => window.__lab.forceWin()); await walk(page, s => /relics/.test(s.sheet)); await sleep(600); const r0 = await page.evaluate(() => [document.querySelector('.lb-sheet.relics').className, document.querySelectorAll('.lb-sheet.relics [data-a=ok]').length]); await jsClick(page, '.lb-sheet.relics [data-r]'); await sleep(300);
   const r1 = await page.evaluate(() => [!!document.querySelector('.lb-sheet.relics'), window.__lab.run.relics.length]), m = await page.evaluate(() => window.__spy.mus.filter(x => x[0] === 'E1').length);
   ok('?v9=0：選配件照舊點一下就定；第一句音樂照舊不停', !/p12r/.test(r0[0]) && r0[1] === 0 && !r1[0] && r1[1] === 1 && m === 0 && !errs.length, { r0, r1, m, errs }); await ctx.close();

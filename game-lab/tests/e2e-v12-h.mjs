@@ -173,8 +173,8 @@ const T8C = [
     await passHold(page, W, H); let say = null, tip = null; for (let k = 0; k < 24; k++) { const r = await rd(page), t = r.say.join(''); if (/翻到 ?B/.test(t.replace(/\u00a0/g, ' '))) { say = t; if (r.tip) tip = r.tip.t; await sleep(500); await shot(page, 'see-first-say'); break; } if (r.tip) { tip = r.tip.t; if (old) break; } await sleep(250); }
     if (!old) { await sleep(1200); await clearSay(page); await sleep(1500); const r = await rd(page); if (r.tip) tip = r.tip.t; }
     const sv = await saveOf(page), gold = !!c && c.n.some(x => /B 面/.test(x));
-    if (old) ok('結果框照常掛「王牌翻到 B 面」、老闆不再說', gold && !say && !errs.length, { chips: c && c.n, say, errs });
-    else ok('結果框先不寫「翻到 B 面」，換手之後老闆講；講的字說的是王牌；那一手不出小提示、記看過', !!c && !gold && !!say && /王牌就翻到/.test(say) && !/唱片就翻/.test(say) && !tip && sv.seen.encore === true && !errs.length, { chips: c && c.n, say, tip, seen: sv.seen.encore, errs });
+    if (old) ok('結果框照常掛「銘盤翻到 B 面」、老闆不再說', gold && !say && !errs.length, { chips: c && c.n, say, errs });
+    else ok('結果框先不寫「翻到 B 面」，換手之後老闆講；講的字說的是銘盤；那一手不出小提示、記看過', !!c && !gold && !!say && /銘盤就翻到/.test(say) && !/唱片就翻/.test(say) && !tip && sv.seen.encore === true && !errs.length, { chips: c && c.n, say, tip, seen: sv.seen.encore, errs });
     await ctx.close();
   }]),
   ['揭曉縮成一行', async (W, H, ok) => {      // 出掉之後泡泡還在（要讀的字等點），但縮成貼著舞台上緣的一行：台上兩個人的頭、結果框、他的聲望都看得到；點了才收，收掉不會順便點過揭曉

@@ -117,10 +117,10 @@ const FORBID = ['——', '櫃台', '遺物', '卡片資訊', '派對', '全場�
   '視頻', '質量', '信息', '網絡', '軟件', '默認', '用戶', '屏幕', '登錄', '鼠標', '硬盤', '打印', '緩存', '加載'];
 // SPEC-v3 §10.6：v3 拿掉的系統（對決、教學、外殼的畫面字都不准有）
 const OLD_MECH = ['氣勢', '輾壓', '賭注', '相生', '割捨', '七星回擊', '霸權', '點播'];
-// 店主 2026-12-22「卡池名字改成背包 並且避免出現跟黑膠唱片無關的詞」：紙牌、抽卡、打怪遊戲的行話不准上畫面（對照表 dev/v9/build/RULINGS.md 56）。右邊＝改寫成什麼。
+// 店主 2026-12-22「卡池名字改成背包 並且避免出現跟黑膠唱片無關的詞」：紙牌、抽卡、打怪遊戲的行話不准上畫面（對照表 dev/v9/build/RULINGS.md 56）。右邊＝改寫成什麼。「王牌」＝店主 2026-12-27「突然想到不能叫王牌 叫銘盤」。
 //   照樣能用的（店主自己的詞、日常話、主站既有的稀有度名）：王牌、品味對決、聲望、天賦、流派、試煉、切磋、集點卡、名牌／廠牌／招牌、普通…傳奇、第 n 手。
 //   「包包」只剩兩處：捏角色的配件那一欄（charedit.js：帆布袋、斜背包、後背包…）與髮型「包包頭」（chars.js）
-const OFF_TOPIC = { 卡池: '背包', 包包: '背包', 手牌: '台上的唱片', 牌組: '他帶的唱片', 牌庫: '背包', 出牌: '出', 蓋牌: '蓋著', 抽牌: '抽一張', 抽卡: '抽一張', 棄牌: '出掉的', 頂點卡: '頂點唱片', 輔助牌: '王牌', 輔助卡: '王牌', 規則卡: '規則',
+const OFF_TOPIC = { 王牌: '銘盤', 卡池: '背包', 包包: '背包', 手牌: '台上的唱片', 牌組: '他帶的唱片', 牌庫: '背包', 出牌: '出', 蓋牌: '蓋著', 抽牌: '抽一張', 抽卡: '抽一張', 棄牌: '出掉的', 頂點卡: '頂點唱片', 輔助牌: '銘盤', 輔助卡: '銘盤', 規則卡: '規則',
   寶箱: '木箱', 戰利品: '打贏可以挑的', 種子格: '開局可帶幾張', 菁英: '達人', 戰力: '對決', 保底: '至少', 重抽: '再翻一次', 發動: '用', 對戰: '唱盤台／對決', 命中: '剋中', 打倒: '打贏', 解鎖階梯: '每一級開什麼',
   吸血: '餘韻', 反傷: '回授', 爆擊: '爆音', 暴擊: '爆音', 技能: '寫出做什麼', 裝備: '配件', 副本: '試煉', 關卡: '第 n 位', 敵人: '客人', 敵方: '他', 怪物: '客人', 玩家: '你', 傷害: '扣多少' };
 const OFF_TOPIC_OK = [['charedit.js', '包包'], ['chars.js', '包包頭']];
@@ -217,7 +217,7 @@ const items = []; // { scene, where, who, key?, text, tag, raw? }
 const draftEdits = []; // 改過店主草稿的提示句 { id, from, to, key }（R-03／COPY-05）
 const add = it => items.push(it);
 const SCENE = { prologue: '序章（O2–O21；O1 11-10 併進開頭旁白）', epilogueWin: '序章收尾（E1–E11：他走了 → 地上那張盤（掉落旁白 G1）→ 發燒配件三選一 → 第一位客人推門）',
-  bossEnter: '傳說藏家進門（每輪第 5 位）', bossDown: '打倒傳說藏家（每一輪：翻開他的王牌）', dead: '散場（這一趟結束）', again: '再挑戰一趟',
+  bossEnter: '傳說藏家進門（每輪第 5 位）', bossDown: '打倒傳說藏家（每一輪：翻開他的銘盤）', dead: '散場（這一趟結束）', again: '再挑戰一趟',
   drop: '打贏客人・領獎之前；序章收尾 E4 之後、撿起面板之前（掉落旁白；店主 11-13）' };
 const UI_OK = ['guess', 'acePick', 'recs', 'bargain', 'duel', 'stake', 'relic', 'map'];
 const WHO_OK = ['', '老闆', '男子', '藏家', '傳說藏家', '？？？', 'player'];
@@ -434,7 +434,7 @@ if (C.triLegend != null) {
 // 三軸 7 星的白話（挑王牌那行括號、唱盤前三張的小字）
 for (const [t, v] of Object.entries(C.aceGloss || {})) {
   if (!TAG_OK(C.aceGlossTag)) err('aceGloss.' + t, '沒有 tag（aceGlossTag）');
-  add({ scene: '挑王牌那行括號／唱盤前三張的小字', where: 'aceGloss.' + t, who: '（畫面字）', key: (C.aceTitle || {})[t], text: v, tag: C.aceGlossTag });
+  add({ scene: '挑銘盤那行括號／唱盤前三張的小字', where: 'aceGloss.' + t, who: '（畫面字）', key: (C.aceTitle || {})[t], text: v, tag: C.aceGlossTag });
 }
 
 // 對決盤面上的字（SPEC-v3 §4、§6）
@@ -574,7 +574,7 @@ for (const [k, v] of Object.entries(((C.seeds || {}).ui) || {})) {
   if (typeof v !== 'string' || !v) { err(where, '不是字串'); continue; }
   if (!TAG_OK(C.seedsTag)) err(where, '沒有 tag（seedsTag）');
   if (len(v.replace(/\{\w+\}/g, '')) > 28) err(where, '超過 28 字（不算 {x}）：' + v);
-  const scene = /^pick/.test(k) ? '從唱片櫃挑牌開局・挑種子（第二趟起，挑完王牌）' : /^(keep|from)/.test(k) ? '從唱片櫃挑牌開局・結算：這一趟帶走一張' :
+  const scene = /^pick/.test(k) ? '從唱片櫃挑牌開局・挑種子（第二趟起，挑完銘盤）' : /^(keep|from)/.test(k) ? '從唱片櫃挑牌開局・結算：這一趟帶走一張' :
     /^(reward|bagOut|stake)/.test(k) ? '從唱片櫃挑牌開局・沒收的只算「認識」（領獎、包包滿拿出來、序章撿唱片）' : '從唱片櫃挑牌開局・唱片櫃頁（我的收藏／認識過）';
   add({ scene, where, who: '（畫面字）', key: k, text: v, tag: C.seedsTag });
 }
@@ -671,15 +671,15 @@ if (C.apexTrial) {
   for (const t of ['hall', 'pearl', 'heresy']) (A[t] || []).forEach((x, k) => {
     const c = CARDS[x.card] || {}, w = 'apexTrial.' + t + '[' + k + ']', who = c.artist ? c.artist + '《' + c.album + '》' : x.card;
     if (typeof x.name !== 'string' || !x.name || len(x.name) > 8) err(w + '.name', '能力名要 1–8 字：' + x.name);
-    one(w + '.text', x.text, '頂點卡試做・' + (TZ[t] || t) + '的王牌能力（能力名・時機：說明；挑王牌面板 5×3 的順序；?apex=1）', 25, who, x.name + '・' + (TM[x.timing] || x.timing) + '：' + x.text);
+    one(w + '.text', x.text, '頂點卡試做・' + (TZ[t] || t) + '的銘盤能力（能力名・時機：說明；挑銘盤面板 5×3 的順序；?apex=1）', 25, who, x.name + '・' + (TM[x.timing] || x.timing) + '：' + x.text);
   });
   for (const [k, v] of Object.entries(A.ui || {})) {
-    if (k === 'timing') { for (const [t, x] of Object.entries(v || {})) one('apexTrial.ui.timing.' + t, x, '頂點卡試做・畫面字（王牌格、能力框、挑王牌面板、看穿的章；{x} 由畫面代入）', 25); continue; }
-    one('apexTrial.ui.' + k, v, '頂點卡試做・畫面字（王牌格、能力框、挑王牌面板、看穿的章；{x} 由畫面代入）', k === 'rulesFoot' ? 48 : 25);
+    if (k === 'timing') { for (const [t, x] of Object.entries(v || {})) one('apexTrial.ui.timing.' + t, x, '頂點卡試做・畫面字（銘盤格、能力框、挑銘盤面板、看穿的章；{x} 由畫面代入）', 25); continue; }
+    one('apexTrial.ui.' + k, v, '頂點卡試做・畫面字（銘盤格、能力框、挑銘盤面板、看穿的章；{x} 由畫面代入）', k === 'rulesFoot' ? 48 : 25);
   }
   for (const [k, v] of Object.entries(A.tips || {})) one('apexTrial.tips.' + k, v, '頂點卡試做・一次性老闆小提示（第一次看到能力框／第一次「沒作用」）', 20, '老闆');
-  for (const [k, v] of Object.entries(A.notes || {})) one('apexTrial.notes.' + k, v, '頂點卡試做・結果行補的一句（{d}＝這手王牌替你多賺／少扣幾點、{h}＝回幾聲望、{name}＝能力名）', 25);
-  for (const [k, v] of Object.entries(A.holdNotes || {})) one('apexTrial.holdNotes.' + k, v, '頂點卡試做・結果行補的一句（{d}＝這手王牌替你多賺／少扣幾點、{h}＝回幾聲望、{name}＝能力名）', 25);
+  for (const [k, v] of Object.entries(A.notes || {})) one('apexTrial.notes.' + k, v, '頂點卡試做・結果行補的一句（{d}＝這手銘盤替你多賺／少扣幾點、{h}＝回幾聲望、{name}＝能力名）', 25);
+  for (const [k, v] of Object.entries(A.holdNotes || {})) one('apexTrial.holdNotes.' + k, v, '頂點卡試做・結果行補的一句（{d}＝這手銘盤替你多賺／少扣幾點、{h}＝回幾聲望、{name}＝能力名）', 25);
 }
 // v6 第 3 段「王牌＝輔助牌」出貨（C.assist、assistTag；scratchpad v6/s3）：出貨三張 debuff 能力（名 ≤8、說明 ≤25）、結果句 ≤25、畫面字 ≤30（規則卡頁尾那行、序章換句照原句長度）、
 //   老闆小提示 ≤20（不算 {x}）；abilLab（量過沒出貨）、grow.numbers（量過不用）不上畫面、不列；fact 不上畫面
@@ -694,14 +694,14 @@ if (C.assist) {
   for (const [id, x] of Object.entries(A.abil || {})) {
     const c = CARDS[id] || {}, w = 'assist.abil.' + id, who = c.artist ? c.artist + '《' + c.album + '》' : id, t = c.tier || '';
     if (typeof x.name !== 'string' || !x.name || len(x.name) > 8) err(w + '.name', '能力名要 1–8 字：' + x.name);
-    one(w + '.text', x.text, '輔助牌出貨・' + (TZ[t] || t) + '的 debuff 王牌（能力名・時機：說明；挑王牌面板、能力框、唱片資訊）', 25, who, x.name + '・' + (TM[x.timing] || x.timing) + '：' + x.text);
+    one(w + '.text', x.text, '輔助牌出貨・' + (TZ[t] || t) + '的 debuff 銘盤（能力名・時機：說明；挑銘盤面板、能力框、唱片資訊）', 25, who, x.name + '・' + (TM[x.timing] || x.timing) + '：' + x.text);
   }
   for (const [k, v] of Object.entries(A.notes || {})) one('assist.notes.' + k, v, '輔助牌出貨・debuff 的結果句（{d}＝拿掉幾張、{x}＝封住那色、{n}＝手數）', 25);
   for (const [k, v] of Object.entries(A.ui || {})) {
     const long = k === 'foot' ? 48 : k === 'intro' || k === 'bagSay' ? 32 : 30;   // intro＝老闆對白泡泡一句；bagSay＝序章 O14 原句換張數
-    one('assist.ui.' + k, v, '輔助牌出貨・畫面字（規則卡第 6 行與頁尾、序章換句、挑王牌面板、王牌格 Lv 角標、領獎吐司、被拿掉／封色的章；{x} 由畫面代入）', long);
+    one('assist.ui.' + k, v, '輔助牌出貨・畫面字（規則卡第 6 行與頁尾、序章換句、挑銘盤面板、銘盤格 Lv 角標、領獎吐司、被拿掉／封色的章；{x} 由畫面代入）', long);
   }
-  for (const [k, v] of Object.entries(A.tips || {})) one('assist.tips.' + k, v, '輔助牌出貨・一次性老闆小提示（第一次帶拿牌型／封色型王牌開打）', 20, '老闆');
+  for (const [k, v] of Object.entries(A.tips || {})) one('assist.tips.' + k, v, '輔助牌出貨・一次性老闆小提示（第一次帶拿牌型／封色型銘盤開打）', 20, '老闆');
 }
 // v6 第 4 段發燒配件 gear2（C.gear2.ui、gear2Tag；scratchpad v6/s4/design.md B-5）：說明框灰字、扣聲望浮字、唱片架領獎那行與進度 ≤16（不算 {n}{k}{max}）、老闆小提示 ≤20；
 //   新配件的 desc／note 照上面配件那條（≤16／≤12）；鑽石唱針被剋那下的結果句 note2 ≤12（relics[].tag）。LINES-REVIEW 節「發燒配件・gear2 畫面字」
@@ -733,7 +733,7 @@ if (C.encore && C.encore.ui) {
     if (max && len(v.replace(/\{\w+\}/g, '')) > max) err(where, '超過 ' + max + ' 字（不算 {x}）：' + v);
     add({ scene, where, who: who || '（畫面字）', key: where.split('.').pop(), text: text || v, tag: C.encoreTag });
   };
-  const SC = '翻面・畫面字（王牌格的籤、結果句小字、頭上小章、吐司、領獎小字、規則卡、紀錄的章；{x} 由畫面代入）';
+  const SC = '翻面・畫面字（銘盤格的籤、結果句小字、頭上小章、吐司、領獎小字、規則卡、紀錄的章；{x} 由畫面代入）';
   for (const [k, v] of Object.entries(U)) {
     if (v && typeof v === 'object') { for (const [k2, x] of Object.entries(v)) one('encore.ui.' + k + '.' + k2, x, SC, /^tag/.test(k) ? 4 : 12); continue; }
     one('encore.ui.' + k, v, SC, k === 'ruleApex' ? 40 : /^tip/.test(k) ? 20 : 25, k === 'first' || /^tip/.test(k) ? '老闆' : null);
@@ -743,12 +743,12 @@ if (C.encore && C.encore.ui) {
     for (const t of ['hall', 'pearl', 'heresy']) {
       const e = EN.aceEncoreOf(C, t, false), l = EN.encoreLine(C, e, { ace: true });
       if (len(l) > 30) err('encore.aces.' + t, '說明句超過 30 字：' + l);
-      add({ scene: '翻面・三張 7 星王牌的說明句（挑王牌面板、唱片資訊）', where: 'encore.aces.' + t, who: '（畫面字）', text: l, tag: C.encoreTag });
+      add({ scene: '翻面・三張 7 星銘盤的說明句（挑銘盤面板、唱片資訊）', where: 'encore.aces.' + t, who: '（畫面字）', text: l, tag: C.encoreTag });
       ((C.apexTrial || {})[t] || []).forEach((x, k) => {
         const l2 = EN.encoreLine(C, EN.encoreOf(C, x, t));
         if (len(l2) > 30) err('encore.apexTrial.' + t + '[' + k + ']', '說明句超過 30 字：' + l2);
         const c = CARDS[x.card] || {};
-        add({ scene: '翻面・頂點卡的說明句（挑王牌面板、唱片資訊；家族預設或自己寫的 encore）', where: 'encore.apexTrial.' + t + '[' + k + ']', who: c.artist ? c.artist + '《' + c.album + '》' : x.card, text: l2, tag: C.encoreTag });
+        add({ scene: '翻面・頂點卡的說明句（挑銘盤面板、唱片資訊；家族預設或自己寫的 encore）', where: 'encore.apexTrial.' + t + '[' + k + ']', who: c.artist ? c.artist + '《' + c.album + '》' : x.card, text: l2, tag: C.encoreTag });
       });
     }
   }
@@ -805,14 +805,14 @@ if (C.v8 && C.v8.ui) {
     if (/[—–]|--/.test(v)) err(where, '破折號 → ' + v);
     add({ scene: 'v8・畫面字（唱片籤、盲選、唱片醫生整新、熟客委託；{x} 由畫面代入）', where, who: who || '（畫面字）', key: where.split('.').pop(), text: v, tag: C.v8Tag });
   };
-  for (const [k, v] of Object.entries(U8.tag || {})) { one('v8.ui.tag.' + k, v, 3); if (typeof v === 'string' && len(v) < 2) err('v8.ui.tag.' + k, '籤名要 2–3 字：' + v); }
+  for (const [k, v] of Object.entries(U8.tag || {})) { one('v8.ui.tag.' + k, v, ((C.v18 || {}).tag || {})[k] && !['first', 'mint', 'sign'].includes(k) ? 5 : 3); if (typeof v === 'string' && len(v) < 2) err('v8.ui.tag.' + k, '籤名要 2–3 字：' + v); }
   for (const [k, v] of Object.entries(U8.fx || {})) {
-    const nums = k === 'first' ? T8.first || {} : k === 'mint' ? T8.mint || {} : k === 'full' ? { hit: (T8.first || {}).hit, cut: (T8.mint || {}).cut } : {}, cap = k === 'full' ? 20 : 14;   // full＝三種一次全貼（v16 頂點名盤）：一句寫完三件，自己的寬度
+    const nums = k === 'first' ? T8.first || {} : k === 'mint' ? T8.mint || {} : k === 'full' ? { hit: (T8.first || {}).hit, cut: (T8.mint || {}).cut } : ((C.v18 || {}).tag || {})[k] || {}, cap = k === 'full' ? 20 : ['first', 'mint', 'sign'].includes(k) ? 14 : 32;   // full＝三種一次全貼（v16 頂點名盤）：一句寫完三件，自己的寬度
     const filled = typeof v === 'string' ? v.replace(/\{(\w+)\}/g, (m, p) => String(nums[p])) : v;
     one('v8.ui.fx.' + k, v, cap); if (typeof filled === 'string' && len(filled) > cap) err('v8.ui.fx.' + k, '代入數字後超過 ' + cap + ' 字：' + filled);
   }
   const TIP8 = { tipTag: 20, ownerAsk: 20 };
-  for (const [k, v] of Object.entries(U8)) if (k !== 'tag' && k !== 'fx' && k !== 'askBy') one('v8.ui.' + k, v, TIP8[k] || 30, /^owner/.test(k) ? '老闆' : null);
+  for (const [k, v] of Object.entries(U8)) if (k === 'fxGood') for (const [g, s] of Object.entries(v)) one('v8.ui.fxGood.' + g, s, 20); else if (k !== 'tag' && k !== 'fx' && k !== 'askBy') one('v8.ui.' + k, v, TIP8[k] || 30, /^owner/.test(k) ? '老闆' : null);
   // 委託（第 2 棒）：每位熟客自己的講法（askBy[熟客 id] 七句；≤24 字不算 {x}；who＝熟客名字）
   if (U8.askBy && typeof U8.askBy === 'object') for (const [w, L] of Object.entries(U8.askBy)) {
     const nm = (C.regulars && C.regulars[w] && C.regulars[w].name) || w;
@@ -1017,7 +1017,7 @@ const crowdNeedZh = (need, R) => {
     else if (k === 'dare') out.push('接了踢館帖');
     else if (k === 'firstRun') out.push('第一趟');
     else if (k === 'newFar') out.push('這一趟破最遠紀錄');
-    else if (k === 'ace') out.push('王牌走' + [].concat(v).map(t => T[t] || t).join('／'));
+    else if (k === 'ace') out.push('銘盤走' + [].concat(v).map(t => T[t] || t).join('／'));
     else if (k === 'encWon') out.push(v === false ? '還沒切磋贏過' : '切磋贏過（不分跟誰打）');
     else if (k === 'encLost') out.push(v === false ? '還沒切磋輸過' : '切磋輸過（不分跟誰打）');
     else out.push(k + '=' + JSON.stringify(v));
@@ -1148,7 +1148,7 @@ const quotesPaired = s => { let d = 0; for (const ch of s) { if (ch === '「') d
 {
   const R = C.regulars || {}, TV = C.triviaLines;
   const chatIds = new Set([].concat(C.chat || [], C.ownerChat || []).map(l => l && l.id));
-  const SRC_ZH = { bag: '開場・你包包那張（含輔助王牌）', shelf: '開場・他停那箱架上那張', own: '開場・他自己帶來的' };
+  const SRC_ZH = { bag: '開場・你包包那張（含輔助銘盤）', shelf: '開場・他停那箱架上那張', own: '開場・他自己帶來的' };
   if (C.trivia && !Array.isArray(TV)) err('triviaLines', 'C.trivia 有開關就要有 C.triviaLines 陣列');
   if (Array.isArray(TV)) {
     const ids = new Set(), cnt = {};
@@ -1254,7 +1254,7 @@ for (const x of shopLabels) if (!/\.note$/.test(x.where)) add({ scene: '店內�
 // 推薦語分組照這張卡真的出現在哪裡（COPY-18c：pitches.json 的 scene 是 v3 的分組，FEATURE 的卡被列在「老闆四張」）
 function pitchScene(id, p) {
   const TZ = { hall: '殿堂', pearl: '流亡', heresy: '異端' };
-  for (const t of Object.keys(C.aces || {})) if (C.aces[t] === id) return '王牌（' + (TZ[t] || t) + '）';
+  for (const t of Object.keys(C.aces || {})) if (C.aces[t] === id) return '銘盤（' + (TZ[t] || t) + '）';
   for (const t of Object.keys(C.gifts || {})) if ((C.gifts[t] || []).includes(id)) return '老闆四張・' + (TZ[t] || t);
   if (((C.bargain || {}).pool || []).includes(id)) return '特價箱';
   const en = Object.entries(C.enemies || {}).filter(([, e]) => (e.deck || []).includes(id)).map(([, e]) => e.name);
@@ -1274,7 +1274,7 @@ for (const [id, p] of Object.entries(pitches)) {
 for (const it of items) {
   if (it.where.startsWith('pitch#') || it.where.startsWith('shops/')) continue;
   for (const w of OLD_MECH) if (String(it.text).includes(w)) err(it.where, 'v3 拿掉的系統「' + w + '」→ ' + it.text);
-  if (String(it.text).includes('不會被剋')) err(it.where, '王牌沒有「不會被剋」了（FIXLIST 2）→ ' + it.text);
+  if (String(it.text).includes('不會被剋')) err(it.where, '銘盤沒有「不會被剋」了（FIXLIST 2）→ ' + it.text);
   if (/^(tutorial|coachTips|duelText|hints|hintLines|honesty|rules\.lines|lines\.)/.test(it.where)) {
     if (String(it.text).includes('晃')) err(it.where, '對決／教學的字不准有「晃」→ ' + it.text);
     if (String(it.text).includes('配件') && !/relic/i.test(it.where)) err(it.where, '「配件」只准出現在發燒配件的介面 → ' + it.text);

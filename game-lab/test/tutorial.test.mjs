@@ -3,11 +3,11 @@
 // 用 content.js 的 C.tutorial、tutorial.js 的純邏輯（stepsFor／createRunner／matches…）與真引擎（startFight(run, C, {tutorial:true})）：
 // 照教學的每一步餵 gate（跟 duel.js 送的一樣；v5 手風琴：點一張封面（疊著那排露出來的那一條）＝在那張打開 {kind:'card'} → 點屬性鈕＝丟 {kind:'throw'}；
 //   再點打開那張、點手牌外面 {kind:'collapse'} 教學中一律不放行、也不罵；沒有 {kind:'spread'} 了），丟出去時 resolveTurn。
-// 路線：三張王牌 × 特價箱 C(n,3) 種挑法（店主 11-16 換牌後 12 張＝220 種；原本 9 張 84 種）× {照做、真的點（card 帶 at 座標）、點錯、看唱片資訊}，每條：
-//   26 步照順序走完、每手 kind／toE／toP＝C.tutorial.expect、第 5 手剋不動（你 −(5−冷)）、第 6 手王牌 KO、前 5 手不 KO、學到 L1–L6、你沒倒。
+// 路線：三張銘盤 × 特價箱 C(n,3) 種挑法（店主 11-16 換牌後 12 張＝220 種；原本 9 張 84 種）× {照做、真的點（card 帶 at 座標）、點錯、看唱片資訊}，每條：
+//   26 步照順序走完、每手 kind／toE／toP＝C.tutorial.expect、第 5 手剋不動（你 −(5−冷)）、第 6 手銘盤 KO、前 5 手不 KO、學到 L1–L6、你沒倒。
 //   手牌 5 張（FIXLIST 11；CFG.handSize）：每一手開手時你手上都是 5 張、要教的那張在手上；第 5 手手指指的（blockedChoice 最左）＝特價箱挑的第 2 張。男子的暗手照舊 3 張。
-// v10（店主 2026-12-22「一開始的教學也沒有用到我後來更正的輔助牌模式」）：上面這些是舊教法（第 6 手丟 7 星王牌；?v9=0、?apex=0、舊存檔打到一半還在用），
-//   先把 C.v9.ace.on 關掉照舊驗；檔案最後的「v12」那幾段打開來驗新教法：六手全部換新劇本（第 4 手自己挑），第 6 手＝點王牌、播、看效果、照樣出一張。
+// v10（店主 2026-12-22「一開始的教學也沒有用到我後來更正的輔助牌模式」）：上面這些是舊教法（第 6 手丟 7 星銘盤；?v9=0、?apex=0、舊存檔打到一半還在用），
+//   先把 C.v9.ace.on 關掉照舊驗；檔案最後的「v12」那幾段打開來驗新教法：六手全部換新劇本（第 4 手自己挑），第 6 手＝點銘盤、播、看效果、照樣出一張。
 // 另外測：步驟資料（六手、字數、禁用字、目標名＝duel.js 的名字、allow、三角邊、小卡）、老闆說的話是真的、擋錯招（e2e #20 的純邏輯版）、
 // 重掛（依 duel.n 接到那一手）、跳過、放手、重看教學的包包（禮物＋特價箱 c／o／h 或上次序章挑的三張）。
 import path from 'path';
@@ -40,7 +40,7 @@ const COMBOS = [];
 for (let a = 0; a < POOL.length; a++) for (let b = a + 1; b < POOL.length; b++) for (let c = b + 1; c < POOL.length; c++) COMBOS.push([POOL[a], POOL[b], POOL[c]]);
 const IDS = ['m1', 'm2', 'm3', 'm4', 'm5', 'k0', 'k1', 'k2', 'k3', 'c0', 'c1', 'c2', 'c3', 'h0', 'h1', 'h2', 'h3', 'h4', 'b0', 'b1', 'b2', 'b3', 'b4', 'a1', 'a2', 'a3'];   // v5 教學（店主 11-12）：第 2–5 手前面加說明（讀提示）、第 3–5 手結算再講一次、第 4 手指相剋圖
 const LEARN_AT = { m4: 'L1', k3: 'L2', c3: 'L3', h3: 'L4', b3: 'L5', a3: 'L6' };
-const LEARNED = { L1: '同色比星數', L2: '冷門剋經典：大家都聽過的不稀奇', L3: '經典剋硬蕊：比不過名盤', L4: '硬蕊剋冷門：稀有不等於有料', L5: '差 2 星以上：剋不動', L6: '王牌 7 星，一場用一次' };   // §2.5.5；L2–L5 店主 11-12 改
+const LEARNED = { L1: '同色比星數', L2: '冷門剋經典：大家都聽過的不稀奇', L3: '經典剋硬蕊：比不過名盤', L4: '硬蕊剋冷門：稀有不等於有料', L5: '差 2 星以上：剋不動', L6: '銘盤 7 星，一場用一次' };   // §2.5.5；L2–L5 店主 11-12 改
 const TRI = { k1: ['oc'], k2: ['oc'], c1: ['ch'], c2: ['ch'], h1: ['ho'], h2: ['ho'], h4: ['oc', 'ch', 'ho'], b1: ['oc'], b2: ['oc'] };
 
 // 教學那場：跟 ui.js 一樣用 startFight(run, C, {tutorial:true})；包包＝老闆四張＋特價箱挑的三張（照挑的順序）
@@ -55,7 +55,7 @@ const actOf = pick => pick.i === 'ace' ? { ace: true } : { i: pick.i, attr: pick
 const cardAt = (duel, i) => i === 'ace' ? duel.p.ace : duel.p.hand[i];
 const idxOf = (duel, id) => duel.p.ace && duel.p.ace.id === id ? 'ace' : duel.p.hand.findIndex(c => c && c.id === id);
 const axisOf = duel => E.aceAxis(duel.p.ace);
-// duel.js 會送的 gate：點封面＝浮起（attr＝topAttr；王牌＝它那軸）、點屬性鈕＝丟、（API select(i,attr)）換預覽屬性
+// duel.js 會送的 gate：點封面＝浮起（attr＝topAttr；銘盤＝它那軸）、點屬性鈕＝丟、（API select(i,attr)）換預覽屬性
 const cardAct = (duel, i) => { const c = cardAt(duel, i); return { kind: 'card', i, attr: i === 'ace' ? axisOf(duel) : E.topAttr(c), id: c.id }; };
 const chipAct = (duel, i, attr) => { const c = cardAt(duel, i); return { kind: 'chip', i, attr: i === 'ace' ? axisOf(duel) : attr, id: c.id }; };
 const shotAct = (duel, i, attr) => { const c = cardAt(duel, i); return { kind: 'throw', i, attr: i === 'ace' ? axisOf(duel) : attr, id: c.id }; };
@@ -125,7 +125,7 @@ function route(tier, bargain, variant = 'plain', o = {}) {
       ok(TUT.isLift(s), tag + ' ' + s.id + ' 是點那張的步驟');
       if (variant === 'wrong') {
         const others = duel.p.hand.map((c, i) => i).filter(i => i !== want.i && duel.p.hand[i]);
-        if (want.i !== 'ace' && duel.p.ace && !duel.p.aceUsed) tryWrong(cardAct(duel, 'ace'), '點王牌');
+        if (want.i !== 'ace' && duel.p.ace && !duel.p.aceUsed) tryWrong(cardAct(duel, 'ace'), '點銘盤');
         if (others.length) { tryWrong(cardAct(duel, others[0]), '點別張的封面'); tryWrong(chipAct(duel, others[0], want.attr), '別張同色（API）'); }
         tryWrong(shotAct(duel, want.i, want.attr), '還沒浮起就丟');
       }
@@ -173,10 +173,10 @@ function route(tier, bargain, variant = 'plain', o = {}) {
 }
 
 // ---------------------------------------------------------------------------
-section('C.tutorial：聲望 18、六手課表、劇本（他出的牌與色、提示、手牌）、三王牌的 expect', () => {
+section('C.tutorial：聲望 18、六手課表、劇本（他出的牌與色、提示、手牌）、三銘盤的 expect', () => {
   eq(T.hp, 18, '教學場聲望 18');
   eq(C.enemies.man.hp, 10, '男子本身 10（直接開打）');
-  eq(T.lessons, ['mirror', 'oc', 'ch', 'ho', 'block', 'ace'], '課表：比星數、冷剋經、經剋硬、硬剋冷、差 2 星剋不動、王牌');
+  eq(T.lessons, ['mirror', 'oc', 'ch', 'ho', 'block', 'ace'], '課表：比星數、冷剋經、經剋硬、硬剋冷、差 2 星剋不動、銘盤');
   eq(T.plays.map(p => p.attr), ['c', 'c', 'h', 'o', 'c', 'c'], '他出 經→經→硬→冷→經→經');
   eq(T.hints, ['c5', 'c2', 'h2', 'o2', 'c4', 'c2'], '提示句照 §2.2.10');
   for (const t of TIERS) {
@@ -191,7 +191,7 @@ section('C.tutorial：聲望 18、六手課表、劇本（他出的牌與色、�
     eq(E.CFG.handSize, 5, '手牌 5 張（FIXLIST 11）');
     eq([E.CFG.enemyHand, duel.e.hand.length], [3, 3], t + ' 男子的暗手 3 張（CFG.enemyHand）');
     eq(duel.p.hand.map(c => c.id), s.hand.concat(run.bag.slice(4)).slice(0, E.CFG.handSize), t + ' 起手照劇本：四張＋特價箱挑的第 1 張');
-    eq(duel.p.ace.id, C.aces[t], t + ' 王牌');
+    eq(duel.p.ace.id, C.aces[t], t + ' 銘盤');
     ok(events.length && events[0].t === 'hand' && events[0].n === 1 && events[0].hint.line === 'c5', t + ' 開場事件 hand 1、提示 c5');
   }
   const run = E.newRun(C, { seedKey: 'skip', nightNo: 1, ace: 'pearl', prologue: true });
@@ -248,23 +248,23 @@ section('步驟資料：26 步、六手、≤25 字、禁用字、目標名＝du
       const p = pick[s.hand - 1];
       if (s.kind === 'do' && !s.allow.throw) {        // 點那張（疊著時 tutorial.js 先指 'hand'）
         ok(TUT.isLift(s), t + ' ' + s.id + ' isLift');
-        if (p === 'ace') { eq(s.allow, { ace: true }, t + ' ' + s.id + ' 第 6 手只放行王牌'); eq([s.target, s.point], [['card-ace'], 'card-ace'], t + ' ' + s.id + ' 洞＝王牌封面、手指指它'); }
+        if (p === 'ace') { eq(s.allow, { ace: true }, t + ' ' + s.id + ' 第 6 手只放行銘盤'); eq([s.target, s.point], [['card-ace'], 'card-ace'], t + ' ' + s.id + ' 洞＝銘盤封面、手指指它'); }
         else if (p === 'blocked:o') { eq(s.allow, { card: { blocked: 'o' } }, t + ' ' + s.id + ' 第 5 手只放行 blockedChoice 那張'); eq([s.target, s.point], [['card:blocked:o'], 'card:blocked:o'], t + ' ' + s.id + ' 手指 card:blocked:o'); }
         else { eq(s.allow, { card: { id: p.id } }, t + ' ' + s.id + ' 只放行 pick 那張'); eq([s.target, s.point], [['card:id:' + p.id], 'card:id:' + p.id], t + ' ' + s.id + ' 洞＝那張封面、手指指它'); }
       }
       if (s.kind === 'do' && s.allow.throw) {         // 點那個屬性＝丟
         ok(!TUT.isLift(s) && TUT.isCommit(s), t + ' ' + s.id + ' isCommit');
-        if (p === 'ace') { eq(s.allow, { throw: true, ace: true }, t + ' ' + s.id + ' 只放行王牌那顆'); eq([s.target, s.point, s.look], [['chip-ace'], 'chip-ace', ['card-ace']], t + ' ' + s.id + ' 洞＝王牌那顆、看得到王牌'); }
+        if (p === 'ace') { eq(s.allow, { throw: true, ace: true }, t + ' ' + s.id + ' 只放行銘盤那顆'); eq([s.target, s.point, s.look], [['chip-ace'], 'chip-ace', ['card-ace']], t + ' ' + s.id + ' 洞＝銘盤那顆、看得到銘盤'); }
         else if (p === 'blocked:o') { eq(s.allow, { throw: true, chip: { blocked: 'o' } }, t + ' ' + s.id + ' 只放行 blockedChoice 那張的冷門'); eq([s.target, s.point, s.look], [['chip:blocked:o'], 'chip:blocked:o', ['card:blocked:o']], t + ' ' + s.id + ' 手指 chip:blocked:o'); }
         else { eq(s.allow, { throw: true, chip: { id: p.id, attr: p.attr } }, t + ' ' + s.id + ' 只放行那張那色'); eq([s.target, s.point, s.look], [['chip:id:' + p.id + ':' + p.attr], 'chip:id:' + p.id + ':' + p.attr, ['card:id:' + p.id]], t + ' ' + s.id + ' 洞＝那顆屬性鈕、看得到那張'); }
       }
     }
-    eq(S.find(s => s.id === 'a3').text, T.steps.find(s => s.id === 'a3').text[t], t + ' a3 用這張王牌的那句');
+    eq(S.find(s => s.id === 'a3').text, T.steps.find(s => s.id === 'a3').text[t], t + ' a3 用這張銘盤的那句');
   }
 });
 
 // ---------------------------------------------------------------------------
-section('老闆說的話是真的：提示、點破的關鍵字、三相剋、剋中扣你那顆星、剋不動、王牌 7 星', () => {
+section('老闆說的話是真的：提示、點破的關鍵字、三相剋、剋中扣你那顆星、剋不動、銘盤 7 星', () => {
   const hint = id => C.hints[id[0]].find(h => h.id === id);
   ok(T.steps.find(s => s.id === 'm1').target.includes('e-hint'), 'm1 指著提示句');
   const key1 = hint(T.hints[0]).key;
@@ -285,8 +285,8 @@ section('老闆說的話是真的：提示、點破的關鍵字、三相剋、�
     eq(c1.toE, c1.pStar - c1.eStar, t + ' m4 多的扣差額');
     ok(c2.kind === 'counter' && c2.toE === c2.pStar, t + ' k3「剋中：用你那顆星扣他」', c2);
     ok(c5.kind === 'mirrorLose' && c5.blocked === 'gap' && c5.eStar - c5.pStar >= 2 && c5.toP === c5.eStar - c5.pStar, t + ' b3／b4「他高你 2 星以上，戳不動」「剋不動，就改比星數」', c5);
-    eq(c6.pStar, 7, t + ' a1「王牌：7 星」');
-    eq(E.CFG.aceStar, 7, '王牌 7 星');
+    eq(c6.pStar, 7, t + ' a1「銘盤：7 星」');
+    eq(E.CFG.aceStar, 7, '銘盤 7 星');
   }
   const a3 = T.steps.find(s => s.id === 'a3').text;
   const hall = route('hall', null).clashes[5], pearl = route('pearl', null).clashes[5], heresy = route('heresy', null).clashes[5];
@@ -296,7 +296,7 @@ section('老闆說的話是真的：提示、點破的關鍵字、三相剋、�
 });
 
 // ---------------------------------------------------------------------------
-section('三王牌 × 特價箱 C(n,3) 種挑法 × {照做、真的點、點錯、看唱片資訊}：26 步走完、每手＝expect、第 6 手 KO、學到 L1–L6', () => {
+section('三銘盤 × 特價箱 C(n,3) 種挑法 × {照做、真的點、點錯、看唱片資訊}：26 步走完、每手＝expect、第 6 手 KO、學到 L1–L6', () => {
   // 店主 11-16 特價箱換牌（12–15 張，每張最高 ≤3、加總 ≤5）：原本 9 張 84 種；現在 n 張 C(n,3) 種，全部照樣走
   const nP = POOL.length;
   ok(nP >= 12 && nP <= 15, '特價箱 12–15 張，現在 ' + nP);
@@ -320,8 +320,8 @@ section('三王牌 × 特價箱 C(n,3) 種挑法 × {照做、真的點、點錯
       ok(c5 && combo.includes(c5.pCard.id) && c5.pAttr === 'o' && c5.pStar <= 3 && c5.toP === 5 - c5.pStar, r.tag + ' 第 5 手：特價箱那張冷 ≤3 → 剋不動、你 −(5−冷)', c5);
       eq(r.hints, T.hints, r.tag + ' 每手提示句照劇本');
       ok(r.hpAfter.slice(0, 5).every(([, eh]) => eh > 0), r.tag + ' 前 5 手不 KO');
-      ok(r.over && r.over.win === true && r.over.by === 'hp' && r.clashes.length === 6, r.tag + ' 第 6 手王牌 KO', r.over);
-      ok(r.clashes[5].ace === true, r.tag + ' 第 6 手丟的是王牌');
+      ok(r.over && r.over.win === true && r.over.by === 'hp' && r.clashes.length === 6, r.tag + ' 第 6 手銘盤 KO', r.over);
+      ok(r.clashes[5].ace === true, r.tag + ' 第 6 手丟的是銘盤');
       ok(r.hpAfter.every(([ph]) => ph > 0), r.tag + ' 你沒倒');
       eq(r.state, 'done', r.tag + ' 教學完成');
       eq(r.learned, ['L1', 'L2', 'L3', 'L4', 'L5', 'L6'], r.tag + ' 六張小卡照順序');
@@ -330,11 +330,11 @@ section('三王牌 × 特價箱 C(n,3) 種挑法 × {照做、真的點、點錯
       if (variant === 'info') ok(r.infoOk >= 18, r.tag + ' 每一步都能看唱片資訊（' + r.infoOk + ' 次）');
     }
   }
-  eq(n, 3 * COMBOS.length * 4, '路線數 3 王牌 × ' + COMBOS.length + ' 種 × 4 種點法');
+  eq(n, 3 * COMBOS.length * 4, '路線數 3 銘盤 × ' + COMBOS.length + ' 種 × 4 種點法');
 });
 
 // ---------------------------------------------------------------------------
-section('擋錯招（e2e #20 的純邏輯版）：第 1 手點別張／王牌、點同張別色、第 5 手點不是 blockedChoice 的那張 → 不前進、標 wrong；收回手牌不罵', () => {
+section('擋錯招（e2e #20 的純邏輯版）：第 1 手點別張／銘盤、點同張別色、第 5 手點不是 blockedChoice 的那張 → 不前進、標 wrong；收回手牌不罵', () => {
   for (const t of TIERS) {
     const { duel } = tutDuel(t);
     const R = TUT.createRunner(C, t, duel, { engine: E });
@@ -469,16 +469,16 @@ section('跳過、放手、輸了：狀態、gate 全放行', () => {
 
 // ---------------------------------------------------------------------------
 // 店主 12-10（v7 試玩回饋二）：「牌除非數值都一樣很高不然主要是看數據最高的」
-section('教學每一手出最高軸：他的六手、你的第 1–4 手（老闆四張）出的屬性＝那張最高的那一軸（並列最高才可以挑）；第 6 手王牌', () => {
+section('教學每一手出最高軸：他的六手、你的第 1–4 手（老闆四張）出的屬性＝那張最高的那一軸（並列最高才可以挑）；第 6 手銘盤', () => {
   const top = c => Math.max(c.c, c.o, c.h);
   C.tutorial.plays.forEach((p, k) => { const c = C.cards[p.id]; ok(c && c[p.attr] === top(c), '他第 ' + (k + 1) + ' 手 ' + p.id + ' 出 ' + p.attr + '＝最高軸', c && { c: c.c, o: c.o, h: c.h }); });
   for (const t of ['hall', 'pearl', 'heresy']) {
     const S = C.tutorial.script[t];
     S.pick.slice(0, 4).forEach((p, k) => { const c = C.cards[p.id]; ok(c && c[p.attr] === top(c), t + ' 你第 ' + (k + 1) + ' 手 ' + p.id + ' 出 ' + p.attr + '＝最高軸', c && { c: c.c, o: c.o, h: c.h }); });
     eq(S.pick.slice(0, 4).map(p => p.attr), ['c', 'o', 'c', 'h'], t + ' 前四手的屬性照課表（比星數、冷剋經、經剋硬、硬剋冷）');
-    const A = C.cards[C.aces[t]]; ok(A[E.TIER_AXIS[t]] === 7 && top(A) === 7, t + ' 王牌那軸 7 星');
+    const A = C.cards[C.aces[t]]; ok(A[E.TIER_AXIS[t]] === 7 && top(A) === 7, t + ' 銘盤那軸 7 星');
     const four = C.tutorial.expect[t].slice(0, 4).reduce((a, x) => a + x.toE, 0);
-    eq(four, 16, t + ' 前四手他扣 16（< ' + C.tutorial.hp + '，第 6 手王牌才倒）');
+    eq(four, 16, t + ' 前四手他扣 16（< ' + C.tutorial.hp + '，第 6 手銘盤才倒）');
   }
 });
 
@@ -500,8 +500,8 @@ section('matches／chipOk：點那張認 id／blocked／ace；點屬性（丟）
   ok(!TUT.matches(k2, shotAct(duel, iKF, 'c'), ctx), 'k2 點《大地》的經典（不是手指指的那一顆）：擋');
   ok(!TUT.matches(m3, shotAct(duel, iKF, 'c'), ctx), 'm3 丟別張：擋');
   ok(TUT.matches(m3, shotAct(duel, iLow, 'c'), ctx), 'm3 丟 Random Access Memories 的經典：放行');
-  ok(TUT.matches({ allow: { ace: true } }, { kind: 'card', i: 'ace', attr: 'c', id: C.aces.hall }, ctx), 'allow.ace：點王牌封面');
-  ok(TUT.matches({ allow: { throw: true, ace: true } }, { kind: 'throw', i: 'ace', attr: 'c', id: C.aces.hall }, ctx) && !TUT.matches({ allow: { throw: true, ace: true } }, shotAct(duel, 0, 'c'), ctx), 'allow throw＋ace：只丟王牌');
+  ok(TUT.matches({ allow: { ace: true } }, { kind: 'card', i: 'ace', attr: 'c', id: C.aces.hall }, ctx), 'allow.ace：點銘盤封面');
+  ok(TUT.matches({ allow: { throw: true, ace: true } }, { kind: 'throw', i: 'ace', attr: 'c', id: C.aces.hall }, ctx) && !TUT.matches({ allow: { throw: true, ace: true } }, shotAct(duel, 0, 'c'), ctx), 'allow throw＋ace：只丟銘盤');
   ok(!TUT.matches({ allow: { ace: true } }, cardAct(duel, 0), ctx), 'allow.ace：點別張擋');
   const bk = { o: { i: 2, attr: 'o' } };
   ok(TUT.matches({ allow: { card: { blocked: 'o' } } }, cardAct(duel, 2), Object.assign({}, ctx, { blocked: bk })) && !TUT.matches({ allow: { card: { blocked: 'o' } } }, cardAct(duel, 1), Object.assign({}, ctx, { blocked: bk })), 'allow.card.blocked：只認 blockedChoice 那張');
@@ -560,7 +560,7 @@ section('tutorial.js 在 Node 只輸出純邏輯，不碰 DOM／localStorage；v
 });
 
 // ===========================================================================
-// v10：第 6 手教輔助牌（C.v9.ace.tut；engine.tutOf）：王牌不佔手，播完照樣出一張
+// v10：第 6 手教輔助牌（C.v9.ace.tut；engine.tutOf）：銘盤不佔手，播完照樣出一張
 // v12（2026-12-23）：六手整個換新劇本——字與步驟全部換掉（C.tutorial.steps 一個字不動，?v9=0、?apex=0 照舊用舊的）、第 4 手自己挑、字裡的數字用算的。
 //   這裡驗資料與走法（每一條特價箱挑法 × 照做／點錯／看唱片資訊）；第 4 手、冷門流第 6 手「每一張挑得下去的」全部走一遍在 test/v12-t.test.mjs
 // ===========================================================================
@@ -570,7 +570,7 @@ const ALL12 = ['s1a', 's1b', 's1c', 's1d', 's1e', 's2a', 's2b', 's2c', 's3a', 's
 const SIX12 = { hall: ['s6b', 's6c', 's6d', 's6e', 's6f', 's6i'], pearl: ['s6b', 's6c', 's6d', 's6g', 's6h', 's6j', 's6k'], heresy: ['s6a', 's6b', 's6c', 's6d', 's6e', 's6f', 's6i'] };
 const IDS10 = Object.fromEntries(TIERS.map(t => [t, ALL12.slice(0, 22).concat(SIX12[t])]));      // 那一派的步驟（有的步驟有條件，那一場用不到就跳過）
 const LEARN10 = { s1e: 'L1', s2c: 'L2', s3c: 'L3', s4e: 'L4', s5d: 'L5', s6i: 'L6', s6j: 'L6', s6k: 'L6' };
-const NEW_LEARNED = { L1: '同一種比星數，差幾顆就扣幾點', L5: '差 2 星以上：剋不動，改比星數', L6: '王牌一場播一次，播完照樣出一張' };
+const NEW_LEARNED = { L1: '同一種比星數，差幾顆就扣幾點', L5: '差 2 星以上：剋不動，改比星數', L6: '銘盤一場播一次，播完照樣出一張' };
 const HP10 = { hall: 19, pearl: 20, heresy: 19 };
 const apexAct = op => ({ kind: 'apex', op, id: 'ace' });
 // 序章那一箱：冷門 4、經典 1、硬蕊 1（engine bargainLane）→ 挑三張最多一張經典、一張硬蕊。重看教學用的也是序章挑的那三張
@@ -606,22 +606,22 @@ function route10(tier, bargain, variant = 'plain', o = {}) {
     if (variant === 'info') { const idx = R.idx; ok(R.gate({ kind: 'info', where: 'e-rec' }) === true && R.gate({ kind: 'close' }) === true && R.idx === idx, tag + ' ' + s.id + ' 看唱片資訊放行、不前進'); }
     out.steps.push(s.id); out.texts[s.id] = R.textOf(s); out.words[duel.n - 1] = R.words();
     if (s.kind === 'say') {
-      if (variant === 'wrong') { no(cardAct(duel, 0), '說明步點封面'); if (!P.aceUsed) no(apexAct('open'), '說明步點王牌'); }
+      if (variant === 'wrong') { no(cardAct(duel, 0), '說明步點封面'); if (!P.aceUsed) no(apexAct('open'), '說明步點銘盤'); }
       if (s.learn) out.learnedAt[s.learn] = s.id;
       R.done(); continue;
     }
     const al = s.allow;
     if (al.apex) {
       if (variant === 'wrong') {
-        no(apexAct(al.apex === 'open' ? 'use' : 'open'), '王牌的順序顛倒');
-        no(apexAct('close'), '把王牌那一頁收掉');
-        for (const i of [0, 4]) { no(cardAct(duel, i), '該點王牌的時候點唱片'); no(shotAct(duel, i, 'c'), '該點王牌的時候出唱片'); }
+        no(apexAct(al.apex === 'open' ? 'use' : 'open'), '銘盤的順序顛倒');
+        no(apexAct('close'), '把銘盤那一頁收掉');
+        for (const i of [0, 4]) { no(cardAct(duel, i), '該點銘盤的時候點唱片'); no(shotAct(duel, i, 'c'), '該點銘盤的時候出唱片'); }
         ok(R.gate({ kind: 'collapse' }) === false && !R.last.wrong, tag + ' ' + s.id + ' 點空白：不放行、不罵');
       }
       ok(R.gate(apexAct(al.apex)) === true && R.last.final === true && !R.last.commit, tag + ' ' + s.id + ' 放行（不算出手）');
       if (al.apex === 'use') {
         const hp0 = [P.hp, duel.e.hp], n0 = duel.n, look = E.apexLook(duel), evs = E.activateApex(duel), ev = evs.find(e => e.t === 'apex');
-        ok(ev && duel.n === n0 && !duel.over, tag + ' 播王牌不佔這一手', ev);
+        ok(ev && duel.n === n0 && !duel.over, tag + ' 播銘盤不佔這一手', ev);
         out.apex = { ev, hp0, hp1: [P.hp, duel.e.hp], look, hint: E.view(duel).hint };
       }
       continue;
@@ -644,7 +644,7 @@ function route10(tier, bargain, variant = 'plain', o = {}) {
       if (variant === 'wrong') {
         const bad = TUT.isFree(s) ? others.filter(i => rawTag(duel, i, faceOf(duel, i)) !== 'win') : others;
         if (bad.length) no(cardAct10(duel, bad[0]), '點別張');
-        no(shotAct(duel, want.i, want.attr), '還沒打開就出'); if (!P.aceUsed) no(apexAct('open'), '還沒教到就點王牌');
+        no(shotAct(duel, want.i, want.attr), '還沒打開就出'); if (!P.aceUsed) no(apexAct('open'), '還沒教到就點銘盤');
       }
       const a = cardAct10(duel, want.i); if (variant === 'tap') a.at = { x: 120, y: 560 };
       ok(R.gate(a) === true && R.last.final === true, tag + ' ' + s.id + ' 點那張', a);
@@ -659,7 +659,7 @@ function route10(tier, bargain, variant = 'plain', o = {}) {
       const bad = i => ATTRS.filter(x => rawTag(duel, i, x) !== 'win');
       if (TUT.isFree(s)) { for (const x of bad(want.i)) no(shotAct(duel, want.i, x), '出同張、不是「剋他」的那一種 ' + x); }
       else { no(shotAct(duel, others[0], want.attr), '出別張'); for (const x of ATTRS.filter(x => x !== want.attr)) no(shotAct(duel, want.i, x), '出同張別的屬性 ' + x); }
-      if (!P.aceUsed) no(apexAct('open'), '還沒教到就點王牌');
+      if (!P.aceUsed) no(apexAct('open'), '還沒教到就點銘盤');
     }
     out.hints.push(E.view(duel).hint.line);
     const act = { i: want.i, attr: want.attr }, pv = E.preview(duel, act, { i: duel.plan.idx, attr: duel.plan.attr }), tagWas = rawTag(duel, want.i, want.attr);
@@ -699,7 +699,7 @@ section('v12 總開關與資料：出貨＝開；tutOf 換掉步驟、聲望與�
   }
   eq(JSON.stringify(C.tutorial), SRC0, 'C.tutorial 一個字都沒被改到');
   C.v9.ace.on = false; ok(E.tutOf(C, 'hall') === T, '關掉＝C.tutorial 本身'); eq(TUT.stepsFor(C, 'hall').map(s => s.id), IDS, '關掉＝舊的 26 步'); C.v9.ace.on = true;
-  // 舊的那一場（進行中的舊存檔、?apex=0）：王牌不是輔助牌＝照舊教 7 星
+  // 舊的那一場（進行中的舊存檔、?apex=0）：銘盤不是輔助牌＝照舊教 7 星
   for (const t of TIERS) { const d = TUT.replayDuel(C, t, 7, E, { apex: false }).duel; ok(!(d.p.ability && d.p.ability.v10), t + ' ?apex=0 的那場不是輔助牌'); const R0 = TUT.createRunner(C, t, d, { engine: E }); eq(R0.steps.map(s => s.id), IDS, t + ' 那一場照舊的 26 步教'); eq([R0.v12, R0.words()], [false, null], t + ' 那一場不走新教學的那幾條（標籤全部都畫）'); }
 });
 
@@ -727,8 +727,8 @@ section('v12 步驟資料：≤25 字、沒有禁用字也沒有舊說法、目�
       ok(s.kind === 'say' ? !s.allow : !!s.allow, t + ' ' + s.id + ' 說明步不放行、操作步寫清楚放行什麼');
       if (s.kind === 'do') ok(s.bubble === 'free', t + ' ' + s.id + ' 操作步的泡泡放空的地方（不蓋要點的東西）');
     }
-    eq([by('s6b').allow, by('s6b').point, by('s6c').allow, by('s6c').point], [{ apex: 'open' }, 'card-ace', { apex: 'use' }, 'apex-go'], t + ' s6b 點王牌、s6c 按大封面');
-    ok(!TUT.isCommit(by('s6c')) && !TUT.isLift(by('s6b')), t + ' 播王牌不算出手、也不算打開唱片');
+    eq([by('s6b').allow, by('s6b').point, by('s6c').allow, by('s6c').point], [{ apex: 'open' }, 'card-ace', { apex: 'use' }, 'apex-go'], t + ' s6b 點銘盤、s6c 按大封面');
+    ok(!TUT.isCommit(by('s6c')) && !TUT.isLift(by('s6b')), t + ' 播銘盤不算出手、也不算打開唱片');
     // 自己挑的：第 4 手（三派）、第 6 手（冷門流）
     eq(S.filter(TUT.isFree).map(s => s.id), t === 'pearl' ? ['s4c', 's4d', 's6g', 's6h'] : ['s4c', 's4d'], t + ' 自己挑的那幾步');
     eq([by('s4c').allow, by('s4d').allow], t === 'pearl' ? [{ free: 'win', best: true }, { free: 'win', throw: true, best: true }] : [{ free: 'win' }, { free: 'win', throw: true }], t + ' 第 4 手：寫「剋他」的都收（冷門流只收星數最多的那張）');
@@ -739,17 +739,17 @@ section('v12 步驟資料：≤25 字、沒有禁用字也沒有舊說法、目�
     eq(['s2a', 's2b', 's3a', 's3b', 's4c', 's4d', 's5a', 's5c'].map(id => (by(id).tri || [])[0]), ['oc', 'oc', 'ch', 'ch', 'ho', 'ho', 'oc', 'oc'], t + ' 三角亮的那一條');
     eq(S.filter(s => s.bump).map(s => s.id + s.bump), ['s2chit', 's3chit', 's4ehit', 's5dbounce'].concat(t === 'pearl' ? ['s6jhit', 's6khit'] : ['s6ihit']), t + ' 撞牌：剋中的撞、剋不動的彈回');
     ok(S.filter(s => s.learn).every(s => TUT.atResolve(s) && LEARN10[s.id] === s.learn), t + ' 小卡都在結算那一句給');
-    ok(by('s6d').after === 'apex', t + ' s6d 等王牌演完');
+    ok(by('s6d').after === 'apex', t + ' s6d 等銘盤演完');
     // 老闆在講他說的那一種、他說的那句話：泡泡放舞台那塊空地，封套與那句話都不蓋；講到的一起亮（T-4）
     const b4 = by('s4b'), b6 = by('s6d'); eq([b4.look, b4.bubble, b4.keep], [['t:said'], 'free', ['v9-say', 't:row']], t + ' s4b 框相剋圖：泡泡放舞台、他說要出的那張亮著');
     eq([b6.look, b6.bubble, b6.keep], t === 'heresy' ? [['t:line'], 'free', ['v9-say', 't:row']] : [undefined, undefined, undefined], t + ' s6d ' + (t === 'heresy' ? '他那句話亮著、泡泡放舞台' : '照舊'));
   }
   // 規格的原話（老闆五條好句）沒被動到
   const flatAll = U12.steps.flatMap(s => typeof s.text === 'object' ? Object.values(s.text) : [s.text]);
-  for (const q of ['硬蕊剋冷門：稀有，不等於有料。', '說一套、出一套，被王牌掀開了。', '經典剋硬蕊：名盤是時間淬煉過的。']) ok(flatAll.includes(q), '照用的那一句：' + q);
+  for (const q of ['硬蕊剋冷門：稀有，不等於有料。', '說一套、出一套，被銘盤掀開了。', '經典剋硬蕊：名盤是時間淬煉過的。']) ok(flatAll.includes(q), '照用的那一句：' + q);
 });
 
-section('v12 三派 × 序章挑得到的每一種特價箱 × {照做、真的點、點錯、看唱片資訊}：走完、第 6 手先播王牌再出一張、他剛好倒、學到 L1–L6；王牌從頭到尾不佔手', () => {
+section('v12 三派 × 序章挑得到的每一種特價箱 × {照做、真的點、點錯、看唱片資訊}：走完、第 6 手先播銘盤再出一張、他剛好倒、學到 L1–L6；銘盤從頭到尾不佔手', () => {
   let n = 0;
   for (const t of TIERS) for (let k = 0; k < REAL.length; k++) for (const variant of ['plain', 'tap', 'wrong', 'info']) {
     const r = route10(t, k % 2 ? REAL[k].slice().reverse() : REAL[k], variant, { seedKey: 'tut10-' + t + '-' + k }), exp = r.T.expect[t]; n++;
@@ -761,7 +761,7 @@ section('v12 三派 × 序章挑得到的每一種特價箱 × {照做、真的�
     eq(r.hints, r.T.hints, r.tag + ' 每手提示句照劇本');
     eq(r.clashes.map(c => c.tagWas), ['tie', 'win', 'win', 'win', 'hard', 'win'], r.tag + ' 出下去之前那張寫的：比星、剋他、剋他、剋他、難剋、剋他');
     ok(r.hpAfter.slice(0, 5).every(([p, e]) => p > 0 && e > 0) && r.over && r.over.win && r.over.by === 'hp', r.tag + ' 前 5 手沒人歸零、第 6 手他歸零', r.hpAfter);
-    ok(r.duel.p.aceUsed === true && r.apex && r.apex.ev.n === 6, r.tag + ' 王牌在第 6 手用掉');
+    ok(r.duel.p.aceUsed === true && r.apex && r.apex.ev.n === 6, r.tag + ' 銘盤在第 6 手用掉');
     eq(r.words, U12.words.concat([null]), r.tag + ' 標籤一手多一個、第 6 手全部');
     eq([r.state, r.learned], ['done', ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']], r.tag + ' 走完、六張小卡');
     ok(Object.entries(r.learnedAt).every(([L, id]) => LEARN10[id] === L) && Object.keys(r.learnedAt).length === 6, r.tag + ' 小卡在對的步驟', r.learnedAt);
@@ -770,7 +770,7 @@ section('v12 三派 × 序章挑得到的每一種特價箱 × {照做、真的�
   eq(n, 3 * REAL.length * 4, '路線數'); ok(REAL.length >= 60, '序章挑得到的組合（不看順序）' + REAL.length + ' 種');
 });
 
-section('v12 老闆說的話是真的：字裡的數字＝引擎真的算出來的；三派第 6 手都是「沒有王牌就難，播了就通」', () => {
+section('v12 老闆說的話是真的：字裡的數字＝引擎真的算出來的；三派第 6 手都是「沒有銘盤就難，播了就通」', () => {
   for (const t of TIERS) {
     const r = route10(t, null), cl = r.clashes, x = r.texts, [c5, c6] = cl.slice(4), A = r.apex, cid = r.duel.p.ability.id;
     // 每一手：老闆唸的星數、扣幾點
@@ -785,7 +785,7 @@ section('v12 老闆說的話是真的：字裡的數字＝引擎真的算出來�
     eq(c6.kind, 'counter', t + ' 第 6 手剋中');
     if (t === 'hall') {
       eq(cid, 'okc-airbag', '經典流是 OK Computer');
-      ok(c5.toP > 0 && A.ev.heal === Math.min(4, c5.toP) && A.hp1[0] === A.hp0[0] + A.ev.heal, 's6b「剛剛扣的聲望，播王牌補回來」、s6d「補回來了」：第 5 手扣 ' + c5.toP + '、補 ' + A.ev.heal, A);
+      ok(c5.toP > 0 && A.ev.heal === Math.min(4, c5.toP) && A.hp1[0] === A.hp0[0] + A.ev.heal, 's6b「剛剛扣的聲望，播銘盤補回來」、s6d「補回來了」：第 5 手扣 ' + c5.toP + '、補 ' + A.ev.heal, A);
       eq([A.look.from, A.look.to], [A.hp0[0], A.hp1[0]], '「現在播：聲望 a → b」說的就是真的');
       eq(x.s6e, `這次他只有 ${c6.eStar} 顆星，剋得動。扣 ${c6.pStar} 就歸零。`, 's6e 的兩個數字'); ok(c5.eStar - c5.pStar >= 2 && c6.eStar - c6.pStar < 2 && c5.eAttr === c6.eAttr, 's6e「這次…剋得動」：上一手同一種差 2 星以上剋不動，這一手不是', [c5, c6]); ok(c6.pStar >= r.hpAfter[4][1] && c6.toE === c6.pStar, 's6e「就歸零」是真的', c6);
     }
@@ -793,7 +793,7 @@ section('v12 老闆說的話是真的：字裡的數字＝引擎真的算出來�
       eq(cid, 'zodiac-borrow', '冷門流是 Zodiac');
       ok(c5.blocked === 'gap' && c5.eCard.id === c6.eCard.id, 's6b「又是那張大名盤」：第 5、6 手他出同一張', [c5.eCard.id, c6.eCard.id]);
       ok(c6.toE === c6.eStar && c6.toE === 5, 's6j「照他的 5 顆星扣」', c6);
-      eq(c6.eStar - c6.pStar >= 2 ? x.s6j : x.s6k, (c6.eStar - c6.pStar >= 2 ? '靠王牌才剋得動，' : '播了王牌，') + `照他的 ${c6.eStar} 顆星扣。`, '本來就剋得動的那張不說「靠王牌才剋得動」');
+      eq(c6.eStar - c6.pStar >= 2 ? x.s6j : x.s6k, (c6.eStar - c6.pStar >= 2 ? '靠銘盤才剋得動，' : '播了銘盤，') + `照他的 ${c6.eStar} 顆星扣。`, '本來就剋得動的那張不說「靠銘盤才剋得動」');
     }
     if (t === 'heresy') {
       eq(cid, 'filth-expose', '異端流是 Filth');
@@ -801,14 +801,14 @@ section('v12 老闆說的話是真的：字裡的數字＝引擎真的算出來�
       ok(c6.pAttr === 'c' && BEATS.c === 'h', 's6e「硬蕊怕經典」');
       eq(A.ev.open.id, c6.eCard.id, '掀開的那張＝他真的出的那張');
     }
-    // 沒播王牌：同一張出下去就倒不了他（王牌有用）
+    // 沒播銘盤：同一張出下去就倒不了他（銘盤有用）
     if (t !== 'heresy') { const { duel } = tutDuel10(t); const X = E.tutOf(C, t); for (let h = 0; h < 5; h++) { const w = target10(duel, X.script[t].pick[h]); E.resolveTurn(duel, { i: w.i, attr: w.attr }, {}); }
       const w = target10(duel, X.script[t].pick[5]), c = E.resolveTurn(duel, { i: w.i, attr: w.attr }, {}).find(e => e.t === 'clash');
       if (t === 'pearl') ok(c.blocked === 'gap' && !duel.over, 'Zodiac 沒播：同一張又剋不動', c); else ok(duel.p.hp < r.duel.p.hp, 'OK Computer 沒播：聲望少 ' + (r.duel.p.hp - duel.p.hp)); }
   }
 });
 
-section('v12 重新整理：每一手接在那一手的第一步；王牌已經播了、唱片還沒出＝接在 s6d（不會再叫你點一顆已經沒有的鈕）；跳過、放手照舊全放行', () => {
+section('v12 重新整理：每一手接在那一手的第一步；銘盤已經播了、唱片還沒出＝接在 s6d（不會再叫你點一顆已經沒有的鈕）；跳過、放手照舊全放行', () => {
   const firstOf = { 1: 's1a', 2: 's2a', 3: 's3a', 4: 's4a', 5: 's5a' };
   for (const t of TIERS) {
     let { duel } = tutDuel10(t); const X = E.tutOf(C, t);
@@ -821,7 +821,7 @@ section('v12 重新整理：每一手接在那一手的第一步；王牌已經�
     E.activateApex(duel);
     duel = JSON.parse(JSON.stringify(duel));
     const R = TUT.createRunner(C, t, duel, { engine: E });
-    eq(R.cur().id, 's6d', t + ' 播完王牌重新整理：接在 s6d');
+    eq(R.cur().id, 's6d', t + ' 播完銘盤重新整理：接在 s6d');
     // 接著走完
     for (let g = 0; g < 9 && R.state === 'run'; g++) {
       if (!R.settle()) break; const s = R.begin(); if (s.kind === 'say') { R.done(); continue; }
@@ -830,9 +830,9 @@ section('v12 重新整理：每一手接在那一手的第一步；王牌已經�
       while (R.state === 'run' && TUT.atResolve(R.settle())) { R.begin(); R.done(); } R.resolved(evs);
     }
     eq([R.state, duel.over && duel.over.win], ['done', true], t + ' 接回來也走得完');
-    const R2 = TUT.createRunner(C, t, tutDuel10(t).duel, { engine: E }); R2.skip(); ok(R2.gate(apexAct('open')) && R2.gate(apexAct('use')) && R2.gate(cardAct(tutDuel10(t).duel, 0)), t + ' 跳過之後王牌、唱片都隨便點'); eq(R2.words(), null, t + ' 跳過之後標籤全部都畫');
+    const R2 = TUT.createRunner(C, t, tutDuel10(t).duel, { engine: E }); R2.skip(); ok(R2.gate(apexAct('open')) && R2.gate(apexAct('use')) && R2.gate(cardAct(tutDuel10(t).duel, 0)), t + ' 跳過之後銘盤、唱片都隨便點'); eq(R2.words(), null, t + ' 跳過之後標籤全部都畫');
   }
-  // 跳過之後自由打（ui.js 會先叫 E.tutRelease：他的聲望照直接打的那一場）：三派都打得完、王牌照樣能用
+  // 跳過之後自由打（ui.js 會先叫 E.tutRelease：他的聲望照直接打的那一場）：三派都打得完、銘盤照樣能用
   for (const t of TIERS) for (let s = 1; s <= 40; s++) {
     const { duel: d } = tutDuel10(t, null, 'free' + s); if (s % 2) { const z = E.tutRelease(d, C); ok(z && d.e.hp <= 10 && d.e.max === 10 && !d.script, t + ' tutRelease：他的聲望 ≤10', z); }
     const rr = E.makeRng(s); for (let g = 0; g < 60 && !d.over; g++) { if (rr() < 0.4 && E.canApex(d)) E.activateApex(d); E.resolveTurn(d, E.policies.random(d, rr), {}); } ok(!!d.over, t + ' 跳過之後亂打也打得完（種子 ' + s + '）');

@@ -207,7 +207,7 @@
   // ------------------------------------------------------------------ 字
   // 盤面上的字：content.duelText 有就用（lint 掃 content.js），沒有就用這份（同一套字，SPEC-v4 §2.2.7）
   const DT0 = {
-    hintLabel: '提示', sleeve: '蓋著', rounds: '第 {n}／{max} 手', hp: '聲望', aceSlot: '王牌', aceWord: '王牌',
+    hintLabel: '提示', sleeve: '蓋著', rounds: '第 {n}／{max} 手', hp: '聲望', aceSlot: '銘盤', aceWord: '銘盤',
     he: '他・', you: '你・', slotE: '他丟的', slotP: '你丟的', lastPrefix: '上一手', pileLeft: '他還有 {n} 張',
     counter: '{a}剋{b}，剋中！', countered: '{b}剋{a}，被剋了。',
     blockedYou: '{a}剋{b}，但他高你 2 星以上，剋不動。比星數，', blockedHim: '{b}剋{a}，但你高他 2 星以上，他剋不動。比星數，',
@@ -402,6 +402,7 @@
     for (const n of N) {
       const id = n.relic; if (!id || /^boost_/.test(id)) continue;
       const nm = head(n.text), g = rel(id) || {};
+      if (id === 'damp') continue;                                                                   // v18 避震墊：全部算完才壓（下面）
       if (id === 'dustcover') { const x = sum('p'); put('p', nm, Math.max(0, x - (fx(id, 'guard') || G.dustcoverCut || 1)) - x); }
       else if (id === 'cleaner') put('e', nm, fx(id, 'sameHit') || G.cleanerTie || 1);
       else if (id === 'gauge') gauge = n;                                                             // 針壓計：他的品味少算 n（下面跟他的品味一起寫）
@@ -409,7 +410,7 @@
       else if (id === 'monitor') put('e', nm, (g.notes && n.text === g.notes.caughtHit) || (mon++ && fx(id, 'caughtHit') > 0) || !fx(id, 'bluffHit') ? fx(id, 'caughtHit') : fx(id, 'bluffHit'));
       else if (id === 'preamp') put('e', nm, g.notes && n.text === g.notes.combo3 ? fx(id, 'combo3') : fx(id, 'combo'));
       else if (n.cost) put('p', nm, fx(id, 'hurt'));
-      else put('e', nm, fx(id, 'colorHit') || fx(id, 'fullHit') || fx(id, 'hit') || fx(id, 'wornHit') || (/^(obi|testpress|stylus)$/.test(id) ? G.colorRelicBonus || 1 : 0));
+      else put('e', nm, fx(id, 'colorHit') || fx(id, 'fullHit') || fx(id, 'hit') || fx(id, 'wornHit') || fx(id, 'mixHit') || (/^(obi|testpress|stylus)$/.test(id) ? G.colorRelicBonus || 1 : 0));
     }
     // 扣他的：你的品味 → 拆穿 → 翻面多扣 → 他的底氣 → 回授
     if (stat('atk')) put('e', W.atk || '', stat('atk').n | 0);
@@ -429,7 +430,8 @@
     if (stat('def')) put('p', W.def || '', -(stat('def').n | 0));
     if (fk.cut) { const x = sum('p'); put('p', W.cut || '', Math.max(1, x - (FX ? FX.counteredCut | 0 : 0)) - x); }
     if (fk.tieCost) put('p', head((facN('tieCost') || {}).text), FX ? FX.tieCost | 0 : 0);
-    if (c.tag && (c.tag.n | 0)) put(c.tag.to === 'p' ? 'p' : 'e', (tagName && tagName(c.tag.k)) || '', c.tag.n | 0, 'v8c ' + c.tag.k);   // 唱片籤：全部算完最後才加減
+    (c.tags || (c.tag ? [c.tag] : [])).forEach(g => { if (g.n | 0) put(g.to === 'p' ? 'p' : 'e', (tagName && tagName(g.k)) || '', g.n | 0, 'v8c ' + g.k); });   // 唱片籤：全部算完最後才加減
+    { const d = N.find(n => n.relic === 'damp'), x = sum('p'), k = fx('damp', 'capIn'); if (d && k > 0 && x > k) put('p', head(d.text), k - x); }   // v18 避震墊：最多扣 k
     if (c.cat > 0) put('p', W.cat || '店貓', -c.cat);                                              // v17 店貓幫你擋掉的（全部算完之後才擋）
     for (const s of ['e', 'p']) {
       if (c.kind === 'tie' && out[s].length) out[s].unshift({ t: (W.same || '') + tail, n: 0, k: 'base', d: '' });     // 一樣大（底數 0）卻有加減：洗碟水、經典代價。兩邊都扣的那一手，只靠配件扣到的那一邊沒有底數＝直接從第一項開始
@@ -498,7 +500,7 @@
     const up17 = (c, a) => !!(c && c.t17 && starOf(c, a) > (c.t17[a] | 0));     // 這一手另外加了星的那個數字（黃底）
     const WR15 = !!(CD && duel.p.cond);                    // v15 每出一次降一級（dev/v15/SPEC.md §8；引擎 duel.p.cond）：只有 v15 的一趟的主線對決有。舊的一趟、切磋＝false：下面每一處都不多畫、不多寫
     const CDT = (CD && V8T && CD.tagMap(run)) || null;     // 有片況的一趟，「近全新」改叫「平整」（近全新就是 NM 的中文，撞名）；這場紀錄（recap.js）吃同一份：CT_O.tag
-    const tagName = k => (CDT && CDT[k]) || (U8.tag && U8.tag[k]) || '';
+    const tagName = k => (CDT && CDT[k]) || (U8.tag && U8.tag[k]) || (k && /\+/.test(k) ? String(k).split('+').map(tagName).filter(Boolean).join('・') : '');
     // 結果框那顆小籤（clash 事件／log 的 tag＝{k, to, n}）：首版、近全新＝ct.v8.chip「首版 +2」「近全新 −2」（n＝實際加減，照扣的那一邊寫正負）；
     //   簽名＝ct.v8.line「簽名：王牌翻面」（另起一行）。v8.2 S6（dev/v8/build/MAIN.md 第三輪；BUGS C；NOTES-U5）：只在那手真的因簽名翻面（引擎在 clash 事件／log 的 tag 記 flip：
     //   encore via 'sign'）才出；王牌還沒丟、這場已經翻過的簽名剋中＝什麼都不多（封面那顆籤照在）。簽名不再蓋「看穿」的章（bigOf），翻面本身的演出（翻面那一行、王牌那格）照走。
@@ -513,6 +515,17 @@
         if (c.lay > 0) ct.lay17 = fillU(U.lay, { n: c.lay, x: [(c.n | 0) === 1 && T17().lamp > 0 ? (((U17().decor || {}).lamp || [])[0]) : '', K && K.used === (c.n | 0) ? pkTx(K.k)[0] : ''].filter(Boolean).join('、') });
         if (c.slv && !ct.wr15 && !ct.fx15) ct.slv17 = U.slv; if (c.cat > 0) ct.cat17 = U.cat;
       }
+      if (ct && c && T18) {   // v18：標籤、配件讓這一張多（少）幾星＝一行；回聲望、標價貼紙、拆封、自動回臂＝一行
+        const l8 = l18Tx(c.l18), gs = c.tags || (c.tag ? [c.tag] : []), e8 = [];
+        gs.forEach(g => { if (g.heal) e8.push(fillU(U18.heal, { n: g.heal })); if (g.cash) e8.push(fillU(U18.cash, { n: g.cash })); });
+        if (c.un) e8.push(U18.unseal); if (c.arm) e8.push(U18.arm);
+        if (l8) ct.l18 = l8; if (e8.length) ct.e18 = e8.join('・');
+        if (gs.length > 1) {
+          const L = gs.filter(g => g.n | 0), fl = gs.some(g => g.k === 'sign' && g.flip === true);
+          if (L.length || fl) ct.v8 = Object.assign({ k: 'full' }, L.length ? { chip: L.map(g => fillT(U8.chip || '{name} {d}', { name: tagName(g.k), d: ((g.n | 0) > 0 ? '+' : '−') + Math.abs(g.n | 0) })).join('・') } : {}, fl && U8.signLine ? { line: String(U8.signLine) } : {});
+          return ct;
+        }
+      }
       const t = V8T && c && c.tag; if (!ct || !t || !tagName(t.k)) return ct;
       if (t.k === 'sign') { if (t.flip === true && U8.signLine) ct.v8 = { k: 'sign', line: String(U8.signLine) }; return ct; }
       const n = t.n | 0; if (!n) return ct;
@@ -520,7 +533,10 @@
       if (t.k === 'full' && t.flip === true && U8.fullLine) ct.v8.line = String(U8.fullLine);   // v16 牆上的頂點名盤：剋中同時讓王牌翻面
       return ct;
     }
-    const tagSpan = (k, extra) => k && tagName(k) ? `<span class="v8t ${esc(k)}${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.tut ? ` data-tut="${esc(extra.tut)}"` : ''} data-v8t="${esc(k)}" aria-hidden="true">${esc(tagName(k))}</span>` : '';
+    // v18（標籤、配件；engine duel.p.t18）：沒有的場 T18＝false，一個元素都不多
+    const T18 = !!(duel && duel.p && duel.p.t18), U18 = (content.v18 && content.v18.ui) || {};
+    const l18Tx = L => (Array.isArray(L) ? L : []).map(x => `${x.g ? ((content.relics || {})[x.k] || {}).name || '' : tagName(x.k)}\u00a0${x.n > 0 ? '+' : '−'}${Math.abs(x.n)}`).join('・');
+    const tagSpan = (k, extra) => k && T18 && E.tagGood(k) ? (extra && extra.all ? E.tagKs(k).map(x => tagSpan(x, extra)).join('') : `<span class="v8t full${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.tut ? ` data-tut="${esc(extra.tut)}"` : ''} data-v8t="${esc(k)}" aria-hidden="true">${esc(U18.tags3 || '')}</span>`) : k && tagName(k) ? `<span class="v8t ${esc(k)}${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.tut ? ` data-tut="${esc(extra.tut)}"` : ''} data-v8t="${esc(k)}" aria-hidden="true">${esc(tagName(k))}</span>` : '';
     // v9 新牌桌（dev/v9/SPEC.md 第 1 節；施工筆記 dev/v9/build/NOTES-UI.md）：這一場舉牌（engine v9Raise）而且快照的 board 開著才畫，根節點 .dl.v9b。
     //   他手上三張封套一排（舉的推高、也可能虛線、這一手不會出的變淡）、相剋圖只亮指向舉的那色的一條箭頭、他那句話放泡泡、手牌屬性標底下的詞（view().words）、
     //   版面照 J-ux 5-3（手牌在「你」那一列上面）。序章那一場（duel.v9show，沒有 duel.v9）看這一趟的 run.v9：教學劇本那一場（hooks.tut）也在這張牌桌上教（SPEC D15；Tutorial 段），
@@ -1185,6 +1201,10 @@
       els.hint.classList.toggle('empty', !tx && !(v.over && els.htx.textContent));
       els.hint.classList.toggle('done', !!v.over);
       if (v.apex) { renderStamp(v); renderSeal(v); }
+      if (T18) {   // v18 附歌詞本：抽上台那一手看得出他有沒有騙人
+        let y = els.hint.querySelector('.ly18'); const Y = !v.over && v.lyric;
+        if (!Y) { if (y) y.remove(); } else { if (!y) { y = document.createElement('span'); y.setAttribute('role', 'status'); els.hint.appendChild(y); } y.className = 'ly18 ' + (Y.lie ? 'lie' : 'ok'); y.innerHTML = `<small>${esc(U18.lyricBy)}</small>${esc(Y.lie ? U18.lyricLie : U18.lyricTrue)}`; }
+      }
     }
     // 頂點卡試做・看穿：提示框上蓋的章（發動那手、揭曉前；view().apexReveal）
     function renderStamp(v) {
@@ -2002,7 +2022,7 @@
       if (ta9) w9 = { raise: tagOf9({ i, attr: ta9 }, 'raise'), may: w9.may ? tagOf9({ i, attr: ta9 }, 'may') : null };
       const wa = v9WordsAria(w9);
       return `<div class="tile${isAce ? ' ace' + encCls(v) : ''}${wm.cls}${rn > 0 ? ' v7rest' : ''}${tg ? ' v8tg' : ''}" data-tut="${isAce ? 'hand-ace' : 'hand-' + i}" data-card="${esc(c.id)}" data-i="${i}">`
-        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '王牌：' : '') + title(c) + ta + ea + wm.aria + ra + wa)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${(V7 || V9B) && !isAce ? chipHTML(c, pzT, w9) : ''}${V9B && isAce && !v.apex ? `<span class="v9aw" aria-hidden="true">${v9WordsHTML(w9)}</span>` : ''}${rn > 0 ? restTagHTML(rn, i) : ''}${CD && !isAce ? CD.tileStk(c) : ''}${tg}</div>`;   // 片況貼紙排在籤前面：籤自己站到它上面（cond.css .cnd~.v8t）
+        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '銘盤：' : '') + title(c) + ta + ea + wm.aria + ra + wa)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${(V7 || V9B) && !isAce ? chipHTML(c, pzT, w9) : ''}${V9B && isAce && !v.apex ? `<span class="v9aw" aria-hidden="true">${v9WordsHTML(w9)}</span>` : ''}${rn > 0 ? restTagHTML(rn, i) : ''}${CD && !isAce ? CD.tileStk(c) : ''}${tg}</div>`;   // 片況貼紙排在籤前面：籤自己站到它上面（cond.css .cnd~.v8t）
     }
     // 新牌桌：手牌屬性標底下的詞（SPEC D4、D12、D17；v12 D-1 起讀 tag）。實線＝對他說要出的那張、虛線（.d）＝對也可能那張；剋他綠底白字、難剋與比星灰底深字、被剋白底橘框橘字；
     //   'unk'（也可能那張蓋著）＝「？」。兩顆底下留一格給天賦的「本」（.v9h：佔位、不畫）
@@ -2283,7 +2303,7 @@
       if (sel.i === 'ace') {
         const a = aceAx(v);
         const n = aceStarOf(v, c, a);                     // 第 I 波翻面：回到手上的那張 6 星
-        return `<button type="button" class="ab ace top ${a}${v.aceStar != null && n !== starOf(c, a) ? ' enc' : ''}" data-tut="chip-ace" data-i="ace" data-a="${a}" aria-label="${esc('王牌 ' + ZH[a] + ' ' + n + ' 星：丟出')}"><span class="aw">${esc(T('aceWord'))}</span><i>${ZH1[a]}</i><b class="key">${n}</b></button>`;
+        return `<button type="button" class="ab ace top ${a}${v.aceStar != null && n !== starOf(c, a) ? ' enc' : ''}" data-tut="chip-ace" data-i="ace" data-a="${a}" aria-label="${esc('銘盤 ' + ZH[a] + ' ' + n + ' 星：丟出')}"><span class="aw">${esc(T('aceWord'))}</span><i>${ZH1[a]}</i><b class="key">${n}</b></button>`;
       }
       const top = topOf(c);
       // 第 I 波 I-2：聽膩的那張，主打軸（wornAxis）那顆星數旁紅字「−n」（星數已經是扣過的）
@@ -2337,7 +2357,7 @@
       return `<img class="cv" src="${esc(src)}"${fb ? ` data-fb="${esc(fb)}"` : ''}${f2 ? ` data-fb2="${esc(f2)}"` : ''}${big ? ` style="${esc(v9Under(small))}"` : ''} alt="${esc(title(c))}" draggable="false" decoding="${big ? 'sync' : 'async'}">`;
     }
     function v9CoverHTML(v, sel, c) {
-      const ace = sel.i === 'ace', a = sel.attr, n = v9Star(sel.i, c, a), tg = ace ? '' : tagSpan(tagK(c.id));
+      const ace = sel.i === 'ace', a = sel.attr, n = v9Star(sel.i, c, a), tg = ace ? '' : tagSpan(tagK(c.id), { all: 1 });
       const sub = [c.artist || '', c.year && txW((c.artist || '') + '・' + c.year, 400) <= (((S.lay || {}).o || {}).B || 276) - 61 ? String(c.year) : ''].filter(Boolean).join('・');   // D-5：藝人先放完，年份放不下就不寫（61＝左右留白 10＋50、多 1）
       const gf = !ace && typeof hooks.gift === 'function' ? hooks.gift(c.id) || '' : '';   // v10：老闆送的那幾張認得出來
       const al = !ace && nearWorn(c) ? String((content.wear && content.wear.ui || {}).almost || '') : '';   // v12 D-11：黃點那張打開＝「再一次就膩」
@@ -2356,6 +2376,10 @@
     // v12 D-11 前半：打開一張聽膩的，屬性標旁邊寫「5→4 聽膩」；現在選的不是被扣的那一種＝前面寫是哪一種「經典 5→4 聽膩」
     //   原本幾星＝現在＋層數×每層幾星（engine wornCard；扣到剩 1 星的看原卡）
     function wornTx9(sel) {
+      const t = wornTx0(sel), c = T18 && sel && sel.i !== 'ace' && S.v ? cardOf(S.v, sel.i) : null, l = c && Array.isArray(c.l18) ? l18Tx(c.l18.filter(x => x.d[sel.attr]).map(x => ({ k: x.k, g: x.g, n: x.d[sel.attr] }))) : '';
+      return [t, l].filter(Boolean).join('・');
+    }
+    function wornTx0(sel) {
       const c = sel && sel.i !== 'ace' && S.v ? cardOf(S.v, sel.i) : null, wn = c && c.worn != null ? c.worn | 0 : 0;
       if (c && c.cnd) return CD ? CD.lowTx(c, sel.attr) : '';   // 片況：「5→4 雜音」，原本幾星引擎直接給（cnd.from），不用往回推
       if (!wn || !U9.worn) return '';
@@ -2900,6 +2924,9 @@
         });
         tg.classList.toggle('r', right);
         tg.classList.remove('v');
+        const k18 = tg.getAttribute('data-v8t'), S18 = T18 && U18.tagS ? U18.tagS[E.tagGood(k18) ? 'full' : k18] : null, full = S18 ? tg._full || (tg._full = tg.textContent) : '';
+        if (S18 && tg.textContent !== full) tg.textContent = full;
+        if (S18 && vis > 0 && vis < tg.offsetWidth + 1) tg.textContent = S18;   // v18：露出來的那一條放不下全名＝寫兩個字的短名（打開那張照寫全名）
         const need = tg.offsetWidth + 1;
         tg.classList.toggle('v', vis > 0 && vis < need);
       });
@@ -3657,6 +3684,8 @@
       const side = [];
       if (ct.cat17) side.push({ t: ct.cat17, k: 'heal', tut: 'cat-hit' });
       if (ct.lay17) side.push({ t: ct.lay17, k: 'fx', tut: 'lay-hit' });      // v17：多的那幾星已經算在「你 7 星」裡，另外寫是誰加的
+      if (ct.l18) side.push({ t: ct.l18, k: 'fx', tut: 'l18-hit' });         // v18：標籤、配件加（減）的星，已經算在大字裡
+      if (ct.e18) side.push({ t: ct.e18, k: 'fx', tut: 'e18-hit' });
       if (ct.slv17) side.push({ t: ct.slv17, k: 'fx', tut: 'slv-hit' });
       if (ct.fx15) side.push({ t: ct.fx15, k: 'fx' + (ct.fx15Key ? ' key' : ''), tut: 'fresh-hit' });   // v15 剛洗好：多的那 1 星已經算在「你 6 星」裡，另外寫一行講它是哪來的
       if (ct.wr15) side.push({ t: ct.wr15, k: 'wr ' + ct.wr15k, tut: 'wear-hit', h: wrHTML(ct) });   // v15 這張剛掉到有雜音、快壞，或壞了
@@ -4270,7 +4299,8 @@
       S.busy = false;
       renderE(v1, S.relHp ? { keepHp: true } : undefined); renderTable(v1); renderP(v1); renderHand(v1, { slideNew: dr && dr.card && !v1.lineup && poolN(v1) == null ? dr.i : null });   // 第 I 波 I-2 上場制：出一張那張洗回來＝每手都是那五張，不播滑入（draw 的 reshuffled 也不念）
       const fitPend = !!S.fitRaf; scheduleFit(); if (fitPend) fit();   // 小列第一次長出來：這一刻就要量好新版面（飛的終點）
-      const dk = !!(dr && dr.card && poolN(v1) != null);
+      const tw = !!(dr && dr.twin), dk = !!(dr && dr.card && poolN(v1) != null) && !tw;   // v18 雙片裝：還有一片，留在同一格，不飛回背包
+      if (tw) later(() => { const t = els.tiles.querySelector(`.tile[data-i="${dr.i}"]`); if (t) { floatAt(t, U18.twin || '', 'g'); say9('pop'); } }, 200 / S.speed);
       const gone = WR15 && !!(cl.wear && cl.wear.broke);   // v15 播壞了：不回背包（背包那一疊不 +1，直接抽一張上來；抽完了＝台上少一張）
       if (gone) wearGone(bigP, cl.pCard, !!(S.table && S.table.p && S.table.p.hurt));
       lpFly(bigE, dk || gone ? null : bigP);                     // 整包輪流：你那張不飛進上一手小列（小封面淡入），它飛回卡池

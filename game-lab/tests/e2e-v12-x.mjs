@@ -173,7 +173,7 @@ for (const [w, h] of SIZES) {
       // 打完：停在「你用過的那張」之前那一句（▼ 亮著），之後就用固定節奏點同一個地方
       const at = [w / 2, h - 80]; await go(s => s.scr === 'scene' && s.nx); let tap0 = 0, shown = null, gone = null;
       for (let k = 0; k < 16; k++) { await page.touchscreen.tap(at[0], at[1]); tap0++; await sleep(530); const s = await ev(page, () => ({ sh: (document.querySelector('#panel > .lb-sheet') || {}).className || '', scr: window.__lab.screen(), t: performance.now() })); if (/ one/.test(s.sh) && shown == null) shown = s.t; if (shown != null && !/ one/.test(s.sh)) { gone = s.t; break; } }
-      const ms = shown == null ? null : gone == null ? Infinity : gone - shown; record(7, sz, ms != null && ms > 1200, `解鎖王牌那一頁：半秒點一下也看得到（${ms === Infinity ? '一直都在' : ms == null ? '沒出現' : Math.round(ms) + ' ms'}，點了 ${tap0} 下）`);
+      const ms = shown == null ? null : gone == null ? Infinity : gone - shown; record(7, sz, ms != null && ms > 1200, `解鎖銘盤那一頁：半秒點一下也看得到（${ms === Infinity ? '一直都在' : ms == null ? '沒出現' : Math.round(ms) + ' ms'}，點了 ${tap0} 下）`);
       await page.screenshot({ path: process.env.X_SHOT ? process.env.X_SHOT + '/x7-' + sz + '.png' : '/dev/null' }).catch(() => {});
       await sleep(900); await ev(page, () => { const b = document.querySelector('#panel > .lb-sheet.one [data-i="0"]'); if (b) b.click(); }); record(7, sz, await waitScreen(page, 'reward', 9000).then(() => true, () => false), '收進唱片櫃之後照樣去領獎'); record(7, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(7, sz, false, '中斷：' + e.message); } await ctx.close();
@@ -189,7 +189,7 @@ for (const [w, h] of SIZES) {
         await tap(page, '.dl .hand .tile.ace .cvw'); await page.waitForSelector('.dl .v9o .a10go:not(.off)', { timeout: 6000 }); await sleep(600); const g = await hitPoint(page, '.dl .v9o .a10go'), T = await ev(page, () => window.DipLabDuel.api().view().hand.length);
         await page.touchscreen.tap(g.x, g.y); await sleep(470); const live = await ev(page, () => document.querySelector('.dl').classList.contains('a10run'));
         const p2 = await ev(page, () => { const t = document.querySelector('.dl .hand .tile[data-i="1"]'), r = t.getBoundingClientRect(); return { x: r.left + 10, y: r.bottom - 16 }; }); await page.touchscreen.tap(p2.x, p2.y); await sleep(1000); const o = await ev(page, () => { const e = document.querySelector('.dl.v9open .v9o'); return { open: document.querySelector('.dl').classList.contains('v9open'), id: e ? e.dataset.id : null, run: document.querySelector('.dl').classList.contains('a10run') }; });
-        record(9, sz, live && !o.run && o.open && /\|1$/.test(o.id || ''), `王牌正在放、點第 2 張＝看完順便打開它（${o.id}；台上 ${T} 張）`);
+        record(9, sz, live && !o.run && o.open && /\|1$/.test(o.id || ''), `銘盤正在放、點第 2 張＝看完順便打開它（${o.id}；台上 ${T} 張）`);
       }
       record(run(9) ? 9 : 10, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(run(9) ? 9 : 10, sz, false, '中斷：' + e.message); } await ctx.close();
@@ -331,7 +331,7 @@ for (const [w, h] of SIZES) {
     const { ctx, page } = await open(w, h, { pos: 7, money: 12100 }); try {
       const m = await ev(page, () => { const r = window.__lab.run, R = window.DipLabContent.relics, K = Array.isArray(R) ? R.map(x => x.id) : Object.keys(R); r.relics = K.slice(0, 3); r.shop = r.shop || {}; r.shop.relics = K.slice(6, 9); window.__lab.go('night'); return K.length; }); await sleep(900);
       const d = await ev(page, () => { const b = document.querySelector('.lb-bagline'), q = s => b && b.querySelector(s), a = q('.bga'); return b && { ct: !!q('.v7ct') && q('.v7ct').textContent.trim(), ace: !!a && !a.hidden && a.getBoundingClientRect().width > 12, ov: b.scrollWidth - b.clientWidth, rl: [...b.querySelectorAll('.ri')].length, cls: b.className }; });
-      record(17, sz, m > 9 && !!d && d.ace && d.ov <= 0, `底列：「${d && d.ct || '（沒亮）'}」、配件 ${d && d.rl}、王牌小圖 ${d && d.ace ? '在' : '不見了'}、超出 ${d && d.ov}（${d && d.cls}）`); record(17, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
+      record(17, sz, m > 9 && !!d && d.ace && d.ov <= 0, `底列：「${d && d.ct || '（沒亮）'}」、配件 ${d && d.rl}、銘盤小圖 ${d && d.ace ? '在' : '不見了'}、超出 ${d && d.ov}（${d && d.cls}）`); record(17, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(17, sz, false, '中斷：' + e.message); } await ctx.close();
   }
   if (run(18) || run(19)) for (const pos of run(18) ? [2, 4] : [7]) {
@@ -399,7 +399,7 @@ for (const [w, h] of SIZES) {
       await page.waitForFunction(() => window.DipLabTut && window.DipLabTut.debug().active && window.DipLabDuel.api(), null, { timeout: 25000 }); await sleep(1200); await ev(page, () => { window.DipLabTut.skip(); }); await sleep(2600);
       const at = i => ev(page, i => { const r = document.querySelector(`.dl .tile[data-i="${i}"]`).getBoundingClientRect(); return i === 'ace' ? [r.left + r.width / 2, r.top + r.height / 2] : [r.left + 17, r.top + r.height * .55]; }, i);
       await page.touchscreen.tap(...await at('ace')); await sleep(900); await tap(page, '.dl .a10go'); await sleep(360); const mid = await ev(page, () => document.querySelector('.dl').classList.contains('a10run')); await page.touchscreen.tap(...await at(3)); await sleep(1800); const s = await ev(page, () => { const d = window.DipLabDuel.debug(); return d.sel ? d.sel.i : null; });
-      record(24, sz, mid && s === 3, `跳過之後，王牌正在播時點第 4 張：${s == null ? '沒有打開東西' : '打開第 ' + (s + 1) + ' 張'}`); record(24, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
+      record(24, sz, mid && s === 3, `跳過之後，銘盤正在播時點第 4 張：${s == null ? '沒有打開東西' : '打開第 ' + (s + 1) + ' 張'}`); record(24, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(24, sz, false, '跳過之後 中斷：' + e.message); } await ctx.close(); }
   }
   if (run(25)) for (const n of [0, 1]) {
@@ -512,7 +512,7 @@ for (const [w, h] of SIZES) {
       for (let k = 0; k < 70; k++) { const s = await ev(page, () => { const a = window.DipLabDuel.api(); return { n: a.duel().n, busy: a.busy(), w: !!document.querySelector('.dl .callout.wait, .dl .callout .nx') }; }); if (s.n >= 2 && !s.busy) break; if (s.w) { await page.touchscreen.tap(...P); await sleep(1100); } await sleep(120); }
       await sleep(500); await page.touchscreen.tap(...await at('ace')); await sleep(600); await tap(page, '.dl .a10go'); await sleep(300); const q = cs === 'same' ? P : await at(cs === 'ace' ? 'ace' : 3), mid = await ev(page, () => document.querySelector('.dl').classList.contains('a10run')); await page.touchscreen.tap(...q); await sleep(1700);
       const e = await ev(page, () => { const d = window.DipLabDuel.debug ? window.DipLabDuel.debug() : {}; return { sel: d.sel ? d.sel.i : null, page: document.querySelector('.dl').classList.contains('v9open'), apx: document.querySelector('.dl').classList.contains('v9apx') }; });
-      record(33, sz, mid && (cs === 'ace' ? !e.page && !e.apx : e.sel === (cs === 'same' ? 2 : 3) && !e.apx), `王牌正在播，點${{ same: '上一手點掉結果的那個位置（第 3 張）', other: '第 4 張', ace: '王牌自己' }[cs]}：${e.page ? '打開第 ' + (e.sel + 1) + ' 張' : '沒有打開東西'}`); if (page._errors.length) record(33, sz, false, page._errors[0]);
+      record(33, sz, mid && (cs === 'ace' ? !e.page && !e.apx : e.sel === (cs === 'same' ? 2 : 3) && !e.apx), `銘盤正在播，點${{ same: '上一手點掉結果的那個位置（第 3 張）', other: '第 4 張', ace: '銘盤自己' }[cs]}：${e.page ? '打開第 ' + (e.sel + 1) + ' 張' : '沒有打開東西'}`); if (page._errors.length) record(33, sz, false, page._errors[0]);
     } catch (e) { record(33, sz, false, cs + ' 中斷：' + e.message); } await ctx.close();
   }
   if (run(34)) {
@@ -522,7 +522,7 @@ for (const [w, h] of SIZES) {
       for (let k = 0; k < 70; k++) { const s = await ev(page, () => { const a = window.DipLabDuel.api(); return a ? [a.duel().n, a.busy(), !!document.querySelector('.dl .callout.wait, .dl .callout .nx')] : null; }); if (!s || (s[0] >= 2 && !s[1])) break; if (s[2]) { await page.touchscreen.tap(w / 2, h * .75); await sleep(600); } await sleep(120); }
       await sleep(500); await tap(page, '.dl .tile[data-i="1"]'); await sleep(500);
       const c = await ev(page, () => { const e = document.querySelector('.dl .v9tab.a10 .rs'), t = e && e.closest('.v9tab'); if (!e) return null; const g = document.createRange(); g.selectNodeContents(e); const x = g.getBoundingClientRect(), q = t.getBoundingClientRect(); return { t: e.innerText.replace(/\n/g, '／'), over: +(x.right - q.right).toFixed(1), left: +(q.left - x.left).toFixed(1) }; });
-      record(34, sz, !!c && c.over <= 0 && c.left <= 0, `打開唱片時底下的王牌小格寫「${c && c.t}」，字離右邊 ${c && -c.over}`); record(34, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
+      record(34, sz, !!c && c.over <= 0 && c.left <= 0, `打開唱片時底下的銘盤小格寫「${c && c.t}」，字離右邊 ${c && -c.over}`); record(34, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(34, sz, false, '中斷：' + e.message); } await ctx.close();
   }
   if (run(35)) {

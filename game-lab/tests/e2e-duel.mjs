@@ -338,8 +338,8 @@ async function synthetic(browser) {
       d1: '讀對了。冷門剋經典，剋中！他 −4', d2: '冷門剋經典，但他高你 2 星以上，剋不動。比星數，你 −3', d3: '他唬你！『紀念版』是經典，他出的是硬蕊。你 −4',
       nkB: '他唬你！提示是經典，他出的是硬蕊。', nkH: '提示是冷門，他照實出。', hon: '『自主發行』是冷門，他照實出。',
       bb: ['他唬你！『自主發行』是冷門，他出的是經典。', '他 −2', '經典剋硬蕊，但你高他 2 星以上，他剋不動。比星數。'],
-      him: '冷門剋經典，但你高他 2 星以上，他剋不動。比星數，他 −2', aceGap: '經典剋王牌硬蕊，但你高他 2 星以上，他剋不動。比星數，他 −5', aceText: false,
-      aceCounter: '讀對了。王牌冷門剋經典，剋中！他 −7',
+      him: '冷門剋經典，但你高他 2 星以上，他剋不動。比星數，他 −2', aceGap: '經典剋銘盤硬蕊，但你高他 2 星以上，他剋不動。比星數，他 −5', aceText: false,
+      aceCounter: '讀對了。銘盤冷門剋經典，剋中！他 −7',
       see: ['你看穿了！『紀念版』是經典，他出的是冷門。', '他 −3', '', false, true, true], seeNk: '你看穿了！提示是經典，他出的是冷門。',
       readHon: ['讀對了。硬蕊剋冷門，剋中！', '『自主發行』是冷門，他照實出。', true, false],
       seeGap: ['你看穿了！『紀念版』是經典，他出的是冷門。', '你 −2', '硬蕊剋冷門，但他高你 2 星以上，剋不動。比星數。', false, true, false],
@@ -458,7 +458,7 @@ async function runSize(browser, w, h) {
       const gapA = F.tiles.length === 6 ? F.tiles[5].r.l - F.tiles[4].r.r : 0, okSlot = gapA >= 11 && F.strips[4] >= F.tiles[4].r.w - 1.5 && F.strips[5] >= F.tiles[5].r.w - 1.5 && F.tiles[5].r.r <= F.hand.r + 0.5 && F.tiles[5].r.r >= F.hand.r - 1;
       const F0 = F.tiles[0].r.w, same = F.tiles.every(t => Math.abs(t.r.w - F0) < 0.6 && Math.abs(t.r.h - F0) < 0.6);
       const okF = F.open == null && !F.sel && F.tiles.length === 6 && F.tiles[5].tut === 'hand-ace' && same && inView(F, F.tiles) && noScroll(F) && flat && okR && okSlot && Math.min(...F.strips) >= 14 && !F.thr && !F.chipRow && !F.oldUi && F.bands.max <= BAND && !F.under;
-      record('1a', size, okF, `疊著：${F.tiles.map(t => t.tut).join(',')}；上緣 ${[...new Set(tops0)].join('/')}、轉角 ${[...new Set(F.tiles.map(t => t.rot))].join('/')}°；封面 ${F.tiles.map(t => Math.round(t.r.w)).join('/')} px，每張露出 ${F.strips.map(Math.round).join('/')} px（${ratio.map(x => Math.round(x * 100)).join('/')}%）；王牌格 縫 ${Math.round(gapA)} px、右緣 ${Math.round(F.tiles[5] ? F.tiles[5].r.r : 0)}／手牌區 ${Math.round(F.hand.r)}；都在畫面裡 ${inView(F, F.tiles)}；最大空帶 ${F.bands.max} px（y=${F.bands.at}）；丟！${F.thr ? '還在' : '沒有'}、星鈕列 ${F.chipRow}（${F.cls}）`);
+      record('1a', size, okF, `疊著：${F.tiles.map(t => t.tut).join(',')}；上緣 ${[...new Set(tops0)].join('/')}、轉角 ${[...new Set(F.tiles.map(t => t.rot))].join('/')}°；封面 ${F.tiles.map(t => Math.round(t.r.w)).join('/')} px，每張露出 ${F.strips.map(Math.round).join('/')} px（${ratio.map(x => Math.round(x * 100)).join('/')}%）；銘盤格 縫 ${Math.round(gapA)} px、右緣 ${Math.round(F.tiles[5] ? F.tiles[5].r.r : 0)}／手牌區 ${Math.round(F.hand.r)}；都在畫面裡 ${inView(F, F.tiles)}；最大空帶 ${F.bands.max} px（y=${F.bands.at}）；丟！${F.thr ? '還在' : '沒有'}、星鈕列 ${F.chipRow}（${F.cls}）`);
       await shot(page, `${size}-0-stack.png`);
       await tapName(page, 'card-2'); await sleep(320);
       const O = await snapHand(), w2 = openCheck(O, 2, F0, 3).concat(moveCheck(O, F, 2).why);
@@ -476,7 +476,7 @@ async function runSize(browser, w, h) {
       const A = await snapHand(), wa = openCheck(A, 5, F0, 1);
       const stay = A.tiles.every((t, j) => j === 5 || (Math.abs(t.r.l - F.tiles[j].r.l) < 0.6 && Math.abs(t.r.t - F.tiles[j].r.t) < 0.6));
       const okA = !wa.length && A.open === 'ace' && A.abs.length === 1 && A.abs[0].tut === 'chip-ace' && stay;
-      record('1f', size, okA, `打開王牌（最右）：${wa.join('；') || 'ok'}；其他 5 張跟疊著時同一個位置 ${stay}；${desc(A)}`);
+      record('1f', size, okA, `打開銘盤（最右）：${wa.join('；') || 'ok'}；其他 5 張跟疊著時同一個位置 ${stay}；${desc(A)}`);
       await shot(page, `${size}-0-openace.png`);
       // 1h 每一張都打開一次（疊著 → 點那一條）：版面＋位置都不動（v6 王牌獨立一格；原本 F4 只有右邊那疊滑開）
       const hs = [];
@@ -629,7 +629,7 @@ async function runSize(browser, w, h) {
       [6, 'blocked', u => u.blocked === 'gap' && u.by === 'p' && /剋不動。比星數，$/.test(u.ui.l1) && /照實出/.test(u.ui.l3), `${size}-3-blocked.png`],
       [7, 'bluff', u => u.bluff && u.kind === 'countered' && /^他唬你！他出的是.{2}。$/.test(u.ui.l1) && /^你 −\d$/.test(u.ui.l2) && u.ui.l3 === '' && u.tip, `${size}-4-bluff.png`],   // 11-17：正式對局不念關鍵字
       [8, 'tie', u => u.kind === 'tie' && u.ui.l2 === '一樣大，不扣。' && u.chime0 && u.deck === null, null],
-      [9, 'ace', u => u.blocked === 'gap' && u.by === 'e' && /剋王牌.{2}，但你高他 2 星以上，他剋不動。比星數[，。]$/.test(u.bluff ? u.ui.l3 : u.ui.l1) && !/不會被剋/.test(u.ui.l1 + u.ui.l3) && u.tipAce, `${size}-6-ace.png`],   // 他唬人時規則句在 l3
+      [9, 'ace', u => u.blocked === 'gap' && u.by === 'e' && /剋銘盤.{2}，但你高他 2 星以上，他剋不動。比星數[，。]$/.test(u.bluff ? u.ui.l3 : u.ui.l1) && !/不會被剋/.test(u.ui.l1 + u.ui.l3) && u.tipAce, `${size}-6-ace.png`],   // 他唬人時規則句在 l3
     ]) {
       await waitChoose(page);
       await page.evaluate(() => { window.__h.sfx.length = 0; window.DipLabDuel.select(null); });

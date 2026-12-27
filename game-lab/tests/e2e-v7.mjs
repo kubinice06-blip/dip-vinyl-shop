@@ -317,7 +317,7 @@ async function pngDiff(page, a64, b64, y0) {
 //   牌堆裡沒有那一種就拿他丟過的／手上亮著的那張頂替（只為了量畫面跟不跟著它變）。重畫後比整個對決的 outerHTML（class 的順序排過：重畫會把 .dl 上的 class 重掛、順序會變）與 view()，再換回來
 const hidProbe = page => C(page, () => {
   const A = window.DipLabDuel.api(), d = window.__lab.rawDuel(), U = window.DipLabContent.v7.ui, ZH = { c: '經典', o: '冷門', h: '硬蕊' }, dl = document.querySelector('.dl'), se = dl.querySelector('.slot.e'), bk = se.querySelector('.v7bk');
-  const v = A.view(), ent = c => v.eDeck.find(x => x.id === c.id) || {}, kind = c => ent(c).back + (ent(c).tier ? 'A' : ''), name = c => ZH[ent(c).back] + (ent(c).tier ? '（王牌）' : '');
+  const v = A.view(), ent = c => v.eDeck.find(x => x.id === c.id) || {}, kind = c => ent(c).back + (ent(c).tier ? 'A' : ''), name = c => ZH[ent(c).back] + (ent(c).tier ? '（銘盤）' : '');
   const hi = Number.isInteger(d.e.hid) ? d.e.hid : -1, hidEls = bk ? [...bk.querySelectorAll('.bk.hid')] : [], el = hidEls[0] || null, cols = bk ? [...bk.querySelectorAll('.bk[data-k]')] : [], aria = bk ? bk.getAttribute('aria-label') : '';
   const out = { n: v.n, pile: d.e.pile.length, hand: d.e.hand.filter(Boolean).length, hi, hidN: hidEls.length, hidV: (v.eBacks || []).filter(b => b.hid).length, lit: bk ? bk.querySelectorAll('.bk[data-a]:not(.cut)').length : 0, none: bk ? bk.querySelectorAll('.bk.none').length : 0,
     who: se.querySelector('.who').textContent, whoWant: '他・' + U['backs' + v.eBacks.length], aria, ariaLast: aria.split('：').pop().split('、').pop(), ariaN: aria.split('：').pop().split('、').length, q: (se.textContent.match(/[?？]/g) || []).length, open: window.DipLabDuel.debug().open,
@@ -533,7 +533,7 @@ async function runSize(browser, w, h) {
       got.acePick = await v7Classes(page);
       const bad = Object.entries(got).filter(([, v]) => v.length);
       record('V0b', size, !bad.length && bagOpen && dOk && loot && pick && say === 0 && nc > 0 && !errs(page).length,
-        `v7 全關：來客／包包（開了 ${bagOpen}）／配件／對決（${dOk}）／戰利品（到了 ${loot}）／挑王牌面板（開了 ${pick}）都沒有 v7 開頭的 class（${bad.length ? J(bad) : '0 個'}）；來客一格高 ${nc}px；舞台沒有 .ds-say.v7s ${say === 0}；${errTxt(page)}`);
+        `v7 全關：來客／包包（開了 ${bagOpen}）／配件／對決（${dOk}）／戰利品（到了 ${loot}）／挑銘盤面板（開了 ${pick}）都沒有 v7 開頭的 class（${bad.length ? J(bad) : '0 個'}）；來客一格高 ${nc}px；舞台沒有 .ds-say.v7s ${say === 0}；${errTxt(page)}`);
     } catch (e) { record('V0b', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
@@ -563,9 +563,9 @@ async function runSize(browser, w, h) {
         await tapAt(page, 'dt:card-1'); await sleep(450);
         const leg = await C(page, () => { const l = document.querySelector('.dl .trileg'); return !!(l && l.offsetParent); });
         await C(page, () => window.DipLabDuel.api().select(null)); await sleep(250);
-        const okA = ok && /\bv7\b/.test(a.dl) && a.n === a.backs.length && a.n + a.none === 3 && J(a.names) === J(a.want) && a.aces.length === a.backs.filter(b => b.ace).length && a.aces.every(t => t === '王牌') && a.who === a.whoWant && a.aria === a.ariaWant &&
+        const okA = ok && /\bv7\b/.test(a.dl) && a.n === a.backs.length && a.n + a.none === 3 && J(a.names) === J(a.want) && a.aces.length === a.backs.filter(b => b.ace).length && a.aces.every(t => t === '銘盤') && a.who === a.whoWant && a.aria === a.ariaWant &&
           a.img === 0 && !a.card && !/蓋著/.test(a.tx) && a.hidN === 1 && a.hidWant === 1 && a.hidLast && a.qN === 1 && a.hidAttr.every(t => t === 'class,data-k') && a.gone.every(x => !x) && !leg && a.inside && a.area >= 80 && a.minFont >= 11 && a.pile === '11px';
-        record('V1', size, okA && !errs(page).length, `色背 ${a.n} 欄＋空位 ${a.none}（view ${J(a.backs)}）、全名 ${J(a.names)}、王牌籤 ${J(a.aces)}、「${a.who}」、讀屏「${a.aria}」${a.aria === a.ariaWant}、他那格沒有封面／卡片 id／畫面上的「蓋著」 ${a.img === 0 && !a.card && !/蓋著/.test(a.tx)}、` +
+        record('V1', size, okA && !errs(page).length, `色背 ${a.n} 欄＋空位 ${a.none}（view ${J(a.backs)}）、全名 ${J(a.names)}、銘盤籤 ${J(a.aces)}、「${a.who}」、讀屏「${a.aria}」${a.aria === a.ariaWant}、他那格沒有封面／卡片 id／畫面上的「蓋著」 ${a.img === 0 && !a.card && !/蓋著/.test(a.tx)}、` +
           `蓋著的 ${a.hidN} 格（view ${a.hidWant}；排在最後 ${a.hidLast}、屬性只有 ${J(a.hidAttr)}、他那格的「？」${a.qN} 個）、` +
           `收掉的四樣看不到 ${a.gone.every(x => !x)}（打開牌也沒有相剋說明 ${!leg}）、都在格子裡 ${a.inside}、封套佔他那格 ${a.area}%、最小字 ${a.minFont}px、「他還有 N 張」${a.pile}；他那格 ${J(a.slot)}、三欄 ${J(a.col)}；${errTxt(page)}`);
       }
@@ -580,7 +580,7 @@ async function runSize(browser, w, h) {
         await C(page, () => window.DipLabDuel.api().select(null)); await sleep(250);
         const okM = m.n === m.hand && m.n >= 5 && !m.ace && m.rows.every(r => !r.miss && r.a === r.aw && r.n === r.nw && r.own && r.fs.every(f => f >= 11) && !r.r && r.hid === 'true' && r.box[2] === 24) &&
           o2.every(r => r.own && r.r === (r.i > 1));
-        record('V4', size, okM && !errs(page).length, `手牌 ${m.n} 張都有小標（王牌那格沒有 ${!m.ace}）：${m.rows.map(r => `${r.a}${r.n}`).join('／')}＝主打色全名＋那一軸的星 ${m.rows.every(r => r.a === r.aw && r.n === r.nw)}、中心點落在自己那張 ${m.rows.every(r => r.own)}、最小字 ${Math.min(...m.rows.flatMap(r => r.fs || [0]))}px、` +
+        record('V4', size, okM && !errs(page).length, `手牌 ${m.n} 張都有小標（銘盤那格沒有 ${!m.ace}）：${m.rows.map(r => `${r.a}${r.n}`).join('／')}＝主打色全名＋那一軸的星 ${m.rows.every(r => r.a === r.aw && r.n === r.nw)}、中心點落在自己那張 ${m.rows.every(r => r.own)}、最小字 ${Math.min(...m.rows.flatMap(r => r.fs || [0]))}px、` +
           `小標 ${J(m.rows[0] && m.rows[0].box)}；打開第 2 張：右邊那疊換到右上 ${J(o2.map(r => r.r))}、都還點得到自己那張 ${o2.every(r => r.own)}、x ${J(o2.map(r => r.x))}；${errTxt(page)}`);
       }
       if (want('V3')) {
@@ -609,7 +609,7 @@ async function runSize(browser, w, h) {
         if (want('V3')) { await tapAt(page, '.dl .v7nb'); await sleep(200); const had = await C(page, () => !!document.querySelector('.v7np')); await C(page, () => window.DipLabDuel.unmount()); left = { had, gone: await C(page, () => !document.querySelector('.v7np')) }; }
         const okX = !!x && x.v7n && x.box[0] >= x.bkRight && x.box[1] >= x.hpBottom && x.hintH > 0 && x.bottom <= x.hintTop && x.go >= 44 && x.goIn && Math.abs(x.left) <= 1 && Math.abs(x.right - 12) <= 1 && x.small.every(f => f >= 11) && x.wd.every(t => t === '') && (!left || (left.had && left.gone));
         record('V6', size, okX && !errs(page).length, `能力框 .v7n ${x && x.v7n} ${J(x && x.box)}：左緣 ${x && x.box[0]} ≥ 色背右緣 ${x && x.bkRight}、上緣 ${x && x.box[1]} ≥ 他的聲望條下緣 ${x && x.hpBottom}（他那一列下緣 ${x && x.eBottom}）、下緣 ${x && x.bottom} ≤ 提示框上緣 ${x && x.hintTop}（不蓋提示）、精簡版 ${x && x.v7s}、左緣對齊你那格（差 ${x && x.left}）、右邊留 ${x && x.right}、「發動」${x && x.goW}×${x && x.go}、註腳 ${J(x && x.small)}px；` +
-          `打開王牌時色背底下沒有詞 ${x && x.wd.every(t => t === '')}${left ? `；開著名字小框離開對決：body 不留 ${left.gone}` : ''}；${errTxt(page)}`);
+          `打開銘盤時色背底下沒有詞 ${x && x.wd.every(t => t === '')}${left ? `；開著名字小框離開對決：body 不留 ${left.gone}` : ''}；${errTxt(page)}`);
       }
     } catch (e) { for (const n of ['V1', 'V3', 'V4', 'V6']) if (want(n) && !results.some(r => r.n === n && r.size === size)) record(n, size, false, 'exception ' + e.message); }
     await ctx.close();
@@ -632,7 +632,7 @@ async function runSize(browser, w, h) {
       const fit = x => !!x && x.v7n && x.box[0] >= x.bkRight && x.box[1] >= x.hpBottom && x.hintH > 0 && x.bottom <= x.hintTop && x.go >= 44 && x.goIn && x.goOff === false && Math.abs(x.left) <= 1 && Math.abs(x.right - 12) <= 1 &&
         x.tx.length > 0 && x.enc.length > 0 && x.small.every(f => f >= 11) && (x.v7s ? x.note.every(n => n[2] || !n[1]) : x.note.some(n => n[1]));
       const okB = rows.length === 2 && rows.every(fit) && rows[0].tx.length > 20;
-      record('V6b', size, okB && !errs(page).length, `王牌「${rows[0] && rows[0].tx}｜${rows[0] && rows[0].enc}」（說明 ${rows[0] && rows[0].tx.length} 個字）：` + rows.map((x, k) => x ? `第 ${k + 1} 手 框 ${J(x.box)}、上緣 ${x.box[1]} ≥ 聲望條下緣 ${x.hpBottom}、下緣 ${x.bottom} ≤ 提示框上緣 ${x.hintTop}、不蓋色背 ${x.box[0] >= x.bkRight}、精簡版 ${x.v7s}（註腳 ${J(x.note.map(n => n[1]))}）、「發動」${x.goW}×${x.go} 在框裡 ${x.goIn}` : `第 ${k + 1} 手 沒開`).join('；') + `；${errTxt(page)}`);
+      record('V6b', size, okB && !errs(page).length, `銘盤「${rows[0] && rows[0].tx}｜${rows[0] && rows[0].enc}」（說明 ${rows[0] && rows[0].tx.length} 個字）：` + rows.map((x, k) => x ? `第 ${k + 1} 手 框 ${J(x.box)}、上緣 ${x.box[1]} ≥ 聲望條下緣 ${x.hpBottom}、下緣 ${x.bottom} ≤ 提示框上緣 ${x.hintTop}、不蓋色背 ${x.box[0] >= x.bkRight}、精簡版 ${x.v7s}（註腳 ${J(x.note.map(n => n[1]))}）、「發動」${x.goW}×${x.go} 在框裡 ${x.goIn}` : `第 ${k + 1} 手 沒開`).join('；') + `；${errTxt(page)}`);
     } catch (e) { record('V6b', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
@@ -665,7 +665,7 @@ async function runSize(browser, w, h) {
       const okR = ok && ok2 && hidOk && rows2.length >= 4 && rows.length >= 9 && rows.every(r => J(r.got) === J(r.want) && r.floor.every(f => f[0] === f[1]) && r.gap >= 2 && r.inside && r.fs.every(f => f >= 11)) && cleared && split && thrown && !modal;
       const kinds = [...new Set(rows.flatMap(r => r.got.map(g => g[0].replace(/\d+/, 'N') + (g[1] ? '(' + g[1] + ')' : ''))))];
       record('V2', size, okR && !errs(page).length, `兩個種子逐張打開 ${rows.length} 張：字與顏色＝測試自己用 E.preview 算的 ${rows.every(r => J(r.got) === J(r.want))}（${rows.map(r => ZH[r.x] + '→' + r.got.map(g => g[0]).join('／')).join('；')}）；出現過 ${kinds.join(' ')}；` +
-        `「剋 −N」＝hitFloor ${rows.every(r => r.floor.every(f => f[0] === f[1]))}（${rows.reduce((s, r) => s + r.floor.length, 0)} 格）；王牌欄跟同色的一般欄不一樣 ${split}；相鄰的詞最近 ${Math.min(...rows.map(r => r.gap))}px、都在他那格裡 ${rows.every(r => r.inside)}、字級 ${J(rows[0] && rows[0].fs)}；收回＝清空 ${cleared}；點副色直接丟 ${thrown}（沒有確認框 ${!modal}）；第一個種子 hide 0（三欄都算）、第二個種子蓋一張：每一張打開都剛好一格「？」（最後一欄、灰） ${hidOk}；${errTxt(page)}`
+        `「剋 −N」＝hitFloor ${rows.every(r => r.floor.every(f => f[0] === f[1]))}（${rows.reduce((s, r) => s + r.floor.length, 0)} 格）；銘盤欄跟同色的一般欄不一樣 ${split}；相鄰的詞最近 ${Math.min(...rows.map(r => r.gap))}px、都在他那格裡 ${rows.every(r => r.inside)}、字級 ${J(rows[0] && rows[0].fs)}；收回＝清空 ${cleared}；點副色直接丟 ${thrown}（沒有確認框 ${!modal}）；第一個種子 hide 0（三欄都算）、第二個種子蓋一張：每一張打開都剛好一格「？」（最後一欄、灰） ${hidOk}；${errTxt(page)}`
         + (okR ? '' : ' ' + J(rows.filter(r => J(r.got) !== J(r.want)).slice(0, 2))));
     } catch (e) { record('V2', size, false, 'exception ' + e.message); }
     await ctx.close();
@@ -698,7 +698,7 @@ async function runSize(browser, w, h) {
       const nSeal = h2 ? h2.backs.filter(b => b.a === h2.seal).length : 0;
       const okS = ok && fired && !!h2 && !!h2.seal && nSeal >= 1 && J(h2.sealCols) === J(h2.backs.map(b => b.a === h2.seal)) && h2.sl === nSeal && h2.words.every((t, k) => (h2.sealCols[k] ? t === h2.wordSeal : t === '')) && h2.aria.includes('（' + h2.wordSeal + '）') &&
         h2.op.every(o => +o < 0.5) && opens.length >= 3 && opens.every(o => o.every(([s, t]) => (s ? t === h2.wordSeal : t !== '' && t !== h2.wordSeal))) && !h3.seal && h3.cols === 0 && h1.cols === 0;
-      record('V2b', size, okS && !errs(page).length, `王牌 ${ap && ap.name}（${ap && ap.op}）第 1 手發動 ${fired}（那一手還沒封：.seal ${h1.cols} 欄、下一手封 ${h1.next}）；第 ${h2 && h2.n} 手 eSeal ${h2 && h2.seal}、色背 ${J(h2 && h2.backs.map(b => (b.ace ? '王牌' : '') + ZH[b.a]))}：.seal 欄 ${J(h2 && h2.sealCols)}、沒開牌的詞 ${J(h2 && h2.words)}、斜線 ${h2 && h2.sl}、` +
+      record('V2b', size, okS && !errs(page).length, `銘盤 ${ap && ap.name}（${ap && ap.op}）第 1 手發動 ${fired}（那一手還沒封：.seal ${h1.cols} 欄、下一手封 ${h1.next}）；第 ${h2 && h2.n} 手 eSeal ${h2 && h2.seal}、色背 ${J(h2 && h2.backs.map(b => (b.ace ? '銘盤' : '') + ZH[b.a]))}：.seal 欄 ${J(h2 && h2.sealCols)}、沒開牌的詞 ${J(h2 && h2.words)}、斜線 ${h2 && h2.sl}、` +
         `色塊透明度 ${J(h2 && h2.op)}、讀屏「${h2 && h2.aria}」、提示框的章 ${h2 && h2.stamp}；逐張打開 ${opens.length} 張那一欄都是「封住」${opens.every(o => o.every(([s, t]) => !s || t === (h2 && h2.wordSeal)))}（例 ${J(opens[0] && opens[0].map(x => x[1]))}）；第 ${h3.n} 手 eSeal ${h3.seal}、.seal ${h3.cols} 欄；${errTxt(page)}`);
     } catch (e) { record('V2b', size, false, 'exception ' + e.message); }
     await ctx.close();
@@ -795,7 +795,7 @@ async function runSize(browser, w, h) {
       const after = await C(page, () => ({ n: window.DipLabDuel.api().view().n, cut: document.querySelectorAll('.v7bk .bk.cut').length, cols: document.querySelectorAll('.v7bk .bk[data-k]').length }));
       const gray = c => { const m = /(\d+),\s*(\d+),\s*(\d+)/.exec(c || ''); return !m || (Math.abs(m[1] - m[2]) < 12 && Math.abs(m[2] - m[3]) < 12); };
       const okC = ok && a.hand === 6 && a.non === 6 && a.aceRight && a.own.every(Boolean) && o3.every(Boolean) && a.cut === 1 && a.cutNm === a.cutWant && a.deco === 'none' && !gray(a.color) && a.color === a.border && a.bStyle === 'dashed' && a.cutWd === a.wdWant && a.n3 === 3 && a.inside && a.fs.every(f => f >= 11) && gap >= 2 && after.cut === 0;
-      record('V11', size, okC && !errs(page).length, `第 4 位、handPlus 1、帶 ${J(a.relics)}：手牌 ${a.non} 張（x ${J(a.xs)}）、王牌在最右 ${a.aceRight}、每顆小標點得到自己那張 ${a.own.every(Boolean)}（打開第 3 張後 ${o3.every(Boolean)}）；` +
+      record('V11', size, okC && !errs(page).length, `第 4 位、handPlus 1、帶 ${J(a.relics)}：手牌 ${a.non} 張（x ${J(a.xs)}）、銘盤在最右 ${a.aceRight}、每顆小標點得到自己那張 ${a.own.every(Boolean)}（打開第 3 張後 ${o3.every(Boolean)}）；` +
         `拿掉那一欄 ${a.cut} 條 ${J(a.cutBox)}「${a.cutNm}」（g2Start ${J(a.g2 && a.g2.backs)}）字色 ${a.color}＝框色 ${a.border === a.color}（${a.bStyle}）、沒有刪除線 ${a.deco === 'none'}、底下「${a.cutWd}」；三欄 ${J(a.cols)}、最小字 ${Math.min(...a.fs)}px；詞最近相隔 ${gap}px（${widest}）；第 ${after.n} 手拿掉那一欄 ${after.cut} 條；${errTxt(page)}`);
     } catch (e) { record('V11', size, false, 'exception ' + e.message); }
     await ctx.close();
@@ -1032,7 +1032,7 @@ async function runSize(browser, w, h) {
         await tapGo(page);
         const okE = ok && pl.why === 'ace' && e.cl.eAce && e.cl.kind === 'counter' && !e.ct.saw && !e.ct.caught && bigOk(e, U.bigAce) && f.first && f.first.big === 1;
         oks.push(okE);
-        out.push(`(e) 第 1 手他照實丟王牌（${ZH[pl.attr]}，提示${ZH[pl.hint]}）、你出${ZH[pl.X]}剋中（${e.cl.kind}、eAce ${e.cl.eAce}、扣他 ${e.cl.toE}）：章 ${bigTxt(e)}`);
+        out.push(`(e) 第 1 手他照實丟銘盤（${ZH[pl.attr]}，提示${ZH[pl.hint]}）、你出${ZH[pl.X]}剋中（${e.cl.kind}、eAce ${e.cl.eAce}、扣他 ${e.cl.toE}）：章 ${bigTxt(e)}`);
         // (f) 被唬到多扣那句小字硬塞進來（v7 的場本來是 0）：他唬人而且剋中你 → 小字在、對決不送 tip_hit
         const pf = await C(page, () => { const E = window.DipLabEngine, d = window.__lab.rawDuel(), CO = { c: 'o', o: 'h', h: 'c' };
           d.e.hit = 2; d.plan.hint.kind = 'one'; d.plan.hint.not = null; d.p.hp = 40;
@@ -1099,7 +1099,7 @@ async function runSize(browser, w, h) {
       const ok = await toDuel(page, { q: Q(''), seed: { autoNext: false, hp: 30, maxHp: 40 } });
       await waitTip(page);
       await throwHold(page, await anyAct(page)); await tapGo(page); await waitTip(page);          // 到第 2 手：上一手小列在、盤面最小
-      const NOTES = ['內圈刻字：+1 星', '品味：多扣 2', '他的底氣：少扣 2', '王牌：回 2 聲望'];   // 藏家場真的打出來過的四句（整趟自動走第 5 位）
+      const NOTES = ['內圈刻字：+1 星', '品味：多扣 2', '他的底氣：少扣 2', '銘盤：回 2 聲望'];   // 藏家場真的打出來過的四句（整趟自動走第 5 位）
       const base = { n: 2, pAttr: 'h', eAttr: 'o', pStar: 4, eStar: 4, kind: 'counter', toE: 4, toP: 0, why: 'honest', bluff: false, hint: { attr: 'o', line: 'x', kind: 'one', not: null } };
       const look = () => C(page, () => { const c = document.querySelector('.dl .callout'), l2 = c.querySelector('.l2'), R = e => e.getBoundingClientRect(), cb = R(c), tb = R(document.querySelector('.dl .dl-t'));
         const shown = e => e.offsetParent !== null && getComputedStyle(e).display !== 'none';
@@ -1582,7 +1582,7 @@ async function runSize(browser, w, h) {
       const b3 = buy >= 0 ? await C(page, id => { const e = document.querySelector(`.lb-sheet.bag .lb-ct[data-cid="${CSS.escape(id)}"]`); return { stars: e ? [...e.querySelectorAll('.stars b')].map(x => x.textContent) : null, ptag: e ? e.querySelectorAll('.ptag').length : null }; }, shelf[buy].id) : null;
       const binOk = bOpen && shelf.length >= 2 && shelf.every(x => J(x.got) === J(x.want) && x.s6 === x.six) && shelf.some(x => J(x.want) !== J(x.orig)) && buy >= 0 && !!bought && bought.in && !!bought.plus && bought.plus.keep === 1 && !!b3 && J(b3.stars) === J(shelf[buy].want) && b3.ptag === 0;
       record('V12b', size, bagOk && lootOk && binOk && !errs(page).length,
-        `唱片資訊 ${JSON.stringify(ci6)}；包包：保留成 6 星的那張（${bag.t.six}）${J(bag.six && bag.six.stars)}（原卡 ${J(bag.six && bag.six.orig)}）實心格 ${J(bag.six && bag.six.s6)}、底色＝經典色 ${bag.six && bag.six.bg === bag.cc}、白字、沒有「壓」${bag.six && bag.six.ptag === 0}；保留後又給醫生壓過的 ${J(bag.kp && bag.kp.stars)} 掛「壓」${bag.kp && bag.kp.ptag}；只有醫生壓過的掛「壓」${bag.pz && bag.pz.ptag}；王牌那格沒有實心格 ${bag.aceS6 === 0}、整個包包實心格 ${bag.allS6} 顆；上場列的「壓」${bag.rowPtag} 顆＝該掛的 ${bag.rowWant}（列上只保留沒壓過的 ${bag.rowKeep} 張不掛）${bagOk}；` +
+        `唱片資訊 ${JSON.stringify(ci6)}；包包：保留成 6 星的那張（${bag.t.six}）${J(bag.six && bag.six.stars)}（原卡 ${J(bag.six && bag.six.orig)}）實心格 ${J(bag.six && bag.six.s6)}、底色＝經典色 ${bag.six && bag.six.bg === bag.cc}、白字、沒有「壓」${bag.six && bag.six.ptag === 0}；保留後又給醫生壓過的 ${J(bag.kp && bag.kp.stars)} 掛「壓」${bag.kp && bag.kp.ptag}；只有醫生壓過的掛「壓」${bag.pz && bag.pz.ptag}；銘盤那格沒有實心格 ${bag.aceS6 === 0}、整個包包實心格 ${bag.allS6} 顆；上場列的「壓」${bag.rowPtag} 顆＝該掛的 ${bag.rowWant}（列上只保留沒壓過的 ${bag.rowKeep} 張不掛）${bagOk}；` +
         `戰利品（第 17 位，${lt.lt ? '戰利品列' : '舊面板'}）：實心格 ${lt.s6} 顆＝pending.kept 裡 6 星的 ${lt.want6} 張、三張畫的星＝E.v7Card ${lt.cards.every(c => c.got && J(c.got) === J(c.want))}（${J(lt.cards.map(c => c.got))}）；收 ${take} → 包包裡 ${J(b2.stars)}、實心格 ${b2.s6}、沒有「壓」${b2.ptag === 0} ${lootOk}；` +
         `櫃檯箱子（第 6 位「${pickBin.best.k}」${shelf.length} 張、壓過跟原卡不同的 ${shelf.filter(x => J(x.want) !== J(x.orig)).length} 張）：架上每張的星＝E.v7Card ${shelf.every(x => J(x.got) === J(x.want))}、實心格對得上 ${shelf.every(x => x.s6 === x.six)}；買 ${buy >= 0 ? shelf[buy].id : '（沒有能買的）'}（架上 ${buy >= 0 ? J(shelf[buy].want) : ''}、原卡 ${buy >= 0 ? J(shelf[buy].orig) : ''}）→ 包包裡 ${J(b3 && b3.stars)} ${binOk}；${errTxt(page)}`);
     } catch (e) { record('V12b', size, false, 'exception ' + e.message); }
@@ -1627,7 +1627,7 @@ async function runSize(browser, w, h) {
       const setOk = c.scr === 'night' && J(c.run) === J([REL[1]]) && J(c.save) === J([REL[1]]) && !c.ask && !c.sheet && !!c.rl && c.rl.vis === 'visible' && !c.rl.hold && c.pos === 1;
       const keepOk = dOk && J(mid) === J([REL[1]]) && e.pos === 2 && J(e.run) === J([REL[1]]) && J(e.save) === J([REL[1]]) && !e.sheet;
       record('V14', size, orderOk && panelOk && pickOk && setOk && keepOk && !errs(page).length,
-        `存檔三件 ${J(REL)}、開新的一趟：面板依序 ${J(fl.order)}（挑王牌面板開著時還沒有帶一件面板 ${!!ace && !ace.carry}、run.carryAsk ${J(ace && ace.ask)}） ${orderOk}；帶一件面板 ${a && J([a.sheet.x, a.sheet.y, a.sheet.w, a.sheet.h])}（下緣 ${a && a.sheet.b} ≤ ${a && a.vh}、會捲的 ${a && a.sc} 個、沒有關閉鈕 ${a && !a.x}）「${a && a.h3}」、三列高 ${J(a && a.rows.map(r => r.box.h))}（≥56）、第一列選著、名字與說明＝E.relicInfo ${a && a.rows.every(r => r.nm === r.wn && r.ds === r.wd)}、小字「${a && a.note}」＝carryNote、鈕「${a && a.btn}」${a && J([a.btnBox.w, a.btnBox.h])}、底欄配件先藏著 ${a && a.rlVis}、這時先帶 ${J(a && a.run)} ${panelOk}；` +
+        `存檔三件 ${J(REL)}、開新的一趟：面板依序 ${J(fl.order)}（挑銘盤面板開著時還沒有帶一件面板 ${!!ace && !ace.carry}、run.carryAsk ${J(ace && ace.ask)}） ${orderOk}；帶一件面板 ${a && J([a.sheet.x, a.sheet.y, a.sheet.w, a.sheet.h])}（下緣 ${a && a.sheet.b} ≤ ${a && a.vh}、會捲的 ${a && a.sc} 個、沒有關閉鈕 ${a && !a.x}）「${a && a.h3}」、三列高 ${J(a && a.rows.map(r => r.box.h))}（≥56）、第一列選著、名字與說明＝E.relicInfo ${a && a.rows.every(r => r.nm === r.wn && r.ds === r.wd)}、小字「${a && a.note}」＝carryNote、鈕「${a && a.btn}」${a && J([a.btnBox.w, a.btnBox.h])}、底欄配件先藏著 ${a && a.rlVis}、這時先帶 ${J(a && a.run)} ${panelOk}；` +
         `點第二列 → 選的那一列換過去 ${pickOk}；「${a && a.btn}」→ run.relics ${J(c.run)}、save.relics ${J(c.save)}、櫃檯配件 ${J(a && a.counter)} → ${J(c.counter)}、底欄配件 ${c.rl && c.rl.vis} ${setOk}；` +
         `開打時 ${J(mid)}、打完第 1 位回到第 ${e.pos} 位的來客畫面：run.relics ${J(e.run)}、save.relics ${J(e.save)}（沒挑的不留）、面板沒有再出來 ${!e.sheet} ${keepOk}；${errTxt(page)}`);
     } catch (e) { record('V14', size, false, 'exception ' + e.message); }
@@ -1718,9 +1718,9 @@ async function runSize(browser, w, h) {
         const pOk = !!aOn && aOn.v7 && !!aOn.lv && !/學會翻面/.test(aOn.lv) && aOn.encVis && !!aOn.enc && aOn.enc.includes(core) && !!aOff && !aOff.v7 && !!aOff.lv && /下一級：學會翻面/.test(aOff.lv) && !(aOff.encVis && aOff.enc && aOff.enc.includes(core));
         const iOk = !!ciOn && ciOn.open && !!ciOn.enc && ciOn.enc.includes(core) && !!ciOff && ciOff.open && !ciOff.enc;
         record('V15b', size, rOk && pOk && iOk && !errs(page).length,
-          `v7 的一趟（a4）、王牌 ${on.aid} Lv1：E.encoreLine(v7AbilityOf(…, 1).encore)＝「${on.line}」；規則卡翻面那一段「${on.renc}」含那一句 ${!!core && !!on.renc && on.renc.includes(core)}、v7 全關同樣 Lv1 沒有那一段 ${off.renc === null} ${rOk}；` +
-          `挑王牌面板：v7「${aOn && aOn.lv}」（沒有「學會翻面」）、翻面那行「${aOn && aOn.enc}」看得到 ${aOn && aOn.encVis}；v7 全關「${aOff && aOff.lv}」、翻面那行「${aOff && aOff.enc}」 ${pOk}；` +
-          `王牌資訊（包包點王牌）：v7「${ciOn && ciOn.enc}」、v7 全關 ${ciOff && (ciOff.enc === null ? '沒有翻面那一行' : '「' + ciOff.enc + '」')}（開得起來 ${ciOn && ciOn.open}／${ciOff && ciOff.open}） ${iOk}；${errTxt(page)}`);
+          `v7 的一趟（a4）、銘盤 ${on.aid} Lv1：E.encoreLine(v7AbilityOf(…, 1).encore)＝「${on.line}」；規則卡翻面那一段「${on.renc}」含那一句 ${!!core && !!on.renc && on.renc.includes(core)}、v7 全關同樣 Lv1 沒有那一段 ${off.renc === null} ${rOk}；` +
+          `挑銘盤面板：v7「${aOn && aOn.lv}」（沒有「學會翻面」）、翻面那行「${aOn && aOn.enc}」看得到 ${aOn && aOn.encVis}；v7 全關「${aOff && aOff.lv}」、翻面那行「${aOff && aOff.enc}」 ${pOk}；` +
+          `銘盤資訊（包包點銘盤）：v7「${ciOn && ciOn.enc}」、v7 全關 ${ciOff && (ciOff.enc === null ? '沒有翻面那一行' : '「' + ciOff.enc + '」')}（開得起來 ${ciOn && ciOn.open}／${ciOff && ciOff.open}） ${iOk}；${errTxt(page)}`);
       }
     } catch (e) { for (const n of ['V15', 'V15b']) if (want(n) && !results.some(r => r.n === n && r.size === size)) record(n, size, false, 'exception ' + e.message); }
     await ctx.close();
@@ -1907,7 +1907,7 @@ async function runSize(browser, w, h) {
         `第 6 位挑五張上場（重新整理後）：上場列 ${lu.row}（「換」${lu.sw}、沒自己跳面板 ${!lu.sheet}）、這一趟的快照 rest ${p4.run && p4.run.rest}／main ${p4.run && p4.run.main}／off ${p4.run && p4.run.off}、面板回到「${p4.bs[5] && p4.bs[5].big}」（content ${p4.restN}）、「換輪回耐聽」小字＝C.v7.ui.backSub ${p4.backSub === p4.v7Back} ${luOk}；` +
         `「手牌張數」那一顆出的那句＝C.v7.ui.handsLu「${p4.v7Hands}」 ${hToast}；開打：view().restN ${d3.restN}、規則卡「${rlu.slice(-12)}」 ${rest2Ok}；` +
         `帶配件開打（重新整理後）：第 ${cr.pos} 位帶一件面板 ${carry}、三列 ${J(cr.rows)}＝run.carryAsk ${J(cr.ask) === J(cr.rows)}、先帶 ${J(cr.relics)}、挑第三列 → ${J(cr2)}、這一趟休息 ${cr.restRun} 手（重新整理回出貨值） ${relicOk}；` +
-        `翻面直接看一次：第 ${f1.pos} 位第 ${f1.n} 手、他這一手 ${f1.why}、王牌用過 ${f1.used}（翻面在等 ${f1.enc}）、聲望 ${J(f1.hp)}、吐司「${f1.toast}」寫的＝會翻面的那一步（${f1.album}／${f1.attr}） ${fToast}；照著丟 → 翻面 ${f2 && f2.enc}、王牌又能用 ${f2 && !f2.used} ${flipOk}；${errTxt(page)}`);
+        `翻面直接看一次：第 ${f1.pos} 位第 ${f1.n} 手、他這一手 ${f1.why}、銘盤用過 ${f1.used}（翻面在等 ${f1.enc}）、聲望 ${J(f1.hp)}、吐司「${f1.toast}」寫的＝會翻面的那一步（${f1.album}／${f1.attr}） ${fToast}；照著丟 → 翻面 ${f2 && f2.enc}、銘盤又能用 ${f2 && !f2.used} ${flipOk}；${errTxt(page)}`);
     } catch (e) { record('V17', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
@@ -2069,12 +2069,12 @@ async function runSize(browser, w, h) {
       const G = await look();
       const secondOk = d2 && G.pos === 2 && /(^|\s)v7(\s|$)/.test(G.dl || '') && G.bk === 3 && !G.say && G.backs === 1 && G.pt === 0;
       record('V19', size, guessOk && wrongOk && snapOk && proOk && rewardOk && firstOk && secondOk && !errs(page).length && !perr,
-        `新帳號（沒有存檔 ${!K.save}、不帶 &v7=0）猜中（今晚＝${K.tier}）：劇本沒有 O8g ${!K.hasO8g}、念過「${K.gone}」${nLine} 次（要 0）、「眼光真不錯」下一句就是 O9 ${iR >= 0 && A.lines[iR + 1] === K.o9}、吐司「${K.toast}」${nToast} 次（出現那一刻對白框在 ${tAt ? tAt[0] + '、已打 ' + tAt[1] + ' 字' : '?'}）、挑完王牌 run.money ${A && A.money}＝${K.start}＋${K.bonus}、run.guess ${A && A.guess} ${guessOk}；` +
+        `新帳號（沒有存檔 ${!K.save}、不帶 &v7=0）猜中（今晚＝${K.tier}）：劇本沒有 O8g ${!K.hasO8g}、念過「${K.gone}」${nLine} 次（要 0）、「眼光真不錯」下一句就是 O9 ${iR >= 0 && A.lines[iR + 1] === K.o9}、吐司「${K.toast}」${nToast} 次（出現那一刻對白框在 ${tAt ? tAt[0] + '、已打 ' + tAt[1] + ' 字' : '?'}）、挑完銘盤 run.money ${A && A.money}＝${K.start}＋${K.bonus}、run.guess ${A && A.guess} ${guessOk}；` +
         `猜錯（另一頁、猜 ${K2.wrong}）：「${K2.gone}」${W ? W.lines.filter(s => /猜中的有賞/.test(s)).length : '?'} 次、吐司 ${W ? W.toasts.filter(s => s === K2.toast).length : '?'} 次、run.money ${W && W.money}、run 沒有 guess 這一欄 ${W && W.guess === null} ${wrongOk}；` +
         `這一趟開局就有 v7 快照 ${A && A.v7}（${A && A.rules} 條＝content 開著的 ${K.rulesOn} 條）、prologue ${A && A.pro} ${snapOk}；` +
         `序章那一場（開打 ${!!d0}、站穩 ${dr0}、scr ${P.scr}）：.dl「${P.dl}」、v7 開頭的 class ${cls0.length}、他那格「？」${P.q}、色背 ${P.bk}、對決有快照 ${P.dv7}、view 有 eBacks ${P.hasBacks}、老闆講色背 ${P.backs} 次 ${proOk}；` +
         `打完領獎：掉的那張 ${drop && drop.id}（pending.kept ${drop && drop.kept}、這時 prologue＝${drop && drop.pro}）收進包包 ${!!drop && N.bag.includes(drop.id)}；老闆送配件 ${RP && J(RP.ids)}＝pending.relics ${RP && J(RP.ids) === J(RP.pend)}、名字與說明＝E.relicInfo ${RP && J(RP.got) === J(RP.want)}（跟舊的說明${RP && J(RP.want) === J(RP.old) ? '一樣' : '不一樣'}）、` +
-        `拿第一件 → run.relics ${J(N.relics)}（加星的 ${N.major} 件）；到第 ${N.pos} 位、聲望 ${N.hp}/${N.maxHp}、存檔裡有快照 ${N.saved}；開打前挑王牌面板 ${ap}（按「就帶這張」）、只有一件配件不跳帶一件面板 ${!!AP && !AP.carry && !sheetAfter} ${rewardOk}；` +
+        `拿第一件 → run.relics ${J(N.relics)}（加星的 ${N.major} 件）；到第 ${N.pos} 位、聲望 ${N.hp}/${N.maxHp}、存檔裡有快照 ${N.saved}；開打前挑銘盤面板 ${ap}（按「就帶這張」）、只有一件配件不跳帶一件面板 ${!!AP && !AP.carry && !sheetAfter} ${rewardOk}；` +
         `第 1 位：.dl「${F.dl}」、他那格色背 ${F.bk} 張 ${J(F.bkTx)}（沒有「？」${!F.q}）、對決有快照 ${F.dv7}、老闆泡泡「${F.say}」＝ownerBacksHide ${F.say === K.ownerBacks}、金框 ${F.pt}；丟第一手 → 泡泡收掉 ${!F2.say}、seen.v7backs ${F2.seen} ${firstOk}；` +
         `第 2 位：色背 ${G.bk} 張、等 4 秒泡泡 ${!!G.say}、整趟老闆講色背 ${G.backs} 次 ${secondOk}；${errTxt(page)}${perr ? '；猜錯那一頁錯誤 ' + perr : ''}`);
     } catch (e) { record('V19', size, false, 'exception ' + e.message); await p2.ctx.close().catch(() => {}); }
@@ -2177,8 +2177,8 @@ async function runSize(browser, w, h) {
       const rmOk = sameWalk && R.T.every(t => t.after.fl.length === 0 && t.hold.flip === 0 && t.re === 0) && tr(R).filter(t => t.after.kept).every(t => !!t.after.rev && t.after.rev.a === t.before.a && t.after.lit.includes(t.before.a + (t.before.ace ? 'A' : '')));
       const each = N.T.every(t => t.after.over || t.after.hidN === 1) && N.T.every(t => t.before.hidN === 1);
       record('V20b', size, N.ok && R.ok && !N.err && !R.err && holdOk && flipOk && goneOk && rmOk && each && !N.perr && !R.perr,
-        `停住等點、打 ${N.T.length} 手：揭曉停住時沒有 .flip ${holdOk}；蓋著那張他留著的 ${kept.length} 次（${J(kept.map(t => `第 ${t.before.n} 手蓋著 ${ZH[t.before.a]}${t.before.ace ? '王牌' : ''} → 第 ${t.after.n} 手翻面 ${t.after.fl.length} 筆`))}）：下一手那一色的欄 .flip＋「？」那一面（.fq、aria-hidden）、` +
-        `動畫 ${kept[0] && kept[0].after.fl[0] ? kept[0].after.fl[0].an + ' ' + kept[0].after.fl[0].du + '／' + kept[0].after.fl[0].fan + ' ' + kept[0].after.fl[0].fdu : '—'}、view 那一格 rev、演完重畫不重播 ${flipOk}；他把蓋著那張丟出去的 ${gone.length} 次＋另開一場第 2 手硬改成丟蓋著那張（${fT ? ZH[fT.before.a] + (fT.before.ace ? '王牌' : '') + '、留著 ' + fT.after.kept + '、翻面 ' + fT.after.fl.length + ' 筆、view 的 rev ' + J(fT.after.rev) : '沒跑到'}）：沒有翻面、view 沒有 rev ${goneOk}；每一手都剛好一格蓋著 ${each}；` +
+        `停住等點、打 ${N.T.length} 手：揭曉停住時沒有 .flip ${holdOk}；蓋著那張他留著的 ${kept.length} 次（${J(kept.map(t => `第 ${t.before.n} 手蓋著 ${ZH[t.before.a]}${t.before.ace ? '銘盤' : ''} → 第 ${t.after.n} 手翻面 ${t.after.fl.length} 筆`))}）：下一手那一色的欄 .flip＋「？」那一面（.fq、aria-hidden）、` +
+        `動畫 ${kept[0] && kept[0].after.fl[0] ? kept[0].after.fl[0].an + ' ' + kept[0].after.fl[0].du + '／' + kept[0].after.fl[0].fan + ' ' + kept[0].after.fl[0].fdu : '—'}、view 那一格 rev、演完重畫不重播 ${flipOk}；他把蓋著那張丟出去的 ${gone.length} 次＋另開一場第 2 手硬改成丟蓋著那張（${fT ? ZH[fT.before.a] + (fT.before.ace ? '銘盤' : '') + '、留著 ' + fT.after.kept + '、翻面 ' + fT.after.fl.length + ' 筆、view 的 rev ' + J(fT.after.rev) : '沒跑到'}）：沒有翻面、view 沒有 rev ${goneOk}；每一手都剛好一格蓋著 ${each}；` +
         `減少動態（同一個種子同樣走法 ${sameWalk}）：.flip 出現 ${R.T.reduce((s, t) => s + t.after.fl.length, 0)} 筆、留著的 ${tr(R).filter(t => t.after.kept).length} 次都直接是亮的那一色 ${rmOk}；錯誤 ${N.perr + R.perr}${N.err || R.err ? '（' + (N.err || R.err) + '）' : ''}`);
     } catch (e) { record('V20b', size, false, 'exception ' + e.message); }
   }

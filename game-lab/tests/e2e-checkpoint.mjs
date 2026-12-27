@@ -169,7 +169,7 @@ async function runSize(browser, w, h) {
         (st.p.mode !== 'market' || (!st.p.tiles.includes('market') && !st.p.tiles.includes('studio'))) &&   // 11-23 市集：攤位格也沒有黑膠特賣、錄音室（只加）
         end && e.txt.indexOf(fill(x.cpFrom, { n: 10 })) >= 0 && e.from === 10 && e.lexp && e.lexp.base > 0;
       record(1, size, ok && !errs(page).length, `checkpoints ${JSON.stringify(cps)}；「${cpTitle}」${JSON.stringify(opts)}；選秀 ${JSON.stringify(d1)}；重新整理 ${JSON.stringify(d2)}；題目 ${JSON.stringify(titles)}；升級題順序 ${JSON.stringify(orders)}；` +
-        `第 10 位 ${JSON.stringify(n10)} 撿的算撿來的 ${found1}、換王牌鈕 ${swapBtn}；之後攤位 cp ${st.p && st.p.cp} post ${JSON.stringify(st.p && st.p.post)}；結算 ${end} from ${e.from} lexp ${JSON.stringify(e.lexp)}；${errTxt(page)}`);
+        `第 10 位 ${JSON.stringify(n10)} 撿的算撿來的 ${found1}、換銘盤鈕 ${swapBtn}；之後攤位 cp ${st.p && st.p.cp} post ${JSON.stringify(st.p && st.p.post)}；結算 ${end} from ${e.from} lexp ${JSON.stringify(e.lexp)}；${errTxt(page)}`);
     } catch (e) { record(1, size, false, 'error ' + e.message); }
     await ctx.close();
   }

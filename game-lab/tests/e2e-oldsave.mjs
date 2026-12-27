@@ -81,7 +81,7 @@ async function step(page, x, tier, duel, skip) {       // skip＝這一份按過
 }
 const J = s => { try { return JSON.parse(s); } catch (_) { return null; } };
 const PICK = [
-  ['序章：拿到王牌', (x, r) => r.prologue === 'pending' && !r.duel && x.s === 'scene' && r.bag.length < 8],
+  ['序章：拿到銘盤', (x, r) => r.prologue === 'pending' && !r.duel && x.s === 'scene' && r.bag.length < 8],
   ['序章：九張到齊', (x, r) => r.prologue === 'pending' && !r.duel && x.s === 'scene' && r.bag.length >= 8 && !x.sheet],
   ['唱盤前', (x, r) => r.prologue === 'pending' && /tutintro/.test(x.sheet)],
   ['教學第 3 手', (x, r) => r.prologue === 'pending' && r.duel && r.duel.n === 3],
@@ -111,7 +111,7 @@ async function capture(b, base, tier) {                   // 第一段
         const ok = await page.evaluate(async () => { const A = window.DipLabDuel.api(), v = A && A.view(); if (!v || !v.apex || v.apex.used || v.apex.can === false) return false; A.apex(true); await new Promise(r => setTimeout(r, 500)); await A.fireApex(); return !!A.view().apex.used; }).catch(() => false);
         if (ok) break; const y = await look(page); if (!y.duel || y.over) break; await hand(y.n);
       }
-      await sleep(1500); await add('第 2 位：剛播王牌、還沒出'); await hand((await look(page)).n); await add('第 2 位：播完又出一手');
+      await sleep(1500); await add('第 2 位：剛播銘盤、還沒出'); await hand((await look(page)).n); await add('第 2 位：播完又出一手');
     });
   }
   const e = (page._errors || []).slice(0, 3); await ctx.close();
@@ -130,7 +130,7 @@ async function resume(b, tier, S) {                       // 第二段
     await ctx.addInitScript(([k, ls]) => { try { if (!sessionStorage.getItem('put')) { localStorage.setItem(k, ls); sessionStorage.setItem('put', '1'); } } catch (_) {} }, [KEY, ls0]);
     await openTitle(page, Q('&fast=1')); if (!(await page.$('[data-a=cont]'))) bad.push('標題沒有「繼續」');
     await jsClick(page, '[data-a=cont]'); await sleep(2600); const x0 = await look(page); await shot('1接起來');
-    if (mid && !(x0.duel && x0.pos === r0.pos && x0.n === r0.duel.n && x0.used === !!r0.duel.p.aceUsed)) bad.push(`正在打的那一場沒接上（第 ${x0.pos} 位第 ${x0.n} 手、用過王牌 ${x0.used}；存檔是第 ${r0.pos} 位第 ${r0.duel.n} 手、${!!r0.duel.p.aceUsed}）`);
+    if (mid && !(x0.duel && x0.pos === r0.pos && x0.n === r0.duel.n && x0.used === !!r0.duel.p.aceUsed)) bad.push(`正在打的那一場沒接上（第 ${x0.pos} 位第 ${x0.n} 手、用過銘盤 ${x0.used}；存檔是第 ${r0.pos} 位第 ${r0.duel.n} 手、${!!r0.duel.p.aceUsed}）`);
     if (S.skip && !(x0.duel && x0.n === r0.duel.n && !x0.tut && await page.evaluate(() => window.__lab.rawDuel().e.hp) === r0.duel.e.hp)) bad.push(`按過跳過教學的存檔沒有照舊接上（接起來是第 ${x0.n} 手；存檔是第 ${r0.duel.n} 手、他 ${r0.duel.e.hp}）`);
     const tut0 = !S.skip && r0.prologue === 'pending' && r0.duel && r0.duel.script ? await page.evaluate(([t, sc, max]) => { const T = window.DipLabEngine.tutOf(window.DipLabContent, t), k = x => JSON.stringify([x.plays.map(p => p.id + p.attr), x.hints]); return { same: max === T.hp && k(sc) === k(T.script[t]) }; }, [tier, r0.duel.script, r0.duel.e.max]) : null; let tutN = 0;
     if (tut0 && !(x0.duel && x0.n === (tut0.same ? r0.duel.n : 1))) bad.push(`教學打到第 ${r0.duel.n} 手的存檔，劇本或他的聲望${tut0.same ? '一樣' : '改過'}，接起來是第 ${x0.n} 手`);
@@ -143,14 +143,14 @@ async function resume(b, tier, S) {                       // 第二段
       await step(page, x, tier, async x => {
         if (!seen[x.pos]) {
           seen[x.pos] = 1; await sleep(700);
-          if (x.v10 !== (mid && x.pos === r0.pos ? was10 : true)) bad.push(`第 ${x.pos} 位的王牌規則不對（v10 ${x.v10}）`);
+          if (x.v10 !== (mid && x.pos === r0.pos ? was10 : true)) bad.push(`第 ${x.pos} 位的銘盤規則不對（v10 ${x.v10}）`);
           if (x.n === 1 && r0.prologue !== 'pending') {     // 開打換一張：樂歷 Lv 3 起、背包有剩、不是改版前開打的那一場
             const w = await page.evaluate(() => { const g = window.DipLabDuel.debug() || {}, v = window.DipLabDuel.api().view(); return { on: !!(g.swap && g.swap.on), el: !!document.querySelector('.dl .v9pl .swt'), pool: v.pool }; }), want = !!S.lv3 && !(mid && x.pos === r0.pos) && w.pool > 0;
             if (w.on !== want || w.el !== want) bad.push(`第 ${x.pos} 位開打換一張不對（要 ${want}、${JSON.stringify(w)}）`); else if (want) sw++;
           }
           await tapAt(page, '.dl .hand .tile.ace .cvw').catch(() => {}); await sleep(650);
           const o = await page.evaluate(() => ({ page: !!document.querySelector('.dl .a10go'), old: !!document.querySelector('.dl .apx-box:not([hidden])'), sc: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight] }));
-          if (x.v10 ? !o.page : !o.old) bad.push(`第 ${x.pos} 位點王牌沒有打開`); if (o.sc[0] > 0 || o.sc[1] > 0) bad.push(`第 ${x.pos} 位整頁會捲 ${o.sc}`);
+          if (x.v10 ? !o.page : !o.old) bad.push(`第 ${x.pos} 位點銘盤沒有打開`); if (o.sc[0] > 0 || o.sc[1] > 0) bad.push(`第 ${x.pos} 位整頁會捲 ${o.sc}`);
           await shot('2第' + x.pos + '位'); await page.keyboard.press('Escape'); await sleep(300);
         }
         await auto(page, x);
@@ -162,7 +162,7 @@ async function resume(b, tier, S) {                       // 第二段
     if (end && end.s === 'night' && !(f && +(/(\d+)/.exec(f.line) || [])[1] === (f.last || (/雜音/.test(f.line) ? f.dirty : f.bag + 1)) && (!f.last || /快壞/.test(f.line)))) bad.push('底下的張數不對 ' + JSON.stringify(f));
     const e = (page._errors || []).filter(t => !/net::|Failed to load resource/.test(t)); if (e.length) bad.push('錯誤 ' + JSON.stringify(e.slice(0, 3)));
     if (S.lv3 && !sw && end && end.s === 'night') bad.push('樂歷 Lv 3 接起來之後一場都沒有開打換一張');
-    record(`${tier} ${S.name}${S.lv3 ? '（樂歷 Lv 3）' : S.skip ? '（按過跳過教學）' : ''}`, size, !bad.length, bad.length ? bad.join('；') : `接起來＝${x0.duel ? '對決第 ' + x0.n + ' 手' : x0.s}${tut0 ? `（劇本${tut0.same ? '一樣' : '改過'}、教學第 ${tutN} 手打完）` : ''}，一路到第 ${end.pos} 位（${end.s}）、看過 ${Object.keys(seen).length} 場的王牌、「${f && f.line}」、${Math.round((Date.now() - t0) / 1000)} 秒`);
+    record(`${tier} ${S.name}${S.lv3 ? '（樂歷 Lv 3）' : S.skip ? '（按過跳過教學）' : ''}`, size, !bad.length, bad.length ? bad.join('；') : `接起來＝${x0.duel ? '對決第 ' + x0.n + ' 手' : x0.s}${tut0 ? `（劇本${tut0.same ? '一樣' : '改過'}、教學第 ${tutN} 手打完）` : ''}，一路到第 ${end.pos} 位（${end.s}）、看過 ${Object.keys(seen).length} 場的銘盤、「${f && f.line}」、${Math.round((Date.now() - t0) / 1000)} 秒`);
   } catch (e) { record(`${tier} ${S.name}`, size, false, 'exception ' + String((e && e.message) || e).slice(0, 300)); }
   await ctx.close();
 }

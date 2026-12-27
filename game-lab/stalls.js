@@ -1728,8 +1728,8 @@
     }).join(''), ids.length > 4 ? 3 : ids.length);
   }
   // ---------------- 賣唱片給他（S-03：老闆送的、櫃裡帶來的不列；一次可以挑好幾張，錢一次算）
-  function wall16(id) { return !!E().wallGot && E().wallGot(run(), id); }   // v16 牆上買的頂點名盤：只賣給老闆（照你付的一半），不寄賣（engine 'badConsign'）
-  function sellIds9() { var r = run(); return r.bag.filter(function (id) { return card(id) && !E().isGift(r, C(), id) && !E().isSeed(r, C(), id); }); }
+  function wall16(id) { return (!!E().wallGot && E().wallGot(run(), id)) || E().tagOf(run(), id) === 'promo'; }   // v16 牆上買的頂點名盤：只賣給老闆（照你付的一半），不寄賣；v18 見本盤也不寄賣（engine 'badConsign'）
+  function sellIds9() { var r = run(); return r.bag.filter(function (id) { return card(id) && !E().isGift(r, C(), id) && !E().isSeed(r, C(), id) && E().tagOf(r, id) !== 'promo'; }); }
   function sellRoom9() { return Math.max(0, run().bag.length - keepN()); }   // 還能賣幾張（除了王牌至少留 keepN() 張）
   function sellGrid9() {
     var r = run(), ids = sellIds9(), room = sellRoom9(), min = keepN();

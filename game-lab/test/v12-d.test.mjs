@@ -91,7 +91,7 @@ section('一之二、會動到扣分的東西每一種都真的出現過（沒�
   ok(LOG.some(x => x.cl.toE > 0 && x.cl.toP > 0), '兩邊都扣的那一手也有');
   for (const k of ['atk', 'def', 'eAtk', 'eDef']) ok(has(W[k]), '品味底氣（你的、他的）：' + W[k], Object.keys(seen));
   for (const k of ['first', 'mint']) ok(has(TAG[k]), '唱片籤：' + TAG[k]);
-  for (const id of RELS) { const R = C.relics[id], nm = String(R.note || '').split('：')[0], live = !/^(headphone|sleeve|loupe|brush|tube|rack)$/.test(id); if (live) ok(has(nm), `配件「${R.name}」在帳裡寫「${nm}」`, Object.keys(seen)); }   // 剩下六件：開打前就生效、或不動扣分（耳機、側袋、刷子、放大鏡、真空管、唱片架）
+  for (const id of RELS) { const R = C.relics[id], nm = String(R.note || '').split('：')[0], live = !/^(headphone|sleeve|loupe|brush|tube|rack|eq|puck|arm|stand)$/.test(id); if (live) ok(has(nm), `配件「${R.name}」在帳裡寫「${nm}」`, Object.keys(seen)); }   // v18 四件（等化器、唱片鎮、展示架加在星數裡，自動回臂只管變舊）；剩下六件：開打前就生效、或不動扣分（耳機、側袋、刷子、放大鏡、真空管、唱片架）
   ok(has('高粱後勁') || Object.keys(seen).some(k => /高粱/.test(k)), '高粱', Object.keys(seen));
   ok(side.ace > 0, '王牌做了什麼寫在另外一行', side);
   ok(LOG.some(x => x.fac && /[+−]/.test(x.L.e.concat(x.L.p).map(q => q.t).join('')) && x.L.e.concat(x.L.p).some(q => q.t.indexOf(W.fac) === 0 || q.t.includes(W.fac + ' +'))), '流派的加減');

@@ -2006,6 +2006,10 @@ html.v9c .lb-bagline .v7ct span{font-size:12px;letter-spacing:0;}
 .v8t{position:absolute;left:0;bottom:0;z-index:4;display:block;max-width:100%;overflow:hidden;white-space:nowrap;pointer-events:none;
   background:#fff;color:#a3171f;font:700 10px/13px var(--zh);padding:0 3px;letter-spacing:0;box-shadow:0 0 0 1px rgba(17,17,17,.28);}
 .v8t.mint{color:#0a7d70;}
+.v8t.color,.v8t.heavy,.v8t.r45,.v8t.skip,.v8t.twin,.v8t.lyric,.v8t.seal,.v8t.pic,.v8t.promo,.v8t.obi,.v8t.price{color:#26221b;}   /* v18 新的十一種：一律墨色，只有彩膠底下多一條三色 */
+.v8t.color{background:linear-gradient(90deg,var(--c) 0 33%,var(--o) 33% 66%,var(--h) 66%) 0 100%/100% 2px no-repeat #fff;}
+.lb-strip18{width:100%;margin-top:8px;}
+.drawcard .v8line:not(.first):not(.mint):not(.sign){color:var(--ink,#111);} .drawcard .v8line.t3 span{display:block;} .drawcard .v8line.t3 span+span{margin-top:3px;}
 .v8t.full,html.v9c .v8t.full{color:#fff;background:var(--gold-ink,#8a6508);font-weight:700;}   /* v16 牆上的頂點名盤：金底白字 */
 .v8t.sign{color:#1c2b52;font-family:'Kaiti TC','STKaiti','BiauKai','DFKai-SB','標楷體','AR PL UKai TW','AR PL UKai CN',var(--zh);font-weight:700;letter-spacing:.04em;}
 .lb-cv .v8t,.ec-tcv .v8t,.lu-mini .v8t{z-index:5;}

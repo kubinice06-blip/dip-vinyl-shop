@@ -815,6 +815,11 @@
 /* v12 D-11：聽膩那張，屬性標旁邊一顆小籤「5→4 聽膩」；黃點那張，底下「老闆送的」旁邊「再一次就膩」 */
 .dl.v9b .v9cv .v9wn{position:absolute;left:52px;top:6px;z-index:2;background:#fff;color:var(--v9org);border:1.5px solid var(--v9org);padding:0 5px;font:700 12px/18px var(--dl-zh);white-space:nowrap}
 .dl.v9b .v9cv .v9wn[hidden]{display:none}
+/* v18：標籤、配件加的星也寫在這裡，長的折行；附歌詞本那顆小章 */
+.dl.v9b .v9cv .v9wn{max-width:calc(100% - 104px);white-space:normal;text-align:left}
+.dl .hint .ly18{position:relative;flex:none;align-self:center;order:-1;margin:0 2px 0 8px;padding:1px 6px 2px;border:2px solid currentColor;background:#fff;font:900 14px/17px var(--dl-zh);text-align:center;transform:rotate(-4deg);white-space:nowrap;pointer-events:none}
+.dl .hint .ly18 small{display:block;font:700 12px/14px var(--dl-zh);color:var(--ink,#111)}
+.dl .hint .ly18.ok{color:var(--win,#2e7d52)}.dl .hint .ly18.lie{color:var(--v9org,#c25700)}
 .dl.v9b .v9cv .v9cap .gf+.gf{margin-left:5px}
 .dl.v9b .v9cv .v9cap .gf.al{color:#111;background:#f2c200;border-color:#f2c200}
 /* 片況（2026-12-24）：「老闆送的」同一排的小標，白底黑字；有雜音＝橘字橘框、快壞＝整塊橘（跟台上貼紙同一套）。這一排在 ⓘ 上面，整條寬都能用（右邊只留 6），375 寬才放得下「老闆送的」＋「FAIR 這場出過就壞」 */

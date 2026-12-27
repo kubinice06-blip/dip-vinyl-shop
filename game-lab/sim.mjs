@@ -58,6 +58,7 @@
 //   --dbase <json>  現況對照（同 n、同旗標、--wc off 跑出來的 --json 檔）：D1（新帳號）／D3（--returning）照它判；沒給就只列參考
 //   深度＝run.pos（備份盤不上，沒有 run.far）
 //   --v16 off｜up,ev,wall,ap  v16（dev/v16/SPEC.md；＝網址 ?v16=0）：新的一趟不要這一套｜只要這幾塊。沒給＝照 content C.v16
+//   --v18 off  v18（dev/v18/SPEC.md；＝網址 ?v18=0）：不要新標籤、新配件、店長私藏
 //   --v17 off｜sup,spin,dj,stay,tri,lock,cat  v17（dev/v17/SPEC.md；＝網址 ?v17=0）：同上。--x17no <哪幾樣>＝開著但模擬玩家不碰（sup、stay、tri、lock、cat，或某一種補給 tea…）；--cat <0–100>＝開局時貓跟你多熟（跨趟記著的那個數）
 //   --up never|always|smart  挑戰開不開（沒給＝smart：聲望夠厚才開）；--wall never 不買牆上的名盤；--ap never 不去鑑定攤；--ev never 不碰店裡的小事
 //   --evskill 0–1  小事猜對、抓準時機的機會（沒給：新手 .5、會讀 .75、想過再出 .85、其他 .75）
@@ -1439,6 +1440,7 @@ function runOnce(pol, flow, i, A, X) {
   if (COND_OFF) o0.cond = false;                                        // 片況：--cond off
   if (V15_OFF) o0.v15 = false;                                          // v15：--v15 off
   if (V16_ARG != null) o0.v16 = V16_ARG === 'off' ? false : V16_ARG;    // v16：--v16
+  if (arg('v18', null) != null) o0.v18 = arg('v18', null) !== 'off';   // v18：--v18 off
   if (V17_ARG != null) o0.v17 = V17_ARG === 'off' ? false : V17_ARG;    // v17：--v17
   if (CAT17) o0.cat = CAT17;
   const run = EN.newRun(C, o0);

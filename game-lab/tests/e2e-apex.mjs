@@ -175,7 +175,7 @@ async function runSize(browser, w, h) {
         box.l >= 16 - 0.5 && box.r <= w - 16 + 0.5 && box.chips === 0 && box.popHidden && box.on && (box.bottom <= box.hTop || box.top >= box.hBottom);
       const ok3 = ready && t0.mode && /\bapx\b/.test(t0.tile) && t0.st === 'can' && !t0.legalAce && !t0.anyAce && t0.aceCard === THRILLER && !(t0.best && t0.best.ace) && playAce === false && n1 === t0.n &&
         boxOk && closed.hidden && !closed.used && closed.can;
-      if (want(3)) record(3, size, ok3 && !errs(page).length, `對決 ${ready}；王牌格 ${JSON.stringify(t0)}；play({ace}) ${playAce}、手數 ${t0.n}→${n1}；能力框 ${JSON.stringify(box)}；點框外 ${JSON.stringify(closed)}`);
+      if (want(3)) record(3, size, ok3 && !errs(page).length, `對決 ${ready}；銘盤格 ${JSON.stringify(t0)}；play({ace}) ${playAce}、手數 ${t0.n}→${n1}；能力框 ${JSON.stringify(box)}；點框外 ${JSON.stringify(closed)}`);
 
       // ---- 4 發動 → 出一張專輯
       await tapAt(page, 'dt:card-ace'); await sleep(450);
@@ -219,7 +219,7 @@ async function runSize(browser, w, h) {
         !!plan && !!res && res.toE === plan.toE && res.call.l2 === '他 −' + plan.toE && res.notes.includes(exNote) && res.call.notes.includes(exNote) && plan.apex.dE >= 1 && plan.toE - plan.baseE === plan.apex.dE &&
         after.st === 'used' && after.lab === u.used && usedBox && usedBox.t.includes(u.usedNote) && !usedBox.go;
       if (want(4)) record(4, size, ok4 && !errs(page).length, `發動 ${JSON.stringify({ apxf: f0.ui.apxf, tile: f0.tile, n: f0.n, on: f0.on })}；出 ${plan && plan.card} ${plan && plan.X}（他 ${plan && plan.Y}）→ ` +
-        `${JSON.stringify(res && { l2: res.call.l2, notes: res.notes })}（預期 他 −${plan && plan.toE}、沒王牌 −${plan && plan.baseE}、「${exNote}」）；揭曉後 ${JSON.stringify(after)}；再點 ${JSON.stringify(usedBox)}；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
+        `${JSON.stringify(res && { l2: res.call.l2, notes: res.notes })}（預期 他 −${plan && plan.toE}、沒銘盤 −${plan && plan.baseE}、「${exNote}」）；揭曉後 ${JSON.stringify(after)}；再點 ${JSON.stringify(usedBox)}；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
     } catch (e) { for (const n of [1, 2, 3, 4]) if (want(n)) record(n, size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -324,7 +324,7 @@ async function runSize(browser, w, h) {
       if (inf) await closeInfo(page);
       // v6 第 3 段：content C.assist 開著時，?apex=1 試做的打贏回也照 assist.winHeal（engine finishFight 同一份）＝頁尾照 C.assist.ui.foot；關著照舊「打贏回 4」
       const footWant = await C(page, () => { const A = window.DipLabContent.assist, T = window.DipLabContent.trial; return A && A.on === true && A.winHeal ? A.ui.foot.replace('{hp}', T.youHp).replace('{normal}', A.winHeal.normal).replace('{elite}', A.winHeal.elite).replace('{boss}', A.winHeal.boss) : '打贏回 4'; });
-      const ok6 = plate === u.tag && rl && rl.l6.includes(u.rule) && !rl.l6.includes('王牌 7 星') && rl.foot.includes(footWant) && rl.sc <= 1 && scrollOk(sc) &&
+      const ok6 = plate === u.tag && rl && rl.l6.includes(u.rule) && !rl.l6.includes('銘盤 7 星') && rl.foot.includes(footWant) && rl.sc <= 1 && scrollOk(sc) &&
         inf && ci.apx.includes(u.infoTitle) && ci.apx.includes(ab.name) && ci.apx.includes(ab.text) && ci.ns === u.noStar && ci.dim;
       record(6, size, ok6 && !errs(page).length, `標題牌「${plate}」；規則卡 ${JSON.stringify(rl)} ${JSON.stringify(sc)}；唱片資訊 ${JSON.stringify(ci)}（卡池 ${total.cards}）`);
     } catch (e) { record(6, size, false, 'error ' + e.message); }
@@ -360,8 +360,8 @@ async function runSize(browser, w, h) {
       const l6 = await C(page, () => { const li = document.querySelectorAll('.lb-modal .rl li'); return li[5] ? li[5].textContent : ''; });
       const shelf = await C(page, () => window.__lab.save && Object.keys(window.DipLabContent.cards).length);
       const ok7 = !auto && up && pk.h3 === aceAsk && pk.n === 3 && pk.tiers === 'hall,pearl,heresy' && pk.apx === 0 && pk.locked === 0 && pk.acex.every(x => / 7/.test(x)) && !pk.apexFlag &&
-        !plate && !t.mode && /\bace\b/.test(t.tile) && !/\bapx\b/.test(t.tile) && t.legal && !t.view && chip && /7/.test(chip) && inf && !ci.apx && !ci.ns && l6.includes('王牌 7 星');
-      record(7, size, ok7 && !errs(page).length, `沒旗標：來客自動跳 ${auto}；換王牌面板 ${up} ${JSON.stringify(pk)}；標題牌小字 ${plate}；對決 ${JSON.stringify(t)} 屬性鈕「${chip}」；唱片資訊 ${JSON.stringify(ci)}；規則第 6 行「${l6}」`);
+        !plate && !t.mode && /\bace\b/.test(t.tile) && !/\bapx\b/.test(t.tile) && t.legal && !t.view && chip && /7/.test(chip) && inf && !ci.apx && !ci.ns && l6.includes('銘盤 7 星');
+      record(7, size, ok7 && !errs(page).length, `沒旗標：來客自動跳 ${auto}；換銘盤面板 ${up} ${JSON.stringify(pk)}；標題牌小字 ${plate}；對決 ${JSON.stringify(t)} 屬性鈕「${chip}」；唱片資訊 ${JSON.stringify(ci)}；規則第 6 行「${l6}」`);
       // 唱片櫃分母＝卡池扣掉試做的 42 張（旗標關時不算）：5,003（第 B 波卡池 368 → 5,045；之前 326，特價箱換牌前 316）
       await jsClick(page, '.lb-modal [data-x]'); await sleep(200);
       await C(page, () => window.__lab.openPage('shelf')); await sleep(500);
@@ -399,7 +399,7 @@ async function runSize(browser, w, h) {
       }) : null;
       if (up) { await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); }
       const ok9a = up && pk && pk.n === 45 && !pk.bad.length;
-      record('9a', size, ok9a && !errs(page).length, `挑王牌面板 45 張逐一點：${pk && pk.n} 個狀態、蓋住 ${pk && pk.bad.length} ${pk && pk.bad.length ? JSON.stringify(pk.bad.slice(0, 3)) : ''}`);
+      record('9a', size, ok9a && !errs(page).length, `挑銘盤面板 45 張逐一點：${pk && pk.n} 個狀態、蓋住 ${pk && pk.bad.length} ${pk && pk.bad.length ? JSON.stringify(pk.bad.slice(0, 3)) : ''}`);
 
       const lab = (o) => C(page, o => window.__lab.duelLab.start(o), o).then(() => duelReady(page));
       // (b) 看穿的章不疊在提示句上（16 場）
@@ -454,7 +454,7 @@ async function runSize(browser, w, h) {
       const fx = await C(page, () => {
         const F = window.DipLabDuel._fmt, T = F.text(window.DipLabContent), H = window.DipLabContent.hints, n = (o) => Object.assign({ pAttr: 'c', eAttr: 'o', pStar: 3, eStar: 3, notes: [] }, o);
         return {
-          both: F.clashText(n({ kind: 'countered', toE: 1, toP: 2, apex: { op: 'bounce' }, notes: [{ apex: 'x', text: '王牌：彈回去 1' }] }), T, H),
+          both: F.clashText(n({ kind: 'countered', toE: 1, toP: 2, apex: { op: 'bounce' }, notes: [{ apex: 'x', text: '銘盤：彈回去 1' }] }), T, H),
           free: F.clashText(n({ kind: 'mirrorLose', pAttr: 'c', eAttr: 'c', toE: 0, toP: 0, apex: { op: 'loseZero' } }), T, H),
           eace: F.clashText(n({ kind: 'mirrorWin', pAttr: 'h', eAttr: 'h', toE: 2, toP: 0, eAce: true, apex: null }), T, H),
           offTie: F.clashText(n({ kind: 'mirrorLose', pAttr: 'c', eAttr: 'c', toE: 0, toP: 0 }), T, H),
@@ -482,7 +482,7 @@ async function runSize(browser, w, h) {
         bo.seed = seed;
       }
       const ok9f = !!bo && bo.eAce && bo.notes.includes(u.eAceNote);
-      record('9f', size, ok9f && !errs(page).length, `藏家丟王牌 ${JSON.stringify(bo)}`);
+      record('9f', size, ok9f && !errs(page).length, `藏家丟銘盤 ${JSON.stringify(bo)}`);
     } catch (e) { for (const k of ['9a', '9b', '9c', '9d', '9e', '9f']) record(k, size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -580,7 +580,7 @@ async function runSize(browser, w, h) {
         night && !!st1 && !st1.panel && st1.said.includes(u.intro.replace(/^「|」$/g, '')) && st1.at != null && st1.afterSay != null && st1.afterSay >= 700 && !st1.toastNow &&
         !st1.toasts.some(t => t === lockHint || t.startsWith(u.aceSwapped.split('{')[0])) && !!intro0 && st1.tx.includes(intro0.slice(0, 6)) &&
         !st1.said.includes(u.aceKeep) && hintOk && !hintAfter.panel;
-      record(8, size, ok8 && !errs(page).length, `序章挑王牌那行「${pd.pick}」；序章對決 ${JSON.stringify({ mode: pd.mode, hasApex: pd.hasApex, star: pd.star, legal: pd.legal })} 吐司 ${JSON.stringify(pd.toasts)}；` +
+      record(8, size, ok8 && !errs(page).length, `序章挑銘盤那行「${pd.pick}」；序章對決 ${JSON.stringify({ mode: pd.mode, hasApex: pd.hasApex, star: pd.star, legal: pd.legal })} 吐司 ${JSON.stringify(pd.toasts)}；` +
         `打完 → 來客 ${night}（${tier}）、${JSON.stringify(st1)}；泡泡看完 ${JSON.stringify(hintAfter)}（要「${lockHint}」${s3 ? '；v8.2 S3：這一位講過四句＝不出、不記看過' : ''}）；` +
         `${s3 ? `回標題再進第 1 位不出、到第 2 位 ${JSON.stringify(hintBack)}（流派那則出一次、記看過）；` : ''}錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
     } catch (e) { record(8, size, false, 'error ' + e.message); }
@@ -807,7 +807,7 @@ async function runSize(browser, w, h) {
       await seedRun(page, { ace: 'heresy', idx: 0 });
       const bag = await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); return { bag: s.run.bag.slice(0, 5), gifts: window.DipLabEngine.giftsOf(window.DipLabContent, 'heresy'), g5: window.DipLabContent.assist.gift5.heresy }; });
       const foot = u.foot.replace('{hp}', u.youHp).replace('{normal}', u.winHeal.normal).replace('{elite}', u.winHeal.elite).replace('{boss}', u.winHeal.boss);
-      const ok15 = !ttl.skip && !ttl.plate && rl && rl.l6.includes(u.rule) && !rl.l6.includes('王牌 7 星') && rl.foot.includes(foot) && !rl.enc && rl.sc <= 1 && scrollOk(sc) &&
+      const ok15 = !ttl.skip && !ttl.plate && rl && rl.l6.includes(u.rule) && !rl.l6.includes('銘盤 7 星') && rl.foot.includes(foot) && !rl.enc && rl.sc <= 1 && scrollOk(sc) &&
         sp.o12 === u.giftSay && sp.pr === u.giftPrompt && sp.bt === u.giftButton && sp.o14 === u.bagSay && sp.l6 === u.tutL6 &&
         bag.gifts.length === 5 && bag.gifts[4] === bag.g5 && JSON.stringify(bag.bag) === JSON.stringify(bag.gifts);
       record(15, size, ok15 && !errs(page).length, `標題 ${JSON.stringify(ttl)}；規則卡 ${JSON.stringify(rl)} ${JSON.stringify(sc)}（頁尾要「${foot}」）；序章字 ${JSON.stringify(sp)}；開局 ${JSON.stringify(bag)}；錯誤 ${errs(page).length}`);

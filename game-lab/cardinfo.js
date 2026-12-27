@@ -139,14 +139,15 @@
   // v8 唱片籤（dev/v8/SPEC.md §6-1）：三軸下面多一行「首版：剋中多扣 2，被剋多扣 1。」（籤名用跟封面上一樣的白底小字；字色照籤）。沒設 v8tag、不是你帶籤的那張＝不出
   function v8HTML(o, opts) {
     var t = null; try { t = CFG.v8tag ? CFG.v8tag(o.id, opts || {}) : null; } catch (_) { t = null; }
-    if (!t || !t.line || !/^(first|mint|sign|full)$/.test(t.k)) return '';
+    if (!t || !t.line || !/^[a-z0-9+]+$/.test(t.k)) return '';
+    if (t.parts) return '<div class="v8line t3" data-tut="info-v8">' + t.parts.map(function (x) { return '<span class="' + x.k + '"><b>' + esc(x.name) + '</b>' + esc(x.line.slice(x.name.length)) + '</span>'; }).join('') + '</div>';   // v18 三個標籤：一行一個
     var L = String(t.line), nm = String(t.name || ''), h = nm && L.indexOf(nm) === 0 ? '<b>' + esc(nm) + '</b>' + esc(L.slice(nm.length)) : esc(L);
     return '<div class="v8line ' + t.k + '" data-tut="info-v8">' + h + '</div>';
   }
   function apexHTML(A) {
     var U9 = (((W.DipLabContent.v9 || {}).ace || {}).ui) || {};
     if (U9.flip && W.DipLabEngine && typeof W.DipLabEngine.ace9 === 'function' && W.DipLabEngine.ace9(W.DipLabContent)) {          // v10 王牌：叫什麼、會做什麼、怎麼翻面（沒有時機小字、沒有等級）
-      return '<div class="apx ten" data-ab="' + esc(A.id) + '"><div class="k">王牌</div><div class="nm"><b>' + esc(A.name) + '</b></div><div class="tx">' + esc(A.text) + '</div><div class="enc" data-tut="info-enc">' + esc(U9.flip) + '</div></div>';
+      return '<div class="apx ten" data-ab="' + esc(A.id) + '"><div class="k">銘盤</div><div class="nm"><b>' + esc(A.name) + '</b></div><div class="tx">' + esc(A.text) + '</div><div class="enc" data-tut="info-enc">' + esc(U9.flip) + '</div></div>';
     }
     var U = (W.DipLabContent.apexTrial || {}).ui || {}, tm = (U.timing || {})[A.timing] || '';
     var X = W.DipLabContent.assist;   // v6 第 3 段：封幾手的（seal params.n）寫「下一手」不寫「整場」

@@ -52,7 +52,7 @@
     // 櫃檯賣給老闆（第 A 波 5）
     relicTab: '配件', sellTab: '賣給老闆', sellTitle: '賣給老闆', sellNote: '半價收。老闆送的、櫃裡帶來的交還老闆。',
     sellAsk: '賣掉《{album}》？', sellGo: '賣給老闆 +${n}', reclaimAsk: '把《{album}》交還老闆？', reclaimGo: '交還老闆', reclaimTag: '交還老闆',
-    reclaimed: '《{album}》交還老闆', sellNo: '算了', bagSellMin: '除了王牌，至少留 {n} 張，台上才補得滿。', goCounter: '去櫃檯賣唱片'
+    reclaimed: '《{album}》交還老闆', sellNo: '算了', bagSellMin: '除了銘盤，至少留 {n} 張，台上才補得滿。', goCounter: '去櫃檯賣唱片'
   };
   var RAR_ZH = { common: '普通', rare: '稀有', uncommon: '獨特', epic: '史詩', legendary: '傳奇', apex: '頂點' };
 
@@ -87,7 +87,7 @@
     if (!d || !E().relicInfo) return d;
     try { r = CFG && CFG.run ? CFG.run() : null; } catch (_) {}
     d = r && r.v7 && r.prologue !== 'pending' ? (E().relicInfo(C(), id, r.v7) || d) : d;
-    var t12 = r && r.v9 && C().shop12 && C().shop12.gear ? C().shop12.gear[id] : '';   // v12 S-15：新牌桌＝「誰做什麼、扣誰」那一句（ui.js gear12 同一條）
+    var t12 = r && r.v9 && C().shop12 && C().shop12.gear ? (E().v18Has && E().v18Has(r, 'gear') && C().v18.gear.line[id]) || C().shop12.gear[id] : '';   // v12 S-15：新牌桌＝「誰做什麼、扣誰」那一句（ui.js gear12 同一條）
     if (id === 'washer' && K9(r)) t12 = K9(r).ui('washer', { n: r.cond.k.free | 0 }) || t12;   // 片況（2026-12-24）：沒有聽膩了，洗碟機改成每一輪免費洗幾張（relic；engine condFree）
     return t12 ? Object.assign({}, d, { desc: t12 }) : d;
   }
@@ -263,7 +263,7 @@
   // v8 唱片籤（dev/v8/SPEC.md §6-1）：賣給老闆那頁的格子＝封面左下角一行小字（照這一趟的快照；v8 關＝空字串）。籤跟著唱片走：賣掉就沒了
   function v8Tag(r, id) { var X = E(); return r && r.prologue !== 'pending' && X.v8On && X.v8On(r, 'tag') && X.tagOf ? X.tagOf(r, id) : null; }
   function v8TagName(k) { var U = (C().v8 && C().v8.ui) || {}; return (k && E().tagZh && E().tagZh(liveRun(), C(), k)) || (k && U.tag && U.tag[k]) || ''; }   // 片況（2026-12-24）：先問引擎——有片況的一趟「近全新」叫「平整」（近全新就是 NM 的中文，撞名）
-  function v8TagHTML(r, id) { var k = v8Tag(r, id), nm = v8TagName(k); return nm ? '<span class="v8t ' + esc(k) + '" data-v8t="' + esc(k) + '" aria-hidden="true">' + esc(nm) + '</span>' : ''; }
+  function v8TagHTML(r, id) { var k = v8Tag(r, id), g = !!(k && E().tagGood && E().tagGood(k)), nm = g ? C().v18.ui.tags3 : v8TagName(k); return nm ? '<span class="v8t ' + (g ? 'full' : esc(k)) + '" data-v8t="' + esc(k) + '" aria-hidden="true">' + esc(nm) + '</span>' : ''; }
   // v9 天賦「本」字（configure 的 favTag(id)／favAria(id)；dev/v9/build/NOTES-TAL.md 第二段）：這一趟的本命唱片＝封面角落一顆「本」、讀屏字接「・本命唱片」。沒給、不是本命＝''（格子一字不變）
   function favHTML(id) { try { return CFG.favTag ? CFG.favTag(id) || '' : ''; } catch (_) { return ''; } }
   function favAria(id) { try { return CFG.favAria ? CFG.favAria(id) || '' : ''; } catch (_) { return ''; } }
@@ -390,7 +390,7 @@
       if (!S.open) return;
       if (v._bub) { v._bub = false; return; }       // 點的是老闆那顆泡泡＝只收泡泡
       if (S.kind === 'pick') { nudge(); return; }   // 開局挑三張：一定要挑
-      if (washOn() && (S.wake && Date.now() < S.wake || Date.now() - (S.sayOff9 || 0) < 450)) return;   // 片況（2026-12-24）洗片頁：剛滑上來，連點的下一下不算；這一下是在點掉老闆那句（泡泡在按下去時收），不要連這一頁一起關（同 ui.js oSayOffAt）
+      if ((washOn() || stripOn()) && (S.wake && Date.now() < S.wake || Date.now() - (S.sayOff9 || 0) < 450)) return;   // 片況（2026-12-24）洗片頁：剛滑上來，連點的下一下不算；這一下是在點掉老闆那句（泡泡在按下去時收），不要連這一頁一起關（同 ui.js oSayOffAt）
       var nx = nextAt(e); if (nx && CFG && typeof CFG.next === 'function') try { CFG.next(nx); } catch (er) { console.error(er); }
       close();
     });
@@ -399,7 +399,7 @@
   // 抽屜開著、點到店裡另一箱（或櫃檯）：關掉這個、直接過去那一箱（v143；以前只關掉，要再點一次）。點到同一箱、對戰台、客人、空地＝照舊只關掉。
   //   正在拆盲選、正在問要不要的那幾頁不換：先把這一頁收完
   function nextAt(e) {
-    var st = ST(), h; if (!n9() || S.mode !== 'buy' && S.mode !== 'view' || S.sub || S.unw || !st || !st.hitAt || S.kind !== 'bin' && S.kind !== 'bargain' && S.kind !== 'relic' && S.kind !== 'wash') return null;
+    var st = ST(), h; if (!n9() || S.mode !== 'buy' && S.mode !== 'view' || S.sub || S.unw || !st || !st.hitAt || S.kind !== 'bin' && S.kind !== 'bargain' && S.kind !== 'relic' && S.kind !== 'wash' && S.kind !== 'untag') return null;
     try { h = st.hitAt(e.clientX, e.clientY); } catch (_) { h = null; }
     return h && h.id !== S.hotId && /^(?:(?:crate|bin):.+|counter)$/.test(h.action || '') ? { action: h.action, hot: h } : null;
   }
@@ -493,8 +493,8 @@
 
   // 剛講完「隨便挑三張。」就滑上來、買到委託那張換成確認頁（v12 P-1）：先淡、亮了才收真人的點（自動測試與 ?fast=1 的 talk＝0，不受影響）
   function wake(kind) {
-    var P = kind === 'pick' || kind === 'ask' || kind === 'wash' ? p12() : null, el = S.el; if (!P || !(P.talk > 0) || !el) return;
-    var ms = kind === 'wash' ? WASH_WAKE : P.talk;   // 片況（2026-12-24）洗片頁：手指還停在剛剛點「洗片」的地方，頭 0.7 秒不收（點外面關掉也不算）
+    var P = kind === 'pick' || kind === 'ask' || kind === 'wash' || kind === 'untag' ? p12() : null, el = S.el; if (!P || !(P.talk > 0) || !el) return;
+    var ms = kind === 'wash' || kind === 'untag' ? WASH_WAKE : P.talk;   // 片況（2026-12-24）洗片頁：手指還停在剛剛點「洗片」的地方，頭 0.7 秒不收（點外面關掉也不算）
     S.wake = Date.now() + ms; el.classList.add('ec-p12', 'ec-wake');
     setTimeout(function () { el.classList.remove('ec-wake'); }, ms);
   }
@@ -561,6 +561,16 @@
     return begin('wash', { key: 'counter', hotId: 'counter', label: K.ui('wash'), stand: st && st.spot ? st.spot('pay') : null, mode: 'buy', dig: false, face: o ? [o.x, o.y] : null });
   }
 
+  // v18 移除標籤：走位、開關都跟洗片同一套，自己一頁（stripHTML）
+  function openStrip() {
+    if (!ok('openStrip')) return Promise.resolve();
+    var r = liveRun(); if (!r || !E().v18Has || !E().v18Has(r, 'strip')) return Promise.resolve();
+    if (busy(r)) { sayBusy(); return Promise.resolve(); }
+    if (!canShop(r)) return Promise.resolve();
+    var st = ST(), o = st && st.pos ? st.pos('o') : null;
+    return begin('untag', { key: 'counter', hotId: 'counter', label: U18().strip, stand: st && st.spot ? st.spot('pay') : null, mode: 'buy', dig: false, face: o ? [o.x, o.y] : null });
+  }
+
   // ------------------------------------------------------------------ 每一種抽屜的內容
   function binIds() {
     var r = liveRun();
@@ -570,7 +580,7 @@
     return [];
   }
   function headHTML(title, extra) {
-    var r = liveRun(), w = '', W6 = wallOn(), under = W6 ? '<small class="ec-rot">' + esc(W16('sub', { n: mt(W6.step) })) + '</small>' : rotates9() && !quiet9() ? '<small class="ec-rot">' + esc(q12('econ', 'rotate')) + '</small>' : '';   // v12 TP24：區名下面一行灰字「客人走了就換一排」
+    var r = liveRun(), w = '', W6 = wallOn(), under = W6 ? '<small class="ec-rot">' + esc(W6.list[0] && W6.list[0].tag ? W16('sub18') : W16('sub', { n: mt(W6.step) })) + '</small>' : rotates9() && !quiet9() ? '<small class="ec-rot">' + esc(q12('econ', 'rotate')) + '</small>' : '';   // v12 TP24：區名下面一行灰字「客人走了就換一排」
     if (S.mode === 'buy' && r) {
       w = '<span class="ec-wallet">' + moneyHTML(r.money) +
         (S.kind === 'relic' && S.tab !== 'sell'
@@ -620,26 +630,27 @@
   }
   // v16 牆上的頂點名盤：左邊大封面（金框）、右邊名字／星數／買；中間一行＝三種籤＋效果；下面十張小封面跟牆上同一個順序（賣掉的變淡）。剛買下的那張：三種籤一個一個蓋上去
   function wallHTML(W, r, ids) {
-    var x = W.list[S.idx], c = card(x.id), n = ids.length, mine = W.got.indexOf(x.id) >= 0, buy = S.mode === 'buy' && !!r, can = buy && !x.sold && r.money >= W.price;
+    var x = W.list[S.idx], c = card(x.id), n = ids.length, mine = W.got.indexOf(x.id) >= 0, pr = x.price || W.price, buy = S.mode === 'buy' && !!r, can = buy && !x.sold && r.money >= pr;   // v18：一般唱片＋三個標籤的比頂點便宜，一張一個價
     var pop = S.wgot && S.wgot.id === x.id && Date.now() - S.wgot.t < 1500 ? Date.now() - S.wgot.t : -1;
     var btn = x.sold ? '<span class="ec-wsold">' + esc(W16(mine ? 'got' : 'sold')) + '<small>' + esc(W16('soldSub')) + '</small></span>'
-      : !buy ? '<span class="ec-pv">' + esc(money(W.price)) + '</span>'
-        : !can && goSell(r, W.price) ? '<button type="button" class="ec-buy lb-btn ec-togo" data-a="sellgo">' + sellGoHTML(W.price) + '</button>'
-          : '<button type="button" class="ec-buy lb-btn pri" data-a="buy" data-cid="' + esc(x.id) + '"' + (can ? '' : ' disabled') + '>' + (can ? esc(fill(ui('buy'), { n: mt(W.price) })) : poorHTML(W.price, canRaise(r, W.price))) + '</button>';
+      : !buy ? '<span class="ec-pv">' + esc(money(pr)) + '</span>'
+        : !can && goSell(r, pr) ? '<button type="button" class="ec-buy lb-btn ec-togo" data-a="sellgo">' + sellGoHTML(pr) + '</button>'
+          : '<button type="button" class="ec-buy lb-btn pri" data-a="buy" data-cid="' + esc(x.id) + '"' + (can ? '' : ' disabled') + '>' + (can ? esc(fill(ui('buy'), { n: mt(pr) })) : poorHTML(pr, canRaise(r, pr))) + '</button>';
     var T = (C().v8 || {}), fx = null; try { fx = r && E().v8TagInfo ? E().v8TagInfo(r, C(), 'full', { plain: true }) : null; } catch (e) { console.error(e); }
     var ft = fx && fx.fx ? fx.fx : fill((((T.ui || {}).fx) || {}).full || '', { hit: ((T.tag || {}).first || {}).hit | 0, cut: ((T.tag || {}).mint || {}).cut | 0 });
-    var tags = ['first', 'mint', 'sign'].map(function (k, i) { return '<b class="' + k + '" style="--i:' + i + '">' + esc(v8TagName(k)) + '</b>'; }).join('');
+    var tags = ['first', 'mint', 'sign'].map(function (k, i) { return '<b class="' + k + '" style="--i:' + i + '">' + esc(v8TagName(k)) + '</b>'; }).join('') + '<span>' + esc(ft) + '</span>', tri = '';
+    if (x.reg) { var f3 = null; try { f3 = E().v8TagInfo(r, C(), x.tag, { plain: true, v8: r ? null : { tag: C().v18.tag } }); } catch (e) { console.error(e); } tri = ' tri'; tags = ((f3 && f3.parts) || []).map(function (y, i) { return '<p><b class="' + esc(y.k) + '" style="--i:' + i + '">' + esc(y.name) + '</b><span>' + esc(y.fx) + '</span></p>'; }).join(''); }   // 三個標籤：一行一個
     return headHTML(S.label) +
       '<div class="ec-flip ec-wall' + (pop >= 0 ? ' pop' : '') + '"' + (pop > 0 ? ' style="--ec-pop:-' + pop + 'ms"' : '') + '>' +
         '<div class="ec-one' + (x.sold && !(mine && pop >= 0) ? ' off' : '') + '">' +
-          '<button type="button" class="ec-cv r-apex" data-a="info" data-cid="' + esc(x.id) + '" aria-label="' + esc(c.artist + '《' + c.album + '》' + (x.sold ? '・' + W16(mine ? 'got' : 'sold') : '') + offAria9('bin', x.id, r) + '：' + ui('infoAria')) + '">' + coverImg(c) +
+          '<button type="button" class="ec-cv' + (x.reg ? ' r-tri' : ' r-apex') + '" data-a="info" data-cid="' + esc(x.id) + '" aria-label="' + esc(c.artist + '《' + c.album + '》' + (x.sold ? '・' + W16(mine ? 'got' : 'sold') : '') + offAria9('bin', x.id, r) + '：' + ui('infoAria')) + '">' + coverImg(c) +
             '<span class="ec-play" aria-hidden="true"></span><span class="ec-pos">' + (S.idx + 1) + '／' + n + '</span>' + (x.sold ? '' : offStk('bin', x.id, r)) + '</button>' +
-          '<div class="ec-meta"><div class="ec-ar">' + esc(c.artist) + '</div><div class="ec-al">' + esc(c.album) + '</div><div class="ec-yr">' + esc(c.year || '') + rarHTML(c) + '</div>' + starsHTML(c, { peak: S.mode === 'buy' }) + btn + '</div>' +
+          '<div class="ec-meta"><div class="ec-ar">' + esc(c.artist) + '</div><div class="ec-al">' + esc(c.album) + '</div><div class="ec-yr">' + esc(c.year || '') + rarHTML(c) + '</div>' + starsHTML(x.reg ? binCard(c) : c, { peak: S.mode === 'buy' }) + btn + '</div>' +   // 一般唱片：跟箱子裡一樣，寫這一輪的星數（買下來就是這幾顆）
         '</div>' +
-        '<div class="ec-wtag">' + tags + '<span>' + esc(ft) + '</span></div>' +
+        '<div class="ec-wtag' + tri + '">' + tags + '</div>' +
         '<div class="ec-strip"><div class="ec-ths">' + ids.map(function (id, i) {
           var k = card(id), y = W.list[i];
-          return '<button type="button" class="ec-th r-apex' + (i === S.idx ? ' on' : '') + (y.sold ? ' sold' : '') + '" data-a="go" data-i="' + i + '" aria-label="' + esc(k.artist + '《' + k.album + '》' + (y.sold ? '・' + W16('sold') : '')) + '"><span class="ec-thc">' + (y.sold ? '<i>' + esc(W16('soldS')) + '</i>' : coverImg(k)) + '</span></button>';
+          return '<button type="button" class="ec-th' + (y.reg ? ' r-tri' : ' r-apex') + (i === S.idx ? ' on' : '') + (y.sold ? ' sold' : '') + '" data-a="go" data-i="' + i + '" aria-label="' + esc(k.artist + '《' + k.album + '》' + (y.sold ? '・' + W16('sold') : '')) + '"><span class="ec-thc">' + (y.sold ? '<i>' + esc(W16('soldS')) + '</i>' : coverImg(k)) + '</span></button>';
         }).join('') + '</div></div>' +
       '</div>';
   }
@@ -895,6 +906,7 @@
       var tag = gift ? ui('giftTag') : seed ? ui('seedTag') : fd ? wcUi('foundTag') : '', lo = back ? '' : lowTag9(r, id);
       if (lo) { tag = lo; lab = '<span class="ec-sv ec-found ec-low9">+' + esc(money(q.ok ? q.earn : worth9(r, id))) + '<small>' + esc(lo) + '</small></span>'; }   // 片況（2026-12-24）：有雜音、洗過的老闆出不高，價錢下面寫為什麼
       var hl = !q.ok && q.error === 'held' ? held7(r, id) : ''; if (hl) { tag = hl + '，' + ((C().v17.ui.held || {}).say || ''); lab = '<span class="ec-sv ec-held">' + esc(hl) + '</span>'; }   // v17 押著的、借出去的：打完下一場才拿回來
+      if (!q.ok && q.error === 'promo') { tag = hl = U18().noSell; lab = '<span class="ec-sv ec-held">' + esc(U18().noSellS || '') + '</span>'; }   // v18 見本盤：非賣品
       return '<button type="button" class="ec-tile ec-spick ec-cs' + (on ? ' sel' : '') + (gift ? ' gift' : '') + (seed ? ' seed' : '') + '" data-a="cpick" data-cid="' + esc(id) + '" aria-pressed="' + on + '"' + (q.ok ? '' : ' disabled') +
         (back ? ' data-back="1"' : '') + ' aria-label="' + esc(c.artist + '《' + c.album + '》' + (v8Tag(r, id) ? '・' + v8TagName(v8Tag(r, id)) : '') + bagAria9(id, r) + favAria(id) + (tag ? '（' + tag + '）' : '') + (hl ? '' : '：' + (back ? ui('reclaimTag') : '+' + money(q.ok ? q.earn : worth9(r, id))))) + '">' +
         '<span class="ec-tcv">' + coverImg(c) + (on ? '<span class="ec-chk" aria-hidden="true">✓</span>' : '') + luTagHTML(id) + bagStk(id, r) + v8TagHTML(r, id) + favHTML(id) + '</span>' + lab + luStarsHTML(c, { col: true }) + earHTML(id) + '</button>';
@@ -971,6 +983,7 @@
   //   S.w9＝{ ids 這一頁列的（開頁時排好；洗好的留在原位，不會跳走）, sel 勾好的, done {id:{from, to, c0 洗之前的星}} 這一頁洗好的, fx {ids, t0, gap, tm} 正在演的｜null }
   var WASH_WAKE = 700, WASH_ONE = 900, WASH_SWAP = 670, WASH_MAX = [168, 150, 112, 88];   // 一張洗多久、演到多久換新貼紙（econ.css ecW…）；一到四欄的封面最大多寬
   function washOn() { return S.kind === 'wash'; }
+  function pageOn() { return washOn() || stripOn(); }
   function washCols9(n) { return n < 4 ? Math.max(1, n) : n === 5 || n === 6 ? 3 : 4; }
   function washRows9(r) {
     var L = E().condWashList(r, C()), by = {}, w = S.w9;
@@ -1015,6 +1028,27 @@
     return headHTML(S.label) + washNote9(K, r) +
       '<div class="ec-grid ec-wash ec-wg' + washCols9(n) + '">' + R.map(function (x, i) { return washTile9(x, i, r, K, n === 1); }).join('') + '</div>' +
       (n > 8 ? '<p class="ec-line ec-cl">&nbsp;</p>' : '') + foot;
+  }
+  // ---- v18 移除標籤（店主 2026-12-27）：背包裡有標籤的都列出來，點一張看它的好壞，付錢拿掉。跟鑑定攤（隨機給標籤）是兩回事；牆上買的不列 ----
+  function U18() { return (C().v18 || {}).ui || {}; }
+  function stripOn() { return S.kind === 'untag'; }
+  function stripHTML() {
+    var r = liveRun(), U = U18(), ids = r ? E().stripList(r, C()) : [], p = r && r.v18 && r.v18.strip ? r.v18.strip.price | 0 : 0, foot = function (a, t, on, cls) { return '<div class="ec-foot"><button type="button" class="lb-btn big wide' + (cls || '') + '" data-a="' + a + '"' + (on ? '' : ' disabled') + '>' + esc(t) + '</button></div>'; };
+    if (!ids.length) return headHTML(S.label) + '<div class="ec-wash ec-wnone"><p><b>' + esc(U.stripNone) + '</b></p></div>' + foot('wclose', ui('close'), true);
+    if (S.pk18 && ids.indexOf(S.pk18) < 0) S.pk18 = null; if (ids.length === 1) S.pk18 = ids[0];
+    var k = S.pk18 ? v8Tag(r, S.pk18) : null, t = k ? v8Info(k) : null;
+    return headHTML(S.label) + '<p class="ec-msg ec-cnote ok ec-wnote ec-st18">' + (t ? '<b class="v8n ' + esc(k) + '">' + esc(v8TagName(k)) + '</b><span>' + esc(t.fx) + '</span>' : '<span>' + esc(U.stripSay) + '</span>') + '</p>' +
+      '<div class="ec-grid ec-wash ec-wg' + washCols9(ids.length) + '">' + ids.map(function (id) {
+        var c = card(id) || {}, on = S.pk18 === id;
+        return '<button type="button" class="ec-tile ec-wt' + (on ? ' sel' : '') + '" data-a="spk18" data-cid="' + esc(id) + '" aria-pressed="' + on + '" aria-label="' + esc(c.artist + '《' + c.album + '》・' + v8TagName(v8Tag(r, id)) + bagAria9(id, r) + favAria(id)) + '">' +
+          '<span class="ec-wc"><span class="ec-tcv">' + coverImg(c) + (on ? '<span class="ec-chk" aria-hidden="true">✓</span>' : '') + bagStk(id, r) + v8TagHTML(r, id) + favHTML(id) + '</span></span><span class="ec-wm"><span class="ec-ws">' + luStarsHTML(c, {}) + '</span></span></button>';
+      }).join('') + '</div>' + (ids.length > 8 ? '<p class="ec-line ec-cl">&nbsp;</p>' : '') +
+      foot('sgo18', !S.pk18 ? U.stripPick : r.money < p ? fill(U.stripPoor, { n: mt(p - r.money) }) : fill(U.stripBtn, { n: mt(p) }), !!S.pk18 && r.money >= p, ' pri');
+  }
+  function stripGo() {
+    var r = liveRun(), id = S.pk18, k = id && v8Tag(r, id); if (!k) return;
+    var res = choose({ type: 'strip', id: id }); if (!res) { render(); return; }
+    S.pk18 = null; sfx('pop'); toast(fill(U18().stripDone, { album: (card(id) || {}).album || '', tag: v8TagName(k) }), 'long'); render();
   }
   function washTap9(id) {
     var w = S.w9, i = w ? w.sel.indexOf(id) : -1; if (!w || w.fx || w.done[id] || (E().condWashList(liveRun(), C()) || []).some(function (x) { return x.id === id && x.spent; })) return;   // 洗好的、洗不動的點了沒事
@@ -1075,8 +1109,8 @@
   function render() {
     var el = S.el; if (!el) return;
     // 賣給老闆的格子自己捲（.ec-scroll）：點一張會整個重畫——捲到哪留在哪（審查：跳回頂端，剛選的那張被捲出畫面）。剛切到這一頁（上一畫不是）從頂端開始
-    var g0 = washOn() || (csOn() || swapOn()) && el.classList.contains('ec-csell') ? el.querySelector('.ec-grid') : null, keep = g0 ? g0.scrollTop : 0;
-    var html = washOn() ? washHTML() : S.sub ? sellHTML() : S.kind === 'bin' ? binHTML() : csOn() ? counterSellHTML() : S.kind === 'relic' ? relicHTML() : gridHTML();
+    var g0 = pageOn() || (csOn() || swapOn()) && el.classList.contains('ec-csell') ? el.querySelector('.ec-grid') : null, keep = g0 ? g0.scrollTop : 0;
+    var html = washOn() ? washHTML() : stripOn() ? stripHTML() : S.sub ? sellHTML() : S.kind === 'bin' ? binHTML() : csOn() ? counterSellHTML() : S.kind === 'relic' ? relicHTML() : gridHTML();
     el.innerHTML = html;
     el.classList.toggle('ec-sub', !!S.sub);
     el.classList.toggle('ec-cnd9', !!K9(liveRun()));       // 片況（2026-12-24）：這一趟有片況＝少掉的那顆星寫橘的（紅只給硬蕊）
@@ -1098,7 +1132,7 @@
   }
   function fit() {
     var el = S.el; if (!el) return;
-    var r12 = !!n9(), a = app(), maxH = Math.floor(a.clientHeight * (r12 && (S.kind === 'relic' || swapOn() || washOn()) ? 0.64 : el.querySelector('.ec-wall') ? 0.56 : 0.5)), w = el.clientWidth || a.clientWidth;   // v12：櫃檯、換籤那幾頁要看的多，抽屜高一點（封面不會縮到 36 px）
+    var r12 = !!n9(), a = app(), maxH = Math.floor(a.clientHeight * (r12 && (S.kind === 'relic' || swapOn() || pageOn()) ? 0.64 : el.querySelector('.ec-wall') ? 0.56 : 0.5)), w = el.clientWidth || a.clientWidth;   // v12：櫃檯、換籤那幾頁要看的多，抽屜高一點（封面不會縮到 36 px）
     el.classList.toggle('n12', r12);
     var short = a.clientHeight < 600;
     var flip = el.querySelector('.ec-flip'), grid = el.querySelector('.ec-grid');
@@ -1119,7 +1153,7 @@
     if (over() && el.querySelector('.ec-rows')) el.classList.add('ec-tight');   // 矮螢幕：配件列收成一行（說明藏起來）
     if (grid) {
       // 片況（2026-12-24）：封面角落多一張貼紙 → 特價區的封面至少 66（貼紙跟價錢並排才放得下）、賣給老闆與換籤至少 52、洗片頁 46（再小就捲）。洗片頁看列幾張：一張最大、兩張兩欄…（washCols9）
-      var K = K9(liveRun()), wn = washOn() ? washCols9(grid.children.length) : 0, big = K ? 66 : 56, lo = wn ? 46 : K && !/^(bargain|pick)$/.test(S.kind) ? 52 : 36;
+      var K = K9(liveRun()), wn = pageOn() ? washCols9(grid.children.length) : 0, big = K ? 66 : 56, lo = wn ? 46 : K && !/^(bargain|pick)$/.test(S.kind) ? 52 : 36;
       var cols = wn || (grid.classList.contains('ec-g4') ? 4 : 3), gap = 6;
       var side = wn ? 4 : cols === 3 ? 30 : 0;   // 三欄：封面右邊放三軸星數
       var t = Math.floor(Math.min((w - 24 - gap * (cols - 1)) / cols - side, wn ? WASH_MAX[wn - 1] : cols === 3 ? 104 : 88));
@@ -1207,7 +1241,7 @@
     var b = e.target.closest && e.target.closest('[data-a]'); if (!b || b.disabled || !S.el || !S.el.contains(b)) return;
     var a = b.getAttribute('data-a');
     // 剛買完：抽屜換成下一張、「買」鈕在同一個位置——連點的第二下不算（RT-2：雙擊買到兩張）
-    if (S.lockUntil && Date.now() < S.lockUntil && /^(buy|bbuy|rbuy|rswap|sell|spick|tog|take|cpick|cgo|blind|askGive|askKeep|apick|ago|wpick|wgo|wclose)$/.test(a)) return;
+    if (S.lockUntil && Date.now() < S.lockUntil && /^(buy|bbuy|rbuy|rswap|sell|spick|tog|take|cpick|cgo|blind|askGive|askKeep|apick|ago|wpick|wgo|wclose|spk18|sgo18)$/.test(a)) return;
     if (S.wake && e.isTrusted && Date.now() < S.wake) return;                    // v12 P-1：剛滑上來
     if (a === 'close') { close(); return; }
     if (a === 'info') { info(card(b.getAttribute('data-cid'))); return; }
@@ -1245,20 +1279,22 @@
     if (a === 'ano') { if (S.sub) S.sub.pick = null; sfx('tick'); render(); return; }
     if (a === 'ago') { if (S.sub && S.sub.pick) askGive(S.sub.pick); return; }
     if (a === 'wpick') { washTap9(b.getAttribute('data-cid')); return; }   // 片況（2026-12-24）洗片頁
+    if (a === 'spk18') { var i18 = b.getAttribute('data-cid'); S.pk18 = S.pk18 === i18 ? null : i18; sfx(S.pk18 ? 'select' : 'tick'); render(); return; }   // v18 移除標籤
+    if (a === 'sgo18') { stripGo(); return; }
     if (a === 'wgo') { washGo9(); return; }
     if (a === 'wclose') { close(); return; }
   }
   // 大封面左右滑＝翻；格子長按＝唱片資訊
   function onDown(e) {
     var bt9 = n9() && S.lockUntil && Date.now() < S.lockUntil && e.target.closest ? e.target.closest('[data-a]') : null;   // 只算按在鈕上的；點格子挑唱片不延，手快的人照樣挑得到
-    if (bt9 && /^(buy|bbuy|rbuy|rswap|sell|take|cgo|blind|askGive|askKeep|ago|wgo|wclose)$/.test(bt9.getAttribute('data-a'))) S.lockUntil = Math.max(S.lockUntil, Date.now() + 350);
+    if (bt9 && /^(buy|bbuy|rbuy|rswap|sell|take|cgo|blind|askGive|askKeep|ago|wgo|wclose|sgo18)$/.test(bt9.getAttribute('data-a'))) S.lockUntil = Math.max(S.lockUntil, Date.now() + 350);
     S.swiped = false; S.lpFired = false; clearTimeout(S.lpOpenT);
     if (S.lpTile) { S.lpTile.classList.remove('ec-lp'); S.lpTile = null; }
     var t = e.target.closest && e.target.closest('.ec-cv, .ec-tile');
     if (!t) { S.drag = null; return; }
     S.drag = { x: e.clientX, y: e.clientY, el: t, id: e.pointerId, long: false };
     clearTimeout(S.lpT);
-    if (t.classList.contains('ec-tile') && (n9() ? /^(tog|cpick|apick|wpick)$/ : /^(tog|cpick)$/).test(t.getAttribute('data-a') || '')) {   // 特價箱挑牌、櫃檯賣給老闆的格子
+    if (t.classList.contains('ec-tile') && (n9() ? /^(tog|cpick|apick|wpick|spk18)$/ : /^(tog|cpick)$/).test(t.getAttribute('data-a') || '')) {   // 特價箱挑牌、櫃檯賣給老闆的格子
       // 長按 450 ms：先標起來（看得到按住了），放開才開唱片資訊
       S.lpT = setTimeout(function () { if (!S.drag || S.drag.el !== t) return; S.drag.long = true; t.classList.add('ec-lp'); }, LONG_MS);
     }
@@ -1471,7 +1507,7 @@
 
   W.DipLabEcon = {
     configure: function (o) { CFG = Object.assign({}, o || {}); return W.DipLabEcon; },
-    openBin: openBin, openBargain: openBargain, bargainPick: bargainPick, openRelicShop: openRelicShop, openCounterSell: openCounterSell, openWash: openWash, openAsk: openAsk,
+    openBin: openBin, openBargain: openBargain, bargainPick: bargainPick, openRelicShop: openRelicShop, openCounterSell: openCounterSell, openWash: openWash, openStrip: openStrip, openAsk: openAsk,
     moneyHTML: function (n) { return CFG && CFG.content ? moneyHTML(n) : '<span class="ec-money">$' + esc(mt(n == null ? 0 : n)) + '</span>'; },
     isOpen: function () { return !!(S.open || S.walking); },
     close: close,

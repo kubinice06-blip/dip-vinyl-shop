@@ -5,8 +5,8 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), require = createRequire(import.meta.url);
-const EN = require(path.join(HERE, '../engine.js')), C = require(path.join(HERE, '../content.js'));
-const A = ['c', 'o', 'h'], cl = x => JSON.parse(JSON.stringify(x)), G = C.shop12.gear, T8 = 'hall';
+const EN = require(path.join(HERE, '../engine.js')), C0 = require(path.join(HERE, '../content.js')), C = Object.assign({}, C0, { v18: Object.assign({}, C0.v18, { on: false }) });   // 這支量的是原本那 20 件：v18（新六件、真空管換效果）關掉；v18 的在 engine #84、e2e-v18 #9
+const A = ['c', 'o', 'h'], cl = x => JSON.parse(JSON.stringify(x)), G = Object.fromEntries(Object.entries(C.shop12.gear).filter(([id]) => !(C.relics[id] || {}).v18)), T8 = 'hall';
 let pass = 0; const fails = [];
 const ok = (c, name, info) => { if (c) { pass++; return true; } fails.push(name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); return false; };
 
@@ -16,7 +16,7 @@ const fight = (sk, relics, pos, prep) => { const r = newR(sk, pos || 2); r.relic
 { const r = newR('v12m-0', 2); ok(!!r.v9 && r.v7 && r.v7.rules.c4 === true && EN.deckOn(r), '量的是新牌桌、整包輪流的一趟', { v9: !!r.v9 }); }
 
 // ---- 哪幾件要有字：配得到的每一件（headphone 還沒開）；不多、不少；每句 ≤26 字 ----
-{ const want = Object.keys(C.relics).filter(id => C.relics[id].v4 !== false).sort();
+{ const want = Object.keys(C.relics).filter(id => C.relics[id].v4 !== false && !C.relics[id].v18).sort();
   ok(want.length === 20 && JSON.stringify(Object.keys(G).sort()) === JSON.stringify(want), '配得到的 20 件都有說明、沒有多的', { want, got: Object.keys(G) });
   ok(Object.values(G).every(t => typeof t === 'string' && [...t].length <= 26 && /。$/.test(t)), '每句 ≤26 字、句號收尾', Object.entries(G).filter(([, t]) => [...t].length > 26)); }
 
@@ -51,7 +51,7 @@ eqNums('cleaner', [fx('cleaner').sameHit]);
 cmp('cleaner', (a, b, act, e) => act.attr === e.attr && (a.kind === 'tie' || a.kind === 'mirrorWin') ? (plus(a, b, fx('cleaner').sameHit, 0) ? 'hit' : 'x') : same(a, b));
 // 三件加星：你出那一種屬性就 +1 星（＝那張原本就多一顆星算出來的結果）；王牌不加
 for (const [id, at] of [['boost_c', 'c'], ['boost_o', 'o'], ['boost_h', 'h']]) {
-  eqNums(id, [EN.CFG.boostStar]); ok(G[id].includes({ c: '經典', o: '冷門', h: '硬蕊' }[at]) && /王牌不算/.test(G[id]), id + '：寫的是' + at + '、王牌不算');
+  eqNums(id, [EN.CFG.boostStar]); ok(G[id].includes({ c: '經典', o: '冷門', h: '硬蕊' }[at]) && /銘盤不算/.test(G[id]), id + '：寫的是' + at + '、銘盤不算');
   cmp(id, (a, b, act, e, d0) => { if (isAce(act) || act.attr !== at) return same(a, b); const t = cl(d0); t.p.hand[act.i][at] += EN.CFG.boostStar; const w = EN.preview(t, act, e); return same(w, b) ? 'hit' : 'x'; });
 }
 // 監聽喇叭：他第一次唬（一場一次）扣他 2；每次被你看穿（唬又被你剋中）再扣 2，可以同一手
