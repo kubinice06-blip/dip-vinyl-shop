@@ -91,7 +91,7 @@
   .dlfx-stamp.green{color:#2e7d52;} .dlfx-stamp.ink{color:#111;}
   .dlfx-stamp small.c{color:#1f5fae;} .dlfx-stamp small.o{color:#6a3fa0;} .dlfx-stamp small.h{color:#c11628;}
   .dlfx-spark{position:fixed;width:6px;height:6px;background:#f0c75e;pointer-events:none;box-shadow:0 0 6px #f0c75e;}
-  .dlfx-flash{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:2147480500;}
+  .dlfx-flash{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:2147480500;opacity:0;}   /* 平常就是透明的：動畫沒跑＝看不到，不會留下一片白（v159） */
   `;
   function injectCss() {
     if (document.getElementById('dlfx-css')) return;
@@ -657,6 +657,26 @@
   ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, kickCtx, true));
 
   // ---------------------------------------------------------------- visual fx
+  // 動畫保險（v159；店主 2026-12-27「玩到一半白畫面」）：手機的動畫時鐘有時會停住（切出去再回來、省電、系統忙），畫面就凍在第一格：封面翻到一半、名字透明、閃白留著不走。
+  //   每一支有長度的動畫，時間到了去看一眼：時鐘沒往前走＝直接跳到結尾；還在走（被停格、放慢過）＝再等剩下的；被遊戲自己暫停的（⏸、老闆講解）＝不碰，半秒後再看
+  (function () {
+    const P = typeof Element === 'function' && Element.prototype, raw = P && P.animate; if (!raw || raw._guard) return;
+    const look = (a, end, last) => {
+      let st, t; try { st = a.playState; t = a.currentTime; } catch (_) { return; }
+      if (st === 'finished' || st === 'idle') return;
+      if (st === 'paused') { setTimeout(look, 500, a, end, null); return; }
+      const rate = Math.abs(a.playbackRate) || 1, now = +t || 0;
+      if (last !== null && now - last < 5) { try { a.finish(); G.n++; } catch (_) {} return; }
+      setTimeout(look, last === null ? 250 : Math.max(200, (end - now) / rate + 200), a, end, now);
+    };
+    const G = { n: 0 };
+    P.animate = function () {
+      const a = raw.apply(this, arguments);
+      try { const end = +a.effect.getComputedTiming().endTime; if (isFinite(end) && end > 0) setTimeout(() => look(a, end, 0), end / (Math.abs(a.playbackRate) || 1) + 300); } catch (_) {}
+      return a;
+    };
+    P.animate._guard = G;
+  })();
   function reducedMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; } }
   const sp = () => S.speed || 1;
   function setSpeed(n) { S.speed = Math.max(0.25, +n || 1); }
@@ -668,7 +688,7 @@
   function anim(el, kf, o) {
     try { const a = el.animate(kf, Object.assign({}, o, { duration: (o.duration || 100) / sp() })); return a; } catch (_) { return null; }
   }
-  function fin(a, ms) { return new Promise(r => { if (a && a.finished) a.finished.then(r, r); else setTimeout(r, ms / sp()); }); }
+  function fin(a, ms) { return new Promise(r => { if (a && a.finished) a.finished.then(r, r); setTimeout(r, (ms || 0) / sp() + (a && a.finished ? 1000 : 0)); }); }   // 動畫不回報播完＝多等一秒自己收（v159）
 
   function shake(el, px, ms) {
     if (!el || reducedMotion()) return Promise.resolve();
@@ -684,13 +704,16 @@
     try { list = document.getAnimations().filter(a => a.playState === 'running'); list.forEach(a => a.pause()); } catch (_) {}
     return new Promise(r => setTimeout(() => { list.forEach(a => { try { if (!once || a.playState === 'paused') a.play(); } catch (_) {} }); r(); }, ms / sp()));   // once（新牌桌 v12 D-9）：停頓中被直接做完的（點一下跳過）不再放一次；沒給＝照舊
   }
-  function flash(color, ms) {
+  //   v159（店主：玩到一半白畫面）：手機的動畫時鐘停住時，這一層會整片白留在畫面上。所以：平常透明、時間到用計時器拿掉（不等動畫回報）、蓋整個畫面的最多七成白。
+  //   el＝只閃那一塊（「他唬你！」只閃他那張封面）
+  function flash(color, ms, el) {
     ms = ms || 120;
     if (reducedMotion()) return Promise.resolve();
     const f = document.createElement('div'); f.className = 'dlfx-flash'; f.style.background = color || '#fff';
     document.body.appendChild(f);
-    const a = anim(f, [{ opacity: 0.9 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' });
-    return fin(a, ms).then(() => f.remove());
+    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', right: 'auto', bottom: 'auto' }); }
+    anim(f, [{ opacity: el ? 0.9 : 0.7 }, { opacity: 0 }], { duration: ms, easing: 'ease-out' });
+    return new Promise(r => setTimeout(() => { f.remove(); r(); }, ms / sp() + 40));
   }
   function anchorPt(el) {
     if (!el || !el.getBoundingClientRect) return { x: window.innerWidth / 2, y: window.innerHeight / 2, w: 0, h: 0 };

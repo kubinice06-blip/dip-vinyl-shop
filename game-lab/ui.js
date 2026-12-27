@@ -2113,13 +2113,14 @@
     UI.screen = id; UI.params = params || {}; UI.screenAt = now();
     toneNow();
     UI.trail.push(id); if (UI.trail.length > 120) UI.trail.shift();
+    errAt();
     app().setAttribute('data-screen', id);
     D.body.setAttribute('data-screen', id);
     var p = UI.panel; p.className = 'lb-panel'; p.removeAttribute('style'); p.innerHTML = '';
     var f = FX(); if (f && f.rainStop && id !== 'title' && id !== 'scene') try { f.rainStop(); } catch (_) {}
     if (id === 'title' || id === 'night') dailyTick();
     if (id === 'night') warmBag();
-    try { SCREENS[id](UI.params); } catch (e) { console.error(e); }
+    try { SCREENS[id](UI.params); } catch (e) { console.error(e); if (UI.screen === id && !p.childElementCount) stuckPanel(); }   // v159：這一頁畫不出來＝不留白，給一顆重新整理
     if (UI.screen === id) { stay17(); sync17(); }      // v17 留下來的人站好；櫃子、木箱、沙發…
     if (UI.screen === id) crowdSync(id, UI.params);   // 活店（SPEC-H §3.1）：畫面掛好才切導演模式（巢狀 go 已經切過就不再切）
     bgmSync();                                       // 第 I 波背景音樂：進／出輪播畫面（來客、領獎、說情）
@@ -2132,6 +2133,10 @@
     UI.camQuick = false;
     // 自動玩到「來客」：今天的攤位也是來客畫面，但攤位逛完（回到平常的來客）才算到（第 C 波：舊的自動玩照樣一路玩過攤位）
     if (UI.auto && UI.auto.until === id && !(id === 'night' && save && save.run && E.nextStep(save.run) === 'stall')) UI.auto = null;
+  }
+  function stuckPanel() {
+    UI.panel.innerHTML = '<div class="lb-boot">' + esc(TU('stuck')) + '<br><br><button type="button" class="lb-btn">' + esc(TU('reload')) + '</button></div>';
+    qs('button', UI.panel).addEventListener('click', function () { W.location.reload(); });
   }
   // 面板換內容：舊的往下淡出 150 ms（對白框 → 盤面）
   //   o.hold（序章「接受對決」→ 遇敵）：對白框（老闆最後那句）留著，等盤面滑進來（UI.ghostRelease()，SCREENS.duel 的 push）才淡出；最多留 5 秒（整合版面 b）
@@ -10201,6 +10206,19 @@
     var f = FX(), st = save && save.settings; if (!f || !f.unlockFromGesture || !st || st.sound === false) return;
     try { if (f.soundOn && f.soundOn()) return; if (f.init) f.init(); f.unlockFromGesture(true); if (st.sound == null) { st.sound = true; persist(); } } catch (e) { console.error(e); }
   }
+  // v159 出錯紀錄（只在有「試玩」鈕的地方；sessionStorage，關掉分頁就沒了）：程式錯誤、頁面被手機關掉重開，各記一行，最多 6 行；試玩面板最上面看得到
+  function errLog() { try { return JSON.parse(W.sessionStorage.getItem(TRY_SS + '.err') || '[]'); } catch (_) { return []; } }
+  function errPut(m) { try { var L = errLog(), r = save && save.run; L.push(new Date().toTimeString().slice(0, 8) + '｜' + (UI.screen || '開機') + (r ? '｜第 ' + r.pos + ' 位' : '') + '｜' + String(m).slice(0, 220)); W.sessionStorage.setItem(TRY_SS + '.err', JSON.stringify(L.slice(-6))); } catch (_) {} }
+  function errWatch() {
+    var at = null, SS = null; try { SS = W.sessionStorage; at = SS.getItem(TRY_SS + '.at'); SS.removeItem(TRY_SS + '.at'); } catch (_) { return; }
+    if (at) errPut('頁面被關掉重開（停在 ' + at + '）');
+    W.addEventListener('error', function (e) { if (e && e.message) errPut(e.message + ' ' + String(e.filename || '').split('/').pop().split('?')[0] + ':' + e.lineno); });
+    W.addEventListener('unhandledrejection', function (e) { var x = e && e.reason; errPut(x && (x.stack || x.message) || x); });
+    var ce = console.error; console.error = function (x) { if (x instanceof Error) errPut(x.stack || x.message); return ce.apply(console, arguments); };
+    W.addEventListener('pagehide', function () { try { SS.removeItem(TRY_SS + '.at'); } catch (_) {} });
+    W.addEventListener('pageshow', errAt);
+  }
+  function errAt() { if (TRY) try { W.sessionStorage.setItem(TRY_SS + '.at', UI.screen || '開機'); } catch (_) {} }
   function tryReload(act) { try { W.sessionStorage.setItem(TRY_SS, act); } catch (_) {} persist(); W.location.reload(); }
   // 試玩鈕的輪流計數（熟客講冷知識輪誰、三種來源、三件組合）＋這次按過講過的冷知識：記在 sessionStorage（從對決裡按會先重新整理，放記憶體會歸零＝一直是第一組；試玩棒實測）
   function tryMem() { var o = null; try { o = JSON.parse(W.sessionStorage.getItem(TRY_SS + '.k') || 'null'); } catch (_) { o = null; } return o && typeof o === 'object' ? o : (UI.tryMemX || {}); }
@@ -11115,7 +11133,7 @@
       TK('bgmVol', { name: bgmVolName(), v: bgmVol(), g: gv })];
   }
   function tryBgmShow() {
-    var bg = UI.tryPanel && qs('.bg', UI.tryPanel); if (!bg || bg.hidden || bg.classList.contains('info') || !W.__lab) return;
+    var bg = UI.tryPanel && qs('[data-bg]', UI.tryPanel); if (!bg || bg.hidden || bg.classList.contains('info') || !W.__lab) return;
     var h = ''; try { h = tryBgmLines().map(function (s) { return '<div>' + esc(s) + '</div>'; }).join(''); } catch (e) { console.error(e); }
     if (bg.innerHTML !== h) bg.innerHTML = h;
   }
@@ -11154,15 +11172,16 @@
     var dk = dkOn(null), dkBtn = !dk || !dkU('tryDeck') ? '' : '<p class="sec">' + esc(dkU('trySec')) + '</p><button type="button" class="lb-btn two wide" data-t="v7_deck">' + esc(dkU('tryDeck')) + '<span class="sub">' + esc(dkU('tryDeckSub')) + '</span></button>';
     var s7 = !tryV7Has() ? '' : dkBtn + '<p class="sec">' + esc(V7U('trySec')) + '</p>' + ['backs', 'lu', 'relic', 'flip', 'off', 'rest'].filter(function (k) { return !dk || (k !== 'lu' && k !== 'rest'); }).concat(C.v7.rules && C.v7.rules.a1 === true && C.v7.backs ? ['hide'] : []).map(v7Btn).join('');
     var p = el('div', 'lb-try', '<div class="hd"><b>' + esc(TK('title')) + '</b><button type="button" class="x" data-t="x" aria-label="' + esc(TK('close')) + '">✕</button></div>' +
-      '<div class="bg" hidden aria-live="polite"></div>' + s18 + s17 + s16 + s15 + sCd + sSw + s10 + s7 + s4 + s3 +
+      (errLog().length ? '<div class="bg info"><div><b>出錯紀錄（截圖給我就好）</b></div>' + errLog().map(function (s) { return '<div>' + esc(s) + '</div>'; }).join('') + '</div>' : '') +
+      '<div class="bg" data-bg hidden aria-live="polite"></div>' + s18 + s17 + s16 + s15 + sCd + sSw + s10 + s7 + s4 + s3 +
       '<p class="sec">' + esc(TK('sec2')) + '</p>' + ['wear', 'drink', 'hp', 'back', 'rules'].filter(function (k) { return !tryCondOn() || (k !== 'wear' && k !== 'back'); }).map(btn).join('') +
       '<p class="sec">' + esc(TK('sec0')) + '</p>' + ['hands'].map(btn).join('') +
       '<p class="sec">' + esc(TK('sec1')) + '</p>' + ['bgm', 'spar', 'dig', 'duel', 'hint', 'skip'].map(btn).join('') +
       '<p class="nt">' + esc(TK('note')) + '</p>');
     p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', TK('title'));
     D.body.appendChild(p); UI.tryPanel = p;
-    if (lines && lines.length) { var bx = qs('.bg', p); bx.hidden = false; bx.classList.add('info'); bx.innerHTML = lines.map(function (s) { return '<div>' + esc(s) + '</div>'; }).join(''); }
-    else if (showBgm) { qs('.bg', p).hidden = false; setTimeout(tryBgmShow, 0); }
+    if (lines && lines.length) { var bx = qs('[data-bg]', p); bx.hidden = false; bx.classList.add('info'); bx.innerHTML = lines.map(function (s) { return '<div>' + esc(s) + '</div>'; }).join(''); }
+    else if (showBgm) { qs('[data-bg]', p).hidden = false; setTimeout(tryBgmShow, 0); }
     p.addEventListener('click', function (e) {
       e.stopPropagation();
       var b = e.target.closest && e.target.closest('[data-t]'); if (!b) return;
@@ -11225,6 +11244,7 @@
     UI.stageHost = el('div', 'lb-stage'); UI.stageHost.id = 'stage';
     UI.panel = el('div', 'lb-panel'); UI.panel.id = 'panel';
     a.appendChild(UI.top); a.appendChild(UI.stageHost); a.appendChild(UI.panel);
+    UI.panel.innerHTML = '<div class="lb-boot">推門中……</div>';   // v159：舞台還在載的那一兩秒不要一片白（go() 會清掉）
     bindInfoTaps(UI.panel);
     // V03：面板（與裡面的對白框、包包條）高度一變就重算店景下面要不要接木地板
     try { UI.floorRO = new ResizeObserver(function () { floorSoon(); }); UI.floorRO.observe(UI.panel); } catch (_) {}
@@ -12680,6 +12700,7 @@
     // 第 C 波（SPEC-C §5.2、CRITIQUE 1.8）：引擎抽金邊盤、公關片時先扣唱片櫃擁有的、公關片偏常聽的兩個頻率（呼叫時才讀存檔；sim 不設）
     if (E.setCtx) { try { E.setCtx({ owned: function (id) { return isOwned(id); }, tunes: function () { try { return dailyTunes(); } catch (_) { return []; } } }); } catch (e) { console.error(e); } }
     if (DEBUG || TRY) installDebug();                  // v6 試玩捷徑也走 __lab（預覽站、?try=1）
+    if (TRY) errWatch();
     buildShell();
     tryKit();
     configTut();
@@ -12701,7 +12722,7 @@
       if (!started) start();
       else if (st && UI.screen === 'title' && !UI.intro) { UI.camQuick = true; go('title'); }   // 開頭旁白中不重畫標題（審查 F7）
       D.body.classList.remove('stage-wait');
-    });
+    }).catch(function (e) { console.error(e); start(); });
     setTimeout(function () { if (!stageReady) D.body.classList.add('stage-wait'); start(); setTimeout(function () { D.body.classList.remove('stage-wait'); }, 2500); }, 1200);
   }
   W.DipLabUI = { boot: boot, go: go, info: info, openRules: openRules, openHelp: openRules, openSettings: openSettings, openPage: openPage,

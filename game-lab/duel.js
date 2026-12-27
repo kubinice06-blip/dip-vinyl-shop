@@ -4033,7 +4033,7 @@
       const a = kind === 'said' ? A(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 160 * (K || 1), easing: 'ease-out' })
         : A(el, [{ transform: 'translate(-50%,-50%) rotate(-9deg) scale(2.2)', opacity: 0 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(.94)', opacity: 1, offset: .7 }, { transform: 'translate(-50%,-50%) rotate(-9deg) scale(1)', opacity: 1 }], { duration: RV_STAMP * (K || 1), easing: 'ease-out' });
       if (a && S.rv) S.rv.anims.push(a);
-      if (kind === 'stamp') { const f = Fx(); try { if (f && f.flash) f.flash('#fff', 90); } catch (_) {} }
+      if (kind === 'stamp') { const f = Fx(); try { if (f && f.flash) f.flash('#fff', 90, cv); } catch (_) {} }   // v159：只閃他那張封面，不閃整個畫面
     }
     // 他那格：複本淡掉／掉回去／彈出來／滑過去／翻面，最後真的那格翻開
     async function rvHis(cl, snap, R, K) {
@@ -4150,7 +4150,22 @@
       (S.debug.rvs = S.debug.rvs || []).push(S.debug.rv); if (S.debug.rvs.length > 40) S.debug.rvs.shift();
       log('rv:stop:' + ms);
     }
+    // v159：一手演到一半程式出錯（或哪一支動畫叫不動）＝不能停在半路。引擎那邊這一手早就算完、存好了：照引擎現在的樣子重畫，接著出下一手；這一手已經分出勝負＝照樣收場
     async function play(act, sel) {
+      try { return await play0(act, sel); } catch (e) { console.error(e); if (S.destroyed || S.ending) return true; }
+      log('rescue');
+      try { rvLayOff(S.rv); } catch (_) {}
+      S.rv = null; S.hold = null; S.flash = null; S.sel = null; S.openTap = null; S.table = null; S.lpFade = false; S.rush = false; S.leave = false;
+      root.classList.remove('busy', 'revealed', 'v9rv', 'v9rvx');
+      const v = S.v = view(), over = duel.over || null;
+      for (const f of [hideCallout, () => stg('clashGo', 'end'), () => { S.speed = baseSpeed(); setSpeed(S.speed); }]) try { f(); } catch (_) {}
+      if (over) { await finish(typeof over === 'object' ? over : { win: over === 'win' }, v, {}); return true; }
+      S.busy = false;
+      for (const f of [() => renderAll(), () => handStart(v)]) try { f(); } catch (e) { console.error(e); }
+      setPhase('choose');
+      return true;
+    }
+    async function play0(act, sel) {
       if (!canAct() || !legal(sel)) return false;
       closeApex(); if (els.apxf) hideApxf();
       if (S.np) closeNamePop();
@@ -4525,7 +4540,7 @@
       return leaveTable(result);
     }
     async function leaveTable(result) {   // 盤面淡出 → 交回 ui.js
-      if (!rm()) { const a = A(root, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(24px)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' }); if (a) await a.finished.catch(() => {}); }
+      if (!rm()) { const a = A(root, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(24px)' }], { duration: 300, easing: 'ease-in', fill: 'forwards' }); if (a) await Promise.race([a.finished.catch(() => {}), new Promise(r => setTimeout(r, 1200))]); }
       tags(false);
       stg('hold', 'e', null); holdSleeve('p', null);
       S.busy = false;
