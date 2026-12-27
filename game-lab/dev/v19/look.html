@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>捏一個你：12 個提案</title>
+<!-- 給店主挑的提案頁（捏人物）：只在預覽站看，正式站（dipvinyl.tw）打開就送回首頁 -->
+<script>if(/(^|\.)dipvinyl\.tw$/.test(location.hostname))location.replace('/');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="../v17/ideas.css">
+<link rel="stylesheet" href="look.css">
+</head>
+<body class="lk">
+<section class="stage" id="stage">
+  <canvas id="cv" role="img" aria-label="你現在的樣子"></canvas>
+  <button type="button" class="btn sm rs" id="reset">變回原樣</button>
+  <p class="msg" id="msg"></p>
+</section>
+<header class="wrap intro">
+  <h1>捏一個你：12 個提案</h1>
+  <p>每個都能直接玩，上面的你會跟著變。喜歡的按「要這個」，最下面按複製，貼回對話就行。</p>
+</header>
+<main class="wrap" id="list"></main>
+<section class="wrap end">
+  <h2>要我挑的話</h2>
+  <p>先做 1、4、5、6、11。開頭用三個問題代替一排格子，一進門就好玩；眼睛和造型讓每個人長得不一樣；自己畫的衣服最想給朋友看；贏來的衣服讓人想再打一位。</p>
+  <button type="button" class="btn" id="recgo">照這五個選</button>
+</section>
+<div class="bar"><div class="wrap"><span id="barTx">還沒選</span><button type="button" class="btn sm" id="snd" aria-pressed="true">聲音 開</button><button type="button" class="btn sm go" id="copy" disabled>複製</button></div></div>
+<script src="../../chars.js"></script>
+<script src="../../fx.js"></script>
+<script src="look-data.js"></script>
+<script src="look.js"></script>
+</body>
+</html>
