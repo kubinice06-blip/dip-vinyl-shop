@@ -620,6 +620,8 @@ const ACTOR_RECTS = () => {
 async function v0Shots(browser, w, h, base, o = {}) {
   const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
   try {
+    // v162 店面重排、v160 店面加大：這一項比的是 v8 的開關，不是店面 → 現在這一頁也用改版前那一份店面資料
+    if (HEAD_SRV && base !== HEAD_SRV.base) { const j = await (await fetch(`${HEAD_SRV.base}/game-lab/shops/dip.json`)).json(); j.cameras.night0 = j.cameras.night; const oldShop = JSON.stringify(j); await ctx.route(/shops\/dip\.json/, q => q.fulfill({ contentType: 'application/json', body: oldShop })); }
     await page.addInitScript(RNG);
     await page.clock.install({ time: new Date('2026-12-01T20:00:00+08:00') });
     // v9 盆栽養成開著的時候來客畫面多一顆水滴：這一項比的是 v8 的開關，v9 一律關著（?v9=0；改版前那一份不認得、沒差），對照組（v8 開著）也一樣

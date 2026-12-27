@@ -18,6 +18,7 @@
 //   17 升兩級接兩個面板、傳說那一頁連點、紅包與踢館帖重新整理過照演、?v15=0 開的一趟是舊流程
 //   24 封面資料（cards-media.json）晚到：重新整理回到這一頁，先是專輯名字、資料一到原地補上圖（不重畫）；試玩那三顆等資料到了才開
 //   15 紅包、踢館帖撐完、王牌升級、唱片架：該出的都出、同一件事不講兩次
+//   25 第一次打贏他（多一列「拿到他的…」＋穿上）又有唱片要洗、播壞、傳說：都放得下，章不出邊；6、18、22 在最矮的手機＝先當作他的東西早就拿過（那一列讓小字先收）
 import * as L from './e2e-lib.mjs';
 const { SIZES, Q, sleep, launch, openTitle, seedRun, jsClick, waitScreen, tapReady, duelReady, passTally, passLoot, clearStall, record, results, hitPoint } = L;
 if (!process.env.LAB_SIZES) SIZES.splice(0, SIZES.length, [390, 664], [375, 548], [430, 932], [360, 640], [393, 671]);
@@ -43,7 +44,7 @@ async function open(w, h, o = {}, extra = '') {
     const bs = r.pos % 5 === 0; r.want15 = { pos: r.pos, l: bs ? null : { k: 'more' }, r: bs ? null : { k: 'crate' }, pick: bs ? null : 1, u: [], q: [null, null] }; r.streak = 2;   // 講好的預設是「木箱多一張」（這一場的三張、錢都照舊）；要別樣的那幾項自己種
     (new Function('s', 'r', 'E', 'C', src))(s, r, window.DipLabEngine, window.DipLabContent);
     localStorage.dipGameLab_v1 = JSON.stringify(s);
-  }, (o.old ? 'delete r.v15; ' : '') + (o.patch || ''));
+  }, (GOT ? 'var K=window.DipLabChars.LOCKS; s.closet={got:{},arts:[]}; Object.keys(K).forEach(function(k){ s.closet.got[k]=1; }); ' : '') + (o.old ? 'delete r.v15; ' : '') + (o.patch || ''));
   await openTitle(page, q); await jsClick(page, '[data-a=cont]');
   return { page, ctx, q };
 }
@@ -95,8 +96,10 @@ const next = page => tapReady(page, '.lb-sheet.tally:not(.gone) [data-a=next]', 
 const info = page => page.waitForFunction(() => { const I = window.DipLabCardInfo, c = I.isOpen() && I.current && I.current(); return c ? c.id : null; }, null, { timeout: 2500 }).then(h => h.jsonValue(), () => null);   // 唱片資訊開著的是哪一張
 const okBox = s => !!s && !s.cut.length && !s.half && !s.small.length && s.sc <= 1 && s.doc <= 1 && s.goIn && s.shop >= 194;
 const box = s => (s ? [s.cut.join("、"), s.half ? "那排唱片被遮住 " + s.half : "", s.small.length ? '字太小 ' + s.small.join(',') : '', 'shop ' + s.shop, 'sc ' + s.sc].filter(Boolean).join(' ') : '沒開');
+let GOT = false;
 async function T(n, w, h, fn) {
   if (!on(n)) return;
+  GOT = h < 560 && [6, 18, 22].includes(n);
   const L0 = []; let e = null; const keep = [];
   try { await fn(async (o, x) => { const r = await open(w, h, o, x); keep.push(r); return r; }, (ok, d) => L0.push([!!ok, d])); } catch (x) { e = x; }
   const errs = keep.flatMap(r => r.page._errors);
@@ -444,6 +447,15 @@ for (const [w, h] of SIZES) {
     for (const [k, sel] of [['tally', '#panel .lb-sheet.tally'], ['boss', '#panel .lb-sheet.tally'], ['end', '.lb-screen.end.e15']]) { const { page } = await go({ pos: 7 }, '&try=1'); await waitScreen(page, 'night'); await sleep(500);
       await page.route('**/cards-media.json*', async r => { await sleep(2500); await r.continue(); }); await jsClick(page, '.lb-try-chip'); await sleep(300); await jsClick(page, `.lb-try [data-t="s15:${k}"]`); await page.waitForSelector(sel, { timeout: 20000 }); await sleep(300);
       const z = await run(page, sel => { const L = [...document.querySelectorAll(sel + ' .lb-cv')]; return [window.DipLabContent.mediaReady, L.length, L.filter(e => e.querySelector('.alt') && e.hasAttribute('data-late')).length]; }, sel); ok(z[0] && z[1] >= 2 && !z[2], `試玩 ${k}：資料到了才開 ${z}`); await page.context().close(); }
+  });
+  await T(25, w, h, async (go, ok) => {
+    const W1 = 'r.cond.c[r.bag[1]].h=2;', W2 = W1 + ' r.cond.c[r.bag[2]].h=1;';
+    for (const [k, o] of [['洗一張', { patch: W1 }], ['洗兩張', { patch: W2 }], ['傳說洗兩張', { pos: 5, patch: SET4 + W2 }]]) {
+      const { page } = await go(o); await toDuel(page); await win(page); await ready(page); const s = await sheet(page);
+      const g = await run(page, () => { const e = document.querySelector('.tl-got'), b = e && e.querySelector('.lb-btn').getBoundingClientRect(), t = e && e.querySelector('b'), c = document.querySelector('.lb-sheet.tally .tl-st').getBoundingClientRect(); return e && { t: t.textContent, cut: t.scrollWidth > t.clientWidth + 1, h: Math.round(b.height), st: Math.round(c.left) }; });
+      ok(g && /^拿到/.test(g.t) && !g.cut && g.h >= 30 && g.st >= 0, `${k}：${JSON.stringify(g)}`); ok(okBox(s), box(s));
+      const p = await pt(page, '.tl-got .lb-btn'); await page.touchscreen.tap(p.x, p.y); await sleep(500); ok(await run(page, () => document.querySelector('.tl-got .lb-btn').disabled), k + '：按得到「穿上」'); await page.context().close();
+    }
   });
 }
 await B.close();
