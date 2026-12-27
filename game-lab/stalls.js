@@ -1930,7 +1930,7 @@
   function apGot9(cur, hold) {
     var g = S.apGot, c = g && card(g.id), k = g && (g.k || g.from), A1 = cur.ap; if (!c) return foot9([hold ? holdBtn() : backBtn(true)]);
     var pop = !g.shown && !!g.k && !still9(); g.shown = 1;
-    return '<div class="st-ap got' + (pop ? ' pop' : '') + '"><span class="cv">' + H.coverHTML(c, { badge: false, tag: k }) + '</span><div class="tx"><b>' + esc(c.album) + '</b><strong class="' + k + '">' + esc(UA(g.k ? 'got' : 'kept', { t: v8tagName(k) })) + '</strong><small>' + esc(apFx9(k)) + '</small></div></div>' +
+    return '<div class="st-ap got' + (pop ? ' pop' : '') + '"><span class="cv">' + H.coverHTML(c, Object.assign({ badge: false, tag: k }, k === 'seal' && E().condOf(run(), g.id) ? { cnd: E().condOf(run(), g.id).g } : null)) + '</span><div class="tx"><b>' + esc(c.album) + '</b><strong class="' + k + '">' + esc(UA(g.k ? 'got' : 'kept', { t: v8tagName(k) })) + '</strong><small>' + esc(apFx9(k)) + '</small></div></div>' +
       foot9(hold ? [holdBtn()] : [backBtn(), btn('data-a="apMore"', A1.price[A1.n] > 0 ? UA('more', { n: mt(A1.price[A1.n]) }) : UA('more0'), { pri: true, cls: 'st-pay', disabled: run().money < A1.price[A1.n] })]);
   }
   // 黑膠特賣：四個分頁；分頁那列黏在上面、面板高度取這一攤看過最高的那一頁（切分頁不會跳）

@@ -64,7 +64,7 @@
   // 這一列都是同一級＝標題列寫一次（「都是 NM，很乾淨」；木箱 NM+；data-s＝放不下時換的短句「NM 很乾淨」）。切磋收進唱片櫃的那一列不寫：那張不進背包、不會放舊
   function condHTML() {
     var K = CN(), w = S.enc ? 'spar' : S.kind === 'chest' ? 'chest' : 'loot', g = K && !(S.enc && S.enc.mode !== 'bag') ? K.offer(w, null, H.run()) : '';
-    return g ? '<span class="lt-cnd" data-s="' + esc(K.ui('open', { g: g, zh: K.zh(g) })) + '"><i>' + esc(K.allAre(w, H.run())) + '</i></span>' : '';
+    return g ? '<span class="lt-cnd" data-s="' + esc(K.ui('open', { g: g, zh: K.zh(g) })) + '"><i>' + esc((S.p.cards || []).some(function (id) { return tagAt(id) === 'seal'; }) ? K.ui('open', { g: g, zh: K.zh(g) }) : K.allAre(w, H.run())) + '</i></span>' : '';   // 有一張未拆封（NEW）＝不寫「都是」
   }
   // 標題列放不下（「他掉的唱片：挑一張收進背包」很長，360、375 寬）：先收「背包 n 張」——v143 矮螢幕「聽膩了」那句也是換掉那一格。旁邊已經換成「有雜音了」、或多了「↑＝…」那句＝這句先換短的，還是放不下就讓開（loot.css：整句不見）
   function condHd(s) {
@@ -123,7 +123,7 @@
     var ear = ''; try { ear = H.earDots ? H.earDots(id) || '' : ''; } catch (_) {}
     var tk = tagAt(id);                                    // v8 唱片籤（翻開才畫：蓋著的 tileDown 不給）
     var fv = !S.enc && !!S.p.src && S.p.src[i] === 'fav';  // v9 天賦「多看一張」：多的那一張（engine pending.src 'fav'）封面下緣一條「多看的一張」（「本」字由 ui.js 的 coverHTML 照這一趟的本命加）
-    return '<span class="lt-face">' + H.coverHTML(c, fv ? { tag: tk, favLoot: true } : tk ? { tag: tk } : undefined) + up + '</span>' +
+    return '<span class="lt-face">' + H.coverHTML(c, fv || tk ? Object.assign({ tag: tk }, fv ? { favLoot: true } : null, sealG(id, tk)) : undefined) + up + '</span>' +
       '<div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>' + ((H.luStars && !(K && r.bag.indexOf(id) >= 0) && H.luStars(id)) || H.starsHTML(c)) + ear + fxHTML(i, false) +   // luStars：包包裡那張聽膩了＝扣過的星（第 I 波 I-2；沒有＝''）；片況：背包裡那張有雜音是那一張的事，這裡寫這張原本的星；fxHTML：v8.1 帶籤那張的效果那一行
       (have ? '<button type="button" class="lb-pickb key" disabled>' + esc((C().shopUi && C().shopUi.owned) || '背包裡有了') + '</button>'
         : sw ? '<span class="lt-bb"><button type="button" class="lb-pickb key" data-pick="' + esc(id) + '">' + esc(U('take')) + '</button>' +
@@ -132,6 +132,8 @@
   }
   // v8 唱片籤（dev/v8/SPEC.md §2.3、§6-1）：這一列哪張帶籤（engine finishFight 寫的 pending.tags；v8 關＝沒有這一欄）。切磋那列不帶
   function tagAt(id) { var t = !S.enc && S.p && S.p.tags && typeof S.p.tags === 'object' ? S.p.tags[id] : null; return typeof t === 'string' && t ? t : null; }
+  // v18 未拆封：片況一律 NEW（店主 12-27），跟這一列其他張不同級＝那張自己貼一顆片況貼紙
+  function sealG(id, tk) { var K = tk === 'seal' ? CN() : null; return K ? { cnd: K.offer(S.kind === 'chest' ? 'chest' : 'loot', id, H.run()) } : null; }
   function tileUp(i) {
     var g = isGoldSrc(S.p.src && S.p.src[i]);
     return '<div class="lb-ct lt-c up' + (g ? ' gold' : '') + '" data-k="' + i + '" data-cid="' + esc(S.p.cards[i]) + '">' + tileUpInner(i) + '</div>';

@@ -636,10 +636,9 @@
       : !buy ? '<span class="ec-pv">' + esc(money(pr)) + '</span>'
         : !can && goSell(r, pr) ? '<button type="button" class="ec-buy lb-btn ec-togo" data-a="sellgo">' + sellGoHTML(pr) + '</button>'
           : '<button type="button" class="ec-buy lb-btn pri" data-a="buy" data-cid="' + esc(x.id) + '"' + (can ? '' : ' disabled') + '>' + (can ? esc(fill(ui('buy'), { n: mt(pr) })) : poorHTML(pr, canRaise(r, pr))) + '</button>';
-    var T = (C().v8 || {}), fx = null; try { fx = r && E().v8TagInfo ? E().v8TagInfo(r, C(), 'full', { plain: true }) : null; } catch (e) { console.error(e); }
-    var ft = fx && fx.fx ? fx.fx : fill((((T.ui || {}).fx) || {}).full || '', { hit: ((T.tag || {}).first || {}).hit | 0, cut: ((T.tag || {}).mint || {}).cut | 0 });
-    var tags = ['first', 'mint', 'sign'].map(function (k, i) { return '<b class="' + k + '" style="--i:' + i + '">' + esc(v8TagName(k)) + '</b>'; }).join('') + '<span>' + esc(ft) + '</span>', tri = '';
-    if (x.reg) { var f3 = null; try { f3 = E().v8TagInfo(r, C(), x.tag, { plain: true, v8: r ? null : { tag: C().v18.tag } }); } catch (e) { console.error(e); } tri = ' tri'; tags = ((f3 && f3.parts) || []).map(function (y, i) { return '<p><b class="' + esc(y.k) + '" style="--i:' + i + '">' + esc(y.name) + '</b><span>' + esc(y.fx) + '</span></p>'; }).join(''); }   // 三個標籤：一行一個
+    // 三個標籤一行一個、各寫各的好處：一般唱片照它的三個，頂點＝首版、平整、簽名（店主 12-27「為何首版平整簽名放同一欄」）
+    var f3 = null; try { f3 = E().v8TagInfo(r || { condOn: true }, C(), x.reg ? x.tag : 'full', { plain: true, v8: r ? null : { tag: Object.assign({}, (C().v8 || {}).tag, (C().v18 || {}).tag) } }); } catch (e) { console.error(e); }
+    var tags = ((f3 && f3.parts) || []).map(function (y, i) { return '<p><b class="' + esc(y.k) + '" style="--i:' + i + '">' + esc(y.name) + '</b><span>' + esc(y.fx) + '</span></p>'; }).join('');
     return headHTML(S.label) +
       '<div class="ec-flip ec-wall' + (pop >= 0 ? ' pop' : '') + '"' + (pop > 0 ? ' style="--ec-pop:-' + pop + 'ms"' : '') + '>' +
         '<div class="ec-one' + (x.sold && !(mine && pop >= 0) ? ' off' : '') + '">' +
@@ -647,7 +646,7 @@
             '<span class="ec-play" aria-hidden="true"></span><span class="ec-pos">' + (S.idx + 1) + '／' + n + '</span>' + (x.sold ? '' : offStk('bin', x.id, r)) + '</button>' +
           '<div class="ec-meta"><div class="ec-ar">' + esc(c.artist) + '</div><div class="ec-al">' + esc(c.album) + '</div><div class="ec-yr">' + esc(c.year || '') + rarHTML(c) + '</div>' + starsHTML(x.reg ? binCard(c) : c, { peak: S.mode === 'buy' }) + btn + '</div>' +   // 一般唱片：跟箱子裡一樣，寫這一輪的星數（買下來就是這幾顆）
         '</div>' +
-        '<div class="ec-wtag' + tri + '">' + tags + '</div>' +
+        '<div class="ec-wtag tri">' + tags + '</div>' +
         '<div class="ec-strip"><div class="ec-ths">' + ids.map(function (id, i) {
           var k = card(id), y = W.list[i];
           return '<button type="button" class="ec-th' + (y.reg ? ' r-tri' : ' r-apex') + (i === S.idx ? ' on' : '') + (y.sold ? ' sold' : '') + '" data-a="go" data-i="' + i + '" aria-label="' + esc(k.artist + '《' + k.album + '》' + (y.sold ? '・' + W16('sold') : '')) + '"><span class="ec-thc">' + (y.sold ? '<i>' + esc(W16('soldS')) + '</i>' : coverImg(k)) + '</span></button>';
