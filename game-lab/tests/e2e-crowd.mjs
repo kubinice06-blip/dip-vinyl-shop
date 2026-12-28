@@ -1115,11 +1115,11 @@ async function waitTakeBack(page, who, ms = 8000) {
   return null;
 }
 const ENC_LEFT = ['c-world', 'c-citypop', 'c-soul', 'c-rock'];
-// 走到對戰台的路線（walk 那一下的 keys，從他開走的那一點算）：不從中島下面（x>100 而且 y>250 的點 0 個）；右排另外：走進 frontleft 之前每一點 y≤250
+// 走到對戰台的路線（walk 那一下的 keys，從他開走的那一點算）：不從中島下面（x>100 而且 y 250–300 的點 0 個；v166 起對戰台在更下面，走到台邊那一小段不算）；右排另外：走進 frontleft 之前每一點 y≤250
 async function routeCheck(page, from, keys) {
   const pts = await C(page, ([a, k]) => window.__lab.stage.route(a, k), [from, keys]);
   const S = samplePts(pts);
-  const under = S.filter(p => p[0] > 100 && p[1] > 250).length;
+  const under = S.filter(p => p[0] > 100 && p[1] > 250 && p[1] < 300).length;
   const fl = keys.indexOf('frontleft');
   const pre = fl > 0 ? samplePts(await C(page, ([a, k]) => window.__lab.stage.route(a, k), [from, keys.slice(0, fl)])) : [];
   const preLow = pre.filter(p => p[1] > 250).length;
@@ -1223,7 +1223,7 @@ async function lc11(browser, w, h, size) {
         const outKeys = fw[0] || [], keys = fw[1] || [];
         const doors = loudDoors(cl, tY);
         const fs = S.map(x => x.f).filter(Boolean);
-        const sUnder = fs.filter(p => p[0] > 100 && p[1] > 250).length;
+        const sUnder = fs.filter(p => p[0] > 100 && p[1] > 250 && p[1] < 300).length;
         const put = cl.find(c => c.m === 'put' && c.a[0] === 'f' && Array.isArray(c.a[1]));   // handOff：f 在他站的那一點接手（他從那一點走過去）
         const from = put ? put.a[1].map(Math.round) : null;
         const rc = from && keys.length ? await routeCheck(page, from, keys) : null;

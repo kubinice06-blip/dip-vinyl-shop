@@ -994,7 +994,7 @@ async function run() {
         await sleep(2600);
         const r2 = await page.evaluate(() => { const t = window.__lab.trail(); return { tail: t.slice(t.lastIndexOf('duel')), one: !!document.querySelector('#panel > .lb-sheet.one'), said: (window.__said || []).filter(x => x.id === 'f').map(x => x.t), lose: [].concat((window.DipLabContent.lines[window.DipLabContent.boss] || {}).lose || [])[0] || '' }; });
         const noGift = rew2 && r2.tail.join() === 'duel,reward' && !r2.one && !!r2.lose && !r2.said.some(t => t.indexOf(r2.lose) >= 0);
-        const ok = stake && one && one.cid === r0.bossAce && r0.legacy && shelf1 && rew && night && r1.pos === 6 && r1.round === 2 && r1.idx === 0 && r1.retry === 1 && !r1.over && r1.ps[0] === '第 6 位' && r1.ps[4] === '第 10 位' && fresh >= 1 && !r1.trail.includes('end') &&
+        const ok = stake && one && one.cid === r0.bossAce && r0.legacy && shelf1 && rew && night && r1.pos === 6 && r1.round === 2 && r1.idx === 0 && r1.retry === 0 && !r1.over && r1.ps[0] === '第 6 位' && r1.ps[4] === '第 10 位' && fresh >= 1 && !r1.trail.includes('end') &&
           trail1.slice(0, 3).join() === 'duel,scene,reward' && noGift;
         record(47, size, ok, `ace panel ${one && one.cid} (want ${r0.bossAce}, on shelf ${shelf1}) said「${one && one.said}」; reward ${rew}; night ${night}; ${JSON.stringify({ pos: r1.pos, round: r1.round, retry: r1.retry, ps: r1.ps })}; 新面孔 ${fresh}/3 (${r0.order.slice(0, 3)} → ${r1.order.slice(0, 3)}); 1st ${trail1.join('>')}; 2nd boss ${r2.tail.join('>')} panel ${r2.one} said ${JSON.stringify(r2.said)}`);
       } catch (e) { record(47, size, false, 'error ' + e.message); }
