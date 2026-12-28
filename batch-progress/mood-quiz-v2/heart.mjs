@@ -11,3 +11,5 @@ for (const l of T('heart1.txt').trim().split('\n')) {
 }
 if (Object.keys(read).length !== 64) bad.push('不是 64 份'); if (new Set(Object.values(read).map(x => x.say)).size !== 64) bad.push('第一句重複');
 if (bad.length) throw new Error(bad.join('\n')); export const heart = read;
+// 照店主說「有比較中」的寫法改好的（先寫心情，小事只當例子）。前八組不管怎麼選，都至少有兩個答案跟其中一組一樣；122 是店主看過的那份。玩的時候只從這裡給，改好一批就加進來
+export const ready = ['001', '020', '113', '132', '200', '221', '312', '333', '122'];
