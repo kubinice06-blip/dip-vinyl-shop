@@ -2364,3 +2364,28 @@ html.v9c .lb-cv .badge.store~.cnd~.v8t,html.v9c .lb-cv .badge.lexp~.cnd~.v8t{bot
 .lb-night .ct21 span{font:700 12px/20px var(--zh);color:#111;background:#f0c75e;padding:0 6px;white-space:nowrap;}
 .lb-top .res21.short .me .k{display:none;}
 .lb-top .res21.tight12{gap:1px;padding-left:4px;} .lb-top .res21.tight12 button,.lb-top .res21.tight12 .rl{padding:0 3px;}
+/* v174 起始畫面：站在店門口（title.js；店主 2026-12-28「起始畫面先設計」） */
+.t22-bg{position:absolute;inset:0;z-index:4;overflow:hidden;background:#12142b;}
+.t22-cv{position:absolute;left:0;top:0;display:block;image-rendering:pixelated;}
+.t22-board{position:absolute;display:grid;justify-items:center;padding:4px 7px 5px;border:3px solid #6b4224;background:#1f2b26;color:#f3efe0;font:400 12px/14px var(--zh);white-space:nowrap;pointer-events:none;box-shadow:3px 3px 0 rgba(6,8,18,.5);}
+.t22-board[hidden]{display:none;} .t22-board b{font:700 12px/16px var(--zh);color:#ffdc8a;}
+.lb-top.t22{position:absolute;left:0;right:0;top:0;background:none;border:0;pointer-events:none;} .lb-top.t22 .ti{pointer-events:auto;margin:8px 8px 0 0;min-width:36px;width:36px;height:34px;color:#fff1cc;background:#1d1826;border:2px solid #a87443;} .lb-top.t22 .snd[aria-pressed=false]{color:#9a93ad;}
+.lb-panel.title.t22{background:none;justify-content:flex-end;z-index:5;pointer-events:none;} .lb-panel.title.t22 .lb-screen{flex:none;} .lb-panel.title.t22 .lb-screen>*,.lb-panel.title.t22>.lb-sheet{pointer-events:auto;}
+.lb-panel.t22.leaving,.lb-top.t22.leaving{opacity:0;transition:opacity .2s;pointer-events:none;} .lb-panel.t22.leaving .lb-screen>*{pointer-events:none;}
+.t22-ui{position:relative;display:grid;gap:8px;padding:0 12px max(12px,env(safe-area-inset-bottom));font-family:var(--zh);}
+.t22-r{display:flex;gap:8px;}
+.t22-ui button{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:0;}
+.t22-go{flex:1;display:grid;align-content:center;justify-items:center;gap:1px;width:100%;min-height:56px;padding:4px 10px;border:3px solid #1a120c;background:#f5b94a;color:#1a120c;box-shadow:inset 0 3px 0 #ffe3a0,inset 0 -4px 0 #c9852a,0 3px 0 rgba(6,8,18,.6);}
+.t22-go b{font:900 20px/26px var(--zh);letter-spacing:.18em;text-indent:.18em;} .t22-go span{font:700 13px/17px var(--zh);color:#4d2c0c;}
+.t22-s{flex:1;min-height:44px;border:2px solid #a87443;background:#1d1826;color:#fff1cc;font:700 14px/18px var(--zh);box-shadow:inset 0 -3px 0 #110d18;}
+.t22-go:active,.t22-s:active,.t22-t:active{transform:translateY(2px);}
+.t22-s.armed{border-color:#ff9a4a;color:#ffd0a0;}
+.t22-ui button:focus-visible{outline:2px solid #fff1cc;outline-offset:2px;}
+.t22-ui .lb-warn{position:absolute;left:12px;right:12px;bottom:calc(100% + 6px);visibility:hidden;margin:0;padding:6px 10px;background:#1d1826;color:#ffd0a0;border:2px solid #ff9a4a;font:400 13px/18px var(--zh);text-align:center;} .lb-screen.warned .t22-ui .lb-warn{visibility:visible;}
+.t22-r .lb-tcx.tier{flex:none;} .t22-r .tierrow .tr-mid .chip{width:128px;height:44px;} .t22-r .t22-s{min-width:0;padding:0 4px;}
+.t22-ts{display:flex;gap:6px;} .t22-t{flex:1 1 0;min-width:0;display:grid;justify-items:center;gap:3px;padding:6px 0 5px;border:2px solid #3a3550;background:rgba(21,18,32,.92);color:#f3e7cf;font:400 12px/15px var(--zh);}
+.t22-t .ic{position:relative;display:grid;place-items:center;width:32px;height:28px;} .t22-t .ic svg,.t22-t .ic img{display:block;width:28px;height:28px;object-fit:cover;}
+.t22-t .lv{display:grid;place-items:center;width:28px;height:28px;box-sizing:border-box;border:2px solid #f0c75e;background:#3b2413;color:#ffdc8a;font:700 14px 'Space Mono',monospace;} .t22-t .cx-dot{position:absolute;right:-3px;top:-3px;}
+.t22-n{margin:0;color:#cfd3ea;font:400 12px/16px var(--zh);text-align:center;}
+.t22-ui .lb-tcx.tier{margin:0;background:none;} .t22-ui .tier .lb-foot{color:#cfd3ea;} .t22-ui .tierrow .tr-arr{color:#fff1cc;background:#1d1826;border:2px solid #a87443;} .t22-ui .tierrow .tr-arr:disabled{opacity:.4;} .t22-ui .tierrow .tr-mid .chip{border:2px solid #a87443;background:#1d1826;color:#fff1cc;} .t22-ui .tierrow .tr-mid .chip *{color:inherit;}
+@media (max-height:600px){.t22-ui{gap:6px;padding-bottom:8px;} .t22-go{min-height:50px;} .t22-t{padding:4px 0 3px;gap:1px;}}

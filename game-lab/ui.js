@@ -4292,9 +4292,45 @@
     var b = UI.screen === 'title' && UI.panel && qs('.dl-chip [data-a=daily]', UI.panel); if (!b) return;
     var t = dailyChip(); if (t) b.textContent = t; else b.parentNode.remove();
   }
+  // v174 起始畫面（店主 2026-12-28「起始畫面先設計」；畫面在 title.js、規格 dev/v22/SPEC.md）：站在店門口。?title=0、?apex=1、?fac=1＝改版前那一頁
+  function T22() { return QS.title !== '0' && !UI.apexTrial && !UI.fac && W.DipLabTitle ? W.DipLabTitle : null; }
+  function t22HTML(r, hasRun, overRun, trw, dc) {
+    var px = function (vb, d) { return '<svg viewBox="0 0 ' + vb + '" width="28" height="28" shape-rendering="crispEdges" aria-hidden="true">' + d + '</svg>'; }, P = function (c, d) { return '<path fill="' + c + '" d="' + d + '"/>'; },
+      tile = function (a, ic, tx, more) { return '<button type="button" class="t22-t key" data-a="' + a + '"' + (more || '') + '><span class="ic" aria-hidden="true">' + ic + '</span><span class="tx">' + tx + '</span></button>'; }, h = '<div class="t22-ui">';
+    if (trw) trw = '<div class="lb-tcx tier tight' + (hasRun ? ' run' : '') + '">' + trw + '</div>'; if (trw && !hasRun) h += trw;   // 有一趟在打：選的是下一趟，跟「重新推門」同一列
+    if (hasRun) h += '<button type="button" class="t22-go key" data-a="cont"><b>' + esc(TU('cont').replace(/\s*▸\s*$/, '')) + '</b><span>' + esc(runWhere(r)) + '</span></button><div class="t22-r">' + (trw || '') + '<button type="button" class="t22-s key" data-a="push">重新推門</button></div><p class="lb-warn" aria-live="polite">' + esc(TU('abandonWarn', { where: runWhere(r) })) + '</p>';
+    else h += '<div class="t22-r"><button type="button" class="t22-go key" data-a="push"><b>推門</b></button></div>' + (overRun ? '<div class="t22-r"><button type="button" class="t22-s" data-a="end">' + esc(TU('lastSummary')) + '</button></div>' : '');
+    var lv = careerOk() && !firstEver() ? careerLv() : null, cv = dc && UI.daily ? card(dailyCard() ? dailyCard().id : '') : null, T = [];
+    if (canCharEdit()) T.push(tile('char', headHTML(mySpec() || 'e0', 32), '捏角色'));
+    T.push(tile('shelf', px('14 14', P('#1a120c', 'M0 0h14v14H0z') + P('#c1433a', 'M1 2h2v11H1z') + P('#f3e7cf', 'M3 1h2v12H3z') + P('#2f6fae', 'M5 3h1v10H5z') + P('#d59a2c', 'M6 2h2v11H6z') + P('#5a9c8c', 'M8 1h1v12H8z') + P('#f3e7cf', 'M9 3h2v10H9z') + P('#6a3fa0', 'M11 2h2v11h-2z')), '唱片櫃'));
+    T.push(tile('taipei', px('14 14', P('#3f9fa6', 'M0 0h14v14H0z') + P('#e8dcb8', 'M0 2h5v4H0zM7 0h7v5H7zM0 8h6v6H0zM8 7h6v7H8z') + P('#f0c75e', 'M6 0h1v14H6z') + P('#c25700', 'M8 2h4v4H8zM9 6h2v2H9zM9 8h1v1H9z') + P('#fff', 'M9 3h2v2H9z')), '台北'));
+    if (lv && lv.level >= 2) T.push(tile('career', '<b class="lv">' + (lv.level | 0) + '</b>' + (careerPts().left > 0 || treePtsLeft() ? '<i class="cx-dot"></i>' : ''), '樂歷'));
+    if (dc) T.push(tile('daily', cv && coverSrc(cv) ? '<img alt="" draggable="false" src="' + esc(coverSrc(cv)) + '" onerror="DipCoverErr(this)">' : px('14 14', P('#f0c75e', 'M0 0h14v14H0z') + P('#111', 'M3 3h8v8H3z') + P('#f0c75e', 'M6 6h2v2H6z')), dailyCard() ? '今日推薦' : '集點卡', ' aria-label="' + esc(dc.replace(/\s*▸$/, '')) + '"'));
+    h += '<div class="t22-ts">' + T.join('') + '</div>' + (UI.discardedOld ? '<p class="t22-n">規則改版了，舊的存檔已經清掉。</p>' : '') + (UI.migrateFail || UI.poolMissing ? '<p class="t22-n ro">' + esc(SU(UI.migrateFail ? 'migrateFail' : 'poolMissing')) + '</p>' : '');
+    return h + '</div>';
+  }
+  // 右上角的喇叭：開著＝推門有聲音（預設）；關掉就記著，下次也是關的
+  function t22SndOn() { return save.settings.sound !== false; }
+  function t22Snd() {
+    var hb = qs('[data-a=help]', UI.top), b = el('button', 'ti snd'); b.type = 'button'; b.setAttribute('data-a', 'snd'); if (!hb) return;
+    var draw = function () { var on = t22SndOn(); b.setAttribute('aria-label', '聲音'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = '<svg viewBox="0 0 12 10" width="24" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 3h2v4H0zM2 2h1v6H2zM3 1h1v8H3zM4 0h1v10H4z' + (on ? 'M6 3h1v4H6zM8 2h1v6H8zM10 1h1v8h-1z' : 'M6 3h1v1H6zM7 4h1v2H7zM8 4h1v2H8zM9 3h1v1H9zM6 6h1v1H6zM9 6h1v1H9z') + '"/></svg>'; };
+    draw(); b.addEventListener('click', function (e) { stopEv(e); if (UI.going) return; var on = !t22SndOn(), f = FX(); save.settings.sound = on; persist(); if (f && f.unlockFromGesture) try { if (f.init) f.init(); f.unlockFromGesture(on); } catch (err) { console.error(err); } draw(); if (on) sfx('tick'); });
+    UI.top.insertBefore(b, hb);
+  }
+  // 門口那張畫：窗裡掛你唱片櫃的（最近收的四張）、窗邊站著輪到的那位、門口的黑板寫最遠第幾位
+  function t22Mount(X, box, r, hasRun) {
+    var host = el('div', 't22-bg'), sh = save.shelf || {}, ids = Object.keys(sh).filter(function (id) { return card(id) && coverSrc(card(id)); }).slice(-4), en = hasRun ? C.enemies[r.order[r.idx]] : null, me = firstEver() && !(save.seen && save.seen.glass);
+    if (ids.length < 4) ids = ids.concat((C.gifts.pearl || C.gifts[Object.keys(C.gifts)[0]] || []).filter(function (id) { return ids.indexOf(id) < 0; })).slice(0, 4);
+    app().appendChild(host); UI.decor.push(host);
+    var t = UI.t22 = X.mount(host, { me: mySpec(), sil: me, foe: en ? enemySpr(en) : null, best: save.best && save.best.far | 0, covers: ids.map(function (id) { return coverSrc(card(id)); }), still: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), ui: function () { return naturalH(box) + 8; },
+      onDoor: function (e) { if (UI.going || UI.modal || UI.page || UI.intro || !topTapOk(e)) return; var b = qs('[data-a=cont]', box) || qs('[data-a=push]', box); if (b) b.click(); }, onCat: function () { sfx('tick'); } });
+    UI.offs.push(function () { t.destroy(); if (UI.t22 === t) UI.t22 = null; });
+  }
+  // 走進門：演完才接原本的（沒有門口那張畫＝馬上）。第一次推門後面就是黑幕旁白（鈴鐺在那裡響），這裡不響
+  function t22Enter(next, ring) { var t = UI.t22; if (!t || UI.auto) return next(); if (ring) sfx('bell'); UI.panel.classList.add('leaving'); UI.top.classList.add('leaving'); t.enter(next, speed()); }
   SCREENS.title = function () {
-    var r = save.run, hasRun = !!(r && !r.over), overRun = !!(r && r.over);
-    setTop(esc(TU('game')), { links: (canCharEdit() ? [['捏角色', openCharEdit, 'char']] : []).concat([['唱片櫃', function () { openPage('shelf'); }, 'shelf'], ['台北', function () { go('taipei', { back: 'title' }); }, 'taipei']]), help: true });
+    var r = save.run, hasRun = !!(r && !r.over), overRun = !!(r && r.over), X22 = T22();
+    if (X22) { setTop('', { help: true }); t22Snd(); } else setTop(esc(TU('game')), { links: (canCharEdit() ? [['捏角色', openCharEdit, 'char']] : []).concat([['唱片櫃', function () { openPage('shelf'); }, 'shelf'], ['台北', function () { go('taipei', { back: 'title' }); }, 'taipei']]), help: true });
     var panel = UI.panel; panel.classList.add('title');
     // 紀錄（店主 11-12）：「最遠：第 23 位」＋唱片櫃。第 D 波（SPEC-D §2.3）：最遠那一趟是關樂歷打的＝最遠旁標「關樂歷」；現在關著＝第一行最後小字「樂歷關」；
     //   棒三：試煉開了（trial.open ≥1）最遠寫短版「最遠 34（第 3 階 22）」（titleInfoLine）
@@ -4330,9 +4366,11 @@
       (UI.discardedOld ? '<p class="lb-foot sm">規則改版了，舊的存檔已經清掉。</p>' : '') +
       // 唯讀一行（SPEC-B §2.1；兩個都有只出升級失敗）
       (UI.migrateFail || UI.poolMissing ? '<p class="lb-foot sm ro">' + esc(SU(UI.migrateFail ? 'migrateFail' : 'poolMissing')) + '</p>' : '');
+    if (X22) h = t22HTML(r, hasRun, overRun, trw, dc);
+    UI.top.classList.toggle('t22', !!X22); panel.classList.toggle('t22', !!X22); if (X22) UI.offs.push(function () { UI.top.classList.remove('t22', 'leaving'); panel.classList.remove('t22', 'leaving'); });
     var box = el('div', 'lb-screen' + (hasRun && UI.apexTrial ? ' runapex' : ''), h); panel.appendChild(box);   // runapex：矮螢幕收起今日推薦小籤（style.css 棒一審查）
     // 今天剛發推薦：老闆說一句（真的說出口才算提醒過＝來客那邊這次不再說；0.9 秒內就離開標題＝來客那邊說）
-    if (UI.dailyNew && dailyCard() && !hush('dailyNew')) { UI.dailyNew = false; later(function () { if (UI.screen === 'title' && !UI.intro && !UI.dailyNagged && dailyCard()) { UI.dailyNagged = true; stageSay('o', line('dailyNew'), 'owner', 3000); } }, 900); }
+    if (!X22 && UI.dailyNew && dailyCard() && !hush('dailyNew')) { UI.dailyNew = false; later(function () { if (UI.screen === 'title' && !UI.intro && !UI.dailyNagged && dailyCard()) { UI.dailyNagged = true; stageSay('o', line('dailyNew'), 'owner', 3000); } }, 900); }
     // 第 D 波（SPEC-D §2.6-5）：開機入帳的吐司（第一次「你之前的樂歷我都記著呢…」、之後「上次的樂歷補記給你…」），升級接過場卡
     if (UI.careerDeposit || UI.careerRecurve) {
       var cd = UI.careerDeposit, crv = UI.careerRecurve; UI.careerDeposit = null; UI.careerRecurve = null;
@@ -4353,7 +4391,7 @@
     // 面板量出來要多高，舞台就收到放得下（B-title-375-clipped：警告那行永遠在畫面裡）
     var need = Math.max(130, Math.ceil(naturalH(box) + 8));
     cam('full', 'title', (UI.firstScreen || UI.camQuick) ? 0 : 450, need);
-    stg('interact', 'title');
+    stg('interact', X22 ? 'none' : 'title');
     place('o', 'counter', 'owner'); stg('pose', 'o', 'busy');
     hideActor('f'); hideActor('q1'); hideActor('q2');
     // 店裡的熟客（活店，SPEC-H §3.1）：第一次（接著是序章）店裡只有老闆；回訪 0–1 位站著翻＝crowdSync（go 跑完畫面才切）
@@ -4365,7 +4403,7 @@
     var plate = el('div', 'lb-plate' + (fac2 ? ' flags2' : ''), '<b>品味對決<i>・</i>試做</b><small>dip vinyl game lab</small>' + (UI.apexTrial ? '<span class="apx">' + esc(AU('tag')) + '</span>' : '') +
       (UI.fac ? '<span class="fac">' + esc(FU('badge')) + '</span>' : '') + (fac2 ? '<span class="both">' + esc(FU('badgeBoth')) + '</span>' : '') +
       (mixed ? '<small class="mix">' + esc(FU('apexMixed')) + '</small>' : ''));
-    app().appendChild(plate); UI.decor.push(plate);
+    if (X22) t22Mount(X22, box, r, hasRun); else { app().appendChild(plate); UI.decor.push(plate); }
     //   只標示小字（mixed）多一行：整塊往上提那一行的高，牌底照舊停在原處（不壓到下面的推門鈕；棒二 sim 退回只標示）
     var placePlate = function () { if (!plate.isConnected) return; var sh0 = UI.stageHost.getBoundingClientRect(), ar = app().getBoundingClientRect(), mx = mixed ? plate.querySelector('small.mix') : null;
       plate.style.top = Math.max(36, Math.round(sh0.bottom - ar.top - 26 - (mx ? mx.offsetHeight + 2 : 0))) + 'px'; };
@@ -4386,7 +4424,7 @@
           sfx('tick');
           return;
         }
-        pushDoor(act === 'push');
+        pushDoor(act === 'push' && (!X22 || t22SndOn()));
       } else if (act === 'skip') {
         if (hasRun && armed !== 'skip') {                                    // 有一趟在打：跟重新推門一樣，再按一次才放棄
           armed = 'skip'; armedAt = now(); unarm(b);
@@ -4399,14 +4437,17 @@
       } else if (act === 'end') go('end');
       else if (act === 'daily') { sfx('tick'); openBooth(); }
       else if (act === 'career') { sfx('tick'); openPage('career'); }
+      else if (X22 && act === 'char') openCharEdit();
+      else if (X22 && act === 'shelf') openPage('shelf');
+      else if (X22 && act === 'taipei') go('taipei', { back: 'title' });
       else if (act === 'tierDn' || act === 'tierUp') { sfx('tick'); trialSetPick(trialNow().pick + (act === 'tierUp' ? 1 : -1)); }   // 第 D 波棒三：推門那列 ‹ ›
       else if (act === 'tierInfo') { sfx('tick'); trialSheet(); }
       else if (act === 'cont') {
         UI.going = true;
-        var f = FX(); var want = save.settings.sound === true;
+        var f = FX(); var want = X22 ? t22SndOn() : save.settings.sound === true; if (X22) save.settings.sound = want;
         if (f) { try { if (f.init) f.init(); f.unlockFromGesture(want); } catch (_) {} }
         if (save.run && !save.run.over && E.nextStep(save.run) === 'stall') wcLog('resumeInStall');   // 上線後記（SPEC-C §15）：在攤位中關掉 App、回來續玩（選組前也算）
-        ensurePlayer(); resumeRun();
+        ensurePlayer(); t22Enter(resumeRun, true);
       }
     });
   };
@@ -4469,8 +4510,7 @@
     if (firstEver() && withSound && f && f.music && f.music.preload) {
       try { f.music.preload([card(tonightId())].filter(Boolean)); } catch (e) { console.error(e); }
     }
-    if (firstEver()) { if (introWanted()) playIntro(); else startPrologue(); }
-    else startAgain();
+    var fe = firstEver(); t22Enter(function () { if (fe) { if (introWanted()) playIntro(); else startPrologue(); } else startAgain(); }, !fe);
   }
   // ---- 開頭旁白＋玻璃倒影捏人（店主 11-10 定稿；只在第一次推門）：黑幕兩句 → 捏人（玻璃門上的倒影，「先隨便」可略過）→ 序章從 O2 接下去
   //   捏過人（save.seen.glass）、序章中途放棄又推門：只念第一句就接 O2。網站上捏過的小人（dip-character）＝預設（ensurePlayer）
@@ -10210,7 +10250,7 @@
     if (UI.lastAct) UI.lastAct();
   }
   function installDebug() {
-    W.__lab = {
+    W.__lab = { get t22() { return UI.t22; },
       get run() { return save.run; },
       get save() { return save; },
       get stage() { return UI.stage; },
