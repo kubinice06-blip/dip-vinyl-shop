@@ -15,3 +15,6 @@
 - 補查名單再加：#1752 Case《Open Letter》、#1782 Cedar Walton《A Night at Boomers, Vol. 1》、#1785 Celeste Legaspi、#1787 Celia Cruz & Ray Barretto、#1868 郭芝苑、#1893 呂泉生
 - 補查名單再加：#1930 Co-Fusion《Co-fu》、#1823 Gerhardt／Korngold（分不清是哪一張）
 - 補查名單再加（資料太薄）：#2078 deca joins《浴室》、#2090 delayde、#2185 DJ Deeon、#2187 DJ Jubilee、#2010 Dan Curtin、#2045 David Jahson；#2047 The Loft 合輯分不出第一或第二輯
+- 補查名單再加：#2218 Don Carlos《Suffering》（資料薄）
+- 補查名單再加（資料薄）：#2259 DSPS、#2273 Duo Kribo 原聲帶、#2275 Dusko Goykovich、#2286 E.S.G.、#2292 Earl Sixteen
+- 補查名單再加（資料薄）：#2469 Fast Eddie、#2494 Fermáta、#2496 Fernanda y Bernarda de Utrera
