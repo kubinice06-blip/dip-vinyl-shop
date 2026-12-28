@@ -31,3 +31,7 @@
 - 主線改字：#2987 Idris Muhammad〈Loran's Dance〉的「他」會看成 Grover Washington，改寫名字
 - 待核年份：#2940 Alizadeh & Omoumi 卡 1987（波斯文維基 2001）、#2947 許常惠《鄉愁三調》卡 1959 是創作期間、#2963 黃秉冀《침향무》卡 1978（韓文維基 1974）、#2988 Friedman 卡 1936（套裝 1999 發行）、#3041 Cage Freeman Etudes 1–2 卡 1994（1993 已有評論）
 - 補查名單再加（資料薄）：#2917 Hong Kong Express、#2939 Salgán、#2947 許常惠、#2955 Humpback Oak《Ghostfather》、#2997 Kalniņš《4. simfonija》、#3017 Infiniti《Skynet》、#3022 Inoyama Land、#3024 Instinct
+- 待核：#3279 Răducanu《Jazz în Țara Mea》卡 1976（多數來源 1967）、#3296 Lhévinne 全集卡 1936（後編 3CD，錄到 1942）、#3291 Bolet／Liszt 分不出哪一冊、#3259 Williams／Rodrigo 合在一張的是 1992 版；標籤：#3273《Back to Back》卡標 classical，其實是爵士；補查名單再加 #3278 Răducanu《Jazz în Trio》
+- 待核標籤：#3119《janet.》卡只標 hiphop（以 R&B 為主）、#3142 Jean Adebambo 卡標 world／soul（英國雷鬼 lovers rock）；年份：#3144 Caussimon 卡 1970 是錄音年（1971 發行）
+- 補查名單再加（資料薄）：#3106 Ehnes《Bartók》、#3122 Jarcha、#3123 Heifetz《Scottish Fantasy》、#3138 Jazz Focus 65、#3142 Adebambo、#3145《Snowtown》
+- 待核年份：#3249 Talbot《The Lord's Supper》卡 1978（多數 1979）；補查名單再加 #3229 Digweed《Sydney》、#3231 Gluck《Orfeo》
