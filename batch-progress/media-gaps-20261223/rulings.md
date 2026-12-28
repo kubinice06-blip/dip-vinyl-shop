@@ -1660,3 +1660,21 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - **Spotify 接錯 2 張，修正**（`kv-fix-20261228.json`）：Ultima Thule 1988 接到 Brian May 的混音單曲，連結拿掉、封面換回原盤；Tokimeki Records《透明なガール》接到單曲，換成十軌專輯。
   - 查法：已接連結中有頁面快取的 11,578 條，挑「只有 1 軌且盤名對不上」或「盤名帶 mix」的逐條看。沒有快取的 7,152 條隨機抽 60 條，沒有發現錯的。
 - 봄여름가을겨울 的同名首張與《항상 기뻐하는 사람들》兩張卡配到同一張 Apple 專輯，可能是重複卡，未處理。
+
+## 12-28，第二次「繼續找連結」：不花額度再補 80 張（w82 72／w83 8）
+
+- **做法**：`sp-official-artists.mjs` 把 Apple 正式歌手名對到本機存過的 Spotify 歌手頁（缺的抓公開頁），再用 Apple 正式盤名比專輯。580 張有候選，出題 123 張（sp-192～195）。
+  主線逐張看，沒有另派反方代理：w82 寫入 72 張；其中 1 張（Wire《The First Letter》）是程式自動配、看過 12 軌曲目，其餘是審過收下的。
+- **程式漏洞（都在 `sp-apply.mjs`，已改）**：
+  - 收下的裁定用的是題目檔的 ID，不是裁定上的 ID，改判成另一張時會寫進被退的那張。乾跑時發現（草蜢 III 被排成 IV），沒有寫進 KV；回查 633 條帶 ID 的裁定，已接的連結沒有一條等於被退的 ID。
+  - 古典卡第一個候選被退，後面的就不看。改掉後多出 28 個候選，收 7 張（Abbado《塞維亞理髮師》、Terry Riley《In C》、David Lang、Silvestrov、張永宙、Dusapin、三大男高音 1990）。
+    再加 Pollini 蕭邦練習曲（DG），共 8 張寫成 w83。其後幾輪候選（sp-197～200）都是別張，全退。
+  - 只有 1–3 軌的單曲現在一律送審（以前盤名相同就自動接）。
+- **古典的判斷依據**：逐軌秒數對 Apple 已配好的版本，Apple 有列演出者。Navarra／Barbirolli 艾爾加、Richter 拉赫曼尼諾夫二號＋柴可夫斯基一號都是每軌相同，收。
+  退而可能有爭議的：Mravinsky 蕭八（看不出是不是 1982 年那場）、三重協奏曲（合唱幻想曲秒數不同）、費雪迪斯考《冬之旅》（標 1985，但秒數和 Brendel 版不同）。
+- **整張專輯接到同名單曲，修正 11 張**（`kv-fix-20261228b.json`，讀回 11/11）：
+  - 換成整張：Barbara Lynn、iri《Shade》、Linear Movement、Jessie Montgomery《Strum》、Stockhausen《Kontakte》、Frankie Knuckles《Your Love》（換成 1987 年 Trax 版，不是 2020 混音）。
+  - Spotify 沒找到整張，連結拿掉：Gombloh、Bong Peñera、John Holt 兩張、張清芳《激情過後》。Bong Peñera 已在 Deezer 查到整張的條碼，下次用額度搜。
+  - 查法：有頁面快取、3 軌以內、標成單曲或只有 1 軌的 49 條逐條看。長曲一首就是整張的（Fela Kuti、Kevin Drumm 等）沒動。沒快取的 7,093 條正在用 `sp-linked-pages.mjs` 抓頁面，抓完要再查一次。
+- **試聽配到別次錄音，修 3 撤 1**：Pollini 蕭邦練習曲（原配早年錄音 → DG）、Joshua Bell《The Red Violin》（原配 1998 電影原聲 → 2007 協奏曲）、
+  de Larrocha《Iberia》（原配 1961 → 1973 Decca）；James Moody 1951 巴黎那張 Apple 沒有、YouTube 沒找到，撤掉 1961 年的錯試聽。這幾張是審稿時順手看到的，沒有全面查古典試聽。

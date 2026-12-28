@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const D = new URL('.', import.meta.url).pathname, F = D + 'apple-official.json', sleep = ms => new Promise(r => setTimeout(r, ms));
 const am = JSON.parse(fs.readFileSync(D + '../../data/apple-audio-map-v1.json')).entries;
 const out = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F)) : {};
-const cards = JSON.parse(fs.readFileSync(D + 'inventory.json')).filter(r => r.spotify !== 'url' && am[r.mapKey]?.collectionId && am[r.mapKey].status === 'matched' && !out[r.kvKey]);
+const cards = JSON.parse(fs.readFileSync(D + 'inventory.json')).filter(r => r.spotify !== 'url' && am[r.mapKey]?.collectionId && am[r.mapKey].status === 'matched' && out[r.kvKey]?.cid !== String(am[r.mapKey].collectionId));
 const groups = {};
 for (const c of cards) { const e = am[c.mapKey]; for (const sf of new Set([e.storefront || 'US', 'US'])) (groups[sf] ||= new Set()).add(String(e.collectionId)); }
 const got = {}; let bad = 0;

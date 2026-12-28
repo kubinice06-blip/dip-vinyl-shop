@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop｜Spotify 連結再補 80 張、修正 11 張接到單曲的
+
+- **連結**：w82 72 張、w83 8 張寫入 KV，讀回 72/72、8/8。缺口 4,124 → **4,049**（11 張修正裡有 5 張拿掉連結）。
+- **修正 11 張**：整張專輯接到同名單曲。6 張換成整張，5 張 Spotify 沒找到整張、先拿掉（張清芳《激情過後》、John Holt 兩張、Gombloh、Bong Peñera）。讀回 11/11。
+- **試聽**：Pollini 蕭邦練習曲、Joshua Bell《The Red Violin》、de Larrocha《Iberia》改到正確錄音；James Moody《With Strings》撤掉錯的，目前沒有試聽。
+- **程式**：`sp-apply.mjs` 以裁定上的 ID 為準、古典卡第一個候選被退後繼續看下一個、退過的不重複出題、3 軌以內單曲先送審；新增 `sp-official-artists.mjs`、`sp-linked-pages.mjs`。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- **驗證**：播放器測試 26/26、`pv-check` exit 0、所有 .mjs `node --check` 通過。
+
 ### 2026-12-28｜dip-vinyl-shop｜心情選歌、猜你喜歡換圖示，歌荒救星副標題照店主的版本改
 
 - 店主：「猜你喜歡的icon 占卜球換到心情選歌 然後裡面的愛心換成黑膠唱片」「猜你喜歡的icon再想 提案十個」「副標題都要改」，看過十個提案後選 3 號，並貼回改好的副標題。
