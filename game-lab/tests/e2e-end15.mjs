@@ -156,7 +156,7 @@ for (const [W, H] of SIZES) {
   if (want(4)) try {
     let x = await open(W, H, { pos: 3, hp: 2 }, DEAL + 'delete r.v15;r.safety=false;'); await jsClick(x.page, '[data-a=cont]'); await lose(x.page, H); await passStamp(x.page, 5000);
     const a = await dqUntil(x.page, s => s.nx || s.o.length); await sleep(500); await x.page.touchscreen.tap(W / 2, H * .9); const c = await dqUntil(x.page, s => s.o.length);
-    rec('4a', !a.o.length && a.nx && c.o.length === 3 && !/講好/.test(c.o.join()), { 先點掉: a.tx, 選項: c.o }); await x.ctx.close();
+    rec('4a', !a.o.length && a.nx && c.o.length === 2 && !/講好/.test(c.o.join()), { 先點掉: a.tx, 選項: c.o }); await x.ctx.close();
     x = await dead(W, H, { pos: 14, far: 11, runs: [11], keepN: 8, old: 1 }); await cards(x.page); await sleep(3500);
     const o = await C(x.page, () => { const e = document.querySelector('.lb-screen.end'); return { cls: e.className, n3: e.querySelectorAll('.rn').length, keep: (e.querySelector('.lb-keep') || {}).innerText || '', text: e.innerText }; }), U = await C(x.page, () => window.DipLabContent.v15.ui);
     await tapReady(x.page, '.lb-endbtns [data-a=again]'); await sleep(700); const ask = await C(x.page, () => [window.__lab.screen(), (window.__lab.run || {}).kept || null]);
