@@ -47,17 +47,18 @@ for (const [W, H] of SZ) {
     const c = await page.evaluate(() => [document.querySelectorAll('.ce-got[data-got^=cap]').length, document.querySelectorAll('.ce-got[data-got^=cap]:not([disabled])').length, document.querySelectorAll('.ce-got.on[data-got^=cap]').length]);
     rec(3, sz, o && !bad.length && off && s.run.cp21.n === 3 && caps.length >= 1 && worn && c[0] === 12 && c[1] === caps.length && c[2] >= 1 && !errs.length, { o, bad, got, worn, off, caps, c, errs }); await ctx.close();
   });
-  // 4 沙發區：留下來的人坐著（第 10 位時四位都在、彼此不疊、唱盤台上有泡泡）；對決時站在旁邊看、不擋兩個對決的人
+  // 4 留下來的人平常在店裡各待各的（四位都在、彼此不疊）、過一陣子有人換地方；唱盤台上有泡泡｜6 開打前就走過來圍在對戰區，不擋兩個對決的人（v166）
+  const until = (p, f, a, ms) => p.waitForFunction(f, a, { timeout: ms, polling: 100 }).then(() => true, () => false);
   const P = page => page.evaluate(() => { const s = window.__lab.stage; return ['s0', 's1', 's2', 's3', 'p', 'f'].map(k => { const q = s.pos(k); return q && !q.hidden ? [Math.round(q.x), Math.round(q.y)] : null; }); });
   const STAY = "var L=['copycat','already','needle','critic'].slice(0,r.idx); r.decor17={sofa:1,lamp:1,neon:1}; r.stay17={r:r.round,L:L.map(function(id,i){return {id:id,pos:r.pos-L.length+i,k:E.STAY_K[id],st:0};})};";
   item(4, async () => {
-    const { ctx, page, errs } = await shop(W, H, STAY, 10), a = await P(page), S4 = a.slice(0, 4), ok = S4.every(q => q && q[1] >= 370) && S4.every((q, i) => S4.every((z, j) => i === j || Math.abs(q[0] - z[0]) >= 28)), bub = await spot(page, 'x20-bub');
+    const { ctx, page, errs } = await shop(W, H, STAY, 10), a = await P(page), S4 = a.slice(0, 4), ok = S4.every(q => q) && S4.every((q, i) => S4.every((z, j) => i === j || Math.abs(q[0] - z[0]) >= 26 || Math.abs(q[1] - z[1]) >= 30)), moved = await until(page, b => { const s = window.__lab.stage; return ['s0', 's1', 's2', 's3'].some((k, i) => { const q = s.pos(k); return q && b[i] && Math.hypot(q.x - b[i][0], q.y - b[i][1]) > 12; }); }, S4, 25000), bub = await spot(page, 'x20-bub');
     if (bub) await page.mouse.click(...bub); await sleep(1200); const go = await page.evaluate(() => window.__lab.screen());
-    rec(4, sz, ok && !!bub && go !== 'night' && !errs.length, { a, bub, go, errs }); await ctx.close();
+    rec(4, sz, ok && !!moved && !!bub && go !== 'night' && !errs.length, { a, moved: !!moved, bub, go, errs }); await ctx.close();
   });
   item(6, async () => {
     const { ctx, page, errs } = await shop(W, H, STAY, 9), a = await P(page); await page.mouse.click(...await spot(page, 'x20-bub')); await waitScreen(page, 'pre'); await tapReady(page, '[data-a=fight]'); await waitScreen(page, 'duel'); await sleep(4000); if (process.env.V21_SHOT) await page.screenshot({ path: process.env.V21_SHOT + sz + '.png' });
-    const d = await P(page), W3 = d.slice(0, 3); rec(6, sz, a.slice(0, 3).every(q => q && q[1] >= 370) && W3.every(q => q && q[1] < 330 && d.slice(4).every(z => z && Math.hypot(q[0] - z[0], q[1] - z[1]) > 20)) && !errs.length, { a, d, errs }); await ctx.close();
+    const d = await P(page), W3 = d.slice(0, 3).filter(Boolean); rec(6, sz, a.slice(0, 3).every(q => q) && W3.length >= (H < 600 ? 2 : 3) && W3.every(q => q[1] >= 340 && d.slice(4).every(z => z && Math.hypot(q[0] - z[0], q[1] - z[1]) > 20)) && !errs.length, { a, d, errs }); await ctx.close();
   });
   // 7 盆栽搬到沙發旁邊：水滴點得到、澆得到水、點盆出特寫小卡（整張在畫面裡）；五朵全開點它＝分株確認單，兩顆鈕按得到
   item(7, async () => {

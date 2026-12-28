@@ -45,6 +45,21 @@
       [x, x + 90].forEach(function (q) { P.r(q, t + 9, 8, 20, '#8f4a14'); P.r(q + 1, t + 9, 6, 18, '#d67c2a'); P.r(q + 1, t + 9, 6, 2, '#f0a24e'); });
     }
   });
+  // 喇叭（店主 2026-12-28）：'big' 落地 17 寬 42 高｜'small' 架上 14 寬 34 高；唱盤在轉的時候振膜跟著跳
+  defO('x21spk', {
+    dyn: true, thru: true,
+    foot: function (o) { return [o.x, o.y - 6, o.k === 'big' ? 17 : 14, 6]; },
+    box: function (o) { return o.k === 'big' ? [o.x - 1, o.y - 43, 20, 44] : [o.x - 1, o.y - 35, 17, 36]; },
+    draw: function (P, o, S) {
+      var big = o.k === 'big', w = big ? 17 : 14, h = big ? 41 : 20, x = o.x, t = big ? o.y - 42 : o.y - 34, D = S && S.state && S.state.deck, cx = x + (w >> 1), beat = D && D.state === 'spin' && !(X(S) && X(S).rm) && Math.floor((S.rt || 0) * 4) % 2 ? 1 : 0;
+      sh(P, x - 1, o.y - 1, w + 3, 3);
+      if (!big) { P.r(cx - 2, t + h, 4, 12, '#2c2725'); P.r(cx - 1, t + h, 1, 12, '#6b625b'); P.r(x + 1, o.y - 2, w - 2, 2, '#1d1712'); }
+      P.r(x, t, w, h, '#1d1712'); P.r(x + 1, t + 1, w - 2, h - 2, '#8a5230'); P.r(x + 1, t + 1, w - 2, 1, '#c98a55'); P.r(x + 2, t + 3, w - 4, h - 5, '#2c2725');
+      P.ell(cx, t + (big ? 7 : 6), 2, 2, '#c9c9cf'); P.p(cx, t + (big ? 7 : 6), '#1d1712');
+      function cone(cy, r) { P.ell(cx, cy, r, r, '#6b625b'); P.ell(cx, cy, r - 1, r - 1, '#14100c'); P.ell(cx, cy, 1 + beat, 1 + beat, '#d9a441'); }
+      if (big) { cone(t + 17, 5); cone(t + 30, 5); } else cone(t + 13, 4);
+    }
+  });
   // 茶几：36 寬 13 高；兩個杯子、一本雜誌
   defO('x21table', {
     foot: function (o) { return [o.x, o.y - 5, 36, 5]; },

@@ -80,7 +80,7 @@
   function h01(s) { var K = core(); return K ? K.hash01(s) : 0.5; }
   function range(ab, u) { var K = core(); return K ? K.pickRange(ab, u) : (Array.isArray(ab) ? ab[0] : +ab || 0); }
   function enabled() { return !!H.on && !!core() && !!st(); }
-  function maxN() { return S.mode === 'calm' ? Math.max(0, num(cf2('title', 'max'), 1)) : (reduced() ? 1 : Math.max(0, num(cf('max'), 3))); }
+  function maxN() { return S.mode === 'calm' ? Math.max(0, num(cf2('title', 'max'), 1)) : (reduced() ? 1 : Math.max(0, num(cf('max'), 3) - (typeof H.fewer === 'function' ? H.fewer() | 0 : 0))); }   // v166：留下來的人也在店裡走，路人就少幾位
   // 店裡還能進幾位：切磋的熟客站在對戰台（f 演他，S.enc）時少一格——他改天／打完要回到走動槽（takeBack），不能沒有槽
   function room() { return Math.max(0, maxN() - (S.enc ? 1 : 0)); }
   function hostPaused() {

@@ -64,7 +64,7 @@
     'q.q1': 'q1', 'q.q2': 'q2'
   };
   // 矮螢幕規則：面板最少要留多高（SPEC-v2 §2）
-  var PANEL_MIN = { title: 130, scene: 150, map: 200, reward: 260, node: 260, end: 260, taipei: 92, home: 120 };
+  var PANEL_MIN = { title: 130, scene: 164, map: 200, reward: 260, node: 260, end: 260, taipei: 92, home: 120 };
   var CAM_PANEL = { full: 150, scene: 150, map: 200, reward: 260 };
   // 每個畫面舞台上哪些東西可以點（SPEC-v2 §5.4；v4 §2.3.8：scene／duel／reward 也能點箱子，ui.js 決定開抽屜還是老闆說「打完再翻。」）
   var INTERACT = {
@@ -243,7 +243,7 @@
     // 這個鏡頭在現在的可視高下，舞台會是幾 CSS px 高（ui.js 對決進場時先把盤面定在最後的高度）
     function camCssH(name, o) {
       o = o || {};
-      var cams = L.cameras || {}, nm = o.noAuto ? name : pickCamera(name, cams, visH()), c = cams[nm] || cams.full || { y: 0, h: L.core || L.size[1] };
+      var cams = L.cameras || {}, nm = o.noAuto ? name : pickCamera(name, cams, visH()), c = camOf(nm, o) || { y: 0, h: L.core || L.size[1] };
       var v = shop.view(), t = fitCam(nm, c, o), dev = t.dev || v.baseDev || v.dev;
       return Math.round(t.h * dev / (v.dpr || 1));
     }
@@ -258,13 +258,15 @@
       tweening++;
       return shop.tweenView(tgt, ms).then(function () { tweening--; }, function (e) { tweening--; throw e; });
     }
+    // v166 對戰區搬到最下面：有對戰區的畫面（劇情、領獎）用整間店那顆 full 時，改看到店的最底（cameras.scene）；標題、逛店照舊看上半間
+    function camOf(nm, o) { var cams = L.cameras || {}; return nm === 'full' && cams.scene && /^(?:scene|reward)$/.test((o && o.screen) || '') ? cams.scene : cams[nm] || cams.full; }
     function camera(name, o) {
       o = o || {};
       focusPrev = null;   // 換鏡頭＝抽屜那一箱的對焦結束
       lastCam = { name: name, o: { screen: o.screen, panelMin: o.panelMin, noAuto: o.noAuto, growPanel: o.growPanel } };
       var cams = L.cameras || {};
       if (!o.noAuto) name = pickCamera(name, cams, visH());
-      var c = cams[name] || cams.full || { y: 0, h: L.core || L.size[1] };
+      var c = camOf(name, o) || { y: 0, h: L.core || L.size[1] };
       camName = name;
       shop.sparkle(opts.sparkle !== false && !QS.nosparkle && !/^strip/.test(name));
       if (typeof shop.strip === 'function') shop.strip(/^strip/.test(name));   // 唱盤區橫條：泡泡避開中間（strip 的 grow 讓高螢幕的橫條變高，shop 不能只看可視列數）
@@ -709,7 +711,7 @@
     // 這支螢幕這個鏡頭看得到的美術座標框（camera() 同一套矮螢幕規則；strip 在可視高 <600 換 stripS、高螢幕往上長）。o＝{ screen, panelMin, growPanel, noAuto }
     function camRect(name, o) {
       o = o || {};
-      var cams = L.cameras || {}, nm = o.noAuto ? name : pickCamera(name, cams, visH()), c = cams[nm] || cams.full || { y: 0, h: L.core || L.size[1] };
+      var cams = L.cameras || {}, nm = o.noAuto ? name : pickCamera(name, cams, visH()), c = camOf(nm, o) || { y: 0, h: L.core || L.size[1] };
       if (o.growPanel != null) c = Object.assign({}, c, { grow: Object.assign({}, c.grow || {}, { panel: o.growPanel }) });
       var t = shop ? fitCam(nm, c, o) : { y: c.y, h: c.h };
       return { x: 0, y: t.y, w: L.size[0], h: t.h, name: nm };

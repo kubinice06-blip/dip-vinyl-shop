@@ -187,7 +187,12 @@ const askInfo = page => C(page, ASK => {
 }, ASK);
 // 窗邊那一大盆的五朵：畫布上每一朵花心那一格、最上面那一列（美術格 y 40；原本的葉子頂在 y 41，花比它高一列）、再上面一列的顏色；看不看得到（在舞台裡、最上層是畫布）
 //   店裡的光會染色，所以不比色碼：花心＝偏黃（紅綠都高、藍低）、花瓣＝照那一朵的屬性（經典偏藍、冷門偏紫、硬蕊偏紅），跟還沒開花時同一格比
-const winPix = page => C(page, () => {
+// v166：對戰區搬到店最下面，舊版來客畫面（沒有收起來的那一條）看的是下半間 → 量窗邊之前先把鏡頭移到最上面，量完移回來
+const winPix = async page => {
+  const v0 = await C(page, () => { const s = window.__lab.stage.shop, v = s.view(); s.setView({ y: 0, h: v.h, dev: v.dev }); return { y: v.y, h: v.h, dev: v.dev }; }); await sleep(250);
+  const r = await winPix0(page); await C(page, v => { window.__lab.stage.shop.setView(v); }, v0); await sleep(120); return r;
+};
+const winPix0 = page => C(page, () => {
   const st = window.__lab.stage, cv = st.shop.canvas, hb = st.host.getBoundingClientRect(), cb = cv.getBoundingClientRect(), k = cv.width / cb.width, T = window.DipPropsO.plant.PLANT.BIG_TIPS;
   let g = null; try { g = cv.getContext('2d'); g.getImageData(0, 0, 1, 1); } catch (_) { g = null; }
   const at = (x, y) => { const a = st.cssOf(x + 0.5, y + 0.5), X = hb.left + a.x, Y = hb.top + a.y, e = X >= 0 && Y >= 0 && X < innerWidth && Y < innerHeight ? document.elementFromPoint(X, Y) : null;

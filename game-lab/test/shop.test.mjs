@@ -52,8 +52,8 @@ section('schema：本店＝斜俯視 3/4（P2）', () => {
   for (const c of CS.O34_CAMERAS) ok(dip.cameras[c], 'camera ' + c);
   for (const s of CS.O34_SPOTS) ok(Array.isArray(dip.spots[s]), 'spot ' + s);
   eq([dip.cameras.full.y, dip.cameras.full.h], [0, 322], 'full＝整間店');
-  eq([dip.cameras.strip.y, dip.cameras.strip.h], [228, 90], 'strip＝唱盤區橫條');
-  eq([dip.cameras.stripS.y, dip.cameras.stripS.h], [256, 62], 'stripS＝矮螢幕橫條（375 寬 ≤ 80 CSS px，跟 v3 一樣高）');
+  eq([dip.cameras.strip.y, dip.cameras.strip.h], [296, 90], 'strip＝唱盤區橫條');
+  eq([dip.cameras.stripS.y, dip.cameras.stripS.h], [324, 62], 'stripS＝矮螢幕橫條（375 寬 ≤ 80 CSS px，跟 v3 一樣高）');
   ok(Math.round(dip.cameras.stripS.h * 375 / 292) <= 80, 'stripS 在 375 寬不比舊版高（挑唱片面板不被擠出捲動）');
   eq(dip.cameras.full.anchor, 'bottom', 'full 從牆頂裁（唱盤區留著）');
   ok(dip.meta && dip.meta.crates === null, 'meta.crates＝null（箱子由 bin 推出，SPEC-v4 §2.3.1）');
@@ -192,7 +192,7 @@ section('spots：門外的人在門洞裡、他左你右、橫條看得到全身
   const decks = dip.props.filter(p => p.type === 'duelDeck'), dk = decks[0], sE = dip.spots.duelE, sP = dip.spots.duelP, ref = dip.spots.ref;
   eq(decks.length, 1, '只有一台 duelDeck');
   ok(!dip.props.some(p => p.type === 'deckStand'), '沒有 v3 的兩座 deckStand');
-  eq([dk.x, dk.y, dk.w, dk.d, dk.h], [122, 316, 48, 9, 18], 'duelDeck x122 y316 w48 d9 h18（y316：放 314 會吃掉 ref）');
+  eq([dk.x, dk.y, dk.w, dk.d, dk.h], [122, 384, 48, 9, 18], 'duelDeck x122 y384 w48 d9 h18（v166 跟沙發區對調，往下 68）');
   const dc = DS.O34.PROPS.duelDeck.center(dk);
   ok(Math.abs(dc[0] - (sE[0] + sP[0]) / 2) <= 1, '唱盤中心 x 在兩人正中間', [dc, sE, sP]);
   ok(sE[0] + 5 * KS <= dk.x + 1, '他在唱盤左邊', [sE, dk.x]);
@@ -244,8 +244,9 @@ section('走位：繞過家具，從門口、櫃檯到每個 spot 都走得到',
 // SPEC-v4 §2.3.2 的路線表：每一段都不穿過家具、1 倍速（每秒 72 格）不超過上限；counter→dig1／dig2 經過中島右側走道
 const ROUTE_LIMITS = [
   [['counter', 'dig1'], ['counter', 'dig2'], ['dig2', 'counter']], 3.2,
+  // v166 對戰區搬到店最下面（往下 68 格），走過去多走 0.9 秒：3.6 → 4.7
   // 3.5 → 3.6（R2／V08）：走道的轉角點往外移 3–5 格（人的半個身體不再蓋到中島箱子的邊），mid→ref 從 3.45 變 3.52 s（D §3「約 3 秒」）
-  [['counter', 'mid'], ['mid', 'ref'], ['pay', 'leaving'], ['atdoor', 'duelE'], ['leaving', 'duelP'], ['ref', 'visit'], ['visit', 'dig1'], ['duelE', 'door']], 3.6,
+  [['counter', 'mid'], ['mid', 'ref'], ['pay', 'leaving'], ['atdoor', 'duelE'], ['leaving', 'duelP'], ['ref', 'visit'], ['visit', 'dig1'], ['duelE', 'door']], 4.7,
   [['browse', 'sale'], ['sale', 'pay']], 4.5
 ];
 const WALK_PX_PER_S = 36 * (dip.walkK || 2);   // shop.js：預設速度 36 × walkK 2＝每秒 72 格
@@ -438,8 +439,8 @@ section('矮螢幕鏡頭規則（fitCamera 細格子版：先從牆頂裁到 min
   eq(F(full, at(548, 130, 375)), { y: 22, h: 300, dev: null }, '375×548 title：裁 22 列');
   const m = F(full, at(548, 200, 375));
   ok(m.y + m.h === 322 && m.h >= full.minH && m.dev && m.dev < at(548, 200, 375).dev, '375×548 今晚來客：裁到 minH 再降倍率', m);
-  eq(F(reward, at(664, 260)), { y: 44, h: 278, dev: null }, '390×664 reward');
-  eq(F(dip.cameras.strip, at(548, 0)), { y: 228, h: 90, dev: null }, 'strip 沒有裁切規則');
+  eq(F(reward, at(664, 260)), { y: 128, h: 278, dev: null }, '390×664 reward');
+  eq(F(dip.cameras.strip, at(548, 0)), { y: 296, h: 90, dev: null }, 'strip 沒有裁切規則');
   for (const vh of [480, 520, 548, 600, 640, 664, 700, 844]) for (const pm of [130, 150, 200, 260]) for (const w of [360, 375, 390]) {
     const r = F(full, at(vh, pm, w));
     ok(r.y + r.h === 322 && r.h >= full.minH, 'full ' + w + '×' + vh + '/' + pm + ' 唱盤區與腳都在', r);
@@ -471,7 +472,7 @@ section('比例：人明顯比家具高；耳機掛在桌面高度', () => {
 section('唱盤區幾何（一台，SPEC-v4 §2.3.1、§2.3.4）', () => {
   const D = dip.duel, dk = propById('deck'), OP = DS.O34.PROPS.duelDeck, PO = lib.PropsO;
   eq(Object.keys(D).sort(), ['deck', 'note', 'step'], 'duel 只剩 deck／step／note（deckE、deckP、clash、rug、arc 刪掉）');
-  eq(D.deck, [146, 293], 'duel.deck＝[146,293]');
+  eq(D.deck, [146, 361], 'duel.deck＝[146,361]');
   const c = OP.center(dk);
   ok(Math.abs(c[0] - D.deck[0]) <= 1 && Math.abs(c[1] - D.deck[1]) <= 1, 'duel.deck＝轉盤中心', [c, D.deck]);
   eq(D.step, 10, '贏的人上前 10 格');
@@ -637,7 +638,7 @@ section('FIXLIST 1：腳下範圍＝畫出來的那一塊（中島一塊含最�
   for (const k of ['ref', 'between', 'map']) ok(dk.pocket && DS.inPoly(dip.spots[k], DS.rectPoly(dk.pocket)), k + ' 在唱盤台的口袋裡', [dip.spots[k], dk.pocket]);
   ok(DS.inPoly(dip.spots.counter, DS.rectPoly(F('counter').pocket)), 'spots.counter 在櫃檯的口袋裡');
   // visit、near 原本在唱盤台畫出來的範圍裡（v4 把唱盤台移到 y316 之後）→ 移到旁邊；E5／E8 老闆走到 visit 看著你（duelP）
-  eq([dip.spots.visit, dip.spots.near], [[180, 292], [112, 292]], 'visit、near 移到唱盤台旁邊（FIXLIST 1）');
+  eq([dip.spots.visit, dip.spots.near], [[180, 360], [112, 360]], 'visit、near 移到唱盤台旁邊（FIXLIST 1）');
   // 中島最上排（R&B／OST）畫出來的上緣：箱身與唱片 y≈104–106；腳下範圍從那裡起算（原本的 foot 只從 y128 起＝店主看到的「走在箱子上」）
   ok(isl.box[1] <= 106 && isl.box[0] <= 97 && isl.box[0] + isl.box[2] >= 185 && isl.box[1] + isl.box[3] >= 262, '中島腳下範圍 x 97–185、y ≤106–262', isl.box);
   // 後走道：門口長櫃（INDIE ROCK／INDIE POP）與窗下藍調櫃前緣以後、中島上緣以前；mid、leaving 站在這裡（不被中島擋住腳）
@@ -997,7 +998,7 @@ section('LP2 停留點（§4.1）：10 格、不在家具與口袋裡、離對�
   const add = (stop) => { const L = JSON.parse(JSON.stringify(dip)); L.crowd.stops.push(stop); return CS.checkLayout(L, 'shops/dip.json', lib, cards, content).problems; };
   ok(add({ id: 'c-aisle', at: 'aisle' }).some(p => /crowd\.guest\.in（主線客人的路）身體框碰到停留點 c-aisle/.test(p)), '收 aisle → 抓得到（主線客人進門會穿過他）');
   const pj = add({ id: 'c-jazz', bin: 'jazz', pose: 'dig' });
-  ok(pj.some(p => /c-jazz（jazz \[119,272\]）離 ref/.test(p)) && pj.some(p => /c-jazz：站在這裡，頭上的熱點吃掉 bin:jazz/.test(p)), '收前排 JAZZ → 抓得到（離裁判太近、吃掉整箱）', pj.slice(0, 3));
+  ok(pj.some(p => /c-jazz：站在這裡，頭上的熱點吃掉 bin:jazz/.test(p)), '收前排 JAZZ → 抓得到（吃掉整箱）', pj.slice(0, 3));
   ok(add({ id: 'c-picks', bin: 'picks', pose: 'dig' }).some(p => /c-picks：站在這裡，頭上的熱點吃掉 rack:/.test(p)), '收門口牆 PICKS → 抓得到（吃牆上封面）');
   const bk = JSON.parse(JSON.stringify(dip)); bk.crowd.stops[0] = { id: 'c-rock', bin: 'rock', at: 'in' }; bk.crowd.stops.push({ id: 'c-rock', bin: 'soul' });
   const pb = CS.checkLayout(bk, 'shops/dip.json', lib, cards, content).problems;
@@ -1069,9 +1070,9 @@ asection('LP6 舞台（stage.js）：hold 任何人、back、addHot、camRect、
   st.crowdGuest().in.push('zz'); st.crowdVia().cross.push('zz'); eq(st.crowdGuest().in, ['in', 'frontleft', 'duelE'], '回的是複本（改了不影響 layout）');
   eq(st.crowdConf().hot, { rel: [-12, -46, 24, 28], minY: 150 }, 'crowdConf().hot');
   // camRect：這支螢幕的鏡頭框（美術座標）；可視高 <600 自動換 stripS
-  eq(st.camRect('strip'), { x: 0, y: 228, w: 292, h: 90, name: 'strip' }, 'camRect(strip)＠664 高');
+  eq(st.camRect('strip'), { x: 0, y: 296, w: 292, h: 90, name: 'strip' }, 'camRect(strip)＠664 高');
   eq(st.camRect('full'), { x: 0, y: 0, w: 292, h: 322, name: 'full' }, 'camRect(full)');
-  sw.innerHeight = 548; eq(st.camRect('strip'), { x: 0, y: 256, w: 292, h: 62, name: 'stripS' }, 'camRect(strip)＠548 高＝stripS');
+  sw.innerHeight = 548; eq(st.camRect('strip'), { x: 0, y: 324, w: 292, h: 62, name: 'stripS' }, 'camRect(strip)＠548 高＝stripS');
   sw.innerHeight = 664;
   // route：含起點、逐段 navRoute（跟 walk 同一條）、可以給一串 keys、起點可以是人
   const S = dip.spots, CC = (from, keys) => CS.crowdChain(DS, dip, from, keys, obs).pts.map(q => q.slice(0, 2));

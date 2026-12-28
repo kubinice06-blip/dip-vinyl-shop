@@ -6117,7 +6117,7 @@
     // 第 C 波（SPEC-C §4.1、§4.2）：pending 有 kind＝戰利品列（loot）／寶箱（chest），交給 loot.js 演；沒有 kind＝升版前存的舊形狀，照舊路
     var LT = p.type === 'reward' && p.kind && W.DipLabLoot && UI.lootOk ? W.DipLabLoot : null;
     var dropping = !LT && p.type === 'reward' && cards.length && !p.cardDone;      // 掉落旁白：他早一點轉身走，地上那張盤才看得到
-    later(function () { var w17 = stayWalk(r); if (w17) { w17.then(function () { if (UI.screen === 'reward') stg('faceTo', 'f', 'ref'); }); return; } stg('door', 'open'); guestOut().then(function () { hideActor('f'); stg('door', 'close'); }); }, i15 ? 60 : LT ? 300 : dropping ? 900 : 1700);   // 戰利品列：0 秒他就轉身走（字幕同時出）
+    later(function () { var w17 = stayWalk(r); if (w17) { w17.then(function () { if (UI.screen === 'reward') { stg('faceTo', 'f', 'ref'); if (UI.sat17 < 3) stg('pose', 'f', 'sit'); } }); return; } stg('door', 'open'); guestOut().then(function () { hideActor('f'); stg('door', 'close'); }); }, i15 ? 60 : LT ? 300 : dropping ? 900 : 1700);   // 戰利品列：0 秒他就轉身走（字幕同時出）
     var busy = false;
     // 面板（配件滿按「算了」回來時重畫這一張：sheet() 開新面板會把它拿掉；RT-1）
     function showSheet() {
@@ -7351,7 +7351,7 @@
   // ---------------- v17 每一場中間（店主 2026-12-26 挑的十八樣；規格 dev/v17/SPEC.md；面板 events17.js、店裡的東西 shop-props17.js）
   //   泡泡跟「！」同一份 UI.bangL：補給（圖）→ 店裡的小事（！）→ 剛留下來那位想做什麼（圖）→ 店貓叼東西來 → 櫃子有新提示 → 木箱第一次換得了；一次最多四顆（留下來的人、店貓叼來的照冒：過了就沒有）
   //   點過就不再冒的記在 run.ui17（只有畫面看）；沒冒泡泡的一樣點得到（人、櫃子、木箱、店貓本身就是熱點）
-  var AT17 = { tea: [221, 156], pocket: [221, 156], rescue: [221, 156], sleeve: [249, 352], copy: [273, 134], polish: [249, 352], review: [25, 175], give: [24, 66], poster: [24, 66], reissue: [142, 232], borrow: [112, 52], decor: [196, 332] };   // v162：換內袋、拋一次搬到工作檯；decor＝沙發區上面
+  var AT17 = { tea: [221, 156], pocket: [221, 156], rescue: [221, 156], sleeve: [249, 276], copy: [273, 134], polish: [249, 276], review: [25, 175], give: [24, 66], poster: [24, 66], reissue: [142, 232], borrow: [112, 52], decor: [133, 268] };   // v162：換內袋、拋一次搬到工作檯；decor＝沙發區上面
   function saw17(k, on) { var r = save.run, u = r && r.ui17 && typeof r.ui17 === 'object' ? r.ui17 : null; if (!r) return true; if (on) { u = r.ui17 = u || {}; u[k] = 1; } return !!(u && u[k]); }
   function lockKey(L) { return 'lock' + L.id + '#' + L.n; }
   function bang17(r, L) {
@@ -7363,9 +7363,9 @@
     var room = function () { return n() + B.filter(function (b) { return !b.off; }).length < 4; };
     var M = v17r(r, 'cat') ? E.catOf(r) : null; if (M && (M.gift || (room() && !saw17('cat'))) && !L.some(function (b) { return b.k === 'call'; })) B.push({ id: 'x17:cat', action: 'x17:cat', label: V17U('cat.t'), k: 'cat', at: [276, 168], pic: 'cat' });   // 叼了唱片來：這一輪不拿就沒了，滿四顆照冒；電話就在牠旁邊，響著的時候讓給電話
     var K = v17r(r, 'lock') ? E.lockOf(r) : null; if (K && !K.open && room() && (K.n >= 3 || !saw17(lockKey(K)))) B.push({ id: 'x17:lock', action: 'x17:lock', label: V17U('lock.t'), k: 'lock', at: [19, 273], pic: 'lock' });
-    var T = v17r(r, 'tri') ? E.triOf(r, C) : null; if (T && !T.got && T.can && room() && !saw17('tri')) B.push({ id: 'x17:tri', action: 'x17:tri', label: V17U('tri.t'), k: 'tri', at: [272, 294], pic: 'tri' });
-    if (x21Now(r)) [['rack', [274, 214], 'rack#' + r.round], ['caps', [48, 276], 'caps'], ['bench', [249, 346], 'bench']].forEach(function (q) {   // v21：轉架一輪一次、扭蛋機和工作檯第一次看到才冒
-      if (saw17(q[2]) || !room() || B.some(function (b) { return b.n21; }) || (q[0] === 'bench' && A.some(function (b) { return b.at[1] === 352; }))) return;
+    var T = v17r(r, 'tri') ? E.triOf(r, C) : null; if (T && !T.got && T.can && room() && !saw17('tri')) B.push({ id: 'x17:tri', action: 'x17:tri', label: V17U('tri.t'), k: 'tri', at: [274, 372], pic: 'tri' });
+    if (x21Now(r)) [['rack', [274, 214], 'rack#' + r.round], ['caps', [48, 276], 'caps'], ['bench', [249, 270], 'bench']].forEach(function (q) {   // v21：轉架一輪一次、扭蛋機和工作檯第一次看到才冒
+      if (saw17(q[2]) || !room() || B.some(function (b) { return b.n21; }) || (q[0] === 'bench' && A.some(function (b) { return b.at[1] === 276 && b.at[0] === 249; }))) return;
       B.push({ id: 'x21:' + q[0], action: 'x21:' + q[0], label: C.v21.ui[q[0]].t, k: q[0], at: q[1], n21: 1 });
     });
     return A.concat(L, B);
@@ -7376,10 +7376,52 @@
     UI.x17S = on ? { lock: K ? { id: K.id, open: K.open, n: K.n, label: V17U('lock.t') } : null, tri: T ? { done: !!T.got, label: V17U('tri.t') } : null, sofa: !!(D7 && D7.sofa), lamp: !!(D7 && D7.lamp), neon: !!(D7 && D7.neon) } : null;
     if (UI.x17S && x21Now(r)) { var U21 = C.v21.ui, S21 = E.singlesOf(r, C); UI.x17S.bench = { label: U21.bench.t }; UI.x17S.caps = { label: U21.caps.t }; UI.x17S.rack = { label: U21.rack.t, L: S21 ? S21.L : null }; }
   }
-  // 留下來的人：站在唱盤台兩邊（stay1…stay4），一直站到你打贏傳說藏家；標題、你家＝收起來
+  // 留下來的人（店主 2026-12-28「平常在店裡閒晃 開打時聚集過來觀賽」）：沒在打＝在店裡走來走去（layout.roam 的每一格：翻箱、坐沙發、看喇叭…），開打前畫面到領獎＝圍在對戰區（watch1…4）；
+  //   ?fast=1、自動遊玩、減少動態＝不走動，照舊坐沙發（stay1…4）、開打直接站到 watch1…4。標題、你家＝收起來
+  var ROAM_IDS = ['p', 'f', 'o', 'e1', 'q1', 'q2', 'w1', 'w2', 'w3', 's0', 's1', 's2', 's3'];
+  function roamOff() { return FAST || !!UI.auto || !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+  function roamHead(k) { try { var c = UI.stage.camRect('strip'), q = stg('spot', k); return !!(c && q && q[1] - 44 < c.y); } catch (_) { return false; } }   // 矮手機的橫條太矮：頭會被切掉的那兩格不站人
+  function roamAt(id, k, pose) { stg('faceTo', id, 'ref'); stg('pose', id, pose || null); }
+  function roamPick(j) {
+    var L = (UI.stage && UI.stage.layout && UI.stage.layout.roam) || [], R = UI.roam, me = 's' + j;
+    var ok = L.filter(function (q) {
+      var s = stg('spot', q[0]); if (!s || (R[j] && R[j].at === q[0])) return false;
+      for (var i = 0; i < 4; i++) if (i !== j && R[i] && R[i].xy && Math.abs(R[i].xy[0] - s[0]) < 26 && Math.abs(R[i].xy[1] - s[1]) < 30) return false;
+      return !ROAM_IDS.some(function (id) { var a = id !== me && stg('has', id) && stg('pos', id); return a && !a.hidden && !a.outside && Math.abs(a.x - s[0]) < 26 && Math.abs(a.y - s[1]) < 30; });
+    });
+    return ok.length ? ok[rnd(ok.length)] : null;
+  }
+  function roamGo(j, q, how) {   // how 'put'＝直接站好，不然走過去
+    var id = 's' + j, R = UI.roam, x = R[j] = { at: q[0], pose: q[1] || '', xy: stg('spot', q[0]), walk: true, next: now() + (q[1] === 'sit' ? 14000 : 7000) + rnd(9000) };
+    var done = function () { if (UI.roam === R && R[j] === x && !UI.roamUp) { x.walk = false; roamAt(id, x.at, x.pose); } };
+    if (how === 'put') { stg('put', id, q[0]); done(); } else { stg('pose', id, null); stgP('walk', id, [q[0]], 40).then(done); }
+  }
+  function roamTick() {
+    if (UI.screen !== 'night' || !UI.roam || roamOff() || D.hidden || qs('.lb-sheet')) return;
+    for (var j = 0; j < 4; j++) {
+      var x = UI.roam[j]; if (!x || x.walk || now() < x.next) continue;
+      if ((UI.bangL || []).some(function (b) { return b.follow === 's' + j && !b.off; })) { x.next = now() + 3000; continue; }   // 頭上有泡泡等你點：站著等
+      if ([0, 1, 2, 3].some(function (i) { return UI.roam[i] && UI.roam[i].walk; })) return;                                  // 一次只走一位
+      var q = roamPick(j); if (q) roamGo(j, q); else x.next = now() + 4000; return;
+    }
+  }
+  setInterval(function () { try { roamTick(); } catch (e) { console.error(e); } }, 900);
   function stay17() {
-    var r = save && save.run, L = r && !/^(?:title|home|taipei|end)$/.test(UI.screen) && v17r(r, 'stay') ? E.stayOf(r, C) : [];
-    for (var j = 0; j < 4; j++) { var e = L[j], en = e && C.enemies[e.id]; if (en && UI.stage) { var up = UI.screen === 'duel', sit = !up && (j < 3 || E.decor17(r, 'sofa') > 0); place('s' + j, (up ? 'watch' : 'stay') + (j + 1), enemySpr(en)); stg('faceTo', 's' + j, 'ref'); stg('pose', 's' + j, sit ? 'sit' : null); } else if (!UI.out17) hideActor('s' + j); }
+    var r = save && save.run, L = r && !/^(?:title|home|taipei|end)$/.test(UI.screen) && v17r(r, 'stay') ? E.stayOf(r, C) : [], up = /^(?:duel|pre|reward)$/.test(UI.screen), still = roamOff();
+    var tag = r ? runTag(r) : ''; if (!UI.roam || UI.roamTag !== tag || still) { UI.roam = {}; UI.roamTag = tag; } if (UI.screen !== 'scene') UI.roamUp = up;
+    for (var j = 0; j < 4; j++) {
+      var e = L[j], en = e && C.enemies[e.id], id = 's' + j; if (!en || !UI.stage) { if (!UI.out17) { hideActor(id); delete UI.roam[j]; } continue; }
+      var a = stg('has', id) && stg('pos', id), here = a && !a.hidden && !a.outside, wk = 'watch' + (j + 1);
+      if (still) { up = UI.screen === 'duel'; place(id, (up ? 'watch' : 'stay') + (j + 1), enemySpr(en)); roamAt(id, null, !up && (j < 3 || E.decor17(r, 'sofa') > 0) ? 'sit' : null); continue; }
+      if (UI.screen === 'scene' && here) continue;
+      if (up) {
+        delete UI.roam[j]; if (UI.screen === 'duel' && roamHead(wk)) { hideActor(id); continue; }
+        if (!here) { place(id, wk, enemySpr(en)); roamAt(id); continue; }
+        stg('pose', id, null); (function (id, wk) { stgP('walk', id, [wk], 120).then(function () { if (UI.roamUp) roamAt(id); }); })(id, wk); continue;
+      }
+      if (!here) { var n0 = j === L.length - 1 && UI.screen === 'night' && UI.sat17 === j ? ['stay' + (j + 1), j < 3 ? 'sit' : ''] : roamPick(j) || ['stay' + (j + 1), 'sit']; place(id, n0[0], enemySpr(en)); roamGo(j, n0, 'put'); if (UI.sat17 === j) UI.sat17 = null; }
+      else if (!UI.roam[j]) { var n1 = roamPick(j); if (n1) roamGo(j, n1); }
+    }
   }
   // 剛打贏的那位：不出門，走去唱盤台旁邊站著（留下來的人滿了、傳說藏家＝照舊出門；打贏傳說藏家＝站著的那幾位跟著一起走）。回 Promise｜null（＝照舊走 guestOut）
   function stayWalk(r) {
@@ -7389,7 +7431,7 @@
       setTimeout(function () { UI.out17 = false; stay17(); }, 6000 / speed()); return null;
     }
     if (!E.STAY_K || !E.STAY_K[id] || L.length > 3) return null;
-    return stgP('walk', 'f', ['stay' + (L.length + 1)], 54);
+    UI.sat17 = L.length; return stgP('walk', 'f', ['stay' + (L.length + 1)], 54);
   }
   // 點到的是不是 v17 的東西 → true＝開了
   // 櫃子的提示：看過這張的年份＝這一碼記下來（從提示點進箱子、或打開它的唱片資訊）
@@ -11553,6 +11595,7 @@
         ownerFree: crowdOwnerFree, shelfCard: crowdShelfCard,
         // 聊天（§5）：挑句與存檔在這裡（crowdChat）；泡泡、停多久、一次幾段在 crowd.js。fastK＝只有 ?fast=1 的 ÷4（動畫加速不吃，§5.3）
         chat: crowdChat, chatEnd: crowdChatEnd, fastK: function () { return FAST ? 4 : 1; }, hint: crowdHint, quiet: crowdQuiet,
+        fewer: function () { return UI.roam && !roamOff() ? Math.max(0, Math.min(2, Object.keys(UI.roam).length - 1)) : 0; },
         auto: function () { return !!UI.auto; },                    // v8.4 V3：自動遊玩＝點人聊天的最後一泡照舊計時（跟 ?fast=1 一樣）
         encHeld: sparHeld, encGone: sparGone,                        // v6 第 3 條：邀請面板開著＝他站著等；他逛完出門＝邀請收尾
         play: askPlay, askIn: askInMark,   // v8 委託：▶ 用唱片資訊同一個播放器；他為這一件進門了（重畫不再推門；v8.6 Y9 重新整理後這一位可以再進來一次：askCame）
