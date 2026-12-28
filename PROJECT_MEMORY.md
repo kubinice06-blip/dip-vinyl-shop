@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop｜Newtone 新卡補 Spotify 連結 11 張（w84）
+
+- Newtone 新卡 109 張沒連結，用 Apple 正式盤名比歌手頁配到 11 張（每軌秒數與 Apple 相同），寫入 KV、讀回 11/11。卡池 23,087 張，缺口 4,147。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-plan-w84.json`）。
+- 驗證：`kv-readback` 11/11；沒有改前端檔案。
+
 ### 2026-12-28｜dip-vinyl-shop｜Spotify 連結再補 80 張、修正 11 張接到單曲的
 
 - **連結**：w82 72 張、w83 8 張寫入 KV，讀回 72/72、8/8。缺口 4,124 → **4,049**（11 張修正裡有 5 張拿掉連結）。
