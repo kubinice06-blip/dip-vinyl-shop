@@ -777,6 +777,24 @@
     P.r(x + 1, y + h - 5, w - 2, 5, C.tealD); P.r(x + 1, y + h - 5, w - 2, 1, shade(C.teal, 0.1));
     P.r(x + 8, y + 27, 12, 6, '#1d1712'); P.ptext('OPEN', x + 8, y + 28, '#f2c540');
   }
+  // 本店的門（style:'old'，店主 2026-12-28「室內靠門口的地方可以配合改變」）：跟起始畫面那扇一樣的木頭對開門，玻璃看出去是雨夜；掛著的「營業中」從裡面看是背面
+  var ODOOR = { c: '#7a4c26', l: '#a06a38', d: '#54321a', dd: '#2e1a0e' };
+  function oldNight(P, x, y, w, h, s) {
+    var q = ['#26314f', '#2c395b', '#334268', '#3a4a72']; for (var j = 0; j < h; j++) P.r(x, y + j, w, 1, q[Math.min(3, Math.floor(j / h * 4))]);
+    for (var k = 0; k < w * h / 26; k++) { var a = x + Math.floor(hash(k, s, 2) * w), b = y + Math.floor(hash(k, s, 5) * (h - 2)); P.a(0.5, function () { P.r(a, b, 1, 2, '#a9bcd8'); }); }
+  }
+  function oldDoorPanel(P, x, y, w, h) {
+    var W = ODOOR, lw = Math.floor(w / 2);
+    for (var s = 0; s < 2; s++) {
+      var a = x + s * lw;
+      P.r(a, y, lw, h, W.c); P.r(a, y, 1, h, W.l); P.r(a, y, lw, 1, W.l); P.r(a + lw - 1, y, 1, h, W.d);
+      P.r(a + 2, y + 3, lw - 4, 35, W.dd); oldNight(P, a + 3, y + 4, lw - 6, 33, s + 3); P.r(a + 3, y + 4, lw - 6, 1, '#1b2338');
+      P.a(0.45, function () { P.r(a + 3, y + 26, lw - 6, 11, '#c98a3e'); }); P.a(0.2, function () { for (var k = 0; k < 7; k++) P.r(a + 4 + k, y + 16 - k, 1, 2, '#ffffff'); });
+      P.r(a + 2, y + 41, lw - 4, 13, W.dd); P.r(a + 3, y + 42, lw - 6, 11, W.d); P.r(a + 4, y + 43, lw - 7, 10, W.c); P.r(a + 4, y + 43, lw - 7, 1, W.l);
+    }
+    P.r(x + lw - 1, y, 2, h, W.dd); P.r(x + lw - 4, y + 26, 2, 8, '#e8c35a'); P.r(x + lw + 2, y + 26, 2, 8, '#e8c35a'); P.r(x + lw - 3, y + 26, 1, 8, '#a87b2c'); P.r(x + lw + 3, y + 26, 1, 8, '#a87b2c');
+    P.r(x + lw + 6, y + 8, 1, 2, W.dd); P.r(x + lw + 2, y + 10, 10, 14, W.dd); P.r(x + lw + 3, y + 11, 8, 12, '#efdcae'); P.r(x + lw + 3, y + 22, 8, 1, '#cdb67f');
+  }
   // 你家的門（style:'home'，v5 第六項第三期）：胡桃木四片凸板門、黃銅門把與貓眼、掛一塊 HOME 小木牌；沒有 OPEN 牌、門外不畫排隊的影子
   var HDOOR = { c: '#8a5632', l: '#a86d43', d: '#6a3f22', dd: '#4c2b16' };
   function homeDoorPanel(P, x, y, w, h) {
@@ -801,22 +819,26 @@
     layer: 'wall', dyn: true,
     box: function (o) { return [o.x, o.y, o.w, o.h]; },
     draw: function (P, o, S) {
-      var x = o.x, y = o.y, w = o.w, h = o.h, st = (S.state && S.state.door) || o.state || 'closed', home = o.style === 'home';
-      var trim = home ? '#efe6d2' : '#f4f0e6';
-      P.r(x - 3, y - 3, w + 6, h + 3, trim); P.r(x - 3, y - 3, w + 6, 1, '#ffffff'); P.r(x + w + 2, y - 3, 1, h + 3, home ? '#cbbfa6' : '#cdc6b6');
-      P.r(x - 1, y - 1, w + 2, h + 1, home ? '#9d8a6a' : '#bdb5a2');
+      var x = o.x, y = o.y, w = o.w, h = o.h, st = (S.state && S.state.door) || o.state || 'closed', home = o.style === 'home', old = o.style === 'old';
+      var trim = old ? ODOOR.c : home ? '#efe6d2' : '#f4f0e6';
+      P.r(x - 3, y - 3, w + 6, h + 3, trim); P.r(x - 3, y - 3, w + 6, 1, old ? ODOOR.l : '#ffffff'); P.r(x + w + 2, y - 3, 1, h + 3, old ? ODOOR.d : home ? '#cbbfa6' : '#cdc6b6');
+      P.r(x - 1, y - 1, w + 2, h + 1, old ? ODOOR.dd : home ? '#9d8a6a' : '#bdb5a2');
       if (home && st !== 'open' && st !== 'ajar') { homeDoorPanel(P, x, y, w, h); return; }
       if (st === 'open' || st === 'ajar') {
         doorStreet(P, x, y, w, h);
         if (S.drawOutside) S.drawOutside(P, [x, y, w, h]);
-        if (st === 'open') { P.r(x - 1, y, 3, h + 6, C.tealD); P.r(x - 1, y, 1, h + 6, C.tealL); }
+        if (old) {   // 兩片往裡開：全開＝左右各剩一條門邊，半開＝左邊那片斜著
+          var ow = st === 'open' ? 3 : 9; P.r(x - 1, y, ow, h + 5, ODOOR.c); P.r(x - 1, y, 1, h + 5, ODOOR.l); P.r(x + ow - 2, y, 1, h + 5, ODOOR.dd);
+          if (st === 'open') { P.r(x + w - 2, y, 3, h + 5, ODOOR.d); P.r(x + w - 2, y, 1, h + 5, ODOOR.dd); } else { P.r(x + 1, y + 5, 4, 32, ODOOR.dd); P.r(x + 2, y + 6, 2, 30, '#33415f'); P.r(x + w - 14, y, 14, h, ODOOR.c); P.r(x + w - 12, y + 3, 10, 35, ODOOR.dd); oldNight(P, x + w - 11, y + 4, 8, 33, 4); P.r(x + w - 12, y + 41, 10, 13, ODOOR.d); }
+        }
+        else if (st === 'open') { P.r(x - 1, y, 3, h + 6, C.tealD); P.r(x - 1, y, 1, h + 6, C.tealL); }
         else {   // 半開：門板往內轉，只看得到一條窄的門板（斜的，下緣靠前）
           var pw = 9; P.r(x, y, pw, h + 4, C.tealD); P.r(x, y, 1, h + 4, C.tealL); P.r(x + pw - 1, y, 1, h + 4, C.tealDD);
           P.r(x + 2, y + 9, pw - 4, 12, '#a99b7c'); P.r(x + pw - 3, y + 31, 2, 3, C.chrome);
         }
         return;
       }
-      doorPanel(P, x, y, w, h);
+      if (old) oldDoorPanel(P, x, y, w, h); else doorPanel(P, x, y, w, h);
       // 門外有人在等：門縫下面兩塊影子
       if (S.outsideCount && S.outsideCount() > 0) P.a(0.55, function () { P.r(x + 6, y + h - 1, 6, 1, '#1d1712'); P.r(x + 15, y + h - 1, 6, 1, '#1d1712'); });
     }
@@ -959,11 +981,11 @@
       poster(x + 80, y + 12, 15, 22, '#1d1d22', function (px, py) { P.ell(px + 7.5, py + 7, 4.5, 4.5, '#d63d33'); P.ell(px + 7.5, py + 7, 1.5, 1.5, '#1d1d22'); P.r(px + 2, py + 14, 11, 1, '#f3eee2'); P.r(px + 2, py + 16, 9, 1, '#bdb8ad'); P.r(px + 2, py + 18, 11, 1, '#f0c43c'); });
       poster(x + 31, y + 19, 10, 13, '#ebe6da', function (px, py) { P.r(px + 1, py + 1, 8, 6, '#3f6fa6'); P.r(px + 1, py + 8, 8, 1, '#3a3a3a'); P.r(px + 1, py + 10, 5, 1, '#3a3a3a'); });
       P.a(0.10, function () { for (var g = 0; g < 18; g++) { P.p(x + 8 + g, y + 30 - g, '#ffffff'); P.p(x + 66 + g, y + 40 - g, '#ffffff'); } });
-      var F = '#24252b', FL = '#3c3e46';
+      var old = o.style === 'old', F = old ? ODOOR.c : '#24252b', FL = old ? ODOOR.l : '#3c3e46';   // old＝老店面的木窗框（跟門同一套）
       P.r(x - 2, y - 2, w + 4, 2, F); P.r(x - 2, y, 2, h, F); P.r(x + w, y, 2, h, F);
       [25, 51, 76].forEach(function (m) { P.r(x + m, y, 2, h, F); P.r(x + m, y, 1, h, FL); });
       P.r(x, y + 10, w, 2, F); P.r(x, y + 10, w, 1, FL);
-      P.r(x - 4, y + h, w + 8, 3, '#efe9dc'); P.r(x - 4, y + h, w + 8, 1, '#ffffff'); shadowRect(P, x - 3, y + h + 3, w + 6, 1, 0.25);
+      P.r(x - 4, y + h, w + 8, 3, old ? ODOOR.c : '#efe9dc'); P.r(x - 4, y + h, w + 8, 1, old ? ODOOR.l : '#ffffff'); shadowRect(P, x - 3, y + h + 3, w + 6, 1, 0.25);
     }
   });
 

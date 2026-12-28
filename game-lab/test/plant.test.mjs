@@ -216,7 +216,7 @@ section('聽了幾手（AUX-impl 6.3）：三個屬性的票數加起來＝手�
 // ---------------------------------------------------------------- 店裡那一盆：畫法與熱點（跑真的 shop.js／shop-props.js）
 const lib = CS.loadLib();
 const dip = CS.readJSON('shops/dip.json');
-ok((p => p && p.x === 80 && p.y === 354)(dip.props.find(o => o.id === 'plant')), 'v162：小盆搬到沙發旁邊');
+ok((p => p && p.x === 241 && p.y === 354)(dip.props.find(o => o.id === 'plant')), 'v166：小盆在右邊喇叭旁');
 dip.props = dip.props.filter(o => !/^x21/.test(o.type)); Object.assign(dip.props.find(o => o.id === 'plant'), { x: 276, y: 258 });   // 下面驗的是畫法、框、讓位的規則，照舊位置（右牆邊）驗
 const DS = lib.DipShop, PROPS = DS.O34.PROPS, PO = lib.PropsO;
 const small = dip.props.find(o => o.id === 'plant'), big = dip.props.find(o => o.id === 'plant-big');
@@ -247,7 +247,7 @@ section('畫（P12）：沒有狀態＝原本的畫法；算佔地不吃狀態',
   // 佔地：propFoot／footprints 用的是空 state，傳了真的狀態也一樣
   const L = JSON.parse(JSON.stringify(dip));
   const f0 = DS.footprints(L, PROPS).filter(f => f.id === 'plant')[0];
-  ok(f0 && f0.rects.length === 1, '小盆有腳下範圍', f0);
+  ok(!f0, '小盆不擋路（v166 block:false）', f0);
   eq(PROPS.plant.foot(small), [272, 254, 8, 4], '腳下那一塊固定寬 8、深 4');
   eq([PROPS.plant.skey(small, { state: {} }), PROPS.plant.hkey(small, { state: {} })], ['', ''], '沒有狀態：畫法與熱點的鍵都是定值');
 });

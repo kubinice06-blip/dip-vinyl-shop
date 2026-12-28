@@ -4317,12 +4317,11 @@
     draw(); b.addEventListener('click', function (e) { stopEv(e); if (UI.going) return; var on = !t22SndOn(), f = FX(); save.settings.sound = on; persist(); if (f && f.unlockFromGesture) try { if (f.init) f.init(); f.unlockFromGesture(on); } catch (err) { console.error(err); } draw(); if (on) sfx('tick'); });
     UI.top.insertBefore(b, hb);
   }
-  // 門口那張畫：窗裡掛你唱片櫃的（最近收的四張）、窗邊站著輪到的那位、門口的黑板寫最遠第幾位
+  // 門口那張畫：輪到的那位也站在門口、小黑板寫最遠第幾位（玻璃是霧面的，看不到店裡）
   function t22Mount(X, box, r, hasRun) {
-    var host = el('div', 't22-bg'), sh = save.shelf || {}, ids = Object.keys(sh).filter(function (id) { return card(id) && coverSrc(card(id)); }).slice(-4), en = hasRun ? C.enemies[r.order[r.idx]] : null, me = firstEver() && !(save.seen && save.seen.glass);
-    if (ids.length < 4) ids = ids.concat((C.gifts.pearl || C.gifts[Object.keys(C.gifts)[0]] || []).filter(function (id) { return ids.indexOf(id) < 0; })).slice(0, 4);
+    var host = el('div', 't22-bg'), en = hasRun ? C.enemies[r.order[r.idx]] : null, me = firstEver() && !(save.seen && save.seen.glass);
     app().appendChild(host); UI.decor.push(host);
-    var t = UI.t22 = X.mount(host, { me: mySpec(), sil: me, foe: en ? enemySpr(en) : null, best: save.best && save.best.far | 0, covers: ids.map(function (id) { return coverSrc(card(id)); }), still: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), ui: function () { return naturalH(box) + 8; },
+    var t = UI.t22 = X.mount(host, { me: mySpec(), sil: me, foe: en ? enemySpr(en) : null, best: save.best && save.best.far | 0, still: !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches), ui: function () { return naturalH(box) + 8; },
       onDoor: function (e) { if (UI.going || UI.modal || UI.page || UI.intro || !topTapOk(e)) return; var b = qs('[data-a=cont]', box) || qs('[data-a=push]', box); if (b) b.click(); }, onCat: function () { sfx('tick'); } });
     UI.offs.push(function () { t.destroy(); if (UI.t22 === t) UI.t22 = null; });
   }
