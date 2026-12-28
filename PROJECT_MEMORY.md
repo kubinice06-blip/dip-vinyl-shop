@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop｜新增專輯固定流程加上「接 Spotify 連結」
+
+- 店主：「要 加進新增專輯的固定流程」。manifest 多一個 `spotify` 欄，批名日期 2026-12-28 起的批次沒查過就過不了 prepare gate；之前的批次不受影響。
+- 新增 `scripts/spotify-link.mjs`：找（KV → MusicBrainz → 條碼 → 文字）、列出待審、裁定、寫 KV。古典一律人工審；額度用完標 `deferred`，可先上架再補。
+- `onboard-wave.sh` 會寫回結論、在 seed 之前寫 KV，另加 `PREP_ONLY=1`；published gate 會回讀 KV 連結。
+- 主要檔案：`scripts/spotify-link.mjs`、`scripts/verify-album-onboarding.mjs`、`scripts/onboard-wave.sh`、`scripts/publish-manifest.mjs`、`ALBUM_ONBOARDING.md` §5.8、`dip-card-create`、`REMOTE_RUNBOOK.md`、`CLAUDE.md`。
+- 驗證：假伺服器測過找、審、退、覆蓋衝突、額度用完、重跑；真資料副本自動接上 7 張全對；published gate 拿已上架的 3 張測，連結對的過、錯的擋下、舊批次照過。`onboard-wave.sh` 只過語法檢查，還沒實跑一整波。
+
 ### 2026-12-27｜dip-vinyl-shop＋KV｜一般卡簡介：聽感沒把握的拿掉，1,877 張改完上線
 
 店主看過 100 張試做後說「改吧」。先上線之前的 121 張，再把剩下 2,208 張照同一套做法改完：

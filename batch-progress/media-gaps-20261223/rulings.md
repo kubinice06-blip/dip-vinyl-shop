@@ -1640,3 +1640,7 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
     只有第一集（Podger《La Stravaganza》、Gigli《Andrea Chénier》）、同名不同盤（山本剛《Misty》不是 Live at the Misty）、混音或單曲。
   - 收而曲目不完全相同的：Steve Lacy《Dreams》（盒裝收齊整張）、Collard 佛瑞（整套含這張）、Barbirolli《傑隆修斯之夢》（主曲同錄音，少了附收的《音樂創造者》）、Thủy Triều Đỏ《Nắng mới》（十首歌齊，少兩首器樂版）。
 - **發現**：`ALBUM_ONBOARDING.md` 沒有「接 Spotify 連結」這一步，新卡上架後多半是灰的。要不要加，等店主決定。
+
+- 2026-12-28 店主：「要 加進新增專輯的固定流程」→ `scripts/spotify-link.mjs`、驗證器與 `ALBUM_ONBOARDING.md` §5.8。
+  真資料試跑（副本，沒讓它看 KV 答案）：自動接上 7 張，全部跟 KV 相同。古典漏一張、配錯候選一張，原因都是 Spotify 用唱片公司正式盤名、
+  歌手掛作曲家；改用 `preview.appleCollectionName` 查之後，配錯那張找到對的，漏掉那張在 Deezer 查到條碼，Spotify 額度用完還沒實搜。
