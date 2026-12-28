@@ -19,3 +19,6 @@
 - 補查名單再加（資料薄）：#2259 DSPS、#2273 Duo Kribo 原聲帶、#2275 Dusko Goykovich、#2286 E.S.G.、#2292 Earl Sixteen
 - 補查名單再加（資料薄）：#2469 Fast Eddie、#2494 Fermáta、#2496 Fernanda y Bernarda de Utrera
 - 補查名單再加（資料薄）：#2307 Ebi《Tapesh》、#2310 ECD、#2314 Eddie Fowlkes、#2325 Gismonti《Água e Vinho》、#2341 Arvanitaki；版本查不到：#2347 Schumann 舒伯特、#2349 Schwarzkopf《Wolf: Lieder》；標籤：#2321 Edna Gallmon Cooke 卡標 soul，其實是福音
+- 待核：#2429 Eva Olmerová 可能就是《Jazz Feeling》；#2438 MacColl & Lloyd 這張只有 MacColl 一人唱，卡片藝人名可能要改；補查名單再加 #2416 Esplendor Geométrico
+- 待核年份：#2698 de Peyer／Amadeus《Mozart: Clarinet Quintet》卡 1968，查到是 1975 錄、1976 發行
+- 待核：#2542 Franco Vol.2 卡 1989 是 CD 再發年（原始 1976）；#2547《Guys and Dolls》卡標 jazz，其實是百老匯音樂劇；補查名單再加 #2535 傅聰《Nocturnes》、#2545 Corelli《Turandot》
