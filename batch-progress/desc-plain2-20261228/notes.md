@@ -120,3 +120,7 @@
 - 補查名單再加 #5675 Tullycraft、#5698 Tõnis Mägi、#5682 Twinkie Clark、#5689 Tyree、#5690 Tyrone Davis
 - p113 待核：#5620 Koopman 清唱劇全集卡 1998（1995–2005 錄成）、#5630 Tony Williams《Life Time》卡 1964 是錄音年（1965 發行）；標籤：#5622、#5623、#5643 有 hiphop（R&B）、#5648 TOWA TEI 卡標 jazz（電子流行）
 - 補查名單再加 #5618 Tommy Smith、#5640 Tosca、#5617《June Apple》
+- p115 待核：#5739 Ut《Conviction》卡 1985（1986）、#5740 Vainica Doble 1971／1972 兩說、#5711 Umm Kulthum《Amal Hayaty》1965／1966 兩說
+- 補查名單再加 #5727 Uno Naissoo、#5719 Underdog
+- p116 待核：#5777《Pomegranates》卡 2009（2010）、#5794《Éthiopiques 10》卡 2001（2002）
+- 補查名單再加 #5791 Tresor II、#5796 中国火Ⅰ
