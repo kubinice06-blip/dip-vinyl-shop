@@ -55,6 +55,7 @@ async function toDuel(page) {
   for (let k = 0; k < 200; k++) {
     const s = await page.evaluate(() => [window.__lab.screen(), !!document.querySelector('.lb-dqopt'), !!document.querySelector('.lb-dq .nx.on')]);
     if (s[0] === 'duel') break;
+    if (s[0] === 'night' && k && k % 25 === 0) { console.log('（開打鈕再點一次）'); await tapReady(page, '[data-a=go]', 2000); }   // 高螢幕的舊面板還在滑就按下去＝點到上面那排頭像，再點一次
     if (s[1]) await tapReady(page, '.lb-dqopt', 3000); else if (s[2]) await jsClick(page, '.lb-dq');
     await sleep(150);
   }
