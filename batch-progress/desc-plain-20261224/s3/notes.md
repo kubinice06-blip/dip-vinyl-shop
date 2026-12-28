@@ -11,3 +11,16 @@
 ## c02（經典度 5，38 張）
 - more 23、cut 9、fix 2、word 1、keep 3。逐張讀完，沒有改。
 - `fix`：#52《Sketches of Spain》「吹得越輕越有力」是 Davis 講那段旋律；#53 OMD 是「更有感情」不是「更溫暖」。
+
+## s01
+- cut 25、more 20、keep 4、fix 1。逐張讀完，沒有改。
+- 年份待核：#109 Kurylewicz 卡 1965（1967 年 2 月錄音）、#111 Previn 卡 1978（維基 1977）、#127 Xenakis 卡 1983（賣場頁 1982）。
+- 標籤：#112 Andy Kirk 有 electronic，明顯標錯。
+- 主線審稿：「有樂評說」一包用到 20–38 張，會變成口頭禪；s01 改掉 6 張、s02 改掉 9 張、s03 改掉 15 張，只留關鍵的，規則也改成一包最多 10 張。
+
+## s02
+- 年份待核：#137 The Poll Winners 卡 1974（1957 錄音與首發）、#154 Capra Black 卡 1973（1974 發行）、#160 Components 卡 1965（1966 發行）。
+
+## s03
+- `fix`：#217 Demon Fuzz〈Past, Present and Future〉。
+- 年份待核：#203 Tîrcolea 卡 1982（兩處 1981）、#221 Dewey Redman 卡 1970（維基 1969）。
