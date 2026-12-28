@@ -78,3 +78,9 @@
 - 補查名單再加 #4486 Port Blue、#4491 Potato、#4495 Prince Alla
 - p092 待核：#4561 Radu Lupu 卡 2005 是集結版、#4565 Kubelík《Meistersinger》卡 1967 是錄音年（約 1994 發行）、#4586 Ranking Ann 1983／1984 兩說、#4591 Rasmee 2017／2018；標籤：#4583 Randy Travis 卡標 folk（鄉村）
 - 補查名單再加 #4573 Ralph Peterson《V》、#4561 Radu Lupu
+- p093 待核：#4639 Chailly《Gurre-Lieder》卡 1985 錄音（1990 出版？）；主線改：#4620 末句改成講他一貫的即興
+- 補查名單再加 #4620 Rein Rannap、#4635 RHYMESTER、#4616 Regina Belle、#4642 Bonynge、#4645 Beirach／Liebman
+- p094 待核：#4669 Nighthawk 卡 1979（1980）、#4678 Rod Modell 2007／2008 兩說、#4690 Ron Carter《Third Plane》發行年三說、#4692 Ron Trent《Altered States》是十二吋單曲、#4700 Ponselle 卡 1939（1928–29 錄音）；標籤：#4682《The King and I》卡標 classical（百老匯）
+- 補查名單再加 #4664 Casadesus 23 & 24、#4700 Ponselle
+- p097 待核：#4816 Koussevitzky《Pictures》卡 1944（1943 廣播／1930 錄音室版）、#4819 Celibidache 柴五卡 1997（1991 錄音）、#4824 Shahram Nazeri 卡 1991（約 1988）、#4840 Sheer Terror 1989／1990／1994 三說；標籤：#4829 Shalamar 卡標 hiphop（R&B／放克）
+- 補查名單再加 #4820 Seringai、#4825 Shai Maestro、#4827／#4828 SHAKKAZOMBIE
