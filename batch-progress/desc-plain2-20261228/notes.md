@@ -89,3 +89,7 @@
 - p095 待核：#4717 Roy Orbison《Mystery Girl》卡 1988（1989）、#4725 Kempe《Ein Heldenleben》卡 1973（1972 錄音）、#4730 Ruhi Su 1972／1973 兩說、#4740《悲情城市》卡 1989（1990 年 4 月？）；標籤：#4705 Rose Royce、#4747 Sabrina Carpenter 有 hiphop，#4708 Rowland S. Howard 有 world，#4718 Royce da 5'9" 有 electronic，#4743／#4744 S.L.A.C.K. 有 jazz
 - 主線改：#4745 第一句改白
 - 補查名單再加 #4743 S.L.A.C.K.《MY SPACE》、#4719 大公三重奏、#4701 Tureck、#4723 Barshai
+- p101 待核：#5040 Sun Ra《Heliocentric Worlds 1》卡 1992（1965）；標籤：#5010《Hotter than July》卡有 jazz
+- 補查名單再加 #5003 Steve Poindexter、#5014 sToa、#5015 Stompin' Ground
+- p098 待核：#4868 Siekiera 卡 1984 是錄音年（2008 發行）、#4888 Sippie Wallace 卡 1966（1967）、#4869 Silas Hogan 1971／1972 兩說、#4893 Skepticism 1997／1998 兩說、#4858 Cherkassky 生年和 80 歲對不上；主線改：#4860 第一句註明是團員多年後的說法
+- 補查名單再加 #4886 Sinke Dûs、#4860 SIANspheric、#4875 Silly Fools《Mint》、#4871 Silent Scream、#4872 Silicon Scally
