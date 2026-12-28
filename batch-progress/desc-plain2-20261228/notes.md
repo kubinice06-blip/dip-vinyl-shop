@@ -25,3 +25,6 @@
 - 待核年份：#2564《Le Samouraï》卡 2018 是黑膠重發年（原作 1967）、#2589 Fennell 卡 1959（研究稿說是 1990 CD 合輯）、#2597 Kreisler 全集分不出哪一套、#2626 g.o.d 卡 1998（1999-01 發行）、#2630 Gabriela Ortiz 卡 2023（首演年，專輯可能 2024）、#2643 Gang Starr 卡 1990（1991-01 發行）、#2738／#2739 Googoosh 都是彙整盤
 - 補查名單再加（資料薄）：#2552 Frank Wakefield、#2560 Knuckles 合輯、#2576《Open Sesame》、#2599 Reiner Kijé、#2624 G-Schmitt
 - 補查名單再加（資料薄）：#2780 Guarneri 貝多芬、#2784 Manusardi、#2785 Novaes（卡 1957 查不到出處）、#2794 Csík
+- 待核年份：#2821 Hank Williams Sings 卡 1952（查到 1951-11）、#2851 Hazard《North》卡 1998（維基 1999）
+- 補查名單再加（資料薄）：#2803 H.O.T.《Resurrection》、#2823 Hans Koller、#2828 Haranga、#2846 HAT、#2850 Hayedeh《Sogand》、#2869 Hello Meteor、#2888 Henck／Stockhausen；#2866 Holliger 那張可查證「尹伊桑 1967 被綁架、Carter 聲援」當鉤子
+- 待核年份：#3078 Jacky Terrasson 卡 1995（維基 1994）
