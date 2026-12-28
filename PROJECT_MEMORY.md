@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 3 批：1,500 張上線，累計 4,300
+
+- 接 PR #769、#770 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p056–p085，共 1,500 張（1 張原稿就合格沒動）；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤、版本對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 4,200 張，接著做。
+
 ### 2026-12-28｜dip-vinyl-shop＋KV｜補 Spotify 連結 w87：淨增 313 張，試聽換 5 張、撤 6 張
 
 - **摘要**：用 Apple 的正式盤名搜 Spotify，每軌秒數與 Apple 版比對後收。寫 317 張、複核撤 8 張（配到同名新專輯、只收全集一集或一軌等），另補 4 張。缺口 4,347 → **4,034**（卡池 23,286）。
