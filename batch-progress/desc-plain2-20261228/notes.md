@@ -309,3 +309,9 @@
 - 標籤待核：#7364、#7365 Jogging House 有 hiphop（ambient）。
 - 資料薄（補查名單）：#7353–#7355 jinsang 三張、#7370 John Davis、#7374 John Holt《My Desire》、#7383 Joona Toivanen、#7399 Noetinger。
 - 主線審稿：逐張讀完，沒有改。
+
+## p150
+- 年份待核：#7464 Light《Turning》1996／1997／1998 三說、#7500 Lyman Enloe 卡 1973（另說 1978）。
+- 版本待核：#7483 Los Ángeles Negros 主唱是誰查不到。
+- 資料薄（補查名單）：#7454 Lee Scott、#7455 Leila Forouhar、#7456、#7457 Leo王 兩張、#7461 less.people、#7470 Linval Thompson、#7477 Longstone、#7479、#7480、#7482、#7483 拉丁美洲四張、#7496 Lucília do Carmo。
+- 主線審稿：逐張讀完，沒有改。
