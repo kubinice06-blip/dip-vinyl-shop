@@ -3438,5 +3438,85 @@
 "artist:\"Dr. Dundiff\" AND primarytype:Album"
 ],
 "why": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+},
+"489": {
+"rg": "0aecc104-c919-4a8e-b7d8-8afea543d389",
+"type": "Album",
+"sec": [],
+"date": "2015-09-01",
+"a": "Okokon",
+"t": "Turkson Side"
+},
+"491": {
+"rg": "6668a47d-e4a7-4dd1-a8e7-8234cb2601f0",
+"type": "Album",
+"sec": [],
+"date": "2015-07-10",
+"a": "Gossamer",
+"t": "Automaton"
+},
+"496": {
+"rg": "c9737726-7f80-4b74-bf99-fd9c86dfe52b",
+"type": "Album",
+"sec": [],
+"date": "2012-05-21",
+"a": "Ekoplekz",
+"t": "Skalectrikz"
+},
+"497": {
+"rg": "58c852cc-e760-4828-98ff-03ae5d1347a7",
+"type": "Album",
+"sec": [],
+"date": "2012-03-19",
+"a": "The Host",
+"t": "The Host"
+},
+"501": {
+"rg": "52818990-afdb-3193-a36e-eff179be6006",
+"type": "Album",
+"sec": [],
+"date": "2003-04-22",
+"a": "Burnt Friedman & The Nu Dub Players",
+"t": "Can't Cool"
+},
+"504": {
+"rg": "5c5d815f-221d-4d11-b896-49b738e206bd",
+"type": "Album",
+"sec": [],
+"date": "2010-04-14",
+"a": "Monkey_Sequence.19",
+"t": "Substantial 12 Monkeys"
+},
+"121": {
+"rg": "72859048-8723-48f8-894a-3f13636f3036",
+"type": "Album",
+"sec": [],
+"date": "2025-06-25",
+"a": "Silent Poets",
+"t": "Hope"
+},
+"490": {
+"none": true,
+"q": [
+"releasegroup:\"Nothing Much Better To Do\" AND artist:\"藤原ヒロシ\"",
+"artist:\"藤原ヒロシ\" AND primarytype:Album"
+],
+"why": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+},
+"499": {
+"none": true,
+"q": [
+"releasegroup:\"False Tropics\" AND artist:\"False Tropics\"",
+"artist:\"False Tropics\" AND primarytype:Album"
+],
+"why": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+},
+"503": {
+"rg": "132ee88f-280d-4c60-9c30-55dbdb5cf487",
+"type": "Album",
+"sec": [],
+"date": "2008-07-11",
+"a": "Shafiq Husayn",
+"t": "Shafiq Husayn Presents Jank Random vs. Earle Leonne The Frequency Clash"
 }
 }

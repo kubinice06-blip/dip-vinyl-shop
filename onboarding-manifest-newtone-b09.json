@@ -2,7 +2,7 @@
  "schemaVersion": 1,
  "batch": "2026-12-28-newtone-b09",
  "batchNote": "Newtone downtempo 名單第 9 批",
- "createdAt": "2026-12-28T01:48:10Z",
+ "createdAt": "2026-12-28T01:52:01Z",
  "albums": [
   {
    "artist": "The Dandelion Set",
@@ -28,7 +28,7 @@
     "url": "https://f4.bcbits.com/img/a0413413043_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -38,7 +38,7 @@
     "accessibility": 3,
     "listeners": 13,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小廠牌的概念作，懂的人少"
    },
    "rarity": "common",
@@ -63,14 +63,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 376,
@@ -79,7 +79,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:25.698Z"
+    "checkedAt": "2026-12-28T01:52:13.984Z"
    }
   },
   {
@@ -98,7 +98,7 @@
       "releasegroup:\"Voices of Lonely\" AND artist:\"Greville & The Lonely Voices\"",
       "artist:\"Greville & The Lonely Voices\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -118,7 +118,7 @@
     "url": "https://f4.bcbits.com/img/a1032979659_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -128,7 +128,7 @@
     "accessibility": 3,
     "listeners": 12,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小廠牌的人聲實驗作"
    },
    "rarity": "common",
@@ -151,14 +151,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 377,
@@ -167,7 +167,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:25.248Z"
+    "checkedAt": "2026-12-28T01:52:13.897Z"
    }
   },
   {
@@ -186,7 +186,7 @@
       "releasegroup:\"Figure Del Flusso (Movimenti Adriatici)\" AND artist:\"Oltrefuturo\"",
       "artist:\"Oltrefuturo\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -206,7 +206,7 @@
     "url": "https://f4.bcbits.com/img/a3001859025_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -216,7 +216,7 @@
     "accessibility": 2,
     "listeners": 11,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "新人偏小眾的好聽慢板"
    },
    "rarity": "common",
@@ -239,14 +239,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 378,
@@ -255,7 +255,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:25.288Z"
+    "checkedAt": "2026-12-28T01:52:14.747Z"
    }
   },
   {
@@ -274,7 +274,7 @@
       "releasegroup:\"The Flesher\" AND artist:\"Jesse Rae\"",
       "artist:\"Jesse Rae\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -295,7 +295,7 @@
     "url": "https://f4.bcbits.com/img/a2052325592_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -305,7 +305,7 @@
     "accessibility": 3,
     "listeners": 9,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "邊緣傳奇的檔案挖掘，跨很多曲風"
    },
    "rarity": "common",
@@ -328,14 +328,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 380,
@@ -344,7 +344,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:26.266Z"
+    "checkedAt": "2026-12-28T01:52:16.247Z"
    }
   },
   {
@@ -363,7 +363,7 @@
       "releasegroup:\"Wailing To The Yellow Dawn\" AND artist:\"Coyote\"",
       "artist:\"Coyote\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -385,7 +385,7 @@
     "url": "https://f4.bcbits.com/img/a0435444922_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -395,7 +395,7 @@
     "accessibility": 2,
     "listeners": 9,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Balearic 圈的穩定作品"
    },
    "rarity": "common",
@@ -420,14 +420,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 381,
@@ -436,7 +436,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:25.890Z"
+    "checkedAt": "2026-12-28T01:52:14.416Z"
    }
   },
   {
@@ -462,7 +462,7 @@
     "url": "https://coverartarchive.org/release-group/f4ecd730-a758-49fe-b08b-2e8ba0c908fb/front-500",
     "source": "caa",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -472,7 +472,7 @@
     "accessibility": 2,
     "listeners": 9,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Lobster Theremin 代表藝人的首張專輯"
    },
    "rarity": "common",
@@ -496,20 +496,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/d0/b9/48/d0b9485e-cfd1-cc65-6671-7bdaada4df00/mzaf_7469170667748141616.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1533474098",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Route 8",
     "appleCollectionName": "Rewind the Days of Youth",
     "trackName": "Departure",
-    "note": "Apple 1533474098「Rewind the Days of Youth」。"
+    "note": "Apple 1533474098「Rewind the Days of Youth」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 382,
@@ -539,7 +540,7 @@
       "releasegroup:\"King Of Opus\" AND artist:\"King Of Opus\"",
       "artist:\"King Of Opus\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -560,7 +561,7 @@
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/6e/2e/a2/6e2ea26f-7401-0298-b1de-f95325e08b19/EXT-0028_KING_OF_OPUS_600dpi.jpg/1000x1000bb.jpg",
     "source": "apple-verified-collection",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "appleCollectionId": "1437762871",
     "evidenceUrl": "https://music.apple.com/jp/album/1437762871",
@@ -572,7 +573,7 @@
     "accessibility": 2,
     "listeners": 9,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "日本異國 dub 的小眾團體"
    },
    "rarity": "common",
@@ -592,23 +593,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/26/63/06/26630611-6a64-09ad-faa9-742dc43234b5/mzaf_3549274343247262755.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/6f/2a/3a/6f2a3a78-21f5-fd77-67e9-4a80f116fc31/mzaf_5614353375477942526.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:58.618Z",
     "appleCollectionId": "1437762871",
     "storefront": "JP",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "KING OF OPUS",
     "appleCollectionName": "KING OF OPUS",
-    "trackName": "onjuku",
-    "note": "Apple 1437762871「KING OF OPUS」。"
+    "trackName": "I still love you feat. chisha",
+    "note": "Apple 1437762871「KING OF OPUS」。",
+    "popularity": "apple-star"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 383,
@@ -617,7 +619,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:26.031Z"
+    "checkedAt": "2026-12-28T01:52:14.621Z"
    }
   },
   {
@@ -636,7 +638,7 @@
       "releasegroup:\"Machines Of Loving Grace\" AND artist:\"Game Show\"",
       "artist:\"Game Show\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -659,7 +661,7 @@
     "url": "https://f4.bcbits.com/img/a2990423102_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -669,7 +671,7 @@
     "accessibility": 3,
     "listeners": 9,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "爵士圈的電子實驗小作"
    },
    "rarity": "common",
@@ -691,23 +693,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview118/v4/fd/4c/7c/fd4c7cac-7339-b70c-e7b6-aa96058e60ec/mzaf_8437557587679248717.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/d0/0c/60/d00c60e6-d2c4-2b0b-093b-4d81abf27efb/mzaf_4483500016002589969.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:01.088Z",
     "appleCollectionId": "1294259789",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Game Show",
     "appleCollectionName": "Machines of Loving Grace (feat. Matthew Bourne, Nostalgia 77 & Tim Giles)",
-    "trackName": "Metriculation (feat. Matthew Bourne, Nostalgia 77 & Tim Giles)",
-    "note": "Apple 1294259789「Machines of Loving Grace (feat. Matthew Bourne, Nostalgia 77 & Tim Giles)」。"
+    "trackName": "Moscow Rules (feat. Matthew Bourne, Nostalgia 77 & Tim Giles)",
+    "note": "Apple 1294259789「Machines of Loving Grace (feat. Matthew Bourne, Nostalgia 77 & Tim Giles)」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 384,
@@ -716,7 +719,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:27.662Z"
+    "checkedAt": "2026-12-28T01:52:15.918Z"
    }
   },
   {
@@ -735,7 +738,7 @@
       "releasegroup:\"Microscopic Cookbook\" AND artist:\"Gama\"",
       "artist:\"Gama\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -758,7 +761,7 @@
     "url": "https://f4.bcbits.com/img/a0082498906_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -768,7 +771,7 @@
     "accessibility": 3,
     "listeners": 7,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "獨立小廠的聲音拼貼作"
    },
    "rarity": "common",
@@ -788,23 +791,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/c8/60/66/c8606693-6726-a786-61bc-b728ad17c185/mzaf_2821444639179660599.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/8c/a1/cd/8ca1cdbc-b565-0b59-c6f1-ebed8aa6ab3c/mzaf_8432747604011284048.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:03.709Z",
     "appleCollectionId": "1654292904",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Numa Gama",
     "appleCollectionName": "Microscopic Cookbook (5th Anniversary Edition)",
-    "trackName": "Down the Rabbit Hole - Remaster (Remasterizada)",
-    "note": "Apple 1654292904「Microscopic Cookbook (5th Anniversary Edition)」。"
+    "trackName": "Shinrin-yoku - 2022 Mix",
+    "note": "Apple 1654292904「Microscopic Cookbook (5th Anniversary Edition)」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 386,
@@ -813,7 +817,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:26.923Z"
+    "checkedAt": "2026-12-28T01:52:15.330Z"
    }
   },
   {
@@ -832,7 +836,7 @@
       "releasegroup:\"The Album\" AND artist:\"Bbh (Bushmind + Starrburst + DJ Highschool)\"",
       "artist:\"Bbh (Bushmind + Starrburst + DJ Highschool)\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -853,7 +857,7 @@
     "url": "https://f4.bcbits.com/img/a0959006662_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -863,7 +867,7 @@
     "accessibility": 3,
     "listeners": 7,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "日本地下迷幻嘻哈小眾作"
    },
    "rarity": "common",
@@ -886,14 +890,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 388,
@@ -902,7 +906,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:27.040Z"
+    "checkedAt": "2026-12-28T01:52:15.612Z"
    }
   },
   {
@@ -921,7 +925,7 @@
       "releasegroup:\"A Lady Chilled On The Sofa\" AND artist:\"Lee\"",
       "artist:\"Lee\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -941,7 +945,7 @@
     "url": "https://f4.bcbits.com/img/a0009317110_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -951,7 +955,7 @@
     "accessibility": 1,
     "listeners": 7,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "自主發行的 lo-fi 節拍集"
    },
    "rarity": "common",
@@ -974,14 +978,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 389,
@@ -990,7 +994,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:27.352Z"
+    "checkedAt": "2026-12-28T01:52:16.204Z"
    }
   },
   {
@@ -1009,7 +1013,7 @@
       "releasegroup:\"Shots Fired\" AND artist:\"Luka Lickshot\"",
       "artist:\"Luka Lickshot\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -1030,7 +1034,7 @@
     "url": "https://f4.bcbits.com/img/a4020000442_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1040,7 +1044,7 @@
     "accessibility": 4,
     "listeners": 6,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "跨後龐克與 dub 的地下首作"
    },
    "rarity": "rare",
@@ -1063,14 +1067,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 390,
@@ -1079,7 +1083,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:27.961Z"
+    "checkedAt": "2026-12-28T01:52:16.352Z"
    }
   },
   {
@@ -1106,7 +1110,7 @@
     "url": "https://f4.bcbits.com/img/a1572230039_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1116,7 +1120,7 @@
     "accessibility": 3,
     "listeners": 6,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小廠的冷門個人作，知名度低"
    },
    "rarity": "common",
@@ -1139,14 +1143,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 391,
@@ -1155,7 +1159,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:28.256Z"
+    "checkedAt": "2026-12-28T01:52:37.800Z"
    }
   },
   {
@@ -1182,7 +1186,7 @@
     "url": "https://f4.bcbits.com/img/a0226806100_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1192,7 +1196,7 @@
     "accessibility": 3,
     "listeners": 6,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "德國 krautrock 老將的合作，圈內有穩定地位但非代表作"
    },
    "rarity": "rare",
@@ -1218,20 +1222,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/95/70/99/957099db-58cf-ef8d-9542-8a6b54c87458/mzaf_1596628673168168637.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1185043091",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Moebius, Neumeier & Engler",
     "appleCollectionName": "Other Places",
     "trackName": "Culture in a Small Room",
-    "note": "Apple 1185043091「Other Places」。"
+    "note": "Apple 1185043091「Other Places」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 392,
@@ -1240,7 +1245,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:29.321Z"
+    "checkedAt": "2026-12-28T01:52:17.921Z"
    }
   },
   {
@@ -1259,7 +1264,7 @@
       "releasegroup:\"Portfolio\" AND artist:\"Ind_fris\"",
       "artist:\"Ind_fris\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -1280,7 +1285,7 @@
     "url": "https://f4.bcbits.com/img/a0331395057_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1290,7 +1295,7 @@
     "accessibility": 1,
     "listeners": 5,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小眾日本電子選輯，聲音平和好入耳"
    },
    "rarity": "common",
@@ -1314,14 +1319,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 395,
@@ -1330,7 +1335,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:28.392Z"
+    "checkedAt": "2026-12-28T01:52:16.672Z"
    }
   },
   {
@@ -1356,7 +1361,7 @@
     "url": "https://f4.bcbits.com/img/a0528110924_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1366,7 +1371,7 @@
     "accessibility": 2,
     "listeners": 5,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "獨立電子圈有好評的冷門首作"
    },
    "rarity": "common",
@@ -1386,23 +1391,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/48/d5/70/48d57025-d061-d271-26cd-5a4614f818a9/mzaf_1183079262029087517.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/97/db/1c/97db1cd0-4302-e7ad-eb3e-38514be1e0de/mzaf_1179163129149824895.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:07.945Z",
     "appleCollectionId": "1656955840",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "[PHYSICS]",
     "appleCollectionName": "Spectramorphic Iridescence",
-    "trackName": "Anodyne Dream",
-    "note": "Apple 1656955840「Spectramorphic Iridescence」。"
+    "trackName": "Ultimate L",
+    "note": "Apple 1656955840「Spectramorphic Iridescence」。",
+    "popularity": "desc-song"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 396,
@@ -1411,7 +1417,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:35.206Z"
+    "checkedAt": "2026-12-28T01:52:41.307Z"
    }
   },
   {
@@ -1438,7 +1444,7 @@
     "url": "https://f4.bcbits.com/img/a3578949964_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1448,7 +1454,7 @@
     "accessibility": 4,
     "listeners": 5,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "即興、節奏複雜的小廠實驗電子"
    },
    "rarity": "rare",
@@ -1470,23 +1476,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/3d/29/30/3d2930b0-b3c4-8f1b-2055-93463ddf8e14/mzaf_17455406223662977885.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview128/v4/9c/3c/fa/9c3cfa58-c17c-ea43-e20e-714f81b63f7d/mzaf_568522702527148604.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:10.341Z",
     "appleCollectionId": "1339075027",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Aybee & Afrikan Sciences",
     "appleCollectionName": "Sketches of Space",
-    "trackName": "Deep East Suite, Pt. 1: The Call",
-    "note": "Apple 1339075027「Sketches of Space」。"
+    "trackName": "Deep East Suite, Pt. 3: Sunward",
+    "note": "Apple 1339075027「Sketches of Space」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 397,
@@ -1495,7 +1502,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:30.969Z"
+    "checkedAt": "2026-12-28T01:52:19.928Z"
    }
   },
   {
@@ -1514,7 +1521,7 @@
       "releasegroup:\"萃点\" AND artist:\"EVISBEATS & Nagipan\"",
       "artist:\"EVISBEATS & Nagipan\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -1537,7 +1544,7 @@
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/58/88/ea/5888ea9e-dcf5-0bda-7a71-8fcf2e0800c6/4526180733218.jpg/1000x1000bb.jpg",
     "source": "apple-verified-collection",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "appleCollectionId": "1821448600",
     "evidenceUrl": "https://music.apple.com/tw/album/1821448600",
@@ -1549,7 +1556,7 @@
     "accessibility": 1,
     "listeners": 4,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "日本節拍圈近年合作作，聽感平順"
    },
    "rarity": "common",
@@ -1573,20 +1580,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ea/ca/d9/eacad949-da11-2866-0f7f-a3d8da56577e/mzaf_238458303610006253.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1821448600",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "EVISBEATS, Nagipan",
     "appleCollectionName": "萃点",
     "trackName": "あ",
-    "note": "Apple 1821448600「萃点」。"
+    "note": "Apple 1821448600「萃点」。",
+    "popularity": "apple-star-multi"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 399,
@@ -1595,7 +1603,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:29.008Z"
+    "checkedAt": "2026-12-28T01:52:18.248Z"
    }
   },
   {
@@ -1622,7 +1630,7 @@
     "url": "https://coverartarchive.org/release-group/58e1d7c4-3b03-4e59-804e-778b45a68edd/front-500",
     "source": "caa",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1632,7 +1640,7 @@
     "accessibility": 2,
     "listeners": 4,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小眾獨立廠牌的實驗流行"
    },
    "rarity": "common",
@@ -1656,14 +1664,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 400,
@@ -1672,7 +1680,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:37.497Z"
+    "checkedAt": "2026-12-28T01:52:20.914Z"
    }
   },
   {
@@ -1691,7 +1699,7 @@
       "releasegroup:\"22a007\" AND artist:\"Do£ Boy / Shepherd\"",
       "artist:\"Do£ Boy / Shepherd\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -1713,7 +1721,7 @@
     "url": "https://f4.bcbits.com/img/a1493124628_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1723,7 +1731,7 @@
     "accessibility": 2,
     "listeners": 4,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小廠的新人分面盤，圈內口碑"
    },
    "rarity": "common",
@@ -1746,14 +1754,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 401,
@@ -1762,7 +1770,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:29.633Z"
+    "checkedAt": "2026-12-28T01:52:20.228Z"
    }
   },
   {
@@ -1788,7 +1796,7 @@
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/62/ed/bf/62edbfc3-0fc2-badd-f0e7-b373517c98f4/5051142093592_cover.jpg/1000x1000bb.jpg",
     "source": "apple-verified-collection",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "appleCollectionId": "1284732285",
     "evidenceUrl": "https://music.apple.com/tw/album/1284732285",
@@ -1800,7 +1808,7 @@
     "accessibility": 2,
     "listeners": 4,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "dub 大師跨代改 dubstep，圈內知名企畫"
    },
    "rarity": "common",
@@ -1823,23 +1831,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/1a/8b/82/1a8b82d2-e1fd-d82e-048a-328716b8420e/mzaf_11272847755530701672.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e1/67/72/e1677204-93c4-d324-d116-1f4edd1ed4f7/mzaf_1061922305987977567.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:16.500Z",
     "appleCollectionId": "1284732285",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "群星",
     "appleCollectionName": "Scientist Launches Dubstep into Outer Space",
-    "trackName": "2012",
-    "note": "Apple 1284732285「Scientist Launches Dubstep into Outer Space」。"
+    "trackName": "City Cycle",
+    "note": "Apple 1284732285「Scientist Launches Dubstep into Outer Space」。",
+    "popularity": "apple-star"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 402,
@@ -1848,7 +1857,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:33.047Z"
+    "checkedAt": "2026-12-28T01:52:23.182Z"
    }
   },
   {
@@ -1867,7 +1876,7 @@
       "releasegroup:\"Mystica Tribe Meets Scopeotaku\" AND artist:\"Mystica Tribe & Scopeotaku\"",
       "artist:\"Mystica Tribe & Scopeotaku\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -1887,7 +1896,7 @@
     "url": "https://f4.bcbits.com/img/a2407608982_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1897,7 +1906,7 @@
     "accessibility": 3,
     "listeners": 3,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小眾 dub 新作"
    },
    "rarity": "common",
@@ -1920,14 +1929,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 405,
@@ -1936,7 +1945,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:31.273Z"
+    "checkedAt": "2026-12-28T01:52:21.250Z"
    }
   },
   {
@@ -1955,7 +1964,7 @@
       "releasegroup:\"Serious Coin\" AND artist:\"DJ Superherb X Ten Years Lost\"",
       "artist:\"DJ Superherb X Ten Years Lost\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -1977,7 +1986,7 @@
     "url": "https://f4.bcbits.com/img/a0381381248_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -1987,7 +1996,7 @@
     "accessibility": 2,
     "listeners": 3,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小廠牌的地下 dub／house 合作作"
    },
    "rarity": "common",
@@ -2012,14 +2021,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 406,
@@ -2028,7 +2037,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:31.566Z"
+    "checkedAt": "2026-12-28T01:52:21.596Z"
    }
   },
   {
@@ -2054,7 +2063,7 @@
     "url": "https://f4.bcbits.com/img/a1774030489_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -2064,7 +2073,7 @@
     "accessibility": 1,
     "listeners": 3,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "旋律柔和的器樂嘻哈"
    },
    "rarity": "common",
@@ -2087,20 +2096,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8d/dd/ec/8dddec4c-7588-91d1-4119-aa825311f0f3/mzaf_17217606801341165116.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1672202459",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Joe Corfield",
     "appleCollectionName": "KO-OP 2",
     "trackName": "Grey Kimono",
-    "note": "Apple 1672202459「KO-OP 2」。"
+    "note": "Apple 1672202459「KO-OP 2」。",
+    "popularity": "apple-star-multi"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 408,
@@ -2109,7 +2119,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:55.092Z"
+    "checkedAt": "2026-12-28T01:52:25.447Z"
    }
   },
   {
@@ -2128,7 +2138,7 @@
       "releasegroup:\"Lotus Rising - आशिक अली\" AND artist:\"Subb-an\"",
       "artist:\"Subb-an\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -2149,7 +2159,7 @@
     "url": "https://f4.bcbits.com/img/a3165916027_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -2159,7 +2169,7 @@
     "accessibility": 2,
     "listeners": 2,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "浩室製作人的聆聽向首作"
    },
    "rarity": "common",
@@ -2182,14 +2192,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 410,
@@ -2198,7 +2208,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:33.346Z"
+    "checkedAt": "2026-12-28T01:52:23.485Z"
    }
   },
   {
@@ -2225,7 +2235,7 @@
     "url": "https://f4.bcbits.com/img/a2813376111_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -2235,7 +2245,7 @@
     "accessibility": 3,
     "listeners": 2,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "實驗向的宅錄流行"
    },
    "rarity": "common",
@@ -2256,23 +2266,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/36/dc/97/36dc97a4-84ee-8975-9bac-6b84d9236330/mzaf_4985237667097325044.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/1c/9f/8c1c9f66-17b6-6f02-513d-965e37aca968/mzaf_4079668835445968287.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:21.640Z",
     "appleCollectionId": "1843902315",
     "storefront": "TW",
     "collectionExplicitness": "explicit",
     "appleArtistName": "wetdogg",
     "appleCollectionName": "pssssssp...",
-    "trackName": "pssssssp...",
-    "note": "Apple 1843902315「pssssssp...」。"
+    "trackName": "wetdoggs beat",
+    "note": "Apple 1843902315「pssssssp...」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 411,
@@ -2281,7 +2292,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:57.583Z"
+    "checkedAt": "2026-12-28T01:52:30.047Z"
    }
   },
   {
@@ -2308,7 +2319,7 @@
     "url": "https://f4.bcbits.com/img/a3748824608_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -2318,7 +2329,7 @@
     "accessibility": 2,
     "listeners": 2,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "爵士節奏融合的廠牌佳作"
    },
    "rarity": "common",
@@ -2338,23 +2349,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bd/2b/9a/bd2b9a99-261c-1c22-4a21-5076b281653a/mzaf_18325836825468785794.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6a/e1/3b/6ae13b66-e499-8355-91f4-29654ac8b9ec/mzaf_14432813751650756181.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:24.919Z",
     "appleCollectionId": "1790181580",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Daylight Robbery! & Nick Marks",
     "appleCollectionName": "Third Island Suite",
-    "trackName": "Invitation Unknown",
-    "note": "Apple 1790181580「Third Island Suite」。"
+    "trackName": "Tonight's Entertainment",
+    "note": "Apple 1790181580「Third Island Suite」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 412,
@@ -2383,7 +2395,7 @@
       "releasegroup:\"Moons Of Jupiter\" AND artist:\"Daylight Robbery\"",
       "artist:\"Daylight Robbery\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -2405,7 +2417,7 @@
     "url": "https://f4.bcbits.com/img/a4053139657_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -2415,7 +2427,7 @@
     "accessibility": 1,
     "listeners": 2,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "旋律順耳的爵士嘻哈"
    },
    "rarity": "common",
@@ -2438,20 +2450,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/14/cb/55/14cb55b9-8452-3e0d-275d-b6be0da68cb5/mzaf_1575146001810689556.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1671350868",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Daylight Robbery!",
     "appleCollectionName": "Moons of Jupiter",
     "trackName": "Pandia (feat. Benjamin Furman)",
-    "note": "Apple 1671350868「Moons of Jupiter」。"
+    "note": "Apple 1671350868「Moons of Jupiter」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 415,
@@ -2460,7 +2473,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:35.667Z"
+    "checkedAt": "2026-12-28T01:52:26.125Z"
    }
   },
   {
@@ -2486,7 +2499,7 @@
     "url": "https://f4.bcbits.com/img/a2613401233_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -2496,7 +2509,7 @@
     "accessibility": 3,
     "listeners": 2,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "波蘭 dub 圈的小眾佳作"
    },
    "rarity": "common",
@@ -2520,20 +2533,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview122/v4/57/36/c1/5736c196-ac3c-b23d-92a7-31a0b69a1207/mzaf_5030711348888432465.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1651641554",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Petr Yac",
     "appleCollectionName": "We Have Much More in Common Than What Divides Us",
     "trackName": "What Is on Your Black T-shirt",
-    "note": "Apple 1651641554「We Have Much More in Common Than What Divides Us」。"
+    "note": "Apple 1651641554「We Have Much More in Common Than What Divides Us」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 413,
@@ -2542,7 +2556,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:43.088Z"
+    "checkedAt": "2026-12-28T01:52:27.722Z"
    }
   },
   {
@@ -2561,7 +2575,7 @@
       "releasegroup:\"Fixed Point Films\" AND artist:\"Takayuki Shiraishi\"",
       "artist:\"Takayuki Shiraishi\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -2581,7 +2595,7 @@
     "url": "https://f4.bcbits.com/img/a1262734752_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -2591,7 +2605,7 @@
     "accessibility": 3,
     "listeners": 2,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "資深音樂人的小量自主盤"
    },
    "rarity": "common",
@@ -2614,14 +2628,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 414,
@@ -2630,7 +2644,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:37.809Z"
+    "checkedAt": "2026-12-28T01:52:28.277Z"
    }
   },
   {
@@ -2649,7 +2663,7 @@
       "releasegroup:\"わたしのすき\" AND artist:\"Anji\"",
       "artist:\"Anji\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -2672,7 +2686,7 @@
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9c/ed/62/9ced6210-cd06-0f5e-bb42-3f24efacb8e9/4582561407703_cover.png/1000x1000bb.jpg",
     "source": "apple-verified-collection",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "appleCollectionId": "6813610913",
     "evidenceUrl": "https://music.apple.com/jp/album/6813610913",
@@ -2684,7 +2698,7 @@
     "accessibility": 2,
     "listeners": 1,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "少年創作者的首作"
    },
    "rarity": "common",
@@ -2708,20 +2722,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4a/00/41/4a004124-c8f9-9a51-2d39-1b9381c582b6/mzaf_16307077770435506770.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "6813610913",
     "storefront": "JP",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "ANJI",
     "appleCollectionName": "Watashi No Suki",
     "trackName": "わたしのすき",
-    "note": "Apple 6813610913「Watashi No Suki」。"
+    "note": "Apple 6813610913「Watashi No Suki」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 418,
@@ -2730,7 +2745,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:38.182Z"
+    "checkedAt": "2026-12-28T01:52:28.595Z"
    }
   },
   {
@@ -2749,7 +2764,7 @@
       "releasegroup:\"Swirling\" AND artist:\"Puli\"",
       "artist:\"Puli\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -2770,7 +2785,7 @@
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/58/f8/b4/58f8b485-e347-d782-600a-fea78edc258f/840200588911_cover.jpg/1000x1000bb.jpg",
     "source": "apple-verified-collection",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "appleCollectionId": "1771867490",
     "evidenceUrl": "https://music.apple.com/tw/album/1771867490",
@@ -2782,7 +2797,7 @@
     "accessibility": 2,
     "listeners": 1,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "西岸 Balearic dub 的小廠牌首作"
    },
    "rarity": "common",
@@ -2806,20 +2821,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3f/54/6a/3f546a79-e9a4-abeb-4d4a-26821a79e7e9/mzaf_15591690350662817157.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1771867490",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Puli",
     "appleCollectionName": "Swirling",
     "trackName": "Ramona",
-    "note": "Apple 1771867490「Swirling」。"
+    "note": "Apple 1771867490「Swirling」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 419,
@@ -2828,7 +2844,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:38.670Z"
+    "checkedAt": "2026-12-28T01:52:29.089Z"
    }
   },
   {
@@ -2855,25 +2871,25 @@
     "url": "https://coverartarchive.org/release-group/e0dd6ed3-ae56-4906-8a16-0b95a09f1695/front-500",
     "source": "caa",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
    "ratings": {
     "classic": 4,
-    "obscurity": 5,
+    "obscurity": 4,
     "accessibility": 2,
     "listeners": 1,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "具名媒體高分好評，爵士編曲加口白詩，略需專心"
    },
-   "rarity": "uncommon",
+   "rarity": "rare",
    "apexAssessment": {
     "eligible": false,
     "tier": null,
     "evidenceUrls": [],
-    "reason": "已評估：classic 4、obscurity 5、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+    "reason": "已評估：classic 4、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
    },
    "description": {
     "text": "原專輯刻意不聽，Makaya McCraven 只拿 Gil Scott-Heron 的人聲，重新配上音樂。Scott-Heron 是美國詩人歌手，2010 年的《I’m New Here》是他生前最後一張，2020 年，芝加哥鼓手 McCraven 把它改成《We're New Again: A Reimagining by Makaya McCraven》。他把樂手的即興剪成曲子，也放進父母演奏的錄音，呼應原作談的家和血緣。歌聲、唸詩和閒聊配上藍調、爵士和很自由的鼓。",
@@ -2884,18 +2900,25 @@
     "note": "研究→寫作→主線審稿。"
    },
    "preview": {
-    "status": "unavailable",
-    "url": "",
-    "source": "none",
-    "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
-    "note": "Apple 沒有這張可試聽的檔。"
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b2/d0/1d/b2d01dc2-058c-41a9-32da-4461c5e97b4a/mzaf_6891162544011256168.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:53:35.246Z",
+    "appleCollectionId": "1488939124",
+    "storefront": "TW",
+    "collectionExplicitness": "explicit",
+    "appleArtistName": "吉爾史考特海隆 & Makaya McCraven",
+    "appleCollectionName": "We're New Again: A Reimagining by Makaya McCraven",
+    "trackName": "Me and the Devil",
+    "note": "Apple 1488939124「We're New Again: A Reimagining by Makaya McCraven」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 421,
@@ -2932,7 +2955,7 @@
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/d9/4c/d7/d94cd7d0-4ee6-55e2-49da-59771ad356bb/cover.jpg/1000x1000bb.jpg",
     "source": "apple-verified-collection",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "appleCollectionId": "1518975536",
     "evidenceUrl": "https://music.apple.com/tw/album/1518975536",
@@ -2944,7 +2967,7 @@
     "accessibility": 2,
     "listeners": 1,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小廠冷門器樂盤"
    },
    "rarity": "common",
@@ -2968,20 +2991,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/c2/9a/a5/c29aa563-607e-b08e-7adc-c2e2cf98f219/mzaf_9926146356306668360.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1518975536",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Doctor Zygote",
     "appleCollectionName": "Grupo Zygote",
     "trackName": "Alexandria (Mediterranean, Arabesque, Transient)",
-    "note": "Apple 1518975536「Grupo Zygote」。"
+    "note": "Apple 1518975536「Grupo Zygote」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 424,
@@ -2990,7 +3014,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:40.869Z"
+    "checkedAt": "2026-12-28T01:52:49.932Z"
    }
   },
   {
@@ -3017,7 +3041,7 @@
     "url": "https://f4.bcbits.com/img/a4112508517_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -3027,7 +3051,7 @@
     "accessibility": 2,
     "listeners": null,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "知名歌手的舞曲分身作，好入耳"
    },
    "rarity": "common",
@@ -3049,23 +3073,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4e/95/01/4e9501fb-17ee-a38b-2c19-fddb1c269b76/mzaf_1867820947875866714.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/cf/ee/2f/cfee2fbf-5949-6832-6fd7-831d6ba4da69/mzaf_13473678570416928713.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:40.356Z",
     "appleCollectionId": "1532022110",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Dan Kye",
     "appleCollectionName": "Small Moments",
-    "trackName": "Mogeri",
-    "note": "Apple 1532022110「Small Moments」。"
+    "trackName": "Actually",
+    "note": "Apple 1532022110「Small Moments」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 427,
@@ -3094,7 +3119,7 @@
       "releasegroup:\"Radical Frame\" AND artist:\"Actress\"",
       "artist:\"Actress\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -3116,7 +3141,7 @@
     "url": "https://f4.bcbits.com/img/a1290224174_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -3126,7 +3151,7 @@
     "accessibility": 3,
     "listeners": null,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "資深電子名家新作，碎片化、需專心聽"
    },
    "rarity": "rare",
@@ -3148,23 +3173,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/14/ee/c514ee54-f628-b22c-cf3d-ef2b88219445/mzaf_10744130511650794032.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/d6/1f/0fd61f04-811e-7930-d243-bb4834303977/mzaf_5187442996600236954.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:42.339Z",
     "appleCollectionId": "6781726335",
     "storefront": "TW",
     "collectionExplicitness": "explicit",
     "appleArtistName": "Actress",
     "appleCollectionName": "Radical Frame",
-    "trackName": "The Experiment",
-    "note": "Apple 6781726335「Radical Frame」。"
+    "trackName": "Overchord",
+    "note": "Apple 6781726335「Radical Frame」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 429,
@@ -3173,7 +3199,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:41.331Z"
+    "checkedAt": "2026-12-28T01:52:30.527Z"
    }
   },
   {
@@ -3192,7 +3218,7 @@
       "releasegroup:\"Nothing To It\" AND artist:\"P Sol\"",
       "artist:\"P Sol\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -3214,7 +3240,7 @@
     "url": "https://f4.bcbits.com/img/a2327012420_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -3224,7 +3250,7 @@
     "accessibility": 1,
     "listeners": null,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "順耳的取樣節拍小品"
    },
    "rarity": "common",
@@ -3247,20 +3273,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b8/53/34/b85334f1-aa87-ac5b-10d1-f09d7269a680/mzaf_13223667477432457822.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "6775688576",
     "storefront": "JP",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "P-Sol",
     "appleCollectionName": "Nothing to It",
     "trackName": "Child of Tribe",
-    "note": "Apple 6775688576「Nothing to It」。"
+    "note": "Apple 6775688576「Nothing to It」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 430,
@@ -3269,7 +3296,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:41.837Z"
+    "checkedAt": "2026-12-28T01:52:30.993Z"
    }
   },
   {
@@ -3288,7 +3315,7 @@
       "releasegroup:\"Thrill\" AND artist:\"Yana Pavlova / Pavel Milyakov\"",
       "artist:\"Yana Pavlova / Pavel Milyakov\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -3311,7 +3338,7 @@
     "url": "https://f4.bcbits.com/img/a2397470166_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -3321,7 +3348,7 @@
     "accessibility": 3,
     "listeners": null,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小廠追悼作，低沉抒情需靜心"
    },
    "rarity": "common",
@@ -3346,20 +3373,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0c/23/d2/0c23d215-15ba-3788-5bf3-f5e219e9a6fb/mzaf_5527832032569396533.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1887442326",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Yana Pavlova & Pavel Milyakov",
     "appleCollectionName": "Thrill",
     "trackName": "strong-willed (rain version)",
-    "note": "Apple 1887442326「Thrill」。"
+    "note": "Apple 1887442326「Thrill」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 431,
@@ -3368,7 +3396,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:42.316Z"
+    "checkedAt": "2026-12-28T01:52:31.488Z"
    }
   },
   {
@@ -3395,7 +3423,7 @@
     "url": "https://coverartarchive.org/release-group/c7f70fa1-849e-4f85-91a4-e73ce92deb4f/front-500",
     "source": "caa",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -3405,7 +3433,7 @@
     "accessibility": 2,
     "listeners": null,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "法國嘻哈要角的器樂作，圈內有收藏需求"
    },
    "rarity": "rare",
@@ -3429,14 +3457,14 @@
     "url": "",
     "source": "none",
     "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "Apple 沒有這張可試聽的檔。"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 432,
@@ -3445,7 +3473,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:47.315Z"
+    "checkedAt": "2026-12-28T01:52:33.169Z"
    }
   },
   {
@@ -3471,7 +3499,7 @@
     "url": "https://f4.bcbits.com/img/a1450589393_10.jpg",
     "source": "bandcamp",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "note": "主線逐張目視。"
    },
@@ -3481,7 +3509,7 @@
     "accessibility": 2,
     "listeners": null,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "重混版，旋律仍清楚"
    },
    "rarity": "common",
@@ -3504,20 +3532,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4b/a5/50/4ba55052-d6ec-cf5e-1763-782476f6fb1e/mzaf_12504797422088125259.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1847721483",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Axel Boman & Trensum Tribe",
     "appleCollectionName": "LUZ / Quest for fire IN DUB!",
     "trackName": "Sottopassaggio Dub (feat. Miljon)",
-    "note": "Apple 1847721483「LUZ / Quest for fire IN DUB!」。"
+    "note": "Apple 1847721483「LUZ / Quest for fire IN DUB!」。",
+    "popularity": "deezer-rank"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 434,
@@ -3546,7 +3575,7 @@
       "releasegroup:\"集団左遷 オリジナルサウンドトラック〜小玉和文の映画音楽〜\" AND artist:\"小玉和文\"",
       "artist:\"小玉和文\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -3569,7 +3598,7 @@
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/1f/68/2a/1f682ad4-e762-17af-5877-29ec9959c421/MRCA_20048.jpg/1000x1000bb.jpg",
     "source": "apple-verified-collection",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "appleCollectionId": "1682157699",
     "evidenceUrl": "https://music.apple.com/tw/album/1682157699",
@@ -3581,7 +3610,7 @@
     "accessibility": 2,
     "listeners": null,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "日本 dub 要角的代表性原聲帶，旋律哀愁好入耳"
    },
    "rarity": "common",
@@ -3602,23 +3631,24 @@
    },
    "preview": {
     "status": "ready",
-    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/4b/4f/32/4b4f3288-3c2c-7175-d0c1-17cf150978eb/mzaf_9462285907463344598.plus.aac.p.m4a",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/24/2a/ee/242aeee5-7f6f-5cc9-9402-713e6902e400/mzaf_4666734506276735962.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:53:53.811Z",
     "appleCollectionId": "1682157699",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "小玉和文",
     "appleCollectionName": "集団左遷オリジナルサウンドトラック～小玉和文の映画音楽～",
-    "trackName": "熱風の街 Part I",
-    "note": "Apple 1682157699「集団左遷オリジナルサウンドトラック～小玉和文の映画音楽～」。"
+    "trackName": "WHAT A WONDERFUL WORLD",
+    "note": "Apple 1682157699「集団左遷オリジナルサウンドトラック～小玉和文の映画音楽～」。",
+    "popularity": "apple-star-multi"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 438,
@@ -3627,7 +3657,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:43.601Z"
+    "checkedAt": "2026-12-28T01:52:33.484Z"
    }
   },
   {
@@ -3646,7 +3676,7 @@
       "releasegroup:\"祝詞 - Norito -\" AND artist:\"YUIMA ENYA / J.A.K.A.M. / DJ KENSEI\"",
       "artist:\"YUIMA ENYA / J.A.K.A.M. / DJ KENSEI\" AND primarytype:Album"
      ],
-     "checkedAt": "2026-12-28T01:48:10Z",
+     "checkedAt": "2026-12-28T01:52:01Z",
      "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
     },
     "manualEvidenceUrls": [
@@ -3667,7 +3697,7 @@
     "url": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/60/3f/d1/603fd1ef-83ae-088e-00bd-bba9b2f68662/4550708750746_cover.jpg/1000x1000bb.jpg",
     "source": "apple-verified-collection",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "visuallyVerified": true,
     "appleCollectionId": "1814259607",
     "evidenceUrl": "https://music.apple.com/tw/album/1814259607",
@@ -3679,7 +3709,7 @@
     "accessibility": 3,
     "listeners": null,
     "source": "manual:depth-rubric",
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "note": "小廠多元融合作，曲式長、素材多"
    },
    "rarity": "common",
@@ -3702,20 +3732,21 @@
     "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/d5/aa/c3d5aa8c-9a26-d168-ce5a-e03282e55a0b/mzaf_14591588796203539875.plus.aac.p.m4a",
     "source": "apple",
     "httpStatus": 200,
-    "checkedAt": "2026-12-28T01:48:10Z",
+    "checkedAt": "2026-12-28T01:52:01Z",
     "appleCollectionId": "1814259607",
     "storefront": "TW",
     "collectionExplicitness": "notExplicit",
     "appleArtistName": "Yuima Enya, J.A.K.A.M. & DJ KENSEI",
     "appleCollectionName": "Norito - EP",
     "trackName": "Waidai (2025 Mix)",
-    "note": "Apple 1814259607「Norito - EP」。"
+    "note": "Apple 1814259607「Norito - EP」。",
+    "popularity": "apple-star-multi"
    },
    "published": {
-    "cardCatalog": false,
-    "descriptionKv": false,
-    "albumOverride": false,
-    "seedCards": false,
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
     "apexPool": false
    },
    "_n": 440,
@@ -3724,7 +3755,7 @@
     "via": "",
     "reviewed": false,
     "note": "Spotify 額度不夠，還沒搜",
-    "checkedAt": "2026-12-28T01:48:44.076Z"
+    "checkedAt": "2026-12-28T01:52:34.001Z"
    }
   }
  ]

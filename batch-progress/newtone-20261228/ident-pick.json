@@ -1120,5 +1120,29 @@
 "artist:\"Dr. Dundiff\" AND primarytype:Album"
 ],
 "why": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+},
+"490": {
+"none": true,
+"q": [
+"releasegroup:\"Nothing Much Better To Do\" AND artist:\"藤原ヒロシ\"",
+"artist:\"藤原ヒロシ\" AND primarytype:Album"
+],
+"why": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+},
+"499": {
+"none": true,
+"q": [
+"releasegroup:\"False Tropics\" AND artist:\"False Tropics\"",
+"artist:\"False Tropics\" AND primarytype:Album"
+],
+"why": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+},
+"503": {
+"rg": "132ee88f-280d-4c60-9c30-55dbdb5cf487",
+"type": "Album",
+"sec": [],
+"date": "2008-07-11",
+"a": "Shafiq Husayn",
+"t": "Shafiq Husayn Presents Jank Random vs. Earle Leonne The Frequency Clash"
 }
 }
