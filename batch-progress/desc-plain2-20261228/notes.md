@@ -368,3 +368,15 @@
 - 說法不一：#7878 The Icemen〈No Guts No Glory〉錄音年。
 - 資料薄（補查名單）：#7874 The Grey Wolves、#7882 The Lines（聲音來自合輯樂評）。
 - 主線審稿：逐張讀完，沒有改。
+
+## p159
+- 年份待核：#7919 The Super Trio 卡 1987（口述史訪談者說 1982）。
+- 寫法未統一：THE SQUARE 各張團員名漢字／平假名混用（安藤まさひろ／安藤正容、伊東たけし／伊東毅），沿用原稿。
+- 資料薄（補查名單）：#7921、#7922 The Supreme Angels、#7924–#7927 The Swanee Quintet、#7934 The Tourists (Mongolia)、#7942 Tho-So-Aa、#7945 Thủy Triều Đỏ、#7950 Titiek Puspa。
+- 主線審稿：逐張讀完，沒有改。
+
+## p160
+- 年份待核：#7951 Todd Terry《Works》卡 1988（Discogs 1989）、#7972 Us3 卡 1996（維基與 AAJ 1997，日本先發）。
+- 多張 Various Artists 是合輯（#7976–#7988），是否留在一般卡池由店主決定。
+- 資料薄（補查名單）：#7954 Tony Tuff、#7959、#7960 Triston Palma、#7967、#7971、#7985、#7994。
+- 主線審稿：逐張讀完，沒有改。
