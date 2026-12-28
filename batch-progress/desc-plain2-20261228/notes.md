@@ -101,3 +101,9 @@
 - 補查名單再加 #5108 宮坂高史、#5123 Tanzmuzik、#5125 Tappa Zukie in Dub、#5129 Tashi、#5130 Tatevik Oganesyan
 - p099 標籤：#4918 Smokey Robinson《Make It Happen》卡有 hiphop（Motown 靈魂樂）
 - 補查名單再加 #4949 Sounds From the Ground、#4926 Sofa Surfers、#4935 Sonia Rosa／大野雄二
+- p105 待核：#5202 The Blue Nile 卡 1983（1984）、#5242 The Consolers 這張 LP 多來源叫《Give Me My Flowers》；標籤：#5216 The Caravans 卡標 rock（福音）
+- 補查名單再加 #5227 The Chesterfields、#5211 The Bush Chemists
+- p106 待核：#5271 Descendants of Mike and Phoebe 1973／1974 兩說、#5279 The Dramatics 1971／1972 兩說、#5283 East St. Louis Gospelettes 1970／1971 兩說、#5284 Edwin Hawkins 1969 是重新發行、#5300 The Flatmates 1989／1990 兩說；標籤：#5283、#5284、#5292 卡標 soul（福音）
+- 補查名單再加 #5262 The Dawn、#5267 Deep Freeze Mice、#5269 The Deli、#5275 Pullen-Adams、#5283 Gospelettes、#5292 Famous Ward Singers
+- p107 待核：#5302 Four Tops《Reach Out》卡 1971（1967）、#5312 Great Jazz Trio 卡 1978（1977）、#5332《3 + 3》卡 1972（1973）、#5316 The Hacker 1999／2000 兩說、#5321 Gesualdo 1991／1992 兩說、#5322 Ockeghem 卡 1984 是錄音年（1989 首發）；主線改：#5342 註明樂評說
+- 補查名單再加 #5301 Force of Music、#5342 The Itals、#5316 The Hacker
