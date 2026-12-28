@@ -41,3 +41,5 @@
 - 待核年份：#3408 灰野敬二卡 2017 是重發年（原版 1981）、#3420 Clarkson《Breakaway》卡 2003（2004-11 發行）；標籤：#3433 Dorham 卡有 world、#3446 Kerri Chandler 卡有 rock
 - 待核年份：#3505 Kourosh Yaghmaei《Gol-e Yakh》卡 1973 是單曲年、#3515《Knife in the Water》卡 2016 是再發年（1962 電影）；版本：#3522 Masur／孟德爾頌分不清哪一套；補查名單再加 #3531 La Paquera
 - 待核年份（很確定錯）：#3466 Kim Jung Mi《Now》卡 1968，實際 1973；補查名單再加 #3482 Klaus Renft Combo、#3487 Knxwledge《Klouds》
+- 主線改字：#3648 Llach 的 revulsió 譯「反感」（原稿寫嘔吐）；#3435 Dorham 改成「有樂評說」
+- 待核：#3565 Melchior《Wagner: Arias》卡 1940 對不上任何發行、#3571 Lead Belly 卡 1994 是 CD 重發年（1948 錄、1953 首發）、#3587 Leeway 卡 1988（1989-01）、#3589 Lefthanded 卡 1987（1986）、#3595 Tristano 卡 1978 是美國版（日本 1976）；補查名單再加 #3556 Larry Marshall、#3589 Lefthanded
