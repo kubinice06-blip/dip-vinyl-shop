@@ -53,3 +53,7 @@
 ## s08
 - cut 43、more 7。逐張讀完，沒有改。
 - 年份待核：#439 Michel Legrand《Legrand Jazz》卡 1958（錄音年，1959 發行）。
+
+## s11
+- cut 40、more 4、keep 6。逐張讀完，沒有改。
+- 年份待核：#611 Molam 卡 2005（Soundohm 2004）。
