@@ -11,7 +11,8 @@
 3. 一次頂點卡資格評估；不得因三軸高分自動升頂點。
 4. 經資料查證的繁體中文固定簡介，預生成進 Worker KV，不把現場 AI 生成當完成品。
 5. 經人工核對的固定試聽網址，或明確的 `unavailable`／`disabled` 狀態。
-6. `card_catalog`、簡介 KV、`album_overrides` 與 `seed_cards.json`／`apex_pool.json` 寫入完成並回讀一致。
+6. Spotify 連結查過、有結論（接好／查過沒有；額度用完可先上架、事後補，見 §5.8）。
+7. `card_catalog`、簡介 KV、`album_overrides` 與 `seed_cards.json`／`apex_pool.json` 寫入完成並回讀一致。
 
 任一項缺失就留在待處理批次，不得先上架。
 
@@ -57,6 +58,14 @@
     "description": {
       "text": "樂手以緊密的節奏組推動演奏，旋律線在克制與爆發之間展開。編曲保留充足空間，讓各聲部的音色與互動清楚浮現。作品重點落在動態控制、段落銜接與長時間累積出的張力。",
       "sourceUrls": ["https://...", "https://..."]
+    },
+    "spotify": {
+      "status": "linked",
+      "url": "https://open.spotify.com/album/0000000000000000000000",
+      "via": "upc",
+      "reviewed": true,
+      "note": "演出者、年份、版權與卡片一致",
+      "checkedAt": "2026-12-28T12:00:00Z"
     },
     "preview": {
       "status": "ready",
@@ -411,6 +420,31 @@ Last.fm listeners 只當報警。補充三條口徑（重評線定案）：
   本節針對 `primary-type=Compilation`（或 MB 判為合輯而先前被擋）的條目。
 - 其餘流程（封面、三軸、頂點評估、固定簡介、固定試聽、published gate）與正規專輯完全相同。
 
+### 5.8 Spotify 連結（2026-12-28 店主指示：「要 加進新增專輯的固定流程」）
+
+起因：這一步原本沒有，12-26 上架約 550 張，464 張的 Spotify 按鈕是灰的。
+
+manifest 寫好、**選試聽曲之前**跑（§6 選最紅那首要靠 Spotify 連結）。`spotify` 欄由腳本填，不要手寫：
+
+```bash
+node scripts/spotify-link.mjs <manifest.json>                    # 找；一次最多 8 分鐘，沒查完就重跑
+node scripts/spotify-link.mjs <manifest.json> --show             # 看待審的：版權、演出者、曲目、卡片簡介
+node scripts/spotify-link.mjs <manifest.json> --decide=裁定.json  # [{"n":3,"id":"專輯 id"｜"none"｜"retry","why":"理由"}]
+node scripts/spotify-link.mjs <manifest.json> --write            # 寫 KV；在 §8 第 2 步，寫 seed 之前
+```
+
+- **自動收的條件**：盤名與歌手完全相同，而且沒有疑點（合輯、單曲、年份不對、同名短名等）。其他都進人工審。
+- **古典一律人工審**：要是卡片那一次錄音。看版權的 ℗ 年份與廠牌、每軌演出者、曲目。同曲重錄、只有第一集、現場盤、混音盤都不收；
+  盒裝或二合一有完整收進那張、錄音也相同的可以收。
+- 候選都不對：確定沒有就 `none`，想再找別的就 `retry`（退掉的不會再出現）。自己找到的 id 也可以直接填。
+- `preview.appleCollectionName` 要填：Spotify 用的是唱片公司的正式盤名，古典還常把作曲家掛成歌手，用卡片盤名多半搜不到。
+- **查過沒有的也會寫 KV**，後端才不會在有人看卡時自己再搜一次、配錯。
+- **額度**：跟正式站共用，一天約 1,000 次；上架加補缺口合計一天別超過 600 次。一張約 1～3 次，`--budget` 預設 300。
+  用完的卡標 `deferred`，不擋上架，隔天用同一個指令補查，再 `--write`。
+- 結論存在 `batch-progress/spotify-links/<批>.json`，**要跟著提交**。每次開新批次前先跑 `node scripts/spotify-link.mjs --pending`，把前面沒收尾的補完。
+- 走 `onboard-wave.sh` 的：先 `PREP_ONLY=1` 建 manifest，跑完上面的找與審，再正式跑；寫回結論和寫 KV 它會自己做。
+- 少套件時，腳本會印出安裝指令。
+
 ### 6. 固定試聽
 
 - 優先 Apple 可直接播放的預覽音檔；其次 YouTube Music 官方 Album playlist；再其次經人工核對的完整專輯影片。
@@ -472,6 +506,8 @@ node scripts/verify-album-onboarding.mjs <manifest.json>
    npx -y wrangler@4 kv bulk put <kv-bulk.json> --namespace-id 5f65e74b17d644b68a3f542b08a5c105 --remote
    ```
 
+   接著寫 Spotify 連結：`node scripts/spotify-link.mjs <manifest.json> --write`（§5.8）。KV 已有不同連結時它會停下來，看過確定才加 `--overwrite`。
+
 3. `album_overrides`：固定試聽／負面狀態，以及經明確採用的頂點 tier。
 4. 回讀上述三處，確認內容與 manifest 一致。
 5. **最後**才追加 `seed_cards.json`；若本次明確採用頂點卡則改寫 `apex_pool.json`。這一步是上架開關。
@@ -487,13 +523,13 @@ node scripts/verify-album-onboarding.mjs <manifest.json>
 node scripts/verify-album-onboarding.mjs <manifest.json> --published
 ```
 
-此模式會驗 seed／apex membership、Firestore `card_catalog`、`album_overrides`、固定簡介快取，以及封面／試聽網址的實際 HTTP 狀態。全部通過才可 commit／push。
+此模式會驗 seed／apex membership、Firestore `card_catalog`、`album_overrides`、固定簡介快取、KV 的 Spotify 連結（寫完隔 90 秒再驗），以及封面／試聽網址的實際 HTTP 狀態。全部通過才可 commit／push。
 
 ### 10. 收尾
 
 - 更新 `PROJECT_MEMORY.md` 最上方紀錄批次數量、頂點判定、固定試聽分布與驗證結果。
 - 提交前再 fetch；只暫存本次檔案，直接 push `main`。
-- 回報「候選／排除／一般卡／頂點候選／ready／unavailable／disabled」數量，不用模糊的「大約完成」。
+- 回報「候選／排除／一般卡／頂點候選／ready／unavailable／disabled／Spotify 接好・沒有・待補」數量，不用模糊的「大約完成」。
 
 ### 10.5 頻率光譜的小表（2026-12-23 起）
 

@@ -141,6 +141,7 @@ node scripts/kv-token-check.mjs      # 會寫一個測試鍵、讀回、刪掉�
   ```bash
   node scripts/kv-from-manifest.mjs <manifest.json> publish-stage/kv-<批>-<stamp>.json
   npx -y wrangler@4 kv bulk put publish-stage/kv-<批>-<stamp>.json --namespace-id 5f65e74b17d644b68a3f542b08a5c105 --remote
+  node scripts/spotify-link.mjs <manifest.json> --write     # Spotify 連結（2026-12-28 起必做，ALBUM_ONBOARDING §5.8）
   node scripts/verify-wave-kv.mjs <stamp> <批…>
   ```
   **一定要寫 `wrangler@4`**：`--remote` 是 v4 的旗標，雲端沒有預裝 wrangler，裸的 `npx wrangler` 可能抓到 v3 而直接報錯

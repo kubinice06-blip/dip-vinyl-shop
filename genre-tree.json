@@ -1,11 +1,11 @@
 {
- "產出日期": "2026-12-26",
+ "產出日期": "2026-12-28",
  "minNode": 20,
  "genres": [
   {
    "id": "rock",
    "zh": "搖滾",
-   "count": 5391,
+   "count": 5397,
    "children": [
     {
      "id": "jrock-asia",
@@ -154,7 +154,7 @@
     {
      "id": "indie-alt",
      "zh": "獨立另類",
-     "count": 1017,
+     "count": 1019,
      "children": [
       {
        "id": "indie-rock",
@@ -248,7 +248,7 @@
     {
      "id": "psych-prog",
      "zh": "迷幻前衛",
-     "count": 763,
+     "count": 766,
      "children": [
       {
        "id": "prog",
@@ -258,7 +258,7 @@
       {
        "id": "psych",
        "zh": "迷幻搖滾",
-       "count": 333
+       "count": 335
       },
       {
        "id": "art-rock",
@@ -344,7 +344,7 @@
     {
      "id": "roots-other",
      "zh": "根源其他",
-     "count": 179,
+     "count": 180,
      "children": [
       {
        "id": "roots",
@@ -369,7 +369,7 @@
   {
    "id": "jazz",
    "zh": "爵士",
-   "count": 4841,
+   "count": 4855,
    "children": [
     {
      "id": "bop",
@@ -490,7 +490,7 @@
     {
      "id": "contemporary",
      "zh": "當代與 Nu Jazz",
-     "count": 961,
+     "count": 978,
      "children": [
       {
        "id": "nu-jazz",
@@ -593,7 +593,7 @@
     {
      "id": "soul-jazz",
      "zh": "Soul Jazz / 管風琴",
-     "count": 213,
+     "count": 214,
      "children": [
       {
        "id": "groove",
@@ -647,12 +647,12 @@
   {
    "id": "electronic",
    "zh": "電子",
-   "count": 3249,
+   "count": 3491,
    "children": [
     {
      "id": "ambient",
      "zh": "Ambient / Drone",
-     "count": 1690,
+     "count": 1713,
      "children": [
       {
        "id": "drone",
@@ -683,6 +683,48 @@
        "id": "new-age",
        "zh": "New Age",
        "count": 84
+      }
+     ]
+    },
+    {
+     "id": "downtempo",
+     "zh": "Trip-hop / Downtempo",
+     "count": 888,
+     "children": [
+      {
+       "id": "chillout",
+       "zh": "Chillout / Lounge",
+       "count": 384
+      },
+      {
+       "id": "ambient",
+       "zh": "偏 Ambient",
+       "count": 375
+      },
+      {
+       "id": "trip-hop",
+       "zh": "Trip-hop",
+       "count": 236
+      },
+      {
+       "id": "beats",
+       "zh": "Instrumental Hip-hop / Beats",
+       "count": 74
+      },
+      {
+       "id": "chillwave",
+       "zh": "Chillwave / Synthwave",
+       "count": 64
+      },
+      {
+       "id": "nu-jazz",
+       "zh": "Nu Jazz / Acid Jazz",
+       "count": 58
+      },
+      {
+       "id": "folktronica",
+       "zh": "Folktronica / Indietronica",
+       "count": 52
       }
      ]
     },
@@ -734,51 +776,9 @@
      ]
     },
     {
-     "id": "downtempo",
-     "zh": "Trip-hop / Downtempo",
-     "count": 723,
-     "children": [
-      {
-       "id": "chillout",
-       "zh": "Chillout / Lounge",
-       "count": 384
-      },
-      {
-       "id": "ambient",
-       "zh": "偏 Ambient",
-       "count": 375
-      },
-      {
-       "id": "trip-hop",
-       "zh": "Trip-hop",
-       "count": 236
-      },
-      {
-       "id": "beats",
-       "zh": "Instrumental Hip-hop / Beats",
-       "count": 74
-      },
-      {
-       "id": "chillwave",
-       "zh": "Chillwave / Synthwave",
-       "count": 64
-      },
-      {
-       "id": "nu-jazz",
-       "zh": "Nu Jazz / Acid Jazz",
-       "count": 58
-      },
-      {
-       "id": "folktronica",
-       "zh": "Folktronica / Indietronica",
-       "count": 52
-      }
-     ]
-    },
-    {
      "id": "idm",
      "zh": "IDM / Glitch",
-     "count": 532,
+     "count": 533,
      "children": [
       {
        "id": "ambient-idm",
@@ -852,7 +852,7 @@
     {
      "id": "bass",
      "zh": "Dub / Bass",
-     "count": 435,
+     "count": 468,
      "children": [
       {
        "id": "dub",
@@ -879,7 +879,7 @@
     {
      "id": "noise",
      "zh": "實驗與噪音",
-     "count": 369,
+     "count": 379,
      "children": [
       {
        "id": "harsh",
@@ -906,7 +906,7 @@
     {
      "id": "house",
      "zh": "House",
-     "count": 357,
+     "count": 366,
      "children": [
       {
        "id": "deep",
@@ -953,7 +953,7 @@
     {
      "id": "industrial",
      "zh": "Industrial / EBM",
-     "count": 353,
+     "count": 354,
      "children": [
       {
        "id": "dark-ambient",
@@ -1022,12 +1022,12 @@
   {
    "id": "soul",
    "zh": "靈魂放克",
-   "count": 1659,
+   "count": 1694,
    "children": [
     {
      "id": "classic-rnb",
      "zh": "經典 R&B / Doo-wop",
-     "count": 894,
+     "count": 896,
      "children": [
       {
        "id": "funk",
@@ -1074,7 +1074,7 @@
     {
      "id": "funk",
      "zh": "Funk / P-Funk",
-     "count": 814,
+     "count": 818,
      "children": [
       {
        "id": "soul-side",
@@ -1117,7 +1117,7 @@
     {
      "id": "neo-soul",
      "zh": "Neo-Soul",
-     "count": 187,
+     "count": 210,
      "children": []
     },
     {
@@ -1147,19 +1147,19 @@
     {
      "id": "contemporary",
      "zh": "當代 R&B",
-     "count": 82,
+     "count": 85,
      "children": []
     },
     {
      "id": "psych-soul",
      "zh": "迷幻靈魂",
-     "count": 52,
+     "count": 54,
      "children": []
     },
     {
      "id": "world",
      "zh": "各國靈魂",
-     "count": 10,
+     "count": 11,
      "children": []
     }
    ]
@@ -1167,12 +1167,12 @@
   {
    "id": "hiphop",
    "zh": "嘻哈 R&B",
-   "count": 1673,
+   "count": 1780,
    "children": [
     {
      "id": "underground",
      "zh": "地下與抽象",
-     "count": 543,
+     "count": 644,
      "children": [
       {
        "id": "instrumental",
@@ -1182,7 +1182,7 @@
       {
        "id": "abstract",
        "zh": "抽象與實驗",
-       "count": 145
+       "count": 147
       },
       {
        "id": "east-coast",
@@ -1300,7 +1300,7 @@
     {
      "id": "conscious",
      "zh": "Jazz Rap / Conscious",
-     "count": 243,
+     "count": 246,
      "children": [
       {
        "id": "jazz-rap",
@@ -1349,7 +1349,7 @@
     {
      "id": "asia-rap",
      "zh": "亞洲嘻哈",
-     "count": 106,
+     "count": 108,
      "children": [
       {
        "id": "tw-cn",
@@ -1377,7 +1377,7 @@
     {
      "id": "uk-euro",
      "zh": "英國與歐陸",
-     "count": 74,
+     "count": 75,
      "children": [
       {
        "id": "uk",
@@ -1484,7 +1484,7 @@
   {
    "id": "folk",
    "zh": "民謠",
-   "count": 1302,
+   "count": 1304,
    "children": [
     {
      "id": "songwriter",
@@ -1536,7 +1536,7 @@
     {
      "id": "psych-folk",
      "zh": "迷幻與怪奇民謠",
-     "count": 221,
+     "count": 222,
      "children": [
       {
        "id": "british",
@@ -1671,7 +1671,7 @@
     {
      "id": "world-folk",
      "zh": "各地傳統民謠",
-     "count": 127,
+     "count": 128,
      "children": [
       {
        "id": "latin",
@@ -1719,12 +1719,12 @@
   {
    "id": "pop",
    "zh": "流行",
-   "count": 1194,
+   "count": 1211,
    "children": [
     {
      "id": "jp-pop",
      "zh": "日本流行 / City Pop",
-     "count": 271,
+     "count": 274,
      "children": [
       {
        "id": "city-pop",
@@ -1761,7 +1761,7 @@
     {
      "id": "synth",
      "zh": "合成器流行",
-     "count": 254,
+     "count": 256,
      "children": [
       {
        "id": "synthpop",
@@ -1788,7 +1788,7 @@
     {
      "id": "art-pop",
      "zh": "藝術流行",
-     "count": 183,
+     "count": 190,
      "children": [
       {
        "id": "baroque",
@@ -1815,7 +1815,7 @@
     {
      "id": "indie-pop",
      "zh": "獨立流行",
-     "count": 173,
+     "count": 177,
      "children": [
       {
        "id": "dream",
@@ -1847,7 +1847,7 @@
     {
      "id": "pop-rock",
      "zh": "流行搖滾",
-     "count": 135,
+     "count": 136,
      "children": [
       {
        "id": "new-wave",
@@ -1952,12 +1952,12 @@
   {
    "id": "world",
    "zh": "世界",
-   "count": 1206,
+   "count": 1216,
    "children": [
     {
      "id": "reggae",
      "zh": "Reggae / Dub",
-     "count": 535,
+     "count": 542,
      "children": [
       {
        "id": "roots",
@@ -2021,7 +2021,7 @@
     {
      "id": "latin",
      "zh": "拉丁 / 古巴",
-     "count": 201,
+     "count": 202,
      "children": [
       {
        "id": "salsa",
@@ -2097,7 +2097,7 @@
     {
      "id": "asia",
      "zh": "亞洲",
-     "count": 60,
+     "count": 62,
      "children": []
     },
     {

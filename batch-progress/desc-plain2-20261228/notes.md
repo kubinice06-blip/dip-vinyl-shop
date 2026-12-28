@@ -1,0 +1,69 @@
+# 給店主看的（主線審稿記下）
+年份、標籤對不上的逐張寫在 `rows/<名稱>-notes.txt`（各代理的 `!` 行）。
+
+## 卡池重複（同一張專輯兩張卡）
+- #362 Isaac Hayes《Shaft》／#363《Shaft: Music From the Soundtrack》
+- #579 Otis Redding《Complete & Unbelievable: The Otis Redding Dictionary of Soul》／#580《The Dictionary of Soul》
+- #896 王菲 Faye Wong《浮躁》／#897 王菲《浮躁》
+
+## 資料太薄，可考慮補查
+- #892 武田和命《Gentle November》、#885 張學友《吻別》、#855 Χατζιδάκις《Ο μεγάλος ερωτικός》、#623 RHYMESTER《リスペクト》（沒有任何聽感來源，沒寫聽感）
+
+# 主線審稿改了什麼
+只有一個來源的感受字眼改成「有樂評說」或拿掉：#198、#204、#292、#293、#399、#494、#497；#142 樂手人數、#363 前奏長度（講的是單曲版）、#445 第幾張專輯（來源不一）改成不寫死；#505、#773 同樣改成「有樂評說」。
+- 補查名單再加：#929 1000 Eyes《Duality》、#938 1976《耳機裡的新浪潮》（只有標籤或文案，沒寫聽感）
+- 補查名單再加：#1752 Case《Open Letter》、#1782 Cedar Walton《A Night at Boomers, Vol. 1》、#1785 Celeste Legaspi、#1787 Celia Cruz & Ray Barretto、#1868 郭芝苑、#1893 呂泉生
+- 補查名單再加：#1930 Co-Fusion《Co-fu》、#1823 Gerhardt／Korngold（分不清是哪一張）
+- 補查名單再加（資料太薄）：#2078 deca joins《浴室》、#2090 delayde、#2185 DJ Deeon、#2187 DJ Jubilee、#2010 Dan Curtin、#2045 David Jahson；#2047 The Loft 合輯分不出第一或第二輯
+- 補查名單再加：#2218 Don Carlos《Suffering》（資料薄）
+- 補查名單再加（資料薄）：#2259 DSPS、#2273 Duo Kribo 原聲帶、#2275 Dusko Goykovich、#2286 E.S.G.、#2292 Earl Sixteen
+- 補查名單再加（資料薄）：#2469 Fast Eddie、#2494 Fermáta、#2496 Fernanda y Bernarda de Utrera
+- 補查名單再加（資料薄）：#2307 Ebi《Tapesh》、#2310 ECD、#2314 Eddie Fowlkes、#2325 Gismonti《Água e Vinho》、#2341 Arvanitaki；版本查不到：#2347 Schumann 舒伯特、#2349 Schwarzkopf《Wolf: Lieder》；標籤：#2321 Edna Gallmon Cooke 卡標 soul，其實是福音
+- 待核：#2429 Eva Olmerová 可能就是《Jazz Feeling》；#2438 MacColl & Lloyd 這張只有 MacColl 一人唱，卡片藝人名可能要改；補查名單再加 #2416 Esplendor Geométrico
+- 待核年份：#2698 de Peyer／Amadeus《Mozart: Clarinet Quintet》卡 1968，查到是 1975 錄、1976 發行
+- 待核：#2542 Franco Vol.2 卡 1989 是 CD 再發年（原始 1976）；#2547《Guys and Dolls》卡標 jazz，其實是百老匯音樂劇；補查名單再加 #2535 傅聰《Nocturnes》、#2545 Corelli《Turandot》
+- 待核年份：#2564《Le Samouraï》卡 2018 是黑膠重發年（原作 1967）、#2589 Fennell 卡 1959（研究稿說是 1990 CD 合輯）、#2597 Kreisler 全集分不出哪一套、#2626 g.o.d 卡 1998（1999-01 發行）、#2630 Gabriela Ortiz 卡 2023（首演年，專輯可能 2024）、#2643 Gang Starr 卡 1990（1991-01 發行）、#2738／#2739 Googoosh 都是彙整盤
+- 補查名單再加（資料薄）：#2552 Frank Wakefield、#2560 Knuckles 合輯、#2576《Open Sesame》、#2599 Reiner Kijé、#2624 G-Schmitt
+- 補查名單再加（資料薄）：#2780 Guarneri 貝多芬、#2784 Manusardi、#2785 Novaes（卡 1957 查不到出處）、#2794 Csík
+- 待核年份：#2821 Hank Williams Sings 卡 1952（查到 1951-11）、#2851 Hazard《North》卡 1998（維基 1999）
+- 補查名單再加（資料薄）：#2803 H.O.T.《Resurrection》、#2823 Hans Koller、#2828 Haranga、#2846 HAT、#2850 Hayedeh《Sogand》、#2869 Hello Meteor、#2888 Henck／Stockhausen；#2866 Holliger 那張可查證「尹伊桑 1967 被綁架、Carter 聲援」當鉤子
+- 待核年份：#3078 Jacky Terrasson 卡 1995（維基 1994）
+- 主線改字：#2987 Idris Muhammad〈Loran's Dance〉的「他」會看成 Grover Washington，改寫名字
+- 待核年份：#2940 Alizadeh & Omoumi 卡 1987（波斯文維基 2001）、#2947 許常惠《鄉愁三調》卡 1959 是創作期間、#2963 黃秉冀《침향무》卡 1978（韓文維基 1974）、#2988 Friedman 卡 1936（套裝 1999 發行）、#3041 Cage Freeman Etudes 1–2 卡 1994（1993 已有評論）
+- 補查名單再加（資料薄）：#2917 Hong Kong Express、#2939 Salgán、#2947 許常惠、#2955 Humpback Oak《Ghostfather》、#2997 Kalniņš《4. simfonija》、#3017 Infiniti《Skynet》、#3022 Inoyama Land、#3024 Instinct
+- 待核：#3279 Răducanu《Jazz în Țara Mea》卡 1976（多數來源 1967）、#3296 Lhévinne 全集卡 1936（後編 3CD，錄到 1942）、#3291 Bolet／Liszt 分不出哪一冊、#3259 Williams／Rodrigo 合在一張的是 1992 版；標籤：#3273《Back to Back》卡標 classical，其實是爵士；補查名單再加 #3278 Răducanu《Jazz în Trio》
+- 待核標籤：#3119《janet.》卡只標 hiphop（以 R&B 為主）、#3142 Jean Adebambo 卡標 world／soul（英國雷鬼 lovers rock）；年份：#3144 Caussimon 卡 1970 是錄音年（1971 發行）
+- 補查名單再加（資料薄）：#3106 Ehnes《Bartók》、#3122 Jarcha、#3123 Heifetz《Scottish Fantasy》、#3138 Jazz Focus 65、#3142 Adebambo、#3145《Snowtown》
+- 待核年份：#3249 Talbot《The Lord's Supper》卡 1978（多數 1979）；補查名單再加 #3229 Digweed《Sydney》、#3231 Gluck《Orfeo》
+- 待核年份：#3375 Karimata《Pasti》卡 1986（1985／1987 兩說）、#3372 Růžička 卡 1980（1979）；補查名單再加（資料薄）：#3372 Růžička、#3375 Karimata、#3377 Böhm《四季》、#3394 Katedra、#3398 Stobart
+- 待核年份：#3193 Joe Bataan 卡 1971（多數 1972）、#3196 Henderson《Inner Urge》卡 1964 是錄音年（1966 發行）、#3307 José José《Secretos》卡 1984（1983）、#3315 Juan Gabriel 卡 1977 是錄音年（1978）、#3316 Juaneco 卡 1970（多數 1972）；標籤：#3313 Jr. Walker 卡有 hiphop，其實是 Motown 靈魂樂
+- 補查名單再加（資料薄）：#3158 Jerusalem Quartet、#3169 Jim Spencer、#3331 Jumprava、#3338 Junior Ross、#3349 K. Hand
+- 待核年份：#3408 灰野敬二卡 2017 是重發年（原版 1981）、#3420 Clarkson《Breakaway》卡 2003（2004-11 發行）；標籤：#3433 Dorham 卡有 world、#3446 Kerri Chandler 卡有 rock
+- 待核年份：#3505 Kourosh Yaghmaei《Gol-e Yakh》卡 1973 是單曲年、#3515《Knife in the Water》卡 2016 是再發年（1962 電影）；版本：#3522 Masur／孟德爾頌分不清哪一套；補查名單再加 #3531 La Paquera
+- 待核年份（很確定錯）：#3466 Kim Jung Mi《Now》卡 1968，實際 1973；補查名單再加 #3482 Klaus Renft Combo、#3487 Knxwledge《Klouds》
+- 主線改字：#3648 Llach 的 revulsió 譯「反感」（原稿寫嘔吐）；#3435 Dorham 改成「有樂評說」
+- 待核：#3565 Melchior《Wagner: Arias》卡 1940 對不上任何發行、#3571 Lead Belly 卡 1994 是 CD 重發年（1948 錄、1953 首發）、#3587 Leeway 卡 1988（1989-01）、#3589 Lefthanded 卡 1987（1986）、#3595 Tristano 卡 1978 是美國版（日本 1976）；補查名單再加 #3556 Larry Marshall、#3589 Lefthanded
+- 待核年份：#3662 Lorelei 卡 1995（1994 兩說）、#3678 Los Wembler's 卡 1972（1971）、#3681《Y volveré》卡 1969（1970）、#3691 Louis Philippe 卡 1986（1987）；標籤：#3661 McKennitt 卡有 electronic，其實是凱爾特民謠
+- 補查名單再加（資料薄）：#3678 Los Wembler's、#3680 Los Ángeles Negros、#3691 Louis Philippe
+- 補查名單再加（資料薄）：#3755 Madame Edwarda、#3758 Madball《Droppin' Many Suckers》、#3789 MALTA《Sparkling》
+- 待核：#3810 Bliziński 卡 1980（1979）、#3819 Yudina／Mozart 卡 1996 是後來的 CD、#3834 Marion Sumner 卡 1979（1980）、#3843 Dietrich 卡 1964 是錄音年（1965 發行）；標籤：#3811 Margo Price 卡標 folk（鄉村）、#3848 Vandellas 卡有 hiphop（Motown）
+- 補查名單再加 #3819 Yudina、#3839 Mark Dresser、#3704 Pavarotti、#3750 Maceo Parker《Us》
+- p078 待核：#3878 Mater Suspiria Vision 卡 2011（AllMusic 2010）、#3881 Mattie Moss Clark 卡 1971（另有 1972 說）、#3897 Mazhar ve Fuat 卡 1971（1973）；標籤：#3881 卡標 soul（福音合唱）、#3890 Maxine Brown 卡有 hiphop（60 年代靈魂樂）
+- 補查名單再加 #3878 Mater Suspiria Vision、#3881 Mattie Moss Clark
+- p079 待核：#3942 Mess 卡 1975 是錄音年（專輯 1995 才發行）；#3929 Memphis Slim《At the Gate of Horn》錄音室／現場兩說，稿子寫錄音室
+- p080 待核：#3968 Prokop《Město ER》1971／1972 兩說、#3999《Amnesia》卡 2011（遊戲 2010）；標籤：#3998 Miki Howard 卡標 jazz（R&B）
+- 補查名單再加 #3931 Menuets、#3935 Mercedes Sosa《Traigo un pueblo》、#3969《We'll Remember Komeda》、#3990 Mihály Dresch
+- p081 待核：#4006 Miles Davis Vol.1 卡 1955（1956）、#4008《Miles in Tokyo》卡 1969 是日本首發（1964 錄音）、#4010《Pangaea》卡 1975 是錄音年（1976 發行）、#4021 Milton Henry 卡 1985（1984）、#4035 Mengelberg 卡 1989（1988 錄、1990 發行）、#4049 Mocca 2002／2003 兩說；標籤：#4021 卡標 world（雷鬼）、#4036 MISIA 卡有 hiphop（R&B）
+- 補查名單再加 #4021 Milton Henry、#4023 MindSpring Memories、#4033 Maisky《Arpeggione》
+- p083 待核：#4132 Müzeyyen Senar 卡 1977（1972／1977／2004 三說）、#4143 Naná/Angelo/Novelli 卡 1974（多數 1975）、#4149 Nat King Cole《The Christmas Song》卡 1960（此名 1962 起）；主線改：#4145 刪「她唱得很貼近」
+- 補查名單再加 #4122 Mystic Eyes
+- p084 待核：#4157 Milstein《Paganiniana》卡 1975 是錄音年（1984？首發）、#4176 Neil Young《Chrome Dreams》卡 1977 是試聽盤（2023 發行）、#4178 Melba 卡 1913 查不到此名發行、#4189 New Risen Throne 卡 2007（AllMusic 2008）、#4191 Neşet Ertaş 卡 1999 是重出年
+- 補查名單再加 #4178 Melba、#4188／#4189 New Risen Throne
+- p082 待核：#4052 Modern Jazz Big Band 65（1965／1966）、#4057 Mohanik 卡 2014 查不到發行年、#4079 Rosenthal《Chopin: Piano Works》卡 1942 對不到版本、#4081 Molelekwa 卡 2000（1998）、#4082 Mother Earth 卡 1993（1994 年 2 月？）、#4092 Mr. Fingers《Ammnesia》卡 1988（1989）；標籤：#4053 Modern Talking 卡標 soul（synth-pop）
+- 補查名單再加 #4095 Mr. Sirius《Dirge》、#4079 Rosenthal、#4096 mt. fujitive
+- p085 待核：#4208 Harnoncourt《The Symphonies》內容只有第四、五號、#4226 Nocturnal Emissions 卡 1981（一說 1980）、#4221 No Brain 第一張正規專輯兩說
+- 補查名單再加 #4204 Night Lovell、#4207 Nikhil Banerjee、#4217／#4218 Nisvanis
+- p088 待核：#4393 Pavement《Summer Babe》卡 1993（單曲 1991）、#4400 Pepe Romero《Aranjuez》同一組人 1992 另有重錄版
+- 補查名單再加 #4400 Pepe Romero、#4369 Patrick Cowley《Menergy》
+- p086 待核：#4251 O.V. Wright 1971／1972 兩說、#4256 Oddział Zamknięty 卡 1984 黑膠（1983 卡帶）、#4294 Ordo Rosarius 2000／2001 兩說
+- 補查名單再加 #4259 OGRE YOU ASSHOLE、#4281 One Arc Degree、#4298 Orhan Gencebay

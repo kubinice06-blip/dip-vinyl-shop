@@ -6,11 +6,122 @@
 - 做法：三個答案背後同一個原因，換成生活裡另一件小事來寫，加一句沒說出口的心情；唱片的最後一句扣回標題，不推薦、不勸、不預告。64 份都是不一樣的小事、不一樣的唱片。寫法在 `MOOD_QUIZ_PLAN.md`。
 - 檔案：`batch-progress/mood-quiz-v2/heart1.txt`、`heart.mjs`（多擋指著人說的字、跟選項太近的字）、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：`heart.mjs` 檢查通過，試玩頁 360／390／1100 都玩過，沒有錯誤。線上的測驗沒動。
 
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 3 批：1,500 張上線，累計 4,300
+
+- 接 PR #769、#770 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p056–p085，共 1,500 張（1 張原稿就合格沒動）；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤、版本對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 4,200 張，接著做。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜補 Spotify 連結 w87：淨增 313 張，試聽換 5 張、撤 6 張
+
+- **摘要**：用 Apple 的正式盤名搜 Spotify，每軌秒數與 Apple 版比對後收。寫 317 張、複核撤 8 張（配到同名新專輯、只收全集一集或一軌等），另補 4 張。缺口 4,347 → **4,034**（卡池 23,286）。
+- **古典搜法**：改用「盤名＋演出者」，只搜盤名會拿到同曲別人的錄音。
+- **教訓**：秒數相同只證明 Spotify 和 Apple 是同一張，Apple 配錯會一起錯（Irish Coffee 1971 兩邊都配到 2004 年新專輯）。寫入前先跑 `sp-recheck.mjs`。
+- **待查**：Mississippi John Hurt《Worried Blues》簡介點名的歌，和 MusicBrainz 的 1964 年原盤歌單對不上。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`rv-batches/sp-208.json`、`sp-dur.mjs`、`sp-recheck.mjs`、`pv-withdraw.mjs`、`kv-fix-20261228d.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回 w87 317/317、修正 12/12；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 2 批：1,450 張上線，累計 2,800
+
+- 接 PR #769 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p027–p055，共 1,450 張；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤、版本對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 5,700 張，接著做。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 1 批：1,350 張上線
+
+- 店主：「改剩下的簡介」。範圍＝11–12 月重寫線＋嚴重線的一般卡 8,500 張（都已有研究稿），改成看得懂的白話，聽起來怎樣要兩個不相干來源都說到才寫；另 1,166 張（12-24 查過資料的）只做聽感逐句核對，排在後面。
+- 做法：50 張一份，代理照 `prompt.md` 重寫 → 機器檢查 → **主線逐張讀完** → 上 KV → 前台核對 → 同步 onboarding manifest。經典度高的先。
+- 這批完成 p001–p026、p100，共 1,350 張（1,348 張改寫、2 張原稿就好不動）；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 主線改了哪些、卡池重複的 3 組、資料太薄可補查的名單：`batch-progress/desc-plain2-20261228/notes.md`；年份與標籤對不上的逐張寫在 `rows/*-notes.txt`，未改卡片資料，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（PLAN、prompt、tools、out、rows）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 7,150 張，同一條線接著做；重建工作檔時用 `tools/order.json` 對編號。
+
+### 2026-12-28｜dip-vinyl-shop｜Spotify 錯連結全池稽核：更正 83 張、新接 14 張
+
+- **稽核**：18,958 條已接連結對專輯頁比歌手、盤名、曲數，人工看過約 1,150 條可疑的。換成正確專輯 50 張（單曲、重混、翻唱、同名別張等），33 張拿掉錯連結等補。這個查法抓不到「名稱都對、但其實是別次錄音」的。
+- **新接**：w85 12 張、w86 2 張。卡池 23,286 張，缺口 4,328 → **4,347**（拿掉的比補上的多）。
+- **試聽**：Hank Mobley Quartet、Kertész《新世界》換成正確錄音。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`aud-linked.mjs`、`sp-pool.mjs`、`kv-fix-20261228c.json`、`pv-fix-1228c.json`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回更正 83/83、w85 12/12、w86 2/2；`yt-player-test --quick` 26/26；`pv-check` 試聽抽查 40/40。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜Newtone downtempo 線收尾：第 6–10 批 199 張上架，全線 433 張、藝人介紹 285 位
+
+- **全線**：店主「先上架」的 506 張 → 名單整理剩 472 → 上架 433（第 1–5 批 234 已由 #763 上線）。研究與審稿時再刪 39 張：EP 且 MusicBrainz 查無、單曲、DJ 混音、池裡已有的、查不到資料或沒有可靠封面；逐張理由在 `batch-progress/newtone-20261228/drop.json`。
+- **寫入（已即時生效）**：`card_catalog` 199、KV 簡介與封面、試聽。seed 23,087 → 23,286，PR 合併後才進卡池。
+- **修正**：第 2 批 Paul White《Paul White and the Purple Brain》補上試聽。iTunes 搜尋 API 中途回 403 被記成「查無」，改用 Apple Music 網頁重搜（`05c-apple3.py`）。
+- **子曲風**：369 位查不到標籤的藝人寫進 `genre-artist-map.json`（標籤落空時才用），全池未落位歸零。
+- **待補**：433 張裡 143 張接好 Spotify、4 張確認沒有、286 張因每日額度用完待補；`media-gaps` 線正在掃全池缺口，這條線不重複補。62 張 Apple 沒有上架，沒有試聽。
+- **主要檔案**：`batch-progress/newtone-20261228/`（`rulings.md`、`write/`、`research/`）、`onboarding-manifest-newtone-b*.json`、`desc-tools/batches/artist/*/ar-d-{974..978}*`、`data/artist-intros/`、`seed_cards.json`、`genre-artist-map.json`、`genre-tree.json`、`card-subgenres.json`、`data/mood/`、`draw-covers/`、試聽地圖。
+- **驗證**：十批 `verify-album-onboarding --published` 皆 0 error；`build-card-moods` 錨點 104/104；`qa-artist` 只剩長度差幾個字的提醒。
+
+### 2026-12-28｜dip-vinyl-shop｜Newtone 新卡補 Spotify 連結 11 張（w84）
+
+- Newtone 新卡 109 張沒連結，用 Apple 正式盤名比歌手頁配到 11 張（每軌秒數與 Apple 相同），寫入 KV、讀回 11/11。卡池 23,087 張，缺口 4,147。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-plan-w84.json`）。
+- 驗證：`kv-readback` 11/11；沒有改前端檔案。
+
+### 2026-12-28｜dip-vinyl-shop｜Spotify 連結再補 80 張、修正 11 張接到單曲的
+
+- **連結**：w82 72 張、w83 8 張寫入 KV，讀回 72/72、8/8。缺口 4,124 → **4,049**（11 張修正裡有 5 張拿掉連結）。
+- **修正 11 張**：整張專輯接到同名單曲。6 張換成整張，5 張 Spotify 沒找到整張、先拿掉（張清芳《激情過後》、John Holt 兩張、Gombloh、Bong Peñera）。讀回 11/11。
+- **試聽**：Pollini 蕭邦練習曲、Joshua Bell《The Red Violin》、de Larrocha《Iberia》改到正確錄音；James Moody《With Strings》撤掉錯的，目前沒有試聽。
+- **程式**：`sp-apply.mjs` 以裁定上的 ID 為準、古典卡第一個候選被退後繼續看下一個、退過的不重複出題、3 軌以內單曲先送審；新增 `sp-official-artists.mjs`、`sp-linked-pages.mjs`。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- **驗證**：播放器測試 26/26、`pv-check` exit 0、所有 .mjs `node --check` 通過。
+
+### 2026-12-28｜dip-vinyl-shop｜心情選歌、猜你喜歡換圖示，歌荒救星副標題照店主的版本改
+
+- 店主：「猜你喜歡的icon 占卜球換到心情選歌 然後裡面的愛心換成黑膠唱片」「猜你喜歡的icon再想 提案十個」「副標題都要改」，看過十個提案後選 3 號，並貼回改好的副標題。
+- **圖示**（`dip-nav.js` 的 `HUB_PIX`）：心情選歌＝占卜球裡一張黑膠；猜你喜歡＝三位藝人，中間那位紅色。原本心情選歌「戴耳機的臉」不用了。
+- **副標題**（`index.html`）：首頁改了心情選歌、類型挑片、猜你喜歡；店內挖寶頁改了心情選歌、類型挑片。其他幾句店主保留原文。文字以店主貼回來的為準，不要自行潤飾。
+- 主要檔案：`dip-nav.js`、`index.html`、`404.html`、`pvp.html`、`music-map.html`（後三個只換版號）。
+- 驗證：首頁與店內挖寶頁在手機（390、320）與桌機看過截圖，首頁每句照店主的斷行（心情選歌最後一行較長，用 `<br>` 固定，不然前兩行會併成一行），沒有橫向捲動、沒有錯誤。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜Newtone downtempo 線：第 1–5 批 234 張上架、藝人介紹 144 位
+
+- **店主 12-28**：「先上架」。名單是 newtone-records.com 的 downtempo 分類挑出的 506 張（恍惚 356＋頹靡 150，12-26 店主：「506張全上」），刪掉規則不收的（DJ 混音輯、別人歌曲的選輯、池裡已有的、換顏色重複的）剩 472 張，分 10 批。
+- **寫入（已即時生效）**：`card_catalog` 234、KV 簡介與封面 468 鍵、Spotify 連結（第 1–2 批接好 92，第 3–5 批大多因每日額度用完先標待補）。seed 22,853 → 23,087，要等 PR 合併才進卡池。
+- **做法**：研究時同一趟查藝人，簡介和藝人介紹一起寫；流程、每支腳本、刪掉的卡與理由都在 `batch-progress/newtone-20261228/rulings.md`。MusicBrainz 忙線，身分改查 Lidarr 的 MusicBrainz 鏡像（同一組 MBID）。
+- **待補**：Spotify 額度回來後 `node scripts/spotify-link.mjs --pending` 再 `--write`；約 200 張新卡還沒有子曲風標籤（`warm-album-genres.mjs` 也靠同一個額度）。
+- **主要檔案**：`batch-progress/newtone-20261228/`、`onboarding-manifest-newtone-b0[1-5].json`、`batch-progress/spotify-links/newtone-b*.json`、`batch-progress/mood-axes/score-newtone-b0[1-5]/`、`desc-tools/batches/artist/*/ar-d-{969..973}*`、`data/artist-intros/`、`seed_cards.json`、`data/mood/`、`genre-tree.json`、`card-subgenres.json`、`draw-covers/`、試聽地圖。
+- **驗證**：五批 `verify-album-onboarding --published` 皆 0 error；`build-card-moods` 錨點 104/104；`qa-artist` 五批只剩兩位差幾個字的長度提醒。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜續補 Spotify 連結 55 張（改用 Apple 正式盤名找），修正配錯的試聽 4 張、連結 2 張
+
+- 店主：「繼續找連結」。很多卡找不到，是因為 Spotify 用唱片公司正式盤名，跟卡片寫的不同；改用已配好的 Apple 專輯正式盤名去比，接上 55 張。缺口 4,178 → 4,124。
+- 試聽播到別張專輯的 4 張改成沒有試聽（The Gap Band 1977、Mandrilland、The Magic of Teresa Carpio、Hirocosmos），Apple 上沒有正確的那張；另有 2 張古典補上 YouTube 試聽。
+- 接錯的 Spotify 2 張：Ultima Thule 1988（連結拿掉、封面換回原盤）、透明なガール（單曲換成整張）。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（`apple-official.*`、`dz-official.*`、`sp-official-*.mjs`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：KV 讀回 55／55 與 2／2；播放器測試 26／26；試聽一致性檢查通過。
+
+### 2026-12-28｜dip-vinyl-shop｜新增專輯固定流程加上「接 Spotify 連結」
+
+- 店主：「要 加進新增專輯的固定流程」。manifest 多一個 `spotify` 欄，批名日期 2026-12-28 起的批次沒查過就過不了 prepare gate；之前的批次不受影響。
+- 新增 `scripts/spotify-link.mjs`：找（KV → MusicBrainz → 條碼 → 文字）、列出待審、裁定、寫 KV。古典一律人工審；額度用完標 `deferred`，可先上架再補。
+- `onboard-wave.sh` 會寫回結論、在 seed 之前寫 KV，另加 `PREP_ONLY=1`；published gate 會回讀 KV 連結。
+- 主要檔案：`scripts/spotify-link.mjs`、`scripts/verify-album-onboarding.mjs`、`scripts/onboard-wave.sh`、`scripts/publish-manifest.mjs`、`ALBUM_ONBOARDING.md` §5.8、`dip-card-create`、`REMOTE_RUNBOOK.md`、`CLAUDE.md`。
+- 驗證：假伺服器測過找、審、退、覆蓋衝突、額度用完、重跑；真資料副本自動接上 7 張全對；published gate 拿已上架的 3 張測，連結對的過、錯的擋下、舊批次照過。`onboard-wave.sh` 只過語法檢查，還沒實跑一整波。
+
+### 2026-12-27｜dip-vinyl-shop＋KV｜一般卡簡介：聽感沒把握的拿掉，1,877 張改完上線
+
+店主看過 100 張試做後說「改吧」。先上線之前的 121 張，再把剩下 2,208 張照同一套做法改完：
+改 1,754 張（寫錯 125、改成有根據的寫法 231、拿掉沒把握的 1,398），不用動 454 張，平均 222 → 215 字。
+經典度 5 分的 250 張另外上網讀樂評，盡量每張都有一句有根據的「聽起來怎樣」。
+規則檔 `desc-tools/prompts/general-desc-base.md` 補上「維基先看」「樂器要對樂手名單」，範本《Quique》同步更新。
+主要檔案：`batch-progress/desc-plain-20261224/`（`prompt-sound.md`、`tools/sound-*`、`rows/sound1–10.json`、`sound/log*.json`、`sound/notes.md`、`s2/`）、`onboarding-manifest-*.json`、`.gitignore`。
+待店主看：年份對不上的 62 張、標籤疑似掛錯的幾張（`sound/notes.md`），卡片欄位都沒動。
+驗證：每批 KV 回讀與前台逐張比對全部一致，CURATED 覆蓋 0；改過的稿過機器檢查、主線審過換上的字。
+
 ### 2026-12-28｜dip-vinyl-shop｜心情選歌改版：先分析為什麼會選，再講心聲（第一組 64 份重寫）
 
 - 店主：「好像還是差一點點」「是不是跟題目脱離太遠了？不能太白話 又不能太不相關」「所以應該要做的是 分析玩家選擇選項背後的深層原因 用心理學角度解讀 然後綜合分析出來 再配合選項回答與推薦專輯」。
 - 做法：第一組 12 個選項先寫出背後的原因（表在 `MOOD_QUIZ_PLAN.md`），三個合起來講成一件事，再挑故事能回答他的唱片，講完故事接回他身上。64 份全部重寫，唱片也重新挑過。「改內文」每一份多寫他選了什麼，方便對照。
 - 檔案：`batch-progress/mood-quiz-v2/heart1.txt`、`heart.mjs`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：`heart.mjs` 檢查通過（64 份、第一句不重複、不唸他選的），試玩頁 360／390／1100 都玩過，沒有錯誤。線上的測驗沒動。
+
 
 ### 2026-12-27｜dip-vinyl-shop｜一般卡簡介：聽感確定才寫，100 張試做（還沒上線）
 
