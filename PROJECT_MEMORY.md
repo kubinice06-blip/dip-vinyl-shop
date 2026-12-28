@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop＋KV｜Newtone downtempo 線：第 1–5 批 234 張上架、藝人介紹 144 位
+
+- **店主 12-28**：「先上架」。名單是 newtone-records.com 的 downtempo 分類挑出的 506 張（恍惚 356＋頹靡 150，12-26 店主：「506張全上」），刪掉規則不收的（DJ 混音輯、別人歌曲的選輯、池裡已有的、換顏色重複的）剩 472 張，分 10 批。
+- **寫入（已即時生效）**：`card_catalog` 234、KV 簡介與封面 468 鍵、Spotify 連結（第 1–2 批接好 92，第 3–5 批大多因每日額度用完先標待補）。seed 22,853 → 23,087，要等 PR 合併才進卡池。
+- **做法**：研究時同一趟查藝人，簡介和藝人介紹一起寫；流程、每支腳本、刪掉的卡與理由都在 `batch-progress/newtone-20261228/rulings.md`。MusicBrainz 忙線，身分改查 Lidarr 的 MusicBrainz 鏡像（同一組 MBID）。
+- **待補**：Spotify 額度回來後 `node scripts/spotify-link.mjs --pending` 再 `--write`；約 200 張新卡還沒有子曲風標籤（`warm-album-genres.mjs` 也靠同一個額度）。
+- **主要檔案**：`batch-progress/newtone-20261228/`、`onboarding-manifest-newtone-b0[1-5].json`、`batch-progress/spotify-links/newtone-b*.json`、`batch-progress/mood-axes/score-newtone-b0[1-5]/`、`desc-tools/batches/artist/*/ar-d-{969..973}*`、`data/artist-intros/`、`seed_cards.json`、`data/mood/`、`genre-tree.json`、`card-subgenres.json`、`draw-covers/`、試聽地圖。
+- **驗證**：五批 `verify-album-onboarding --published` 皆 0 error；`build-card-moods` 錨點 104/104；`qa-artist` 五批只剩兩位差幾個字的長度提醒。
+
 ### 2026-12-28｜dip-vinyl-shop＋KV｜續補 Spotify 連結 55 張（改用 Apple 正式盤名找），修正配錯的試聽 4 張、連結 2 張
 
 - 店主：「繼續找連結」。很多卡找不到，是因為 Spotify 用唱片公司正式盤名，跟卡片寫的不同；改用已配好的 Apple 專輯正式盤名去比，接上 55 張。缺口 4,178 → 4,124。
