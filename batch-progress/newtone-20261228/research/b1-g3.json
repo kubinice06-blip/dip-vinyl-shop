@@ -1,0 +1,1195 @@
+[
+ {
+  "n": 21,
+  "artist": "Silent Poets",
+  "album": "dawn",
+  "type": "album",
+  "typeNote": "官網稱 12 年來首張原創完整專輯",
+  "year": {
+   "value": 2018,
+   "src": "https://silentpoets.net/biography"
+  },
+  "label": "ANOTHER TRIP（自主廠牌；Newtone 標 Lawson Entertainment 2LP）",
+  "facts": [
+   {
+    "text": "Silent Poets 是日本東京的下田法晴的個人計畫，《dawn》是 2018 年發行、相隔 12 年的原創專輯，正逢出道 25 週年。",
+    "src": "https://silentpoets.net/biography",
+    "block": "what",
+    "src2": "https://ja.wikipedia.org/wiki/SILENT_POETS"
+   },
+   {
+    "text": "做法是 dub 為底的 downtempo。",
+    "src": "https://www.houyhnhnm.jp/en/feature/143698",
+    "block": "sound",
+    "src2": "https://silentpoets.net/biography"
+   },
+   {
+    "text": "請來多位國內外歌手與樂手合作，包括饒舌歌手 5lack、NIPPS、D.A.N. 的主唱櫻木大悟、英國歌手 Hollie Cook、こだま和文、Addis Pablo、Leila Adu。",
+    "src": "https://www.newtone-records.com/product/0086264",
+    "block": "story",
+    "src2": "https://www.houyhnhnm.jp/en/feature/143698"
+   },
+   {
+    "text": "下田說這次客座很多，他改成專心把每一首做完整、為每位客人量身做，最難的是最後排曲序。",
+    "src": "https://www.houyhnhnm.jp/en/feature/143698",
+    "block": "story"
+   },
+   {
+    "text": "製作期約一年；下田一年看上百部電影，常常看完電影回來就改了歌的氣氛或編曲。",
+    "src": "https://www.houyhnhnm.jp/en/feature/143698",
+    "block": "story"
+   },
+   {
+    "text": "做法是他先打出 demo，再請樂手照著錄真樂器；〈Tokyo feat. 5lack〉的吉他循環由樂手 Jin Oki 彈。",
+    "src": "https://www.houyhnhnm.jp/en/feature/143698",
+    "block": "sound"
+   },
+   {
+    "text": "櫻木大悟演唱的〈Simple〉是他第一次放饒舌以外的日語歌聲。",
+    "src": "https://www.houyhnhnm.jp/en/feature/143698",
+    "block": "sound"
+   },
+   {
+    "text": "收錄曲〈Asylums for the Feeling〉後來被小島秀夫的遊戲《Death Stranding》選用。",
+    "src": "https://silentpoets.net/biography",
+    "block": "after",
+    "src2": "https://brutus.jp/en/post-433215"
+   }
+  ],
+  "stature": [
+   {
+    "text": "官網稱發行後廣獲好評（自述，非具名媒體）",
+    "src": "https://silentpoets.net/biography"
+   },
+   {
+    "text": "2022 年 Mad Professor 為其中四首做 dub remix 12 吋",
+    "src": "https://ja.wikipedia.org/wiki/SILENT_POETS"
+   },
+   {
+    "text": "〈Asylums for the Feeling〉收進《Death Stranding》",
+    "src": "https://brutus.jp/en/post-433215"
+   }
+  ],
+  "axes": {
+   "classic": 4,
+   "accessibility": 2,
+   "why": "停擺 12 年後的回歸作，遊戲選曲讓它被海外認識；旋律好入耳"
+  },
+  "mood": {
+   "x": 2.0,
+   "y": 1,
+   "z": 0,
+   "why": "dub 慢板、低頻厚、有歌聲旋律；部分依 dub 類型推估"
+  },
+  "genres": [
+   "electronic"
+  ],
+  "artistInfo": {
+   "needed": true,
+   "facts": [
+    {
+     "text": "Silent Poets 1991 年由武藏野美術大學的雷鬼樂團發展而成，1992 年出道。",
+     "src": "https://ja.wikipedia.org/wiki/SILENT_POETS",
+     "slot": "origin",
+     "src2": "https://silentpoets.net/biography"
+    },
+    {
+     "text": "2001 年起成為下田法晴一人的計畫。",
+     "src": "https://ja.wikipedia.org/wiki/SILENT_POETS",
+     "slot": "era"
+    },
+    {
+     "text": "聲音以電影感的 dub 與 downtempo 為特色。",
+     "src": "https://silentpoets.net/biography",
+     "slot": "sound",
+     "src2": "https://ototoy.jp/news/89932"
+    },
+    {
+     "text": "作品收入超過 30 張合輯，包括 Café del Mar 系列。",
+     "src": "https://ja.wikipedia.org/wiki/SILENT_POETS",
+     "slot": "legacy",
+     "src2": "https://silentpoets.net/biography"
+    },
+    {
+     "text": "2013 年停工後復出，成立自主廠牌 ANOTHER TRIP。",
+     "src": "https://ja.wikipedia.org/wiki/SILENT_POETS",
+     "slot": "era",
+     "src2": "https://silentpoets.net/biography"
+    },
+    {
+     "text": "2025 年發行專輯《HOPE》。",
+     "src": "https://brutus.jp/en/post-433215",
+     "slot": "era",
+     "src2": "https://silentpoets.net/biography"
+    }
+   ],
+   "coverage": "full"
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠ packet 的兩張 Bandcamp（Culprate、Mount Eerie 的 Dawn）都是別張；Apple 候選 1337983610 正確。感覺類找不到兩個獨立樂評（試過 04-src.py 二十幾站、日文維基、官網、HOUYHNHNM、OTOTOY、a-indie、BRUTUS、WebSearch 1 次）。"
+ },
+ {
+  "n": 22,
+  "artist": "Nightmares On Wax",
+  "album": "Shape The Future",
+  "type": "album",
+  "typeNote": "第八張錄音室專輯",
+  "year": {
+   "value": 2018,
+   "src": "https://www.clashmusic.com/news/nightmares-on-wax-returns-with-new-album-shape-the-future/"
+  },
+  "label": "Warp",
+  "facts": [
+   {
+    "text": "英國里茲出身的 George Evelyn 以 Nightmares On Wax 名義發行的第八張專輯，2018 年由 Warp 推出。",
+    "src": "https://xlr8r.com/news/nightmares-on-wax-announces-new-album/",
+    "block": "what",
+    "src2": "https://www.popmatters.com/nightmares-on-wax-shape-future-2529622638.html"
+   },
+   {
+    "text": "Evelyn 說這張的製作讓他身心都走遍世界，過程比預期難，他覺得自己必須變得更成熟才能做完。",
+    "src": "https://www.clashmusic.com/news/nightmares-on-wax-returns-with-new-album-shape-the-future/",
+    "block": "story"
+   },
+   {
+    "text": "找了很多外部樂手與歌手，還加了大量弦樂編制；客座有 Andrew Ashong、Jordan Rakei、LSK、Mozez、Sadie Walker。",
+    "src": "https://www.clashmusic.com/news/nightmares-on-wax-returns-with-new-album-shape-the-future/",
+    "block": "story",
+    "src2": "https://www.popmatters.com/nightmares-on-wax-shape-future-2529622638.html"
+   },
+   {
+    "text": "主題圍繞環境、生態與心靈：開場曲〈Back To Nature〉由 Kuauhtli Vasquez 談人與自然的關係，取材自墨西哥 Wixarika 族。",
+    "src": "https://www.popmatters.com/nightmares-on-wax-shape-future-2529622638.html",
+    "block": "story",
+    "src2": "https://www.musicomh.com/reviews/albums/nightmares-on-wax-shape-the-future"
+   },
+   {
+    "text": "〈Deep Shadows〉翻唱 Little Ann 1967 年的歌，因為他覺得專輯需要女性的能量。",
+    "src": "https://www.backseatmafia.com/track-nightmares-on-wax-deep-shadows/",
+    "block": "story"
+   },
+   {
+    "text": "用真樂器的比例高，混 dub、嘻哈、funk、靈魂和 R&B。",
+    "src": "https://www.popmatters.com/nightmares-on-wax-shape-future-2529622638.html",
+    "block": "sound"
+   },
+   {
+    "text": "〈Gotta Smile〉是 dub 味的 house 節奏加吉他和電子聲的派對曲；〈Tomorrow〉是低音很大的 dub。",
+    "src": "https://www.musicomh.com/reviews/albums/nightmares-on-wax-shape-the-future",
+    "src2": "https://www.popmatters.com/nightmares-on-wax-shape-future-2529622638.html",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "musicOMH 稱是 Evelyn 最好的成就之一、也最成熟",
+    "src": "https://www.musicomh.com/reviews/albums/nightmares-on-wax-shape-the-future"
+   },
+   {
+    "text": "PopMatters 認為比前作更完整、更有自信",
+    "src": "https://www.popmatters.com/nightmares-on-wax-shape-future-2529622638.html"
+   }
+  ],
+  "axes": {
+   "classic": 3,
+   "accessibility": 2,
+   "why": "穩定的中後期作品"
+  },
+  "mood": {
+   "x": 2.3,
+   "y": 0,
+   "z": 1,
+   "why": "慢而溫暖、有歌聲旋律"
+  },
+  "genres": [
+   "electronic",
+   "soul"
+  ],
+  "artistInfo": {
+   "needed": false
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Newtone 曲目列 11 首，Bandcamp 12 首（多一版〈Citizen Kane〉饒舌版）。"
+ },
+ {
+  "n": 32,
+  "artist": "Nightmares On Wax",
+  "album": "Shout Out! To Freedom...",
+  "type": "album",
+  "typeNote": "第九張錄音室專輯",
+  "year": {
+   "value": 2021,
+   "src": "https://nightmaresonwax.bandcamp.com/album/shout-out-to-freedom"
+  },
+  "label": "Warp",
+  "facts": [
+   {
+    "text": "George Evelyn 的第九張專輯，2021 年由 Warp 發行。",
+    "src": "https://www.newtone-records.com/product/0099390",
+    "block": "what"
+   },
+   {
+    "text": "疫情加上一場癌症虛驚，讓他停下十年不斷的巡演，把這張當成最後一張來寫。",
+    "src": "https://thequietus.com/quietus-reviews/nightmares-on-wax-shout-out-to-freedom-review/",
+    "block": "story",
+    "src2": "http://banbantonton.com/2021/10/27/nightmares-on-wax-shout-out-to-freedom-warp/"
+   },
+   {
+    "text": "這次先把自己的點子交給合作者再發展；客座有薩克斯風手 Shabaka Hutchings、Haile Supreme、Greentea Peng、OSHUN、Pip Millett、Sabrina Mahfouz。",
+    "src": "https://www.newtone-records.com/product/0099390",
+    "block": "story",
+    "src2": "http://banbantonton.com/2021/10/27/nightmares-on-wax-shout-out-to-freedom-warp/"
+   },
+   {
+    "text": "歌詞反覆談自由、團結、要求改變。",
+    "src": "https://thequietus.com/quietus-reviews/nightmares-on-wax-shout-out-to-freedom-review/",
+    "block": "story",
+    "src2": "http://banbantonton.com/2021/10/27/nightmares-on-wax-shout-out-to-freedom-warp/"
+   },
+   {
+    "text": "聲音在 dub、雷鬼、饒舌、靈魂之間走，多數曲子有人唱。",
+    "src": "https://thequietus.com/quietus-reviews/nightmares-on-wax-shout-out-to-freedom-review/",
+    "block": "sound",
+    "src2": "http://banbantonton.com/2021/10/27/nightmares-on-wax-shout-out-to-freedom-warp/"
+   },
+   {
+    "text": "整張溫暖、悠閒。",
+    "src": "https://thequietus.com/quietus-reviews/nightmares-on-wax-shout-out-to-freedom-review/",
+    "block": "sound",
+    "src2": "http://banbantonton.com/2021/10/27/nightmares-on-wax-shout-out-to-freedom-warp/"
+   },
+   {
+    "text": "〈3D Warrior〉最爵士，Hutchings 的薩克斯風是焦點。",
+    "src": "http://banbantonton.com/2021/10/27/nightmares-on-wax-shout-out-to-freedom-warp/",
+    "block": "sound",
+    "src2": "https://thequietus.com/quietus-reviews/nightmares-on-wax-shout-out-to-freedom-review/"
+   }
+  ],
+  "stature": [
+   {
+    "text": "The Quietus：稱這張讓人聽得很開心，NoW 正處於好狀態",
+    "src": "https://thequietus.com/quietus-reviews/nightmares-on-wax-shout-out-to-freedom-review/"
+   },
+   {
+    "text": "Ban Ban Ton Ton 列入其 2021 年度靈魂選輯，稱可比 Sault",
+    "src": "http://banbantonton.com/2022/01/04/soul-selections-2021/"
+   },
+   {
+    "text": "2022 年另出現場版",
+    "src": "https://nightmaresonwax.bandcamp.com/album/shout-out-to-freedom-live-at-pikes-ibiza"
+   }
+  ],
+  "axes": {
+   "classic": 3,
+   "accessibility": 2,
+   "why": "後期好評作"
+  },
+  "mood": {
+   "x": 2.3,
+   "y": 0,
+   "z": 1,
+   "why": "悠閒溫暖、歌聲旋律清楚"
+  },
+  "genres": [
+   "electronic",
+   "soul"
+  ],
+  "artistInfo": {
+   "needed": false
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": ""
+ },
+ {
+  "n": 437,
+  "artist": "Nightmares On Wax",
+  "album": "Echo45 Sound System",
+  "type": "album",
+  "typeNote": "官方稱 mixtape：13 首新曲＋連續混音版，做成海盜電台節目形式；歸為原創專輯",
+  "year": {
+   "value": 2025,
+   "src": "https://nightmaresonwax.bandcamp.com/album/echo45-sound-system"
+  },
+  "label": "Warp",
+  "facts": [
+   {
+    "text": "George Evelyn（Nightmares On Wax）2025 年 11 月在 Warp 發行的 mixtape，13 首新曲，另有一條把全部串起來的連續混音。",
+    "src": "https://nightmaresonwax.bandcamp.com/album/echo45-sound-system",
+    "block": "what",
+    "src2": "https://www.clashmusic.com/reviews/nightmares-on-wax-echo45-sound-system/"
+   },
+   {
+    "text": "Echo45 是他小時候用媽媽給的五英鎊買的一個舊喇叭箱的名字，這個箱子讓他認識了 Nightmares On Wax 的創始成員 Kevin Harper。",
+    "src": "https://nightmaresonwax.bandcamp.com/album/echo45-sound-system",
+    "block": "story",
+    "src2": "https://www.newtone-records.com/product/0115366"
+   },
+   {
+    "text": "整張做成海盜電台節目的樣子，向里茲的 sound system 文化和海盜電台致敬，曲子之間插進 Gilles Peterson、Goldie 等人的口白。",
+    "src": "https://www.clashmusic.com/reviews/nightmares-on-wax-echo45-sound-system/",
+    "block": "story",
+    "src2": "https://nightmaresonwax.bandcamp.com/album/echo45-sound-system"
+   },
+   {
+    "text": "每首都有客座，包括 Yasiin Bey、Greentea Peng、Sadie Walker、Liam Bailey、Oscar Jerome、LSK。",
+    "src": "https://www.clashmusic.com/news/nightmares-on-wax-announces-new-album-echo45-sound-system/",
+    "block": "story",
+    "src2": "https://www.clashmusic.com/reviews/nightmares-on-wax-echo45-sound-system/"
+   },
+   {
+    "text": "混靈魂、roots reggae、嘻哈、dub 和電子。",
+    "src": "https://nightmaresonwax.bandcamp.com/album/echo45-sound-system",
+    "block": "sound"
+   },
+   {
+    "text": "〈Hop-to-Mystic〉是全張最純的雷鬼，〈Holding On〉把 dub 和 drum & bass 疊在一起。",
+    "src": "https://www.clashmusic.com/reviews/nightmares-on-wax-echo45-sound-system/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Clash 給 8/10",
+    "src": "https://www.clashmusic.com/reviews/nightmares-on-wax-echo45-sound-system/"
+   }
+  ],
+  "axes": {
+   "classic": 2,
+   "accessibility": 2,
+   "why": "新作，單一好評"
+  },
+  "mood": {
+   "x": 2.6,
+   "y": 1,
+   "z": 1,
+   "why": "dub 低頻、雷鬼與靈魂嗓，多為中慢速"
+  },
+  "genres": [
+   "electronic",
+   "hiphop"
+  ],
+  "artistInfo": {
+   "needed": false
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠ 數位 2025-11-14、黑膠 12 月發行；packet 沒有 MusicBrainz／Apple 候選。感覺類只有 Clash 一家（試過 04-src.py、Bandcamp、Newtone）。"
+ },
+ {
+  "n": 23,
+  "artist": "Ibeyi",
+  "album": "Ash",
+  "type": "album",
+  "typeNote": "第二張專輯",
+  "year": {
+   "value": 2017,
+   "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)"
+  },
+  "label": "XL Recordings",
+  "facts": [
+   {
+    "text": "Ibeyi 是法國與古巴背景的雙胞胎姊妹 Lisa-Kaindé 與 Naomi Diaz，《Ash》是 2017 年的第二張專輯，XL 老闆 Richard Russell 製作。",
+    "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)",
+    "block": "what",
+    "src2": "https://www.clashmusic.com/reviews/ibeyi-ash/"
+   },
+   {
+    "text": "比首張更直接談社會：種族歧視、女性處境、自我壯大；錄製時正值 2016 年美國總統大選。",
+    "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)",
+    "block": "story",
+    "src2": "https://www.clashmusic.com/reviews/ibeyi-ash/"
+   },
+   {
+    "text": "〈No Man Is Big Enough for My Arms〉剪進 Michelle Obama 談性別平等的演講。",
+    "src": "https://www.clashmusic.com/reviews/ibeyi-ash/",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)"
+   },
+   {
+    "text": "〈Deathless〉取材自 Lisa 16 歲時被警察因種族盤查的經歷，Kamasi Washington 吹薩克斯風。",
+    "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)",
+    "block": "story",
+    "src2": "https://www.popmatters.com/ibeyi-ash-2500322920.html"
+   },
+   {
+    "text": "姊妹和聲為主，用英語、法語、約魯巴語唱，這次首度加西班牙語。",
+    "src": "https://www.clashmusic.com/reviews/ibeyi-ash/",
+    "block": "sound"
+   },
+   {
+    "text": "Lisa-Kaindé 彈鋼琴鍵盤、多半主唱，Naomi 打 cajón（木箱鼓）等打擊樂，搭配取樣與電子聲。",
+    "src": "https://www.popmatters.com/ibeyi-ash-2500322920.html",
+    "block": "sound",
+    "src2": "https://en.wikipedia.org/wiki/Ibeyi"
+   },
+   {
+    "text": "客座有 Kamasi Washington、Meshell Ndegeocello、Chilly Gonzales、Mala Rodríguez；也用了 Auto-Tune。",
+    "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Pitchfork 給 Best New Music，年度專輯第 28",
+    "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)"
+   },
+   {
+    "text": "Clash 8/10，年度第 20",
+    "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)"
+   },
+   {
+    "text": "Exclaim! 年度靈魂／R&B 第 8；Metacritic 78",
+    "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)"
+   },
+   {
+    "text": "Observer 認為不如首張",
+    "src": "https://en.wikipedia.org/wiki/Ash_(Ibeyi_album)"
+   }
+  ],
+  "axes": {
+   "classic": 4,
+   "accessibility": 2,
+   "why": "多家年度榜"
+  },
+  "mood": {
+   "x": 3.0,
+   "y": 0,
+   "z": 1,
+   "why": "和聲與打擊、旋律清楚，議題曲有力道"
+  },
+  "genres": [
+   "soul",
+   "electronic"
+  ],
+  "artistInfo": {
+   "needed": true,
+   "facts": [
+    {
+     "text": "雙胞胎 1994 年生於巴黎，幼時住過哈瓦那，主要在巴黎長大。",
+     "src": "https://en.wikipedia.org/wiki/Ibeyi",
+     "slot": "origin",
+     "src2": "https://www.popmatters.com/ibeyi-ash-2500322920.html"
+    },
+    {
+     "text": "父親是古巴打擊樂手 Anga Díaz，2006 年過世後 Naomi 學起他的樂器 cajón。",
+     "src": "https://en.wikipedia.org/wiki/Ibeyi",
+     "slot": "origin",
+     "src2": "https://www.popmatters.com/ibeyi-ash-2500322920.html"
+    },
+    {
+     "text": "Ibeyi 在約魯巴語是「雙胞胎」。",
+     "src": "https://en.wikipedia.org/wiki/Ibeyi",
+     "slot": "origin"
+    },
+    {
+     "text": "融合約魯巴歌謠、古巴傳統與靈魂、R&B、電子。",
+     "src": "https://en.wikipedia.org/wiki/Ibeyi",
+     "slot": "sound"
+    },
+    {
+     "text": "2015 年在 XL 發行同名首張，向亡父致意。",
+     "src": "https://en.wikipedia.org/wiki/Ibeyi",
+     "slot": "era",
+     "src2": "https://www.popmatters.com/ibeyi-ash-2500322920.html"
+    },
+    {
+     "text": "2022 年發行《Spell 31》。",
+     "src": "https://spectrumculture.com/2022/05/09/ibeyi-spell-31-review/",
+     "slot": "era"
+    }
+   ],
+   "coverage": "full"
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": ""
+ },
+ {
+  "n": 24,
+  "artist": "Bluestaeb",
+  "album": "Rodalquilar",
+  "type": "album",
+  "typeNote": "第二張個人專輯；13 首器樂為主",
+  "year": {
+   "value": 2015,
+   "src": "https://bluestaeb.bandcamp.com/album/rodalquilar"
+  },
+  "label": "Jakarta",
+  "facts": [
+   {
+    "text": "柏林 beatmaker Bluestaeb（Leon Giseke）2015 年在 Jakarta 發行的第二張專輯。",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+    "block": "what",
+    "src2": "https://www.newtone-records.com/product/0074573"
+   },
+   {
+    "text": "專輯名是西班牙南部安達魯西亞的小鎮 Rodalquilar，他童年很多時間在那裡度過，至今仍從那裡找靈感。",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+    "block": "story",
+    "src2": "https://www.hiphopnostalgia.com/2016/11/bluestaeb-rodalquilar-instrumental-album.html"
+   },
+   {
+    "text": "以器樂 beat 為主的嘻哈專輯，沿著 90 年代做 beat 的方式。",
+    "src": "https://www.newtone-records.com/product/0074573",
+    "block": "sound",
+    "src2": "https://stereofox.com/bluestaeb-rodalquilar"
+   },
+   {
+    "text": "用溫暖的取樣、合成器旋律和紮實的鼓機節奏拼成。",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+    "block": "sound"
+   },
+   {
+    "text": "〈Both Worlds〉有 Blameful Isles 客座。",
+    "src": "https://bluestaeb.bandcamp.com/album/rodalquilar",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "廠牌稱之為廣受好評（宣傳文，無具名媒體）",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process"
+   },
+   {
+    "text": "Newtone 記載兩年後再版",
+    "src": "https://www.newtone-records.com/product/0074573"
+   }
+  ],
+  "axes": {
+   "classic": 3,
+   "accessibility": 2,
+   "why": "他的成名作"
+  },
+  "mood": {
+   "x": 2.4,
+   "y": 0,
+   "z": 1,
+   "why": "中慢速取樣 beat、旋律柔和（依店家與廠牌描述推估）"
+  },
+  "genres": [
+   "hiphop"
+  ],
+  "artistInfo": {
+   "needed": true,
+   "facts": [
+    {
+     "text": "Bluestaeb 本名 Leon Giseke，德國柏林的 beatmaker，也住巴黎。",
+     "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+     "slot": "origin",
+     "src2": "https://www.newtone-records.com/product/0085884"
+    },
+    {
+     "text": "十幾歲開始做 beat，學過 djembe、darbuka 等非洲鼓。",
+     "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+     "slot": "origin"
+    },
+    {
+     "text": "受 Madlib《Shades of Blue》影響，從嘻哈與爵士的實驗找到自己的聲音。",
+     "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+     "slot": "sound"
+    },
+    {
+     "text": "2013 年以《1991 Extraterrestrial》首次發表專輯。",
+     "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+     "slot": "era"
+    },
+    {
+     "text": "2016 年與饒舌歌手 JuJu Rogers 合作《LIT - Lost in Translation》。",
+     "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+     "slot": "era",
+     "src2": "https://musicismysanctuary.com/juju-rogers-bluestaeb-lit-lost-in-translation"
+    }
+   ],
+   "coverage": "thin"
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "packet Apple 網址日期晚屬數位上架。感覺類無兩個獨立來源（試過 04-src.py、Bandcamp、Newtone、Stereofox、Hip-Hop Nostalgia、decks.de 403、Kudos 404、WebSearch 1 次）。"
+ },
+ {
+  "n": 465,
+  "artist": "Bluestaeb",
+  "album": "GISEKE",
+  "type": "album",
+  "typeNote": "以本姓命名的同名專輯，14 首",
+  "year": {
+   "value": 2021,
+   "src": "https://bluestaeb.bandcamp.com/album/giseke"
+  },
+  "label": "Jakarta",
+  "facts": [
+   {
+    "text": "Bluestaeb 2021 年 7 月在 Jakarta 發行的專輯，用自己的本姓 Giseke 當名字。",
+    "src": "https://bluestaeb.bandcamp.com/album/giseke",
+    "block": "what",
+    "src2": "https://www.newtone-records.com/product/0098874"
+   },
+   {
+    "text": "視覺設計上大量用建築與設計元素。",
+    "src": "https://bluestaeb.bandcamp.com/album/giseke",
+    "block": "story",
+    "src2": "https://www.newtone-records.com/product/0098874"
+   },
+   {
+    "text": "請了許多歌手、饒舌歌手與樂手，包括 Mick Jenkins、Ric Wilson、Uno Hype、Jerome Thomas、JuJu Rogers、Louis VI。",
+    "src": "https://bluestaeb.bandcamp.com/album/giseke",
+    "block": "story",
+    "src2": "https://www.newtone-records.com/product/0098874"
+   },
+   {
+    "text": "混合 R&B、funk、嘻哈的製作，饒舌與歌唱為主角。",
+    "src": "https://bluestaeb.bandcamp.com/album/giseke",
+    "block": "sound"
+   },
+   {
+    "text": "取樣製作之外加上樂手現場演奏。",
+    "src": "https://www.newtone-records.com/product/0098874",
+    "block": "sound"
+   }
+  ],
+  "stature": [],
+  "axes": {
+   "classic": 2,
+   "accessibility": 2,
+   "why": "穩定作品，查無具名樂評"
+  },
+  "mood": {
+   "x": 2.8,
+   "y": 0,
+   "z": 1,
+   "why": "neo-soul／funk 律動、有歌聲（推估）"
+  },
+  "genres": [
+   "hiphop",
+   "soul"
+  ],
+  "artistInfo": {
+   "needed": false
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "thin：試過 packet、Bandcamp、Newtone、04-src.py（只有 Clash 月選頁順帶提及）、Stereofox 404。"
+ },
+ {
+  "n": 483,
+  "artist": "Bluestaeb",
+  "album": "Everything Is Always A Process",
+  "type": "album",
+  "typeNote": "第三張個人專輯（Newtone 稱第四張，含合作作）",
+  "year": {
+   "value": 2018,
+   "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process"
+  },
+  "label": "Jakarta",
+  "facts": [
+   {
+    "text": "Bluestaeb 2018 年在 Jakarta 發行的專輯，介於嘻哈 beat 與 neo-soul 之間。",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+    "block": "what",
+    "src2": "https://www.newtone-records.com/product/0085884"
+   },
+   {
+    "text": "曲子在 2015 到 2017 年間於柏林與巴黎做成。",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+    "block": "story"
+   },
+   {
+    "text": "客座有 Noah Slee、Harleighblu、Melodiesinfonie 等。",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+    "block": "story"
+   },
+   {
+    "text": "有器樂 beat，也有歌手與饒舌的歌。",
+    "src": "https://www.newtone-records.com/product/0085884",
+    "block": "sound",
+    "src2": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process"
+   },
+   {
+    "text": "除了鼓的編程，還加了合成器、鋼琴、貝斯、薩克斯風等現場演奏。",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+    "block": "sound"
+   },
+   {
+    "text": "〈Alright〉帶巴西 samba 的節奏與旋律。",
+    "src": "https://www.newtone-records.com/product/0085884",
+    "block": "sound"
+   },
+   {
+    "text": "全長約 36 分半，多是兩三分鐘的短曲。",
+    "src": "https://bluestaeb.bandcamp.com/album/everything-is-always-a-process",
+    "block": "what"
+   }
+  ],
+  "stature": [],
+  "axes": {
+   "classic": 2,
+   "accessibility": 2,
+   "why": "穩定作品，查無具名樂評"
+  },
+  "mood": {
+   "x": 2.6,
+   "y": 0,
+   "z": 1,
+   "why": "柔和 neo-soul beat、約 75–114 BPM"
+  },
+  "genres": [
+   "hiphop",
+   "soul"
+  ],
+  "artistInfo": {
+   "needed": false
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "thin：試過 Bandcamp（含 credits）、Newtone、04-src.py、Kudos 500。"
+ },
+ {
+  "n": 25,
+  "artist": "Melodiesinfonie",
+  "album": "A Journey To You",
+  "type": "album",
+  "typeNote": "加入 Jakarta 的首張，12 首",
+  "year": {
+   "value": 2019,
+   "src": "https://melodiesinfonie.bandcamp.com/album/a-journey-to-you"
+  },
+  "label": "Jakarta",
+  "facts": [
+   {
+    "text": "瑞士蘇黎世製作人 Melodiesinfonie 2019 年的專輯，是他第一次在德國廠牌 Jakarta 發行。",
+    "src": "https://melodiesinfonie.bandcamp.com/album/a-journey-to-you",
+    "block": "what",
+    "src2": "https://www.newtone-records.com/product/0089984"
+   },
+   {
+    "text": "跟以前相比，這次加進更多真樂器演奏。",
+    "src": "https://melodiesinfonie.bandcamp.com/album/a-journey-to-you",
+    "block": "story"
+   },
+   {
+    "text": "曲子全由 Kevin Wettstein 一人寫作製作。",
+    "src": "https://melodiesinfonie.bandcamp.com/album/a-journey-to-you",
+    "block": "story"
+   },
+   {
+    "text": "把嘻哈節拍和爵士味的編曲配在一起。",
+    "src": "https://www.clashmusic.com/news/melodiesinfonie-has-a-down-cast-charm/",
+    "block": "sound",
+    "src2": "https://www.newtone-records.com/product/0089984"
+   },
+   {
+    "text": "〈AO Longo Do Rio〉帶巴西味，有滑動的貝斯、長笛和電鋼琴。",
+    "src": "https://www.clashmusic.com/news/melodiesinfonie-has-a-down-cast-charm/",
+    "block": "sound"
+   },
+   {
+    "text": "12 首裡有兩首唱歌的曲子，客座 Junes 與 Asé。",
+    "src": "https://www.newtone-records.com/product/0089984",
+    "block": "sound",
+    "src2": "https://melodiesinfonie.bandcamp.com/album/a-journey-to-you"
+   }
+  ],
+  "stature": [],
+  "axes": {
+   "classic": 2,
+   "accessibility": 2,
+   "why": "穩定作品"
+  },
+  "mood": {
+   "x": 2.4,
+   "y": 0,
+   "z": 1,
+   "why": "柔和爵士 beat（推估）"
+  },
+  "genres": [
+   "hiphop",
+   "jazz"
+  ],
+  "artistInfo": {
+   "needed": true,
+   "facts": [
+    {
+     "text": "Melodiesinfonie 是瑞士蘇黎世的製作人 Kevin Wettstein。",
+     "src": "https://melodiesinfonie.bandcamp.com/album/a-journey-to-you",
+     "slot": "origin",
+     "src2": "https://www.newtone-records.com/product/0089984"
+    },
+    {
+     "text": "從小聽爵士樂迷父親的唱片，打鼓出身，玩過實驗迷幻搖滾樂團。",
+     "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful",
+     "slot": "origin",
+     "src2": "https://www.newtone-records.com/product/0089984"
+    },
+    {
+     "text": "受 J Dilla 影響，做嘻哈 beat 帶爵士味。",
+     "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful",
+     "slot": "sound",
+     "src2": "https://www.newtone-records.com/product/0089984"
+    },
+    {
+     "text": "早期在 Soulection 發 EP 與合輯曲目。",
+     "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful",
+     "slot": "era",
+     "src2": "https://melodiesinfonie.bandcamp.com/album/a-journey-to-you"
+    },
+    {
+     "text": "與 Maloon The Boom 等人組 Boyoom Connective 藝術團體。",
+     "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful",
+     "slot": "legacy"
+    }
+   ],
+   "coverage": "thin"
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "thin：試過 Bandcamp、Newtone、Clash 預告、04-src.py；musicismysanctuary 有驗證牆打不開；樂評查無。"
+ },
+ {
+  "n": 46,
+  "artist": "Melodiesinfonie",
+  "album": "Be Thankful",
+  "type": "album",
+  "typeNote": "廠牌稱第二張專輯，13 首",
+  "year": {
+   "value": 2016,
+   "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful"
+  },
+  "label": "Melting Pot Music",
+  "facts": [
+   {
+    "text": "瑞士蘇黎世製作人 Melodiesinfonie 的第二張專輯，2016 年由德國 Melting Pot Music 發行。",
+    "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful",
+    "block": "what",
+    "src2": "https://www.newtone-records.com/product/0076058"
+   },
+   {
+    "text": "這是他第一次和 MPM 合作，也是 MPM 與他創立的藝術團體 Boyoom Connective 第一次合作。",
+    "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful",
+    "block": "story"
+   },
+   {
+    "text": "找朋友客座唱歌：Marla、Miles Bonny、Djemeia、Anja Joie、Christian Crow、Nothoya、Wodoo Wolcan。",
+    "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful",
+    "block": "story"
+   },
+   {
+    "text": "一半器樂、一半有人唱的曲子交錯，曲子多在三分鐘上下。",
+    "src": "https://www.newtone-records.com/product/0076058",
+    "block": "sound"
+   },
+   {
+    "text": "嘻哈 beat 底子，爵士影響很重，也受 J Dilla 影響。",
+    "src": "https://melodiesinfoniempm.bandcamp.com/album/be-thankful",
+    "block": "sound",
+    "src2": "https://www.newtone-records.com/product/0076058"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Music Is My Sanctuary 列為 Future Classic（頁面有驗證牆，只見標題）",
+    "src": "https://musicismysanctuary.com/future-classic-melodiesinfonie-be-thankful"
+   }
+  ],
+  "axes": {
+   "classic": 2,
+   "accessibility": 2,
+   "why": "穩定作品"
+  },
+  "mood": {
+   "x": 2.4,
+   "y": 0,
+   "z": 1,
+   "why": "悠閒 beat 與靈魂嗓（推估）"
+  },
+  "genres": [
+   "hiphop",
+   "soul"
+  ],
+  "artistInfo": {
+   "needed": false
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "thin：試過 Bandcamp、Newtone、04-src.py、musicismysanctuary（直讀與 wp-json 都拿不到）。Apple 候選日期 2023 為後來上架，原發行 2016。"
+ },
+ {
+  "n": 26,
+  "artist": "Deru",
+  "album": "1979",
+  "type": "album",
+  "typeNote": "九首原創，附九支短片",
+  "year": {
+   "value": 2014,
+   "src": "https://deru.bandcamp.com/album/1979"
+  },
+  "label": "Friends of Friends",
+  "facts": [
+   {
+    "text": "美國洛杉磯作曲家 Benjamin Wynn 以 Deru 名義在 2014 年發行的 ambient 專輯。",
+    "src": "https://igloomag.com/reviews/deru-1979",
+    "block": "what",
+    "src2": "https://www.theransomnote.com/art-culture/reviews-art-culture/1979/"
+   },
+   {
+    "text": "靈感來自他在跳蚤市場找到的一個神秘盒子，裡面是信和影片。",
+    "src": "https://www.theransomnote.com/art-culture/reviews-art-culture/1979/",
+    "block": "story"
+   },
+   {
+    "text": "實體有限量版做成手持投影機，九首曲子各配一支短片，影像藝術家 Anthony Ciannamea 製作。",
+    "src": "https://www.theransomnote.com/art-culture/reviews-art-culture/1979/",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Benjamin_Wynn"
+   },
+   {
+    "text": "主題是記憶與往事。",
+    "src": "https://igloomag.com/reviews/deru-1979",
+    "block": "story",
+    "src2": "https://www.popmatters.com/185523-deru-1979-2495618670.html"
+   },
+   {
+    "text": "由持續的長音、重複的短樂句和細小的聲響處理組成，節拍很少很輕，到〈The Future Never Comes〉才加快。",
+    "src": "https://www.popmatters.com/185523-deru-1979-2495618670.html",
+    "block": "sound",
+    "src2": "https://igloomag.com/reviews/deru-1979"
+   },
+   {
+    "text": "聽起來安靜、像催眠。",
+    "src": "https://www.popmatters.com/185523-deru-1979-2495618670.html",
+    "block": "sound",
+    "src2": "https://igloomag.com/reviews/deru-1979"
+   },
+   {
+    "text": "帶著懷舊的傷感。",
+    "src": "https://www.popmatters.com/185523-deru-1979-2495618670.html",
+    "block": "sound",
+    "src2": "https://igloomag.com/reviews/deru-1979-remixed-friends-of-friends"
+   },
+   {
+    "text": "2016 年另出混音版《1979: Remixed》。",
+    "src": "https://deru.bandcamp.com/album/1979-remixed",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "PopMatters 稱是 2014 年 ambient／電子類最有力的發行之一",
+    "src": "https://www.popmatters.com/185523-deru-1979-2495618670.html"
+   },
+   {
+    "text": "Igloo 列為必聽推薦",
+    "src": "https://igloomag.com/reviews/deru-1979"
+   },
+   {
+    "text": "2016 年出 remix 版",
+    "src": "https://igloomag.com/reviews/deru-1979-remixed-friends-of-friends"
+   }
+  ],
+  "axes": {
+   "classic": 4,
+   "accessibility": 2,
+   "why": "Deru 代表作"
+  },
+  "mood": {
+   "x": 1.8,
+   "y": 0,
+   "z": -0.5,
+   "why": "安靜緩慢、記憶傷感、旋律淡"
+  },
+  "genres": [
+   "electronic"
+  ],
+  "artistInfo": {
+   "needed": true,
+   "facts": [
+    {
+     "text": "Deru 是洛杉磯的作曲家、聲音設計師 Benjamin Wynn。",
+     "src": "https://igloomag.com/reviews/deru-1979",
+     "slot": "origin",
+     "src2": "https://en.wikipedia.org/wiki/Benjamin_Wynn"
+    },
+    {
+     "text": "在 CalArts 主修音樂科技。",
+     "src": "https://en.wikipedia.org/wiki/Benjamin_Wynn",
+     "slot": "origin"
+    },
+    {
+     "text": "做過動畫《Avatar: The Last Airbender》的音效設計，該劇獲 Peabody 獎。",
+     "src": "https://en.wikipedia.org/wiki/Benjamin_Wynn",
+     "slot": "legacy"
+    },
+    {
+     "text": "為《Kung Fu Panda》影集的音效拿過 Daytime Emmy。",
+     "src": "https://en.wikipedia.org/wiki/Benjamin_Wynn",
+     "slot": "legacy",
+     "src2": "https://www.newtone-records.com/product/0066365"
+    },
+    {
+     "text": "洛杉磯作曲家團體 The Echo Society 創始成員。",
+     "src": "https://en.wikipedia.org/wiki/Benjamin_Wynn",
+     "slot": "legacy"
+    },
+    {
+     "text": "作品橫跨抽象極簡 ambient 與 IDM。",
+     "src": "https://igloomag.com/reviews/deru-1979-remixed-friends-of-friends",
+     "slot": "sound",
+     "src2": "https://igloomag.com/reviews/deru-1979"
+    }
+   ],
+   "coverage": "full"
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Newtone 稱芝加哥出身，其他來源寫洛杉磯，簡介用洛杉磯。"
+ },
+ {
+  "n": 27,
+  "artist": "Cloud Boat",
+  "album": "Book Of Hours",
+  "type": "album",
+  "typeNote": "首張專輯，11 首",
+  "year": {
+   "value": 2013,
+   "src": "https://cloudboat.bandcamp.com/album/book-of-hours"
+  },
+  "label": "Apollo（R&S 副廠牌）",
+  "facts": [
+   {
+    "text": "倫敦雙人組 Cloud Boat（Tom Clarke、Sam Ricketts）2013 年的首張專輯，R&S 旗下 Apollo 發行。",
+    "src": "https://www.clashmusic.com/music-videos/premiere-cloud-boat-carmine/",
+    "block": "what",
+    "src2": "https://www.popmatters.com/172855-cloud-boatbook-of-hours-2495745698.html"
+   },
+   {
+    "text": "把獨立民謠和陰暗的電子樂混在一起：吉他分解和弦配拖曳的節拍。",
+    "src": "https://www.clashmusic.com/reviews/cloud-boat-book-of-hours/",
+    "block": "sound",
+    "src2": "https://www.popmatters.com/172855-cloud-boatbook-of-hours-2495745698.html"
+   },
+   {
+    "text": "Clarke 用顫抖的假音唱歌，人聲聽起來遠遠的。",
+    "src": "https://www.clashmusic.com/reviews/cloud-boat-book-of-hours/",
+    "block": "sound",
+    "src2": "https://www.popmatters.com/172855-cloud-boatbook-of-hours-2495745698.html"
+   },
+   {
+    "text": "多數時候安靜，〈Amber Road〉、〈Lions On The Beach〉加進較重的鼓和低音。",
+    "src": "https://www.clashmusic.com/reviews/cloud-boat-book-of-hours/",
+    "block": "sound",
+    "src2": "https://www.popmatters.com/172855-cloud-boatbook-of-hours-2495745698.html"
+   },
+   {
+    "text": "氣氛陰暗、有點怪。",
+    "src": "https://www.clashmusic.com/reviews/cloud-boat-book-of-hours/",
+    "block": "sound",
+    "src2": "https://www.theransomnote.com/music/news/cloud-boat-ready-second-rs-album/"
+   },
+   {
+    "text": "發行前兩人曾隨 James Blake、Mount Kimbie 巡演。",
+    "src": "https://www.newtone-records.com/product/0060228",
+    "block": "story"
+   },
+   {
+    "text": "2013 年另出 remix EP，The Haxan Cloak 等人重製。",
+    "src": "https://xlr8r.com/mp3/amber-road-the-haxan-cloak-remix/",
+    "block": "after",
+    "src2": "https://cloudboat.bandcamp.com/album/book-of-hours-remixes"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Clash 8/10，稱是 2013 年最出色的首張之一",
+    "src": "https://www.clashmusic.com/reviews/cloud-boat-book-of-hours/"
+   },
+   {
+    "text": "PopMatters 評價偏保留，認為公式重複",
+    "src": "https://www.popmatters.com/172855-cloud-boatbook-of-hours-2495745698.html"
+   }
+  ],
+  "axes": {
+   "classic": 3,
+   "accessibility": 2,
+   "why": "好評首作，名氣有限"
+  },
+  "mood": {
+   "x": 2.3,
+   "y": 0,
+   "z": -1,
+   "why": "安靜、假音、陰冷氛圍，部分低音重"
+  },
+  "genres": [
+   "electronic",
+   "folk"
+  ],
+  "artistInfo": {
+   "needed": true,
+   "facts": [
+    {
+     "text": "Cloud Boat 是倫敦的 Tom Clarke 與 Sam Ricketts。",
+     "src": "https://www.musicomh.com/reviews/albums/cloud-boat-model",
+     "slot": "origin",
+     "src2": "https://www.popmatters.com/172855-cloud-boatbook-of-hours-2495745698.html"
+    },
+    {
+     "text": "兩人起初都玩金屬樂團。",
+     "src": "https://www.musicomh.com/reviews/albums/cloud-boat-model",
+     "slot": "origin"
+    },
+    {
+     "text": "早期作品把古典作曲的觀念、破碎的電子聲和溫暖低音混在一起。",
+     "src": "https://www.clashmusic.com/music-videos/premiere-cloud-boat-carmine/",
+     "slot": "sound"
+    },
+    {
+     "text": "2014 年在 R&S 發行第二張《Model of You》，製作人 Andy Savours。",
+     "src": "https://www.musicomh.com/reviews/albums/cloud-boat-model",
+     "slot": "era",
+     "src2": "https://www.theransomnote.com/music/news/cloud-boat-ready-second-rs-album/"
+    }
+   ],
+   "coverage": "thin"
+  },
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "ok"
+  },
+  "notes": "story thin：試過 04-src.py、Bandcamp（無說明）、維基（無條目 404）、Clash／PopMatters／musicOMH／Ransom Note／XLR8R，沒有訪談談創作緣由。"
+ }
+]

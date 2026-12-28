@@ -2767,4 +2767,9 @@ window.DipPreviewStatus = Object.freeze({
   "mandrill|mandrilland": "unavailable",
   "杜麗莎|the magic of teresa carpio": "unavailable",
   "柳田ヒロ|hirocosmos": "unavailable",
+  "budgie|chuuch preach tabernacle": "unavailable",
+  "budgie|sweet sweet spirit": "unavailable",
+  "paul white|paul white and the purple brain": "unavailable",
+  "kona triangle|sing a new sapling into existence": "unavailable",
+  "up, bustle and out|urban evacuation": "unavailable",
 });

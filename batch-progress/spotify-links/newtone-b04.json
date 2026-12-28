@@ -1,0 +1,433 @@
+{
+ "manifest": "onboarding-manifest-newtone-b04.json",
+ "albums": {
+  "cover6:don leisure|shaboo strikes back": {
+   "n": 1,
+   "artist": "Don Leisure",
+   "album": "Shaboo Strikes Back",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:07:38.325Z",
+   "id": "4P7g1DGDvxe8q25w2NTjlY",
+   "name": "Shaboo Strikes Back",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Shaboo Strikes Back，2022）"
+  },
+  "cover6:don leisure|shaboo": {
+   "n": 2,
+   "artist": "Don Leisure",
+   "album": "Shaboo",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:07:33.679Z",
+   "id": "4D9ZnKNyCouGNkv721Mmce",
+   "name": "Shaboo",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Shaboo，2017）"
+  },
+  "cover6:solar bears|advancement": {
+   "n": 3,
+   "artist": "Solar Bears",
+   "album": "Advancement",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:35.358Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:adrian sherwood|survival & resistance": {
+   "n": 4,
+   "artist": "Adrian Sherwood",
+   "album": "Survival & Resistance",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:49.096Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:joe armon-jones|all the quiet (part i)": {
+   "n": 5,
+   "artist": "Joe Armon-Jones",
+   "album": "All the Quiet (Part I)",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:07:42.332Z",
+   "id": "0efFrXZr98tY3O5qkAGQB7",
+   "name": "All The Quiet (Part I)",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（All The Quiet (Part I)，2025）"
+  },
+  "cover6:demdike stare|voices of dust": {
+   "n": 6,
+   "artist": "Demdike Stare",
+   "album": "Voices of Dust",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:36.543Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:kuzich|dawn chorus": {
+   "n": 7,
+   "artist": "Kuzich",
+   "album": "Dawn Chorus",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:45.214Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:the growth eternal|parasail-18": {
+   "n": 8,
+   "artist": "The Growth Eternal",
+   "album": "PARASAiL-18",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:39.031Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:dreamcastmoe|sound is like water": {
+   "n": 9,
+   "artist": "dreamcastmoe",
+   "album": "Sound Is Like Water",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:07:45.541Z",
+   "id": "5qAluQa0RZyGiHObyOvA6i",
+   "name": "Sound Is Like Water",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Sound Is Like Water，2022）"
+  },
+  "cover6:ensemble economique|psychical": {
+   "n": 10,
+   "artist": "Ensemble Economique",
+   "album": "Psychical",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:39.976Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:tarwater|inside the ships": {
+   "n": 11,
+   "artist": "Tarwater",
+   "album": "Inside The Ships",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:42.223Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:summers sons|undertones": {
+   "n": 12,
+   "artist": "Summers Sons",
+   "album": "Undertones",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:56.980Z",
+   "note": "Spotify 額度不夠，還沒搜",
+   "rejected": [
+    "3l6GU751mGUtqBYYVtWdms"
+   ],
+   "id": null
+  },
+  "cover6:clubroot|clubroot (iii - mmxii)": {
+   "n": 13,
+   "artist": "Clubroot",
+   "album": "Clubroot (III - MMXII)",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:51.017Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:local artist|expanding horizons": {
+   "n": 14,
+   "artist": "Local Artist",
+   "album": "Expanding Horizons",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:46.788Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:flako|mini tollbooth": {
+   "n": 15,
+   "artist": "Flako",
+   "album": "Mini Tollbooth",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:54.349Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:astronautica|gemini": {
+   "n": 16,
+   "artist": "Astronautica",
+   "album": "Gemini",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:52.511Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:froid dub|deep blue bass": {
+   "n": 17,
+   "artist": "FROID DUB",
+   "album": "Deep Blue Bass",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:11:58.667Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:ebi soda|frank dean and andrew": {
+   "n": 18,
+   "artist": "Ebi Soda",
+   "album": "frank dean and andrew",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:03.280Z",
+   "id": "3yhEu4perK5DjwLmCCK2Fa",
+   "name": "frank dean and andrew",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（frank dean and andrew，2025）"
+  },
+  "cover6:nightlands|moonshine": {
+   "n": 19,
+   "artist": "Nightlands",
+   "album": "Moonshine",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:01.424Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:sun araw|the inner treaty": {
+   "n": 20,
+   "artist": "Sun Araw",
+   "album": "The Inner Treaty",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:31.658Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:e b u|hinge": {
+   "n": 21,
+   "artist": "E B U",
+   "album": "Hinge",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:23.295Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:cupp cave|retina waves": {
+   "n": 22,
+   "artist": "Cupp Cave",
+   "album": "Retina Waves",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:14.070Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:nobody|all too familiar": {
+   "n": 23,
+   "artist": "Nobody",
+   "album": "All Too Familiar",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:04.153Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:noon|nobody nothing nowhere": {
+   "n": 24,
+   "artist": "Noon",
+   "album": "Nobody Nothing Nowhere",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:19.499Z",
+   "id": "07Ig5OJWKsWBqYKKYdJOLa",
+   "name": "Nobody Nothing Nowhere",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Nobody Nothing Nowhere，2020）"
+  },
+  "cover6:taggy matcher|push push": {
+   "n": 25,
+   "artist": "Taggy Matcher",
+   "album": "Push Push",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:06.118Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:gi gi|in lieu": {
+   "n": 26,
+   "artist": "Gi Gi",
+   "album": "In Lieu",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:06.892Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:gi gi|sunchoke": {
+   "n": 27,
+   "artist": "Gi Gi",
+   "album": "Sunchoke",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:08.755Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:ras g|down 2 earth": {
+   "n": 28,
+   "artist": "Ras G",
+   "album": "Down 2 Earth",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:10.643Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:dj piper|a dream in a dream": {
+   "n": 29,
+   "artist": "DJ Piper",
+   "album": "A Dream In A Dream",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:11.145Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:asc|out of sync": {
+   "n": 30,
+   "artist": "Asc",
+   "album": "Out Of Sync",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:10:28.834Z",
+   "note": "主線看過：盤名、歌手、年份與曲目對得上",
+   "id": "0WWQctMRLP5PxnkI4Zvlso",
+   "name": "Out of Sync",
+   "reviewed": true,
+   "via": "musicbrainz"
+  },
+  "cover6:georgia anne muldrow|kings ballad": {
+   "n": 31,
+   "artist": "Georgia Anne Muldrow",
+   "album": "Kings Ballad",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:13.193Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:stillhead|iceberg": {
+   "n": 32,
+   "artist": "Stillhead",
+   "album": "Iceberg",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:18.443Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:antoine kogut|sphere of existence": {
+   "n": 33,
+   "artist": "Antoine Kogut",
+   "album": "Sphere of Existence",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:16.528Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:greg foat|psychosynthesis": {
+   "n": 34,
+   "artist": "Greg Foat",
+   "album": "Psychosynthesis",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:28.822Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:elephant & castle|transitions": {
+   "n": 35,
+   "artist": "Elephant & Castle",
+   "album": "Transitions",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:20.831Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:kwjaz|kwjaz": {
+   "n": 36,
+   "artist": "Kwjaz",
+   "album": "Kwjaz",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:34.334Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:blue in green|gravity": {
+   "n": 37,
+   "artist": "Blue In Green",
+   "album": "Gravity",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:47.128Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:noda & wolfers|tascam space season": {
+   "n": 38,
+   "artist": "Noda & Wolfers",
+   "album": "Tascam Space Season",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:30.366Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:brigade|unlimited dreams corporation": {
+   "n": 39,
+   "artist": "Brigade",
+   "album": "Unlimited Dreams Corporation",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:30.903Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:dj plead|relentless trills": {
+   "n": 40,
+   "artist": "DJ Plead",
+   "album": "Relentless Trills",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:49.974Z",
+   "id": "1qnu3gbIRaKZIH9Dw9vKiA",
+   "name": "Relentless Trills",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Relentless Trills，2021）"
+  },
+  "cover6:numa gama|a spectral turn": {
+   "n": 41,
+   "artist": "Numa Gama",
+   "album": "A Spectral Turn",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:52.246Z",
+   "id": "37FPu0dtJ0yaTlckPBQFIB",
+   "name": "A Spectral Turn",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（A Spectral Turn，2024）"
+  },
+  "cover6:ali dada|sum": {
+   "n": 42,
+   "artist": "ali dada",
+   "album": "SUM",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:32.135Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:stimulator jones|round spiritual ring": {
+   "n": 43,
+   "artist": "Stimulator Jones",
+   "album": "Round Spiritual Ring",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:32.442Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:jonas munk|pan": {
+   "n": 44,
+   "artist": "Jonas Munk",
+   "album": "Pan",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:39.330Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:moon wiring club|a spare tabby at the cat's wedding": {
+   "n": 45,
+   "artist": "Moon Wiring Club",
+   "album": "A Spare Tabby at the Cat's Wedding",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:47.974Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:ali omar|hashish hits": {
+   "n": 46,
+   "artist": "Ali Omar",
+   "album": "Hashish Hits",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:36.858Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:jon hassell|city: works of fiction": {
+   "n": 47,
+   "artist": "Jon Hassell",
+   "album": "City: Works of Fiction",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:10:28.835Z",
+   "note": "主線看過：盤名、歌手、年份與曲目對得上",
+   "id": "7ok3yLYnypj5YdIQmTvwXE",
+   "name": "City: Works Of Fiction (Expanded Edition)",
+   "reviewed": true,
+   "via": "musicbrainz"
+  },
+  "cover6:locust|you'll be safe forever": {
+   "n": 48,
+   "artist": "Locust",
+   "album": "You'll Be Safe Forever",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:12:39.943Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  }
+ }
+}
