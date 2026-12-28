@@ -1777,3 +1777,23 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - **w85 12 張**：Teebs、Carlos Niño、Red Snapper、Actress 等，每軌秒數與 Apple 相同；Horace Silver Trio Vol. 2 接收齊 1953 年錄音的十六首合編版。讀回 12/12。
 - **試聽修 2 張**（`pv-fix-1228c.json`）：Hank Mobley Quartet 原配《Hank Mobley》→ 1955 年四重奏那張；Kertész《新世界》原來的西南廣播現場版已撤下 → 倫敦交響樂團 Decca 錄音。
 - **工具**：群星頁（Various Artists、Original Soundtrack）不再做「盤名差一點」比對，那只會提出別部電影的原聲帶。
+
+## 12-28（第三輪）：Apple 正式盤名搜尋，w87
+
+- **結果**：寫入 317 張，複核後撤 8 張，另補 4 張被 `sp-apply` 舊紀錄略過的，**淨增 313 張**。讀回 317/317，修正 12/12。缺口 4,347 → **4,034**（05:53 UTC）。
+- **審法**：`sp-dur.mjs` 拿 Spotify 公開頁的每軌秒數對 Apple 版，不吃 API。裁定在 `rv-batches/sp-208.json`（收 313、退 29）。
+- **古典搜法改了**：只用盤名搜，43 張有 24 張是同曲別人的錄音；改成「盤名＋演出者」、不加欄位，重搜 19 張對 18 張，新搜 140 張中 132 張。同曲數的結果全留在 `cands`，用秒數挑。
+- **秒數相同不等於配對正確**：只證明 Spotify 和 Apple 是同一張，Apple 配錯就一起錯。寫入後才回頭查到，已撤：
+  - `irish coffee|irish coffee`：2004 年復出後的新專輯，不是 1971 年那張（試聽一起撤）
+  - `mississippi john hurt|worried blues`：MusicBrainz 的 1964 年 Piedmont 歌單是另外十首（試聽一起撤；**卡片簡介點名的〈Louis Collins〉〈Monday Mornin' Blues〉也不在那十首裡，簡介待查**）
+  - `miklós rózsa|ben-hur`：88 軌電影配樂，卡片是 1959 年唱片版
+  - `this heat|repeat`、`adonis|no way back`：只有其中一軌
+  - `scott ross|d. scarlatti: sonatas`、`rachel podger|vivaldi: la stravaganza`、`salvatore accardo|paganini: violin concertos`：只有全集裡的一集
+  - 這八張裡 Irish Coffee、Adonis、Podger、Ben-Hur 的封面改成 Cover Art Archive 的原盤封面（看過圖）。
+  - `orhan gencebay|batsın bu dünya` 沒寫入：1976 年 Kervan 原盤十首裡只有三首在這版上。
+- **以前退過、這次改收的**：XPDC（MusicBrainz 1990 年歌單十首全中）；Mravinsky 蕭八（Philips 1982 年版秒數 1473/367/377/577/778，本版 1516/381/385/592/799，各樂章都長 2–4%；推測是 Philips 版音高偏高的同一場錄音）；
+  二合一、擴充版（Hutcherson、Blakey、Curren$y、Preisner）照「完整包含可接」的規則收。
+- **補了 `sp-recheck.mjs`**：列出「以前退過又收下」和「簡介點名的歌一首都沒有」的卡，**之後寫入 KV 前先跑**。
+- **試聽**：換 5 張（`pv-fix-1228d.json`：The Persuaders 改錄音室版、Santa Esmeralda 改沒標重錄的版本、Mehta《Il trovatore》改 1969 年那套、Art Hodes 與 Lou Donaldson 改播卡片那場的曲子）；
+  撤 6 張（`pv-withdraw-1228*.json`：Karajan《Boris Godunov》、Jochum 布魯克納五號、Big Bill Broonzy、The New Blockaders、Irish Coffee、Mississippi John Hurt），都是別的錄音，沒找到對的版本。
+- `apple-official.mjs` 每次先刪掉試聽已撤或已換的舊盤名（這次刪 14 筆）。
