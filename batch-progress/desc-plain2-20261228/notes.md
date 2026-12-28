@@ -315,3 +315,25 @@
 - 版本待核：#7483 Los Ángeles Negros 主唱是誰查不到。
 - 資料薄（補查名單）：#7454 Lee Scott、#7455 Leila Forouhar、#7456、#7457 Leo王 兩張、#7461 less.people、#7470 Linval Thompson、#7477 Longstone、#7479、#7480、#7482、#7483 拉丁美洲四張、#7496 Lucília do Carmo。
 - 主線審稿：逐張讀完，沒有改。
+
+## p149
+- 年份待核：#7414 Burrell《Freedom》1979／1980 兩說、#7426 菅野邦彦《Solo》卡 1977（1976-12 錄音）、#7430《Ushaka》1977／1978 兩說、#7448《Peckin' Time》卡 1958 是錄音年（1959 發行）。
+- 資料薄（補查名單）：#7401 Kangaroo、#7402 Kareem Ali、#7420 kinoue64、#7435、#7436 Laserdance、#7440 Lauge、#7441 Lavarr the Starr。
+- 主線審稿：逐張讀完，沒有改。
+
+## p152
+- 年份待核：#7553 Shapey 卡 2010（2011 初發行）、#7565 Mose Allison 卡 2002（2001）、#7568 Mother Gong 1981／1982 兩說。
+- 資料薄：#7557 Mitty Collier、#7561 Morgan Babb、#7580、#7581 NANIWA EXPRESS、#7583、#7584 Native Son。
+- 主線審稿：#7581 團名「Casiopeia」改成正確的「Casiopea」。
+
+## p153
+- 年份待核：#7648 Princess Sharifa 1992／1993 兩說、#7649 Alex Bradford 1967／1968 兩說。
+- 版本待核：#7626 Partners-N-Crime 可能就是《PNC 3》；#7620 Pageant 原名《仮面の笑顔》，後來重編改名。
+- 資料薄（補查名單）：#7601 NOGYMX、#7605 Oblique Occasions、#7611、#7612 Optic Nerve、#7621 Pain Jerk、#7625 parkbreezy、#7631 Paulo de Carvalho、#7632 Peabo Bryson、#7634 Perpetual Loop、#7641、#7642 Photon、#7646 Posh Inverse。
+- 主線審稿：逐張讀完，沒有改。
+
+## p151
+- 年份待核：#7503 Macroblank 卡 2021（廠牌 Bandcamp 2022-01）、#7515 MALTA《Obsession》1988 只有一條旁證。
+- 說法不一：#7501 Līvi 是不是第一張專輯。
+- 資料薄（補查名單）：#7513、#7515、#7516 MALTA、#7520 Maple、#7524 Marjan（CD 內容靠推論）、#7528 菊地雅晃、#7539 Metrotone、#7540 Mfon。
+- 主線審稿：逐張讀完，沒有改。
