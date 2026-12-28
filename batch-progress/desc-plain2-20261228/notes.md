@@ -28,3 +28,6 @@
 - 待核年份：#2821 Hank Williams Sings 卡 1952（查到 1951-11）、#2851 Hazard《North》卡 1998（維基 1999）
 - 補查名單再加（資料薄）：#2803 H.O.T.《Resurrection》、#2823 Hans Koller、#2828 Haranga、#2846 HAT、#2850 Hayedeh《Sogand》、#2869 Hello Meteor、#2888 Henck／Stockhausen；#2866 Holliger 那張可查證「尹伊桑 1967 被綁架、Carter 聲援」當鉤子
 - 待核年份：#3078 Jacky Terrasson 卡 1995（維基 1994）
+- 主線改字：#2987 Idris Muhammad〈Loran's Dance〉的「他」會看成 Grover Washington，改寫名字
+- 待核年份：#2940 Alizadeh & Omoumi 卡 1987（波斯文維基 2001）、#2947 許常惠《鄉愁三調》卡 1959 是創作期間、#2963 黃秉冀《침향무》卡 1978（韓文維基 1974）、#2988 Friedman 卡 1936（套裝 1999 發行）、#3041 Cage Freeman Etudes 1–2 卡 1994（1993 已有評論）
+- 補查名單再加（資料薄）：#2917 Hong Kong Express、#2939 Salgán、#2947 許常惠、#2955 Humpback Oak《Ghostfather》、#2997 Kalniņš《4. simfonija》、#3017 Infiniti《Skynet》、#3022 Inoyama Land、#3024 Instinct
