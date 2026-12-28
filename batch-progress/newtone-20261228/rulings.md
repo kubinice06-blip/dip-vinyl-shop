@@ -45,3 +45,14 @@
 - 刪 226（單曲）、237 Chief（查不到材料）、239（同一首歌的各版本）、240 Ad Bourke《Mirage》與 251 Haramia Tapes《PFUNK》（EP 且 MusicBrainz 查無）。
 - 252、272 MusicBrainz 建檔類型是 Other，視同專輯；235《Roots》是自己歷年錄音的集結，照 MusicBrainz 收 Album。
 - 264 盤名改《2nd》。
+
+## 第 7 批主線審稿
+- 刪 290 Karriem Riggins《Alone》（池裡《Alone Together》的其中一張）、296 Knxwledge（Newtone 拼成 Kauliflower，池裡已有《Kauliflowr》）、300 Riow Arai（查不到材料）、304 Black Pocket（沒有可靠封面、年份只有店家頁）、322 Kae（EP 且 MusicBrainz 查無）。
+- 因為 296 這種拼錯字漏掉的重複，把剩下各批用模糊比對重掃一次：多抓到 394 Smith & Mighty《Bass Is Maternal》、449 URBS《Geheimland》，一起刪。
+- 287 Combat! 封面抓到同名鞭擊金屬團，改 Apple 1136300776；291 是實體照片，改 Apple 523439259。
+- 288 改掉「故意借用流行語 lit 當縮寫」的繞口開頭。311 本人稱專輯、MusicBrainz 建檔 EP，照 EP 例外收。
+
+## 第 8 批主線審稿
+- 刪 341（10 首裡 7 首是別人的混音）、357（EP 且 MusicBrainz 查無）、367（連續混音卡帶）、369（首發年份查不到）、374《Luvraw》（整張收在 423《Completo》裡）。
+- 336 Leslie Winer 是首套生涯精選，MusicBrainz 建檔 Album＋Compilation，照 Album 收；345、347、349 是同一人自己的作品集結或 dub 版，照 Album 收。
+- 名字照官方：Borngräber & Strüver、Move D & Thomas Meinecke、NICKELMAN、《It's Ok, B U》。

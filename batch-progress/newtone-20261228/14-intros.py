@@ -18,7 +18,7 @@ for x in W:
     ro[k]=dict(key=k,name=a,variants=None,cards=len(C),tier='D',mainGenre=C[0][5][0] if C[0][5] else 'electronic',yearMin=min(ys),yearMax=max(ys),script=sc(a),collab=bool(re.search(r' & |, | x ',a)),sampleAlbums=[c[0]+'｜'+c[1] for c in C[:4]],shard=None,addedBy=T)
     sl={s:dict(status='none',facts=[]) for s in('origin','sound','legacy','era')}
     for f in r['artistInfo']['facts']: q=sl[f.get('slot') if f.get('slot') in sl else 'era'];q['status']='gap';q['facts'].append({'f':f['text'],'src':f.get('src'),**({'src2':f['src2']} if f.get('src2') else {'single':True}),'from':'new'})
-    st='full' if len(x['intro'])>160 else 'thin';res.append(dict(key=k,name=a,slots=sl,milestones=[],conflicts=[],pubIssues=[],searches=0,status=st,notes='與專輯研究同一趟查（'+T+'）。'));out.append(dict(key=k,name=a,status=st,intro=x['intro'],src=src[:6] if len(src)>1 else src+[RS[x['n']]['year'].get('src') or ''] if src else []))
+    st='full' if len(x['intro'])>170 else 'thin';res.append(dict(key=k,name=a,slots=sl,milestones=[],conflicts=[],pubIssues=[],searches=0,status=st,notes='與專輯研究同一趟查（'+T+'）。'));out.append(dict(key=k,name=a,status=st,intro=x['intro'],src=src[:6] if len(src)>1 else src+[RS[x['n']]['year'].get('src') or ''] if src else []))
 D=R+'desc-tools/batches/artist/'
 w=lambda f,o:open(f,'w').write(json.dumps(o,ensure_ascii=False,indent=1)+'\n')
 w(R+f'batch-progress/artist-intro/roster-newtone-{AR}.json',dict(generatedAt='2026-12-28',source=T,addedBy=T,artists=len(ro),entries=list(ro.values())))
