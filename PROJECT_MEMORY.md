@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop＋KV｜續補 Spotify 連結 55 張（改用 Apple 正式盤名找），修正配錯的試聽 4 張、連結 2 張
+
+- 店主：「繼續找連結」。很多卡找不到，是因為 Spotify 用唱片公司正式盤名，跟卡片寫的不同；改用已配好的 Apple 專輯正式盤名去比，接上 55 張。缺口 4,178 → 4,124。
+- 試聽播到別張專輯的 4 張改成沒有試聽（The Gap Band 1977、Mandrilland、The Magic of Teresa Carpio、Hirocosmos），Apple 上沒有正確的那張；另有 2 張古典補上 YouTube 試聽。
+- 接錯的 Spotify 2 張：Ultima Thule 1988（連結拿掉、封面換回原盤）、透明なガール（單曲換成整張）。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（`apple-official.*`、`dz-official.*`、`sp-official-*.mjs`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：KV 讀回 55／55 與 2／2；播放器測試 26／26；試聽一致性檢查通過。
+
 ### 2026-12-28｜dip-vinyl-shop｜新增專輯固定流程加上「接 Spotify 連結」
 
 - 店主：「要 加進新增專輯的固定流程」。manifest 多一個 `spotify` 欄，批名日期 2026-12-28 起的批次沒查過就過不了 prepare gate；之前的批次不受影響。

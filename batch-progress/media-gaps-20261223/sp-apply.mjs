@@ -37,6 +37,8 @@ for (const r of readJsonl('sp-mb.jsonl')) if (r.url) offer(r.kvKey, r.id, 'music
 for (const r of readJsonl('sp-mbdump.jsonl')) if (r.found) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.name); // 12-24：MusicBrainz 整包資料庫離線比對
 for (const r of readJsonl('sp-albums.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-albums-api', r.how, r.name);
 for (const r of readJsonl('sp-ws.jsonl')) if (r.found) offer(r.kvKey, r.id, 'web-search', r.how, r.name); // 12-25：網路搜尋逐張找專輯頁（sp-ws.mjs 核過藝人與盤名）
+for (const r of readJsonl('sp-official-pages.jsonl')) offer(r.kvKey, r.id, 'artist-page', titleMatch(inv.get(r.kvKey)?.album || '', r.name) === 'exact' && normalize(r.by) === normalize(inv.get(r.kvKey)?.artist || '') ? r.m : 'official-title', r.name); // 12-28：用 Apple 正式盤名重比歌手頁；盤名或歌手跟卡片不同的一律先審
+for (const r of readJsonl('sp-official-search.jsonl')) if (r.found) offer(r.kvKey, r.id, r.via, r.how, r.name); // 12-28：Apple 正式盤名／條碼搜尋；how=official-title 一律先審
 for (const r of readJsonl('sp-lb.jsonl')) if (r.found) offer(r.kvKey, r.id, 'listenbrainz', r.how, r.name);
 // 12-24：跨語言盤名人工配對（Boomerang↔ブーメラン、失語的鱷魚社會↔The Crocodile Society of Aphasia），how=xlang 一律交審核
 for (const r of readJsonl('sp-xlang.jsonl')) if (r.found) offer(r.kvKey, r.id, 'xlang-manual', r.how, r.name);
