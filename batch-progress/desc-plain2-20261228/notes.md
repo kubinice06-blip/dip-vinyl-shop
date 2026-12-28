@@ -113,3 +113,6 @@
 - 補查名單再加 #5455 Roberta Martin Singers、#5498 Swanee Quintet
 - p108 待核：#5384 The Lightmen 卡 1973（1972）、#5394 The Mercy's 卡 1973（1972 首張？）；標籤：#5400 The Miracles《City of Angels》卡有 hiphop（靈魂樂／迪斯可）
 - 補查名單再加 #5390 The Martian
+- p112 待核：#5570 Tiit Paulus 1980／1981 兩說、#5580 Tina Brooks《Back to the Tracks》卡 1960 是錄音年、#5586 Titiek Puspa 卡 1964（1966）、#5589 Tlahoun 2003／2004 兩說、#5599 Tom Nehls 錄音 1972；標籤：#5579 Tim McGraw 卡標 folk（鄉村流行）
+- 補查名單再加 #5568 龍坡邦宮廷樂、#5572 Tim Berne《Mutant Variations》、#5586 Titiek Puspa
+- p111 待核：#5512 Tower Recordings 1998／1999 兩說、#5515《Cloak & Dagger》1972／1973 兩版、#5523 The Violinaires 1971／1973 兩說、#5546 Monk《Live at the Five Spot》1993／1997 兩版；標籤：#5532、#5543 有 hiphop，#5533 有 electronic，#5536《Quadrophenia》有 classical，#5541、#5542 有 world（都對不上）
