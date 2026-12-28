@@ -9,6 +9,23 @@
 - **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
 - **驗證**：播放器測試 26/26、`pv-check` exit 0、所有 .mjs `node --check` 通過。
 
+### 2026-12-28｜dip-vinyl-shop｜心情選歌、猜你喜歡換圖示，歌荒救星副標題照店主的版本改
+
+- 店主：「猜你喜歡的icon 占卜球換到心情選歌 然後裡面的愛心換成黑膠唱片」「猜你喜歡的icon再想 提案十個」「副標題都要改」，看過十個提案後選 3 號，並貼回改好的副標題。
+- **圖示**（`dip-nav.js` 的 `HUB_PIX`）：心情選歌＝占卜球裡一張黑膠；猜你喜歡＝三位藝人，中間那位紅色。原本心情選歌「戴耳機的臉」不用了。
+- **副標題**（`index.html`）：首頁改了心情選歌、類型挑片、猜你喜歡；店內挖寶頁改了心情選歌、類型挑片。其他幾句店主保留原文。文字以店主貼回來的為準，不要自行潤飾。
+- 主要檔案：`dip-nav.js`、`index.html`、`404.html`、`pvp.html`、`music-map.html`（後三個只換版號）。
+- 驗證：首頁與店內挖寶頁在手機（390、320）與桌機看過截圖，首頁每句照店主的斷行（心情選歌最後一行較長，用 `<br>` 固定，不然前兩行會併成一行），沒有橫向捲動、沒有錯誤。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜Newtone downtempo 線：第 1–5 批 234 張上架、藝人介紹 144 位
+
+- **店主 12-28**：「先上架」。名單是 newtone-records.com 的 downtempo 分類挑出的 506 張（恍惚 356＋頹靡 150，12-26 店主：「506張全上」），刪掉規則不收的（DJ 混音輯、別人歌曲的選輯、池裡已有的、換顏色重複的）剩 472 張，分 10 批。
+- **寫入（已即時生效）**：`card_catalog` 234、KV 簡介與封面 468 鍵、Spotify 連結（第 1–2 批接好 92，第 3–5 批大多因每日額度用完先標待補）。seed 22,853 → 23,087，要等 PR 合併才進卡池。
+- **做法**：研究時同一趟查藝人，簡介和藝人介紹一起寫；流程、每支腳本、刪掉的卡與理由都在 `batch-progress/newtone-20261228/rulings.md`。MusicBrainz 忙線，身分改查 Lidarr 的 MusicBrainz 鏡像（同一組 MBID）。
+- **待補**：Spotify 額度回來後 `node scripts/spotify-link.mjs --pending` 再 `--write`；約 200 張新卡還沒有子曲風標籤（`warm-album-genres.mjs` 也靠同一個額度）。
+- **主要檔案**：`batch-progress/newtone-20261228/`、`onboarding-manifest-newtone-b0[1-5].json`、`batch-progress/spotify-links/newtone-b*.json`、`batch-progress/mood-axes/score-newtone-b0[1-5]/`、`desc-tools/batches/artist/*/ar-d-{969..973}*`、`data/artist-intros/`、`seed_cards.json`、`data/mood/`、`genre-tree.json`、`card-subgenres.json`、`draw-covers/`、試聽地圖。
+- **驗證**：五批 `verify-album-onboarding --published` 皆 0 error；`build-card-moods` 錨點 104/104；`qa-artist` 五批只剩兩位差幾個字的長度提醒。
+
 ### 2026-12-28｜dip-vinyl-shop＋KV｜續補 Spotify 連結 55 張（改用 Apple 正式盤名找），修正配錯的試聽 4 張、連結 2 張
 
 - 店主：「繼續找連結」。很多卡找不到，是因為 Spotify 用唱片公司正式盤名，跟卡片寫的不同；改用已配好的 Apple 專輯正式盤名去比，接上 55 張。缺口 4,178 → 4,124。

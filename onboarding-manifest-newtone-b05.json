@@ -1,0 +1,3764 @@
+{
+ "schemaVersion": 1,
+ "batch": "2026-12-28-newtone-b05",
+ "batchNote": "Newtone downtempo 名單第 5 批",
+ "createdAt": "2026-12-28T01:12:48Z",
+ "albums": [
+  {
+   "artist": "Lionmilk",
+   "album": "WHEN THE FLOWERS BLOOM",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "25af50da-05f2-4a6a-b685-d85e84996d6a",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2025,
+    "yearNote": "12 首原創的新專輯，Stones Throw 稱為他在該廠牌的首張專輯"
+   },
+   "genres": [
+    "soul",
+    "jazz"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0329287897_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 2007,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "新近的個人廠牌首作，旋律性流行與爵士混合"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "失去了朋友，戀情也結束了，Lionmilk 靠寫歌替自己打氣。他是洛杉磯鍵盤手 Mokichi Kawaguchi，《WHEN THE FLOWERS BLOOM》2025 年發行，是他在 Stones Throw 的第一張專輯，音樂是帶爵士味的流行歌。疫情過後，他正陷入孤立，寫歌是為了療傷，卻希望歌輕盈。每首各用一種曲風，樂器全由他演奏。〈get high〉是失戀歌，結尾唱的是沒關係，可以放下重擔。〈tom is in heaven〉沒有人唱，獻給帶他認識爵士樂的家族友人。",
+    "sourceUrls": [
+     "https://www.stonesthrow.com/artist/lionmilk/",
+     "https://www.stonesthrow.com/news/lionmilk-when-the-flowers-bloom-new-album/",
+     "https://www.stonesthrow.com/news/lionmilk-only-one/",
+     "https://www.stonesthrow.com/news/welcome-to-stones-throw-lionmilk/",
+     "https://lionmilk.bandcamp.com/album/when-the-flowers-bloom"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/56/8b/35/568b3579-63d1-fc61-68f5-cd2585fd0486/mzaf_15279467601738708209.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:24:51.537Z",
+    "appleCollectionId": "1794454547",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Lionmilk",
+    "appleCollectionName": "WHEN THE FLOWERS BLOOM",
+    "trackName": "only one",
+    "note": "Apple 1794454547「WHEN THE FLOWERS BLOOM」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 182,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:12.805Z"
+   }
+  },
+  {
+   "artist": "The Haxan Cloak",
+   "album": "The Men Parted the Sea to Devour the Water",
+   "composer": null,
+   "identity": {
+    "releaseType": "EP",
+    "identitySource": "pinned",
+    "rgMbid": "03529c5d-a0cf-4e60-b632-2ed304d629f1",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "genreException": "electronic",
+    "exceptionReason": "The Haxan Cloak 早期代表發行，店主核可的 Newtone downtempo 名單；MusicBrainz 建檔為 EP。",
+    "exceptionEvidenceUrls": [
+     "https://thequietus.com/quietus-reviews/haxan-cloak-men-parted-the-sea-to-devour-the-water-review-2/",
+     "https://www.musicomh.com/reviews/albums/the-haxan-cloak-the-men-parted-the-sea-to-devour-the-water",
+     "https://thequietus.com/interviews/haxan-cloak-excavation-interview/"
+    ]
+   },
+   "research": {
+    "suggestedYear": 2012,
+    "yearNote": "Southern 的 Latitudes 系列現場式錄音，全碟只有一首約 27 分鐘長曲；MusicBrainz 列 EP+Live，Quietus 稱 session album"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://coverartarchive.org/release-group/03529c5d-a0cf-4e60-b632-2ed304d629f1/front-500",
+    "source": "caa",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 4,
+    "listeners": 1882,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "限量的現場 session，長曲、陰暗 drone 與不安音響"
+   },
+   "rarity": "rare",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 4，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "將近半小時只有一首曲子，The Haxan Cloak 錄下了自己當時現場演出的樣子。他是英國音樂人 Bobby Krlic，《The Men Parted The Sea To Devour The Water》2012 年發行，是陰暗、讓人不安的電子樂。開頭的合唱聲像從水裡傳來，底下有低低的電子嗡鳴。過了七、八分鐘，打擊樂才進來，接著是稀疏的鐵克諾節拍和很低的合成器低音。他的第一張專輯多用小提琴、大提琴，到了這張，電子的成分明顯變多。",
+    "sourceUrls": [
+     "https://thequietus.com/quietus-reviews/haxan-cloak-men-parted-the-sea-to-devour-the-water-review-2/",
+     "https://www.musicomh.com/reviews/albums/the-haxan-cloak-the-men-parted-the-sea-to-devour-the-water",
+     "https://thequietus.com/interviews/haxan-cloak-excavation-interview/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "unavailable",
+    "url": "",
+    "source": "none",
+    "httpStatus": 0,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "Apple 沒有這張可試聽的檔。"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 183,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:18.693Z"
+   }
+  },
+  {
+   "artist": "Waqwaq Kingdom",
+   "album": "Shinsekai",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "36d19e85-3a2e-4a22-803f-cc4a9b579bb1",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2017,
+    "yearNote": "8 首原創（含一首翻玩 KRS One），MusicBrainz 列 Album"
+   },
+   "genres": [
+    "electronic",
+    "world"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3213585407_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 3,
+    "accessibility": 3,
+    "listeners": 1824,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "有辨識度的首作，dub 與迷幻混合，怪但不難入口"
+   },
+   "rarity": "rare",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "大阪有個很貧困的地方叫新世界，Waqwaq Kingdom 拿它當專輯名。三人組的成員是主唱 Kiki Hitomi、鼓手 Andrea Belfi，還有 Shigeru Ishihara，《Shinsekai》2017 年發行，是他們的第一張專輯，從雷鬼和 dub（把樂器抽掉、加上很長的回音）出發，再加進合成器。整張靠 Belfi 打的 trimba 帶動，那是街頭音樂家 Moondog 設計的三角形打擊樂器。聽起來迷幻，有催眠感，歌聲清亮，像從遠處飄來。",
+    "sourceUrls": [
+     "https://thequietus.com/quietus-reviews/waqwaq-kingdom-shinsekai-album-review-kiki-hitomi/",
+     "https://jahtari.bandcamp.com/album/shinsekai",
+     "https://freq.org.uk/reviews/waqwaq-kingdom-shinsekai/",
+     "https://thequietus.com/news/new-waqwaq-kingdom-video/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/66/1a/9f/661a9f0b-b337-c57e-8f42-f838fb1345e2/mzaf_997923499304046240.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:24:53.500Z",
+    "appleCollectionId": "1210293255",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "WaqWaq Kingdom",
+    "appleCollectionName": "Shinsekai",
+    "trackName": "Blow It Up",
+    "note": "Apple 1210293255「Shinsekai」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 184,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:14.457Z"
+   }
+  },
+  {
+   "artist": "Aardvarck",
+   "album": "Pigstyle",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "7577fd57-a671-497d-b39e-a3e71dbbd235",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2008,
+    "yearNote": "MusicBrainz 列 Album；Newtone 曲目 9 首的 LP，店家稱為節拍集"
+   },
+   "genres": [
+    "electronic",
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://coverartarchive.org/release-group/7577fd57-a671-497d-b39e-a3e71dbbd235/front-500",
+    "source": "caa",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 3,
+    "listeners": 1820,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "實驗節拍集，資料少、非代表作級"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "什麼舞曲都碰過的 Aardvarck，在《Pigstyle》裡只管做節拍。他本名 Mike Kivits，是荷蘭的 DJ 兼製作人，這張 2008 年發行，收的全是一段段的節拍曲，介於電子樂和嘻哈之間。推出它的 Nod Navigators，是 Kindred Spirits 底下專門做節拍的系列。Aardvarck 平常做的音樂很雜，techno、dubstep、house、氛圍電子都有，還有一些速度很慢的怪曲子。",
+    "sourceUrls": [
+     "https://www.hhv-mag.com/tag/aardvarck/",
+     "https://www.newtone-records.com/product/0030755",
+     "https://musicbrainz.org/release-group/7577fd57-a671-497d-b39e-a3e71dbbd235"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "unavailable",
+    "url": "",
+    "source": "none",
+    "httpStatus": 0,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "Apple 沒有這張可試聽的檔。"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 185,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:21.022Z"
+   }
+  },
+  {
+   "artist": "VIDEOTAPEMUSIC",
+   "album": "On The Air",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "7dfd8aeb-6392-49cf-975e-13ff218800b0",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2017,
+    "yearNote": "官方特設站稱為 3rd Album"
+   },
+   "genres": [
+    "world",
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a2122375966_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1756,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "代表作之一，旋律清楚、慢而好聽"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "錄影帶出租店倒了，Videotapemusic 買回一支舊帶子，從此開始剪錄影帶做音樂。那支帶子是 David Lynch 參與的美國影集，片名就是《On The Air》。這位東京音樂人 2017 年推出第三張專輯，用了同一個名字。除了剪 VHS，他還走路、開車上街錄環境聲，〈モータープール〉裡就有停車場的汽車引擎聲。節奏多半是反覆的雷鬼和拉丁律動，上面有口風琴。整張帶著環境音樂的氣氛，也有南國味。〈Her Favorite Moments〉則請 NOPPAL 來饒舌。",
+    "sourceUrls": [
+     "https://kakubarhythm.com/special/ontheair/",
+     "https://kakubarhythm.com/artists/videotapemusic",
+     "https://www.cinra.net/article/interview-201710-videotapemusic",
+     "https://mikiki.tokyo.jp/articles/-/15768",
+     "https://www.arban-mag.com/article/40715"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/20/4c/c1/204cc1c7-c1c9-6909-b0db-50de287acc6f/mzaf_13201830152132874741.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:24:55.918Z",
+    "appleCollectionId": "1296818713",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "VIDEOTAPEMUSIC",
+    "appleCollectionName": "ON THE AIR",
+    "trackName": "Sultry Night Slow",
+    "note": "Apple 1296818713「ON THE AIR」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 186,
+   "spotify": {
+    "status": "linked",
+    "url": "https://open.spotify.com/album/52RTv3mDRP7NDnfh0aamuQ",
+    "via": "musicbrainz",
+    "reviewed": false,
+    "note": "自動：盤名與歌手完全相同（ON THE AIR，2017）",
+    "checkedAt": "2026-12-28T01:13:16.347Z"
+   }
+  },
+  {
+   "artist": "VIDEOTAPEMUSIC",
+   "album": "Revisit",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Revisit\" AND artist:\"VIDEOTAPEMUSIC\"",
+      "artist:\"VIDEOTAPEMUSIC\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0110018",
+     "https://videotapemusic.bandcamp.com/album/revisit",
+     "https://music.apple.com/tw/album/1745494733",
+     "https://kakubarhythm.com/news/post/12314"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2024,
+    "yearNote": "官方稱第 5 張專輯，9 曲中含 2 首他人 remix"
+   },
+   "genres": [
+    "electronic",
+    "world"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a4114602958_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": null,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "近作、概念完整，安靜易入耳"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "疫情時只能遠距取材，VIDEOTAPEMUSIC 心裡過不去，後來又回到當地重做一次。館林、野母崎、須崎、塩尻、嬉野，都是這位東京音樂人駐地創作過的地方。《Revisit》2024 年發行，是他的第五張專輯，拿當時的素材回到原地，重新錄音、重新組合。還有兩首新曲寫多摩湖，他從小熟悉那裡，當年建水庫時淹沒了村落。音樂用了大量各地錄來的環境聲，旋律和節奏從裡面長出來，成了淡淡的環境音樂。他用的器材很便宜，連館林二手店買的 Casio 電子琴也派上用場。",
+    "sourceUrls": [
+     "https://kakubarhythm.com/news/post/12314",
+     "https://www.audio-technica.co.jp/always-listening/articles/videotapemusic/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/4c/e4/0e/4ce40e3c-eb5e-9a73-2fe2-34761dee2dc0/mzaf_5519242888646085835.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:24:57.802Z",
+    "appleCollectionId": "1745494733",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "VIDEOTAPEMUSIC",
+    "appleCollectionName": "Revisit",
+    "trackName": "Nomozaki",
+    "note": "Apple 1745494733「Revisit」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 433,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:15.182Z"
+   }
+  },
+  {
+   "artist": "VIDEOTAPEMUSIC",
+   "album": "The Secret Life of VIDEOTAPEMUSIC",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "b2626c45-dd4d-43d1-8d2b-3e9c4a9c8149",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2019,
+    "yearNote": "2019 年首次發行的原創專輯（CD／數位）；本卡是 2020 年首次黑膠化版本，部分混音、曲序不同並加收一首 remix"
+   },
+   "genres": [
+    "pop",
+    "world"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3154226787_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": null,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "首張歌唱專輯，旋律明確好入耳"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "怕生的 Videotapemusic，這次找了一群人來唱歌。《The Secret Life of VIDEOTAPEMUSIC》2019 年發行，是這位東京音樂人的第四張專輯，也是第一次以歌唱為主。他發現靠音樂就能和人溝通，連歌詞也交給客座寫。來的有 CRAZY KEN BAND 的横山剣、折坂悠太、cero 的高城晶平，還有韓國、台灣、菲律賓的音樂人。主題是讓界線變模糊，〈Stork〉取材自講希臘邊境難民的電影。曲風很雜，氣氛慵懶柔和，像在亞洲某處旅行，帶著溼熱的異國味。",
+    "sourceUrls": [
+     "https://www.arban-mag.com/article/40715",
+     "https://ototoy.jp/feature/2019072404",
+     "https://mikiki.tokyo.jp/articles/-/22322",
+     "https://www.newtone-records.com/product/0095551"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/75/e9/be/75e9be1c-e2fa-48d1-cdcc-052ed46a726f/mzaf_4592450041523553419.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:00.036Z",
+    "appleCollectionId": "1472319950",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "VIDEOTAPEMUSIC",
+    "appleCollectionName": "The Secret Life of Videotapemusic",
+    "trackName": "Stork (feat. Yuta Orisaka)",
+    "note": "Apple 1472319950「The Secret Life of Videotapemusic」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 471,
+   "spotify": {
+    "status": "linked",
+    "url": "https://open.spotify.com/album/0nlDj4DuJJMHuBwvtvvmla",
+    "via": "musicbrainz",
+    "reviewed": false,
+    "note": "自動：盤名與歌手完全相同（The Secret Life of VIDEOTAPEMUSIC，2019）",
+    "checkedAt": "2026-12-28T01:13:23.070Z"
+   }
+  },
+  {
+   "artist": "Knowsum",
+   "album": "Cosmic Breeze",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "703fcb8e-bf5f-42ef-8d5a-0d8b978db46b",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2024,
+    "yearNote": "12 首的原創專輯"
+   },
+   "genres": [
+    "pop",
+    "soul"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3126005540_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1685,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "自主小廠的個性作，旋律輕柔"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "一趟穿越宇宙、沒有盡頭的愛情旅程，Knowsum 自己寫、自己演奏，也自己唱。他是德國製作人 Nelson Brandt，《Cosmic Breeze》2024 年發行，混了放克和夢幻流行，帶點迷幻，也有一點爵士。主要聽到的是合成器和吉他的旋律，還有鋼琴，他唱得很輕，接近低語。製作和混音也由他包辦，另外請了 Melissa Weikart、Magic Manfred、Zara2stra 等人客座。早年他做的是剪舊唱片的嘻哈節拍，也會饒舌，後來才慢慢轉向唱歌。",
+    "sourceUrls": [
+     "https://knowsum.bandcamp.com/album/cosmic-breeze",
+     "https://www.hhv-mag.com/tag/knowsum/",
+     "https://getsomemagazine.com/blog/3nygzc67aephvggvqime9xoqdhb7wy"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/0f/97/55/0f975553-ab9c-cac6-c8fb-e786b99488b9/mzaf_15958206229775370852.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1776106790",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Knowsum",
+    "appleCollectionName": "Cosmic Breeze",
+    "trackName": "The Phase",
+    "note": "Apple 1776106790「Cosmic Breeze」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 187,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:33.619Z"
+   }
+  },
+  {
+   "artist": "Bullion",
+   "album": "You Drive Me to Plastic",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "da295a2c-ed8e-4328-843a-da09d02947d7",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2011,
+    "yearNote": "單一條約 20 分鐘的連續曲（內分 9 段），官方稱 non-LP；MusicBrainz 列 Album"
+   },
+   "genres": [
+    "electronic",
+    "pop"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a2033895549_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1675,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "早期重要短作，拼貼流行好聽但段落多變"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "disco、嘻哈、前衛搖滾，全被 Bullion 塞進二十分鐘裡，中間完全不停。他是倫敦製作人，本名 Nathan Jenkins，《You Drive Me To Plastic》2011 年發行，他自己叫它 non-LP，意思是不算正式專輯。整張像一段大混音，九段音樂接成一首曲子，主要靠剪別人的舊唱片拼成，以純音樂為主。裡面還有 80 年代的合成器流行，以及 motorik（規律往前跑的鼓點）。曲風換得很快，讓人目不暇給。比起他早期的音樂，這張用的音色更復古。",
+    "sourceUrls": [
+     "https://bullion.bandcamp.com/album/you-drive-me-to-plastic-non-lp",
+     "https://crackmagazine.net/article/profiles/bullion-sail-away/",
+     "https://www.clashmusic.com/reviews/bullion-loop-the-loop/",
+     "https://musicismysanctuary.com/future-classic-bullion-you-drive-me-to-plastic"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "unavailable",
+    "url": "",
+    "source": "none",
+    "httpStatus": 0,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "Apple 沒有這張可試聽的檔。"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 188,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:28.458Z"
+   }
+  },
+  {
+   "artist": "Luca Musto",
+   "album": "Nice Place, Bad Intentions",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "e33bd8c0-4be8-4a42-8749-953fbcbbe6f7",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2021,
+    "yearNote": "17 首（含 skit、interlude）的首張完整 LP"
+   },
+   "genres": [
+    "electronic",
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a1567158009_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1667,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "完整概念的首作，慢板旋律好入耳"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "Mick 和 Richie 到柏林狂歡一個週末，結果被騙、被搶，最後還被逮捕。這是 Luca Musto 替《Nice Place, Bad Intentions》編的故事，2021 年發行，是這位柏林製作人的第一張完整專輯。音樂是慢速的電子樂，結構卻學 1990、2000 年代的嘻哈專輯。劇情靠歌與歌之間的短劇往下講，找配音員來演，還剪進柏林大眾運輸的廣播。歌詞取自真實故事，〈City Of Grind〉用慢拍子饒舌，〈Infiltrate〉則有放克吉他。",
+    "sourceUrls": [
+     "https://lucamusto.bandcamp.com/album/nice-place-bad-intentions-lp",
+     "https://electronicgroove.com/luca-musto-interview-2024/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/59/2b/36/592b3638-129f-0af3-67d9-c2574656ea3f/mzaf_15243717489525196501.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:04.833Z",
+    "appleCollectionId": "1585018858",
+    "storefront": "TW",
+    "collectionExplicitness": "explicit",
+    "appleArtistName": "Luca Musto",
+    "appleCollectionName": "Nice Place, Bad Intentions",
+    "trackName": "Introspective (Interlude)",
+    "note": "Apple 1585018858「Nice Place, Bad Intentions」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 189,
+   "spotify": {
+    "status": "linked",
+    "url": "https://open.spotify.com/album/7cMp8yt775u0S1vgiVV4gk",
+    "via": "musicbrainz",
+    "reviewed": false,
+    "note": "自動：盤名與歌手完全相同（Nice Place, Bad Intentions，2021）",
+    "checkedAt": "2026-12-28T01:13:23.799Z"
+   }
+  },
+  {
+   "artist": "Kennebec",
+   "album": "Departure",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "6d8ddff2-3e65-4d10-b690-e8c8e554055f",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2020,
+    "yearNote": "10 首，官方稱首張專輯"
+   },
+   "genres": [
+    "electronic",
+    "folk"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a1797284380_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1604,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "首作，旋律清楚溫和"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "為了躲開紐約的喧鬧，Kennebec 和朋友搬到偏僻的半島住了一陣子。那座半島在華盛頓州，這段經歷後來變成《Departure》的構想。這位美國作曲家 2020 年發行第一張專輯，前後做了兩年，介於電子樂和民謠之間。古典吉他、西非撥弦琴 ngoni、拇指琴、貝斯和鋼琴都是他自己彈的。Mirabai Peart 拉小提琴和中提琴，轉音帶巴爾幹味。〈Abundance / In The Reeds〉前段是吉他和長笛，最後換成薩克斯風獨奏。",
+    "sourceUrls": [
+     "https://kennebec1.bandcamp.com/album/departure-2",
+     "https://acloserlisten.com/2020/01/04/2020-winter-music-preview/",
+     "https://15questions.net/interview/fifteen-questions-interview-kennebec/",
+     "https://musicismysanctuary.com/exclusive-premiere-kennebec-abundance-in-the-reeds"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ea/2a/85/ea2a85b6-fd93-b4a2-4812-777548712a64/mzaf_825191480513337190.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:06.825Z",
+    "appleCollectionId": "1763226279",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Kennebec",
+    "appleCollectionName": "Departure",
+    "trackName": "Abundance / In The Reeds",
+    "note": "Apple 1763226279「Departure」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 190,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:26.636Z"
+   }
+  },
+  {
+   "artist": "Kennebec",
+   "album": "Without Star or Compass",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "d7d846a0-7cef-4788-8026-63097b503592",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2022,
+    "yearNote": "第二張專輯"
+   },
+   "genres": [
+    "electronic",
+    "folk"
+   ],
+   "cover": {
+    "url": "https://coverartarchive.org/release-group/d7d846a0-7cef-4788-8026-63097b503592/front-500",
+    "source": "caa",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": null,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "第二張，旋律分明有客座人聲"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "第一張寫得像日記，到了第二張，Kennebec 想寫給朋友和別人聽。《Without Star or Compass》2022 年發行，這位美國作曲家想把編曲做得更精簡，音樂介於電子樂和民謠之間。除了吉他、鋼琴和合成器，還有弦樂和長笛。Future Islands 主唱 Samuel T. Herring 用三天錄完〈Leaving The Canyons〉，又在〈Tall Tales〉裡饒舌。〈Castalay's Fountain〉的靈感是《薩爾達》這類日本遊戲的配樂。",
+    "sourceUrls": [
+     "https://kennebec1.bandcamp.com/album/without-star-or-compass",
+     "https://15questions.net/interview/fifteen-questions-interview-kennebec/",
+     "https://www.hhv-mag.com/review/kennebec-without-star-or-compass/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6e/ed/1f/6eed1f94-c885-fdee-c35e-59d9a889e853/mzaf_2049777857206460779.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:08.893Z",
+    "appleCollectionId": "1763234124",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Kennebec",
+    "appleCollectionName": "Without Star or Compass",
+    "trackName": "Without Star or Compass",
+    "note": "Apple 1763234124「Without Star or Compass」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 461,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:01.839Z"
+   }
+  },
+  {
+   "artist": "The Lewis Express",
+   "album": "The Lewis Express",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "84dd5f05-0cf4-4519-96bd-11dde44f1d22",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "selfTitledVerified": true
+   },
+   "research": {
+    "suggestedYear": 2018,
+    "yearNote": "樂團首張同名專輯，7 首"
+   },
+   "genres": [
+    "jazz",
+    "soul"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0536397646_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1568,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "小廠復古靈魂爵士首作"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "連房間裡的雜音都留著，The Lewis Express 用兩天錄完第一張專輯。他們是以英國里茲為主的樂團，這張同名專輯 2018 年發行，音樂是靈魂爵士。團名向 Ramsey Lewis 致意，錄法也學他許多經典唱片，現場演奏、現場收音。四位主要樂手負責鋼琴、低音大提琴、鼓和打擊樂，有幾首加上銅管和長笛。〈Cancao De Momento〉帶拉丁味，由鋼琴推著走。只有〈Straight Seven Strut〉有人唱，唱的是法文，還有拍手聲。",
+    "sourceUrls": [
+     "https://thelewisexpress.bandcamp.com/album/the-lewis-express",
+     "https://www.newtone-records.com/product/0087089",
+     "https://thelewisexpress.bandcamp.com/music"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/dc/a3/9c/dca39c4e-24d6-aa1e-3726-a30dbb82b0ee/mzaf_8051909321480010729.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1788884676",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "The Lewis Express",
+    "appleCollectionName": "The Lewis Express",
+    "trackName": "Love Can Turn a Man",
+    "note": "Apple 1788884676「The Lewis Express」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 191,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:53.371Z"
+   }
+  },
+  {
+   "artist": "Discoverer",
+   "album": "Tunnels",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Tunnels\" AND artist:\"Discoverer\"",
+      "artist:\"Discoverer\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0057814",
+     "https://discoverer-music.bandcamp.com/album/tunnels",
+     "https://xlr8r.com/mp3/personal-clone/",
+     "https://discoverer-music.bandcamp.com/music"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2012,
+    "yearNote": "8 首的 LP；Bandcamp 寫 Debut LP out on Digitalis"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a1250003735_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1538,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "小廠冷門合成器專輯，旋律明白、律動慢"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "一半是人，一半是機器，Discoverer 的專輯可以當成這個角色的故事來聽。它想抽離自己，找到真正的意識。Discoverer 是美國 Kansas City 的 Brandon Knocke 一個人的計畫，《Tunnels》2012 年發行，是以合成器為主的電子樂。作曲、演奏、錄音、混音全由他自己來，前後錄了兩年。〈Personal Clone〉速度很慢，有輕輕的拍手聲，合成器又脆又帶殘響，旋律嗡嗡作響。",
+    "sourceUrls": [
+     "https://xlr8r.com/mp3/personal-clone/",
+     "https://discoverer-music.bandcamp.com/music",
+     "https://discoverer-music.bandcamp.com/album/tunnels",
+     "https://www.clashmusic.com/track-of-the-day/track-of-the-day-13-11-discoverer/",
+     "https://discoverer-music.bandcamp.com/album/build-a-base",
+     "https://www.newtone-records.com/product/0057814"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "unavailable",
+    "url": "",
+    "source": "none",
+    "httpStatus": 0,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "Apple 沒有這張可試聽的檔。"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 192,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:28.945Z"
+   }
+  },
+  {
+   "artist": "Like",
+   "album": "Gabriel",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Gabriel\" AND artist:\"Like\"",
+      "artist:\"Like\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0087384",
+     "https://callmelike.bandcamp.com/album/gabriel",
+     "https://music.apple.com/tw/album/1420454687",
+     "https://en.wikipedia.org/wiki/Pac_Div"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2018,
+    "yearNote": "16 首"
+   },
+   "genres": [
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3726005249_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1531,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "beat 專輯，好入耳；地位一般"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "Gabriel 是 Like 的本名，他拿來當了專輯名。這位洛杉磯製作人全名 Gabriel Stevenson，也是南加州嘻哈團體 Pac Div 的成員，《Gabriel》2018 年發行，以純演奏的嘻哈節拍為主。每首都由他自己製作、混音，多半很短，一段節拍過去就換下一首。他覺得這批曲子反映了自己一路做音樂的過程，也提醒他永遠還有成長空間。其中幾首請了客座，有 SLWJMZ、Gwen Bunn、Iman Omari 和 John Keek。",
+    "sourceUrls": [
+     "https://callmelike.bandcamp.com/album/gabriel",
+     "https://en.wikipedia.org/wiki/Pac_Div",
+     "https://music.apple.com/tw/album/1420454687"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/ee/79/9d/ee799d29-5164-16b6-c082-7515b81d3248/mzaf_15431664657049472474.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:12.490Z",
+    "appleCollectionId": "1420454687",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Like",
+    "appleCollectionName": "Gabriel",
+    "trackName": "Sip Mo",
+    "note": "Apple 1420454687「Gabriel」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 193,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:29.673Z"
+   }
+  },
+  {
+   "artist": "Delta Rain Dance",
+   "album": "Music for Autumn",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "bf7e63ac-bfae-4088-a5ff-6bfebd1ab282",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2024,
+    "yearNote": "廠牌稱 new album，7 首約二十多分鐘（短篇幅）"
+   },
+   "genres": [
+    "electronic",
+    "jazz"
+   ],
+   "cover": {
+    "url": "https://coverartarchive.org/release-group/bf7e63ac-bfae-4088-a5ff-6bfebd1ab282/front-500",
+    "source": "caa",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1468,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "化名支線的小品，律動和緩"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "科幻和奇幻故事會造出一個個世界，Glenn Astro 也想用音樂這樣做。這位柏林製作人用 Delta Rain Dance 這個化名，2024 年推出《Music For Autumn》。化名 2018 年前後登場，學的是音樂人 Jon Hassell。整張是慢速的電子樂，各種民族打擊樂、吉他、合成器和鼓機混在一起。〈Mmmh, Nice〉找來 Nelson of the East 合作，帶放克味；〈Second Sleep〉幾乎沒有電子聲，主要是弦的聲音和錯落的打擊樂。",
+    "sourceUrls": [
+     "https://www.theransomnote.com/music/mixes/delta-rain-dance-the-monday-is-okay-mix/",
+     "https://tarteletrecords.bandcamp.com/album/music-for-autumn",
+     "https://www.newtone-records.com/product/0111844"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bb/8b/86/bb8b86a4-fa46-6b95-7a70-98a79fd3c895/mzaf_1063564175908296264.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:14.571Z",
+    "appleCollectionId": "1758064819",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Delta Rain Dance & Glenn Astro",
+    "appleCollectionName": "Music for Autumn",
+    "trackName": "Healing Vibe",
+    "note": "Apple 1758064819「Music for Autumn」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 194,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:31.329Z"
+   }
+  },
+  {
+   "artist": "Onra",
+   "album": "After Dark",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"After Dark\" AND artist:\"Onra\"",
+      "artist:\"Onra\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0118047",
+     "https://onra.bandcamp.com/album/after-dark",
+     "https://music.apple.com/tw/album/1881852830",
+     "https://en.wikipedia.org/wiki/Onra"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2026,
+    "yearNote": "9 首，含 intro／outro 的敘事專輯"
+   },
+   "genres": [
+    "soul",
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3557577160_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 1,
+    "listeners": 1461,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "近作，旋律柔順好入耳"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "有一部根本不存在的深夜電影，Onra 替它做了配樂。他是住在巴黎的法國製作人，《After Dark》2026 年發行，故事從黃昏走到黎明，有開場也有尾聲。主題是親密、城市裡的獨處、距離，還有安靜的放縱。靈感來自八〇年代末到九〇年代初的 R&B 和 smooth jazz（旋律滑順的爵士），再加上嘻哈的節拍感。主要聽到的是類比合成器、打得很緊的鼓機和低調的貝斯，有幾處 Lewis McCallum 的薩克斯風。他 2010 年的《Long Distance》也是這條路線。",
+    "sourceUrls": [
+     "https://en.wikipedia.org/wiki/Onra",
+     "https://onra.bandcamp.com/album/after-dark",
+     "https://www.newtone-records.com/product/0118047"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/87/79/ae/8779aebb-968e-9caa-51ee-ada2975aa94c/mzaf_8598885707541379753.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:16.351Z",
+    "appleCollectionId": "1881852830",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Onra",
+    "appleCollectionName": "After Dark",
+    "trackName": "Ride It Out",
+    "note": "Apple 1881852830「After Dark」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 195,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:32.223Z"
+   }
+  },
+  {
+   "artist": "Daisuke Tanabe",
+   "album": "Hole on Layers",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "35f35b08-4fd7-4b1a-965c-4933402a4bd0",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2025,
+    "yearNote": "12 首，Bandcamp 稱十多年來首張個人長片"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3110161392_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1426,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "細節多、節奏不規則但好聽"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "十多年來多半在和別人合作，Daisuke Tanabe 終於又做了一張個人專輯。這位日本電子音樂人的上一張是 2014 年的《Floating Underwater》，《Hole on Layers》到 2025 年才發行。中間他也和英國的 Kidkanevil 組過 kidsuke。新專輯由他和聲音藝術家 Yosi Horikawa 一起創辦的廠牌推出。音樂是細節很多的電子樂，常用奇數拍，重音也落在反拍，節奏一直在變動，有時輕輕地跳，有時往前衝。",
+    "sourceUrls": [
+     "https://music.apple.com/tw/album/1839214445",
+     "https://daisuketanabe.bandcamp.com/album/hole-on-layers",
+     "https://www.newtone-records.com/product/0115662",
+     "https://xlr8r.com/news/japanese-sound-designer-yosi-horikawa-launches-label-with-new-album/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8d/7a/17/8d7a17a1-2a69-0874-12e1-39702ed4dba7/mzaf_3170309271734654489.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1839214445",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Daisuke Tanabe",
+    "appleCollectionName": "Hole on Layers",
+    "trackName": "plot lost",
+    "note": "Apple 1839214445「Hole on Layers」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 196,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:35.332Z"
+   }
+  },
+  {
+   "artist": "Hawthorne Headhunters",
+   "album": "Myriad of Now",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "65751a86-7240-4a7c-bfc7-101a2b8e6815",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2012,
+    "yearNote": "16 首長版；2011 年 10 月先出同名 5 首 EP（Apple 469447123）"
+   },
+   "genres": [
+    "soul",
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://coverartarchive.org/release-group/65751a86-7240-4a7c-bfc7-101a2b8e6815/front-500",
+    "source": "caa",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1400,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "有唱有 rap 的另類靈魂，好聽有點實驗"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "有人退出之後，Hawthorne Headhunters 剩下兩個人，重新出發。這個美國團體留下的是 Black Spade 和歌手 Coultrain，《Myriad Of Now》2012 年發行，前一年先推出同名 EP 當預告。音樂混了嘻哈、實驗靈魂樂和放克，有人唱歌，也有人饒舌，底子是 1960、70 年代的爵士和靈魂樂。〈Ghostfields〉有不停重複的木吉他，旋律用 vocoder（把人聲變成機器聲的效果器）做成。客座有 Von Pea 和 Tef Poe。",
+    "sourceUrls": [
+     "https://soulbounce.com/2012/04/hawthorne_headhunters_show_off_their_myriad_of_sounds/",
+     "https://www.newtone-records.com/product/0054541",
+     "https://soulbounce.com/2012/03/teleport_with_the_hawthorne_headhunters/",
+     "https://music.apple.com/tw/album/509059655",
+     "https://soulbounce.com/2011/10/hawthorne_headhunters_give_us_a_myriad_of_sounds/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/a9/4e/6a/a94e6ae7-37a8-85d1-fdc7-2a8ba08f8ff3/mzaf_16764404562576259057.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "509059655",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Hawthorne Headhunters",
+    "appleCollectionName": "Myriad of Now (feat. Black Spade & Coultrain)",
+    "trackName": "Sum People Don't Change",
+    "note": "Apple 509059655「Myriad of Now (feat. Black Spade & Coultrain)」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 197,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:37.113Z"
+   }
+  },
+  {
+   "artist": "San Ignacio",
+   "album": "La Identidad Es una Trampa",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"La Identidad Es Una Trampa\" AND artist:\"San Ignacio\"",
+      "artist:\"San Ignacio\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0100616",
+     "https://san-ignacio.bandcamp.com/album/la-identidad-es-una-trampa",
+     "https://music.apple.com/tw/album/1586007104",
+     "https://soundsandcolours.com/articles/argentina/fertil-discos-announces-new-san-ignacio-album-with-single-dejenme-gozar-50792/"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2020,
+    "yearNote": "9 首（含一首替代版）"
+   },
+   "genres": [
+    "world",
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a2799978967_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1382,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "拉丁民俗電子裡有特色的作品，旋律可親"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "「身分是個陷阱」，San Ignacio 拿這句話當專輯名。《La Identidad Es Una Trampa》就是它的西班牙文，2020 年發行。這位阿根廷製作人把民俗音樂混進慢速電子樂。裡面有 bombo legüero 大鼓、撥弦琴 charango、鼓機和環境錄音。節奏從民間歌謠 copla 到巴西的 funk carioca 都有，也有安靜的段落。〈Déjenme Gozar〉由 Lola Bhajan 唱 copla，節奏輕快，樂器不多。",
+    "sourceUrls": [
+     "https://soundsandcolours.com/articles/argentina/fertil-discos-announces-new-san-ignacio-album-with-single-dejenme-gozar-50792/",
+     "https://san-ignacio.bandcamp.com/album/la-identidad-es-una-trampa",
+     "https://music.apple.com/tw/album/1586007104",
+     "https://soundsandcolours.com/subjects/music/electronic-music-round-up-dngdngdng-auntie-flo-caribombo-nirso-el-buho-san-ignacio-and-more-52231/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/98/b3/01/98b30165-64aa-d961-e1ec-c74e7c22a455/mzaf_8514138963857197086.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:21.752Z",
+    "appleCollectionId": "1586007104",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "San Ignacio",
+    "appleCollectionName": "La Identidad Es Una Trampa",
+    "trackName": "Déjenme Gozar",
+    "note": "Apple 1586007104「La Identidad Es Una Trampa」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 199,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:36.501Z"
+   }
+  },
+  {
+   "artist": "Gaijin Blues",
+   "album": "Gaijin Blues II",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "2cfffeb3-5f8e-4013-9257-8b48df461e3f",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2019,
+    "yearNote": "8 首概念專輯 LP"
+   },
+   "genres": [
+    "electronic",
+    "jazz"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3020452750_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1336,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "概念完整，旋律清楚"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "主角回到家鄉，發現看似無害的科技改變了一切，這是一款虛構遊戲的劇情。編出它的是波蘭二人組 Gaijin Blues，《Gaijin Blues II》的每首歌就是遊戲裡的一章。這張 2019 年發行，靈感來自超級任天堂的角色扮演遊戲，像《太空戰士 VI》。音樂是帶爵士味的電子樂，剪來的聲音、現場樂器和電腦編曲混在一起。〈Grief, the aftermath and a faint hope〉節拍很穩，上面是馬林巴（木琴的一種）的旋律和合成器獨奏。",
+    "sourceUrls": [
+     "https://gaijinblues.bandcamp.com/album/gaijin-blues-ii",
+     "https://www.theransomnote.com/music/premieres/premiere-gaijin-blues-true-faces/",
+     "https://musicismysanctuary.com/exclusive-premiere-gaijin-blues-grief-the-aftermath-and-a-faint-hope"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/b3/6b/72/b36b7269-94ca-14bf-b3e1-4c5e9bb6e440/mzaf_2115318497222018790.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:23.592Z",
+    "appleCollectionId": "1482981182",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Gaijin Blues",
+    "appleCollectionName": "Gaijin Blues II",
+    "trackName": "Puff-Puff",
+    "note": "Apple 1482981182「Gaijin Blues II」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 200,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:43.140Z"
+   }
+  },
+  {
+   "artist": "COATSHEK",
+   "album": "Sound Bath",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "73e9b5f2-4fbf-4e6b-a014-4ef4a0952f3d",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2025,
+    "yearNote": "6 首原創曲＋1 條連續混音版"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a1750210754_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1309,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "律動慢而順耳"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "替一座虛構的酷兒浴場配樂，COATSHEK 寫出了《Sound Bath》。COATSHEK 是舊金山音樂人 Sheki Cicelsky，這張 2025 年發行，是慢速的氛圍鐵克諾。起因是品牌 Double Scorpio 的混音系列，別人交 DJ 混音，他寫原創曲。速度定在每分鐘 107 拍，全張都不急。器材只有幾台合成器和 Telecaster 電吉他，加上大量回音。靈感來自 Pink Floyd 和 Manuel Göttsching 的《E2-E4》。",
+    "sourceUrls": [
+     "https://www.newtone-records.com/product/0117230",
+     "https://coatshek.bandcamp.com/album/sound-bath"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/90/d2/2490d2a2-8ad2-52ef-2c6f-4902fb2564e8/mzaf_71198472689835888.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1825638625",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Coatshek",
+    "appleCollectionName": "Sound Bath",
+    "trackName": "Softest",
+    "note": "Apple 1825638625「Sound Bath」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 201,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:38.682Z"
+   }
+  },
+  {
+   "artist": "Muslimgauze",
+   "album": "Ali Zarin",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "3387f6fe-1a4e-4dc7-aa28-036ef119e13d",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2016,
+    "yearNote": "身後首次發行的檔案作品：三段主曲約 43 分鐘，另有 4 首 demo 與 1 首 sketch；MusicBrainz 首發 2016-06-27"
+   },
+   "genres": [
+    "electronic",
+    "world"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0485677416_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 4,
+    "listeners": 1285,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "重複、失真、拼貼噪音"
+   },
+   "rarity": "rare",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 4，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "談到佔領和以色列的說話聲，在 Muslimgauze 這首長曲裡忽進忽出。Muslimgauze 是英國實驗音樂人 Bryn Jones 的名義，他 1999 年過世，留下很多沒發表的錄音，《Ali Zarin》到 2016 年才首次發行。他的音樂受穆斯林世界的衝突和歷史影響，尤其是以巴衝突。主曲分成三段，撞擊聲、刮擦聲和一個失真的節拍不斷重複，又被扭成不同的樣子；第二段用的聲音差不多，位置和重心卻換了。後面附了幾首試做的曲子，一首是一般鼓組的節奏，另一首是貝斯密集地反覆。",
+    "sourceUrls": [
+     "https://en.wikipedia.org/wiki/Muslimgauze",
+     "https://musicbrainz.org/release-group/3387f6fe-1a4e-4dc7-aa28-036ef119e13d",
+     "https://muslimgauze.bandcamp.com/album/ali-zarin",
+     "https://music.apple.com/tw/album/1825476433"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/83/01/29/83012927-9ddc-c05d-4270-db1b6972064d/mzaf_9524788264346847043.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1825476433",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Muslimgauze",
+    "appleCollectionName": "Ali Zarin",
+    "trackName": "Ali Zarin-Part 1",
+    "note": "Apple 1825476433「Ali Zarin」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 202,
+   "spotify": {
+    "status": "linked",
+    "url": "https://open.spotify.com/album/0FdjhWq7QTt6Ib6AuvabjL",
+    "via": "musicbrainz",
+    "reviewed": false,
+    "note": "自動：盤名與歌手完全相同（Ali Zarin，2016）",
+    "checkedAt": "2026-12-28T01:13:40.784Z"
+   }
+  },
+  {
+   "artist": "Shuko",
+   "album": "Electric Relaxation",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Electric Relaxation\" AND artist:\"Shuko\"",
+      "artist:\"Shuko\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0078342",
+     "https://roarshack1.bandcamp.com/album/electric-relaxation",
+     "https://music.apple.com/tw/album/1672238212",
+     "https://www.laut.de/Shuko"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2016,
+    "yearNote": "器樂 beat 專輯；店家稱黑膠 16 曲（Apple 台灣區只列 10 曲）"
+   },
+   "genres": [
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e9/af/06/e9af06f8-700c-a171-1aff-4ef1df9ed9ad/cover.jpg/1000x1000bb.jpg",
+    "source": "apple-verified-collection",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "appleCollectionId": "1672238212",
+    "evidenceUrl": "https://music.apple.com/tw/album/1672238212",
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 1,
+    "listeners": 1249,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "旋律柔和的放鬆 beat"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "替別人做節拍的 Shuko，也把節拍收成自己的專輯。他是德國 Mainz 一帶出身的嘻哈製作人，《Electric Relaxation》2016 年發行，以純演奏的嘻哈節拍為主，曲子大多不長。〈Homies〉則請來 Fresh Daily 客座。在這之前，他已經在 Jakarta 廠牌出過三張「Cookies & Cream」系列。Shuko 早年也自己寫詞饒舌，還替 Army of the Pharaohs 做過四首節拍。",
+    "sourceUrls": [
+     "https://www.laut.de/Shuko",
+     "https://music.apple.com/tw/album/1672238212",
+     "https://www.newtone-records.com/product/0078342"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/ee/1a/98/ee1a9866-fe17-e2b5-8009-76863139535f/mzaf_11139544132032278793.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1672238212",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Shuko",
+    "appleCollectionName": "Electric Relaxation",
+    "trackName": "A New Beginning",
+    "note": "Apple 1672238212「Electric Relaxation」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 203,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:41.552Z"
+   }
+  },
+  {
+   "artist": "Shuko & F. of Audiotreats",
+   "album": "Cookies & Cream",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Cookies & Cream\" AND artist:\"Shuko & F. Of Audiotreats\"",
+      "artist:\"Shuko & F. Of Audiotreats\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0049716",
+     "https://jakartarecords-label.bandcamp.com/album/cookies-cream",
+     "https://music.apple.com/tw/album/1672212236",
+     "https://dewiki.de/Lexikon/Shuko"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2011,
+    "yearNote": "Bandcamp 15 首、Newtone 稱インスト・アルバム"
+   },
+   "genres": [
+    "hiphop",
+    "soul"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a4216742320_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 1,
+    "listeners": 100,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "旋律柔和的器樂 beat；系列首張，沒有查到具名樂評"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "Shuko 剛起步時，德國 Mainz 的團體 Audiotreats 拉過他一把。《Cookies & Cream》就是這位德國製作人和 F. Of Audiotreats 合做的專輯，2011 年推出。這是一張器樂嘻哈，只有節拍，沒有饒舌。兩人從靈魂樂的舊唱片剪下片段，重新編成一首首節拍，整張主要都用這種做法。當初只有數位版，後來才由柏林的廠牌 Jakarta 壓成黑膠。它也是同名系列的開頭，兩人之後一路做到第五張。",
+    "sourceUrls": [
+     "https://www.newtone-records.com/product/0049716",
+     "https://dewiki.de/Lexikon/Shuko",
+     "https://jakartarecords-label.bandcamp.com/album/cookies-cream"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/f5/cd/d1/f5cdd135-144e-1f32-bd84-2a4666da3e33/mzaf_7418863950420155523.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:32.547Z",
+    "appleCollectionId": "1672212236",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Shuko & F of Audiotreats",
+    "appleCollectionName": "Cookies & Cream 5",
+    "trackName": "Sunday Brunch Break",
+    "note": "Apple 1672212236「Cookies & Cream 5」。",
+    "popularity": "apple-star"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 319,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:42.457Z"
+   }
+  },
+  {
+   "artist": "Tuamie",
+   "album": "Masta Killa",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "304b5266-3801-46eb-a808-f4d3efd34f84",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2013,
+    "yearNote": "Bandcamp 廠牌稱 album／beat tape，原為卡帶"
+   },
+   "genres": [
+    "hiphop",
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3600242850_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1210,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "早期 beat tape，lo-fi 碎取樣需一點習慣"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "原曲是哪一首，聽 Tuamie 的節拍常常認不出來。這位美國製作人喜歡把舊唱片剪下來的片段改到完全變樣，《Masta Killa》是他 2013 年的器樂節拍專輯。它最早只有卡帶，賣完以後才壓成黑膠，也是廠牌 Grand Garden 推出的第一張。節拍裡混了 house、靈魂樂和非洲節奏，和聲的片段被調過音高。鼓用的是 breakbeat（從舊唱片剪下來的鼓段），音質粗粗的，帶著 lo-fi 的味道。",
+    "sourceUrls": [
+     "https://grandgarden.bandcamp.com/album/masta-killa",
+     "https://www.newtone-records.com/product/0075431",
+     "https://www.ableton.com/en/blog/tuamie-place-make-music/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "unavailable",
+    "url": "",
+    "source": "none",
+    "httpStatus": 0,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "Apple 沒有這張可試聽的檔。"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 204,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:48.302Z"
+   }
+  },
+  {
+   "artist": "Teal",
+   "album": "Love Comes Thru",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Love Comes Thru\" AND artist:\"Teal\"",
+      "artist:\"Teal\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0119782",
+     "https://spiritualworld.bandcamp.com/album/love-comes-thru",
+     "https://music.apple.com/tw/album/6789293504"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2026,
+    "yearNote": "廠牌稱 nine-song debut album"
+   },
+   "genres": [
+    "electronic",
+    "soul"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0969517598_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": 285,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "新團首張專輯，旋律柔和、有 dub 處理"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "愛可以很安靜，也可以很持久，Teal 的第一張專輯就在講這件事。《Love Comes Thru》2026 年推出，這個加拿大三人組裡，Ball 家兩姊妹住在西岸，製作人 N1_SOUND 在多倫多，隔著兩地花了一年寫歌、錄音。音樂是低音很重的獨立 R&B，鼓機打得很慢，拍子像拖著走。旁邊有合成器、長笛和帶爵士味的鍵盤，歌聲輕得像耳語。混音時加了 dub 效果（很長的回音），小鼓有時聽起來像水花。有三首歌還請 Brandon Valdivia 打打擊樂。",
+    "sourceUrls": [
+     "https://spiritualworld.bandcamp.com/album/love-comes-thru",
+     "https://www.newtone-records.com/product/0119782"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8f/a7/69/8fa7697d-f69e-f5cf-f4e5-53eaffee09fa/mzaf_9841249769672821655.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "6789293504",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "TEAL",
+    "appleCollectionName": "Love Comes Thru",
+    "trackName": "Aries Moon",
+    "note": "Apple 6789293504「Love Comes Thru」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 267,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:43.986Z"
+   }
+  },
+  {
+   "artist": "Jon Iverson",
+   "album": "Many Worlds Interpretation",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "143cc970-fcca-4b3e-b538-d77a3ccf4aff",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2022,
+    "yearNote": "檔案選輯：三首舊作重新想像加四首未發表曲，錄於 1982–1989"
+   },
+   "genres": [
+    "electronic",
+    "world"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3995130870_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1109,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "冷門檔案挖掘，器樂但有旋律與律動"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "車庫改成的小屋裡，Jon Iverson 錄下的曲子，有些放了三十多年才公開。《Many Worlds Interpretation》2022 年推出，收的是這位美國音樂人 1982 到 1989 年在加州錄的音樂。從寫曲、演奏到混音，全由他一個人完成。有三首原本收在他和曼陀林手 Tom Walters 合作的專輯裡，另外四首當年沒做完。樂器有合成器、吉他和打擊樂，混了德國太空電子樂、吉他音樂和民族音樂的素材。〈Fox Tales〉的節奏，是用早期的電腦取樣器材做的。",
+    "sourceUrls": [
+     "https://joniverson.bandcamp.com/album/many-worlds-interpretation",
+     "https://www.newtone-records.com/product/0103747"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/80/90/45/8090453c-db79-666a-c646-57dd0904ddc4/mzaf_10697001655640989321.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:36.736Z",
+    "appleCollectionId": "1653119069",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Jon Iverson",
+    "appleCollectionName": "Many Worlds Interpretation",
+    "trackName": "Fox Tales",
+    "note": "Apple 1653119069「Many Worlds Interpretation」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 206,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:45.155Z"
+   }
+  },
+  {
+   "artist": "Campus Christy",
+   "album": "Campus Christy",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "bcab1667-549f-498a-b878-1c6ad0924977",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "selfTitledVerified": true
+   },
+   "research": {
+    "suggestedYear": 2024,
+    "yearNote": "Stones Throw 稱 debut album，11 首"
+   },
+   "genres": [
+    "pop",
+    "rock"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0710336283_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 2,
+    "listeners": 1080,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "廠牌老闆的翻唱企畫，歌曲旋律清楚"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "Peanut Butter Wolf 高中時的樂團只演過一次，現在他把團名拿回來用。他是美國廠牌 Stones Throw 的創辦人，和樂手 Brian Ellis 組團，2024 年推出第一張專輯《Campus Christy》。他想過，要是沒用自己的歌聲錄過一張專輯，會後悔。於是他主唱，Ellis 負責樂器，翻唱 1960 年代末到 80 年代初冷門的歌，最先做好的是〈The Visit〉。〈Horizon〉加了合成器，〈Candles〉有 Say She She 合唱。",
+    "sourceUrls": [
+     "https://www.stonesthrow.com/artist/campus-christy/",
+     "https://www.stonesthrow.com/news/campus-christy-album/",
+     "https://www.stonesthrow.com/news/campus-christy-the-visit/",
+     "https://www.stonesthrow.com/news/campus-christy-candles/",
+     "https://www.newtone-records.com/product/0112647"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/dd/34/30/dd343059-28d5-e07e-edd1-32887e61fd23/mzaf_16233519457615628931.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:39.325Z",
+    "appleCollectionId": "1694384922",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Campus Christy, Chris Manak & Brian Ellis",
+    "appleCollectionName": "Campus Christy",
+    "trackName": "Horizon",
+    "note": "Apple 1694384922「Campus Christy」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 207,
+   "spotify": {
+    "status": "linked",
+    "url": "https://open.spotify.com/album/5WvKDb2MBThCYsSAUIlLqw",
+    "via": "musicbrainz",
+    "reviewed": false,
+    "note": "自動：盤名與歌手完全相同（Campus Christy，2024）",
+    "checkedAt": "2026-12-28T01:13:45.765Z"
+   }
+  },
+  {
+   "artist": "K-Def",
+   "album": "Night Shift",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "c0d5ac94-cbcf-47f0-86f8-7fec1bb12303",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2011,
+    "yearNote": "藝人自稱 EP/LP，數位 12 首（黑膠 8 首），RapReviews 稱 EP"
+   },
+   "genres": [
+    "hiphop",
+    "jazz"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3223875613_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 1,
+    "listeners": 1066,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "穩定的爵士靈魂 beat 作品，旋律清楚"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 1，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "Heath Brothers 的一段音樂，Nas 的〈One Love〉用過，K-Def 也拿來重做成〈Supa Heath〉。這位美國製作人 2011 年推出《Night Shift》，以器樂節拍為主，從靈魂樂和放克的舊唱片剪下片段，重新編成嘻哈。只有兩首有人聲，其中〈Escapizm〉找來 INI 的 Rob-O，向 Pete Rock & CL Smooth 致敬。節奏放得比較慢，聽得到顫音琴、電鋼琴和吉他，貝斯線也很清楚。製作、編曲、混音都由他一個人做完。",
+    "sourceUrls": [
+     "https://k-def.bandcamp.com/album/night-shift",
+     "https://www.rapreviews.com/2012/03/k-def-night-shift/",
+     "https://www.newtone-records.com/product/0052233"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "unavailable",
+    "url": "",
+    "source": "none",
+    "httpStatus": 0,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "Apple 沒有這張可試聽的檔。"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 208,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:08.494Z"
+   }
+  },
+  {
+   "artist": "shinetiac",
+   "album": "Not All Who Wander Are Lost",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "dcda4c03-8111-4e30-819c-3a8d8ff637ee",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2023,
+    "yearNote": "Newtone 稱デビューアルバム；MusicBrainz 類型 Album"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0837201457_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 3,
+    "listeners": 1051,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "實驗取樣與 glitch，需要專心聽"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "連 Foo Fighters 的〈Everlong〉，shinetiac 都拿來改成自己的版本。《Not All Who Wander Are Lost》是這個電子音樂三人組 2023 年的第一張專輯。音樂接近 trip-hop（速度慢、鼓像嘻哈的電子樂），也聽得出他們喜歡饒舌。裡面還有 glitch（像機器出錯的跳針聲和雜音），是向早期的實驗電子樂致敬。和後來的第二張比起來，這張的節拍更清楚。第二張改從串流平台的內容找靈感。",
+    "sourceUrls": [
+     "https://westmineral.bandcamp.com/album/not-all-who-wander-are-lost-ouest084-2",
+     "https://musicbrainz.org/release-group/dcda4c03-8111-4e30-819c-3a8d8ff637ee",
+     "https://www.newtone-records.com/product/0118333"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/74/5c/8a745cbe-6080-1eac-6026-638c5525265f/mzaf_16067617072081899494.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1763840713",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "shinetiac",
+    "appleCollectionName": "Not All Who Wander Are Lost (feat. Ben Bondy & Pontiac Streator)",
+    "trackName": "Star Frog Dilla (feat. Ben Bondy & Pontiac Streator)",
+    "note": "Apple 1763840713「Not All Who Wander Are Lost (feat. Ben Bondy & Pontiac Streator)」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 209,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:51.307Z"
+   }
+  },
+  {
+   "artist": "KRTS",
+   "album": "The Foreigner",
+   "composer": null,
+   "identity": {
+    "releaseType": "EP",
+    "identitySource": "pinned",
+    "rgMbid": "44d56b13-ac78-47a6-9b67-020b2b70f5bc",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "genreException": "electronic",
+    "exceptionReason": "KRTS 早期代表發行，店主核可的 Newtone downtempo 名單；MusicBrainz 建檔為 EP。",
+    "exceptionEvidenceUrls": [
+     "https://projectmooncircle.bandcamp.com/album/the-foreigner",
+     "https://www.theransomnote.com/music/interviews/krts-talks/"
+    ]
+   },
+   "research": {
+    "suggestedYear": 2013,
+    "yearNote": "7 首含一首 remix；MusicBrainz 類型 EP，訪談稱 EP"
+   },
+   "genres": [
+    "electronic",
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a1407936691_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 3,
+    "accessibility": 3,
+    "listeners": 1039,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "beat 與人聲層疊的實驗作品，需一點專注"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 3、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "一雙靴子、幾件衣服，再加上簽證，KRTS 就這樣到德國重新開始。這位美國製作人搬到柏林後做了 EP《THE FOREIGNER》，2013 年推出。主題是外來者眼中的新環境：不懂語言，分不清方向，也不知道規矩，只能慢慢學著融入。在那裡看到警察，他第一次不必怕被攔查。音樂是電子樂加嘻哈，鼓打得很硬，重拍很明顯，貝斯線也很厚。KRTS 還自己唱，把好幾層歌聲疊在一起。另外還收了 Sieren 替〈Sunrise Over Warschauer〉重新混音的版本。",
+    "sourceUrls": [
+     "https://projectmooncircle.bandcamp.com/album/the-foreigner",
+     "https://www.theransomnote.com/music/interviews/krts-talks/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/80/8e/7d/808e7d2f-42bc-2f5a-72dc-fa8baee8bd0c/mzaf_7158729440724208332.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:43.359Z",
+    "appleCollectionId": "1674331468",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Krts",
+    "appleCollectionName": "The Foreigner",
+    "trackName": "Berlin Girls",
+    "note": "Apple 1674331468「The Foreigner」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 210,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:57.564Z"
+   }
+  },
+  {
+   "artist": "Memotone & Soosh",
+   "album": "Memoosh",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Memoosh\" AND artist:\"Memotone & Soosh\"",
+      "artist:\"Memotone & Soosh\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0066823",
+     "https://projectmooncircle.bandcamp.com/album/memoosh",
+     "https://music.apple.com/tw/album/1674315703",
+     "https://xlr8r.com/mp3/part-ii/"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2014,
+    "yearNote": "Bandcamp 標明兩人合作專輯，2LP／CD／卡帶"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a2222636501_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": 997,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "小廠合作盤，有首播報導但沒查到完整樂評或榜單；器樂為主、旋律可親"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "沒有計畫，也沒有主題，Memotone 和 Soosh 用了八個多週末，把這張專輯錄出來。Memotone 是英國製作人，和 Soosh 因為廠牌邀約才開始合作，做完後成了朋友。《Memoosh》2014 年推出。他們互相到對方那裡錄音，每次都當面一起做，留了很多空間給即興。這是一張有很多真樂器的電子樂，用了吉他、鋼琴、大提琴、齊特琴、單簧管和鼓，再加上合成器、人聲和在戶外錄的聲音。靜電雜訊、清晨的雨、關門的悶響，都是他們的靈感。",
+    "sourceUrls": [
+     "https://projectmooncircle.bandcamp.com/album/memoosh",
+     "https://xlr8r.com/mp3/part-ii/",
+     "https://www.popmatters.com/186427-memotone-soosh-memoosh-album-stream-premiere-2495609448.html"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/1b/60/6e/1b606e54-d818-de69-1d35-09195badae3e/mzaf_5843493276959778856.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1674315703",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Memotone & Soosh",
+    "appleCollectionName": "Memoosh",
+    "trackName": "Roofwalker",
+    "note": "Apple 1674315703「Memoosh」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 211,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:53.989Z"
+   }
+  },
+  {
+   "artist": "Bolbec",
+   "album": "Foutu Félin",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Foutu Félin\" AND artist:\"Bolbec\"",
+      "artist:\"Bolbec\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0117318",
+     "https://bolbec.bandcamp.com/album/foutu-f-lin",
+     "https://music.apple.com/tw/album/1876301904",
+     "https://bolbec.bandcamp.com/music"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2026,
+    "yearNote": "Bandcamp：Bolbec 第二張專輯"
+   },
+   "genres": [
+    "jazz",
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3866400709_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": 992,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "新人第二張，沒查到樂評或榜單；旋律導向的電影感器樂"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "這部電影其實不存在，Bolbec 卻替它寫好了配樂。《Foutu Félin》是這個法國雙人組的第二張專輯，2026 年推出，整張是器樂。兩人先各寫五首，再合在一起發展。靈感來自法國和義大利的老電影配樂，也來自 Portishead 和 Beastie Boys 剪貼聲音的做法。錄音找來爵士樂手，有鼓、低音大提琴、長笛、薩克斯風和鋼琴。〈Le Prof de Gong〉是一首有班鳩琴和哼唱的華爾滋，〈En Voiture〉的靈感則來自拉威爾的《波麗露》。",
+    "sourceUrls": [
+     "https://bolbec.bandcamp.com/album/foutu-f-lin",
+     "https://bolbec.bandcamp.com/music"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/90/21/01/902101f2-cce3-c518-e554-cb5070511ed9/mzaf_7242127464937795865.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:47.629Z",
+    "appleCollectionId": "1876301904",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Bolbec",
+    "appleCollectionName": "Foutu Félin",
+    "trackName": "Foutu Félin",
+    "note": "Apple 1876301904「Foutu Félin」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 212,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:54.365Z"
+   }
+  },
+  {
+   "artist": "Neu Balance",
+   "album": "In My Life, I've Loved Them All",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "afae83df-24a4-46b4-b0b0-c1dcace1185b",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2018,
+    "yearNote": "Bandcamp 稱 full length album；2018-11 卡帶、12 月黑膠"
+   },
+   "genres": [
+    "electronic",
+    "soul"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0582745890_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": 987,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "小廠地下 house 盤，沒查到完整樂評或榜單；柔和好入耳"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "搭檔退出以後，Sam Beatch 一個人留住了 Neu Balance 這個名字。《In My Life, I've Loved Them All》是這個加拿大計畫 2018 年的專輯，想講的是愛、樂觀、希望與和平。這張找了很多人一起完成。音樂把 house 舞曲、R&B、環境音樂和現代古典接在一起，有冒泡一樣的音效、晃來晃去的合成器，鼓機的拍子也歪歪的。〈What You Need〉是一首慢速情歌，〈a little jewel〉則是古典的寫法，由大提琴伴奏。",
+    "sourceUrls": [
+     "https://budgetcutsrecordsandtapes.bandcamp.com/album/bcv002-neu-balance-in-my-life-ive-loved-them-all",
+     "https://inverted-audio.com/premiere-neu-balance-what-you-need-feat-evanne-jones/"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/02/7b/9d/027b9db7-e427-387f-e9cb-ffcc7d7fb53c/mzaf_12937160920917584379.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:49.417Z",
+    "appleCollectionId": "1514218635",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Neu Balance",
+    "appleCollectionName": "In My Life, I've Loved Them All",
+    "trackName": "Dawn Optimist",
+    "note": "Apple 1514218635「In My Life, I've Loved Them All」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 213,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:06.842Z"
+   }
+  },
+  {
+   "artist": "eMMplekz",
+   "album": "Your Crate Has Changed",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Your Crate Has Changed\" AND artist:\"Emmplekz\"",
+      "artist:\"Emmplekz\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0063856",
+     "https://emmplekz.bandcamp.com/album/your-crate-has-changed",
+     "https://music.apple.com/tw/album/1482660703",
+     "https://freq.org.uk/reviews/emmplekz-your-crate-has-changed/"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2013,
+    "yearNote": "Quietus 稱它是兩人首張（debut）；Bandcamp 14 首"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a4283553664_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 4,
+    "accessibility": 4,
+    "listeners": 912,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "圈內獲 Quietus 回頭稱讚的冷門實驗唸白盤；唸詞配扭曲電子，要專心聽"
+   },
+   "rarity": "uncommon",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 4、accessibility 4，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "超市、連鎖酒館、髒旅館、帶小孩，英國日常裡的平庸和古怪，都被 Baron Mordant 唸進這張專輯。他是廠牌 Mordant Music 的老闆，和電子音樂人 Nick Edwards 組成 eMMplekz，《Your Crate Has Changed》是兩人 2013 年的第一張專輯。整張是唸白配電子樂。內容想到哪裡就說到哪裡，常常不好懂，有時陰沉嚇人，有時很好笑。唸詞的聲音加了好幾層回音。配樂裡有走音的電子聲和厚實的低音線，節拍偶爾才出現，不過有幾首其實能跳舞。",
+    "sourceUrls": [
+     "https://freq.org.uk/reviews/emmplekz-your-crate-has-changed/",
+     "https://thequietus.com/quietus-reviews/emmplekz-rook-to-tn34-review/",
+     "https://emmplekz.bandcamp.com/album/your-crate-has-changed"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/1e/4e/04/1e4e04ff-da17-e94c-9c03-5ad86ba9356f/mzaf_8485465620147958291.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:51.490Z",
+    "appleCollectionId": "1482660703",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "eMMplekz",
+    "appleCollectionName": "Your Crate Has Changed",
+    "trackName": "Tethered to My Hot-Spot",
+    "note": "Apple 1482660703「Your Crate Has Changed」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 214,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:13:58.358Z"
+   }
+  },
+  {
+   "artist": "Young Druid",
+   "album": "Young Druid",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "d1176427-87f9-419d-ac78-157c3e1c28d7",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "selfTitledVerified": true
+   },
+   "research": {
+    "suggestedYear": 2017,
+    "yearNote": "原始發行 2017 年（超少量 CDR／Bandcamp 2017-04-20），本張是首次黑膠化"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3524603187_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 3,
+    "listeners": 906,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "地下小量發行盤，沒查到樂評；低傳真合成器小品"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "只做了極少量的 CD-R，John T. Gast 換了一個名字發表這張專輯。他是倫敦的音樂人，這次用的化名是 Young Druid，《Young Druid》在 2017 年推出，後來才第一次做成黑膠，原版的曲子全部保留。這是用合成器做的電子樂，音質粗糙，用的是低位元的音色，也就是早期電腦那種簡單、機械的電子聲。裡面還帶一點 dub（把雷鬼的人聲抽掉、加上很長回音的做法）的味道。發行時標的類型是民謠和 midi（用電腦控制樂器）。",
+    "sourceUrls": [
+     "https://www.newtone-records.com/product/0109329",
+     "https://5gatetemple.bandcamp.com/album/young-druid"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bb/8f/32/bb8f327f-4d96-153e-bda6-cccc3b1500df/mzaf_9076586502245637039.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:53.834Z",
+    "appleCollectionId": "1756743380",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Young Druid",
+    "appleCollectionName": "Young Druid",
+    "trackName": "Forty Two",
+    "note": "Apple 1756743380「Young Druid」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 215,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:00.536Z"
+   }
+  },
+  {
+   "artist": "Emer",
+   "album": "Fog",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "a90364ee-6ac0-4536-af6f-25179ae5aea3",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2025,
+    "yearNote": "Bandcamp 稱 debut album on Short Span"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3889779898_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 3,
+    "listeners": 882,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "新人首張小廠盤，沒查到獨立樂評"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "拆開自己的歌，再在混音台上重新組合，emer 用這個方法做出《Fog》。emer 是布魯塞爾的聲音藝術家 Marija Rasa，這張 2025 年推出，是她在廠牌 Short Span 的第一張專輯，也是她第一次出黑膠。她用的是 dub 的老方法，在混音台和效果器前改動歌的旋律、歌詞和空間感，邊實驗邊做出新的版本。音樂裡有人聲，也有環境音樂、dub 和靈魂樂的成分。低音很厚，其他聲音和歌的樣子在裡面一下出現，一下又消失。",
+    "sourceUrls": [
+     "https://eemer.bandcamp.com/album/fog",
+     "https://www.newtone-records.com/product/0115772"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/54/39/0c/54390c5e-197b-2203-3984-0ba32242a0bc/mzaf_15293130715536828412.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:55.888Z",
+    "appleCollectionId": "1845257338",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "emer",
+    "appleCollectionName": "Fog",
+    "trackName": "Nobody Speaks",
+    "note": "Apple 1845257338「Fog」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 217,
+   "spotify": {
+    "status": "linked",
+    "url": "https://open.spotify.com/album/02Rhp0TR8jXqRPnymlclAr",
+    "via": "musicbrainz",
+    "reviewed": false,
+    "note": "自動：盤名與歌手完全相同（Fog，2025）",
+    "checkedAt": "2026-12-28T01:14:05.080Z"
+   }
+  },
+  {
+   "artist": "History of Colour",
+   "album": "Antumbra",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "d59aebb0-e08b-4af7-bd4b-04bef53f38f5",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2020,
+    "yearNote": "Bandcamp 稱 debut album，8 首"
+   },
+   "genres": [
+    "electronic",
+    "world"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a3795078238_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": 831,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "廠牌主理人自家作品，沒查到樂評；律動柔和好入耳"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "里斯本、巴黎、布宜諾斯艾利斯，兩個製作人跨了三座城市，花兩年才把這張專輯磨出來。History of Colour 由阿根廷的 Barrio Lindo 和英國的 El Búho 組成，《Antumbra》是他們 2020 年的第一張專輯。兩人 2013 年就開始合作，這次起初照舊遠距製作，後來也找機會碰面錄音。整張都是器樂，把南美音樂的靈感放進慢速電子樂，聽起來像放慢的 techno，也有民俗音樂的影子。葡萄牙作曲家 MaguPi 還在其中一首打馬林巴木琴。",
+    "sourceUrls": [
+     "https://historyofcolour.bandcamp.com/album/antumbra",
+     "https://historyofcolour.bandcamp.com/music",
+     "https://www.newtone-records.com/product/0097512"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/2d/6e/bc/2d6ebcba-27aa-3e3e-ab13-fe601ce292c1/mzaf_4348979770288325780.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1626424974",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "History of Colour",
+    "appleCollectionName": "Antumbra (feat. Barrio Lindo & El Búho)",
+    "trackName": "Cerro Abajo (feat. Barrio Lindo & El Búho)",
+    "note": "Apple 1626424974「Antumbra (feat. Barrio Lindo & El Búho)」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 218,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:03.310Z"
+   }
+  },
+  {
+   "artist": "The Audible Doctor",
+   "album": "Brownies",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "632dbb9a-69fe-4adb-b622-aa116fbd8a16",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2007,
+    "yearNote": "MusicBrainz 列 Album；Newtone 稱致敬 beat 集"
+   },
+   "genres": [
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://coverartarchive.org/release-group/632dbb9a-69fe-4adb-b622-aa116fbd8a16/front-500",
+    "source": "caa",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": 737,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "小廠致敬 beat 盤，只查到唱片行介紹"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "從小聽 James Brown 長大，後來又迷上 J Dilla，The Audible Doctor 做了一張專輯向兩個人致敬。《Brownies》2007 年推出，他自己是嘻哈 MC，也是製作人，這張專輯放的則是他做的節拍。整張都從 James Brown 的音樂剪下片段，重新編成嘻哈。做法和 J Dilla 的《Donuts》很像，每段節拍都很短，一首接一首連成一串。",
+    "sourceUrls": [
+     "https://musicbrainz.org/release-group/632dbb9a-69fe-4adb-b622-aa116fbd8a16",
+     "https://www.newtone-records.com/product/0031713"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "unavailable",
+    "url": "",
+    "source": "none",
+    "httpStatus": 0,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "Apple 沒有這張可試聽的檔。"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 219,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:24.955Z"
+   }
+  },
+  {
+   "artist": "Jex Opolis",
+   "album": "Ambiente",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "manual",
+    "rgMbid": "",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。",
+    "mbAbsenceProof": {
+     "queries": [
+      "releasegroup:\"Ambiente\" AND artist:\"Jex Opolis\"",
+      "artist:\"Jex Opolis\" AND primarytype:Album"
+     ],
+     "checkedAt": "2026-12-28T01:12:48Z",
+     "conclusion": "MusicBrainz 以藝人與專輯名兩個方向查過，都沒有這張（只有別人的同名或別的專輯）。"
+    },
+    "manualEvidenceUrls": [
+     "https://www.newtone-records.com/product/0117927",
+     "https://jexopolis.bandcamp.com/album/ambiente",
+     "https://music.apple.com/tw/album/1881458488"
+    ],
+    "manualRuling": "2026-12-28 店主核可 Newtone downtempo 名單上架，依 ALBUM_ONBOARDING §1 人工身分例外，主線裁定。"
+   },
+   "research": {
+    "suggestedYear": 2026,
+    "yearNote": "Bandcamp 稱整張 downtempo 專輯，10 首"
+   },
+   "genres": [
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0505414506_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": 733,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "知名舞曲製作人的新作，剛發行、沒查到樂評"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "舞曲先放一邊，Jex Opolis 這次把速度放慢，做一張可以在客廳聽的專輯。他是加拿大製作人，《Ambiente》2026 年由他自己的廠牌 Good Timin' 發行，整張都是慢速的電子樂。前一年秋天，他用三個月寫完、做完、混音完，全部自己來，連吉他也是自己彈的。鼓打的是輕輕的碎拍，也就是不規則的零碎節奏，上面加了合成器，好記的旋律很多。偶爾會冒出 acid（老合成器扭來扭去的聲音）的旋律線和厚重的低音。整張還帶一點 Balearic（地中海島嶼派對音樂）的味道。",
+    "sourceUrls": [
+     "https://jexopolis.bandcamp.com/album/ambiente",
+     "https://www.newtone-records.com/product/0117927"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/c9/a8/3ec9a832-a0a6-4739-1bb0-be1da41a026c/mzaf_9596793339451886710.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:25:59.739Z",
+    "appleCollectionId": "1881458488",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Jex Opolis",
+    "appleCollectionName": "AMBIENTE",
+    "trackName": "Phat Planet",
+    "note": "Apple 1881458488「AMBIENTE」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 220,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:05.843Z"
+   }
+  },
+  {
+   "artist": "Big Yawn",
+   "album": "NGBE",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "d39393f8-5cba-473a-a7ba-8753a1bf7474",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2024,
+    "yearNote": "Bandcamp 稱第四張 full-length"
+   },
+   "genres": [
+    "electronic",
+    "hiphop"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a1580778365_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 2,
+    "obscurity": 4,
+    "accessibility": 3,
+    "listeners": 684,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "墨爾本實驗電子團第四張，沒查到本張樂評"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 2、obscurity 4、accessibility 3，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "有一間倉庫後來沒了，Big Yawn 把它的名字縮寫成專輯名。《NGBE》代表 National Gallery of Brunswick East，團員很喜歡那個地方，大部分素材就在那裡錄。這是澳洲四人組 2024 年的第四張專輯，做的是有鼓手的電子樂，加上取樣機和合成器。節奏很複雜，低音線很好記，還夾著開玩笑的聲音片段。曲風跨到 drum 'n' bass（又快又碎的舞曲）和 grime（英國的快節奏饒舌）。〈2Stroke〉找來墨爾本饒舌歌手 Teether 合作。",
+    "sourceUrls": [
+     "https://bigyawn.bandcamp.com/album/ngbe",
+     "https://www.newtone-records.com/product/0110820"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/39/49/5e/39495e85-f9fe-a120-ce61-0db965f03139/mzaf_14881117243815947916.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "appleCollectionId": "1752851772",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Big Yawn",
+    "appleCollectionName": "Ngbe",
+    "trackName": "80s Slam",
+    "note": "Apple 1752851772「Ngbe」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 221,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:39.191Z"
+   }
+  },
+  {
+   "artist": "The Steoples",
+   "album": "Wide Through the Eyes of No One",
+   "composer": null,
+   "identity": {
+    "releaseType": "Album",
+    "identitySource": "pinned",
+    "rgMbid": "9ed29dcb-985f-4d63-a22d-779347006063",
+    "upc": "",
+    "aliasesChecked": true,
+    "aliasReview": "開工時比對卡池與所有 manifest（含不同寫法、同碟重發），沒有同一張。"
+   },
+   "research": {
+    "suggestedYear": 2021,
+    "yearNote": "Atwood 稱第二張專輯（sophomore）"
+   },
+   "genres": [
+    "soul",
+    "electronic"
+   ],
+   "cover": {
+    "url": "https://f4.bcbits.com/img/a0449692282_10.jpg",
+    "source": "bandcamp",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "visuallyVerified": true,
+    "note": "主線逐張目視。"
+   },
+   "ratings": {
+    "classic": 3,
+    "obscurity": 4,
+    "accessibility": 2,
+    "listeners": 639,
+    "source": "manual:depth-rubric",
+    "checkedAt": "2026-12-28T01:12:48Z",
+    "note": "Stones Throw 出版、兩家媒體好評但未見大榜單；靈魂嗓、旋律柔和"
+   },
+   "rarity": "common",
+   "apexAssessment": {
+    "eligible": false,
+    "tier": null,
+    "evidenceUrls": [],
+    "reason": "已評估：classic 3、obscurity 4、accessibility 2，沒有到頂點卡的 7 星錨點，列一般卡。"
+   },
+   "description": {
+    "text": "忽然不再綁著某個身分，只感覺到自己存在，The Steoples 用這樣的片刻替專輯取名。《Wide Through The Eyes Of No One》是這個洛杉磯雙人組 2021 年的第二張專輯，成員是 GB 和歌手 Yeofi。做歌時，一個人先傳粗略的草稿，另一個人接下去做，來回幾次才完成。音樂以靈魂樂、爵士和 R&B 為主，混進電子聲音，也有拉丁節奏。這次找更多樂手現場演奏，有豎琴，也有弦樂。整張帶著沉思，聽起來夢幻又開闊。開頭唱活著的美好，後段轉向人生的掙扎。",
+    "sourceUrls": [
+     "https://atwoodmagazine.com/wtyn-the-steoples-wide-through-the-eyes-of-no-one-album-review-music-feature/",
+     "https://www.grimygoods.com/?p=208521"
+    ],
+    "note": "研究→寫作→主線審稿。"
+   },
+   "preview": {
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/c0/f9/89/c0f98979-1e3b-83b3-0512-1f37a659d5ea/mzaf_135008302070252155.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T01:26:04.799Z",
+    "appleCollectionId": "1558228369",
+    "storefront": "TW",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "The Steoples",
+    "appleCollectionName": "Wide Through the Eyes of No One",
+    "trackName": "In the Dance",
+    "note": "Apple 1558228369「Wide Through the Eyes of No One」。",
+    "popularity": "deezer-rank"
+   },
+   "published": {
+    "cardCatalog": true,
+    "descriptionKv": true,
+    "albumOverride": true,
+    "seedCards": true,
+    "apexPool": false
+   },
+   "_n": 223,
+   "spotify": {
+    "status": "deferred",
+    "via": "",
+    "reviewed": false,
+    "note": "Spotify 額度不夠，還沒搜",
+    "checkedAt": "2026-12-28T01:14:11.136Z"
+   }
+  }
+ ]
+}
