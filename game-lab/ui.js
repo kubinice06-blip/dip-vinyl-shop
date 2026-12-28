@@ -10520,6 +10520,11 @@
     var ce = console.error; console.error = function (x) { if (x instanceof Error) errPut(x.stack || x.message); return ce.apply(console, arguments); };
     W.addEventListener('pagehide', function () { try { SS.removeItem(TRY_SS + '.at'); } catch (_) {} });
     W.addEventListener('pageshow', errAt);
+    // v185：畫面凍住（一秒一次的計時器晚了 3 秒以上，不是切走）、畫布被手機清空、對決揭曉卡住，也各記一行
+    W.addEventListener('dipcanvaslost', function () { errPut('畫布被清空，重畫了'); });
+    W.addEventListener('dipduelstall', function (e) { errPut('揭曉卡住，自己跳過｜' + (e && e.detail || '')); });
+    var beat = Date.now(), seen = Date.now(); D.addEventListener('visibilitychange', function () { seen = Date.now(); });
+    setInterval(function () { var n = Date.now(), gap = n - beat; beat = n; if (gap < 4000 || D.hidden || n - seen < gap + 1000) return; var d = null; try { d = UI.screen === 'duel' && DUEL().debug(); } catch (_) {} errPut('畫面凍住 ' + Math.round(gap / 1000) + ' 秒' + (d && d.log ? '｜' + d.log.slice(-3).join(' ') : '')); }, 1000);
   }
   function errAt() { if (TRY) try { W.sessionStorage.setItem(TRY_SS + '.at', UI.screen || '開機'); } catch (_) {} }
   function tryReload(act) { try { W.sessionStorage.setItem(TRY_SS, act); } catch (_) {} persist(); W.location.reload(); }

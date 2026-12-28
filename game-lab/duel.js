@@ -153,7 +153,7 @@
   //   每一手開始時預抓手上那幾張（prefetchBig；BIG＝網址 → { st: 'load'｜'ok'｜'bad', im }），沒到之前畫面用小圖撐著（bigSrc 回小圖）。Open 那一段打開一張牌時用 bigSrc
   //   D-6（打開封面有時整塊空白）：抓好的那張 Image 一定要留著（im）。以前只記「抓好了」，圖被瀏覽器收走之後打開時同一個網址要再抓一次，Cover Art Archive 的轉址不能快取，
   //     那 0.6–0.9 秒（有時一直掛著）大封面是一整塊灰。'ok'＝載好而且解碼好了才算；回 404、一直不回、斷線、解不開＝停在小圖。超過 BIG_MAX 張從最舊的丟（丟了就當沒抓過）
-  const BIG = new Map(), BIG_MAX = 40;
+  const BIG = new Map(), BIG_MAX = 14;   // v185：40 → 14（600 見方一張解開約 1.4 MB；台上五張＋背包輪上來的夠用）
   const bigSt = u => { const b = BIG.get(u); return b ? b.st : ''; };
   function bigUrl(card) {
     const s = coverSrc(card); if (!s || !/^https:\/\//.test(s)) return '';
@@ -178,7 +178,7 @@
   }
   // 他公開牌單（view().eDeck；整副牌單本來就公開）還沒出過的那幾張的封面（小圖）：每一手開始先抓，揭曉翻面時他那張已經有圖（修正・不擋路 2、3）。
   //   整副一起抓、不挑舉的與也可能那兩張：不碰他手上是哪幾張（view 不給），也就不洩漏
-  const EIMG = new Map(), EIMG_MAX = 120;
+  const EIMG = new Map(), EIMG_MAX = 40;
   function keepSmall(c) {
     const u = c ? coverSrc(c) : ''; if (!u || EIMG.has(u)) return;
     try { const im = new Image(); im.decoding = 'async'; im.src = u; EIMG.set(u, im); } catch (_) {}
@@ -4111,8 +4111,27 @@
       if (R.wake) R.wake();
       return true;
     }
+    // v185 揭曉看門狗：演到一半超過 6 秒還沒到停住那一格（正常最久約 3 秒、示範那一手約 5 秒），畫面上又沒有開著的視窗＝有東西沒回來。先把卡著的暫停歸零，再直接跳到停住那一格。
+    //   只算畫面真的在跑的時間（一次最多算 600 ms：切走、整個凍住不算）
+    const WD_MS = 6000, WD_UP = '#cardInfoMask, .lb-modal, .lb-page, .lb-sheet, .dl-rc, #tut, #tutTip';
+    function rvWatch(R) {
+      let used = 0, last = performance.now();
+      const tick = () => {
+        if (S.destroyed || S.rv !== R || !R.live) return;
+        const n = performance.now(), up = document.hidden || [...document.querySelectorAll(WD_UP)].some(x => x.offsetWidth > 0);
+        if (!up) used += Math.min(600, n - last); last = n;
+        if (used > WD_MS) {
+          log('rv:watchdog:' + S.held + ':' + S.infoOpen); try { window.dispatchEvent(new CustomEvent('dipduelstall', { detail: S.debug.log.slice(-6).join(' ') })); } catch (_) {}
+          if (S.held || S.infoOpen) { S.infoOpen = 0; if (S.held) { S.held = 1; hold(false); } else resumeAnims(); }
+          used = 0; if (!R.skip) rvSkip(); else if (R.wake) R.wake();
+        }
+        setTimeout(tick, 400);
+      };
+      setTimeout(tick, 400);
+    }
     async function reveal9(cl, ct, snap, v0, atHit, lv) {
       const R = S.rv = { live: true, skip: false, anims: [], ctl: null, lay: null, hit: false, wake: null, bump: null };
+      rvWatch(R);
       const brk = () => R.skip, hit = by => { if (R.hit) return; R.hit = true; R.hitBy = by || 'stop'; R.hitMs = Math.round(performance.now() - S.playAt); log('rv:hit:' + R.hitBy); atHit(); };
       const v9 = cl.v9 || {}, si = v9.slot, ri = v9.raise, said = v0 && v0.hint && ZH[v0.hint.attr] ? v0.hint.attr : null;
       const swap = ri != null && si != null && si !== ri;

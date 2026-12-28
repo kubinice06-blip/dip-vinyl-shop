@@ -1300,7 +1300,7 @@
 
   // ===================================================================== 畫到 canvas
   var hasDOM = typeof document !== 'undefined' && document.createElement;
-  var cvCache = {}, cvN = 0;
+  var cvCache = {}, cvN = 0, cvHeld = 0;   // cvHeld＝現在留著幾張（v185：以前拿一直往上加的編號判斷，過 900 之後每畫一張就整包清掉＝等於沒有快取）
   function toCanvas(spec, pose, frame, opts) {
     opts = opts || {};
     var R = compose(spec, pose, frame, opts);
@@ -1309,9 +1309,9 @@
     var cv = cvCache[key];
     if (!cv) {
       cv = document.createElement('canvas'); cv.width = R.w; cv.height = R.h;
-      var g = cv.getContext('2d'), id = g.createImageData(R.w, R.h); id.data.set(R.data); g.putImageData(id, 0, 0);
+      var g = cv.getContext('2d', { willReadFrequently: true }), id = g.createImageData(R.w, R.h); id.data.set(R.data); g.putImageData(id, 0, 0);
       cv.ax = R.ax; cv.ay = R.ay; cv.anchors = R.anchors;
-      if (cvN > 900) { cvCache = {}; }
+      if (++cvHeld > 900) { cvCache = {}; cvHeld = 1; }
       cvCache[key] = cv;
     }
     var sc = opts.scale && opts.scale !== 1 ? opts.scale : 0;
@@ -1470,7 +1470,7 @@
   }
 
   return {
-    render: render, compose: compose, runs: function (spec, pose, frame, opts) { return runsOf(compose(spec, pose, frame, opts)); }, toCanvas: toCanvas, toDataURL: toDataURL, rows: rows, svg: svg, anchor: anchor,
+    render: render, compose: compose, runs: function (spec, pose, frame, opts) { return runsOf(compose(spec, pose, frame, opts)); }, toCanvas: toCanvas, flush: function () { cvCache = {}; cvHeld = 0; }, toDataURL: toDataURL, rows: rows, svg: svg, anchor: anchor,
     npc: npc, cast: cast, fromDipChar: fromDipChar, toDipChar: toDipChar, random: random, normalize: normalize, isSpec: isSpec,
     parts: parts, DEFAULTS: DEFAULTS, SECOND: SECOND, DEFAULT: DEFAULT, DEF20: DEF20, LOCKS: LOCKS, GOTS: GOTS, CAPS: CAPS, PRINT: PRINT, marksOf: marksOf, artOK: artOK, MOTIF: PATS.reduce(function (o, p) { if (p.a) o[p.id] = 1; return o; }, {}), POSES: POSES, DIRS: DIRS.slice(), ARM: ARM, P2POSE: P2POSE, swatch: swatch, legacyParity: legacyParity,
     SCALE: { sprite: 16, art: 48, x: 3 }, OUTLINE: OUTLINE,

@@ -219,18 +219,18 @@
     // 試聽：資訊卡換了歌才收（淡出）；原本在放的那張（例：押盤翻開那張）接著放
     var f = FX();
     if (f && f.music && S.started && c) {
-      var cur = f.music.current && f.music.current();
+      try { var cur = f.music.current && f.music.current();
       if (cur && cur.id === c.id) {
         var prev = S.prev;
         if (prev && prev.id !== c.id && f.soundOn()) f.music.play(prev, { fadeMs: 1200, session: S.prevSess === 'ambient' ? 'ambient' : undefined });
         else if (!prev || prev.id !== c.id) f.music.stop({ fadeMs: 1500 });
-      }
+      } } catch (e) { console.error(e); }   // 放歌出錯不能擋住下面的收尾（對決會一直停著等它關）
     }
     S.prev = null; S.prevSess = null; S.started = false;
     try { if (S.lastFocus && S.lastFocus.focus && S.lastFocus.isConnected) S.lastFocus.focus({ preventScroll: true }); } catch (_) {}
     S.lastFocus = null;
     var r = S.resolve; S.resolve = null;
-    emit('close', c);
+    try { emit('close', c); } catch (e) { console.error(e); }
     if (r) r();
   }
   // 連點偵測：跟上一下按下隔不到 SERIES_MS 的算同一串，seriesAt＝這一串第一下的時間（document 捕獲階段先記，面板自己的監聽再看）

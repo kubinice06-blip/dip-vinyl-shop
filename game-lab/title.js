@@ -24,10 +24,11 @@
     for (var i = 0; i < 90; i++) RN.push([rnd() * 340, rnd() * 700, 5 + rnd() * 6, 7 + rnd() * 5, rnd() < .35 ? 'rgba(184,206,240,.55)' : 'rgba(150,174,220,.34)']);
     function r(x, y, w, h, col) { g.fillStyle = col; g.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); }
     // 人：跟店裡同一支；沒有自訂的人＝預設。站在雨夜裡：整個人壓暗一點點
+    var manQ = null;   // 每一格重用同一張小畫布（v185：以前每個人每一格開一張新的，iOS 來不及收）
     function man(who, pose, fr, x, y, op, sil) {
       if (!CH || !CH.toCanvas) return;
       try {
-        var m = CH.toCanvas(who || CH.DEFAULT, pose, fr, op || {}), q = D.createElement('canvas'), u = q.getContext('2d'); q.width = m.width; q.height = m.height; u.drawImage(m, 0, 0);
+        var m = CH.toCanvas(who || CH.DEFAULT, pose, fr, op || {}), q = manQ || (manQ = D.createElement('canvas')), u = q.getContext('2d', { willReadFrequently: true }); q.width = m.width; q.height = m.height; u.drawImage(m, 0, 0);
         u.globalCompositeOperation = sil ? 'source-in' : 'source-atop'; u.fillStyle = sil ? '#1b1a2c' : 'rgba(26,32,70,.18)'; u.fillRect(0, 0, q.width, q.height);
         r(x - 13, y - 2, 27, 3, 'rgba(8,8,20,.45)'); r(x - 10, y - 3, 21, 5, 'rgba(8,8,20,.3)'); g.drawImage(q, Math.round(x - m.ax), Math.round(y - m.ay));
       } catch (e) { if (!man.err) { man.err = 1; console.error(e); } }

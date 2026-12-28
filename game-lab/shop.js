@@ -177,6 +177,9 @@
 
   // ===================================================================== 封面 → 像素封面
   var coverCache = {};
+  // v185 小畫布放在一般記憶體（willReadFrequently），不佔 iPhone 的顯示記憶體：小人、封面、會動的道具。系統把顯示記憶體收走時這些不會變空白
+  var SOFT = { willReadFrequently: true };
+  function dropCv(cv) { if (cv) { cv.width = 0; cv.height = 0; } }   // 用完馬上還：iOS 等垃圾回收才還，畫布記憶體會越積越多
   function nearestFn(palHex) {
     var P = palHex.map(hexRGB);
     return function (r, g, b) {
@@ -195,7 +198,7 @@
     mx.drawImage(img, 0, 0, mid.width, mid.height); bx.drawImage(mid, 0, 0, S4, S4);
     var src = bx.getImageData(0, 0, S4, S4).data;   // 跨來源沒 CORS 會丟 SecurityError，由呼叫端接
     var out = document.createElement('canvas'); out.width = out.height = size;
-    var ox = out.getContext('2d'), od = ox.createImageData(size, size), d = od.data;
+    var ox = out.getContext('2d', SOFT), od = ox.createImageData(size, size), d = od.data;
     if (!coverNearest) coverNearest = nearestFn(COVER_EXTRA);
     for (var y = 0; y < size; y++) for (var x = 0; x < size; x++) {
       var r = 0, g = 0, b = 0;
@@ -209,7 +212,7 @@
       else q = [r, g, b].map(function (v) { return clamp(v, 0, 255); });
       var o = (y * size + x) * 4; d[o] = q[0]; d[o + 1] = q[1]; d[o + 2] = q[2]; d[o + 3] = 255;
     }
-    ox.putImageData(od, 0, 0);
+    ox.putImageData(od, 0, 0); dropCv(big); dropCv(mid);
     return out;
   }
   function loadCover(url, size, mode) {
@@ -1106,7 +1109,7 @@
   function OPainter(T) {
     function X(x) { return Math.round((x - T.cx) * T.k); }
     function Y(y) { return Math.round((y - T.cy) * T.k); }
-    function grow(x, y, w, h) { var m = T.meas; if (x < m[0]) m[0] = x; if (y < m[1]) m[1] = y; if (x + w > m[2]) m[2] = x + w; if (y + h > m[3]) m[3] = y + h; }
+    function grow(x, y, w, h) { var m = T.meas; T.n = (T.n | 0) + 1; if (x < m[0]) m[0] = x; if (y < m[1]) m[1] = y; if (x + w > m[2]) m[2] = x + w; if (y + h > m[3]) m[3] = y + h; }
     function font(size, bold) { return (bold ? 'bold ' : '') + (size * T.k) + 'px ' + O34.FONT_CSS; }
     var P = {
       C: O34.C, shade: O34.shade, mix: O34.mix, hash: O34.hash, X: X, Y: Y,
@@ -1741,7 +1744,7 @@
       var bag = rowCache && rowCache.get(rows); if (!bag) { bag = {}; if (rowCache) rowCache.set(rows, bag); }
       var key = (flip ? 'f' : 'n') + (variant || ''); if (bag[key]) return bag[key];
       var w = rows[0].length, h = rows.length, q = KS, cv = document.createElement('canvas'); cv.width = w * q + 2; cv.height = h * q + 2;
-      var c = cv.getContext('2d');
+      var c = cv.getContext('2d', SOFT);
       function each(fn) { for (var j = 0; j < h; j++) for (var i = 0; i < w; i++) { var ch = rows[j].charAt(flip ? w - 1 - i : i); if (ch && ch !== '.' && ch !== ' ') fn(i, j, ch); } }
       if (variant === 'sil' || variant === 'night' || variant === 'gold') { c.fillStyle = variant === 'gold' ? '#f0c75e' : '#0b0f1a'; each(function (i, j) { c.fillRect(1 + i * q, 1 + j * q, q, q); }); }
       else {
@@ -1787,7 +1790,7 @@
           if (tc) return cachePut(key, { cv: tc, ax: tc.ax, ay: tc.ay, s: 1, top: tc.ay, anchors: tc.anchors || null });
         }
         var cv = document.createElement('canvas'); cv.width = 80; cv.height = 80;
-        var c = cv.getContext('2d'); o.scale = 1;
+        var c = cv.getContext('2d', SOFT); o.scale = 1;
         var r = CH.render(c, a.spec, pose, frame, 40, 74, o) || {};
         var s = cScale();
         return cachePut(key, { cv: cv, ax: 40, ay: 74, s: s, top: r.y != null ? (74 - r.y) * s : null, anchors: r.anchors || null });
@@ -1986,6 +1989,28 @@
     function layerOf(o) { return o.layer || (OP[o.type] && OP[o.type].layer) || 'stand'; }
     function isDyn(o) { return !!(o.dyn || (OP[o.type] && OP[o.type].dyn)); }
     function drawProp(o) { var sp = OP[o.type]; if (sp && sp.draw) { try { sp.draw(P, o, S); } catch (e) { console.error(e); } } }
+    // v185 會動的道具（喇叭、霓虹燈、櫃子、唱盤台…）：先在自己的小畫布畫好（一般記憶體，不經過 GPU），再整張貼上去。以前每一格都是一格一格的小方塊直接送 GPU（一格約 1,200 個），
+    //   對決演出時每秒 60 格＝每秒十幾萬個，iPhone 會塞住、整個畫面凍住，GPU 被系統砍掉之後店面全黑（店主 2026-12-28「玩到一半變這樣」）。看不到的（鏡頭外）不畫；只有幾塊的直接畫
+    //   演出時（fastN）道具每 45 ms 換一次就好；平常每一格都重畫（10 fps）
+    var dynC = new Map(), DYN_MS = 45, DYN_MIN = 16;
+    function drawDyn(o) {
+      var d = dynC.get(o); if (!d) dynC.set(o, d = { cv: null, at: -1e9 });
+      if (!fastN || now() - d.at >= DYN_MS) {
+        d.at = now(); d.mode = 0; d.vy = vy; T.meas = [1e9, 1e9, -1e9, -1e9]; T.n = 0; drawProp(o); var m = T.meas; T.meas = null;
+        var x0 = Math.max(-1, Math.floor(m[0]) - 1), y0 = Math.max(Math.floor(vy) - 1, Math.floor(m[1]) - 1), x1 = Math.min(W + 1, Math.ceil(m[2]) + 1), y1 = Math.min(Math.ceil(vy + vh) + 1, Math.ceil(m[3]) + 1);
+        if (!(x1 - x0 > 2 && y1 - y0 > 2)) return;   // 什麼都沒畫、整個在鏡頭外
+        if (T.n < DYN_MIN) d.mode = 1;
+        else {
+          d.mode = 2; d.x = P.X(x0); d.y = P.Y(y0); d.w = Math.ceil((x1 - x0) * k) + 1; d.h = Math.ceil((y1 - y0) * k) + 1;
+          if (!d.cv) { d.cv = document.createElement('canvas'); d.cv.width = d.w; d.cv.height = d.h; d.c = d.cv.getContext('2d', SOFT); }
+          else if (d.cv.width < d.w || d.cv.height < d.h) { d.cv.width = Math.max(d.cv.width, d.w); d.cv.height = Math.max(d.cv.height, d.h); }
+          else { d.c.setTransform(1, 0, 0, 1, 0, 0); d.c.clearRect(0, 0, d.w, d.h); }
+          d.c.setTransform(1, 0, 0, 1, -d.x, -d.y);   // 用平移、不改原點：每一格取整跟直接畫一模一樣（鏡頭在演出中移動的那 45 ms 照原來的位置）
+          withTarget(d.c, T.cx, T.cy, function () { drawProp(o); });
+        }
+      }
+      if (d.mode === 1) drawProp(o); else if (d.mode === 2) T.ctx.drawImage(d.cv, 0, 0, d.w, d.h, d.x, d.y + Math.round((d.vy - vy) * k), d.w, d.h);
+    }
     function paintEntry(en) {
       var c = en.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, en.cv.width, en.cv.height);
       en.used = {};
@@ -2002,8 +2027,25 @@
       paintEntry(en);
       return en;
     }
+    // v185 畫布被手機清空（iOS 記憶體不夠、切到背景太久）：全部丟掉重畫。切回來、從上一頁回來一律重畫；在前景每 2 秒看一眼哨兵（底圖上有外站的封面，瀏覽器不准讀它的像素，所以另外放一張同樣在 GPU 上的小畫布），變透明＝被清了
+    function dropCache() { if (!cache) return; cache.entries.forEach(function (en) { dropCv(en.cv); }); dropCv(cache.mul); dropCv(cache.scr); dropCv(cache.sent); cache = null; }
+    function revive() {
+      if (destroyed) return;
+      dropCache(); dynC.forEach(function (d) { dropCv(d.cv); }); dynC.clear(); charCache.clear(); if (rowCache) rowCache = new WeakMap(); coverCache = {}; revived++;
+      var CH = charsApi(); if (CH && CH.flush) CH.flush();
+      fit();
+    }
+    var revived = 0, probeAt = 0, probeCv = null, probeC = null;
+    function probe() {
+      if (fastN || !cache || !cache.sent || now() - probeAt < 2000) return; probeAt = now();
+      try {
+        if (!probeCv) { probeCv = document.createElement('canvas'); probeCv.width = probeCv.height = 1; probeC = probeCv.getContext('2d', SOFT); }
+        probeC.clearRect(0, 0, 1, 1); probeC.drawImage(cache.sent, 128, 128, 1, 1, 0, 0, 1, 1);
+        if (probeC.getImageData(0, 0, 1, 1).data[3] === 0) { revive(); try { window.dispatchEvent(new CustomEvent('dipcanvaslost')); } catch (_) {} }
+      } catch (_) {}
+    }
     function buildCache() {
-      var t0 = now(), Wd = W, Hd = H;
+      dropCache(); var t0 = now(), Wd = W, Hd = H;
       cache = { k: k, entries: [], wall: [], stand: [], bytes: 0 };
       var bgList = (L.props || []).filter(function (o) { return !o.hidden && OP[o.type] && layerOf(o) === 'bg'; });
       var bg = { bg: bgList, x: 0, y: 0, cv: document.createElement('canvas'), used: {} };
@@ -2020,6 +2062,7 @@
         }
         (ly === 'wall' ? cache.wall : cache.stand).push(item);
       });
+      var st = cache.sent = document.createElement('canvas'), sg; st.width = st.height = 256; sg = st.getContext('2d'); sg.fillStyle = '#fff'; sg.fillRect(0, 0, 256, 256);
       bakeLight();
       cache.ms = now() - t0;
     }
@@ -2028,9 +2071,9 @@
     function bakeLight() {
       var lt = L.light || {};
       if (lt.off) { cache.mul = cache.scr = null; return; }
-      var w = W, h = H, Bw = Math.round(W * k), Bh = Math.round(H * k);
+      var w = W, h = H;   // v185：兩張光影存美術格大小就好，貼的時候才放大（以前先放大好存著，一支手機要多佔 15 MB）
       var lc = document.createElement('canvas'); lc.width = w; lc.height = h;
-      var g = lc.getContext('2d');
+      var g = lc.getContext('2d', SOFT);
       g.fillStyle = lt.ambient || '#fff6ea'; g.fillRect(0, 0, w, h);
       var rg = g.createRadialGradient(w * 0.52, h * 0.5, 40, w * 0.52, h * 0.55, h * 0.78);
       rg.addColorStop(0, 'rgba(255,248,236,0)'); rg.addColorStop(1, lt.vignette || 'rgba(120,88,60,0.55)');
@@ -2040,21 +2083,19 @@
         for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) { var i = (yy * w + xx) * 4, t = (B4[(yy & 3) * 4 + (xx & 3)] / 16 - 0.5) * 10; for (var c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, Math.round((d[i + c] + t) / 10) * 10)); }
         g.putImageData(id, 0, 0);
       } catch (_) {}
-      var mul = document.createElement('canvas'); mul.width = Bw; mul.height = Bh;
-      var mc = mul.getContext('2d'); mc.imageSmoothingEnabled = false; mc.drawImage(lc, 0, 0, w, h, 0, 0, Bw, Bh);
-      var scr = document.createElement('canvas'); scr.width = Bw; scr.height = Bh;
-      var sc = scr.getContext('2d'); sc.fillStyle = '#000'; sc.fillRect(0, 0, Bw, Bh); sc.globalCompositeOperation = 'lighter'; sc.imageSmoothingEnabled = false;
+      var mul = lc, scr = document.createElement('canvas'); scr.width = w; scr.height = h;
+      var sc = scr.getContext('2d', SOFT); sc.fillStyle = '#000'; sc.fillRect(0, 0, w, h); sc.globalCompositeOperation = 'lighter'; sc.imageSmoothingEnabled = false;
       var pools = (lt.pools || []).slice();
       (L.props || []).forEach(function (o) { var sp = OP[o.type]; if (sp && sp.lights && !o.hidden) pools = pools.concat(sp.lights(o, S) || []); });
-      var pc = document.createElement('canvas'); pc.width = w; pc.height = h; var q = pc.getContext('2d');
+      var pc = document.createElement('canvas'); pc.width = w; pc.height = h; var q = pc.getContext('2d', SOFT);
       pools.forEach(function (p) {
         q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, w, h);
         q.translate(p[0], p[1]); q.scale(1, p[3] / p[2]);
         var gg = q.createRadialGradient(0, 0, 0, 0, 0, p[2]); gg.addColorStop(0, p[4]); gg.addColorStop(1, 'rgba(0,0,0,0)');
         q.fillStyle = gg; q.beginPath(); q.arc(0, 0, p[2], 0, Math.PI * 2); q.fill();
-        sc.globalAlpha = p[5] == null ? 0.15 : p[5]; sc.drawImage(pc, 0, 0, w, h, 0, 0, Bw, Bh); sc.globalAlpha = 1;
+        sc.globalAlpha = p[5] == null ? 0.15 : p[5]; sc.drawImage(pc, 0, 0); sc.globalAlpha = 1;
       });
-      cache.mul = mul; cache.scr = scr; cache.bytes += 2 * Bw * Bh * 4;
+      dropCv(pc); cache.mul = mul; cache.scr = scr; cache.bytes += 2 * w * h * 4;
     }
 
     // ---------------- 一格畫面
@@ -2069,19 +2110,19 @@
       var sy = Math.round(vy * k), sh = Math.min(bh, cache.bg.cv.height - sy);
       ctx.fillStyle = '#1a120c'; ctx.fillRect(0, 0, bw, bh);
       ctx.drawImage(cache.bg.cv, 0, sy, bw, sh, 0, 0, bw, sh);
-      cache.wall.forEach(function (it) { if (it.en) ctx.drawImage(it.en.cv, P.X(it.en.x), P.Y(it.en.y)); else if (isDyn(it.p)) drawProp(it.p); });
+      cache.wall.forEach(function (it) { if (it.en) ctx.drawImage(it.en.cv, P.X(it.en.x), P.Y(it.en.y)); else if (isDyn(it.p)) drawDyn(it.p); });
       var objs = cache.stand.map(function (it) { return { y: it.y, o: 0, it: it }; });
       Object.keys(actors).forEach(function (id, i) { var a = actors[id]; if (!a.hidden && !a.outside && hasLook(a)) objs.push({ y: a.y + (a.zb || 0), o: 1 + i * 0.001, a: a }); });
       objs.sort(function (A, B) { return A.y - B.y || A.o - B.o; });
       objs.forEach(function (e) {
         if (e.a) drawActor(e.a, false);
         else if (e.it.en) ctx.drawImage(e.it.en.cv, P.X(e.it.en.x), P.Y(e.it.en.y));
-        else if (isDyn(e.it.p)) drawProp(e.it.p);
+        else if (isDyn(e.it.p)) drawDyn(e.it.p);
       });
-      (L.props || []).forEach(function (o) { if (!o.hidden && layerOf(o) === 'fx') drawProp(o); });
+      (L.props || []).forEach(function (o) { if (!o.hidden && layerOf(o) === 'fx') drawDyn(o); });
       if (cache.mul && !state.noLight) {
-        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(cache.mul, 0, sy, bw, sh, 0, 0, bw, sh);
-        ctx.globalCompositeOperation = 'screen'; ctx.drawImage(cache.scr, 0, sy, bw, sh, 0, 0, bw, sh); ctx.restore();
+        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(cache.mul, 0, 0, W, H, 0, -sy, Math.round(W * k), Math.round(H * k));
+        ctx.globalCompositeOperation = 'screen'; ctx.drawImage(cache.scr, 0, 0, W, H, 0, -sy, Math.round(W * k), Math.round(H * k)); ctx.restore();
       }
       if (state.dim < 1) { ctx.fillStyle = 'rgba(8,5,3,' + (1 - state.dim).toFixed(3) + ')'; ctx.fillRect(0, 0, bw, bh); }
       (L.props || []).forEach(function (o) { var sp = OP[o.type]; if (sp && sp.glow && !o.hidden) { try { sp.glow(P, o, S); } catch (e) { console.error(e); } } });
@@ -2601,10 +2642,10 @@
     function loop(ts) {
       if (destroyed) return;
       raf = requestAnimationFrame(loop);
-      if (!fastN && ts - last < 95) return; var dt = Math.min(0.2, (ts - last) / 1000); last = ts;
+      if (ts - last < (fastN ? 30 : 95)) return; var dt = Math.min(0.2, (ts - last) / 1000); last = ts;   // 演出＝每秒最多 30 格（v185；以前跟著螢幕 60 格）
       state.rt = (now() - t0 - tPaused) / 1000; state.t = fixedT != null ? fixedT : state.rt; state.frame++;
       for (var ti = 0; ti < ticks.length; ti++) { try { ticks[ti](state.rt, dt); } catch (e) { console.error(e); } }
-      stepActors(dt);
+      stepActors(dt); probe();
       syncListen();
       dropMarks(function (m) { return m.until && state.rt > m.until; });
       render();
@@ -2613,10 +2654,11 @@
     var hiddenAt = 0, frozen = false, frozenAt = 0;
     function onVis() {
       if (destroyed || frozen) return;   // 凍著（freeze）：迴圈本來就停了，回前景也不重開（解凍時才開）
-      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; hiddenAt = now(); }
-      else if (!raf) { if (hiddenAt) tPaused += now() - hiddenAt; hiddenAt = 0; last = 0; raf = requestAnimationFrame(loop); }
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; hiddenAt = now(); dropCache(); }   // 切到背景：大張的先還回去（看得到的那一張留著），回來再畫
+      else if (!raf) { if (hiddenAt) tPaused += now() - hiddenAt; hiddenAt = 0; last = 0; raf = requestAnimationFrame(loop); revive(); }
     }
-    document.addEventListener('visibilitychange', onVis);
+    function onShow(e) { if (e && e.persisted) revive(); }
+    document.addEventListener('visibilitychange', onVis); if (window.addEventListener) window.addEventListener('pageshow', onShow);
     // 停／恢復店景迴圈（v5 第六項第三期：聆聽室的控制台推近成全螢幕星圖時，被蓋住的店景不用每格畫）；照 onVis 的寫法，停著的時間不算（走路、動畫接著原本的進度）
     function freeze(on) {
       if (destroyed) return;
@@ -2915,13 +2957,14 @@
       bump: bump,
       toCss: toCss, hostCss: hostCss, render: render, fit: fit,
       setTime: function (t) { fixedT = t; state.t = t; render(); return api; },
-      cacheInfo: function () { return cache ? { ms: Math.round(cache.ms), entries: cache.entries.length, mb: Math.round(cache.bytes / 1048576 * 10) / 10, k: k } : null; },
+      cacheInfo: function () { return cache ? { ms: Math.round(cache.ms), entries: cache.entries.length, mb: Math.round(cache.bytes / 1048576 * 10) / 10, k: k, revived: revived } : null; },
+      revive: revive,
       freeze: function (on) { freeze(on !== false); return api; },
       get frozen() { return frozen; },
       destroy: function () {
         destroyed = true; cancelAnimationFrame(raf); if (ro) ro.disconnect(); clearTimeout(coverQ);
-        document.removeEventListener('visibilitychange', onVis);
-        marks = []; cache = null; host.innerHTML = ''; host.classList.remove('ds-host', 'ds-bump');
+        document.removeEventListener('visibilitychange', onVis); if (window.removeEventListener) window.removeEventListener('pageshow', onShow);
+        marks = []; dropCache(); dynC.forEach(function (d) { dropCv(d.cv); }); host.innerHTML = ''; host.classList.remove('ds-host', 'ds-bump');
       }
     };
 
