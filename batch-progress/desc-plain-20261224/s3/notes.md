@@ -24,3 +24,7 @@
 ## s03
 - `fix`：#217 Demon Fuzz〈Past, Present and Future〉。
 - 年份待核：#203 Tîrcolea 卡 1982（兩處 1981）、#221 Dewey Redman 卡 1970（維基 1969）。
+
+## s04
+- cut 44、more 3、keep 3。逐張讀完，沒有改。
+- 年份待核：#250 Eliane Elias 卡 2007（日本先發，維基 2008）。
