@@ -76,3 +76,5 @@
 - p090 待核：#4453 Pierre Henry《Le Voyage》卡 1967 沒驗到、#4457 Schaeffer《Musique concrète》BAM 兩張相近合輯沒定案、#4493《Viet Cong》發行時團名是 Viet Cong、#4500 Prism 照日本樂團寫；標籤：#4478 Pointer Sisters 有 hiphop、#4486 Port Blue 有 classical、#4495 Prince Alla 標 world（雷鬼）
 - 主線改：#4456、#4479、#4480 刪單一來源的感受句
 - 補查名單再加 #4486 Port Blue、#4491 Potato、#4495 Prince Alla
+- p092 待核：#4561 Radu Lupu 卡 2005 是集結版、#4565 Kubelík《Meistersinger》卡 1967 是錄音年（約 1994 發行）、#4586 Ranking Ann 1983／1984 兩說、#4591 Rasmee 2017／2018；標籤：#4583 Randy Travis 卡標 folk（鄉村）
+- 補查名單再加 #4573 Ralph Peterson《V》、#4561 Radu Lupu
