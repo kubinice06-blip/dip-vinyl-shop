@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop｜game-lab ?v=167：對調之後的收尾（結算頁、泡泡、老闆翻箱）
+
+- v166 整套舊測試重跑抓到、修掉：
+  - 結算頁把店景擠小、兩側留黑邊（393×671 也會）：領獎鏡頭多一個 `minF: 0.8`＝店景最多縮到八成（`stage.js` fitCamera、`shops/dip.json` cameras.reward）。店景 189 → 281 px，黑邊只剩 375×548 還有一點（56 → 38 px）。
+  - 頭上有泡泡的留下來的人，會站到別顆泡泡旁邊互相蓋住，矮手機泡泡還會跑出畫面上緣：`ui.js` roamFree 挑位置時避開（上下也讓出一個人高），站定後才發現不行就換一格；`stage.js` 開出 `bangXY`。
+  - 序章收尾老闆去翻箱，路變長、玩家按得快就看不到他翻：改翻近的那一箱、走快一點（`content.js` E7）。
+- 測試：`?v16=0` 的舊大面板畫面看不到新店面的上半間（點不到上排箱子、收音機）。玩家進不到那個畫面，舊測項改配對調前的店面（`tests/fixtures/dip-v165.json`，`e2e-lib.mjs` labSwitches；`LAB_ROOM=new`＝硬用現在的店面）。這一份也是改回去用的備份。
+- 檔案：`game-lab/{stage.js,ui.js,content.js,shops/dip.json,index.html}`、`tests/{e2e-lib,e2e-v17}.mjs`、`tests/fixtures/dip-v165.json`。
+- 驗證：shop 3767、hit 451、check-shops、lint-copy 過；e2e-v17 #14（375×548 三次、393×671 一次）、#19，序章兩種點法過；結算頁四種手機量過。v166 的紅字與真實模式 59 件重跑中。
+
 ### 2026-12-28｜dip-vinyl-shop｜game-lab ?v=166（試擺）：沙發跟唱盤區對調、留下來的人閒晃＋圍觀、兩對喇叭
 
 - 店主：「下面坐著的人 平常在店裡閒晃 開打時聚集過來觀賽 試試沙發跟對戰區對調 多放兩對喇叭 先試看看適不適合」。

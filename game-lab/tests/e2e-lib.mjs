@@ -32,6 +32,7 @@ const V9_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerCa
 //   '1'＝照 content（新測項 e2e-v16.mjs 用這個）；'ev,wall,ap'＝只開那幾塊（整套回歸拿它再跑一次：除了開打前畫面，其他都是玩家真的會遇到的樣子）。newPage 的 opts.v16、seedRun 的 o.v16 收一樣的值；seedRun 沒給＝跟著那一頁。
 //   做法：頁面載入 content.js 的那一刻把 C.v16 關掉（或只留那幾塊）＝這一頁不管從哪裡開新的一趟（畫面、seedRun、測項自己叫 E.newRun）都一樣
 export const V16_DEFAULT = process.env.LAB_V16 == null ? '0' : String(process.env.LAB_V16);
+const ROOM165 = require('fs').readFileSync(new URL('./fixtures/dip-v165.json', import.meta.url), 'utf8');
 const V16_KEEP = v => ['', '1', 'on', 'true'].includes(String(v).trim().toLowerCase());
 // v17（dev/v17/SPEC.md：六個互動＋十二種補給）：既有的 e2e 量的是店裡原本那幾樣東西的位置、泡泡、錢，所以預設不帶（環境變數 LAB_V17，沒設＝'0'）。
 //   '1'＝照 content（新測項 e2e-v17.mjs 用這個）；'sup,cat'＝只開那幾塊。newPage 的 opts.v17、seedRun 的 o.v17 收一樣的值；要有 v16 的「！」（v16＝'1' 或含 ev）引擎才會帶
@@ -44,6 +45,9 @@ export const HINTS_DEFAULT = process.env.LAB_HINTS == null ? '1' : String(proces
 export const MU_DEFAULT = process.env.LAB_MU == null ? '0' : String(process.env.LAB_MU);
 // 自己開 context 的測項（不走 newPage）也要叫這一支：頁面載入 content.js 的那一刻照開關改 C.v16、C.v17、C.quiet、C.duelMusic。網址自己寫了 v16=／v17=／hints=／mu= 的不動
 export async function labSwitches(ctx, opts = {}) {
+  // v16 關掉的舊畫面（大面板把店擠到只剩上半間）配的是對調前的店面；玩家現在不會進到舊畫面，舊測項就給它對調前那一份（tests/fixtures/dip-v165.json）。LAB_ROOM=new＝硬用現在的店面
+  const v16r = opts.v16 != null ? String(opts.v16) : V16_DEFAULT;
+  if (!V16_KEEP(v16r) && process.env.LAB_ROOM !== 'new') await ctx.route(/\/shops\/dip\.json(\?|$)/, r => r.fulfill({ contentType: 'application/json; charset=utf-8', body: ROOM165 }));
   const v16q = opts.v16 != null ? String(opts.v16) : V16_DEFAULT, hq = opts.hints != null ? String(opts.hints) : HINTS_DEFAULT, mq = opts.mu != null ? String(opts.mu) : MU_DEFAULT, v17q = opts.v17 != null ? String(opts.v17) : V17_DEFAULT;
   if (V16_KEEP(v16q) && V16_KEEP(v17q) && hq !== '1' && mq !== '0') return;
   await ctx.addInitScript(([v, h, on, m, v7, on7]) => {

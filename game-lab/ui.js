@@ -7382,12 +7382,26 @@
   function roamOff() { return FAST || !!UI.auto || !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function roamHead(k) { try { var c = UI.stage.camRect('strip'), q = stg('spot', k); return !!(c && q && q[1] - 44 < c.y); } catch (_) { return false; } }   // 矮手機的橫條太矮：頭會被切掉的那兩格不站人
   function roamAt(id, k, pose) { stg('faceTo', id, 'ref'); stg('pose', id, pose || null); }
+  function roamBub(id) { return (UI.bangL || []).some(function (b) { return b.follow === id && !b.off; }); }
+  // 頭上有泡泡的人站這一格行不行：泡泡不蓋到別的泡泡、不跑出畫面上緣（矮手機）、上下讓出一個人高（泡泡蓋到人＝點錯）。沒泡泡的人都行
+  function roamFree(j, s) {
+    var me = 's' + j; if (!roamBub(me)) return true;
+    var t = stg('bangXY', { at: [s[0], s[1] - 46] }); if (t && t[1] !== s[1] - 46) return false;
+    return !(UI.bangL || []).some(function (b) {
+      if (b.off || /^s\d$/.test(b.follow || '')) return false;
+      var q = stg('bangXY', b); return !!q && Math.abs(q[0] - s[0]) < 32 && Math.abs(q[1] - (s[1] - 46)) < 34;
+    });
+  }
   function roamPick(j) {
     var L = (UI.stage && UI.stage.layout && UI.stage.layout.roam) || [], R = UI.roam, me = 's' + j;
     var ok = L.filter(function (q) {
-      var s = stg('spot', q[0]); if (!s || (R[j] && R[j].at === q[0])) return false;
+      var s = stg('spot', q[0]); if (!s || (R[j] && R[j].at === q[0]) || !roamFree(j, s)) return false;
       for (var i = 0; i < 4; i++) if (i !== j && R[i] && R[i].xy && Math.abs(R[i].xy[0] - s[0]) < 26 && Math.abs(R[i].xy[1] - s[1]) < 30) return false;
-      return !ROAM_IDS.some(function (id) { var a = id !== me && stg('has', id) && stg('pos', id); return a && !a.hidden && !a.outside && Math.abs(a.x - s[0]) < 26 && Math.abs(a.y - s[1]) < 30; });
+      return !ROAM_IDS.some(function (id) {
+        var a = id !== me && stg('has', id) && stg('pos', id), r = R[id.charAt(1)], x = a && a.x, y = a && a.y; if (!a || a.hidden || a.outside) return false;
+        if (id.charAt(0) === 's' && r && r.xy) { x = r.xy[0]; y = r.xy[1]; }   // 還在走的人看他要去的那一格
+        return Math.abs(x - s[0]) < 26 && Math.abs(y - s[1]) < (roamBub(me) || roamBub(id) ? 84 : 30);
+      });
     });
     return ok.length ? ok[rnd(ok.length)] : null;
   }
@@ -7399,8 +7413,8 @@
   function roamTick() {
     if (UI.screen !== 'night' || !UI.roam || roamOff() || D.hidden || qs('.lb-sheet')) return;
     for (var j = 0; j < 4; j++) {
-      var x = UI.roam[j]; if (!x || x.walk || now() < x.next) continue;
-      if ((UI.bangL || []).some(function (b) { return b.follow === 's' + j && !b.off; })) { x.next = now() + 3000; continue; }   // 頭上有泡泡等你點：站著等
+      var x = UI.roam[j], bad = x && !x.walk && x.xy && !roamFree(j, x.xy); if (!x || x.walk || (!bad && now() < x.next)) continue;   // bad＝站的那一格現在不行了（別的泡泡後來才冒出來、鏡頭停好才知道上緣）：換一格
+      if (!bad && roamBub('s' + j)) { x.next = now() + 3000; continue; }   // 頭上有泡泡等你點：站著等
       if ([0, 1, 2, 3].some(function (i) { return UI.roam[i] && UI.roam[i].walk; })) return;                                  // 一次只走一位
       var q = roamPick(j); if (q) roamGo(j, q); else x.next = now() + 4000; return;
     }

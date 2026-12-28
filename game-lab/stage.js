@@ -121,8 +121,9 @@
       if (full >= c.h) return { y: c.y, h: c.h, dev: null };
       var cropF = function (rows, dev) { rows = Math.max(1, Math.min(c.h, rows)); var y = c.anchor === 'top' ? c.y : c.anchor === 'center' ? c.y + Math.floor((c.h - rows) / 2) : c.y + c.h - rows; return { y: y, h: rows, dev: dev }; };
       if (full >= c.minH) return cropF(full, null);
-      for (var f = 0.92; f >= 0.69; f -= 0.08) { var dv = dev0 * f, rw = Math.floor(o.avail / (dv / dpr) + 1e-6); if (rw >= c.minH) return cropF(rw, dv); }
-      return cropF(c.minH, dev0 * 0.7);
+      var lo = c.minF || 0.7;   // v167 minF＝這顆鏡頭最多縮到幾成（領獎：店景不能被結算頁擠得太小）
+      for (var f = 0.92; f >= lo - 0.01; f -= 0.08) { var dv = dev0 * f, rw = Math.floor(o.avail / (dv / dpr) + 1e-6); if (rw >= c.minH) return cropF(rw, dv); }
+      return cropF(c.minH, dev0 * lo);
     }
     function crop(rows, dev) {
       rows = Math.max(1, Math.min(c.h, rows));
@@ -825,6 +826,12 @@
     //   每格讀一次填 shop.state.bang＝{ rm, list }；畫在 shop-props.js 道具 bang（打光之後、蓋在最上面；泡泡自己是熱點，永遠比後面的東西先點到）
     //   v164：矮手機的來客鏡頭裁掉店的最上面（375×548 裁 76 格）→ 掛在上面那排的泡泡（牆、門口、窗邊）往下貼著畫面上緣，看得到也點得到。BNG.top＝來客鏡頭停好時的上緣（對焦、換鏡頭的途中不跟著跑）
     var BNG = { src: null, top: 0 };
+    function bangXY(b) {   // 這一顆的尖角指哪一格（null＝那個人不在）
+      var at = b.at; if (b.follow) { var p = shop.pos(b.follow); if (!p || p.hidden) return null; at = [Math.round(p.x) + (b.dx | 0), Math.round(p.y) - 46]; }
+      if (b.bin) { var q = shapeOf('bin:' + b.bin); if (!q) return null; at = [Math.round(q[0] + (q[2] > 40 ? 35 : q[2] / 2)), q[1] + 17]; }   // 那一箱：名牌右邊，不蓋住箱子的名字
+      if (at && !b.follow && at[1] < BNG.top + 30) at = [at[0], BNG.top + 30];
+      return at;
+    }
     function bangTick() {
       if (!shop) return;
       var a = null;
@@ -832,9 +839,7 @@
       if (!a || !a.length) { shop.state.bang = null; return; }
       if (camName === 'night' && !tweening && !lastCam.focus) BNG.top = Math.ceil(shop.view().y);
       var L1 = a.map(function (b) {
-        var at = b.at; if (b.follow) { var p = shop.pos(b.follow); if (!p || p.hidden) return null; at = [Math.round(p.x) + (b.dx | 0), Math.round(p.y) - 46]; }
-        if (b.bin) { var q = shapeOf('bin:' + b.bin); if (!q) return null; at = [Math.round(q[0] + (q[2] > 40 ? 35 : q[2] / 2)), q[1] + 17]; }   // 那一箱：名牌右邊，不蓋住箱子的名字
-        if (at && !b.follow && at[1] < BNG.top + 30) at = [at[0], BNG.top + 30];
+        var at = bangXY(b);
         return at ? { id: b.id, x: at[0], y: at[1], action: b.action, label: b.label || '', ic: b.ic || null, pic: b.pic || null, off: !!b.off, man: !!b.follow && b.follow !== 'o' } : null;   // 老闆：只有泡泡是這一件，身體照舊（點他＝聊聊、賣唱片）
       }).filter(Boolean);
       shop.state.bang = L1.length ? { rm: reduced(), list: L1 } : null;
@@ -984,6 +989,7 @@
       // v16 店裡的「！」：來源（見上面 bangTick）；null＝收掉。bangState()＝現在畫的（測試用；沒有＝null）
       bang: function (src) { BNG.src = typeof src === 'function' ? src : null; bangTick(); return stage; },
       bangState: function () { return (shop && shop.state.bang) || null; },
+      bangXY: function (b) { return shop ? bangXY(b) : null; },   // v167：還沒畫出來也問得到（留下來的人挑位置時避開）
       wallState: function () { return (shop && shop.state.wall) || null; },
       // v17 櫃子、木箱、沙發、檯燈、霓虹燈：來源（見上面 x17Tick）；null＝收掉。x17State()＝現在畫的（測試用）
       x17: function (src) { X17.src = typeof src === 'function' ? src : null; x17Tick(); return stage; },
