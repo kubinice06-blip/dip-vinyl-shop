@@ -28,3 +28,28 @@
 ## s04
 - cut 44、more 3、keep 3。逐張讀完，沒有改。
 - 年份待核：#250 Eliane Elias 卡 2007（日本先發，維基 2008）。
+
+## s10
+- cut 38、more 7、keep 5。逐張讀完，沒有改。
+- 年份待核：#537 Skaldowie 卡 1972（1973 發行）、#572 The Chieftains 卡 1963（維基 1964）。
+
+## s07
+- cut 34、more 11、keep 5。逐張讀完，沒有改。
+- 年份待核：#412 Hiller 卡 1986（圖書館 CD 版 1989）、#413 Stokowski 卡 1940（錄音 1927–1930 年代末）。
+
+## s06
+- cut 44、more 3、keep 3。逐張讀完，沒有改。
+- 年份待核：#331 Jacky Terrasson 卡 1996（1995）、#349 Joe Lovano 卡 1996（1995）、#350 Joey Ayala 卡 1991（1985）。
+
+## s09
+- cut 46、more 2、keep 2。逐張讀完，沒有改。
+- 年份待核：#485 Cohran 卡 2013（1967 原錄）、#488 Aimard/Lachenmann 卡 1993（1995）、#496 Sheehan 卡 2008（2009）、#497 Rhoma Irama 1975／1976、#521 Rivers 卡 1979（1978）。
+- 盤名待核：#493 Kirkpatrick《60 Sonatas》是樂譜集名，查到的 1971 年錄音只有 18 或 22 首。標籤：#518 Ikeda《Dataplex》有 folk。
+
+## s05
+- cut 42、more 3、keep 5。逐張讀完，沒有改。
+- 年份待核：#284 Gina X Performance 卡 1978（1979）、#282 George Russell 卡 1985（維基 1984）。
+
+## s08
+- cut 43、more 7。逐張讀完，沒有改。
+- 年份待核：#439 Michel Legrand《Legrand Jazz》卡 1958（錄音年，1959 發行）。
