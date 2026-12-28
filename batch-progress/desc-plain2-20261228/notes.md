@@ -109,3 +109,7 @@
 - 補查名單再加 #5301 Force of Music、#5342 The Itals、#5316 The Hacker
 - p109 待核：#5430 Overnight Players 1980／1981 兩說、#5435 The Persuaders 卡 1971 是單曲年（專輯 1972）、#5406《Chant》錄音地點說法不一；標籤：#5418、#5421、#5439 卡有 hiphop（靈魂樂／doo-wop）
 - 補查名單再加 #5424 The Observatory《Catacombs》
+- p110 待核：#5461 The Running Man 廠牌與 Windo 是否參與說法不一、#5465 The Search Party 1968／1969 兩說、#5469 The Shirelles 卡 1961（1960 年 12 月）
+- 補查名單再加 #5455 Roberta Martin Singers、#5498 Swanee Quintet
+- p108 待核：#5384 The Lightmen 卡 1973（1972）、#5394 The Mercy's 卡 1973（1972 首張？）；標籤：#5400 The Miracles《City of Angels》卡有 hiphop（靈魂樂／迪斯可）
+- 補查名單再加 #5390 The Martian
