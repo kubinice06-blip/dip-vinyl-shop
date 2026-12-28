@@ -124,3 +124,27 @@
 - 補查名單再加 #5727 Uno Naissoo、#5719 Underdog
 - p116 待核：#5777《Pomegranates》卡 2009（2010）、#5794《Éthiopiques 10》卡 2001（2002）
 - 補查名單再加 #5791 Tresor II、#5796 中国火Ⅰ
+
+## p117
+- 年份待核：#5844 Vytautas Kernagis 卡 1985、研究稿 1986；#5808 Vi Redd《Bird Call》卡 1963、研究稿 1962；#5804 Vermilion Sands 卡 1987、另有 1989 說；#5850 Wackies 卡 1980 是重發版、原版 1977。
+- 標籤待核：#5825 Vince Gill 卡標 folk，其實是鄉村。
+- 資料薄（補查名單）：#5809 Vibrasphere、#5812 Vicente Fernández、#5822 Viktoria Tolstoy、#5840 Voodoo Queens、#5844 Kernagis。
+- 主線審稿：逐張讀完，沒有改。
+
+## p118
+- 年份待核：#5851 1972／1973 兩說、#5853 1982／1983 兩說、#5856 Waldjinah 1967／1968／1969 三說、#5876 Wayne Jarrett 1981／1982 兩說、#5887 Wendell Harrison 1972／1973／1975 三說。
+- 標籤待核：#5861 Wardell Gray 有 soul（bebop）、#5875 Waylon Jennings 只標 folk（鄉村）、#5900《終極保鑣》有 hiphop。
+- 資料薄：#5856、#5892 Wha-ha-ha。
+- 主線審稿：逐張讀完，沒有改。
+
+## p120
+- 年份待核：#5968 X-Dream 卡 1996（研究稿多作 1995）、#5977 Yancy Körössy 卡 1970（1969 錄音）、#5983 Yasuhiro Kohno 卡 1986（1985 錄音）。
+- #5966 Wynton Marsalis：舊稿寫「弟弟 Branford」有誤（Branford 是哥哥），新稿改「兄弟」。
+- 資料薄：#5961 Wun Two《Ships》、#5971 XPDC、#5968 X-Dream。
+- 主線審稿：逐張讀完，沒有改。
+
+## p119
+- 年份待核：#5918 Kapell 全集卡 1953 是逝世年（1998／2013 哪一套不明）、#5935 Winston Edwards 卡 1979（兩處 1980）、#5947 Guthrie《Struggle》卡 1945（1946／1976）。
+- 標籤待核：#5914 William Bell 有 hiphop、#5925 Willie Mae Ford Smith 標 soul（福音）、#5926 Willie Nelson 標 folk（鄉村）。
+- 資料薄：#5925、#5935、#5933 Wings《Hukum Karma》。
+- 主線審稿：逐張讀完，沒有改。
