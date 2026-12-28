@@ -224,6 +224,7 @@
       ISL.reg = {}; ISL.seen = -1; shop.onTick(isleTick);   // 第 I 波 I-3a 市集：島台小道具（每格讀一次 ISL.src）
       shop.onTick(blindTick);                              // v8 盲選：新進那箱上的牛皮紙小包（每格讀一次 BLD.src）
       shop.onTick(wallTick); wallTick();                   // v16 牆上的頂點名盤：這一趟掛的那十張
+      shop.onTick(followTick);                             // v172 劇情畫面：鏡頭跟著人
       shop.onTick(bangTick); bangTick();                   // v16 店裡的「！」
       shop.onTick(x17Tick); x17Tick();                     // v17 櫃子、木箱、沙發、檯燈、霓虹燈
       shop.onTick(plantTick); plantTick();                 // v9 盆栽養成：那一小盆現在的樣子（每格讀一次 PLT.src；掛上去就先讀一次，第一格就是對的樣子）
@@ -271,7 +272,37 @@
       camName = name;
       shop.sparkle(opts.sparkle !== false && !QS.nosparkle && !/^strip/.test(name));
       if (typeof shop.strip === 'function') shop.strip(/^strip/.test(name));   // 唱盤區橫條：泡泡避開中間（strip 的 grow 讓高螢幕的橫條變高，shop 不能只看可視列數）
-      return toView(fitCam(name, c, o), o.ms || 0);
+      var tgt = fitCam(name, c, o); if (followOn() && c === cams.scene && tgt.h < c.h) tgt.y = followY(c, tgt.h);
+      return toView(tgt, o.ms || 0);
+    }
+    // v172 劇情畫面（對白在下面、店面只看得到一截）的鏡頭跟著人走（店主 2026-12-28「版面變得很奇怪 上面被咔掉」）：
+    //   人都在上半間＝從牆頂看起；有人走到唱盤區才往下移；上下都有人、一個畫面放不下＝跟剛走動的那個。每格讀現在的位置，走多少移多少
+    var FOL = { id: null, y: null };
+    function followOn() { return !!((L.cameras || {}).scene && lastCam.name === 'full' && (lastCam.o || {}).screen === 'scene' && !lastCam.focus); }
+    function followY(c, h) {
+      var lo = Infinity, hi = -Infinity, mv = null;
+      ['p', 'o', 'f'].forEach(function (id) {
+        var a = shop.has(id) && shop.pos(id); if (!a || a.hidden || a.outside) return;
+        var head = typeof shop.headY === 'function' ? shop.headY(id) : a.y - 48;
+        lo = Math.min(lo, head); hi = Math.max(hi, a.y); if (id === FOL.id) mv = { t: head, b: a.y };
+      });
+      if (!isFinite(lo)) return c.y;
+      var max = c.y + c.h - h, y = hi + 22 - h;                 // 腳下留一點地板（唱盤區＝剛好看到店的最底）
+      if (lo - 22 < y) y = Math.max(lo - 22, hi + 4 - h);       // 頭上留表情圖示的位置
+      if (lo - 4 < y && mv && mv.t - 4 < y) y = mv.t - 4;       // 還是放不下：剛走動的那個整個看得到
+      return Math.max(c.y, Math.min(max, Math.round(y)));
+    }
+    //   店裡動畫的節拍（一秒十幾格）只看要不要動；真的在移的時候照螢幕更新走（約 0.4 秒到位），不會一格一格的
+    var folRaf = 0, folT = 0;
+    function followTick() { if (!folRaf && followStep(0) && typeof W.requestAnimationFrame === 'function') { folT = 0; folRaf = W.requestAnimationFrame(followFrame); } }
+    function followFrame(t) { var dt = folT ? Math.min(60, t - folT) : 16; folT = t; folRaf = followStep(dt) ? W.requestAnimationFrame(followFrame) : 0; }
+    function followStep(dt) {                                  // 回 true＝還沒到位
+      if (!shop || destroyed || tweening || !followOn()) { FOL.y = null; return false; }
+      var v = shop.view(), c = L.cameras.scene, h = Math.round(v.h), y = v.y; if (h >= c.h) return false;
+      var to = followY(c, h); if (FOL.y == null || Math.abs(FOL.y - y) > 1.5) FOL.y = y;
+      var d = to - FOL.y; if (Math.abs(d) < 0.6 || (dt && reduced())) { FOL.y = to; if (to !== y) shop.setView({ y: to, h: v.h }); return false; }
+      if (dt) { FOL.y += d * (1 - Math.exp(-dt / 130)); if (Math.round(FOL.y) !== y) shop.setView({ y: Math.round(FOL.y), h: v.h }); }
+      return true;
     }
     // 熱點的形狀（場景座標外框）：shop 的熱點清單有就用；箱子 bin:<key> 還沒有熱點時退回道具的 box
     function shapeOf(hid) {
@@ -900,7 +931,7 @@
       walk: function (id, keys, spd) {
         var path = [].concat(keys || []).map(function (k) { return spotName(id, k); }).filter(function (k) { return k != null; });
         var pr = shop.walk(id, path, spd), w = { to: path.length ? path[path.length - 1] : null, done: !path.length };
-        WALK[id] = w;
+        WALK[id] = w; FOL.id = id;
         if (pr && typeof pr.then === 'function') pr.then(function () { w.done = true; });   // 只接成功：嚴格模式走不到的 reject 照樣冒出來
         return pr;
       },
@@ -1017,6 +1048,7 @@
         });
       },
       focus: focus,
+      following: followOn,
       unfocus: unfocus,
       hotspots: function () { return shop.hotspots(); },
       hitAt: function (cx, cy) { return shop.hitAt ? shop.hitAt(cx, cy) : null; },   // 畫面上這一點底下是哪個熱點（econ.js：抽屜開著時點另一箱）

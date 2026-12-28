@@ -375,7 +375,8 @@ async function partA(browser, w, h, size, sink) {
       const lostOk = menu && l8.p.w === K.water - 1 && l8.p.at === `${tag}#2` && l8.p.st === st1 && l8.p.g === 0 && J(l8.p.pend) === J({ st: K.start, g: 0 }) && l8.p.heard === hands1.n + hands2.n;
       const onceOk = dr2 && rw && hands3.n > 0 && ar.p.w === K.water - 1 && ar.p.at === `${tag}#2` && ar.p.st === st1 && ar.p.g === 0 && ar.p.heard === hands1.n + hands2.n;
       const noTap = !hd.hots.length && nd.now.tap === false && nd.now.emote === null && !ad.pop && !hr.hots.length && nr.now.tap === false && !ar.pop && ad.p.wn === 1 && ar.p.wn === 1;
-      const later = nr.now.st === K.start && t8r === t80 && e8.p.pend === null && e8.now.st === st1 && e8.now.wet === true && t8.length === 1 && t8[0].includes(U.toast.leaf);
+      // v171：輸了是先回店裡準備 → 新葉子在那時候就長出來、吐司就那一次；打贏領獎、再回來都不會再長一次
+      const later = nr.now.st === st1 && t8r === t80 + 1 && e8.p.pend === null && e8.now.st === st1 && e8.now.wet === true && t8.length === 1 && t8[0].includes(U.toast.leaf);
       record('P8', size, dr && lostOk && onceOk && noTap && later, `輸了那一場（${hands2.n} 手）：說情選單 ${menu}、水 ${l8.p.w}、at「${l8.p.at}」、階段 ${l8.p.st}／${l8.p.g}、還沒演 ${J(l8.p.pend)}、聽了 ${l8.p.heard} 手；` +
         `同一位再打贏（${hands3.n} 手）：水 ${ar.p.w}、階段 ${ar.p.st}／${ar.p.g}、聽了 ${ar.p.heard} 手（要 ${hands1.n + hands2.n}）；` +
         `對決：熱點 ${hd.hots.length}、點得到 ${nd.now.tap}、真點 ${tpd} → 小卡 ${ad.pop}；領獎：熱點 ${hr.hots.length}、畫的階段 ${nr.now.st}（舊的 ${K.start}）、真點 ${tpr} → 小卡 ${ar.pop}、吐司 ${t8r - t80}；` +
@@ -625,7 +626,7 @@ async function headBase() {
   }
   const srv = spawn('python3', ['-u', '-m', 'http.server', '0', '--bind', '127.0.0.1', '--directory', dir], { stdio: ['ignore', 'pipe', 'pipe'] });
   const port = await new Promise((res, rej) => { let b = ''; const on = d => { b += d; const m = /port (\d+)/.exec(b); if (m) res(+m[1]); }; srv.stdout.on('data', on); srv.stderr.on('data', on); setTimeout(() => rej(new Error('改版前的伺服器沒起來 ' + b)), 10000); });
-  HEAD_SRV = { srv, base: `http://127.0.0.1:${port}`, sha };
+  HEAD_SRV = { srv, base: `http://127.0.0.1:${port}`, sha, room: fs.readFileSync(dir + '/game-lab/shops/dip.json', 'utf8') };
   return HEAD_SRV.base;
 }
 // 固定亂數（mulberry32）：用 Math.random 的地方兩邊一樣
@@ -636,6 +637,8 @@ async function stills(browser, w, h, base, q, noPlant) {
   const { ctx, page } = await newPage(browser, w, h, { dpr: 1 });
   try {
     await ctx.route(/^https?:\/\/(?!localhost[:/]|127\.0\.0\.1[:/])/, r => r.abort());
+    // 店面後來重排過好幾次（v162、v166）：跟改版前比的那兩頁都用改版前那一份店面，差的才只會是盆栽
+    if (/v9=0/.test(q || '') && HEAD_SRV && HEAD_SRV.room) await ctx.route(/\/shops\/dip\.json(\?|$)/, r => r.fulfill({ contentType: 'application/json; charset=utf-8', body: HEAD_SRV.room }));
     // noPlant＝同一版、只把盆栽關掉（content.js 讀完就把 C.v9.plant.on 關掉）：對照組用
     if (noPlant) await ctx.route(/\/content\.js/, async r => { const x = await r.fetch(); await r.fulfill({ response: x, body: (await x.text()) + '\n;(function () { var C = window.DipLabContent; if (C && C.v9 && C.v9.plant) C.v9.plant.on = false; })();' }); });
     await page.addInitScript(RNG);

@@ -204,7 +204,6 @@ html.v9c .lb-sheet.tutintro .gl{font-size:12px;line-height:1.3;white-space:norma
 /* 底下那排（v10；店主 2026-12-22「還有九張專輯 但下面總是只有八格」）：左邊「背包 n 張」、中間每張一格、最右邊王牌（金框＋直排「王牌」）。
    每一格要 34 px（30 的封面＋4 的縫）；放不下就一起縮＝後一張疊在前一張上面，最後一張照舊整張。點一格＝唱片資訊（B06） */
 .lb-strip{flex:none;height:44px;display:flex;align-items:center;gap:6px;padding:0 10px 4px;position:relative;font-family:var(--zh);--sc:30px;}
-.lb-strip.none{visibility:hidden;}
 .lb-strip .lab{flex:none;display:grid;font-size:12px;line-height:15px;color:var(--ink);white-space:nowrap;}
 .lb-strip .lab b{font-weight:700;}
 .lb-strip .lab i{font-style:normal;color:var(--gray2);}
@@ -213,6 +212,8 @@ html.v9c .lb-sheet.tutintro .gl{font-size:12px;line-height:1.3;white-space:norma
 .lb-strip .slot:last-child{flex:0 0 var(--sc);}
 .lb-strip .slot img{position:absolute;left:0;top:0;width:var(--sc);height:var(--sc);object-fit:cover;border:1px solid var(--ink);box-shadow:-1px 0 0 #fff;box-sizing:border-box;}
 .lb-strip .slot.filled{cursor:pointer;}
+.lb-strip .slot:not(.filled)::before{content:'';position:absolute;left:0;top:0;width:var(--sc);height:var(--sc);box-sizing:border-box;border:1px dashed #b9b4ab;}   /* v172 開局那一段：還沒拿到的空格 */
+.lb-strip>.slot.ace:not(.filled)::before{border:2px dashed var(--gold);}
 .lb-strip .acelab{flex:none;font-size:12px;line-height:14px;font-weight:700;color:var(--gold-ink);text-align:center;}
 .lb-strip>.slot.ace{--sc:34px;flex:0 0 34px;height:34px;}
 .lb-strip>.slot.ace.filled img{border:2px solid var(--gold);box-shadow:none;}

@@ -1640,6 +1640,7 @@
   }
   // 矮螢幕的鏡頭從牆頂往下裁（anchor bottom）：店裡看得到的人頭頂被裁掉時，鏡頭往上移到頭頂留 4 格（高度、倍率不變）
   function keepHeads(ms, pad) {
+    if (UI.stage && UI.stage.following && UI.stage.following()) return;   // v172 劇情畫面：鏡頭自己跟著人（stage.js followY），頭頂也留好了
     pad = pad == null ? 4 : pad;      // 頭上有表情圖示（O19 憤怒）時多留一個圖示高（V07：375×548 圖示上半截被裁）
     var sh = UI.stage && UI.stage.shop; if (!sh || typeof sh.view !== 'function' || typeof sh.headY !== 'function') return;
     var v = sh.view(), top = Infinity;
@@ -2229,11 +2230,11 @@
     panel.appendChild(dq);
     var strip = null;
     if (p.strip !== false) { strip = el('div', 'lb-strip'); panel.appendChild(strip); }
-    cam('full', 'scene', p.camMs);
     stg('interact', 'scene');
     if (p.p) place('p', p.p, 'player');
     if (p.f === 'hide') hideActor('f'); else if (p.f) { place('f', p.f, p.fSpr || null); stg('sil', 'f', p.f === 'out'); }
     if (p.o) place('o', p.o, 'owner');
+    cam('full', 'scene', p.camMs);                       // 人站好了才開鏡頭：看哪一截照人在哪（v172）
     if (p.door) stg('door', p.door);
     var sc = { panel: panel, box: dq, dq: dq, strip: strip, stripState: p.stripState || null };
     if (strip) renderStrip(sc);
@@ -2242,12 +2243,14 @@
   }
   function stripFromRun() { var r = save.run; if (!r) return { ace: null, bag: [] }; return { ace: aceIdOf(r), bag: r.bag.slice() }; }
   function isBargain(id) { return !!(C.bargain && C.bargain.pool && C.bargain.pool.indexOf(id) >= 0); }
-  // 底下那排（v10；店主 2026-12-22「還有九張專輯 但下面總是只有八格很奇怪」）：有幾張就排幾格，沒有空格、沒有「+N」；王牌算一張，放最右邊（跟對決桌面同一側）。
-  //   張數多了＝後一張疊在前一張上面，最新的那張永遠整張看得到（style.css .lb-strip .cells）。什麼都還沒拿到＝整排不出現（高度照留，對白不跳）。
+  // 底下那排（v10；店主 2026-12-22「還有九張專輯 但下面總是只有八格很奇怪」）：有幾張就排幾格，沒有空格、沒有「+N」；名盤算一張，放最右邊（跟對決桌面同一側）。
+  //   張數多了＝後一張疊在前一張上面，最新的那張永遠整張看得到（style.css .lb-strip .cells）。
+  //   v172（店主 2026-12-28「下面的道具欄UI介面一開始就要出現」）：開局那一段一開始就在，還沒拿到的是空格（STRIP0 格＋名盤），拿到一張填一格。
   //   sc.stripState＝{ace, bag, plan}：plan＝這一段會到幾張（先把落點的位置排好，每一張飛進自己的格子）；null＝照這一趟
+  var STRIP0 = 8;                                         // 開局會拿到的張數（老闆送的五張＋特價箱三張；名盤另外一格）
   function renderStrip(sc) {
     if (!sc.strip) return;
-    var s = sc.stripState || stripFromRun(), n = Math.max(s.bag.length, s.plan | 0), have = s.bag.filter(Boolean).length + (s.ace ? 1 : 0);
+    var s = sc.stripState || stripFromRun(), r0 = save.run, early = !r0 || !s.bag.length || !!(E.canBargainPick && E.canBargainPick(r0)), n = Math.max(s.bag.length, s.plan | 0, early ? STRIP0 : 0), have = s.bag.filter(Boolean).length + (s.ace ? 1 : 0);
     var seeds = (save.run && save.run.seeds) || [];
     var slot = function (id, cls, key) {
       var c = card(id);
@@ -2256,9 +2259,8 @@
     };
     var h = '<span class="lab"><b>背包</b><i>' + have + ' 張</i></span><div class="cells">';
     for (var i = 0; i < n; i++) h += slot(s.bag[i], s.bag[i] && seeds.indexOf(s.bag[i]) >= 0 ? ' seed' : '', i);
-    h += '</div>' + (s.ace || s.planAce ? '<span class="acelab" aria-hidden="true">名<br>盤</span>' + slot(s.ace, ' ace', 'ace') : '');
+    h += '</div>' + (s.ace || s.planAce || early ? '<span class="acelab" aria-hidden="true">名<br>盤</span>' + slot(s.ace, ' ace', 'ace') : '');
     sc.strip.innerHTML = h;
-    sc.strip.classList.toggle('none', !have);
   }
   // 剛拿到的幾張飛進底下那排（v10）：add＝{ace}／{bag:[…]}；froms＝起點（面板裡那幾張封面的位置，或一個位置大家共用）。不擋對白；飛到一半換句、換畫面都沒關係
   function stripTake(sc, add, froms, gap) {
