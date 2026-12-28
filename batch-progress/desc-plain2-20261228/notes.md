@@ -249,3 +249,25 @@
 - 標籤待核：#6938、#6939 Brother Joe May 標 soul／blues（福音）。
 - 資料薄：#6926 Bozi Boziana、#6944 Burial Chamber Trio、#6919 boerd、#6934–#6937 BROCKBEATS 四張。
 - 主線審稿：逐張讀完，沒有改。
+
+## p137
+- 年份待核：#6808 Braxton 卡 1973 是錄音年（1976／1977 發行）、#6812 Apelsin 1978／1980 兩說、#6818 Armando 1992／1993 兩說、#6823 Blakey 1961／1962 兩說、#6842 Pablo 1978／1979 兩說、#6845 AUX 88《Xeo-Genetic》1998／1999 兩說、#6850 Barrington Levy 1980／1981 兩說、#6835 At the Drive-In 1996／1997 兩說。
+- 資料薄（補查名單）：#6822、#6824 Blakey 兩張、#6833 Astral Engineering、#6836 Yupanqui、#6841 Audio Active、#6843、#6844 AUX 88、#6849 Bananarians、#6850。
+- 主線審稿：逐張讀完，沒有改。
+
+## p141
+- 年份待核：#7004 Collage《Kadriko》1974／1975 兩說、#7005《Käokiri》1977／1978 兩說、#7028 Danielle Howle 1995／1996 兩說、#7030 Dark Comedy 1996／1997 兩說、#7035 Death of Samantha 卡 1985（1986）、#7039 Del McCoury 卡 1971 是錄音年（1976 首發）。
+- 版本待核：#7029 Dariush《Cheshme Man》1972 有同名專輯，1991 版可能是舊歌重編。
+- 資料薄：#7023 Cæcilie Norby、#7032 Stackenäs、#7036 deca joins、#7041 delayde。
+- 主線審稿：#7036 deca joins 刪「第三張」（中間還有《暗流》，第幾張說不準）。
+
+## p140
+- 年份待核：#6974 Charalambides 1993／1994 兩說、#6978 Charlie Moore 卡 1979（1977 錄音）、#6991、#6992 Chế Linh 卡 1974（1975；1972／1973）。
+- 資料薄：#6954 Caracal、#6966 Caspro、#6971 Centry、#6983 Chick Corea《The Sun》。
+- 主線審稿：#6967 Castanarc「歌聲很好聽」是評價，改成「主唱是 Mark Holiday」。
+
+## p138
+- 年份待核：#6861 Wuorinen 1988／1993 兩說、#6870 Big Bag 2005／2007／2008 三說、#6881 Bim Sherman《In A Rub-A-Dub Style》卡 1980（1982）、#6882《Lovers Leap Showcase》卡 1978（1979）、#6893 Blind Light 1994／1997 兩說。
+- 資料薄（補查名單）：#6892 Blackbird、#6899、#6900 Blue Wednesday 兩張。
+- #6854 舊稿合格，保留。
+- 主線審稿：逐張讀完，沒有改。
