@@ -1678,3 +1678,5 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   - 查法：有頁面快取、3 軌以內、標成單曲或只有 1 軌的 49 條逐條看。長曲一首就是整張的（Fela Kuti、Kevin Drumm 等）沒動。沒快取的 7,093 條正在用 `sp-linked-pages.mjs` 抓頁面，抓完要再查一次。
 - **試聽配到別次錄音，修 3 撤 1**：Pollini 蕭邦練習曲（原配早年錄音 → DG）、Joshua Bell《The Red Violin》（原配 1998 電影原聲 → 2007 協奏曲）、
   de Larrocha《Iberia》（原配 1961 → 1973 Decca）；James Moody 1951 巴黎那張 Apple 沒有、YouTube 沒找到，撤掉 1961 年的錯試聽。這幾張是審稿時順手看到的，沒有全面查古典試聽。
+- **w84 11 張**：Newtone 新上架 234 張裡有 109 張沒連結（那條線遇到額度不夠）。同一套免費方法配到 11 張，每軌秒數都與 Apple 版相同，寫入並讀回 11/11。
+  其餘的留給 `sp-official-search.mjs`；正式盤名與條碼已補查 93 張（86 張曲數相同）。
