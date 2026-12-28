@@ -39,3 +39,5 @@
 - 待核年份：#3193 Joe Bataan 卡 1971（多數 1972）、#3196 Henderson《Inner Urge》卡 1964 是錄音年（1966 發行）、#3307 José José《Secretos》卡 1984（1983）、#3315 Juan Gabriel 卡 1977 是錄音年（1978）、#3316 Juaneco 卡 1970（多數 1972）；標籤：#3313 Jr. Walker 卡有 hiphop，其實是 Motown 靈魂樂
 - 補查名單再加（資料薄）：#3158 Jerusalem Quartet、#3169 Jim Spencer、#3331 Jumprava、#3338 Junior Ross、#3349 K. Hand
 - 待核年份：#3408 灰野敬二卡 2017 是重發年（原版 1981）、#3420 Clarkson《Breakaway》卡 2003（2004-11 發行）；標籤：#3433 Dorham 卡有 world、#3446 Kerri Chandler 卡有 rock
+- 待核年份：#3505 Kourosh Yaghmaei《Gol-e Yakh》卡 1973 是單曲年、#3515《Knife in the Water》卡 2016 是再發年（1962 電影）；版本：#3522 Masur／孟德爾頌分不清哪一套；補查名單再加 #3531 La Paquera
+- 待核年份（很確定錯）：#3466 Kim Jung Mi《Now》卡 1968，實際 1973；補查名單再加 #3482 Klaus Renft Combo、#3487 Knxwledge《Klouds》
