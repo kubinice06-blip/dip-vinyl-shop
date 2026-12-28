@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 6 批：1,400 張上線，8,500 張全部完成
+
+- 接 PR #769、#770、#772、#774、#775 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p143–p170，共 1,400 張；KV 回讀與前台逐字一致，CURATED 蓋住 0。重寫線＋嚴重線 8,500 張到此全部改完。
+- 年份、標籤、版本、藝人名對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定；資料太薄的補查名單也在 `notes.md`。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 下一段：12-24 上網查過的 1,162 張，聽感逐句對來源（工具 `sound3-prep.mjs`、`sound3-wiki.mjs`，規則 `prompt-sound3.md`，資料 `s3/`）。
+
 ### 2026-12-28｜dip-vinyl-shop｜心情選歌改版：先寫心情，小事只當例子（一次 8 份，第一輪）
 
 - 店主玩過 64 份：「怎麼裡面的內容不太行」，標了四份不行。毛病是在猜他會做哪一件事（煮青菜、在家跳舞），沒做過的人整份就沒中。那四份改成先寫每個人都有過的心情，店主：「有比較中」。
