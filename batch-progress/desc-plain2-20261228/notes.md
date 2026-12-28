@@ -43,3 +43,5 @@
 - 待核年份（很確定錯）：#3466 Kim Jung Mi《Now》卡 1968，實際 1973；補查名單再加 #3482 Klaus Renft Combo、#3487 Knxwledge《Klouds》
 - 主線改字：#3648 Llach 的 revulsió 譯「反感」（原稿寫嘔吐）；#3435 Dorham 改成「有樂評說」
 - 待核：#3565 Melchior《Wagner: Arias》卡 1940 對不上任何發行、#3571 Lead Belly 卡 1994 是 CD 重發年（1948 錄、1953 首發）、#3587 Leeway 卡 1988（1989-01）、#3589 Lefthanded 卡 1987（1986）、#3595 Tristano 卡 1978 是美國版（日本 1976）；補查名單再加 #3556 Larry Marshall、#3589 Lefthanded
+- 待核年份：#3662 Lorelei 卡 1995（1994 兩說）、#3678 Los Wembler's 卡 1972（1971）、#3681《Y volveré》卡 1969（1970）、#3691 Louis Philippe 卡 1986（1987）；標籤：#3661 McKennitt 卡有 electronic，其實是凱爾特民謠
+- 補查名單再加（資料薄）：#3678 Los Wembler's、#3680 Los Ángeles Negros、#3691 Louis Philippe
