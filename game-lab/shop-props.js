@@ -777,23 +777,21 @@
     P.r(x + 1, y + h - 5, w - 2, 5, C.tealD); P.r(x + 1, y + h - 5, w - 2, 1, shade(C.teal, 0.1));
     P.r(x + 8, y + 27, 12, 6, '#1d1712'); P.ptext('OPEN', x + 8, y + 28, '#f2c540');
   }
-  // 本店的門（style:'old'，店主 2026-12-28「室內靠門口的地方可以配合改變」）：跟起始畫面那扇一樣的木頭對開門，玻璃看出去是雨夜；掛著的「營業中」從裡面看是背面
+  // 本店的門（style:'old'，店主 2026-12-28「室內靠門口的地方可以配合改變」）：跟起始畫面那扇一樣的木頭玻璃門，玻璃看出去是雨夜；掛著的「營業中」從裡面看是背面
   var ODOOR = { c: '#7a4c26', l: '#a06a38', d: '#54321a', dd: '#2e1a0e' };
   function oldNight(P, x, y, w, h, s) {
     var q = ['#26314f', '#2c395b', '#334268', '#3a4a72']; for (var j = 0; j < h; j++) P.r(x, y + j, w, 1, q[Math.min(3, Math.floor(j / h * 4))]);
     for (var k = 0; k < w * h / 26; k++) { var a = x + Math.floor(hash(k, s, 2) * w), b = y + Math.floor(hash(k, s, 5) * (h - 2)); P.a(0.5, function () { P.r(a, b, 1, 2, '#a9bcd8'); }); }
   }
+  // 單開（店主「應該要是單邊開的門才對」）：外面看門軸在左、把手在右，裡面看就反過來：把手在左、門軸在右
   function oldDoorPanel(P, x, y, w, h) {
-    var W = ODOOR, lw = Math.floor(w / 2);
-    for (var s = 0; s < 2; s++) {
-      var a = x + s * lw;
-      P.r(a, y, lw, h, W.c); P.r(a, y, 1, h, W.l); P.r(a, y, lw, 1, W.l); P.r(a + lw - 1, y, 1, h, W.d);
-      P.r(a + 2, y + 3, lw - 4, 35, W.dd); oldNight(P, a + 3, y + 4, lw - 6, 33, s + 3); P.r(a + 3, y + 4, lw - 6, 1, '#1b2338');
-      P.a(0.45, function () { P.r(a + 3, y + 26, lw - 6, 11, '#c98a3e'); }); P.a(0.2, function () { for (var k = 0; k < 7; k++) P.r(a + 4 + k, y + 16 - k, 1, 2, '#ffffff'); });
-      P.r(a + 2, y + 41, lw - 4, 13, W.dd); P.r(a + 3, y + 42, lw - 6, 11, W.d); P.r(a + 4, y + 43, lw - 7, 10, W.c); P.r(a + 4, y + 43, lw - 7, 1, W.l);
-    }
-    P.r(x + lw - 1, y, 2, h, W.dd); P.r(x + lw - 4, y + 26, 2, 8, '#e8c35a'); P.r(x + lw + 2, y + 26, 2, 8, '#e8c35a'); P.r(x + lw - 3, y + 26, 1, 8, '#a87b2c'); P.r(x + lw + 3, y + 26, 1, 8, '#a87b2c');
-    P.r(x + lw + 6, y + 8, 1, 2, W.dd); P.r(x + lw + 2, y + 10, 10, 14, W.dd); P.r(x + lw + 3, y + 11, 8, 12, '#efdcae'); P.r(x + lw + 3, y + 22, 8, 1, '#cdb67f');
+    var W = ODOOR;
+    P.r(x, y, w, h, W.c); P.r(x, y, 1, h, W.l); P.r(x, y, w, 1, W.l); P.r(x + w - 1, y, 1, h, W.d);
+    P.r(x + 4, y + 3, w - 7, 35, W.dd); oldNight(P, x + 5, y + 4, w - 9, 33, 3); P.r(x + 5, y + 4, w - 9, 1, '#1b2338');
+    P.a(0.45, function () { P.r(x + 5, y + 26, w - 9, 11, '#c98a3e'); }); P.a(0.2, function () { for (var k = 0; k < 9; k++) P.r(x + 6 + k, y + 22 - k, 1, 2, '#ffffff'); });
+    P.r(x + 4, y + 41, w - 7, 13, W.dd); P.r(x + 5, y + 42, w - 9, 11, W.d); P.r(x + 6, y + 43, w - 10, 10, W.c); P.r(x + 6, y + 43, w - 10, 1, W.l);
+    P.r(x + 1, y + 26, 2, 10, '#e8c35a'); P.r(x + 2, y + 26, 1, 10, '#a87b2c');
+    P.r(x + 14, y + 6, 1, 3, W.dd); P.r(x + 9, y + 9, 11, 15, W.dd); P.r(x + 10, y + 10, 9, 13, '#efdcae'); P.r(x + 10, y + 22, 9, 1, '#cdb67f');
   }
   // 你家的門（style:'home'，v5 第六項第三期）：胡桃木四片凸板門、黃銅門把與貓眼、掛一塊 HOME 小木牌；沒有 OPEN 牌、門外不畫排隊的影子
   var HDOOR = { c: '#8a5632', l: '#a86d43', d: '#6a3f22', dd: '#4c2b16' };
@@ -827,9 +825,9 @@
       if (st === 'open' || st === 'ajar') {
         doorStreet(P, x, y, w, h);
         if (S.drawOutside) S.drawOutside(P, [x, y, w, h]);
-        if (old) {   // 兩片往裡開：全開＝左右各剩一條門邊，半開＝左邊那片斜著
-          var ow = st === 'open' ? 3 : 9; P.r(x - 1, y, ow, h + 5, ODOOR.c); P.r(x - 1, y, 1, h + 5, ODOOR.l); P.r(x + ow - 2, y, 1, h + 5, ODOOR.dd);
-          if (st === 'open') { P.r(x + w - 2, y, 3, h + 5, ODOOR.d); P.r(x + w - 2, y, 1, h + 5, ODOOR.dd); } else { P.r(x + 1, y + 5, 4, 32, ODOOR.dd); P.r(x + 2, y + 6, 2, 30, '#33415f'); P.r(x + w - 14, y, 14, h, ODOOR.c); P.r(x + w - 12, y + 3, 10, 35, ODOOR.dd); oldNight(P, x + w - 11, y + 4, 8, 33, 4); P.r(x + w - 12, y + 41, 10, 13, ODOOR.d); }
+        if (old) {   // 單片往店裡開，門軸在右：全開＝貼著右邊一條門邊；半開＝右邊一片斜的，靠這邊的門邊比較高
+          var ow = st === 'open' ? 4 : 13, ox = x + w - ow + 1; P.r(ox, y, ow, h + (st === 'open' ? 6 : 4), ODOOR.c); P.r(ox, y, 1, h + (st === 'open' ? 6 : 4), ODOOR.l); P.r(ox + ow - 1, y, 1, h + 2, ODOOR.dd);
+          if (st !== 'open') { P.r(ox + 3, y + 4, 8, 35, ODOOR.dd); oldNight(P, ox + 4, y + 5, 6, 33, 4); P.r(ox + 3, y + 42, 8, 14, ODOOR.d); P.r(ox + 1, y + 27, 1, 10, '#e8c35a'); }
         }
         else if (st === 'open') { P.r(x - 1, y, 3, h + 6, C.tealD); P.r(x - 1, y, 1, h + 6, C.tealL); }
         else {   // 半開：門板往內轉，只看得到一條窄的門板（斜的，下緣靠前）

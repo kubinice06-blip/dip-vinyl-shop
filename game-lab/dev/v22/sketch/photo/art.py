@@ -60,6 +60,12 @@ def note(im,x0,y0,rows,fg,bg,edge,cw=11):
     return im
 import os
 CF='fonts12.ttf' if os.path.exists('fonts12.ttf') else None
+def onedoor(im):   # 單開門（店主 2026-12-28「應該要是單邊開的門才對」）：一整片木框玻璃門，門軸在左、把手在右；光沿用原圖那扇的玻璃
+    X,Y,w,h=140,326,37,83;gl=im.crop((145,332,154,378)).resize((27,49),0);lo=im.crop((145,385,154,402)).resize((27,18),0);d=ImageDraw.Draw(im)
+    def R(x,y,a,b,c):d.rectangle([X+x,Y+y,X+x+a-1,Y+y+b-1],fill=c)
+    K,WD,HI,LO=(22,13,12),(123,80,48),(158,106,62),(88,56,36);R(0,0,w,h,K);R(1,1,w-2,h-2,WD);R(1,1,1,h-2,HI);R(1,1,w-2,1,HI);R(w-2,2,1,h-3,LO);R(1,h-3,w-2,2,LO)
+    R(4,4,29,51,K);im.paste(gl,(X+5,Y+5));R(4,58,29,20,K);im.paste(lo,(X+5,Y+59));R(4,55,29,1,HI)
+    R(w-4,40,2,13,(232,195,90));R(w-3,40,1,13,(168,123,44));R(w-4,39,2,1,K);R(w-4,53,2,1,K);return im
 def go(name,src2,top,night):
     a=cells(src2,top);a=flat(hsv_boost(a,1.5 if not night else 1.38,1.12));C=kmeans(a[:574],NC);o=apply(a,C)
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im=text(im,top,night)
@@ -74,7 +80,7 @@ def go(name,src2,top,night):
         for j,(a0,w0) in enumerate(((5,5),(4,7),(3,9),(3,9),(3,9),(3,9),(3,9),(4,7),(5,5))):R(q+a0,y+3+j,w0,1,'#d63d33')
         R(q+6,y+6,3,3,'#1d1d22');R(q+2,y+14,11,1,'#f3eee2');R(q+2,y+16,9,1,'#bdb8ad');R(q+2,y+18,11,1,'#f0c43c')
         if night:
-            gx,gy=G(610,1430,top);im=note(im,int(gx)-1,int(gy)-4,list('營業中'),(180,34,34),(255,236,176),(70,40,30))
+            im=note(onedoor(im),150,334,list('營業中'),(180,34,34),(255,236,176),(70,40,30))
     A=np.asarray(im).astype(int).copy();yy=np.arange(A.shape[0])[:,None]*np.ones((1,W));sk=(A[...,2]>185)&(A[...,2]-A[...,0]>70)&(yy<80)
     for k,cc in enumerate(((26,31,61),(31,38,72),(37,45,82),(44,53,92))):A[sk&(yy//18==min(k,9))&(yy<72)]=cc
     A[sk&(yy>=72)]=(44,53,92);im=Image.fromarray(A.astype('uint8'));c=im.crop((235,320,253,336));im.paste(c,(235,338));im.save('p-'+name+'.png');return im

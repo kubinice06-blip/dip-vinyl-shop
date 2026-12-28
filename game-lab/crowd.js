@@ -494,6 +494,8 @@
     var t = st(); if (!t) return;
     try { t.door('swing', { quiet: true }); } catch (e) { console.error(e); }   // 路人進出不響鈴（鈴只留給主線客人與切磋邀請者）
     hideSlot(sl); sl.on = false; sl.phase = 'gone';
+    // 門是他推開的：人多站 0.3 秒，等門開了才不見（規則上已經出門；這一格被別人用掉了就不管）
+    if (S.mode !== 'off') { t.hide(sl.id, false); setTimeout(function () { var n = S.slots[sl.id], t2 = st(); if (t2 && (!n || !n.on)) t2.hide(sl.id, true); }, 300); }
     if (sl.who) S.left[sl.who] = S.t; else if (sl.li != null) S.leftLook[sl.li] = S.t;
     if (S.want && sl.who === S.want.who && S.want.done) {        // 想找你切磋的那位逛完出門了（沒點他）：邀請收尾（ui.js；不出字）
       var gw = S.want.who; S.want = null; wantMark();

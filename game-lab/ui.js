@@ -4325,8 +4325,10 @@
       onDoor: function (e) { if (UI.going || UI.modal || UI.page || UI.intro || !topTapOk(e)) return; var b = qs('[data-a=cont]', box) || qs('[data-a=push]', box); if (b) b.click(); }, onCat: function () { sfx('tick'); } });
     UI.offs.push(function () { t.destroy(); if (UI.t22 === t) UI.t22 = null; });
   }
-  // 走進門：演完才接原本的（沒有門口那張畫＝馬上）。第一次推門後面就是黑幕旁白（鈴鐺在那裡響），這裡不響
-  function t22Enter(next, ring) { var t = UI.t22; if (!t || UI.auto) return next(); if (ring) sfx('bell'); UI.panel.classList.add('leaving'); UI.top.classList.add('leaving'); t.enter(next, speed()); }
+  // 走進門：演完才接原本的（沒有門口那張畫＝馬上）。鈴鐺在門真的動的時候才響
+  //   first＝第一次來：只推開一條縫就停（店主 2026-12-28「第一次不要直接走進門」），接黑幕旁白（鈴鐺在那裡響）與捏人，捏好的人再推開走進去（t22Inside）
+  function t22Enter(next, first) { var t = UI.t22; if (!t || UI.auto) return next(); UI.panel.classList.add('leaving'); UI.top.classList.add('leaving'); t.enter(next, speed(), { stop: !!first, onHand: function () { sfx('door'); if (!first) sfx('bell'); } }); }
+  function t22Inside(next, wait) { var t = UI.t22; if (!t || UI.auto || rm() || !t.state().hold) return false; t.enter(next, speed(), { who: mySpec(), wait: wait || 0, onOpen: function () { sfx('door'); } }); return true; }
   SCREENS.title = function () {
     var r = save.run, hasRun = !!(r && !r.over), overRun = !!(r && r.over), X22 = T22();
     if (X22) { setTop('', { help: true }); t22Snd(); } else setTop(esc(TU('game')), { links: (canCharEdit() ? [['捏角色', openCharEdit, 'char']] : []).concat([['唱片櫃', function () { openPage('shelf'); }, 'shelf'], ['台北', function () { go('taipei', { back: 'title' }); }, 'taipei']]), help: true });
@@ -4446,7 +4448,7 @@
         var f = FX(); var want = X22 ? t22SndOn() : save.settings.sound === true; if (X22) save.settings.sound = want;
         if (f) { try { if (f.init) f.init(); f.unlockFromGesture(want); } catch (_) {} }
         if (save.run && !save.run.over && E.nextStep(save.run) === 'stall') wcLog('resumeInStall');   // 上線後記（SPEC-C §15）：在攤位中關掉 App、回來續玩（選組前也算）
-        ensurePlayer(); t22Enter(resumeRun, true);
+        ensurePlayer(); t22Enter(resumeRun);
       }
     });
   };
@@ -4509,7 +4511,7 @@
     if (firstEver() && withSound && f && f.music && f.music.preload) {
       try { f.music.preload([card(tonightId())].filter(Boolean)); } catch (e) { console.error(e); }
     }
-    var fe = firstEver(); t22Enter(function () { if (fe) { if (introWanted()) playIntro(); else startPrologue(); } else startAgain(); }, !fe);
+    var fe = firstEver(), iw = fe && introWanted(); t22Enter(function () { if (fe) { if (iw) playIntro(); else startPrologue(); } else startAgain(); }, iw);
   }
   // ---- 開頭旁白＋玻璃倒影捏人（店主 11-10 定稿；只在第一次推門）：黑幕兩句 → 捏人（玻璃門上的倒影，「先隨便」可略過）→ 序章從 O2 接下去
   //   捏過人（save.seen.glass）、序章中途放棄又推門：只念第一句就接 O2。網站上捏過的小人（dip-character）＝預設（ensurePlayer）
@@ -4581,7 +4583,8 @@
       if (ended) return; ended = true;
       timers.forEach(clearTimeout); timers = [];
       inerted.forEach(function (c) { c.removeAttribute('inert'); });
-      startPrologue({ fromIntro: true });                   // 黑幕底下先換好店裡；劇本等黑幕淡完才開始（O2 老闆抬頭看得到）
+      // 站在門口來的：黑幕淡掉＝回到店門口，剛捏好的人把門推開走進去，才換店裡；沒有門口那張畫＝照舊，黑幕底下先換好店裡、劇本等黑幕淡完才開始（O2 老闆抬頭看得到）
+      if (!t22Inside(function () { startPrologue({ quietDoor: true }); }, INTRO_FADE)) startPrologue({ fromIntro: true });
       veil.classList.add('out');
       setTimeout(function () {
         if (ed) { try { ed.close(); } catch (_) {} }
@@ -4682,7 +4685,7 @@
   function startPrologue(o) {
     o = o || {};
     var tonight = tonightId();
-    var ctx = { flags: {}, quiet: !soundOn(), tonightId: tonight, tonightTier: tierOfCard(tonight), defaultTier: tierOfCard(tonight), quietDoor: !!o.fromIntro };
+    var ctx = { flags: {}, quiet: !soundOn(), tonightId: tonight, tonightTier: tierOfCard(tonight), defaultTier: tierOfCard(tonight), quietDoor: !!(o.fromIntro || o.quietDoor) };
     ctx.onBeat = function (b) { guessBonusBeat(b, ctx); };          // 店主 12-10：猜中的吐司（12-13 起掛在 O8r「……你眼光真不錯。」）
     abandonRun(save.run); save.run = null; persist();
     go('scene', { p: 'door', f: 'hide', o: 'counter', noCrowd: true, stripState: { ace: null, bag: [] }, start: function (sc) {

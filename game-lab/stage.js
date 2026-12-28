@@ -980,7 +980,7 @@
       },
       emote: function (id, kind, ms) { shop.emote(id, kind, ms); return stage; },
       mood: function (k, ms) { k = MOOD[k] ? k : null; clearTimeout(moodT); if (k !== mood) { mood = k; moodLook(); } if (mood && ms > 0) moodT = setTimeout(function () { mood = null; moodLook(); }, ms); return stage; },
-      door: function (mode, o) { if ((mode === 'open' || mode === 'swing') && !(o && o.quiet)) sfx('bell'); shop.door(mode); return stage; },   // o.quiet：門照晃、不響鈴（開頭旁白已經響過）
+      door: function (mode, o) { shop.door(mode, (mode === 'open' || mode === 'swing') && !(o && o.quiet) ? function () { sfx('bell'); } : null); return stage; },   // o.quiet：門照晃、不響鈴（開頭旁白已經響過）
       play: function (on) { shop.play(on); return stage; },
       // 第 I 波 §4.3：櫃檯唱盤的封面＝正在放的那張（key＝卡 id；null／不認得＝回 layout 寫死的那張）；熱點「正在放：《專輯》」跟著換。沒有櫃檯（你家）＝不做
       setNow: function (key) {

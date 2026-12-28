@@ -958,7 +958,8 @@
         } });
         return d;
       },
-      door: function (mode) {
+      door: function (mode, cb) {
+        if (cb && mode !== 'close') cb();
         if (mode === 'open') { state.door = 'ajar'; setTimeout(function () { state.door = 'open'; }, 180); }
         else if (mode === 'swing') { state.door = 'ajar'; setTimeout(function () { state.door = 'open'; }, 180); setTimeout(function () { state.door = 'ajar'; }, 900); setTimeout(function () { state.door = 'closed'; }, 1080); }
         else state.door = 'closed';
@@ -2800,10 +2801,15 @@
         } });
         return d;
       },
-      door: function (mode) {
-        if (mode === 'open') { state.door = 'ajar'; setTimeout(function () { state.door = 'open'; }, 180); }
-        else if (mode === 'swing') { state.door = 'ajar'; setTimeout(function () { state.door = 'open'; }, 180); setTimeout(function () { state.door = 'ajar'; }, 900); setTimeout(function () { state.door = 'closed'; }, 1080); }
-        else state.door = 'closed';
+      // 門是人推開的（店主 2026-12-28「不是電動門是手推的」）：'open'／'swing' 都等有人走到門邊才開（已經在門邊＝馬上）；cb＝真的開的那一刻（響鈴用）
+      door: function (mode, cb) {
+        var tk = (state.doorTk = (state.doorTk | 0) + 1), n = 0, at = function (ms, st) { setTimeout(function () { if (state.doorTk === tk) state.door = st; }, ms); };
+        if (mode !== 'open' && mode !== 'swing') { state.door = 'closed'; return api; }
+        var sp = (L.spots || {}).door, by = function (a) { return Math.hypot(a.x - sp[0], a.y - sp[1]) < 44; };
+        var ready = function () { if (!sp) return true; var walking = false; for (var id in actors) { var a = actors[id]; if (a.hidden || a.outside) continue; if (by(a)) return true; if (a.path && a.path.length) walking = true; } return n > 0 && !walking; };   // 沒有人在走＝沒人要過門，照開（不會卡住）
+        var go = function () { state.door = 'ajar'; at(180, 'open'); if (mode === 'swing') { at(900, 'ajar'); at(1080, 'closed'); } if (cb) try { cb(); } catch (e) { console.error(e); } };
+        var wait = function () { if (state.doorTk !== tk) return; if (ready() || n++ > 80) go(); else setTimeout(wait, 60); };
+        if (ready()) go(); else { n = 1; setTimeout(wait, 60); }
         return api;
       },
       play: function (on) { state.playing = on !== false; return api; },

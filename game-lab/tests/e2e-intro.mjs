@@ -47,7 +47,7 @@ async function oneSize(browser, w, h) {
   record('連點兩下不會跳過捏人', tag, dbl.ce && !dbl.glass, JSON.stringify({ ce: dbl.ce, glass: dbl.glass }));
   const edOk = await page.waitForSelector('.lb-intro .ce.ce-glass', { state: 'visible', timeout: 3000 }).then(() => true, () => false);
   const ed = await page.evaluate(() => ({ ttl: (document.querySelector('.ce-ttl') || {}).textContent, skip: (document.querySelector('.ce-skip') || {}).textContent, tabs: document.querySelectorAll('.ce-tab').length }));
-  record('捏人＝玻璃上的你', tag, edOk && ed.ttl === '玻璃上的你' && ed.skip === '先隨便' && ed.tabs === 7, JSON.stringify(ed));
+  record('捏人＝玻璃上的你', tag, edOk && ed.ttl === '玻璃上的你' && ed.skip === '先隨便' && ed.tabs === 8, JSON.stringify(ed));
   await sleep(700); await shot(page, 'intro-glass', w, h);
   const sc = await noScroll(page);
   const vis = (await inView(page, '.ce-skip')) && (await inView(page, '.ce-done')) && (await inView(page, '.ce-rand'));

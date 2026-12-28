@@ -305,6 +305,8 @@
 
   const SFX = {
     bell(c) { [1320, 1760].forEach(f => tone(c, { f, d: 0.9, g: 0.22, a: 0.002 })); [1320, 1760].forEach(f => tone(c, { f, t: 0.14, d: 0.9, g: 0.22 * 0.7, a: 0.002 })); },
+    // 推門：木門使力推開的一聲悶響＋門軸的吱呀（起始畫面、2026-12-28）
+    door(c) { noise(c, { d: 0.09, g: 0.3, filter: { type: 'bandpass', f: 420, q: 0.8 } }); tone(c, { type: 'triangle', f: 300, f2: 210, d: 0.1, g: 0.2, a: 0.003 }); tone(c, { type: 'sawtooth', f: 360, f2: 520, t: 0.1, d: 0.3, g: 0.035, a: 0.06, lin: true, filter: { type: 'bandpass', f: 900, q: 3 } }); },
     tick(c) { tone(c, { type: 'square', f: 880, d: 0.025, g: 0.12, a: 0.001 }); },
     select(c) { tone(c, { type: 'triangle', f: 440, f2: 660, d: 0.07, g: 0.3, a: 0.003 }); },
     // 低頻本體照 SPEC；另外疊一點 250 Hz 以上的泛音／噪音，手機喇叭才聽得到（手機喇叭 250 Hz 以下幾乎不出聲）
