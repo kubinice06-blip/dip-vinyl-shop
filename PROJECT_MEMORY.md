@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop｜Spotify 錯連結全池稽核：更正 83 張、新接 14 張
+
+- **稽核**：18,958 條已接連結對專輯頁比歌手、盤名、曲數，人工看過約 1,150 條可疑的。換成正確專輯 50 張（單曲、重混、翻唱、同名別張等），33 張拿掉錯連結等補。這個查法抓不到「名稱都對、但其實是別次錄音」的。
+- **新接**：w85 12 張、w86 2 張。卡池 23,286 張，缺口 4,328 → **4,347**（拿掉的比補上的多）。
+- **試聽**：Hank Mobley Quartet、Kertész《新世界》換成正確錄音。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`aud-linked.mjs`、`sp-pool.mjs`、`kv-fix-20261228c.json`、`pv-fix-1228c.json`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回更正 83/83、w85 12/12、w86 2/2；`yt-player-test --quick` 26/26；`pv-check` 試聽抽查 40/40。
+
 ### 2026-12-28｜dip-vinyl-shop＋KV｜Newtone downtempo 線收尾：第 6–10 批 199 張上架，全線 433 張、藝人介紹 285 位
 
 - **全線**：店主「先上架」的 506 張 → 名單整理剩 472 → 上架 433（第 1–5 批 234 已由 #763 上線）。研究與審稿時再刪 39 張：EP 且 MusicBrainz 查無、單曲、DJ 混音、池裡已有的、查不到資料或沒有可靠封面；逐張理由在 `batch-progress/newtone-20261228/drop.json`。

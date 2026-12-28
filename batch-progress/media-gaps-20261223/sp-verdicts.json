@@ -8126,7 +8126,9 @@
  },
  "cover6:hank mobley|hank mobley quartet": {
   "verdict": "reject",
-  "reason": "reject：這是 1957 年的《Hank Mobley Quintet》，不是 1955 年的《Quartet》。"
+  "reason": "主線審（12-28）：不是卡片這張（Hank Mobley Quintet (Remastered) (1957, ALBUM, 8 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "56h5AtHRt7XJISUiOK1VHb"
  },
  "cover6:thomas de pourquery & supersonic|play sun ra": {
   "verdict": "accept",
@@ -13744,7 +13746,9 @@
  },
  "cover6:菅野よう子、シートベルツ|cowboy bebop": {
   "verdict": "reject",
-  "reason": "reject：這是1999年的第三張原聲帶Blue，不是1998年首張。"
+  "reason": "主線審（12-28）：第三張原聲帶 Blue，卡片是第一張",
+  "rules": "main-1228",
+  "id": "4MhCKW36bndX2VMQ8qYMv1"
  },
  "cover6:r. d. burman|teesri manzil": {
   "verdict": "accept",
@@ -19272,9 +19276,10 @@
   "rules": "main-1225"
  },
  "cover6:osvaldo golijov|la pasión según san marcos": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
-  "rules": "main-1225"
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2025 新錄現場，卡片是 2000 首演錄音",
+  "rules": "main-1228",
+  "id": "5l86yWkORbCND0h3uBGY9f"
  },
  "cover6:pavel haas quartet|janáček: string quartet no. 2 \"intimate letters\" / haas: string quartet no. 2": {
   "verdict": "accept",
@@ -19814,9 +19819,10 @@
   "rules": "main-1225"
  },
  "retro:cover6:osvaldo golijov|la pasión según san marcos": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：演奏者、曲目與版本相符",
-  "rules": "main-1225"
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2025 新錄現場，卡片是 2000 首演錄音",
+  "rules": "main-1228",
+  "id": "5l86yWkORbCND0h3uBGY9f"
  },
  "retro:cover6:pavel haas quartet|janáček: string quartet no. 2 \"intimate letters\" / haas: string quartet no. 2": {
   "verdict": "accept",
@@ -22787,9 +22793,9 @@
  },
  "retro:cover6:崎元仁|vagrantstory original soundtrack": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的遊戲",
+  "reason": "主線審（12-28）：別款遊戲的原聲帶",
   "rules": "main-1228",
-  "id": "6BUaUV4g19n1zwF6iwkh4C"
+  "id": "61z0CTrR8zhxdyOoieyMJi"
  },
  "retro:cover6:alicia de larrocha & rafael frühbeck de burgos|falla: nights in the gardens of spain / albéniz: rapsodia española": {
   "verdict": "reject",
@@ -24590,9 +24596,9 @@
  },
  "cover6:various artists|the big chill (original motion picture soundtrack)": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的電影",
+  "reason": "主線審（12-28）：別的電影原聲帶",
   "rules": "main-1228",
-  "id": "2oPdRL0fDdnW9e1zoMnrDk"
+  "id": "7wIvILO6pAlr0jl46GLXLf"
  },
  "cover6:松山千春|起承転結": {
   "verdict": "reject",
@@ -24626,9 +24632,9 @@
  },
  "cover6:various artists|easy rider": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的電影",
+  "reason": "主線審（12-28）：別的電影原聲帶",
   "rules": "main-1228",
-  "id": "0Dmq3geiHxPk20sTt8sXxy"
+  "id": "7wIvILO6pAlr0jl46GLXLf"
  },
  "cover6:산울림|산울림 1집 (아니 벌써)": {
   "verdict": "accept",
@@ -24686,9 +24692,9 @@
  },
  "cover6:various artists|reservoir dogs: music from the original motion picture soundtrack": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的電影",
+  "reason": "主線審（12-28）：別的電影原聲帶",
   "rules": "main-1228",
-  "id": "5ibszTMHImI4rzhjrDRKMq"
+  "id": "7wIvILO6pAlr0jl46GLXLf"
  },
  "cover6:董事長樂團|董事長.tw": {
   "verdict": "accept",
@@ -24733,10 +24739,10 @@
   "id": "0NSaMCotsBFTPEJBvVa9Xr"
  },
  "cover6:horace silver|horace silver trio, vol. 2": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：精選輯",
+  "verdict": "accept",
+  "reason": "主線審（12-28）：十六首的合編版，收進 Opus de Funk、Message from Kenya、I Remember You 等 1953 年錄音",
   "rules": "main-1228",
-  "id": "0f4Iku8uXyH9ZANdbpWUoT"
+  "id": "4Cu57f0WkNAOERhiCxGSSo"
  },
  "cover6:lou donaldson|lou donaldson sextet, volume 2": {
   "verdict": "reject",
@@ -25112,9 +25118,9 @@
  },
  "retro:cover6:菅野よう子|∀gundam original sound tracks": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的作品",
+  "reason": "主線審（12-28）：不是卡片這張（The Show Must Go On (Original Motion Picture Soundtrack) (2024, ALBUM, 15 軌, 台灣可播 true)）",
   "rules": "main-1228",
-  "id": "42YT3csqIsPPRSqpsWCSzF"
+  "id": "3ji9vgRDnWOb8aSEQtE9ke"
  },
  "retro:cover6:梶浦由記|madlax o.s.t.": {
   "verdict": "accept",
@@ -25256,9 +25262,9 @@
  },
  "retro:cover6:janusz olejniczak|the pianist (original soundtrack)": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的電影",
+  "reason": "主線審（12-28）：別的電影原聲帶",
   "rules": "main-1228",
-  "id": "522WXUW4LHX4uc3TZhJCdZ"
+  "id": "5XUhA9v9BBihWJBwTq2ZKs"
  },
  "prev-unsure:cover6:sun ra|the heliocentric worlds of sun ra, volume 2": {
   "verdict": "reject",
@@ -25748,5 +25754,605 @@
   "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
   "rules": "main-1228",
   "id": "7F7Cl07T4r8XTDLAUPprNu"
+ },
+ "prev-unsure:cover6:菅野よう子、シートベルツ|cowboy bebop": {
+  "verdict": "reject",
+  "reason": "reject：這是1999年的第三張原聲帶Blue，不是1998年首張。"
+ },
+ "prev-unsure:cover6:various artists|the big chill (original motion picture soundtrack)++++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影",
+  "rules": "main-1228",
+  "id": "2oPdRL0fDdnW9e1zoMnrDk"
+ },
+ "prev-unsure:cover6:various artists|easy rider+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影",
+  "rules": "main-1228",
+  "id": "0Dmq3geiHxPk20sTt8sXxy"
+ },
+ "cover6:various artists|woodstock: music from the original soundtrack and more": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影原聲帶",
+  "rules": "main-1228",
+  "id": "3R6Z3Hp8EMdhgkA5t89NiL"
+ },
+ "prev-unsure:cover6:various artists|reservoir dogs: music from the original motion picture soundtrack+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影",
+  "rules": "main-1228",
+  "id": "5ibszTMHImI4rzhjrDRKMq"
+ },
+ "prev-unsure:cover6:horace silver|horace silver trio, vol. 2++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：精選輯",
+  "rules": "main-1228",
+  "id": "0f4Iku8uXyH9ZANdbpWUoT"
+ },
+ "prev-unsure:cover6:hank mobley|hank mobley quartet": {
+  "verdict": "reject",
+  "reason": "reject：這是 1957 年的《Hank Mobley Quintet》，不是 1955 年的《Quartet》。"
+ },
+ "cover6:miles davis|miles in tokyo: miles davis live in concert": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：Miles in the Sky 是另一張錄音室專輯",
+  "rules": "main-1228",
+  "id": "2lmGOFtczCsoZCzmWORyWt"
+ },
+ "cover6:the purge of tomorrow|the other side of devastation": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "1eDnzy9D64W8KanPlvaVtc"
+ },
+ "cover6:nightmares on wax vs adrian sherwood|in a space outta dub": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "2oZbenjXnLxd1GNp3eTzgD"
+ },
+ "cover6:glenn astro & hulkhodn|ghosts": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "4JtBLTXOwjGSAEQf6Ub4ab"
+ },
+ "cover6:potatohead people & slippery elm|emerald tablet": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "4IHt1ph3zM6TpTWRvOphEp"
+ },
+ "cover6:blundetto × pupajim|tancarville": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "6pLwl2OhR4JutT9o8Xy3zm"
+ },
+ "cover6:近藤等則|blow the earth (india)": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "1F0RLpPaSSJOxCXOGzUJzj"
+ },
+ "retro:cover6:víkingur ólafsson|philip glass: piano works": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "4WMVFHCPiUEurlsWDF1Deq"
+ },
+ "retro:cover6:william christie|charpentier: médée": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：同指揮的另一部作品",
+  "rules": "main-1228",
+  "id": "5i6nRQg9y34me83IpqlyP7"
+ },
+ "prev-unsure:retro:cover6:崎元仁|vagrantstory original soundtrack++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的遊戲",
+  "rules": "main-1228",
+  "id": "6BUaUV4g19n1zwF6iwkh4C"
+ },
+ "prev-unsure:retro:cover6:菅野よう子|∀gundam original sound tracks+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的作品",
+  "rules": "main-1228",
+  "id": "42YT3csqIsPPRSqpsWCSzF"
+ },
+ "prev-unsure:retro:cover6:janusz olejniczak|the pianist (original soundtrack)++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影",
+  "rules": "main-1228",
+  "id": "522WXUW4LHX4uc3TZhJCdZ"
+ },
+ "cover6:bobby womack|across 110th street": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：新混音單曲，不是原聲帶",
+  "rules": "main-1228",
+  "id": "6YrsIk3CVHxnzepnq6wZ3c"
+ },
+ "retro:cover6:bobby womack|across 110th street": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：新混音單曲，不是原聲帶",
+  "rules": "main-1228",
+  "id": "6YrsIk3CVHxnzepnq6wZ3c"
+ },
+ "cover6:ennio morricone|once upon a time in america": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "0L5ml4YmPtzDX9QYVSUDKs"
+ },
+ "retro:cover6:ennio morricone|once upon a time in america": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "0L5ml4YmPtzDX9QYVSUDKs"
+ },
+ "cover6:abdullah ibrahim|water from an ancient well": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "1uv54Z6J6BygVGHWYzFHN0"
+ },
+ "retro:cover6:abdullah ibrahim|water from an ancient well": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "1uv54Z6J6BygVGHWYzFHN0"
+ },
+ "cover6:astor piazzolla|libertango": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Libertango (2026, SINGLE, 1 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "2nzOruN4nitPoEOJDBIogo"
+ },
+ "retro:cover6:astor piazzolla|libertango": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "1CCMJ4ivrJcybo6plGaCRA"
+ },
+ "cover6:ちあきなおみ|四つのお願い あなたに呼びかけるちあきなおみ": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "2zpv4DXIJCMKvZmYmqOJmU"
+ },
+ "retro:cover6:ちあきなおみ|四つのお願い あなたに呼びかけるちあきなおみ": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "2zpv4DXIJCMKvZmYmqOJmU"
+ },
+ "cover6:john carpenter|christine": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "39XP2FUB16fYy4sCsoOnuN"
+ },
+ "retro:cover6:john carpenter|christine": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2017 重錄單曲",
+  "rules": "main-1228",
+  "id": "79JMUCP1TMRr5ikyBjZGVU"
+ },
+ "cover6:john barry|goldfinger": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "6uE1Z9ZZnuoMnZbyE9TyJQ"
+ },
+ "retro:cover6:john barry|goldfinger": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "6uE1Z9ZZnuoMnZbyE9TyJQ"
+ },
+ "cover6:松田聖子|風立ちぬ": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：四首的單曲",
+  "rules": "main-1228",
+  "id": "347u8AtAPuwBnfPZihiqOZ"
+ },
+ "retro:cover6:松田聖子|風立ちぬ": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：四首的單曲",
+  "rules": "main-1228",
+  "id": "347u8AtAPuwBnfPZihiqOZ"
+ },
+ "cover6:yuja wang 王羽佳|the berlin recital": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：只有安可曲的 EP",
+  "rules": "main-1228",
+  "id": "1gPiHxv3TKb6UFBua8nWM8"
+ },
+ "retro:cover6:yuja wang 王羽佳|the berlin recital": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：只有安可曲的 EP",
+  "rules": "main-1228",
+  "id": "1gPiHxv3TKb6UFBua8nWM8"
+ },
+ "cover6:smack|smack": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：同名別人",
+  "rules": "main-1228",
+  "id": "0soFaiAOCWRxVZpRoYg4Iv"
+ },
+ "retro:cover6:smack|smack": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：同名別人",
+  "rules": "main-1228",
+  "id": "0soFaiAOCWRxVZpRoYg4Iv"
+ },
+ "cover6:ladysmith black mambazo|shaka zulu": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（uShaka (1977, ALBUM, 12 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "6tQdYqrAPViEontk0SU2a7"
+ },
+ "retro:cover6:ladysmith black mambazo|shaka zulu": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2017 重錄版",
+  "rules": "main-1228",
+  "id": "5GoqzAwIz3px7nSHXDOb3X"
+ },
+ "cover6:james brown|live at the apollo": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Live At The Apollo, Vol. II (Deluxe Edition) (2001, ALBUM, 23 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "4TEplPGuwcu3lU2iBYtiUq"
+ },
+ "retro:cover6:james brown|live at the apollo": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到第二集",
+  "rules": "main-1228",
+  "id": "3jbnkGDaYChChu5Cs8LEvD"
+ },
+ "cover6:jonathan larson|rent": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2005 電影版，卡片是 1996 原百老匯卡司",
+  "rules": "main-1228",
+  "id": "7JR7tGOAvqFSpVmDlCzHIJ"
+ },
+ "retro:cover6:jonathan larson|rent": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2005 電影版，卡片是 1996 原百老匯卡司",
+  "rules": "main-1228",
+  "id": "7JR7tGOAvqFSpVmDlCzHIJ"
+ },
+ "cover6:vincent peirani|living being": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到第二集",
+  "rules": "main-1228",
+  "id": "5CqoAFU0ZqW8Vsj8D5gXaQ"
+ },
+ "retro:cover6:vincent peirani|living being": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到第二集",
+  "rules": "main-1228",
+  "id": "5CqoAFU0ZqW8Vsj8D5gXaQ"
+ },
+ "cover6:paolo fresu quintet|thinking": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Things (2006, ALBUM, 18 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "14rypPIn5MYnhBNyDfAFV8"
+ },
+ "retro:cover6:paolo fresu quintet|thinking": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到另一張《Think》",
+  "rules": "main-1228",
+  "id": "4tcfEDTsZ1UB3jjgwqJEDj"
+ },
+ "cover6:jerry bock & sheldon harnick|fiddler on the roof": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2016 重演卡司，卡片是 1964 原卡司",
+  "rules": "main-1228",
+  "id": "1xH2kGdJTTXIX3xZ0xqsrg"
+ },
+ "retro:cover6:jerry bock & sheldon harnick|fiddler on the roof": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Hegedus a hazteton (Fiddler on the Roof) (2015, ALBUM, 12 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "4YScB1JtUqxFVEKfklG5zM"
+ },
+ "cover6:social tension|macbethia": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2014 重錄專輯（找不到原版封面，圖先不動）",
+  "rules": "main-1228",
+  "id": "1TKRBitEMXL75s8gtVoUWo"
+ },
+ "retro:cover6:social tension|macbethia": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2014 重錄專輯（找不到原版封面，圖先不動）",
+  "rules": "main-1228",
+  "id": "1TKRBitEMXL75s8gtVoUWo"
+ },
+ "cover6:fathers|fathers": {
+  "verdict": "accept",
+  "reason": "主線審（12-28）：每軌秒數與 Apple 版相同",
+  "rules": "main-1228",
+  "id": "1EeNAliCb18UrU84kfqWmh"
+ },
+ "retro:cover6:fathers|fathers": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到 2005 年別的樂團",
+  "rules": "main-1228",
+  "id": "0fbh7ayFDpHptMAgqrVqqC"
+ },
+ "cover6:yehudi menuhin & ravi shankar|west meets east, volume 2": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到第一集",
+  "rules": "main-1228",
+  "id": "6KPrm39h0YHIisL8sBkYhC"
+ },
+ "retro:cover6:yehudi menuhin & ravi shankar|west meets east, volume 2": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到第一集",
+  "rules": "main-1228",
+  "id": "6KPrm39h0YHIisL8sBkYhC"
+ },
+ "cover6:peter brötzmann|nipples": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到《More Nipples》",
+  "rules": "main-1228",
+  "id": "4v0QMCXzYZHLAvPehNbwNa"
+ },
+ "retro:cover6:peter brötzmann|nipples": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到《More Nipples》",
+  "rules": "main-1228",
+  "id": "4v0QMCXzYZHLAvPehNbwNa"
+ },
+ "cover6:phương dung|sơn ca 11 - tiếng hát phương dung": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：另一張選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "7Ab0BqbkyxNoUs4GLI8RjT"
+ },
+ "retro:cover6:phương dung|sơn ca 11 - tiếng hát phương dung": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：另一張選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "7Ab0BqbkyxNoUs4GLI8RjT"
+ },
+ "cover6:sidney bechet|sidney bechet and his blue note jazz men": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：另一張選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "6r47Y7p22cuySP2P2DrKzQ"
+ },
+ "retro:cover6:sidney bechet|sidney bechet and his blue note jazz men": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：另一張選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "6r47Y7p22cuySP2P2DrKzQ"
+ },
+ "cover6:elmore james|the sky is crying": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：另一張選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "27CHMleND1r3MAWKvQfSi4"
+ },
+ "retro:cover6:elmore james|the sky is crying": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：另一張選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "27CHMleND1r3MAWKvQfSi4"
+ },
+ "cover6:györgy kurtág|kafka-fragmente": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2022 別人錄的版本",
+  "rules": "main-1228",
+  "id": "24wj1GeZIZIod07Q2IPFVd"
+ },
+ "retro:cover6:györgy kurtág|kafka-fragmente": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2022 別人錄的版本",
+  "rules": "main-1228",
+  "id": "24wj1GeZIZIod07Q2IPFVd"
+ },
+ "cover6:pj harvey|dry": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到 Demo 版；原專輯在 Spotify 台灣不能播",
+  "rules": "main-1228",
+  "id": "2i7LOk6ywjKsc7uPzidTve"
+ },
+ "retro:cover6:pj harvey|dry": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到 Demo 版；原專輯在 Spotify 台灣不能播",
+  "rules": "main-1228",
+  "id": "2i7LOk6ywjKsc7uPzidTve"
+ },
+ "cover6:average white band|awb": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到 2016 別張；原專輯在 Spotify 台灣不能播",
+  "rules": "main-1228",
+  "id": "3HXGcbMeRNh6kEkwlWXIWl"
+ },
+ "retro:cover6:average white band|awb": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到 2016 別張；原專輯在 Spotify 台灣不能播",
+  "rules": "main-1228",
+  "id": "3HXGcbMeRNh6kEkwlWXIWl"
+ },
+ "cover6:patsy cline|patsy cline": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Patsy Cline (2000, ALBUM, 20 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "3ar3SWMIdlEmko84yVqfwf"
+ },
+ "retro:cover6:patsy cline|patsy cline": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：1998 選輯；1957 原專輯在 Spotify 台灣不能播",
+  "rules": "main-1228",
+  "id": "0iFYKyxMUsC6wEeCAbFT3t"
+ },
+ "cover6:mica levi|monos": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲；整張原聲帶在 Spotify 台灣不能播",
+  "rules": "main-1228",
+  "id": "6ocCvU3r9umBOClccGNdf6"
+ },
+ "retro:cover6:mica levi|monos": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲；整張原聲帶在 Spotify 台灣不能播",
+  "rules": "main-1228",
+  "id": "6ocCvU3r9umBOClccGNdf6"
+ },
+ "prev-unsure:cover6:osvaldo golijov|la pasión según san marcos": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "prev-unsure:retro:cover6:osvaldo golijov|la pasión según san marcos": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：演奏者、曲目與版本相符",
+  "rules": "main-1225"
+ },
+ "cover6:julius eastman|femenine": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別團錄音，卡片是 Apartment House",
+  "rules": "main-1228",
+  "id": "7kWwNlA0TwmduK5L1l2zQS"
+ },
+ "retro:cover6:julius eastman|femenine": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別團錄音，卡片是 Apartment House",
+  "rules": "main-1228",
+  "id": "7kWwNlA0TwmduK5L1l2zQS"
+ },
+ "cover6:istván kertész|dvořák: symphony no. 9 from the new world": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2015 出版的 SWR 現場，卡片是倫敦交響 Decca",
+  "rules": "main-1228",
+  "id": "4ofJzO503UjmRdtnDdYEuf"
+ },
+ "retro:cover6:istván kertész|dvořák: symphony no. 9 from the new world": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Dvořák: Symphony No. 9, From the New World (2017, ALBUM, 4 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "7En0QelaesFgXH73AB8EDI"
+ },
+ "cover6:vitorino|semear salsa ao reguinho": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2025 找來賓重錄的紀念版",
+  "rules": "main-1228",
+  "id": "5y85RPilJvaaZ7RAv1NNOj"
+ },
+ "retro:cover6:vitorino|semear salsa ao reguinho": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2025 找來賓重錄的紀念版",
+  "rules": "main-1228",
+  "id": "5y85RPilJvaaZ7RAv1NNOj"
+ },
+ "cover6:various artists|music of indonesia, vol. 2: indonesian popular music: kroncong, dangdut, and langgam jawa": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到 1961 年別的專輯",
+  "rules": "main-1228",
+  "id": "3E2TRnZGDt8Ti931SRNCOB"
+ },
+ "retro:cover6:various artists|music of indonesia, vol. 2: indonesian popular music: kroncong, dangdut, and langgam jawa": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到 1961 年別的專輯",
+  "rules": "main-1228",
+  "id": "3E2TRnZGDt8Ti931SRNCOB"
+ },
+ "prev-unsure:cover6:菅野よう子、シートベルツ|cowboy bebop+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：這是第二張原聲帶 No Disc",
+  "rules": "main-1228",
+  "id": "4GeRMwOn7610GFgQ49Y9qd"
+ },
+ "prev-unsure:cover6:hank mobley|hank mobley quartet+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：1957 年錄、五首的《Hank Mobley》，不是 1955 四重奏",
+  "rules": "main-1228",
+  "id": "4JZVqlZ5f7pUVU6ZBZOCe1"
+ },
+ "prev-unsure:cover6:ladysmith black mambazo|shaka zulu": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2017 重錄版",
+  "rules": "main-1228",
+  "id": "5GoqzAwIz3px7nSHXDOb3X"
+ },
+ "prev-unsure:cover6:john carpenter|christine": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2017 重錄單曲",
+  "rules": "main-1228",
+  "id": "79JMUCP1TMRr5ikyBjZGVU"
+ },
+ "prev-unsure:cover6:astor piazzolla|libertango": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "1CCMJ4ivrJcybo6plGaCRA"
+ },
+ "prev-unsure:cover6:james brown|live at the apollo": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到第二集",
+  "rules": "main-1228",
+  "id": "3jbnkGDaYChChu5Cs8LEvD"
+ },
+ "prev-unsure:cover6:patsy cline|patsy cline": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：1998 選輯；1957 原專輯在 Spotify 台灣不能播",
+  "rules": "main-1228",
+  "id": "0iFYKyxMUsC6wEeCAbFT3t"
+ },
+ "prev-unsure:cover6:fathers|fathers": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到 2005 年別的樂團",
+  "rules": "main-1228",
+  "id": "0fbh7ayFDpHptMAgqrVqqC"
+ },
+ "prev-unsure:cover6:paolo fresu quintet|thinking": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：接到另一張《Think》",
+  "rules": "main-1228",
+  "id": "4tcfEDTsZ1UB3jjgwqJEDj"
+ },
+ "prev-unsure:retro:cover6:菅野よう子|∀gundam original sound tracks++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影原聲帶",
+  "rules": "main-1228",
+  "id": "7wIvILO6pAlr0jl46GLXLf"
+ },
+ "prev-unsure:retro:cover6:istván kertész|dvořák: symphony no. 9 from the new world": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2015 出版的 SWR 現場，卡片是倫敦交響 Decca",
+  "rules": "main-1228",
+  "id": "4ofJzO503UjmRdtnDdYEuf"
+ },
+ "prev-unsure:retro:cover6:jerry bock & sheldon harnick|fiddler on the roof": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2016 重演卡司，卡片是 1964 原卡司",
+  "rules": "main-1228",
+  "id": "1xH2kGdJTTXIX3xZ0xqsrg"
+ },
+ "prev-unsure:cover6:james brown|live at the apollo+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Live At The Garden (Expanded Edition) (1967, ALBUM, 34 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "0m93b6OGhfQ8Y6ZwmVuzFQ"
+ },
+ "prev-unsure:retro:cover6:jerry bock & sheldon harnick|fiddler on the roof+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Fiddler on the Roof (New Broadway Cast Recording) (2004, COMPILATION, 21 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "5Pn1u1H6LpkD2WsInXwfpX"
+ },
+ "prev-unsure:retro:cover6:jerry bock & sheldon harnick|fiddler on the roof++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（Fiddler on the Roof (The Original London Cast Recording) (1991, ALBUM, 18 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "7ChSgaTdshhsppmWfjNVRR"
+ },
+ "prev-unsure:retro:cover6:jerry bock & sheldon harnick|fiddler on the roof+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（The Apple Tree (Original Broadway Cast Recording) (1966, ALBUM, 24 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "5fwRODVE6pr8TqUzvKI7yo"
  }
 }

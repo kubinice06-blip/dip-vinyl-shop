@@ -21,10 +21,11 @@ for (const [k, o] of Object.entries(off)) { const c = inv.get(k); if (!c || c.sp
   cards.push([k, c, o, s]); for (const id of s) if (!have.has(id)) need.set(id, (need.get(id) || 0) + 1); }
 console.log('cards', cards.length, 'no artist id', noId, 'artist pages to fetch', need.size);
 let n = 0; for (const [id] of [...need].sort((a, b) => b[1] - a[1])) { if (n >= MAX) break; const A = await spArtist(id).catch(() => null); n++; for (const x of A?.items || []) addA(id, x); }
+const VA = '0LyfQWJT6nXafLPZqxe9Of'; // 群星（Various Artists）頁：盤名差一點就是別張合輯，不做 near 比對
 const rows = []; for (const [k, c, o, s] of cards) { const hits = new Map();
   for (const id of s) for (const x of pool.get(id)?.values() || []) { const m = o.names.map(t => titleMatch(t, x.name)).find(Boolean); if (m && !hits.has(x.id)) hits.set(x.id, { m, id: x.id, name: x.name, year: x.year, type: x.type || '', artistId: id, by: nameOf.get(id) || '' }); }
   // 盤名差一點點（副標、標點、拼法）：字元 bigram Dice ≥0.6、卷號相同，標 near，一律送審
-  if (!hits.size) for (const id of s) for (const x of pool.get(id)?.values() || []) { const d = Math.max(...[...o.names, c.album].map(t => sim(t, x.name))); if (d >= 0.6 && x.type !== 'SINGLE' && !hits.has(x.id)) hits.set(x.id, { m: 'near', sim: +d.toFixed(2), id: x.id, name: x.name, year: x.year, type: x.type || '', artistId: id, by: nameOf.get(id) || '' }); }
+  if (!hits.size) for (const id of s) if (id !== VA) for (const x of pool.get(id)?.values() || []) { const d = Math.max(...[...o.names, c.album].map(t => sim(t, x.name))); if (d >= 0.6 && x.type !== 'SINGLE' && !hits.has(x.id)) hits.set(x.id, { m: 'near', sim: +d.toFixed(2), id: x.id, name: x.name, year: x.year, type: x.type || '', artistId: id, by: nameOf.get(id) || '' }); }
   // 同名盤可能有好幾個版本（舊編號、台灣不能播），前五個都交給 sp-apply 挑
   for (const h of [...hits.values()].sort((a, b) => (a.type === 'SINGLE') - (b.type === 'SINGLE') || (b.m === 'exact') - (a.m === 'exact') || (b.sim || 0) - (a.sim || 0) || Math.abs((a.year || 0) - (c.year || 0)) - Math.abs((b.year || 0) - (c.year || 0))).slice(0, 5)) rows.push({ kvKey: k, ...h }); }
 fs.writeFileSync(D + 'sp-official-artists.jsonl', rows.map(r => JSON.stringify(r)).join('\n') + '\n');
