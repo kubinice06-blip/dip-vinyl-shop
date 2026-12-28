@@ -67,3 +67,60 @@
 - 補查名單再加 #4400 Pepe Romero、#4369 Patrick Cowley《Menergy》
 - p086 待核：#4251 O.V. Wright 1971／1972 兩說、#4256 Oddział Zamknięty 卡 1984 黑膠（1983 卡帶）、#4294 Ordo Rosarius 2000／2001 兩說
 - 補查名單再加 #4259 OGRE YOU ASSHOLE、#4281 One Arc Degree、#4298 Orhan Gencebay
+- p087 待核：#4318 Klemperer Brahms 1 卡 1958（1956–57 錄音，發行年查不到）、#4345 Panocha 卡 1985（發行年查不到）、#4339 Pageant 第二／第三張說法不一
+- 補查名單再加 #4350 Parameter
+- p091 待核：#4515 Pure Saturday（1994／1995／1996 三說）、#4523 Pērkons 精選卡 1981 是錄音年（1994 發行）、#4529 Quartetto Italiano Schubert 卡 1977 是錄音年（1978 發行）、#4505 Pru 照泰國樂團寫（美國另有同名歌手 2000 年專輯）
+- 補查名單再加 #4523 Pērkons、#4525 Quadra、#4544 Quilapayún《Basta》
+- p089 待核：#4429 Vasks《Distant Light / Voices》卡 1997（約 1999 發行）；標籤：#4446 Phyllis Hyman《Living All Alone》卡有 hiphop（R&B／靈魂）
+- 補查名單再加 #4416 Peter Broggs、#4441 Phil Pratt
+- p090 待核：#4453 Pierre Henry《Le Voyage》卡 1967 沒驗到、#4457 Schaeffer《Musique concrète》BAM 兩張相近合輯沒定案、#4493《Viet Cong》發行時團名是 Viet Cong、#4500 Prism 照日本樂團寫；標籤：#4478 Pointer Sisters 有 hiphop、#4486 Port Blue 有 classical、#4495 Prince Alla 標 world（雷鬼）
+- 主線改：#4456、#4479、#4480 刪單一來源的感受句
+- 補查名單再加 #4486 Port Blue、#4491 Potato、#4495 Prince Alla
+- p092 待核：#4561 Radu Lupu 卡 2005 是集結版、#4565 Kubelík《Meistersinger》卡 1967 是錄音年（約 1994 發行）、#4586 Ranking Ann 1983／1984 兩說、#4591 Rasmee 2017／2018；標籤：#4583 Randy Travis 卡標 folk（鄉村）
+- 補查名單再加 #4573 Ralph Peterson《V》、#4561 Radu Lupu
+- p093 待核：#4639 Chailly《Gurre-Lieder》卡 1985 錄音（1990 出版？）；主線改：#4620 末句改成講他一貫的即興
+- 補查名單再加 #4620 Rein Rannap、#4635 RHYMESTER、#4616 Regina Belle、#4642 Bonynge、#4645 Beirach／Liebman
+- p094 待核：#4669 Nighthawk 卡 1979（1980）、#4678 Rod Modell 2007／2008 兩說、#4690 Ron Carter《Third Plane》發行年三說、#4692 Ron Trent《Altered States》是十二吋單曲、#4700 Ponselle 卡 1939（1928–29 錄音）；標籤：#4682《The King and I》卡標 classical（百老匯）
+- 補查名單再加 #4664 Casadesus 23 & 24、#4700 Ponselle
+- p097 待核：#4816 Koussevitzky《Pictures》卡 1944（1943 廣播／1930 錄音室版）、#4819 Celibidache 柴五卡 1997（1991 錄音）、#4824 Shahram Nazeri 卡 1991（約 1988）、#4840 Sheer Terror 1989／1990／1994 三說；標籤：#4829 Shalamar 卡標 hiphop（R&B／放克）
+- 補查名單再加 #4820 Seringai、#4825 Shai Maestro、#4827／#4828 SHAKKAZOMBIE
+- p096 待核：#4770 Sandra Wright 卡 1989 是首發年（1974 錄音）、#4781 Sathima Bea Benjamin 卡 1997（1996）、#4795 Scolohofo 卡 2002（2003 年 1 月）、#4798 Scratch Acid 卡 1985（1984）
+- 補查名單再加 #4773 Sandy Harless、#4758 Accardo《Paganini》
+- p095 待核：#4717 Roy Orbison《Mystery Girl》卡 1988（1989）、#4725 Kempe《Ein Heldenleben》卡 1973（1972 錄音）、#4730 Ruhi Su 1972／1973 兩說、#4740《悲情城市》卡 1989（1990 年 4 月？）；標籤：#4705 Rose Royce、#4747 Sabrina Carpenter 有 hiphop，#4708 Rowland S. Howard 有 world，#4718 Royce da 5'9" 有 electronic，#4743／#4744 S.L.A.C.K. 有 jazz
+- 主線改：#4745 第一句改白
+- 補查名單再加 #4743 S.L.A.C.K.《MY SPACE》、#4719 大公三重奏、#4701 Tureck、#4723 Barshai
+- p101 待核：#5040 Sun Ra《Heliocentric Worlds 1》卡 1992（1965）；標籤：#5010《Hotter than July》卡有 jazz
+- 補查名單再加 #5003 Steve Poindexter、#5014 sToa、#5015 Stompin' Ground
+- p098 待核：#4868 Siekiera 卡 1984 是錄音年（2008 發行）、#4888 Sippie Wallace 卡 1966（1967）、#4869 Silas Hogan 1971／1972 兩說、#4893 Skepticism 1997／1998 兩說、#4858 Cherkassky 生年和 80 歲對不上；主線改：#4860 第一句註明是團員多年後的說法
+- 補查名單再加 #4886 Sinke Dûs、#4860 SIANspheric、#4875 Silly Fools《Mint》、#4871 Silent Scream、#4872 Silicon Scally
+- p102 待核：#5054 Susan Cadogan 卡 1975（1976？）、#5066 Richter／Borodin Franck 錄音年 1981／1986 兩說、#5081 Syl Johnson 1968／1969 兩說、#5076 Sweet Charity《Pelarian》查不到曲目表
+- 補查名單再加 #5085 Synopsis、#5083 Syleena Johnson
+- p104 待核：#5157 Tetrack 卡 1978（1980）
+- 補查名單再加 #5190 Benny Green、#5156 Tete Montoliu《Tete!》
+- p103 待核：#5125《Tappa Zukie in Dub》卡 1976（1977）；標籤：#5136 Teddy Pendergrass 有 world、#5139《TP》有 jazz（都是費城靈魂樂）
+- 補查名單再加 #5108 宮坂高史、#5123 Tanzmuzik、#5125 Tappa Zukie in Dub、#5129 Tashi、#5130 Tatevik Oganesyan
+- p099 標籤：#4918 Smokey Robinson《Make It Happen》卡有 hiphop（Motown 靈魂樂）
+- 補查名單再加 #4949 Sounds From the Ground、#4926 Sofa Surfers、#4935 Sonia Rosa／大野雄二
+- p105 待核：#5202 The Blue Nile 卡 1983（1984）、#5242 The Consolers 這張 LP 多來源叫《Give Me My Flowers》；標籤：#5216 The Caravans 卡標 rock（福音）
+- 補查名單再加 #5227 The Chesterfields、#5211 The Bush Chemists
+- p106 待核：#5271 Descendants of Mike and Phoebe 1973／1974 兩說、#5279 The Dramatics 1971／1972 兩說、#5283 East St. Louis Gospelettes 1970／1971 兩說、#5284 Edwin Hawkins 1969 是重新發行、#5300 The Flatmates 1989／1990 兩說；標籤：#5283、#5284、#5292 卡標 soul（福音）
+- 補查名單再加 #5262 The Dawn、#5267 Deep Freeze Mice、#5269 The Deli、#5275 Pullen-Adams、#5283 Gospelettes、#5292 Famous Ward Singers
+- p107 待核：#5302 Four Tops《Reach Out》卡 1971（1967）、#5312 Great Jazz Trio 卡 1978（1977）、#5332《3 + 3》卡 1972（1973）、#5316 The Hacker 1999／2000 兩說、#5321 Gesualdo 1991／1992 兩說、#5322 Ockeghem 卡 1984 是錄音年（1989 首發）；主線改：#5342 註明樂評說
+- 補查名單再加 #5301 Force of Music、#5342 The Itals、#5316 The Hacker
+- p109 待核：#5430 Overnight Players 1980／1981 兩說、#5435 The Persuaders 卡 1971 是單曲年（專輯 1972）、#5406《Chant》錄音地點說法不一；標籤：#5418、#5421、#5439 卡有 hiphop（靈魂樂／doo-wop）
+- 補查名單再加 #5424 The Observatory《Catacombs》
+- p110 待核：#5461 The Running Man 廠牌與 Windo 是否參與說法不一、#5465 The Search Party 1968／1969 兩說、#5469 The Shirelles 卡 1961（1960 年 12 月）
+- 補查名單再加 #5455 Roberta Martin Singers、#5498 Swanee Quintet
+- p108 待核：#5384 The Lightmen 卡 1973（1972）、#5394 The Mercy's 卡 1973（1972 首張？）；標籤：#5400 The Miracles《City of Angels》卡有 hiphop（靈魂樂／迪斯可）
+- 補查名單再加 #5390 The Martian
+- p112 待核：#5570 Tiit Paulus 1980／1981 兩說、#5580 Tina Brooks《Back to the Tracks》卡 1960 是錄音年、#5586 Titiek Puspa 卡 1964（1966）、#5589 Tlahoun 2003／2004 兩說、#5599 Tom Nehls 錄音 1972；標籤：#5579 Tim McGraw 卡標 folk（鄉村流行）
+- 補查名單再加 #5568 龍坡邦宮廷樂、#5572 Tim Berne《Mutant Variations》、#5586 Titiek Puspa
+- p111 待核：#5512 Tower Recordings 1998／1999 兩說、#5515《Cloak & Dagger》1972／1973 兩版、#5523 The Violinaires 1971／1973 兩說、#5546 Monk《Live at the Five Spot》1993／1997 兩版；標籤：#5532、#5543 有 hiphop，#5533 有 electronic，#5536《Quadrophenia》有 classical，#5541、#5542 有 world（都對不上）
+- p114：#5677 Turk 開頭軼事只有舊稿有、研究稿沒有出處，照留；#5693 Téléphone 第幾張說法不一
+- 補查名單再加 #5675 Tullycraft、#5698 Tõnis Mägi、#5682 Twinkie Clark、#5689 Tyree、#5690 Tyrone Davis
+- p113 待核：#5620 Koopman 清唱劇全集卡 1998（1995–2005 錄成）、#5630 Tony Williams《Life Time》卡 1964 是錄音年（1965 發行）；標籤：#5622、#5623、#5643 有 hiphop（R&B）、#5648 TOWA TEI 卡標 jazz（電子流行）
+- 補查名單再加 #5618 Tommy Smith、#5640 Tosca、#5617《June Apple》
+- p115 待核：#5739 Ut《Conviction》卡 1985（1986）、#5740 Vainica Doble 1971／1972 兩說、#5711 Umm Kulthum《Amal Hayaty》1965／1966 兩說
+- 補查名單再加 #5727 Uno Naissoo、#5719 Underdog
+- p116 待核：#5777《Pomegranates》卡 2009（2010）、#5794《Éthiopiques 10》卡 2001（2002）
+- 補查名單再加 #5791 Tresor II、#5796 中国火Ⅰ
