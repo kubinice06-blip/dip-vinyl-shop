@@ -12,3 +12,16 @@
 # 主線審稿改了什麼
 只有一個來源的感受字眼改成「有樂評說」或拿掉：#198、#204、#292、#293、#399、#494、#497；#142 樂手人數、#363 前奏長度（講的是單曲版）、#445 第幾張專輯（來源不一）改成不寫死；#505、#773 同樣改成「有樂評說」。
 - 補查名單再加：#929 1000 Eyes《Duality》、#938 1976《耳機裡的新浪潮》（只有標籤或文案，沒寫聽感）
+- 補查名單再加：#1752 Case《Open Letter》、#1782 Cedar Walton《A Night at Boomers, Vol. 1》、#1785 Celeste Legaspi、#1787 Celia Cruz & Ray Barretto、#1868 郭芝苑、#1893 呂泉生
+- 補查名單再加：#1930 Co-Fusion《Co-fu》、#1823 Gerhardt／Korngold（分不清是哪一張）
+- 補查名單再加（資料太薄）：#2078 deca joins《浴室》、#2090 delayde、#2185 DJ Deeon、#2187 DJ Jubilee、#2010 Dan Curtin、#2045 David Jahson；#2047 The Loft 合輯分不出第一或第二輯
+- 補查名單再加：#2218 Don Carlos《Suffering》（資料薄）
+- 補查名單再加（資料薄）：#2259 DSPS、#2273 Duo Kribo 原聲帶、#2275 Dusko Goykovich、#2286 E.S.G.、#2292 Earl Sixteen
+- 補查名單再加（資料薄）：#2469 Fast Eddie、#2494 Fermáta、#2496 Fernanda y Bernarda de Utrera
+- 補查名單再加（資料薄）：#2307 Ebi《Tapesh》、#2310 ECD、#2314 Eddie Fowlkes、#2325 Gismonti《Água e Vinho》、#2341 Arvanitaki；版本查不到：#2347 Schumann 舒伯特、#2349 Schwarzkopf《Wolf: Lieder》；標籤：#2321 Edna Gallmon Cooke 卡標 soul，其實是福音
+- 待核：#2429 Eva Olmerová 可能就是《Jazz Feeling》；#2438 MacColl & Lloyd 這張只有 MacColl 一人唱，卡片藝人名可能要改；補查名單再加 #2416 Esplendor Geométrico
+- 待核年份：#2698 de Peyer／Amadeus《Mozart: Clarinet Quintet》卡 1968，查到是 1975 錄、1976 發行
+- 待核：#2542 Franco Vol.2 卡 1989 是 CD 再發年（原始 1976）；#2547《Guys and Dolls》卡標 jazz，其實是百老匯音樂劇；補查名單再加 #2535 傅聰《Nocturnes》、#2545 Corelli《Turandot》
+- 待核年份：#2564《Le Samouraï》卡 2018 是黑膠重發年（原作 1967）、#2589 Fennell 卡 1959（研究稿說是 1990 CD 合輯）、#2597 Kreisler 全集分不出哪一套、#2626 g.o.d 卡 1998（1999-01 發行）、#2630 Gabriela Ortiz 卡 2023（首演年，專輯可能 2024）、#2643 Gang Starr 卡 1990（1991-01 發行）、#2738／#2739 Googoosh 都是彙整盤
+- 補查名單再加（資料薄）：#2552 Frank Wakefield、#2560 Knuckles 合輯、#2576《Open Sesame》、#2599 Reiner Kijé、#2624 G-Schmitt
+- 補查名單再加（資料薄）：#2780 Guarneri 貝多芬、#2784 Manusardi、#2785 Novaes（卡 1957 查不到出處）、#2794 Csík

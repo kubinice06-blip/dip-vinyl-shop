@@ -4,6 +4,7 @@
 //   node …/w.mjs show pNNN [--all]     主線審稿：印新稿（--all 連提醒）
 //   node …/w.mjs rows <名稱> pNNN …     匯出 rows/<名稱>.json（給 desc-plain-20261224/tools/pub.mjs）
 import fs from 'node:fs';import{check}from'../../desc-plain-20261224/tools/plain.mjs';
+process.chdir(new URL('../../..',import.meta.url).pathname);
 const D='batch-progress/desc-plain2-20261228/',[cmd,...a]=process.argv.slice(2),C=new Map(JSON.parse(fs.readFileSync(D+'work/cards.json','utf8')).map(x=>[x.n,x]));
 const ids=p=>[...fs.readFileSync(`${D}in/${p}.txt`,'utf8').matchAll(/^@(\d+) ｜/gm)].map(m=>+m[1]);
 export function parse(p){const M=new Map(),err=[];let k;for(const l of fs.readFileSync(`${D}out/${p}.txt`,'utf8').split('\n')){if(!l.trim())continue;const m=l.match(/^@(\d+)\|(new|keep|need)\|?(.*)$/);if(m){k=+m[1];if(M.has(k))err.push(k+' 重複');M.set(k,{v:m[2],w:m[3].trim(),t:'',note:[]})}else if(!k)err.push('看不懂：'+l.slice(0,30));else if(l[0]==='!')M.get(k).note.push(l.slice(1).trim());else M.get(k).t+=l.trim()}return{M,err}}
