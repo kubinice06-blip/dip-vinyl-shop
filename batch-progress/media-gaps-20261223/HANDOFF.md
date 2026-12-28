@@ -5,9 +5,10 @@
 
 ## 12-28 更新（先看這段）
 
-- w80／w81 寫入 **55 張**，下一波 **w82**。卡池 22,853 張，缺口 **4,124**。
+- w80～w83 寫入 **135 張**，下一波 **w84**（`sp-plan-w84.json` 只是乾跑，可覆寫）。卡池 22,853 張，缺口 **4,049**（01:46 UTC）。
+- `sp-linked-pages.mjs` 在背景抓已接連結的專輯頁（可續跑）。抓完：① 查有沒有整張接到單曲；② 重跑 `sp-official-artists.mjs --fetch=0`，候選池會變大。
 - **還有一批值得花額度的**：`sp-official-search.mjs`，用 Apple 正式盤名加條碼搜，1,525 張可搜，其中 686 張條碼與曲數都對得上（排最前面）。
-  做法：`node sp-official-search.mjs --budget=580`（可續跑）→ `sp-apply w82 --dry` → `rv-items sp`、`sp-classical-retro` → 審 → 寫 → 隔 90 秒以上讀回。
+  做法：`node sp-official-search.mjs --budget=580`（可續跑）→ `sp-apply w84 --dry` → `rv-items sp`、`sp-classical-retro` → 審 → 寫 → 隔 90 秒以上讀回。
   卡片盤名與 Spotify 不同的一律標 `official-title` 送審。
 - API 用量：12-27 04:36～05:17 581 次、12-28 00:15～00:17 13 次。下次要晚於 12-28 05:20 UTC。
 - 容器換掉的話，先跑 `inventory.mjs`、`inventory-refresh.mjs`。
