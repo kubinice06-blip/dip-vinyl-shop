@@ -821,15 +821,18 @@
 
     // ---------------- v16 店裡的「！」（dev/v16/SPEC.md §2）：bang(src)：src()→ [{ id, at:[x,y]＝尖角指的那一格 ｜ follow: 演員 id（指他頭頂）｜ bin: 哪一箱, action, label, ic: 'phone' 響著的電話 }]｜null；
     //   每格讀一次填 shop.state.bang＝{ rm, list }；畫在 shop-props.js 道具 bang（打光之後、蓋在最上面；泡泡自己是熱點，永遠比後面的東西先點到）
-    var BNG = { src: null };
+    //   v164：矮手機的來客鏡頭裁掉店的最上面（375×548 裁 76 格）→ 掛在上面那排的泡泡（牆、門口、窗邊）往下貼著畫面上緣，看得到也點得到。BNG.top＝來客鏡頭停好時的上緣（對焦、換鏡頭的途中不跟著跑）
+    var BNG = { src: null, top: 0 };
     function bangTick() {
       if (!shop) return;
       var a = null;
       if (BNG && BNG.src) { try { a = BNG.src(); } catch (e) { console.error(e); } }
       if (!a || !a.length) { shop.state.bang = null; return; }
+      if (camName === 'night' && !tweening && !lastCam.focus) BNG.top = Math.ceil(shop.view().y);
       var L1 = a.map(function (b) {
         var at = b.at; if (b.follow) { var p = shop.pos(b.follow); if (!p || p.hidden) return null; at = [Math.round(p.x) + (b.dx | 0), Math.round(p.y) - 46]; }
         if (b.bin) { var q = shapeOf('bin:' + b.bin); if (!q) return null; at = [Math.round(q[0] + (q[2] > 40 ? 35 : q[2] / 2)), q[1] + 17]; }   // 那一箱：名牌右邊，不蓋住箱子的名字
+        if (at && !b.follow && at[1] < BNG.top + 30) at = [at[0], BNG.top + 30];
         return at ? { id: b.id, x: at[0], y: at[1], action: b.action, label: b.label || '', ic: b.ic || null, pic: b.pic || null, off: !!b.off, man: !!b.follow && b.follow !== 'o' } : null;   // 老闆：只有泡泡是這一件，身體照舊（點他＝聊聊、賣唱片）
       }).filter(Boolean);
       shop.state.bang = L1.length ? { rm: reduced(), list: L1 } : null;
