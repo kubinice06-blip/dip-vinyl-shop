@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-28｜dip-vinyl-shop｜遊戲 v171：輸了只留「先回店裡準備」，一趟限一次
+
+- 店主：「前兩個選項沒什麼差別 留第二個也是一趟限一次」。
+- 輸了的選單拿掉「再一場」，剩「先回店裡準備（一趟限一次）」「到這裡就好」。說情從每輪補一次改成整趟一次（`content.js` `trial.retryRun`，`engine.js` 換輪不補）。樂歷的備用說情也改成先回店裡。相關說明文字「一輪」改「一趟」。裁定 RULINGS 552–554。
+- 補 v168 漏掉的：`tools/check-content.mjs` 還在要求已經拿掉的「拿到／代價」那幾格字，同步拿掉。
+- 測試：舊規則的段落用關掉新規則的內容比對（`RTOFF`），黃金值一條都沒改；`e2e-lib` 新增 `retryDuel`（回到店裡再走過去開打）。
+- 主要檔案：`game-lab/content.js`、`engine.js`、`ui.js`、`tools/check-content.mjs`、`test/engine.test.mjs`、`tests/e2e-lib.mjs` 與用到輸了選單的九支測試。
+- 驗證：check-content、lint-copy 過；引擎 #77 #78 #80 單獨過、其餘重跑中；選單 393×671、375×548 截圖看過；瀏覽器 18 件與難度試算跑完補在這裡。
+
 ## 2026-12-28｜dip-vinyl-shop｜遊戲 v170：留下來的客人閒晃時不再擋住扭蛋機
 
 - 測試抓到：留下來的人有一格剛好站在扭蛋機正前方，整台點不到；另外兩格會擋住盆栽跟牆上兩張唱片。三格往旁邊移（`shops/dip.json` `rmCaps`、`rmSpk`、新的 `rmRad`）。裁定 RULINGS 551。

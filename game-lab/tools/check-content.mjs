@@ -2609,15 +2609,15 @@ export function v16Problems(C, E) {
   return bad;
 }
 // v17（dev/v17/SPEC.md）：六個互動＋十二種補給。每一條字：鍵:{x} 名單:最多幾個全形字（五種手機量過塞得下的寬度；新加的字要寫進這裡）。清單＝幾句、最長幾個字、要有哪個 {x}
-const V17_KEYS = 'get::2 pay::2 no::3 back::3 poor::3 pick::4 pickOne::4 bag::5 st:a,n:5 hp:n:4 cash:n:4 sup.tea.t::5 sup.tea.say::16 sup.tea.get:hp:4 sup.tea.pay:up:7 sup.tea.go::2 sup.tea.got::8 sup.tea.gotSub:up:13 sup.pocket.t::4 ' +
-  'sup.pocket.say::20 sup.pocket.pay:n:3 sup.pocket.go:n:5 sup.pocket.got:x:10 sup.pocket.gotSub:fx:10 sup.sleeve.t::4 sup.sleeve.say::17 sup.sleeve.pick::8 sup.sleeve.get:n:7 sup.sleeve.pay::8 sup.sleeve.go::2 sup.sleeve.got::3 ' +
-  'sup.sleeve.gotSub:album,n:30 sup.copy.t::7 sup.copy.say::19 sup.copy.pick::8 sup.copy.get::7 sup.copy.pay0::3 sup.copy.pay:n:3 sup.copy.go:n:5 sup.copy.got::6 sup.copy.gotSub::8 sup.review.t::5 sup.review.say::25 ' +
+const V17_KEYS = 'no::3 back::3 poor::3 pick::4 pickOne::4 bag::5 st:a,n:5 hp:n:4 cash:n:4 sup.tea.t::5 sup.tea.say::16 sup.tea.get:hp:4 sup.tea.pay:up:7 sup.tea.go::2 sup.tea.got::8 sup.tea.gotSub:up:13 sup.pocket.t::4 ' +
+  'sup.pocket.say::20 sup.pocket.go:n:5 sup.pocket.got:x:10 sup.pocket.gotSub:fx:10 sup.sleeve.t::4 sup.sleeve.say::17 sup.sleeve.pick::8 sup.sleeve.get:n:7 sup.sleeve.pay::10 sup.sleeve.go::2 sup.sleeve.got::3 ' +
+  'sup.sleeve.gotSub:album,n:30 sup.copy.t::7 sup.copy.say::19 sup.copy.pick::8 sup.copy.go:n:5 sup.copy.got::6 sup.copy.gotSub::8 sup.review.t::5 sup.review.say::25 ' +
   'sup.review.pick::6 sup.review.get0:n:10 sup.review.get:a,m,n:8 sup.review.pay::6 sup.review.go::3 sup.review.got::4 sup.review.gotSub:a,album,m:33 sup.reissue.t::4 sup.reissue.say::29 sup.reissue.pick::8 sup.reissue.get0:n:9 ' +
-  'sup.reissue.get:m,n:9 sup.reissue.pay:hp:4 sup.reissue.go::4 sup.reissue.got::5 sup.reissue.gotSub:hp:14 sup.give.t::4 sup.give.say::17 sup.give.pick::6 sup.give.get:hp,max:10 sup.give.pay::5 sup.give.go::3 sup.give.got::4 ' +
-  'sup.give.gotSub:album:29 sup.polish.t::4 sup.polish.say::24 sup.polish.pick::7 sup.polish.get:n:3 sup.polish.pay::3 sup.polish.go::3 sup.polish.more::4 sup.polish.stop::4 sup.polish.now:n:5 sup.polish.got:n:6 ' +
-  'sup.polish.gotSub:a,album,m:26 sup.polish.bust::4 sup.polish.bustSub:g:13 sup.polish.bustSub0:g:11 sup.rescue.t::4 sup.rescue.say::20 sup.rescue.pick::5 sup.rescue.get::4 sup.rescue.pay::5 sup.rescue.go::3 sup.rescue.got::3 ' +
+  'sup.reissue.get:m,n:9 sup.reissue.pay:hp:4 sup.reissue.go::4 sup.reissue.got::5 sup.reissue.gotSub:hp:14 sup.give.t::4 sup.give.say::17 sup.give.pick::6 sup.give.get:hp,max:10 sup.give.go::3 sup.give.got::4 ' +
+  'sup.give.gotSub:album:29 sup.polish.t::4 sup.polish.say::24 sup.polish.pick::7 sup.polish.go::3 sup.polish.more::4 sup.polish.stop::4 sup.polish.now:n:5 sup.polish.got:n:6 ' +
+  'sup.polish.gotSub:a,album,m:26 sup.polish.bust::4 sup.polish.bustSub:g:13 sup.polish.bustSub0:g:11 sup.rescue.t::4 sup.rescue.say::20 sup.rescue.pick::5 sup.rescue.go::3 sup.rescue.got::3 ' +
   'sup.rescue.gotSub:album:23 sup.poster.t::5 sup.poster.say::26 sup.poster.have:n:5 sup.poster.get0:n:10 sup.poster.get:a,n:9 sup.poster.pay::8 sup.poster.go::3 sup.poster.got::3 sup.poster.gotSub:a,n:15 sup.borrow.t::6 ' +
-  'sup.borrow.say::19 sup.borrow.get::9 sup.borrow.pay::8 sup.borrow.go::3 sup.borrow.got::3 sup.borrow.gotSub::14 sup.decor.t::6 sup.decor.say::30 sup.decor.get0::5 sup.decor.pay:n:7 sup.decor.go::3 sup.decor.got:x:8 ' +
+  'sup.borrow.say::19 sup.borrow.pay::8 sup.borrow.go::3 sup.borrow.got::3 sup.borrow.gotSub::14 sup.decor.t::6 sup.decor.say::30 sup.decor.pay:n:7 sup.decor.go::3 sup.decor.got:x:8 ' +
   'sup.decor.gotSub:fx:10 stay.cashSay::20 stay.sell.go:n:5 stay.sell.own::7 stay.sell.got::3 stay.tip.go::3 stay.tip.got::8 stay.tip.later::18 stay.wash.go::3 stay.wash.cash::2 stay.wash.got::5 stay.wash.gotSub::8 ' +
   'stay.wash.gotCash::3 stay.dare.hint:a:8 stay.dare.lose:n:7 stay.dare.win:a:10 stay.dare.winSub:album:21 stay.dare.tie:a:8 stay.dare.tieSub::7 stay.dare.bad:a:9 stay.dare.badSub:n:6 stay.dare.own::17 stay.dare.poor:n:12 ' +
   'stay.buy.pick::6 stay.buy.go:n:5 stay.buy.got::3 stay.buy.none::10 stay.buy.mine::13 stay.sign.pick::7 stay.sign.go::3 stay.sign.got::3 stay.sign.gotSub:album:23 stay.sign.none::7 tri.t::5 tri.say::31 tri.left:n,s:9 tri.look:a,n:8 ' +
@@ -2627,7 +2627,7 @@ const V17_KEYS = 'get::2 pay::2 no::3 back::3 poor::3 pick::4 pickOne::4 bag::5 
   'duel.slv::9 settle.neon:n:6 settle.off:n:8 settle.sofa:n:7 settle.back:album:20 try.sec::9 try.sup::2 try.supSub::7 try.stay::4 try.staySub::5 try.lock::2 try.lockSub::5 try.tri::5 try.triSub::5 try.cat::2 try.catSub::4 ' +
   'try.spin::3 try.spinSub::6 try.dj::3 try.djSub::7';
 const V17_LISTS = {"sup.polish.risk": [3, 5, ""], "pk.brush": [2, 7, "n"], "pk.adapter": [2, 9, ""], "pk.rewind": [2, 9, ""], "decor.sofa": [2, 10, "n"], "decor.lamp": [2, 9, "n"], "decor.neon": [2, 10, "n"], "stay.say.copycat": [2, 20, ""], "stay.say.label": [2, 18, ""], "stay.say.already": [2, 24, ""], "stay.say.critic": [2, 23, ""], "stay.say.needle": [2, 25, ""], "stay.say.skip": [2, 19, ""], "stay.say.buyer": [2, 22, ""], "stay.say.broke": [2, 26, ""], "stay.idle": [3, 14, ""], "cat.lv": [4, 4, ""], "dj.got": [5, 8, ""]};
-const V17_LONG = {"album": "Selected Ambient Works Vol. II", "a": "經典", "x": "45 轉接頭", "n": "48", "m": "7", "s": "4", "hp": "4", "up": "3", "max": "1", "fx": "剛打完的那一手重來", "g": "VG+", "i": "3", "d": "8", "bin": "嘻哈 R&B", "sup.pocket.pay.n": "1,000", "sup.pocket.go.n": "1,000", "sup.copy.pay.n": "4,000", "sup.copy.go.n": "4,000", "cash.n": "4,000", "stay.sell.go.n": "2,000", "stay.buy.go.n": "4,000", "cat.can.n": "100", "settle.neon.n": "300", "settle.off.n": "2,025", "decor.neon.n": "300"};
+const V17_LONG = {"album": "Selected Ambient Works Vol. II", "a": "經典", "x": "45 轉接頭", "n": "48", "m": "7", "s": "4", "hp": "4", "up": "3", "max": "1", "fx": "剛打完的那一手重來", "g": "VG+", "i": "3", "d": "8", "bin": "嘻哈 R&B", "sup.pocket.go.n": "1,000", "sup.copy.go.n": "4,000", "cash.n": "4,000", "stay.sell.go.n": "2,000", "stay.buy.go.n": "4,000", "cat.can.n": "100", "settle.neon.n": "300", "settle.off.n": "2,025", "decor.neon.n": "300"};
 // v18（dev/v18/SPEC.md；匯出 v18Problems(C, E)）：C.v18 的形狀（engine v18Cfg 收得下）、十一種標籤的名字與說明（{x} 對得上數字）、三標籤配法、配件清單對得上 C.relics 與說明、真的開一趟看牆面與配件池
 export function v18Problems(C, E) {
   const bad = [], ok = (c, m) => { if (!c) bad.push('v18' + m); return !!c; }, X = C.v18, U = ((C.v8 || {}).ui) || {}, len = s => [...String(s)].length;
@@ -2705,7 +2705,7 @@ export function v17Problems(C, E) {
   for (const k of SK) ok(obj((X.ui.sup || {})[k]), '.ui.sup 少了「' + k + '」'); for (const k of (E && E.PK_K) || []) ok(k in (X.ui.pk || {}), '.ui.pk 少了 ' + k); for (const k of (E && E.DECOR_K) || []) ok(k in (X.ui.decor || {}), '.ui.decor 少了 ' + k);
   // 寫死的字要跟數字一樣
   const has = (k, s, on) => ok(String(T[k] || '').includes(s) === !!on, '.ui.' + k + ' 寫的「' + s + '」要跟數字一樣：' + T[k]);
-  has('sup.poster.pay', '剩一半', N.poster.pay === 0.5); has('pre.pay', '剩一半', N.poster.pay === 0.5); has('sup.polish.say', '+1 星', N.polish.star === 1); has('sup.sleeve.pay', '一級', true); has('sup.borrow.get', '7 星', true);
+  has('sup.poster.pay', '剩一半', N.poster.pay === 0.5); has('pre.pay', '剩一半', N.poster.pay === 0.5); has('sup.polish.say', '+1 星', N.polish.star === 1); has('sup.sleeve.pay', '一級', true);
   for (const id of who.filter(x => (E && E.STAY_K ? E.STAY_K[x] : '') === 'sell')) ok((SAY[id] || []).every(t => t.includes('半價')) === (X.stay.half === 0.5), '.ui.stay.say.' + id + ' 寫的「半價」要跟 .stay.half 一樣'); for (const id of who.filter(x => (E && E.STAY_K ? E.STAY_K[x] : '') === 'buy')) ok((SAY[id] || []).every(t => t.includes('兩倍')) === (X.stay.buy === 2), '.ui.stay.say.' + id + ' 寫的「兩倍」要跟 .stay.buy 一樣');
   has('tri.say', '多 1 星', true); has('lock.say', '三個數字', true); ok((T['dj.got'] || []).length === X.dj.pay.length, '.ui.dj.got 要跟 .dj.pay 一樣多句'); ok((T['cat.lv'] || []).length === X.cat.lv.length + 1, '.ui.cat.lv 要比 .cat.lv 多一個（還不熟）');
   return bad;
@@ -2771,7 +2771,7 @@ export function v15Problems(C, E) {
 // v12 流程的字（C.flow.ui：輸了三選一、結算、帶走一張、開張三句…）與序章面板的字（C.v9.ace.ui.p）：同一種查法——每一條都在、一條不多、{x} 一個不多一個不少。
 //   新加的字要寫進這裡（{代號} 接在冒號後面、照字母排）。畫面有沒有漏代入（真的印出 {n}）另外由 tests/e2e-v12-s.mjs 看
 const UI12_KEYS = {
-  'flow.ui': 'retry.go retry.shop retry.end retry.goSub:hp retry.shopSub retry.endSub retry.endAsk record againSay againSub againCur nextAgain:n,name retryLeft:n retrySpare:n retryPlea:n retryNone ' +
+  'flow.ui': 'retry.shop retry.shopPlea retry.end retry.shopSub:hp retry.endSub retry.endAsk record againSay againSub againCur nextAgain:n,name retryLeft:n retrySpare:n retryPlea:n retryNone ' +
     'end.lose:a,n,s end.loseAce:a,n,s end.same:a,n,p,s end.gap:a,n,p,s end.other:n end.left:hp end.betterIt:a,album end.better:a,album end.starIt:a,album end.star:a,album end.tieIt:a,album end.tie:a,album ' +
     'end.by:name end.byHp:n,name end.flip:k end.reached end.streak end.taken end.tonight end.most end.mostN:n end.mostW:n end.best end.bestT:e,p end.bestN:n end.bestRead:n end.bestUp:e,n,p end.last end.wornOne:album end.wornN:k end.wearFirst ' +
     'keepSub keepWarn keepStar keepBuy keepDone keepOk nextBring seven:n eliteRelic flat cpShort:n cpInfo retryInfo retryUsed cpToast:n bossSay:n ace2Say:album ace2Sub tierSay:name swapSay sellSay profSay:name ' +

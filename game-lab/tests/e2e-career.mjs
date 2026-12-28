@@ -21,8 +21,8 @@
 //      ＋酬勞、－開局錢、全部重配（吐司）→ 點數照算、存進存檔；Lv9：品味能點（6 點）、底氣點數不夠＋灰
 //   4  C4 下一趟開局照天賦（Lv29：品味 1、聲望 1、備用說情、開局錢 1）：標題「推門」→ 挑種子 4 格（「最多帶 4 張」、點 5 張只收 4）→ 來客：
 //      run.talent、品味 +1、聲望上限 +2、底氣不變、錢 +$500、run.plea 1、relicPick 3、goldAdd 0.01、種子 4 張＝送的全換掉（包包前 4 張＝種子）；來客條「輸了還能再打 1 次・備用 1 次」（v143 S-07）
-//   9  C9 備用說情（接 4 那一趟，第 1 位）：輸 → 新手保底（free、safety，不吃說情；C 波那顆「再來一次」）→ 輸 → 這一輪的說情（選單「再一場（這一輪只有一次）」）→ 輸 →
-//      備用說情（pending.plea、老闆「這是你存的那次說情，用完就沒了。」、選單第一顆「再一場（用掉備用說情）」）→ run.plea 0 → 輸 → 結算；
+//   9  C9 備用說情（接 4 那一趟，第 1 位）：輸 → 新手保底（free、safety，不吃說情；C 波那顆「再來一次」）→ 輸 → 這一趟的說情（選單「先回店裡準備（一趟限一次）」）→ 輸 →
+//      備用說情（pending.plea、老闆「這是你存的那次說情，用完就沒了。」、選單第一顆「先回店裡準備（用掉備用說情）」）→ run.plea 0 → 輸 → 結算；
 //      另一份存檔（retryLeft 0、plea 1）來客條「輸了還能用備用說情 1 次」
 //   5  C5 關掉樂歷（Lv12）：樂歷頁開關（Lv10 起才有）→ 存檔 off、標題第一行「樂歷關」→ 推門：種子回 3 格（「最多帶 3 張」）、沒有 talent／relicPick／goldAdd、
 //      品味＝新帳號 → 打完 runs[k].off＝1、樂歷照拿、明細「這一趟關樂歷（樂歷照拿）」→ 重新整理：最遠旁「關樂歷」
@@ -66,7 +66,7 @@
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { createRequire } from 'module';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, URL0, SEED, jsClick, tapAt, waitScreen, noScroll, scrollOk, openTitle, seedRun,
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, URL0, SEED, jsClick, tapAt, retryDuel, waitScreen, noScroll, scrollOk, openTitle, seedRun,
   answerBargain, watchSay, tapReady, duelReady, passLoot, clearStall, prologueToDuel, luSkip, marketOpen, pickRelic } from './e2e-lib.mjs';
 // 樂歷頁階梯做好的格數：8 格＋上場制開著時 Lv3 那一格（舊規則「上場多帶一張替補」，content needs:'lineup'；v9 整包輪流「開打換一張台上的唱片」，needs:'deck'，店主 12-23；兩格只會列一格）
 //   ＋市集模式時 Lv4「市集多一攤」、Lv6「算命攤第 2 張免費」、Lv7「挖寶攤多一張蓋牌」三格（第 I 波 I-3a；content needs:'market'；11-23 出貨開，照 I-2 加 bench 那一格的做法）
@@ -509,15 +509,15 @@ async function runSize(browser, w, h) {
           const l = await loseNow(page);
           const a = await advance(page);
           const step = { p: l.p && { free: !!l.p.free, safety: !!l.p.safety, plea: !!l.p.plea }, over: l.over, at: a.at, menu: a.menu || null, said: a.said.filter(t => /老闆|「/.test(t)).slice(-3) };
-          if (a.at === 'menu') { await jsClick(page, '.lb-dq .lb-dqopt[data-i="0"]'); await sleep(300); step.after = await C(page, () => ({ retryLeft: window.__lab.run.retryLeft, plea: window.__lab.run.plea })); await waitDuel(page); }
+          if (a.at === 'menu') { await jsClick(page, '.lb-dq .lb-dqopt[data-i="0"]'); await sleep(300); step.after = await C(page, () => ({ retryLeft: window.__lab.run.retryLeft, plea: window.__lab.run.plea })); await retryDuel(page); }
           else if (a.at === 'duel') step.after = await C(page, () => ({ retryLeft: window.__lab.run.retryLeft, plea: window.__lab.run.plea }));
           step.plSaid = a.said.some(t => t.includes(x.retryPlea));
           seq.push(step);
           if (a.at === 'end' || a.at === 'timeout') break;
         }
-        // v143 S-04（新牌桌）：這一輪的那一次＝三顆（再一場、先回店裡準備、到這裡就好），每顆底下一行小字；備用說情那次沒有「先回店裡」
-        const RT = x.flow.retry, noT = t => t.replace(/^▶\s*/, ''), goSub = fill(RT.goSub, { hp: r.hp });
-        const m0 = [noT(RT.go) + goSub, noT(RT.shop) + RT.shopSub, RT.end + RT.endSub], pm = noT(x.pleaMenu) + goSub;
+        // v171：這一趟的那一次＝兩顆（先回店裡準備、到這裡就好），每顆底下一行小字；備用說情那次也是，只差第一顆的字
+        const RT = x.flow.retry, noT = t => t.replace(/^▶\s*/, ''), goSub = fill(RT.shopSub, { hp: r.hp });
+        const m0 = [noT(RT.shop) + goSub, RT.end + RT.endSub], pm = noT(RT.shopPlea) + goSub;
         // v15（SPEC §6）：講好的還在＝「再一場」那一行尾巴多一句「講好的還在：…」；比對前拿掉，另外要求 v15 的一趟真的有寫（備用說情那次也要）
         const kp = await C(page, () => (window.DipLabContent.v15 || { ui: { keep: '' } }).ui.keep.split('{')[0]), had = seq.slice(1, 3).map(q => !!(kp && q && q.menu && q.menu[0].includes(kp)));
         if (kp) seq.forEach(q => { if (q.menu && q.menu[0].includes(kp)) q.menu[0] = q.menu[0].slice(0, q.menu[0].indexOf(kp)).replace(/。$/, ''); });
@@ -525,7 +525,7 @@ async function runSize(browser, w, h) {
         const [s1, s2, s3, s4] = seq;
         const flow = s1 && s1.p && s1.p.free && s1.p.safety && !s1.p.plea && (s1.at === 'duel' || (s1.at === 'menu' && s1.menu.length === 1 && !s1.menu.includes(m0[0]))) && s1.after.retryLeft === 1 && s1.after.plea === 1 && !s1.plSaid &&
           s2 && s2.p && !s2.p.free && !s2.p.plea && s2.at === 'menu' && J(s2.menu) === J(m0) && s2.after.retryLeft === 0 && s2.after.plea === 1 && !s2.plSaid &&
-          s3 && s3.p && !s3.p.free && s3.p.plea && s3.at === 'menu' && J(s3.menu) === J([pm, m0[2]]) && s3.plSaid && s3.after.retryLeft === 0 && s3.after.plea === 0 &&
+          s3 && s3.p && !s3.p.free && s3.p.plea && s3.at === 'menu' && J(s3.menu) === J([pm, m0[1]]) && s3.plSaid && s3.after.retryLeft === 0 && s3.after.plea === 0 &&
           s4 && !s4.p && s4.over && s4.at === 'end';
         // 另一份：這一輪的說情用完、還有備用＝來客條「輸了還能用備用說情 1 次」
         await seedCareer(page, { career: { xp: 23500, spent: { plea: 1 } }, run: { ace: 'hall', idx: 2, set: { plea: 1, retryLeft: 0, safety: false } }, runs: [] });

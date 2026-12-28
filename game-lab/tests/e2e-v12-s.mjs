@@ -2,7 +2,7 @@
 // 跑法：LAB_BASE=http://localhost:8804 node tests/e2e-v12-s.mjs（預設 390x664；LAB_SIZES 換尺寸）。一次一頁。
 //   一個尺寸全部跑約 3 分鐘，單支要壓在 110 秒內就分段：S_ONLY=1,2,3　S_ONLY=4,5,6　S_ONLY=7,8　S_ONLY=9,10,11
 //   一律新牌桌（v9），不看 LAB_V9；11 是 ?v9=0：這一批的字一個都不出現。
-//   1  S-04 輸了：三顆選單（小字的聲望＝這一場開始前的）→ 真手指點「先回店裡準備」→ 來客那行、大鈕、機會用掉 → 重新整理接得回來 → 再打一次＝同一位、同一副唱片；第二次輸＝沒有「回店裡」
+//   1  S-04 輸了：兩顆選單（小字的聲望＝這一場開始前的）→ 真手指點「先回店裡準備」→ 來客那行、大鈕、機會用掉 → 重新整理接得回來 → 再打一次＝同一位、同一副唱片；第二次輸＝沒有「回店裡」
 //   2  S-05 結算（真手指打到輸）：第一行＝引擎最後一手的數字；三個數字跑完＝這一趟的；不用捲、字 12px 以上；到了結算不再播輸的聲音；沒挑就按「再挑戰一趟」＝先提醒、還在這一頁
 //   3  S-06 帶走一張（接著 2）：好的排前面；三句說明、買的不在清單裡；挑了＝真的擁有、金框換字
 //   4  S-07 來客列：五位都有「i」；藏家寫的星數＝他真的帶的那張；「離下個中繼點…」點得開、點別處收；達人、兩樣都 0 的客人卡各多一行
@@ -90,9 +90,9 @@ for (const [W, H] of SIZES) {
     await toDuel(page); const e0 = await enemy(page), hp0 = await C(page, () => window.__lab.rawDuel().p.hp);
     await C(page, () => window.__lab.forceLose()); const m = await toMenu(page), o = await opts(page), hl = await holes(page);
     const dl = await C(page, () => window.DipLabEndPage.deal(window.__lab.run));   // v15：第一顆後面多一句「講好的還在：多翻一張」
-    const wantO = [F.retry.go + ' ' + fill(F.retry.goSub, { hp: hp0 }) + (dl ? '。' + dl : ''), F.retry.shop + ' ' + F.retry.shopSub, F.retry.end + ' ' + F.retry.endSub].map(t => t.replace('▶ ', ''));
+    const wantO = [F.retry.shop + ' ' + fill(F.retry.shopSub, { hp: hp0 }) + (dl ? '。' + dl : ''), F.retry.end + ' ' + F.retry.endSub].map(t => t.replace('▶ ', ''));
     rec('1a', m && /講好的還在/.test(dl) && J(o) === J(wantO) && !hl.length && o.every(t => /\d/.test(t) || !/聲望/.test(t)), { 選單: o, 沒代入的字: hl });
-    await tapSel(page, '.lb-dqopt[data-i="1"]'); await waitScreen(page, 'night'); await sleep(1500);
+    await tapSel(page, '.lb-dqopt[data-i="0"]'); await waitScreen(page, 'night'); await sleep(1500);
     const rd = () => C(page, () => { const r = window.__lab.run; return { nh: document.querySelector('.lb-night .nh').innerText.replace(/\s+/g, ' '), go: (document.querySelector('.lb-night [data-a=go] .wt-x b') || document.querySelector('.lb-night [data-a=go]')).innerText.trim(), left: r.retryLeft, again: r.again && [r.again.pos, r.again.id], pend: r.pending, over: !!r.over }; });
     const n1 = await rd(), nm = await C(page, () => { const r = window.__lab.run; return window.DipLabContent.enemies[r.again.id].name; });
     await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(900); const n2 = await rd();

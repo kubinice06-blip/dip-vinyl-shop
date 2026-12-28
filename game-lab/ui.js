@@ -217,7 +217,7 @@
     if (V) return n > 0 ? sh12('heal', { n: n }) : '';                    // 人在市集、那杯已經喝過（或時段用完）：不要再叫人去喝，只講打贏回幾（一點都不回＝照舊寫聲望上限）
     return n > 0 ? sh12('fix', { n: n, m: tea }) : sh12('fix0', { m: tea });
   }
-  function zero12(r) { var n = (r.retryLeft | 0) + (r.plea | 0); return n > 0 ? sh12('zeroN', { n: n }) : sh12('zero'); }   // 聲望小卡那行灰字：說情還有就寫還能再打幾次
+  function zero12(r) { var n = (r.retryLeft | 0) + (r.plea | 0); return n > 0 ? sh12('zeroN', { n: n }) : sh12('zero'); }   // 聲望小卡那行灰字：說情還有就寫還能再打幾次（一趟的）
   function S12U(k, o) { var u = C && C.shop12 && C.shop12.ui, x = u && u[k]; return typeof x === 'string' ? fill(x, o) : ''; }   // v12 市集、配件的字
   function sh12(k, o) { var u = C && C.v9 && C.v9.duel && C.v9.duel.ui, x = u && u.shop && u.shop[k]; return typeof x === 'string' ? fill(x, o) : x || ''; }
   // 開店第一次老闆講的（tutorial firstTime 'night'）：新牌桌的一趟＝三句，各自圈著講到的東西（這一位的頭像、錢、「下一位」），點哪裡都是下一句，最後一句才收、才算看過；舊的一趟照原來四句
@@ -5710,7 +5710,7 @@
       start(sc);
     } }, o || {}));
   }
-  // ---- 輸了：序章男子免費再一場；客人每輪一次老闆說情（同一位、同一副牌，聲望回到開打前，裁定 8）
+  // ---- 輸了：序章男子免費再一場；客人那邊一趟一次老闆說情（v171；同一位、同一副牌，聲望回到開打前，裁定 8）
   function retryFlow(out) {
     var r = save.run, eid = out.enemyId, p = r.pending, free = !!(p && p.free);
     if (p && p.safety) return safetyFlow(out);
@@ -5731,11 +5731,10 @@
         if (free) { doChoose({ type: 'retry' }); return beginFight({ quick: true }); }
         var menu = ((C.trial && C.trial.ui && C.trial.ui.retryMenu) || []).slice(0, 2);
         if (plea && CU('pleaMenu')) menu[0] = CU('pleaMenu');
-        // v143 S-04（新牌桌）：三顆，每顆底下一行小字；備用說情照舊沒有「先回店裡」（引擎也不給）
+        // v171（店主 2026-12-28「前兩個選項沒什麼差別 留第二個也是一趟限一次」）：兩顆＝先回店裡準備／到這裡就好，每顆底下一行小字；備用說情那次也一樣
         var T3 = flowT('retry'), subs = null, act = ['go', 'end'];
         if (T3) {
-          subs = [fill(T3.goSub, { hp: save.run.hp }), T3.endSub];
-          if (plea) menu[1] = T3.end; else { menu = [T3.go, T3.shop, T3.end]; subs.splice(1, 0, T3.shopSub); act.splice(1, 0, 'shop'); }
+          subs = [fill(T3.shopSub, { hp: save.run.hp }), T3.endSub]; menu = [plea ? T3.shopPlea : T3.shop, T3.end]; act = ['shop', 'end'];
           var deal = ask15 && EP() ? EP().deal(save.run) : ''; if (deal) subs[0] += '。' + deal;      // v15：上次講好的那一樣還在
         }
         return (ask15 ? dlg.ask.bind(dlg, ask15) : dlg.menu)(menu, subs ? { autoIndex: 0, subs: subs, subCls: 'f12', why: whyLost(save.run), note: wornNote(save.run) || loseFill(save.run), noteShort: wornNote(save.run, true) || loseFill(save.run, true), ask: (function () { var a = {}; if (T3.endAsk) a[act.indexOf('end')] = T3.endAsk; return a; })() } : { autoIndex: 0 }).then(function (i) {

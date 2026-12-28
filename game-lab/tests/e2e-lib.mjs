@@ -564,6 +564,19 @@ export async function tapBub(page, ms = 5000) {
   if (await page.evaluate(() => 'ontouchstart' in window)) await page.touchscreen.tap(h[0], h[1]); else await page.mouse.click(h[0], h[1]);
   return true;
 }
+// v171：輸了的選單第一顆＝先回店裡準備（沒有「直接再一場」了）。按完回到店裡就走過去跟同一位開打；舊的一趟、第 1 位保底（直接開打）＝照舊等對決。回到了沒
+export async function retryDuel(page, ms = 30000) {
+  const at = await page.waitForFunction(() => { const s = window.__lab.screen(); return (s === 'duel' && !document.querySelector('.kost.on')) || (s === 'night' && window.__lab.run && window.__lab.run.again) ? s : ''; }, null, { timeout: 15000 }).then(h => h.jsonValue(), () => '');
+  if (at === 'night') {
+    await sleep(900); await tapReady(page, '[data-a=go]', 8000);
+    for (let k = 0; k < 80; k++) {
+      const s = await page.evaluate(() => [window.__lab.screen(), !!document.querySelector('.lb-dqopt'), !!document.querySelector('.lb-dq .nx.on')]);
+      if (s[0] === 'duel') break; if (s[0] === 'pre') { await tapReady(page, '[data-a=fight]', 8000); } else if (s[1]) await tapReady(page, '.lb-dqopt', 3000); else if (s[2]) await jsClick(page, '.lb-dq'); else if (s[0] === 'night' && k % 25 === 24) await tapReady(page, '[data-a=go]', 2000);
+      await sleep(200);
+    }
+  }
+  return duelReady(page, ms);
+}
 export async function tapReady(page, sel, ms = 5000) {
   // 第 I 波 I-2（修正棒 11-22）：上場制開著（出貨）時，換輪／跳位之後來客畫面先開上場面板、蓋住「下一位」——要點「下一位」時先照預設（幫我挑）按「就這五張」
   if (/\[data-a=go\]/.test(sel)) { if (await page.$('.lb-sheet.tally:not(.gone)')) await passTally(page); if (await page.$('#panel > .lb-sheet.lineup [data-a=luGo]')) await luSkip(page, 100); }   // v15：小結算還開著＝先過

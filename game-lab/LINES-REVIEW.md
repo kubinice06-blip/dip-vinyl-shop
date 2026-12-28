@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3615（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3614（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1068,7 +1068,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・abandon | 放棄這一趟 | 本規格新寫 | `trial.ui.abandon` |
 | （畫面字）・abandonWarn | 再按一次就放棄這一趟（{where}），從頭推門。 | 本規格新寫 | `trial.ui.abandonWarn` |
 | （畫面字）・lastSummary | 看上一趟結算 | 本規格新寫 | `trial.ui.lastSummary` |
-| （畫面字）・retryMenu[0] | ▶ 再一場（這一輪只有一次） | 本規格新寫 | `trial.ui.retryMenu[0]` |
+| （畫面字）・retryMenu[0] | ▶ 再一場（一趟限一次） | 本規格新寫 | `trial.ui.retryMenu[0]` |
 | （畫面字）・retryMenu[1] | 到這裡就好 | 本規格新寫 | `trial.ui.retryMenu[1]` |
 | （畫面字）・shelfNew | 這一趟新認識 | 本規格新寫 | `trial.ui.shelfNew` |
 | （畫面字）・owner | 老闆 | 本規格新寫 | `trial.ui.owner` |
@@ -1298,7 +1298,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・fx.def | 每級開局底氣 +1 | 本規格新寫 | `career.ui.fx.def` |
 | （畫面字）・fx.hp | 每級開局聲望上限 +2，現有的也 +2 | 本規格新寫 | `career.ui.fx.hp` |
 | （畫面字）・fx.xp | 每級局內經驗 +10% | 本規格新寫 | `career.ui.fx.xp` |
-| （畫面字）・fx.plea | 每趟一次，這一輪的說情用完才用 | 本規格新寫 | `career.ui.fx.plea` |
+| （畫面字）・fx.plea | 每趟一次，原本那次說情用掉才用 | 本規格新寫 | `career.ui.fx.plea` |
 | （畫面字）・fx.money | 每級開局多 ${n} | 本規格新寫 | `career.ui.fx.money` |
 | （畫面字）・fx.pay | 每級打贏的錢 +10% | 本規格新寫 | `career.ui.fx.pay` |
 | （畫面字）・fx.rare | 每級挑唱片時金邊機率 +2% | 本規格新寫 | `career.ui.fx.rare` |
@@ -1463,11 +1463,10 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
-| （畫面字）・retry.go | ▶ 再一場（這一輪只有一次） | 本規格新寫 | `flow.ui.retry.go` |
-| （畫面字）・retry.shop | ▶ 先回店裡準備 | 本規格新寫 | `flow.ui.retry.shop` |
+| （畫面字）・retry.shop | ▶ 先回店裡準備（一趟限一次） | 本規格新寫 | `flow.ui.retry.shop` |
+| （畫面字）・retry.shopPlea | ▶ 先回店裡準備（用掉備用說情） | 本規格新寫 | `flow.ui.retry.shopPlea` |
 | （畫面字）・retry.end | 到這裡就好 | 本規格新寫 | `flow.ui.retry.end` |
-| （畫面字）・retry.goSub | 你從聲望 {hp} 開始，他補滿 | 本規格新寫 | `flow.ui.retry.goSub` |
-| （畫面字）・retry.shopSub | 同一位客人等你，花錢換唱片再打 | 本規格新寫 | `flow.ui.retry.shopSub` |
+| （畫面字）・retry.shopSub | 你從聲望 {hp} 開始，他補滿 | 本規格新寫 | `flow.ui.retry.shopSub` |
 | （畫面字）・retry.endSub | 這一趟就結束 | 本規格新寫 | `flow.ui.retry.endSub` |
 | （畫面字）・retry.endAsk | 再按一次，這一趟就結束 | 本規格新寫 | `flow.ui.retry.endAsk` |
 | 老闆・againSay | 不急，他等你。先去櫃檯、箱子看看。 | 本規格新寫 | `flow.ui.againSay` |
@@ -1522,8 +1521,8 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・flat | 品味 0、底氣 0：照星數扣。 | 本規格新寫 | `flow.ui.flat` |
 | （畫面字）・cpShort | 離中繼點 {n} 位 | 本規格新寫 | `flow.ui.cpShort` |
 | （畫面字）・cpInfo | 中繼點：走到那裡，下一趟可以從那裡開始。 | 本規格新寫 | `flow.ui.cpInfo` |
-| （畫面字）・retryInfo | 輸了，老闆會幫你說情，同一位再打一次，一輪一次。 | 本規格新寫 | `flow.ui.retryInfo` |
-| （畫面字）・retryUsed | 這一輪的用掉了。 | 本規格新寫 | `flow.ui.retryUsed` |
+| （畫面字）・retryInfo | 輸了，老闆會幫你說情，同一位再打一次，一趟一次。 | 本規格新寫 | `flow.ui.retryInfo` |
+| （畫面字）・retryUsed | 這一趟的用掉了。 | 本規格新寫 | `flow.ui.retryUsed` |
 | （畫面字）・cpToast | 中繼點：第 {n} 位。下一趟可以從這裡開始。 | 本規格新寫 | `flow.ui.cpToast` |
 | 老闆・bossSay | 他是藏家，手上有 {n} 星。贏了，木箱給你挑。 | 本規格新寫 | `flow.ui.bossSay` |
 | 老闆・ace2Say | 你老播同一張。《{album}》也拿去聽聽。 | 本規格新寫 | `flow.ui.ace2Say` |
@@ -2541,7 +2540,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・rules.tags.lose | 你被扣 | 本規格新寫 | `shop12.rules.tags.lose` |
 | （畫面字）・rules.heal | 打贏回 {n}；達人 {e}、藏家 {b}。市集的冬瓜茶也能補。 | 本規格新寫 | `shop12.rules.heal` |
 | （畫面字）・rules.heal0 | 打贏達人 {e}、藏家 {b}，別人不回。冬瓜茶也能補。 | 本規格新寫 | `shop12.rules.heal0` |
-| （畫面字）・rules.lose | 這一趟就結束；老闆說情，一輪能重打一次。 | 本規格新寫 | `shop12.rules.lose` |
+| （畫面字）・rules.lose | 這一趟就結束；老闆說情，一趟能重打一次。 | 本規格新寫 | `shop12.rules.lose` |
 | （畫面字）・rules.atk | 你剋中他就多扣；他扣到你也多扣。 | 本規格新寫 | `shop12.rules.atk` |
 | （畫面字）・rules.def | 被扣時少扣，最多擋一半。 | 本規格新寫 | `shop12.rules.def` |
 

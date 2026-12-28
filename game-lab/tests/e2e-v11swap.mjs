@@ -13,7 +13,7 @@
 //   W10 點背包那一疊：直接打開台上最弱那張、看得到那顆鈕；連點三下、隔 0.7 秒再點同一處都不會出掉；鍵盤 Enter 也行；演出中按 ⏸ 再放開照樣演完
 //   W11 規則卡：有這個獎勵才多一句；不捲   W12 試玩面板：第一段就是這個、按下去直接開打、有得換
 //   W13 第 1 位客人（台上是老闆送的五張）：換掉一張之後老闆不說「先用我送你的五張」   W14 標題那行、樂歷頁、升級過場卡：Lv 3 寫的是這個、不寫替補   W15 說情再打一次＝新的一場，又能換
-import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle as openTitle0, tapAt, tapSay, tapHot, tapReady, prologueToDuel } from './e2e-lib.mjs';
+import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, retryDuel, seedRun, openTitle as openTitle0, tapAt, tapSay, tapHot, tapReady, prologueToDuel } from './e2e-lib.mjs';
 const openTitle = (p, q) => openTitle0(p, q).catch(() => openTitle0(p, q));   // 機器很忙時標題 8 秒還沒好：再開一次
 
 const ONLY = (process.env.V11_ONLY || '').split(',').filter(Boolean), sizes = process.env.LAB_SIZES ? SIZES : [[390, 664], [375, 548], [430, 932], [360, 640], [393, 671]];
@@ -213,6 +213,7 @@ S.W15 = [['W15', async (W, H, ok) => {
   while (Date.now() - t0 < 40000) {
     const x = await page.evaluate(() => { const o = [...document.querySelectorAll('.lb-dq.hasmenu .lb-dqopt')]; return { s: window.__lab.screen(), m: o.map(e => e.textContent.trim()), arming: !!document.querySelector('.lb-dq .menu.arming'), nx: !!document.querySelector('.lb-dq .nx.on'), fresh: !!(window.DipLabDuel.api() && window.DipLabDuel.api().duel() !== window.__d0), hold: !!document.querySelector('.dl .callout.wait') }; });
     if (x.s === 'duel' && x.fresh) { at = 'duel'; break; } if (x.s === 'end') { at = 'end'; break; }
+    if (menu && x.s === 'night') { await retryDuel(page); continue; }   // v171：先回店裡、再走過去開打
     if (x.m.length && !x.arming) { menu = menu || x.m; await sleep(400); await tapAt(page, '.lb-dq .lb-dqopt[data-i="0"]').catch(() => {}); } else if (x.nx) await jsClick(page, '.lb-dq'); else if (x.hold) await page.touchscreen.tap(W / 2, H * .55); await sleep(220);
   }
   await duelReady(page, 30000); await sleep(1300); await clearSay(page); const d = await rd(page);

@@ -29,7 +29,7 @@
 //   27 結算頁：樂歷還沒輪到它跑之前不寫「+0」
 //   28 375×548 領獎頁：《Yamazaki Blues》整個片名看得到
 //   29 375×548 領獎頁放不下：有「↑」的前三次縮封面、留說明，之後收掉說明、封面放回來（別的尺寸放得下＝說明一直都在）
-//   30 輸了的選單（兩張聽膩、三行的「為什麼輸」）：三顆都在畫面裡；▼ 剛好疊在「到這裡就好」上，一秒一下照著讀也不會替自己結束；按住 Enter 也不會
+//   30 輸了的選單（兩張聽膩、三行的「為什麼輸」）：兩顆都在畫面裡；▼ 剛好疊在「到這裡就好」上，一秒一下照著讀也不會替自己結束；按住 Enter 也不會
 //   31 領獎頁（一般客人第 4 位、兩張聽膩、兩件配件）：不用捲、配件的說明看得完
 //   32 錢與唱片：交還老闆送的那張之後「賣 n 張」寫的跟真的賣的一樣；標題畫面開箱子沒有「去櫃檯賣唱片」；特價箱裡背包已經有的那張不能勾、只剩那一張時底下那顆寫「背包裡有了」（不是「還差 $Infinity」）
 //   33 王牌正在播的 1.4 秒：點台上哪一張就打開哪一張（跟上一手點掉結果同一處也一樣）；點王牌自己＝只是看完，不會又打開王牌那一頁
@@ -459,11 +459,11 @@ for (const [w, h] of SIZES) {
   if (run(30)) {
     const { ctx, page } = await open(w, h, { pos: 7, hp: 9, maxHp: 18, level: 3, relics: [], cond: false }); try {   // 兩張聽膩＝舊規則的一趟（那一行最長）
       const ok = await loseTo(page, 2); await sleep(2700); const m = await LM(page); await tap(page, '.lb-dqopt:last-child'); await sleep(300); const m2 = await LM(page);
-      record(30, sz, ok && m.n === 3 && m.b <= h && m2.ask && m2.b <= h && !m.cut, `輸了的選單：第三顆底 ${m.b}／${h}，按一次之後 ${m2.b}；上面寫「${m.note}」`);
+      record(30, sz, ok && m.n === 2 && m.b <= h && m2.ask && m2.b <= h && !m.cut, `輸了的選單：最後一顆底 ${m.b}／${h}，按一次之後 ${m2.b}；上面寫「${m.note}」`);
       // 一秒一下照著讀：從那句對白開始，都點在「到這裡就好」的位置
       await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(400); await ev(page, () => document.querySelector('[data-a=cont]').click());
       await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'), null, { timeout: 20000, polling: 100 }); const S = []; let t = 0;
-      for (; t < 4; t++) { await page.touchscreen.tap(m.x, m.y); await sleep(1000); S.push(await LM(page)); } record(30, sz, !S.some(x => x.over) && S[S.length - 1].n === 3, `一秒一下點 4 下（同一處）：還在選單（${S.map(x => x.n + (x.ask ? '問' : '')).join('→')}）`);
+      for (; t < 4; t++) { await page.touchscreen.tap(m.x, m.y); await sleep(1000); S.push(await LM(page)); } record(30, sz, !S.some(x => x.over) && S[S.length - 1].n === 2, `一秒一下點 4 下（同一處）：還在選單（${S.map(x => x.n + (x.ask ? '問' : '')).join('→')}）`);
       record(30, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(30, sz, false, '中斷：' + e.message); } await ctx.close();
     const K = await open(w, h, { pos: 7, hp: 9, maxHp: 18, level: 3, relics: [] }); try {

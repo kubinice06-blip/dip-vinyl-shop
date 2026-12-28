@@ -37,7 +37,7 @@
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import path from 'path';
 import { execFileSync } from 'child_process';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, URL0, SEED, jsClick, waitScreen, duelReady, tapReady, seedRun, openTitle, noScroll, scrollOk, lootReady, clearStall, passLoot, advanceUntil } from './e2e-lib.mjs';
+import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, URL0, SEED, jsClick, waitScreen, duelReady, tapReady, retryDuel, seedRun, openTitle, noScroll, scrollOk, lootReady, clearStall, passLoot, advanceUntil } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.LU_ONLY || '').split(',').filter(Boolean).map(Number);
@@ -612,7 +612,7 @@ async function runSize(browser, w, h) {
       const w0 = await C(page, X => ({ wear: window.__lab.run.wear[X] || null, pend: (window.__lab.run.pending || {}).type }), X);
       await sleep(450);
       await jsClick(page, '.lb-dq .lb-dqopt[data-i="0"]');
-      await duelReady(page, 25000); await sleep(300);
+      await retryDuel(page, 25000); await sleep(300);
       const d1 = await C(page, () => { const d = window.__lab.rawDuel(); return { wearOn: !!d.wearOn, plays: !!d.p.plays, pos: window.__lab.run.pos, wearPos: window.__lab.run.wearPos }; });
       let p2 = 0; for (let j = 0; j < 4; j++) { if ((await playId(page, X)) < 0) break; p2++; }
       await C(page, () => { if (window.__lab.screen() === 'duel' && window.__lab.rawDuel() && !window.__lab.rawDuel().over) window.__lab.forceWin(); });

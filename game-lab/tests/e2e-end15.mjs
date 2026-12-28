@@ -3,7 +3,7 @@
 //   一律新牌桌（v9）；存檔用種的（run.v15、run.set 照 onDuelEnd 會寫的形狀），2、10 是真的手指打到輸。
 //   1  版面：第 1 位就輸（有、沒有唱片可以帶）、第 3 位、第 14 位破紀錄、第 40 位、從中繼點開始、輸給藏家、沒有唱片可以帶、有升級卡、名字很長、沒有 run.set 的
 //      → 不用捲、12px 以上、不超出畫面、沒有一大塊空白；標題＝走到第幾位、第二行只有一種；今晚的唱片＝最近 6 位＋橘框那格；三顆鈕都在
-//   2  真的打到輸：大章照舊停住 → 點一下 → 老闆那句＋三個選項同一個畫面（不用再點）、「講好的還在：…」；「到這裡就好」→ 老闆那句等點、不自己走 → 新的這一頁
+//   2  真的打到輸：大章照舊停住 → 點一下 → 老闆那句＋兩個選項同一個畫面（不用再點）、「講好的還在：…」；「到這裡就好」→ 老闆那句等點、不自己走 → 新的這一頁
 //   3  備用說情：老闆前一句照舊等點，最後一句跟兩顆同一個畫面；新手保底照舊（沒有選單）
 //   4  舊的一趟（沒有 run.v15）：選單要先點掉老闆那句；結算照舊（三格數字、「這一趟帶走一張」），新的字一個都沒有
 //   5  帶一張回去：先挑好的＝最強的那張；按「再挑戰一趟」＝真的進唱片櫃、只收一次、下一趟開得起來
@@ -130,12 +130,12 @@ for (const [W, H] of SIZES) {
     const st = await lose(page, H); await sleep(1500); const still = await C(page, () => !!document.querySelector('.kost.on.wait') && window.__lab.screen() === 'duel');
     await passStamp(page, 5000); const s0 = await dqUntil(page, s => s.o.length || s.nx), F = await C(page, () => window.DipLabContent.flow.ui.retry), U = await C(page, () => window.DipLabContent.v15.ui);
     const deal = U.keep.replace('{t}', U.more);
-    rec('2a', st && still && s0.o.length === 3 && !s0.nx && s0.o[0].includes(deal) && s0.o[0].includes('聲望 2'), { 大章停住: still, 選項: s0.o, 還要點嗎: s0.nx });
+    rec('2a', st && still && s0.o.length === 2 && !s0.nx && s0.o[0].includes(deal) && s0.o[0].includes('聲望 2'), { 大章停住: still, 選項: s0.o, 還要點嗎: s0.nx });
     await sleep(1200); const s1 = await dq(page), fit = await C(page, () => { const e = [...document.querySelectorAll('.lb-dqopt')].pop().getBoundingClientRect(); return Math.round(innerHeight - e.bottom); });
     rec('2b', /再一場/.test(s1.tx) && fit >= 0, { 老闆: s1.tx, 最後一顆離底: fit });
-    await tapReady(page, '.lb-dqopt[data-i="2"]'); await sleep(700); const sure = await dq(page);   // 「到這裡就好」照舊要按兩次（第一下換成「再按一次」）
-    await tapReady(page, '.lb-dqopt[data-i="2"]'); const s2 = await dqUntil(page, s => s.nx && !s.o.length); await sleep(2600); const s3 = await dq(page);
-    rec('2c', sure.o[2].includes(F.endAsk) && s2.nx && s3.scr === 'scene' && s3.tx === s2.tx, { 老闆: s3.tx, 等點: s3.nx });
+    await tapReady(page, '.lb-dqopt[data-i="1"]'); await sleep(700); const sure = await dq(page);   // 「到這裡就好」照舊要按兩次（第一下換成「再按一次」）
+    await tapReady(page, '.lb-dqopt[data-i="1"]'); const s2 = await dqUntil(page, s => s.nx && !s.o.length); await sleep(2600); const s3 = await dq(page);
+    rec('2c', sure.o[1].includes(F.endAsk) && s2.nx && s3.scr === 'scene' && s3.tx === s2.tx, { 老闆: s3.tx, 等點: s3.nx });
     await page.touchscreen.tap(W / 2, H * .9); await waitScreen(page, 'end'); await sleep(2600); const p = await page15(page), won = await C(page, () => [window.__lab.run.lastFight.log.slice(-1)[0].eId, window.DipLabContent.flow.ui.retry.end]);
     rec('2d', p.e15 && p.scroll <= 0 && !p.pre && p.cells === 3 && p.lost === 1 && p.why && !page._errors.length, { 標題: p.h2, 格: p.cells, 為什麼: p.why, eid: won[0], 錯誤: page._errors.slice(0, 2) });
     await ctx.close();

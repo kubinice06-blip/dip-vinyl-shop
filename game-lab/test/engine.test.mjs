@@ -79,7 +79,9 @@ const GIFT0 = c => {
   }
   return Object.assign({}, c, { gifts: GIFT0_GIFTS, tutorial: Object.assign({}, T, { script, expect }) });
 };
-const C0 = GIFT0(ASOFF(C0S));
+// v171（店主 2026-12-28「留第二個也是一趟限一次」；content trial.retryRun 出貨 true）：#1–#42 用關掉的拷貝（RTOFF）＝說情每輪補一次，黃金與斷言一條都不改；新規則在 #74 驗
+const RTOFF = c => Object.assign({}, c, { trial: Object.assign({}, c.trial, { retryRun: false }) });
+const C0 = RTOFF(GIFT0(ASOFF(C0S)));
 const { ATTRS, BEATS, COUNTER_OF, CFG, TIERS } = EN;
 const QUICK = process.argv.includes('--quick');
 // 第 I 波安可（content.encore.on）關掉的 content 複本：改版前的黃金（run JSON／決策序列）都是沒有安可的引擎跑的，比對時用這份（安可的逐字現況另在 #32 驗）
@@ -3919,7 +3921,7 @@ section('30 第 D 波棒一 樂歷（SPEC-D §2）：Lv8 前／關樂歷＝逐�
       eq(seq, ['safety', 'retry', 'plea', 'dead'], 'loss order: safety → retry → plea → dead');
       const q = newW('plea2', { talent: { plea: 1 } }); winToW(q, CW, 2); flose(q, CW); EN.choose(q, CW, { type: 'retry' }); ok(q.retryLeft === 0 && q.plea === 1, 'round retry first');
       flose(q, CW); ok(q.pending && q.pending.plea === true, 'then plea'); EN.choose(q, CW, { type: 'retry' }); ok(q.plea === 0 && q.retryLeft === 0, 'plea used');
-      winToW(q, CW, 6); ok(q.retryLeft === 1 && q.plea === 0, 'new round: retry back, plea not');
+      winToW(q, CW, 6); ok(q.retryLeft === (CW.trial.retryRun ? 0 : 1) && q.plea === 0, 'new round: retry not back (once a run, v171), plea not');
       const n0 = newW('plea3'); winToW(n0, CW, 2); flose(n0, CW); EN.choose(n0, CW, { type: 'retry' }); flose(n0, CW); ok(n0.over === 'dead' && !n0.pending, 'no plea: dead as before');
       const e2 = newW('plea4', { talent: { plea: 1 } }); winToW(e2, CW, 2); flose(e2, CW); EN.choose(e2, CW, { type: 'retry' }); flose(e2, CW); const ee = EN.choose(e2, CW, { type: 'end' }); ok(ee.ok && e2.over === 'dead' && e2.plea === 1, 'decline the plea: dead, plea kept'); }
     // 配件三選一：同一個 run.rng 位置，第一件＝原本那一件；三件不重複、沒有身上的
@@ -12419,7 +12421,7 @@ section('73 標籤講實話（v9Tag：剋他／難剋／比星／被剋）、並
 // ============================================================================================================================
 // #74 輸了先回店裡準備（v143 S-04；K59：說情當場就重打，錢花不到、爛唱片換不掉，第二場再輸一次）
 // ============================================================================================================================
-section('74 先回店裡準備（choose retry {shop:true}）：用掉這一輪那一次、同一位客人、同一副唱片、同一顆對決種子（逛店花錢換唱片也不能重抽對手）、聲望照開打前的、存檔重整接得回來、舊存檔照舊；序章、第 1 位保底、備用說情沒有這條', () => {
+section('74 先回店裡準備（choose retry {shop:true}）：用掉這一趟那一次（v171 店主 2026-12-28「一趟限一次」）、同一位客人、同一副唱片、同一顆對決種子（逛店花錢換唱片也不能重抽對手）、聲望照開打前的、存檔重整接得回來、舊存檔照舊；序章、第 1 位保底沒有這條', () => {
   EN.setCtx(null);
   const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x));
   const K = Object.assign({}, C0V9, { cards: CARDS, bins: BINS });
@@ -12461,17 +12463,19 @@ section('74 先回店裡準備（choose retry {shop:true}）：用掉這一輪�
   ok(bad.length === 0, POS.length * 4 + ' 場打輸：先回店裡＝同一次機會、同一位、同一副、同一顆種子；不買東西就跟直接再一場逐字相同', bad.slice(0, 6));
   ok(spent >= POS.length * 4 * 4, '真的有在店裡花錢換唱片（平均每場四件以上）', spent);
 
-  // ---- 一輪一次：再輸一次就結束；下一輪又有；打贏照常往下走 ----
+  // ---- 一趟一次：再輸一次就結束；下一輪不補；打贏照常往下走；retryRun 關掉＝照舊每輪補 ----
   { const r = lose(run0('ag-once', 3)); EN.choose(r, K, { type: 'retry', shop: true }); lose(r); ok(r.over === 'dead' && !r.pending && !('again' in r), '回店裡準備過、再輸一次＝這一趟結束', [r.over, r.pending]); }
   { const r = lose(run0('ag-win', 5)); EN.choose(r, K, { type: 'retry', shop: true }); const d = EN.startFight(r, K, {}).duel; for (let g = 0; g < 80 && !d.over; g++) { d.e.hp = 1; d.p.hp = 20; EN.resolveTurn(d, EN.policies.thoughtful(d, EN.makeRng(g), {}, K), {}); }
     ok(d.over && d.over.win, '（那一場打贏）'); EN.finishFight(r, K, d); for (let g = 0; g < 20 && r.pending; g++) EN.choose(r, K, r.pending.type === 'level' ? EN.runPolicy(r, K) : EN.cPolicy(r, K, {}) || EN.runPolicy(r, K));
-    ok(r.pos === 6 && r.retryLeft === 1 && !('again' in r), '打贏第 5 位：下一輪第 1 位，那一次又有了', [r.pos, r.retryLeft]); lose(r); ok(EN.choose(r, K, { type: 'retry', shop: true }).ok, '下一輪輸了又可以先回店裡'); }
+    ok(r.pos === 6 && r.retryLeft === 0 && !('again' in r), '打贏第 5 位：下一輪第 1 位，用掉的不補', [r.pos, r.retryLeft]); lose(r); ok(r.over === 'dead' && !r.pending, '下一輪再輸＝這一趟結束', [r.over, r.pending]); }
+  for (const on of [true, false]) { const K2 = Object.assign({}, K, { trial: Object.assign({}, K.trial, { retryRun: on }) }), r = run0('ag-per', 5); ok(r.retryLeft === 1, '（沒用過＝還有一次）'); r.retryLeft = 0; const d = EN.startFight(r, K2, {}).duel; for (let g = 0; g < 80 && !d.over; g++) { d.e.hp = 1; d.p.hp = 20; EN.resolveTurn(d, EN.policies.thoughtful(d, EN.makeRng(g), {}, K2), {}); } EN.finishFight(r, K2, d); for (let g = 0; g < 20 && r.pending; g++) EN.choose(r, K2, r.pending.type === 'level' ? EN.runPolicy(r, K2) : EN.cPolicy(r, K2, {}) || EN.runPolicy(r, K2)); ok(r.pos === 6 && r.retryLeft === (on ? 0 : 1), 'retryRun ' + on + '：換輪' + (on ? '不補' : '照舊補'), [r.pos, r.retryLeft]); }
 
-  // ---- 沒有這條的三種：序章那場、第 1 位的保底、備用說情（照舊只有直接重打）；擋下來什麼都不變 ----
+  // ---- 沒有這條的兩種：序章那場、第 1 位的保底（照舊只有直接重打）；擋下來什麼都不變。備用說情 v171 起也先回店裡 ----
   { const pro = EN.newRun(K, { seedKey: 'ag-pro', runNo: 1, ace: 'pearl', prologue: true, v7Prologue: true }); EN.choose(pro, K, EN.bargainPolicy(pro, K)); lose(pro);
     const saf = lose(run0('ag-safe', 1, { safety: true })), pl = lose(run0('ag-plea', 7)); pl.plea = 1; EN.choose(pl, K, { type: 'retry' }); lose(pl);
     eq([[pro.pending.free, !!pro.pending.safety], [saf.pending.free, !!saf.pending.safety], [pl.pending.free, !!pl.pending.plea]], [[true, false], [true, true], [false, true]], '（三種都輸到等重打）');
-    for (const [n, r] of [['序章', pro], ['第 1 位保底', saf], ['備用說情', pl]]) { const b = J(r), x = EN.choose(r, K, { type: 'retry', shop: true }); ok(!x.ok && x.error === 'noShop' && J(r) === b, n + '：不給先回店裡，擋下來什麼都沒動', x); ok(EN.choose(r, K, { type: 'retry' }).ok && !('again' in r), n + '：直接重打照舊'); } }
+    { const b = cl(pl), x = EN.choose(b, K, { type: 'retry', shop: true }); ok(x.ok && b.plea === 0 && EN.againOf(b) && EN.canShop(b), '備用說情：也先回店裡，扣備用那次', x); }
+    for (const [n, r] of [['序章', pro], ['第 1 位保底', saf]]) { const b = J(r), x = EN.choose(r, K, { type: 'retry', shop: true }); ok(!x.ok && x.error === 'noShop' && J(r) === b, n + '：不給先回店裡，擋下來什麼都沒動', x); ok(EN.choose(r, K, { type: 'retry' }).ok && !('again' in r), n + '：直接重打照舊'); } }
 
   // ---- 舊存檔（沒有這一欄）、壞掉的欄位：當作沒有；跳到別位就拿掉 ----
   { const r = lose(run0('ag-old', 4)); EN.choose(r, K, { type: 'retry' }); const base = J(EN.startFight(cl(r), K, {}).duel);
@@ -12808,9 +12812,9 @@ section('77 片況 v15（店主 2026-12-24「讓唱片的耐久度更容易下�
   // ---- ?v15=0＝v146 逐字：同一個種子、同一套打法，整趟的存檔 JSON 每一步都一樣（舊版引擎從 git 拿；拿不到＝跳過，會印一行） ----
   { let O = null; try { const src = execFileSync('git', ['show', 'a4fe11f8d:game-lab/engine.js'], { cwd: HERE, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }).toString(), m = { exports: {} }; new Function('module', 'exports', src)(m, m.exports); O = m.exports; } catch (_) { O = null; }
     if (!O || !O.newRun) console.log('     v146 的引擎拿不到（沒有 git 或沒有那一筆提交）：跳過逐字比對');
-    else { const walk = (X, sk, ace, o, max) => { const r = X.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace, prologue: false }, o)), out = [S(r)], RG = lcg(5), m = {}; let n = 0;
-        while (!r.over && n++ < 400 && r.pos < max) { const st = X.nextStep(r); if (st === 'fight') { if (X.canBargainPick(r)) X.choose(r, K, X.bargainPolicy(r, K)); if (X.canShop(r)) X.condPolicy(r, K); const f = X.startFight(r, K, {}); if (!f) break; f.duel.p.hp = f.duel.p.max = 60; let t = 0; while (!f.duel.over && t++ < 80) { const e = X.resolveTurn(f.duel, X.policies.thoughtful(f.duel, RG, m, K)); if (t % 5 === 0) out.push(S(e)); } out.push(S(X.finishFight(r, K))); }
-          else { const c = X.cPolicy(r, K, { preferRelic: false }) || X.runPolicy(r, K); if (!X.choose(r, K, c).ok) break; } X.fixLineup(r, K); out.push(S(r)); } return { out, pos: r.pos, wash: r.cond ? r.cond.n.wash : 0 }; };
+    else { const KRT = RTOFF(K), walk = (X, sk, ace, o, max) => { const r = X.newRun(KRT, Object.assign({ seedKey: sk, runNo: 2, ace, prologue: false }, o)), out = [S(r)], RG = lcg(5), m = {}; let n = 0;
+        while (!r.over && n++ < 400 && r.pos < max) { const st = X.nextStep(r); if (st === 'fight') { if (X.canBargainPick(r)) X.choose(r, KRT, X.bargainPolicy(r, KRT)); if (X.canShop(r)) X.condPolicy(r, KRT); const f = X.startFight(r, KRT, {}); if (!f) break; f.duel.p.hp = f.duel.p.max = 60; let t = 0; while (!f.duel.over && t++ < 80) { const e = X.resolveTurn(f.duel, X.policies.thoughtful(f.duel, RG, m, KRT)); if (t % 5 === 0) out.push(S(e)); } out.push(S(X.finishFight(r, KRT))); }
+          else { const c = X.cPolicy(r, KRT, { preferRelic: false }) || X.runPolicy(r, KRT); if (!X.choose(r, KRT, c).ok) break; } X.fixLineup(r, KRT); out.push(S(r)); } return { out, pos: r.pos, wash: r.cond ? r.cond.n.wash : 0 }; };
       let steps = 0, washed = 0; for (const ace of TIERS) for (let s = 0; s < (QUICK ? 1 : 2); s++) for (const o of [{}, { v9: '0' }, { cond: false }]) { const a = walk(EN, 'v146-' + s, ace, Object.assign({ v15: false }, o), 12), b = walk(O, 'v146-' + s, ace, o, 12), k = a.out.findIndex((x, i) => x !== b.out[i]); steps += a.out.length; washed += a.wash; ok(k < 0 && a.out.length === b.out.length, 'v15:false 跟 v146 逐字一樣（' + ace + ' ' + s + ' ' + S(o) + '）', [k, a.pos, b.pos, k >= 0 ? a.out[k].slice(0, 200) : '', k >= 0 ? String(b.out[k]).slice(0, 200) : '']); }
       ok(steps > 300 && washed > 3, '（真的走了幾步、洗過幾張）', [steps, washed]); } }
 });
@@ -12952,8 +12956,8 @@ section('78 v15 打贏他，你要哪一樣（店主 2026-12-24「讓對手與�
     const old = newR('w78-old', { v15: false }), bo = S(old); EN.fixLineup(old, K); ok(S(old) === bo, '舊的一趟：整理完一個字都不多'); old.want15 = { pos: 1 }; old.crate15 = 1; EN.fixLineup(old, K); ok(S(old) === bo, '硬塞進來的拿掉'); ok(S(r0) === b0 && w0, '（原本那份沒動）'); }
 
   // ---- 沒有這一套（舊存檔、?v15=0）＝跟上一版逐字一樣：整趟真的打，每一步的 run JSON 串起來的雜湊＝v146 的引擎跑出來的 ----
-  { const trace = o => { const r = EN.newRun(K, o), RG = EN.makeRng(EN.fnv1a32(o.seedKey + '#bot')), mem = {}; let H = 0, n = 0; const add = x => { H = EN.fnv1a32(H + S(x)); }; add(r);
-      while (!r.over && n++ < 400 && r.pos < 17) { const st = EN.nextStep(r); if (st === 'prologue' || st === 'fight') { if (EN.canBargainPick(r)) EN.choose(r, K, EN.bargainPolicy(r, K)); if (EN.canShop(r)) EN.condPolicy(r, K); add(r); const f = EN.startFight(r, K, {}); if (!f) break; f.duel.p.hp = f.duel.p.max = 60; for (let g = 0; g < 200 && !f.duel.over; g++) EN.resolveTurn(f.duel, EN.policies.thoughtful(f.duel, RG, mem, K)); add(EN.finishFight(r, K)); } else { const c = EN.cPolicy(r, K, { preferRelic: false }) || EN.runPolicy(r, K); if (!c || !EN.choose(r, K, c).ok) break; } add(r); }
+  { const KRT = RTOFF(K), trace = o => { const r = EN.newRun(KRT, o), RG = EN.makeRng(EN.fnv1a32(o.seedKey + '#bot')), mem = {}; let H = 0, n = 0; const add = x => { H = EN.fnv1a32(H + S(x)); }; add(r);
+      while (!r.over && n++ < 400 && r.pos < 17) { const st = EN.nextStep(r); if (st === 'prologue' || st === 'fight') { if (EN.canBargainPick(r)) EN.choose(r, KRT, EN.bargainPolicy(r, KRT)); if (EN.canShop(r)) EN.condPolicy(r, KRT); add(r); const f = EN.startFight(r, KRT, {}); if (!f) break; f.duel.p.hp = f.duel.p.max = 60; for (let g = 0; g < 200 && !f.duel.over; g++) EN.resolveTurn(f.duel, EN.policies.thoughtful(f.duel, RG, mem, KRT)); add(EN.finishFight(r, KRT)); } else { const c = EN.cPolicy(r, KRT, { preferRelic: false }) || EN.runPolicy(r, KRT); if (!c || !EN.choose(r, KRT, c).ok) break; } add(r); }
       return [H, r.pos, n]; };
     const G = [trace({ seedKey: 'w78-g1', runNo: 2, ace: 'hall', prologue: false, v15: false }), trace({ seedKey: 'w78-g2', runNo: 1, ace: 'pearl', prologue: true, firstRun: true, v15: false }), trace({ seedKey: 'w78-g3', runNo: 3, ace: 'heresy', prologue: false, v15: false, cond: false })];
     if (process.env.GOLD78) console.log('GOLD78', S(G)); eq(G, [[377033601,17,79],[6964158,17,82],[1756175069,17,82]], '沒有這一套：跟 v146 逐字一樣（GOLD78=1＝印出來；換卡池那天用上一版的引擎重算）'); }
@@ -13127,9 +13131,9 @@ section('80 v15 每出一次降一級（店主 2026-12-25「然後讓唱片每�
   // ---- 舊的一趟＝v146 逐字（提交 2fd17caae；這次輸的、說情的、每一手的事件都比） ----
   { let O = null; try { const src = execFileSync('git', ['show', '2fd17caae:game-lab/engine.js'], { cwd: HERE, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'ignore'] }).toString(), m = { exports: {} }; new Function('module', 'exports', src)(m, m.exports); O = m.exports; } catch (_) { O = null; }
     if (!O || !O.newRun) console.log('     v146（2fd17caae）的引擎拿不到（沒有 git 或沒有那一筆提交）：跳過逐字比對');
-    else { const walk = (X, sk, ace, o) => { const r = X.newRun(K, Object.assign({ seedKey: sk, runNo: 2, ace, prologue: false }, o)), out = [S(r)], RG = lcg(11), m = {}; let n = 0, lose = 0, broke = 0;
-        while (!r.over && n++ < 500 && r.pos < 22) { const st = X.nextStep(r); if (st === 'fight') { if (X.canBargainPick(r)) X.choose(r, K, X.bargainPolicy(r, K)); if (X.canShop(r) && r.pos % 3 === 0) X.condPolicy(r, K); const f = X.startFight(r, K, {}); if (!f) break; r.retryLeft = 1; let t = 0; while (!f.duel.over && t++ < 80) out.push(S(X.resolveTurn(f.duel, X.policies.thoughtful(f.duel, RG, m, K)))); out.push(S(X.view(f.duel)), S(f.duel)); const e = X.finishFight(r, K); if (!e.win) lose++; if (e.cond) broke += e.cond.broke.length; out.push(S(e)); }
-          else { const c = X.cPolicy(r, K, { preferRelic: false }) || X.runPolicy(r, K); if (!X.choose(r, K, c).ok) break; } X.fixLineup(r, K); out.push(S(r)); } return { out, lose, broke, pos: r.pos }; };
+    else { const KRT = RTOFF(K), walk = (X, sk, ace, o) => { const r = X.newRun(KRT, Object.assign({ seedKey: sk, runNo: 2, ace, prologue: false }, o)), out = [S(r)], RG = lcg(11), m = {}; let n = 0, lose = 0, broke = 0;
+        while (!r.over && n++ < 500 && r.pos < 22) { const st = X.nextStep(r); if (st === 'fight') { if (X.canBargainPick(r)) X.choose(r, KRT, X.bargainPolicy(r, KRT)); if (X.canShop(r) && r.pos % 3 === 0) X.condPolicy(r, KRT); const f = X.startFight(r, KRT, {}); if (!f) break; r.retryLeft = 1; let t = 0; while (!f.duel.over && t++ < 80) out.push(S(X.resolveTurn(f.duel, X.policies.thoughtful(f.duel, RG, m, KRT)))); out.push(S(X.view(f.duel)), S(f.duel)); const e = X.finishFight(r, KRT); if (!e.win) lose++; if (e.cond) broke += e.cond.broke.length; out.push(S(e)); }
+          else { const c = X.cPolicy(r, KRT, { preferRelic: false }) || X.runPolicy(r, KRT); if (!X.choose(r, KRT, c).ok) break; } X.fixLineup(r, KRT); out.push(S(r)); } return { out, lose, broke, pos: r.pos }; };
       let steps = 0, lose = 0, broke = 0; for (const ace of TIERS) for (let s = 0; s < (QUICK ? 1 : 2); s++) for (const o of [{}, { v9: '0' }]) { const a = walk(EN, 'v146b-' + s, ace, Object.assign({ v15: false }, o)), b = walk(O, 'v146b-' + s, ace, o), k = a.out.findIndex((x, i) => x !== b.out[i]); steps += a.out.length; lose += a.lose; broke += a.broke; ok(k < 0 && a.out.length === b.out.length, 'v15:false 跟 v146 逐字一樣（' + ace + ' ' + s + ' ' + S(o) + '）', [k, a.pos, b.pos, k >= 0 ? a.out[k].slice(0, 200) : '', k >= 0 ? String(b.out[k]).slice(0, 200) : '']); }
       ok(steps > 400 && lose > 5 && (QUICK || broke > 0), '（真的走了幾步、輸過幾場、播壞過幾張）', [steps, lose, broke]); } }
 });

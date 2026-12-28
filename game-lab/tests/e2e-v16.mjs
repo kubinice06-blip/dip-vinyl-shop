@@ -6,7 +6,7 @@
 //   4  三種走法（最下面那顆、點唱盤台、點客人）與鍵盤 Enter 都先到這一頁；同一個地方連點 26 下不會點穿到開打
 //   5  挑戰打贏（一般）：小結算寫「挑戰贏了」、兩樣都到手；沒開挑戰＝只有挑的那一樣
 //   6  挑戰打贏傳說藏家：木箱的唱片、配件都拿；配件全有了＝多給錢
-//   7  輸了說情：直接再打＝挑戰還開著、他一樣強；先回店裡＝可以關掉再打
+//   7  輸了說情（v171 只有先回店裡）：挑戰不動＝還開著、他一樣強；也可以關掉再打
 //   8  第一趟第 1、2 位沒有挑戰、第 3 位有；改版前開的那一趟（店裡、打到一半、領獎、輸了四種存檔）讀檔就換成現在的：一顆「去唱盤台」、開打前畫面、「！」、名盤牆；?v16=0＝來客畫面兩顆鈕、點了就開打、店裡沒有「！」、牆是原本的店長推薦
 //   9  十種「！」都點得到、做得完（做對）：錢／聲望／背包真的變、面板不捲、收掉以後那顆「！」不見
 //   10 十種都做錯（不買、不換、猜錯、沒按到、嚇到牠）：什麼都沒少、一樣收得掉
@@ -18,7 +18,7 @@
 //   16 減少動態、心情題庫沒載到（老闆那一題不出）、關掉聲音（收音機那一題不出）
 //   17 自動玩：從來客打到領獎，不會卡在開打前畫面
 //   18 什麼都沒看過的新玩家，照出貨的設定（提示大量刪減，C.quiet）：第 1、2、3、11 位的來客畫面 → 開打前 → 開打，自動跳出來的提示一句都沒有（第 1 位只有老闆那一句）
-import { launch, newPage, record, results, sleep, Q, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle as ot, tapReady, tapHot, passLoot } from './e2e-lib.mjs';
+import { launch, newPage, record, results, sleep, Q, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle as ot, tapReady, retryDuel, tapHot, passLoot } from './e2e-lib.mjs';
 const ONLY = (process.env.V16_ONLY || '').split(',').filter(Boolean), want = n => !ONLY.length || ONLY.includes(String(n));
 const SIZES = (process.env.LAB_SIZES || '390x664,375x548,430x932,360x640,393x671').split(',').filter(Boolean).map(s => s.split('x').map(Number));
 const openTitle = (p, q) => ot(p, q).catch(() => ot(p, q)), J = JSON.stringify, C = (p, f, a) => p.evaluate(f, a), SHOT = process.env.V16_SHOT || '';
@@ -156,12 +156,12 @@ for (const [W, H] of SIZES) {
     rec(6, (all ? /再多給 \$1,500/.test(t0) : /唱片、配件都拿/.test(t0)) && z.s && z.s.win === 1 && (all ? z.m - a.money >= 1500 : z.rel === rel0 + 1) && !errs(page).length, { all, t0: t0.slice(-70), seen, tx, got, z, rel0, m0: a.money, e: errs(page) });
   });
   // ---------------------------------------------------------------- 7 輸了說情
-  if (want(7)) for (const way of ['直接再打', '先回店裡']) await item(7, W, H, { patch: NOASK + WANT({ k: 'more' }, { k: 'cash' }) + UP('atk', 1, 1) }, '', async page => {
+  if (want(7)) for (const way of ['挑戰不動', '先回店裡']) await item(7, W, H, { patch: NOASK + WANT({ k: 'more' }, { k: 'cash' }) + UP('atk', 1, 1) }, '', async page => {
     await go(page); await tapReady(page, '[data-a=fight]'); await toDuel(page); const a1 = await C(page, () => window.__lab.rawDuel().e.atk); await C(page, () => window.__lab.forceLose());
-    const got = await until(page, () => { const e = [...document.querySelectorAll('button')].filter(x => x.offsetWidth && !x.closest('.arming')); return e.some(x => /再(打|試)一次|再一場|再來一場|說情|拜託/.test(x.textContent)); }, null, 25000); await sleep(1400);
+    const got = await until(page, () => { const e = [...document.querySelectorAll('button')].filter(x => x.offsetWidth && !x.closest('.arming')); return e.some(x => /先回店裡/.test(x.textContent)) && !e.some(x => /再一場/.test(x.textContent)); }, null, 25000); await sleep(1400);
     const t = await C(page, () => [...document.querySelectorAll('#panel button, .lb-sheet button')].filter(e => e.offsetWidth).map(e => e.innerText.replace(/\s+/g, ' ')).join(' / ')); if (SHOT) await page.screenshot({ path: `${SHOT}/v16-7-${SZ}.png` });
     const keep = await C(page, () => (document.body.innerText.match(/挑戰還開著[^\n]*/) || [''])[0]);
-    if (way === '直接再打') { await C(page, () => { const e = [...document.querySelectorAll('button')].filter(x => x.offsetWidth && /再(打|試)一次|再一場|再來一場|說情|拜託/.test(x.textContent))[0]; e.click(); }); const d = await toDuel(page), a2 = await C(page, () => (window.__lab.rawDuel() || { e: {} }).e.atk), s = await st(page); return rec(7, got && d && a2 === a1 && s.duel && keep && !errs(page).length, { way, t, keep, a1, a2, e: errs(page) }); }
+    if (way === '挑戰不動') { await C(page, () => { const e = [...document.querySelectorAll('button')].filter(x => x.offsetWidth && /先回店裡/.test(x.textContent))[0]; e.click(); }); const d = await retryDuel(page), a2 = await C(page, () => (window.__lab.rawDuel() || { e: {} }).e.atk), s = await st(page); return rec(7, got && d && a2 === a1 && s.duel && keep && !errs(page).length, { way, t, keep, a1, a2, e: errs(page) }); }
     await C(page, () => { const e = [...document.querySelectorAll('button')].filter(x => x.offsetWidth && /店裡/.test(x.textContent))[0]; if (e) e.click(); }); await night(page); const door = await C(page, () => document.querySelector('.go20').textContent); await go(page); const u1 = await st(page), h1 = await C(page, () => document.querySelector('.p16-pz h4').textContent); await sleep(2200); await tapReady(page, '[data-a=up]'); await sleep(300); const u2 = await st(page), h2 = await C(page, () => document.querySelector('.p16-pz h4').textContent);
     await tapReady(page, '[data-a=fight]'); const d = await toDuel(page), a2 = await C(page, () => (window.__lab.rawDuel() || { e: {} }).e.atk); rec(7, got && /再打一次/.test(door) && u1.up[2] === true && u2.up[2] === false && /兩樣/.test(h1) && /還在/.test(h2) && d && a2 === a1 - 1 && !errs(page).length, { way, t, door, h1, h2, a1, a2, e: errs(page) });
   });

@@ -58,7 +58,7 @@
 import fs from 'fs';
 import path from 'path';
 import { execFileSync, spawn } from 'child_process';
-import { launch, newPage as newPage0, openTitle, Q, SIZES, SEED, record, results, sleep, seedRun, jsClick, waitScreen, tapHot, tapAt, tapReady, tapSay, noScroll, scrollOk,
+import { launch, newPage as newPage0, openTitle, Q, SIZES, SEED, record, results, sleep, seedRun, jsClick, waitScreen, tapHot, tapAt, tapReady, retryDuel, tapSay, noScroll, scrollOk,
   duelReady, resolveHands, passLoot, prologueToDuel, clearStall, ALLOWED_LS } from './e2e-lib.mjs';
 // 合進對決線（2026-12-14）：對決線的 e2e-lib 開頁預設補 &v9=0（LAB_V9；既有的 e2e 照「沒有 v9」的畫面寫），那會連盆栽、天賦一起關掉。
 //   這一支是照「網址不帶 v9＝照 content」寫的（預覽分支的 e2e-lib 沒有這個預設），所以開頁預設 v9 '1'（＝不補網址）；個別測項自己給 opts.v9 或網址寫 &v9= 的照舊
@@ -364,7 +364,7 @@ async function partA(browser, w, h, size, sink) {
       const menu = await page.waitForSelector('.lb-dq.hasmenu .lb-dqopt[data-i="0"]', { timeout: 20000 }).then(() => true, () => false);
       const l8 = await PL(page);
       await sleep(450); await jsClick(page, '.lb-dq .lb-dqopt[data-i="0"]');
-      const dr2 = await duelReady(page, 30000); await sleep(300);
+      const dr2 = await retryDuel(page, 30000); await sleep(300);
       await resolveHands(page, 2); const hands3 = await handsOf(page);
       await C(page, () => window.__lab.forceWin()); const rw = await waitScreen(page, 'reward', 20000); await sleep(600);
       const hr = await hotsOf(page), nr = await PL(page), tpr = await tapArt(page, POT[0], POT[1]); await sleep(250); const ar = await PL(page), t8r = (await plantToasts()).length;

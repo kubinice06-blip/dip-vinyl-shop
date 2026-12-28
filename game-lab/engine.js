@@ -417,7 +417,7 @@
   //   ＋店主 11-16「前期太簡單」：只動第 1–4 位（q.easy 1→0.8→0.75〔第 A 波合併：T1〕、q.normal 0.85→0.75、atk／def.lateFrom 3→1），第 5 位起跟 V3 逐位一樣
   const TRIAL = {
     classes: ['normal', 'normal', 'normal', 'elite', 'boss'],   // 一輪 5 位：一般 3、菁英、傳說藏家
-    retry: 1, youHp: 12, heal: 3, guestHp: { normal: 12, elite: 12, boss: 14 },
+    retry: 1, retryRun: false, youHp: 12, heal: 3, guestHp: { normal: 12, elite: 12, boss: 14 },
     xp: { normal: 2, elite: 3, boss: 4 }, levelNeed: 3, levelHp: 1, picks: { atk: 1, def: 1, hp: 2 },
     firstNeed: 2, firstHp: 0,                                   // 第 I 波 I-0（SPEC-I §7.2）：Lv1→2 只要 2 經驗（打贏第 1 位就升）、那一級不自動加聲望上限（xpNeed／levelHpAt）
     checkpoints: [10, 20, 30, 50, 75, 100], checkpointEvery: 50,
@@ -5463,7 +5463,7 @@
       const prev = run.order;
       run.round = roundOf(run.pos);
       run.order = roundOrder(content, run.seedKey, run.runNo, run.round, prev);
-      run.retryLeft = trialCfg(content, run.tier).retry;
+      const TR = trialCfg(content, run.tier); if (!TR.retryRun) run.retryLeft = TR.retry;   // v171（店主 2026-12-28「一趟限一次」）：trial.retryRun＝整趟就那幾次，換輪不補
       if (run.unlock) run.bossCard = bossCardFor(run, content);   // 解鎖制：新一輪的藏家帶哪張（上一輪收到的已經算進 run.acesWon）
       if (condOn(run)) condRound(run, content);                  // 片況：老闆這一輪有沒有找到一張播壞的（補貨之前：要擺進特價區）
       restock(run, content);
@@ -10197,7 +10197,7 @@
       case 'retry': {
         if (!p || p.type !== 'retry') return fail('noRetry');
         const shopFirst = ch.shop === true;                          // v143 S-04 先回店裡準備：只有這一輪的那一次（序章、第 1 位保底、備用說情照舊只有直接重打）
-        if (shopFirst && (p.free || p.plea)) return fail('noShop');
+        if (shopFirst && (p.free || (p.plea && !trialCfg(content, run.tier).retryRun))) return fail('noShop');   // v171：retryRun 開著＝備用說情也先回店裡（畫面只剩這一個選法）
         if (p.plea) run.plea = Math.max(0, (run.plea | 0) - 1); else if (!p.free) run.retryLeft--;   // 第 D 波備用說情：扣 run.plea、不動這一輪的說情
         S.retries++; run.pending = null; run.hp = run.hpIn;          // 裁定 8：同一位、同一副牌、聲望回到開打前
         effects.push(p.safety ? { retry: p.enemyId, free: true, safety: true } : p.plea ? { retry: p.enemyId, free: false, plea: true } : { retry: p.enemyId, free: !!p.free });   // 第 C 波新手保底、第 D 波備用說情（retryFlow 分支）
@@ -11194,7 +11194,7 @@
       return null;
     }
     if (p.type === 'stall' || p.type === 'draft') return cPolicy(run, content, o);   // 第 C 波：攤位、選秀交給 cPolicy
-    if (p.type === 'retry') return { type: 'retry' };
+    if (p.type === 'retry') return !p.free && trialCfg(content, run.tier).retryRun ? { type: 'retry', shop: true } : { type: 'retry' };   // v171：畫面上只剩「先回店裡準備」＝試算也先逛再打
     if (p.type === 'level') {                                  // harness MIX：A D A H D A X D A H（X＝引擎沒有「不加」→ 聲望上限）
       const offer = p.offer || [];
       if (o.facPick !== false) {                               // 第 D 波棒二：本派格出了就拿（SPEC-D §3.5；o.facPick false＝不拿）；棒三「挑著學」出兩個＝照 content.factions[派].priority 挑前面的

@@ -51,7 +51,7 @@ import path from 'path';
 import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import { launch, newPage, openTitle, Q, URL0, SIZES, record, results, sleep, jsClick, waitScreen, duelReady, resolveHands, ALLOWED_LS, prologueToDuel, advanceUntil, passLoot } from './e2e-lib.mjs';
+import { launch, newPage, openTitle, Q, URL0, SIZES, record, results, sleep, jsClick, waitScreen, duelReady, retryDuel, resolveHands, ALLOWED_LS, prologueToDuel, advanceUntil, passLoot } from './e2e-lib.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -874,7 +874,7 @@ async function P1e(w, h, size) {
       const menu = await advanceUntil(page, () => !!document.querySelector('.lb-dq .lb-dqopt[data-i="0"]'), null, 25000);
       await sleep(400);
       await jsClick(page, '.lb-dq .lb-dqopt[data-i="0"]');
-      const duel = await waitScreen(page, 'duel', 20000);
+      const duel = await retryDuel(page) && await waitScreen(page, 'duel', 20000);
       await sleep(500);
       const b = await page.evaluate(() => { const R = window.__lab.run; return { eid: R.duelEnemy || (R.duel && R.duel.e.id), pos: R.pos, bins: R.shop.bins, deck: R.duel ? R.duel.e.deckIds.slice() : null }; });
       const pinOk = !!oldIds && !!a.rd && a.rd.pos === 3 && a.rd.id === eid && sameJ(a.rd.ids, oldIds) && !!b.deck && sameJ(b.deck.slice(0, oldIds.length), oldIds);
