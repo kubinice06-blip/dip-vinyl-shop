@@ -859,7 +859,7 @@
     //   v164：矮手機的來客鏡頭裁掉店的最上面（375×548 裁 76 格）→ 掛在上面那排的泡泡（牆、門口、窗邊）往下貼著畫面上緣，看得到也點得到。BNG.top＝來客鏡頭停好時的上緣（對焦、換鏡頭的途中不跟著跑）
     var BNG = { src: null, top: 0 };
     function bangXY(b) {   // 這一顆的尖角指哪一格（null＝那個人不在）
-      var at = b.at; if (b.follow) { var p = shop.pos(b.follow); if (!p || p.hidden) return null; at = [Math.round(p.x) + (b.dx | 0), Math.round(p.y) - 46]; }
+      var at = b.at; if (b.follow) { var p = shop.pos(b.follow); if (!p || p.hidden || p.outside) return null; at = [Math.round(p.x) + (b.dx | 0), Math.round(p.y) - 46]; }
       if (b.bin) { var q = shapeOf('bin:' + b.bin); if (!q) return null; at = [Math.round(q[0] + (q[2] > 40 ? 35 : q[2] / 2)), q[1] + 17]; }   // 那一箱：名牌右邊，不蓋住箱子的名字
       if (at && !b.follow && at[1] < BNG.top + 30) at = [at[0], BNG.top + 30];
       return at;

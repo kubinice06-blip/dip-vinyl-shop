@@ -755,6 +755,7 @@
     girl: { skin: 'v', hair: 'long', hairColor: 'choco', top: 'tee', topColor: 'moss', bottom: 'pants', bottomColor: 'char', bag: 'tote', bagColor: 'cream', bag2Color: 'r' },
     cust2: { skin: 's', hair: 'neat', hairColor: 'choco', hat: 'cap', hatColor: 'forest', top: 'tee', topColor: 'navy', bottom: 'pants', bottomColor: 'khaki', shoesColor: 'k' },
     dude: { skin: 'honey', hair: 'neat', hairColor: 'k', hat: 'beanie', hatColor: 'char', top: 'flannel', topColor: 'brick', top2Color: 'k', bottom: 'pants', bottomColor: 'denim', shoesColor: 'w' },
+    student: { skin: 's', hair: 'bowl', hairColor: 'k', glasses: 'round', glassesColor: 'k', top: 'hoodie', topColor: 'mustard', bottom: 'pants', bottomColor: 'denim', shoesColor: 'w', bag: 'backpack', bagColor: 'forest' },   // v182 剛買唱盤的學生（送給學生）
     regular: { skin: 'v', hair: 'bun', hairColor: 'k', glasses: 'round', glassesColor: 'auto', top: 'stripe', topColor: 'navy', top2Color: 'w', bottom: 'skirt', bottomColor: 'k', bag: 'recordbag' }
   };
   var NPC_ALIAS = { man: 'e0', copycat: 'e1', already: 'e2', needle: 'e6', skip: 'e4', label: 'e5', critic: 'e3', god: 'e7', you: null };
@@ -764,7 +765,7 @@
     var k = NPC_ALIAS[id] || id, d = NPCS[k];
     return d ? S(d) : normalize({});
   }
-  function cast() { return ['owner', 'man', 'copycat', 'already', 'needle', 'skip', 'broke', 'buyer', 'label', 'critic', 'boss', 'e7', 'guard', 'digger', 'heretic', 'girl', 'cust2', 'dude', 'regular']; }
+  function cast() { return ['owner', 'man', 'copycat', 'already', 'needle', 'skip', 'broke', 'buyer', 'label', 'critic', 'boss', 'e7', 'guard', 'digger', 'heretic', 'girl', 'cust2', 'dude', 'student', 'regular']; }
 
   // ===================================================================== 顏色解析
   function resolver(s) {

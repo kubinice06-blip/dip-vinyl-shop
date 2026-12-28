@@ -313,7 +313,7 @@ await section('6c 側面 dir:side', () => {
   //   （= 側面施工前 bd44488d3 的 chars.js 算出來的；要動正面／背面時才重算這個數）
   { const base = CH.normalize({ hairColor: 'u', topColor: 'navy', bottomColor: 'denim', skin: 's' }), specs = [];
     Object.keys(OLD).forEach(f => OLD[f].forEach(id => specs.push(Object.assign({}, base, { [f]: id }))));
-    CH.cast().forEach(id => specs.push(CH.npc(id)));
+    CH.cast().filter(id => id !== 'student').forEach(id => specs.push(CH.npc(id)));   // student＝v182 才加的
     let h = 2166136261, n = 0;
     for (const s of specs) for (const p of Object.keys(CH.POSES)) for (let f = 0; f < CH.POSES[p]; f++) for (const o of [{}, { flip: true }, { back: true }, { back: true, flip: true }, { mode: 'sprite', plain: true }]) {
       for (const ch of hashData(CH.compose(s, p, f, o))) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); n++;
