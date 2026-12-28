@@ -337,7 +337,7 @@ for (const [w, h] of SIZES) {
       record(7, sz, good(a) && a.keys === 'open,tags,deck,lose', `第一趟第 1 位：${a.k.join('、')}`);
       record(7, sz, good(b) && b.keys === 'open,tags,may,deck,heal,lose,atk,def', `打贏第 1 位之後：${b.k.join('、')}`);
       record(7, sz, good(c) && c.keys === 'open,tags,may,deck,wear,heal,lose,atk,def' && c.tx.wear.startsWith('出 5 次少 1 星'), `有黃點：多「聽膩」「${c.tx.wear}」`);
-      record(7, sz, good(d) && d.keys === 'open,tags,may,deck,swap,wear,heal,lose,atk,def,relic' && d.tx.tags === '剋他剋得到難剋差太多星比星比星數被剋你被扣' && d.tx.lose === '這一趟就結束；老闆說情，一輪能重打一次。' && d.tx.relic === '自動生效，最多帶三件。', `打完過一趟（十一行全開）：${d.k.join('、')}；左緣對齊 ${d.left.join()}、捲 ${d.sc}、底 ${d.bottom} ≤ ${h}`);
+      record(7, sz, good(d) && d.keys === 'open,tags,may,deck,swap,wear,heal,lose,atk,def,relic' && d.tx.tags === '剋他剋得到難剋差太多星比星比星數被剋你被扣' && d.tx.lose === '這一趟就結束；老闆說情，一趟能重打一次。' && d.tx.relic === '自動生效，最多帶三件。', `打完過一趟（十一行全開）：${d.k.join('、')}；左緣對齊 ${d.left.join()}、捲 ${d.sc}、底 ${d.bottom} ≤ ${h}`);
       // 打贏回幾：試煉 0／12 兩種，規則頁寫的＝引擎真的回的（一般、達人、藏家）
       const heal = await ev(page, () => { const E = window.DipLabEngine, C = window.DipLabContent, o = {}; for (const tier of [0, 12]) o[tier] = [1, 4, 5].map(pos => { const r = JSON.parse(JSON.stringify(window.__lab.run)); r.pending = null; r.duel = null; r.tier = tier; E.jumpTo(r, C, pos); r.pending = null; r.maxHp = 99; r.hp = 20; const f = E.startFight(r, C, {}); f.duel.p.hp = 20; f.duel.e.hp = 0; f.duel.over = { win: true, by: 'ko' }; E.finishFight(r, C); return r.hp - 20; }); return o; });
       const t12 = await at(8, 'r.tier = 12;'), txt = (H, T) => H[0] ? T.startsWith(`打贏回 ${H[0]}；達人 ${H[1]}、藏家 ${H[2]}。`) : T.startsWith(`打贏達人 ${H[1]}、藏家 ${H[2]}，別人不回。`);

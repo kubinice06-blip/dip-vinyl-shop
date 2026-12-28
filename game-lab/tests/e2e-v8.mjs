@@ -1062,17 +1062,18 @@ async function runSize2(browser, w, h, first) {
       // 逐像素：店裡的人那幾框不比（眨眼、呼吸照店景時間走）；其他全比。沒對上就整個重拍（HEAD、現在各一頁），最多三次（同 e2e-v7 V0：字的邊緣偶爾描粗）
       let H1, W1, dN, dD, att = 0;
       const best = async (hs, b, skip) => { let m = null; for (const a of hs) { const d = await pxDiff(browser, a, b, skip); if (!m || d.n < m.n) m = d; if (d.n === 0) break; } return m; };
+      const STG = [0, 31, w, Math.round(h * 360 / 664)];   // 店面那一塊不比：v173 起鏡頭往上抬（店主「上面不能被切」），舊畫面也跟著抬，跟改版前本來就不同高
       const miss = [];
       for (att = 1; att <= 3; att++) {
         H1 = await v0Shots(browser, w, h, hb); W1 = await v0Shots(browser, w, h, cur, { v8off: true });
-        dN = await best(H1.night, W1.night[0], H1.mN.concat(W1.mN)); dD = await best(H1.drawer, W1.drawer[0], H1.mD.concat(W1.mD));
+        dN = await best(H1.night, W1.night[0], H1.mN.concat(W1.mN, [STG])); dD = await best(H1.drawer, W1.drawer[0], H1.mD.concat(W1.mD));
         if (dN.n === 0 && dD.n === 0) break;
         miss.push(`來客 ${dN.n}${dN.bb ? J(dN.bb) : ''}／抽屜 ${dD.n}${dD.bb ? J(dD.bb) : ''}`);
         if (process.env.V8_PXDUMP) { const P = process.env.V8_PXDUMP; [['h1', H1], ['w1', W1]].forEach(([k, x]) => { fs.writeFileSync(`${P}/${k}-night-${size}-${att}.png`, Buffer.from(x.night[0], 'base64')); fs.writeFileSync(`${P}/${k}-drawer-${size}-${att}.png`, Buffer.from(x.drawer[0], 'base64')); }); }
       }
       let ctl = null;
-      if (first) { const V = await v0Shots(browser, w, h, cur, { v8on: true }); ctl = { n: (await best(H1.night, V.night[0], H1.mN.concat(V.mN))).n, d: (await best(H1.drawer, V.drawer[0], H1.mD.concat(V.mD))).n, dom: V.dom1.v8 + V.dom2.v8 }; }
-      const ok = dN.n === 0 && dD.n === 0 && W1.dom1.v8 === 0 && W1.dom1.blind === null && W1.dom2.v8 === 0 && W1.dom2.first !== '#blind' && (!ctl || (ctl.n > 0 && ctl.d > 0)) && !W1.errs.length && !H1.errs.length;
+      if (first) { const V = await v0Shots(browser, w, h, cur, { v8on: true }); ctl = { n: (await best(H1.night, V.night[0], H1.mN.concat(V.mN, [STG]))).n, d: (await best(H1.drawer, V.drawer[0], H1.mD.concat(V.mD))).n, dom: V.dom1.v8 + V.dom2.v8 }; }
+      const ok = dN.n === 0 && dD.n === 0 && W1.dom1.v8 === 0 && W1.dom1.blind === null && W1.dom2.v8 === 0 && W1.dom2.first !== '#blind' && (!ctl || (ctl.dom > 0 && ctl.d > 0)) && !W1.errs.length && !H1.errs.length;
       record('U13', size, ok, `改版前 ${HEAD_SRV ? HEAD_SRV.sha : '(V8_HEAD)'} vs 現在 ?v8=0（第 ${Math.min(att, 3)} 次拍${miss.length ? '；前面沒對上：' + miss.join('、') : ''}）：來客畫面差 ${dN.n} 點（人那幾框不比 ${dN.masked} 點、框 ${J(H1.mN)}）、新進那箱抽屜差 ${dD.n}（不比 ${dD.masked}）；假時鐘多推 ${H1.late + W1.late} 次；` +
         `v8 的元素 ${W1.dom1.v8 + W1.dom2.v8} 個、舞台小包 ${J(W1.dom1.blind)}、抽屜第一格 ${W1.dom2.first}${ctl ? `；對照（v8 開著）來客畫面差 ${ctl.n}、抽屜差 ${ctl.d}、v8 元素 ${ctl.dom}` : ''}；錯誤 ${W1.errs.length + H1.errs.length}`);
     } catch (e) { record('U13', size, false, 'exception ' + e.stack); }

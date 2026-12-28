@@ -12,7 +12,7 @@
 //   9  規則頁那一格寫「每出一次降一級」、不捲、不切；沒有那張表的規則卡（切磋、舊牌桌）學會零張、六張也不捲、六行一字不變、字 ≥12（SPEC §9.4-30）
 //   10 老闆第一次那句「出一次就降一級，看貼紙。」：第一次降級之後的下一手、等點、圈貼紙、只講一次；教相剋的先講
 //   11 打贏、壞了一張或兩張：小結算那一列講一次（兩張寫在同一列），後面不跳小卡；老闆補滿五張那句有講；重新整理不重演
-//   12 打輸、壞了：說情那一頁寫老闆補了哪張（三顆都在畫面裡），不跳小卡；選了之後不再講；重新整理回來那句還在
+//   12 打輸、壞了：說情那一頁寫老闆補了哪張（兩顆都在畫面裡），不跳小卡；選了之後不再講；重新整理回來那句還在
 //   13 六級貼紙在台上（五張、七張）：字完整、≥12 px、不壓到「剋他／被剋」、有雜音白底橘字、快壞整塊橘；中間那顆 15 px、不出畫面
 //   14 台上全部剛洗好（五張、七張）：疊著的貼紙要直就全部直、要橫就全部橫；字完整、不壓到底下的詞（SPEC §9.4-29）
 import { launch, newPage, record, results, sleep, Q, SEED, jsClick, waitScreen, duelReady, seedRun, tapHot, tapReady, openTitle as ot } from './e2e-lib.mjs';
@@ -194,9 +194,9 @@ for (const [W, H] of SIZES) {
   await T(12, { patch: BAG([1, 1, 4, 6, 5], { n: 5 }) }, async page => {
     await toDuel(page); for (let k = 0; k < 2; k++) { await rig(page, false, k === 1); await throwIt(page, await at(page, 'FAIR')); if (!k) await nextHand(page, W, H); }
     const menu = async () => { for (let j = 0; j < 30 && !(await page.$('.lb-dqopt')); j++) { await tapGo(page, W, H); await sleep(400); } await sleep(1300); return C(page, () => { const O = [...document.querySelectorAll('.lb-dqopt')].map(e => e.getBoundingClientRect()), n = document.querySelector('.lb-dqnote.worn'); return { t: n && n.innerText.replace(/\n/g, ''), n: O.length, in: O.every(r => r.bottom <= innerHeight + 1), card: !!document.querySelector('.cxcard.brk'), bag: window.__lab.run.bag.length }; }); };
-    const a = await menu(); await shot(page, 12); await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); const a2 = await menu(); await C(page, () => document.querySelectorAll('.lb-dqopt')[1].click()); await until(page, () => window.__lab.screen() === 'night', null, 9000); await sleep(2200); await shot(page, '12b');
+    const a = await menu(); await shot(page, 12); await openTitle(page, Q('')); await jsClick(page, '[data-a=cont]'); const a2 = await menu(); await C(page, () => document.querySelectorAll('.lb-dqopt')[0].click()); await until(page, () => window.__lab.screen() === 'night', null, 9000); await sleep(2200); await shot(page, '12b');
     const z = await C(page, () => ({ s: window.__lab.screen(), card: !!document.querySelector('.cxcard.brk'), news: window.__lab.run.cond.news.length }));
-    rec(12, a.t && /背包不滿五張，老闆補了(《.+》| \d 張)/.test(a.t) && a.n === 3 && a.in && !a.card && a.bag === 5 && a2.t === a.t && a2.in && z.s === 'night' && !z.card && z.news === 0 && !errs(page).length, { a, 重新整理: a2.t === a.t, z, e: errs(page) });
+    rec(12, a.t && /背包不滿五張，老闆補了(《.+》| \d 張)/.test(a.t) && a.n === 2 && a.in && !a.card && a.bag === 5 && a2.t === a.t && a2.in && z.s === 'night' && !z.card && z.news === 0 && !errs(page).length, { a, 重新整理: a2.t === a.t, z, e: errs(page) });
   });
   // ---------------------------------------------------------------- 13 六級都看得清楚
   for (const k of [5, 7]) await T(13, { patch: BAG([6, 5, 4, 3, 2, 1, 3, 2, 1], { n: k }) + (k === 7 ? 'r.handPlus = 2;' : '') }, async page => {
