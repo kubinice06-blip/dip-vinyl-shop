@@ -127,7 +127,7 @@ for (const [w, h] of SIZES) {
       await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(400); await ev(page, () => document.querySelector('[data-a=cont]').click());
       await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'), null, { timeout: 20000, polling: 100 });
       let S = [], T = 0; for (; T < 10; T++) { await page.touchscreen.tap(at.x, at.y); await sleep(430); S.push(await st()); } const a = S[S.length - 1];
-      record(5, sz, at.n === 3 && a.menu === 3 && !a.over, `輸了的選單：同一處半秒一下點 10 下，還在選單（${at.tx.slice(0, 5)}；${S.map(x => x.menu + (x.ask ? '問' : '')).join('→')}）`);
+      record(5, sz, at.n === 2 && a.menu === 2 && !a.over, `輸了的選單：同一處半秒一下點 10 下，還在選單（${at.tx.slice(0, 5)}；${S.map(x => x.menu + (x.ask ? '問' : '')).join('→')}）`);
       const q1 = await st(), ask = await ev(page, () => window.DipLabContent.flow.ui.retry.endAsk); await sleep(1000); if (!q1.ask) { await page.touchscreen.tap(at.x, at.y); await sleep(1000); } await page.touchscreen.tap(at.x, at.y); await sleep(500); const q3 = await st();
       record(5, sz, (q1.ask ? q1.sub : ask) === ask && !q1.over && q3.over, `按一次＝先問「${q1.sub}」、一路連點不算、停一下再按才結束`);
       await page.waitForFunction(() => document.querySelector('.lb-dq .nx.on') || window.__lab.screen() === 'end', null, { timeout: 15000, polling: 60 }); const seen = [];
@@ -277,12 +277,12 @@ for (const [w, h] of SIZES) {
     }
   }
   if (run(42)) {   // 一秒點三下以上：選項亮了之後第四下就算（「到這裡就好」一路點也不會結束）；吐司剛出來不偏到畫面外；標題「最遠」照正在打的這一趟
-    for (const [row, gap] of [[0, 250], [2, 250]]) {
+    for (const [row, gap] of [[0, 250], [1, 250]]) {
       const { ctx, page } = await open(w, h, { pos: 7, relics: [] }); try {
         await sleep(600); await tap(page, '[data-a=go]'); await duelReady(page, 30000); await sleep(400); await ev(page, () => { window.__lab.forceLose(); });
         await page.waitForFunction(() => { const c = document.querySelector('.kost.on.wait, .dl .callout.wait'); if (c) c.click(); return window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'); }, null, { timeout: 25000, polling: 120 });
         const adv = async () => { for (let k = 0; k < 12 && !(await ev(page, () => !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'))); k++) { await ev(page, () => { const e = document.querySelector('.lb-dq .nx.on'); if (e) document.querySelector('.lb-dq').click(); }); await sleep(220); } };
-        await adv(); await sleep(1200); if (row === 0) { const f = await ev(page, () => { const k = document.querySelector('.ti.skip'); return k ? [k.classList.contains('off'), +getComputedStyle(k).opacity] : null; }); record(42, sz, !!f && f[0] && f[1] < .5, `輸了的三個選項開著：⏩ 變淡（不透明度 ${f && f[1]}）`); }
+        await adv(); await sleep(1200); if (row === 0) { const f = await ev(page, () => { const k = document.querySelector('.ti.skip'); return k ? [k.classList.contains('off'), +getComputedStyle(k).opacity] : null; }); record(42, sz, !!f && f[0] && f[1] < .5, `輸了的兩個選項開著：⏩ 變淡（不透明度 ${f && f[1]}）`); }
         const at = await ev(page, row => { const e = document.querySelectorAll('.lb-dqopt')[row].getBoundingClientRect(); return { x: e.x + e.width / 2, y: e.y + e.height / 2 }; }, row);
         await page.reload(); await page.waitForSelector('[data-a=cont]', { timeout: 15000 }); await sleep(400); await ev(page, () => document.querySelector('[data-a=cont]').click()); await page.waitForFunction(() => window.__lab.screen() === 'scene' && document.querySelector('.lb-dq .nx.on, .lb-dqopt'), null, { timeout: 20000, polling: 100 });
         await ev(page, () => { const M = window.__m42 = { lit: 0, n: 0, at: 0 }; const f = () => { const m = document.querySelector('.lb-dq .menu'), o = document.querySelector('.lb-dqopt'); if (o && !M.lit && !m.classList.contains('arming')) { M.lit = 1; M.n = 0; } if (!o && M.lit && !M.at) M.at = M.n; requestAnimationFrame(f); }; f(); document.addEventListener('pointerdown', () => { M.n++; }, true); });
