@@ -67,3 +67,12 @@
 - 補查名單再加 #4400 Pepe Romero、#4369 Patrick Cowley《Menergy》
 - p086 待核：#4251 O.V. Wright 1971／1972 兩說、#4256 Oddział Zamknięty 卡 1984 黑膠（1983 卡帶）、#4294 Ordo Rosarius 2000／2001 兩說
 - 補查名單再加 #4259 OGRE YOU ASSHOLE、#4281 One Arc Degree、#4298 Orhan Gencebay
+- p087 待核：#4318 Klemperer Brahms 1 卡 1958（1956–57 錄音，發行年查不到）、#4345 Panocha 卡 1985（發行年查不到）、#4339 Pageant 第二／第三張說法不一
+- 補查名單再加 #4350 Parameter
+- p091 待核：#4515 Pure Saturday（1994／1995／1996 三說）、#4523 Pērkons 精選卡 1981 是錄音年（1994 發行）、#4529 Quartetto Italiano Schubert 卡 1977 是錄音年（1978 發行）、#4505 Pru 照泰國樂團寫（美國另有同名歌手 2000 年專輯）
+- 補查名單再加 #4523 Pērkons、#4525 Quadra、#4544 Quilapayún《Basta》
+- p089 待核：#4429 Vasks《Distant Light / Voices》卡 1997（約 1999 發行）；標籤：#4446 Phyllis Hyman《Living All Alone》卡有 hiphop（R&B／靈魂）
+- 補查名單再加 #4416 Peter Broggs、#4441 Phil Pratt
+- p090 待核：#4453 Pierre Henry《Le Voyage》卡 1967 沒驗到、#4457 Schaeffer《Musique concrète》BAM 兩張相近合輯沒定案、#4493《Viet Cong》發行時團名是 Viet Cong、#4500 Prism 照日本樂團寫；標籤：#4478 Pointer Sisters 有 hiphop、#4486 Port Blue 有 classical、#4495 Prince Alla 標 world（雷鬼）
+- 主線改：#4456、#4479、#4480 刪單一來源的感受句
+- 補查名單再加 #4486 Port Blue、#4491 Potato、#4495 Prince Alla
