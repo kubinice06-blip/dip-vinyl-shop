@@ -36,3 +36,6 @@
 - 補查名單再加（資料薄）：#3106 Ehnes《Bartók》、#3122 Jarcha、#3123 Heifetz《Scottish Fantasy》、#3138 Jazz Focus 65、#3142 Adebambo、#3145《Snowtown》
 - 待核年份：#3249 Talbot《The Lord's Supper》卡 1978（多數 1979）；補查名單再加 #3229 Digweed《Sydney》、#3231 Gluck《Orfeo》
 - 待核年份：#3375 Karimata《Pasti》卡 1986（1985／1987 兩說）、#3372 Růžička 卡 1980（1979）；補查名單再加（資料薄）：#3372 Růžička、#3375 Karimata、#3377 Böhm《四季》、#3394 Katedra、#3398 Stobart
+- 待核年份：#3193 Joe Bataan 卡 1971（多數 1972）、#3196 Henderson《Inner Urge》卡 1964 是錄音年（1966 發行）、#3307 José José《Secretos》卡 1984（1983）、#3315 Juan Gabriel 卡 1977 是錄音年（1978）、#3316 Juaneco 卡 1970（多數 1972）；標籤：#3313 Jr. Walker 卡有 hiphop，其實是 Motown 靈魂樂
+- 補查名單再加（資料薄）：#3158 Jerusalem Quartet、#3169 Jim Spencer、#3331 Jumprava、#3338 Junior Ross、#3349 K. Hand
+- 待核年份：#3408 灰野敬二卡 2017 是重發年（原版 1981）、#3420 Clarkson《Breakaway》卡 2003（2004-11 發行）；標籤：#3433 Dorham 卡有 world、#3446 Kerri Chandler 卡有 rock
