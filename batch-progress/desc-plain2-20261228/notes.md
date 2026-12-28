@@ -277,3 +277,35 @@
 - 身分／版本待核（重要）：#7067 Don Byas《Tenderly》查不到 1951 年有這個名字的唱片（只有 1986 年合輯）；#7057 Fischer-Dieskau《Schubert: Lieder Volume 1》分不出是哪一套。
 - 資料薄：#7054 DHAMIKA、#7069 Don Carlos & Gold、#7084 Doodle、#7098 dynArec、#7100 Earl Cunningham。
 - 主線審稿：#7051 Dexter Gordon 補上「次中音薩克斯風」（#7049、#7050 研究稿都有）。
+
+## p143
+- 年份待核：#7108 Elaheh 卡 1972 是數位上架灌檔日、#7147 Fareed Haque 1993／1994 兩說。
+- 資料薄：#7108、#7118 Emil Beaulieau、#7139 Exos《Eleventh》。
+- 主線審稿：逐張讀完，沒有改。
+
+## p144
+- 年份待核：#7168 Hubbard《Here to Stay》卡 1985（1976 首發）、#7192 George Russell《So What》1986／1987 兩說、#7193 George Young 卡 1987（1986-10）、#7199 Glenn Underground 1998／1999 兩說。
+- 資料薄（補查名單）：#7152 Filmmaker、#7164 Franklin Bruno、#7172 Freeform、#7174 FRICTION《Skin Deep》、#7175 Schönfeld & Katzenbeier、#7176 Fumio Watanabe、#7178、#7179 Funki Porcini、#7183 GENDEMA、#7193、#7196、#7197、#7199。
+- 主線審稿：#7183 GENDEMA 性別沒有來源，拿掉「他」。
+
+## p146
+- 年份待核：#7293 Irakere《Yemayá》卡 1997（1999）、#7292《Irakere II》1979／1980 兩說。
+- 資料薄（補查名單）：#7256 Hirofumi Goto、#7257 岡野等、#7259 Hoogway、#7294 Iron Cross。
+- 研究稿疑似有誤、稿子沒寫：#7253 松本英彦「1963 蒙特勒」疑為 Monterey；#7299 Jack Wilson〈Imagine〉應是同名異曲；#7276 Ike Quebec 吉他手與鼓手名字疑似對調。
+- 主線審稿：逐張讀完，沒有改。
+
+## p145
+- 年份待核：#7241 Luke the Drifter 卡 1955（1953）、#7245《In Dub Conference Vol. 3》1977／1978 兩說、#7210《Suite 4 y 20》1992／1993 兩說。
+- 資料薄（補查名單）：#7211、#7212 Googoosh、#7235 Habib Mohebian、#7236 Hang Raiji、#7244、#7245。
+- 主線審稿：#7210「替古巴政府說好話」改成原話的意思「說過古巴政權沒那麼糟」；#7218 Grant Green 刪「聽了會想睡」（評價）。
+
+## p147
+- 年份待核：#7301 Jackie McLean《'Bout Soul》1968／1969 兩說、#7311 Jagged Edge 卡 1998（1997-10）、#7321 Jan Dukes de Grey 卡 1969（1970-01 發行）、#7333 Como 1999／2000 兩說、#7334 Jeff Mills《From the 21st》1998／1999 兩說、#7335《The Power》2010／2011 兩說、#7344 McGriff 1970／1971 兩說、#7349 Jimmy Smith《Plain Talk》卡 1969（1968）。
+- 資料薄（補查名單）：#7312 Jah Warrior、#7328 Jazz Playaz、#7329、#7330 Jazzinuf、#7335、#7322、#7331、#7337、#7340、#7345、#7348。
+- 主線審稿：#7338 Jerry Butler 刪「用弦樂伴奏」（從下一張專輯推的）。
+
+## p148
+- 年份待核：#7358 Joe Lee Wilson 1975／1976 兩說、#7363 Calderazzo《To Know One》卡 1992（1991-12）、#7371 John Holt《A1 Disco Showcase》1980／1981 兩說、#7384 NG La Banda《Veneno》1997／1998 兩說、#7387 Judge 卡 1990（1991）。
+- 標籤待核：#7364、#7365 Jogging House 有 hiphop（ambient）。
+- 資料薄（補查名單）：#7353–#7355 jinsang 三張、#7370 John Davis、#7374 John Holt《My Desire》、#7383 Joona Toivanen、#7399 Noetinger。
+- 主線審稿：逐張讀完，沒有改。
