@@ -122,6 +122,12 @@
 .e17-op.e21-rk em,.e17-op.e21-bn em{font:700 15px/20px var(--mono);font-style:normal;margin-top:auto;} .e17-op.e21-rk .ax{font-size:13px;line-height:18px;padding:0 6px;}
 .e17-op button:disabled{opacity:.55;} .e17-op.e21-rk button.here{opacity:1;border-color:#c98f1e;background:#fff7df;}
 .e17-nt .sp{display:inline-block;width:14px;}
+/* v184 壓平會壓壞：每張下面掛片況貼紙、選了那張寫有多險、壓的時候先壓著 */
+.e21-g0{display:flex;justify-content:center;margin-top:3px;font-style:normal;} .e21-g0 .cz,.e21-rk0 .cz{display:none;} .e21-rk0 .cnd{margin-left:6px;}
+.e17 .e21-rk0 b{margin-right:8px;} .e17 .e21-rk0.r1,.e17 .e21-rk0.r2{color:#c25700;}
+.e17-po.e21-ps.go .cv{-webkit-animation:e21ps .5s steps(5) 2;animation:e21ps .5s steps(5) 2;}
+@-webkit-keyframes e21ps{0%,100%{-webkit-transform:scaleY(1);}50%{-webkit-transform:scaleY(.86);}} @keyframes e21ps{0%,100%{transform:scaleY(1);}50%{transform:scaleY(.86);}}
+@media (prefers-reduced-motion:reduce){.e17-po.e21-ps.go .cv{-webkit-animation:none!important;animation:none!important;}}
 .e21-cp{position:relative;width:96px;height:96px;margin:4px auto;} .lb-sheet.float.ev17 .e17 .e21-cp .ic17{position:absolute;left:0;top:0;width:96px;height:96px;background:none;border:0;transition:transform .22s ease-out;}
 .e21-cp.go{-webkit-animation:e21drop .3s cubic-bezier(.5,0,1,.6) 1,e21shake .15s linear .3s 4;animation:e21drop .3s cubic-bezier(.5,0,1,.6) 1,e21shake .15s linear .3s 4;}
 .lb-sheet.float.ev17 .e17 .e21-cp.open .ic17.a{-webkit-transform:translate(-8px,-12px) rotate(-22deg);transform:translate(-8px,-12px) rotate(-22deg);} .lb-sheet.float.ev17 .e17 .e21-cp.open .ic17.b{-webkit-transform:translateY(4px);transform:translateY(4px);} .e21-cp.s{margin:12px 0 0;}

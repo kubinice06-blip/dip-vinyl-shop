@@ -322,11 +322,13 @@
   }
   function mintFx() { try { return E().v8TagInfo(R(), C(), 'mint', { plain: true }).fx || ''; } catch (x) { return ''; } }
   function benchBody(e) {
+    if (S.done && S.done.bust) return end(K().cover(S.done.id), T('@bench.bust'), T('@bench.bustSub', { album: alb(S.done.id), g: S.done.g }));
     if (S.done) { var k0 = S.done.k; return end(K().cover(S.done.id), T('@bench.got.' + k0), T('@bench.gotSub.' + k0, { album: alb(S.done.id), n: (e.sleeve || {}).n })); }
     var k = S.sub;
     if (k) {
-      var x = e[k], ids = by(x.ids, 1); if (S.sel && ids.indexOf(S.sel) < 0) S.sel = null; var can = R().money >= x.price;
-      return '<h4>' + T('@bench.pick.' + k) + '</h4>' + row(ids) + (k === 'flat' ? gp(T('@bench.get.flat', { fx: mintFx() }), T('@bench.pay.flat')) : '') + foot([btn('up', at('@bench.back')), btn('go', !S.sel ? at('pick') : !can ? at('poor') : K().fill(at('@bench.go.' + k), { n: mt(x.price) }), { pri: true, off: !S.sel || !can })]);
+      var x = e[k], ids = by(x.ids, 1); if (S.sel && ids.indexOf(S.sel) < 0) S.sel = null; var can = R().money >= x.price, rk = x.risk || {}, q = S.sel ? rk[S.sel] : null, any = k === 'flat' && Object.keys(rk).length;
+      return '<h4>' + T('@bench.pick.' + k) + '</h4>' + row(ids, any ? { more: function (id) { return stars(id) + (rk[id] ? '<i class="e21-g0">' + cnd(rk[id].g) + '</i>' : ''); } } : null) + (k === 'flat' ? gp(T('@bench.get.flat', { fx: mintFx() }), T('@bench.pay.flat')) : '') +
+        (any ? '<p class="e17-nt e21-rk0' + (q ? ' r' + q.lv : '') + '">' + (q ? '<b>' + esc((at('@bench.risk') || [])[q.lv] || '') + '</b>' + T('@bench.drop') + cnd(q.to) : T('@bench.rule')) + '</p>' : '') + foot([btn('up', at('@bench.back')), btn('go', !S.sel ? at('pick') : !can ? at('poor') : K().fill(at('@bench.go.' + k), { n: mt(x.price) }), { pri: true, off: !S.sel || !can })]);
     }
     var w = H.washN ? H.washN() : null, one = function (id, ic, t, s, off, pr) { return '<button type="button" data-bn="' + id + '"' + (off ? ' disabled' : '') + '>' + icon(ic) + '<b>' + t + '</b><small>' + s + '</small>' + (pr ? '<em>' + pr + '</em>' : '') + '</button>'; }, L = [];
     if (w != null) L.push(one('wash', 'wash', T('@bench.wash'), w ? T('@bench.washN', { n: w }) : T('@bench.washNo'), !w, ''));
@@ -348,7 +350,13 @@
   function go21() {
     var w = S.q.w, x, id = S.sel;
     if (w === 'rack') { x = +S.sel; if (!act({ w: 'single', i: x })) return; S.done = { i: x }; sfx('needle'); return draw(); }
-    if (w === 'bench') { if (!act({ w: S.sub, id: id })) return; S.done = { k: S.sub, id: id }; sfx(S.sub === 'flat' ? 'slam' : 'pocket'); return draw(); }
+    if (w === 'bench') {
+      if (S.busy) return; var r0 = act({ w: S.sub, id: id }); if (!r0) return; var g0 = r0.effects.filter(function (q) { return q.x21 === S.sub; })[0] || {}; S.done = { k: S.sub, id: id, bust: !!g0.bust, g: g0.g };
+      if (S.sub !== 'flat') { sfx('pocket'); return draw(); }
+      // 壓平：先壓著，再看有沒有壓壞
+      var h1 = S.el.offsetHeight, k1 = S.el.querySelector('.e16'); hold(); S.el.style.minHeight = h1 + 'px'; k1.innerHTML = '<div class="e17-po e21-ps go"><span class="cv">' + K().cover(id) + '</span><div class="x"><b>' + esc(alb(id)) + '</b><span>' + T('@bench.going') + '</span></div></div>'; sfx('slam');
+      later(function () { S.busy = false; sfx(S.done.bust ? 'hurt' : 'ding'); draw(); }, rm() ? 200 : 1000); return;
+    }
     // 扭蛋：先搖、掉下來、打開，再看是什麼
     if (S.busy) return; var r = act({ w: 'caps', have: H.capsHave ? H.capsHave().ids : [] }); if (!r) return; var g = (r.effects.filter(function (q) { return q.x21 === 'caps'; })[0] || {}).got; S.done = g; if (g && g.wear && H.capGot) H.capGot(g.wear);
     var h0 = S.el.offsetHeight, k = S.el.querySelector('.e16'); hold(); S.el.style.minHeight = h0 + 'px'; k.innerHTML = K().says(H.head ? H.head('owner', 40) : '', T('@caps.say')) + capPic('go'); sfx('crate');

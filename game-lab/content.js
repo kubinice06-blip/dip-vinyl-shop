@@ -3286,11 +3286,11 @@
   C.v21 = {
     on: true,
     single: { per: 3, intro: { price: 300, n: 1 }, warm: { price: 400, n: 3 }, hit: { price: 200, n: 500 }, slow: { price: 300, n: 3 }, theme: { price: 500, n: 1 } },
-    bench: { sleeve: { price: 300, n: 2 }, flat: { price: 500 } },
+    bench: { sleeve: { price: 300, n: 2 }, flat: { price: 500, bust: [0.1, 0.15, 0.25, 0.35, 0.5] } },   // bust：壓壞的機會，照片況 NEW、NM+、NM、VG+、VG（店主 2026-12-28「工作台的平整 可能會把唱片壓壞減損片況值」）：壓壞＝降一級、沒貼到平整；FAIR 不收
     caps: { price: 300, max: 3, wear: 0.65, hp: 2, cash: 500, cash0: 200, ids: ['cap01', 'cap02', 'cap03', 'cap04', 'cap05', 'cap06', 'cap07', 'cap08', 'cap09', 'cap10', 'cap11', 'cap12'] },
     ui: {
       rack: { t: '七吋單曲', say: '挑一張，下一場開打先放。', fx: { intro: ['開場曲', '第一手 +{n} 星'], warm: ['暖場曲', '他聲望 −{n}'], hit: ['熱門曲', '贏了多 ${n}'], slow: ['慢歌', '贏了聲望 +{n}'], theme: ['主打歌', '{a} +{n} 星'] }, go: '買 ${n}', gone: '買走了', on: '下一場放', full: '一場放一張，打完再來挑。', got: '下一場就放這張', no: '打贏傳說藏家，換一批新的。' },
-      bench: { t: '工作檯', wash: '洗唱片', washN: '{n} 張要洗', washNo: '都很乾淨', sleeve: '換新內袋', sleeveS: '播 {n} 次不變舊', flat: '壓平', flatS: '貼上平整', pick: { sleeve: '哪一張換新內袋？', flat: '哪一張拿去壓？' }, done: '打完再來', none: '沒有能弄的', get: { flat: '{fx}' }, pay: { flat: '下一場不能用' }, go: { sleeve: '換上 ${n}', flat: '壓下去 ${n}' }, got: { sleeve: '換好了', flat: '壓著了' }, gotSub: { sleeve: '《{album}》接下來播 {n} 次都不會變舊。', flat: '《{album}》要壓一個晚上，打完下一場拿回來。' }, back: '回上一頁' },
+      bench: { t: '工作檯', wash: '洗唱片', washN: '{n} 張要洗', washNo: '都很乾淨', sleeve: '換新內袋', sleeveS: '播 {n} 次不變舊', flat: '壓平', flatS: '貼上平整，有風險', pick: { sleeve: '哪一張換新內袋？', flat: '哪一張拿去壓？' }, done: '打完再來', none: '沒有能弄的', get: { flat: '{fx}' }, pay: { flat: '下一場不能用' }, rule: '越舊越容易壓壞，壓壞降一級。', risk: ['還算穩', '有點冒險', '很冒險'], drop: '壓壞變', bust: '壓壞了', bustSub: '《{album}》沒壓平，片況剩 {g}。', going: '壓下去了……', go: { sleeve: '換上 ${n}', flat: '壓下去 ${n}' }, got: { sleeve: '換好了', flat: '壓著了' }, gotSub: { sleeve: '《{album}》接下來播 {n} 次都不會變舊。', flat: '《{album}》要壓一個晚上，打完下一場拿回來。' }, back: '回上一頁' },
       caps: { t: '扭蛋機', say: '帽子、眼鏡、衣服，還有一些小東西。', go: '轉一次 ${n}', again: '再轉一次 ${n}', left: '還能轉 {n} 次', out: '打完再來', set: '衣服 {n}／{m}', wear: '穿上', worn: '穿上了', gotSub: '收進衣櫃了', pk: '放進口袋，對決時用', hp: '一包糖果', cash: '老闆塞的 ${n}', cashSub: '扭蛋裡包著錢' },
       pre: { sg: '{x}：{fx}' }, settle: { hit: '熱門曲 +${n}', slow: '慢歌 聲望 +{n}' },
       try: { sec: '這次加的：店面重排', rack: '七吋單曲', rackSub: '走到轉架前', bench: '工作檯', benchSub: '洗、換內袋、壓平', caps: '扭蛋機', capsSub: '錢給你帶夠' }

@@ -6609,7 +6609,7 @@
   function v21Cfg(content) {
     const c = content && content.v21; if (!isPlain(c) || c.on !== true || !isPlain(c.single) || !isPlain(c.bench) || !isPlain(c.caps)) return null;
     const S = c.single, B = c.bench, G = c.caps;
-    return SG_K.every(k => isPlain(S[k]) && nat(S[k].price) && posInt(S[k].n)) && posInt(S.per) && S.per <= SG_K.length && isPlain(B.sleeve) && nat(B.sleeve.price) && posInt(B.sleeve.n) && isPlain(B.flat) && nat(B.flat.price) &&
+    return SG_K.every(k => isPlain(S[k]) && nat(S[k].price) && posInt(S[k].n)) && posInt(S.per) && S.per <= SG_K.length && isPlain(B.sleeve) && nat(B.sleeve.price) && posInt(B.sleeve.n) && isPlain(B.flat) && nat(B.flat.price) && (B.flat.bust == null || (Array.isArray(B.flat.bust) && B.flat.bust.length > 0 && B.flat.bust.every(rate01))) &&
       nat(G.price) && posInt(G.max) && rate01(G.wear) && posInt(G.hp) && posInt(G.cash) && posInt(G.cash0) && G.cash0 < G.price && Array.isArray(G.ids) ? c : null;
   }
   const v21On = (run, content) => v17Has(run, 'sup') && !!v21Cfg(content);
@@ -6621,13 +6621,19 @@
     const L = SG_K.slice().sort((a, b) => v21H(run, 'sg#' + R + '#' + a) - v21H(run, 'sg#' + R + '#' + b)).slice(0, N.per), A = ATTRS.slice().sort((a, b) => v21H(run, 'sa#' + R + '#' + a) - v21H(run, 'sa#' + R + '#' + b));
     return { L: L.map((k, i) => ({ i, k, a: A[i % 3], n: N[k].n, price: N[k].price, st: G.includes(i) ? 1 : 0 })), on: X && isPlain(X.sg) ? X.sg.i : null };
   }
-  // 工作檯：洗唱片（走原本的 wash）、換新內袋（一位客人一次）、壓平（一位客人一次；下一場不能用）→ { sleeve:{ids, price, n, done}, flat:{ids, price, done} }；沒有那個規則＝null
+  // 工作檯：洗唱片（走原本的 wash）、換新內袋（一位客人一次）、壓平（一位客人一次；下一場不能用）→ { sleeve:{ids, price, n, done}, flat:{ids, price, done, risk? {id: {lv 0 還算穩｜1 有點冒險｜2 很冒險, g 現在, to 壓壞變} }} }；沒有那個規則＝null
+  //   壓平會壓壞（店主 2026-12-28；C.v21.bench.flat.bust）：照現在的片況、越舊越容易；壓壞＝降一級（older17）、籤沒貼到、馬上還你。只剩一次的不收（不會壓到報廢）。沒有片況的一趟＝不會壞
+  function flatRisk(run, content, id) {
+    const B = v21Cfg(content).bench.flat.bust; if (!B || !condOn(run) || !run.cond.k.v15) return null; const K = run.cond.k, h = condPeek(run, id).h, i = condIdx(K, h), p = B[Math.min(i, B.length - 1)];
+    return { p, last: h < 2, lv: p <= 0.15 ? 0 : p <= 0.35 ? 1 : 2, g: K.grades[i].k, to: K.grades[condIdx(K, Math.max(1, h - 1))].k };
+  }
   function benchOf(run, content) {
     if (!v21On(run, content)) return null;
+    const risk = {}, sound = id => { const q = flatRisk(run, content, id); if (!q) return true; if (q.last) return false; risk[id] = { lv: q.lv, g: q.g, to: q.to }; return true; };
     const N = v21Cfg(content).bench, D = isPlain(run.bn21) && run.bn21.pos === run.pos ? run.bn21 : {}, held = held17(run), room = src17(run, run).bag.length > CFG.handSize;
     const mid = isPlain(run.sup17) && Array.isArray(run.sup17.L) ? run.sup17.L.filter(x => x && x.k === 'polish' && x.st === 1).map(x => x.id) : [], ok = id => !held.includes(id) && !mid.includes(id);
     return { sleeve: condOn(run) && run.cond.k.v15 ? { ids: run.bag.filter(id => rec17(run, content, id) && ok(id) && !slvOf(run, id)), price: N.sleeve.price, n: N.sleeve.n, done: !!D.sleeve } : null,
-      flat: v8On(run, 'tag') ? { ids: room ? run.bag.filter(id => own17(run, content, id) && ok(id) && !tagOf(run, id)) : [], price: N.flat.price, done: !!D.flat } : null };
+      flat: v8On(run, 'tag') ? { ids: room ? run.bag.filter(id => own17(run, content, id) && ok(id) && !tagOf(run, id) && sound(id)) : [], price: N.flat.price, done: !!D.flat, risk } : null };
   }
   // 扭蛋機：一位客人最多轉幾次 → { price, max, left, can, got 最後一顆 }
   function capsOf(run, content) {
@@ -6646,9 +6652,11 @@
     }
     if (ch.w === 'sleeve' || ch.w === 'flat') {
       const e = benchOf(run, content)[ch.w]; if (!e) return fail('off'); if (e.done) return fail('done'); if (!e.ids.includes(ch.id)) return fail('badPick'); if (run.money < e.price) return fail('money');
-      if (ch.w === 'flat') { const t = tagSet(run, content, ch.id, 'mint'); if (!t.ok) return fail(t.error); const Y = nxNew(run); Y.hold = (Array.isArray(Y.hold) ? Y.hold : []).concat(ch.id); effects.push({ tagCard: ch.id, k: 'mint' }); }
+      const q = ch.w === 'flat' ? flatRisk(run, content, ch.id) : null, bust = !!q && v21H(run, 'flat#' + run.pos + '#' + ch.id) < q.p;
+      if (bust) older17(run, ch.id);
+      else if (ch.w === 'flat') { const t = tagSet(run, content, ch.id, 'mint'); if (!t.ok) return fail(t.error); const Y = nxNew(run); Y.hold = (Array.isArray(Y.hold) ? Y.hold : []).concat(ch.id); effects.push({ tagCard: ch.id, k: 'mint' }); }
       else { if (!isPlain(run.slv17)) run.slv17 = {}; run.slv17[ch.id] = e.n; }
-      pay(e.price); if (!(isPlain(run.bn21) && run.bn21.pos === run.pos)) run.bn21 = { pos: run.pos }; run.bn21[ch.w] = 1; return ok({ id: ch.id, spend: e.price });
+      pay(e.price); if (!(isPlain(run.bn21) && run.bn21.pos === run.pos)) run.bn21 = { pos: run.pos }; run.bn21[ch.w] = 1; return ok(Object.assign({ id: ch.id, spend: e.price }, bust ? { bust: 1, g: q.to } : {}));
     }
     if (ch.w === 'caps') {
       const e = capsOf(run, content), G = C1.caps; if (e.left < 1) return fail('done'); if (!e.can) return fail('money');

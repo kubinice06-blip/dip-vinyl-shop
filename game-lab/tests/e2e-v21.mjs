@@ -32,13 +32,22 @@ for (const [W, H] of SZ) {
     await tapReady(page, '[data-a=go]'); await waitScreen(page, 'pre'); await sleep(700); const t = await page.evaluate(() => document.querySelector('#app, body').innerText), name = await page.evaluate(k => window.DipLabContent.v21.ui.rack.fx[k][0], s.nx17.sg.k);
     rec(1, sz, o && n === 3 && !f.length && !f2.length && s.money < m && s.sg21.got.join() === '1' && no === 0 && here === 1 && t.includes(name) && !errs.length, { o, n, f, f2, m: [m, s.money], sg: s.nx17.sg, no, here, name, pre: t.includes(name), errs }); await ctx.close();
   });
+  // 壓平會壓壞（v184）：先在一份拷貝上試哪一張會壓好、哪一張會壓壞（結果是定好的，不會重抽）
+  const flatIds = page => page.evaluate(() => { const r = JSON.parse(localStorage.dipGameLab_v1).run, E = window.DipLabEngine, C = window.DipLabContent, o = {}; for (const id of E.benchOf(r, C).flat.ids) { const z = JSON.parse(JSON.stringify(r)), x = E.choose(z, C, { type: 'x21', w: 'flat', id }).effects.find(y => y.x21 === 'flat'), k = x.bust ? 'bust' : 'ok'; if (!o[k]) o[k] = id; } return o; });
   // 2 工作檯：換內袋、壓平，各一次；鏡頭看得到工作檯；洗唱片走到這裡
   item(2, async () => {
     const { ctx, page, errs } = await shop(W, H, 'r.bag.slice(0,3).forEach(function(id){r.cond.c[id].h=2;});'), bad = [], o = await open(page, 'x21-bench'); bad.push(...await fit(page, 'x21-bench'));
-    for (const k of ['sleeve', 'flat']) { if (k === 'flat') await open(page, 'x21-bench'); await page.locator(`[data-bn=${k}]`).click(); await sleep(500); await page.locator('[data-pick]').first().click(); await sleep(450); bad.push(...(await fit(page, 'x21-bench')).map(q => k + ' ' + q)); await page.locator('[data-ev=go]').click(); await sleep(500); await page.locator('.lb-sheet.ev17 .lb-btn').last().click(); await sleep(500); }
+    for (const k of ['sleeve', 'flat']) { if (k === 'flat') await open(page, 'x21-bench'); await page.locator(`[data-bn=${k}]`).click(); await sleep(500); await (k === 'flat' ? page.locator(`[data-pick="${(await flatIds(page)).ok}"]`) : page.locator('[data-pick]').first()).click(); await sleep(450); bad.push(...(await fit(page, 'x21-bench')).map(q => k + ' ' + q)); await page.locator('[data-ev=go]').click(); await sleep(k === 'flat' ? 1600 : 500); await page.locator('.lb-sheet.ev17 .lb-btn').last().click(); await sleep(500); }
     const s = (await saved(page)).run; await open(page, 'x21-bench'); const dis = await page.evaluate(() => [...document.querySelectorAll('[data-bn]')].map(q => q.dataset.bn + (q.disabled ? 0 : 1)).join()); await page.locator('[data-bn=wash]').click(); await sleep(2600);
     const w = await page.evaluate(() => { const q = document.querySelector('.ec-wash'), p = window.__lab.stage.pos('p'); return [!!q, p && Math.round(p.x), p && Math.round(p.y)]; });
     rec(2, sz, o && !bad.length && s.bn21.sleeve === 1 && s.bn21.flat === 1 && Object.values(s.slv17 || {}).includes(2) && Object.values(s.tag || {}).includes('mint') && dis === 'wash1,sleeve0,flat0' && w[0] && Math.abs(w[1] - 206) < 4 && !errs.length, { o, bad, bn: s.bn21, dis, w, errs }); await ctx.close();
+  });
+  // 10 壓平壓壞（店主 2026-12-28「工作台的平整 可能會把唱片壓壞減損片況值」）：挑之前寫越舊越容易、挑了寫多險跟壞了變哪一級；壓壞＝付錢、降一級、沒有平整、下一場照用；重新整理還是一樣
+  item(10, async () => {
+    const { ctx, page, errs } = await shop(W, H, 'r.bag.forEach(function(id,i){E.condOf(r,id);r.cond.c[id]={h:2+i%5,w:0};});'), id = (await flatIds(page)).bust, h0 = (await saved(page)).run.cond.c[id].h, m = (await saved(page)).run.money, o = await open(page, 'x21-bench'), U = await page.evaluate(() => window.DipLabContent.v21.ui.bench), tx = () => page.evaluate(() => document.querySelector('.lb-sheet.ev17').innerText);
+    await page.locator('[data-bn=flat]').click(); await sleep(450); const t0 = await tx(), n = await page.evaluate(() => [document.querySelectorAll('[data-pick]').length, document.querySelectorAll('[data-pick] .e21-g0 .cnd').length]), bad = await fit(page, 'x21-bench');
+    await page.locator(`[data-pick="${id}"]`).click(); await sleep(400); const t1 = await tx(); bad.push(...await fit(page, 'x21-bench')); await page.locator('[data-ev=go]').click(); await sleep(250); const t2 = await tx(); await sleep(1500); const t3 = await tx(); bad.push(...await fit(page, 'x21-bench')); const s = (await saved(page)).run;
+    rec(10, sz, o && id && !bad.length && t0.includes(U.rule) && n[0] > 1 && n[0] === n[1] && U.risk.some(q => t1.includes(q)) && t1.includes(U.drop) && t2.includes(U.going) && !t2.includes(U.bust) && t3.includes(U.bust) && s.cond.c[id].h === h0 - 1 && s.money === m - 500 && !(s.tag || {})[id] && !((s.nx17 || {}).hold || []).includes(id) && !errs.length, { o, id, h: [h0, s.cond.c[id].h], bad, n, t1: t1.slice(-60), t3: t3.slice(0, 60), errs }); await ctx.close();
   });
   // 3 扭蛋：三次、衣服進衣櫃、穿上、衣櫃那頁看得到；第四次轉不了
   item(3, async () => {
