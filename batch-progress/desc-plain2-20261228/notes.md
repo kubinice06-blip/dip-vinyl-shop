@@ -63,3 +63,7 @@
 - 補查名單再加 #4095 Mr. Sirius《Dirge》、#4079 Rosenthal、#4096 mt. fujitive
 - p085 待核：#4208 Harnoncourt《The Symphonies》內容只有第四、五號、#4226 Nocturnal Emissions 卡 1981（一說 1980）、#4221 No Brain 第一張正規專輯兩說
 - 補查名單再加 #4204 Night Lovell、#4207 Nikhil Banerjee、#4217／#4218 Nisvanis
+- p088 待核：#4393 Pavement《Summer Babe》卡 1993（單曲 1991）、#4400 Pepe Romero《Aranjuez》同一組人 1992 另有重錄版
+- 補查名單再加 #4400 Pepe Romero、#4369 Patrick Cowley《Menergy》
+- p086 待核：#4251 O.V. Wright 1971／1972 兩說、#4256 Oddział Zamknięty 卡 1984 黑膠（1983 卡帶）、#4294 Ordo Rosarius 2000／2001 兩說
+- 補查名單再加 #4259 OGRE YOU ASSHOLE、#4281 One Arc Degree、#4298 Orhan Gencebay
