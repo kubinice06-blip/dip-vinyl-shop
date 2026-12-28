@@ -35,3 +35,4 @@
 - 待核標籤：#3119《janet.》卡只標 hiphop（以 R&B 為主）、#3142 Jean Adebambo 卡標 world／soul（英國雷鬼 lovers rock）；年份：#3144 Caussimon 卡 1970 是錄音年（1971 發行）
 - 補查名單再加（資料薄）：#3106 Ehnes《Bartók》、#3122 Jarcha、#3123 Heifetz《Scottish Fantasy》、#3138 Jazz Focus 65、#3142 Adebambo、#3145《Snowtown》
 - 待核年份：#3249 Talbot《The Lord's Supper》卡 1978（多數 1979）；補查名單再加 #3229 Digweed《Sydney》、#3231 Gluck《Orfeo》
+- 待核年份：#3375 Karimata《Pasti》卡 1986（1985／1987 兩說）、#3372 Růžička 卡 1980（1979）；補查名單再加（資料薄）：#3372 Růžička、#3375 Karimata、#3377 Böhm《四季》、#3394 Katedra、#3398 Stobart
