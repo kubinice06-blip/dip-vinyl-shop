@@ -52,7 +52,7 @@ async function toDuel(page) {
   await waitScreen(page, 'night'); await sleep(400);
   // 來客畫面兩顆鈕（want.js）：點哪一顆就是講好哪一樣 → 照種的 want15.pick 那一顆點（[data-a=go] 永遠是左邊那顆）
   await tapReady(page, await page.evaluate(() => { const w = (window.__lab.run || {}).want15; return w && w.pick === 1 && document.querySelector('.wt-b[data-want="1"]') ? '.wt-b[data-want="1"]' : '[data-a=go]'; }), 8000);
-  for (let k = 0; k < 80; k++) {
+  for (let k = 0; k < 200; k++) {
     const s = await page.evaluate(() => [window.__lab.screen(), !!document.querySelector('.lb-dqopt'), !!document.querySelector('.lb-dq .nx.on')]);
     if (s[0] === 'duel') break;
     if (s[1]) await tapReady(page, '.lb-dqopt', 3000); else if (s[2]) await jsClick(page, '.lb-dq');
