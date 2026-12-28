@@ -153,7 +153,7 @@ summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
 </main>
 <main class="edit" id="editr" hidden>
   <h2>改內文</h2>
-  <p>最上面是新寫法的 64 份，先講心聲，再推唱片，旁邊有寫他選了什麼。下面是舊的七組。混著抽的時候，也是從這裡面挑。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
+  <p>最上面是新寫法的 64 份，用生活裡的小事講他的心情，旁邊有寫他選了什麼。下面是舊的七組。混著抽的時候，也是從這裡面挑。不用一份一份改，玩的時候覺得不對，按「這份不行」就好。</p>
   <div id="ls"></div>
 </main>
 <div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
@@ -249,8 +249,8 @@ const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight
 const opt = (g, i, c) => SET[g][i].o[c];
 function build() {
   $('lq').innerHTML = [...ORD.flatMap(g => SET[g]), ...D.q.filter(q => !D.sets.flat().includes(q.id))].map(qi).join('');
-  const hi = x => item(x.id, `<div class="cd">${im(x.k, x)}<h3>${esc(x.a)}《${esc(x.b)}》</h3></div><p class="was"><b>他選了</b>${[...x.k].map((c, n) => esc(SET[0][n].o[c])).join('／')}</p>${lab(x.id, 0, '心聲', 'big')}${lab(x.id, 1, '為什麼會這樣')}${lab(x.id, 2, '推哪張唱片')}${acts(x.id, '這份不要')}`);
-  $('ls').innerHTML = `<h2 class="more">新寫法 ${Object.keys(D.heart).length} 份</h2><details id="fresh"><summary><span>先講心聲，再推唱片</span><em></em></summary><div>${Object.values(D.heart).map(hi).join('')}</div></details>` + ORD.map(g => SET[g][0].o.map((o, a) => `<h2 class="more">第${NUM[g]}組　${esc(o)}</h2>` + KEYS.filter(k => gi(k) === g && +k.at(-3) === a).map(k => `<details><summary><span>${esc(opt(g, 1, k.at(-2)))}<br>${esc(opt(g, 2, k.at(-1)))}</span><em></em></summary><div>${D.read[k].map(x => ni(k, x)).join('')}</div></details>`).join('')).join('')).join('');
+  const hi = x => item(x.id, `<div class="cd">${im(x.k, x)}<h3>${esc(x.a)}《${esc(x.b)}》</h3></div><p class="was"><b>他選了</b>${[...x.k].map((c, n) => esc(SET[0][n].o[c])).join('／')}</p>${lab(x.id, 0, '標題', 'big')}${lab(x.id, 1, '生活裡的小事')}${lab(x.id, 2, '唱片')}${acts(x.id, '這份不要')}`);
+  $('ls').innerHTML = `<h2 class="more">新寫法 ${Object.keys(D.heart).length} 份</h2><details id="fresh"><summary><span>生活裡的小事，再接到唱片</span><em></em></summary><div>${Object.values(D.heart).map(hi).join('')}</div></details>` + ORD.map(g => SET[g][0].o.map((o, a) => `<h2 class="more">第${NUM[g]}組　${esc(o)}</h2>` + KEYS.filter(k => gi(k) === g && +k.at(-3) === a).map(k => `<details><summary><span>${esc(opt(g, 1, k.at(-2)))}<br>${esc(opt(g, 2, k.at(-1)))}</span><em></em></summary><div>${D.read[k].map(x => ni(k, x)).join('')}</div></details>`).join('')).join('')).join('');
 }
 const undone = {};
 function mark(id, fill) {      // 只動這一塊的樣子；正在打字的那格不碰
