@@ -107,3 +107,5 @@
 - 補查名單再加 #5262 The Dawn、#5267 Deep Freeze Mice、#5269 The Deli、#5275 Pullen-Adams、#5283 Gospelettes、#5292 Famous Ward Singers
 - p107 待核：#5302 Four Tops《Reach Out》卡 1971（1967）、#5312 Great Jazz Trio 卡 1978（1977）、#5332《3 + 3》卡 1972（1973）、#5316 The Hacker 1999／2000 兩說、#5321 Gesualdo 1991／1992 兩說、#5322 Ockeghem 卡 1984 是錄音年（1989 首發）；主線改：#5342 註明樂評說
 - 補查名單再加 #5301 Force of Music、#5342 The Itals、#5316 The Hacker
+- p109 待核：#5430 Overnight Players 1980／1981 兩說、#5435 The Persuaders 卡 1971 是單曲年（專輯 1972）、#5406《Chant》錄音地點說法不一；標籤：#5418、#5421、#5439 卡有 hiphop（靈魂樂／doo-wop）
+- 補查名單再加 #5424 The Observatory《Catacombs》
