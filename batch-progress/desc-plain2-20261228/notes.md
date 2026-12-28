@@ -93,3 +93,11 @@
 - 補查名單再加 #5003 Steve Poindexter、#5014 sToa、#5015 Stompin' Ground
 - p098 待核：#4868 Siekiera 卡 1984 是錄音年（2008 發行）、#4888 Sippie Wallace 卡 1966（1967）、#4869 Silas Hogan 1971／1972 兩說、#4893 Skepticism 1997／1998 兩說、#4858 Cherkassky 生年和 80 歲對不上；主線改：#4860 第一句註明是團員多年後的說法
 - 補查名單再加 #4886 Sinke Dûs、#4860 SIANspheric、#4875 Silly Fools《Mint》、#4871 Silent Scream、#4872 Silicon Scally
+- p102 待核：#5054 Susan Cadogan 卡 1975（1976？）、#5066 Richter／Borodin Franck 錄音年 1981／1986 兩說、#5081 Syl Johnson 1968／1969 兩說、#5076 Sweet Charity《Pelarian》查不到曲目表
+- 補查名單再加 #5085 Synopsis、#5083 Syleena Johnson
+- p104 待核：#5157 Tetrack 卡 1978（1980）
+- 補查名單再加 #5190 Benny Green、#5156 Tete Montoliu《Tete!》
+- p103 待核：#5125《Tappa Zukie in Dub》卡 1976（1977）；標籤：#5136 Teddy Pendergrass 有 world、#5139《TP》有 jazz（都是費城靈魂樂）
+- 補查名單再加 #5108 宮坂高史、#5123 Tanzmuzik、#5125 Tappa Zukie in Dub、#5129 Tashi、#5130 Tatevik Oganesyan
+- p099 標籤：#4918 Smokey Robinson《Make It Happen》卡有 hiphop（Motown 靈魂樂）
+- 補查名單再加 #4949 Sounds From the Ground、#4926 Sofa Surfers、#4935 Sonia Rosa／大野雄二
