@@ -69,3 +69,10 @@
 ## 第 10 批
 - 刪 480（6 首 EP，只有店家一個來源）、484、487（年份只有店家頁更新日、沒有第二個來源）。
 - 盤名照官方：《Voodoo of the Godsent》《A Way to Find the Day》《Dive Reflex Service 01》。
+- 458 E Ruscha V《Thinking A View》找不到可靠封面，刪（簡介已寫好在 `write/b10-w1.json`）；488 Gebo 盤名與封面無法確認，刪。
+- 第 7 批漏研究的 6 張與第 10 批最後 10 張由主線自己寫（`write/b7-w3.json`、`write/b10-w2.json`）。
+
+## 收尾
+- 472 張 → 上架 433 張，刪 39 張（逐張理由在 `drop.json`）。
+- 子曲風：Spotify／Last.fm 查不到標籤的 369 位藝人照研究稿寫進 `genre-artist-map.json`（`18-genre-map.py`），只在標籤落空時生效。
+- Spotify：額度用完的標 deferred，另一個工作階段的 `media-gaps` 線會掃全池缺口，這裡不重複補。

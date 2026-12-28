@@ -2737,12 +2737,19 @@
     "note": "研究→寫作→主線審稿。"
    },
    "preview": {
-    "status": "unavailable",
-    "url": "",
-    "source": "none",
-    "httpStatus": 0,
-    "checkedAt": "2026-12-28T01:02:38Z",
-    "note": "Apple 沒有這張可試聽的檔。"
+    "status": "ready",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/81/93/22/81932288-ffc0-a411-548e-0a20ecfcc5bf/mzaf_17737232945420029154.plus.aac.p.m4a",
+    "source": "apple",
+    "httpStatus": 200,
+    "checkedAt": "2026-12-28T02:02:44.656Z",
+    "appleCollectionId": "1705349103",
+    "storefront": "US",
+    "collectionExplicitness": "notExplicit",
+    "appleArtistName": "Paul White",
+    "appleCollectionName": "Paul White And The Purple Brain",
+    "trackName": "Come Back",
+    "note": "Apple 1705349103「Paul White And The Purple Brain」。",
+    "popularity": "deezer-rank"
    },
    "published": {
     "cardCatalog": true,
