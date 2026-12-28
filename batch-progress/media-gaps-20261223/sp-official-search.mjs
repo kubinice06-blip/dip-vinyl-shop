@@ -18,7 +18,8 @@ const todo = J('inventory.json').filter(c => c.spotify !== 'url' && off[c.kvKey]
   const p = prev.get(c.kvKey), u = dz.get(c.kvKey)?.upcs || []; return { c, o: off[c.kvKey], u: p?.upcDone ? null : u[0], strong: !!u[0]?.strong, text: !p?.textDone, p }; })
   .filter(t => !t.p?.found && ((MODE !== 'text' && t.u) || (MODE !== 'upc' && t.text)));
 const now = await kvBulk(todo.map(t => t.c.kvKey)); for (let i = todo.length - 1; i >= 0; i--) if (now.get(todo[i].c.kvKey)?.spotifyUrl) todo.splice(i, 1);
-todo.sort((a, b) => (!!b.u && b.strong) - (!!a.u && a.strong) || !!b.u - !!a.u); // 條碼最準的先
+const FIRST = new Set(arg('first', '') ? J(arg('first')).map(x => x.k || x.kvKey) : []); // --first=<清單>：這些卡先搜
+todo.sort((a, b) => FIRST.has(b.c.kvKey) - FIRST.has(a.c.kvKey) || (!!b.u && b.strong) - (!!a.u && a.strong) || !!b.u - !!a.u); // 條碼最準的先
 console.log(`todo ${todo.length}（條碼且曲數相同 ${todo.filter(t => t.u && t.strong).length}、條碼 ${todo.filter(t => t.u && !t.strong).length}、只能文字 ${todo.filter(t => !t.u).length}；台灣不能播略過 ${noTW.size}）`);
 let token = '', at = 0, calls = 0, stop = '';
 async function search(q, lang) { for (let i = 0; i < 4; i++) {
