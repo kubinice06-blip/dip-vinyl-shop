@@ -50,3 +50,6 @@
 - 補查名單再加 #3819 Yudina、#3839 Mark Dresser、#3704 Pavarotti、#3750 Maceo Parker《Us》
 - p078 待核：#3878 Mater Suspiria Vision 卡 2011（AllMusic 2010）、#3881 Mattie Moss Clark 卡 1971（另有 1972 說）、#3897 Mazhar ve Fuat 卡 1971（1973）；標籤：#3881 卡標 soul（福音合唱）、#3890 Maxine Brown 卡有 hiphop（60 年代靈魂樂）
 - 補查名單再加 #3878 Mater Suspiria Vision、#3881 Mattie Moss Clark
+- p079 待核：#3942 Mess 卡 1975 是錄音年（專輯 1995 才發行）；#3929 Memphis Slim《At the Gate of Horn》錄音室／現場兩說，稿子寫錄音室
+- p080 待核：#3968 Prokop《Město ER》1971／1972 兩說、#3999《Amnesia》卡 2011（遊戲 2010）；標籤：#3998 Miki Howard 卡標 jazz（R&B）
+- 補查名單再加 #3931 Menuets、#3935 Mercedes Sosa《Traigo un pueblo》、#3969《We'll Remember Komeda》、#3990 Mihály Dresch
