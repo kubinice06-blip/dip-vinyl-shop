@@ -1,11 +1,11 @@
 {
- "產出日期": "2026-12-26",
+ "產出日期": "2026-12-28",
  "minNode": 20,
  "genres": [
   {
    "id": "rock",
    "zh": "搖滾",
-   "count": 5391,
+   "count": 5395,
    "children": [
     {
      "id": "jrock-asia",
@@ -248,7 +248,7 @@
     {
      "id": "psych-prog",
      "zh": "迷幻前衛",
-     "count": 763,
+     "count": 764,
      "children": [
       {
        "id": "prog",
@@ -344,7 +344,7 @@
     {
      "id": "roots-other",
      "zh": "根源其他",
-     "count": 179,
+     "count": 180,
      "children": [
       {
        "id": "roots",
@@ -369,7 +369,7 @@
   {
    "id": "jazz",
    "zh": "爵士",
-   "count": 4841,
+   "count": 4848,
    "children": [
     {
      "id": "bop",
@@ -490,7 +490,7 @@
     {
      "id": "contemporary",
      "zh": "當代與 Nu Jazz",
-     "count": 961,
+     "count": 962,
      "children": [
       {
        "id": "nu-jazz",
@@ -647,12 +647,12 @@
   {
    "id": "electronic",
    "zh": "電子",
-   "count": 3249,
+   "count": 3364,
    "children": [
     {
      "id": "ambient",
      "zh": "Ambient / Drone",
-     "count": 1690,
+     "count": 1699,
      "children": [
       {
        "id": "drone",
@@ -736,7 +736,7 @@
     {
      "id": "downtempo",
      "zh": "Trip-hop / Downtempo",
-     "count": 723,
+     "count": 724,
      "children": [
       {
        "id": "chillout",
@@ -778,7 +778,7 @@
     {
      "id": "idm",
      "zh": "IDM / Glitch",
-     "count": 532,
+     "count": 533,
      "children": [
       {
        "id": "ambient-idm",
@@ -953,7 +953,7 @@
     {
      "id": "industrial",
      "zh": "Industrial / EBM",
-     "count": 353,
+     "count": 354,
      "children": [
       {
        "id": "dark-ambient",
@@ -1022,12 +1022,12 @@
   {
    "id": "soul",
    "zh": "靈魂放克",
-   "count": 1659,
+   "count": 1685,
    "children": [
     {
      "id": "classic-rnb",
      "zh": "經典 R&B / Doo-wop",
-     "count": 894,
+     "count": 896,
      "children": [
       {
        "id": "funk",
@@ -1074,7 +1074,7 @@
     {
      "id": "funk",
      "zh": "Funk / P-Funk",
-     "count": 814,
+     "count": 815,
      "children": [
       {
        "id": "soul-side",
@@ -1167,12 +1167,12 @@
   {
    "id": "hiphop",
    "zh": "嘻哈 R&B",
-   "count": 1673,
+   "count": 1738,
    "children": [
     {
      "id": "underground",
      "zh": "地下與抽象",
-     "count": 543,
+     "count": 551,
      "children": [
       {
        "id": "instrumental",
@@ -1484,7 +1484,7 @@
   {
    "id": "folk",
    "zh": "民謠",
-   "count": 1302,
+   "count": 1303,
    "children": [
     {
      "id": "songwriter",
@@ -1719,7 +1719,7 @@
   {
    "id": "pop",
    "zh": "流行",
-   "count": 1194,
+   "count": 1205,
    "children": [
     {
      "id": "jp-pop",
@@ -1952,7 +1952,7 @@
   {
    "id": "world",
    "zh": "世界",
-   "count": 1206,
+   "count": 1211,
    "children": [
     {
      "id": "reggae",

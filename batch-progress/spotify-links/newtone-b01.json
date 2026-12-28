@@ -1,0 +1,877 @@
+{
+ "manifest": "onboarding-manifest-newtone-b01.json",
+ "albums": {
+  "cover6:blood orange|negro swan": {
+   "n": 1,
+   "artist": "Blood Orange",
+   "album": "Negro Swan",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:48:49.882Z",
+   "id": "7bvmGyFDwpHNRRRZJ0AHvn",
+   "name": "Negro Swan",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Negro Swan，2018）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0560298564_10.jpg",
+    "rgMbid": "a1ee0d2c-2c29-43d0-836f-53a26ff422dc",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:you'll never get to heaven|wave your moonlight hat for the snowfall train": {
+   "n": 2,
+   "artist": "You'll Never Get To Heaven",
+   "album": "Wave Your Moonlight Hat for the Snowfall Train",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:48:46.380Z",
+   "id": "34Kx9msUcQ79xaqY8wqbij",
+   "name": "Wave Your Moonlight Hat For The Snowfall Train",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Wave Your Moonlight Hat For The Snowfall Train，2021）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3511137479_10.jpg",
+    "rgMbid": "53dc5131-2772-45bc-8163-136283a2dfec",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:boards of canada|twoism": {
+   "n": 3,
+   "artist": "Boards of Canada",
+   "album": "Twoism",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:52:13.715Z",
+   "note": "同一張，Warp 重發版",
+   "id": "0LDCQOBp7NFjkD1LbuusCG",
+   "name": "Twoism",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0074571247_10.jpg",
+    "rgMbid": "e0243657-01ef-3516-b9aa-03d417d6e944",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:dean blunt|black metal 2": {
+   "n": 4,
+   "artist": "Dean Blunt",
+   "album": "BLACK METAL 2",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:48:56.944Z",
+   "id": "33xbAWdpX79o2YtXBiBWQv",
+   "name": "BLACK METAL 2",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（BLACK METAL 2，2021）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2680664122_10.jpg",
+    "rgMbid": "01226309-dc03-4c2e-9ff6-64a92d5eb51b",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:dean blunt & inga copeland|black is beautiful": {
+   "n": 5,
+   "artist": "Dean Blunt & Inga Copeland",
+   "album": "Black Is Beautiful",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T00:49:22.625Z",
+   "note": "來源連不到，還沒查完"
+  },
+  "cover6:mura masa|someday somewhere": {
+   "n": 6,
+   "artist": "Mura Masa",
+   "album": "Someday Somewhere",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:48:54.086Z",
+   "id": "6ltLI77XvUOwApSWpZbUGE",
+   "name": "Someday Somewhere",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Someday Somewhere，2015）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a4157583754_10.jpg",
+    "rgMbid": "a9757722-30b7-4f9b-a50e-6d2d35bde843",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:hnny|sunday": {
+   "n": 7,
+   "artist": "HNNY",
+   "album": "Sunday",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:10.741Z",
+   "id": "4VTOytGXwnkNkggIND58d8",
+   "name": "Sunday",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Sunday，2015）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2730246176_10.jpg",
+    "rgMbid": "1755bdde-5df4-42bf-bca2-fd3e8ef897c5",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:hnny|light shines through": {
+   "n": 8,
+   "artist": "HNNY",
+   "album": "Light Shines Through",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:48:58.670Z",
+   "id": "7D6BPGgisnADWkKYz80O3k",
+   "name": "Light Shines Through",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Light Shines Through，2024）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0316327150_10.jpg",
+    "rgMbid": "437fe108-e0cc-44c3-836f-c634e620b4cd",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:max graef|rivers of the red planet": {
+   "n": 9,
+   "artist": "Max Graef",
+   "album": "Rivers of the Red Planet",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:01.551Z",
+   "id": "11c0YSZe2AXCX2s5r0KFP7",
+   "name": "Rivers Of The Red Planet",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Rivers Of The Red Planet，2014）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2132299299_10.jpg",
+    "rgMbid": "30daf7e0-577b-4dfa-ab07-54e7d565f827",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:max graef|lo siento mucho pero no hablo tu idioma": {
+   "n": 10,
+   "artist": "Max Graef",
+   "album": "Lo Siento Mucho Pero No Hablo Tu Idioma",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:03.403Z",
+   "id": "3WanKScRiGUYLR4liW96UZ",
+   "name": "Lo Siento Mucho Pero No Hablo Tu Idioma",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Lo Siento Mucho Pero No Hablo Tu Idioma，2018）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2577822815_10.jpg",
+    "rgMbid": "1b38824a-ec90-4228-a0a2-471ad791fa70",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:bar italia|quarrel": {
+   "n": 11,
+   "artist": "bar italia",
+   "album": "Quarrel",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:11.629Z",
+   "id": "4vGJzzzcRVZrthMM7zdQtQ",
+   "name": "Quarrel",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Quarrel，2020）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1719759598_10.jpg",
+    "rgMbid": "bf294d49-c894-43c1-9429-2dd9ae9a959a",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:jack j|blue desert": {
+   "n": 12,
+   "artist": "Jack J",
+   "album": "Blue Desert",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:08.065Z",
+   "id": "1H96rR2NE8XkXZw5w9586X",
+   "name": "Blue Desert",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Blue Desert，2024）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0891228980_10.jpg",
+    "rgMbid": "6d403c35-778c-4c49-b631-45577cfb11fe",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:jack j|opening the door": {
+   "n": 13,
+   "artist": "Jack J",
+   "album": "Opening the Door",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:13.889Z",
+   "id": "4PT8J0fOr38VIH5ULZamLh",
+   "name": "Opening the Door",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Opening the Door，2022）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2623125071_10.jpg",
+    "rgMbid": "56855185-c17a-400c-99cc-2a01193f77c2",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:david lynch|crazy clown time": {
+   "n": 14,
+   "artist": "David Lynch",
+   "album": "Crazy Clown Time",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:32.067Z",
+   "id": "7KlUsFplaGzg4B0gnqkRxS",
+   "name": "Crazy Clown Time",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Crazy Clown Time，2011）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2538755953_10.jpg",
+    "rgMbid": "4399685b-2092-4083-a3a3-1d5296ab1985",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:mndsgn|rare pleasure": {
+   "n": 15,
+   "artist": "Mndsgn",
+   "album": "Rare Pleasure",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:17.084Z",
+   "id": "4ZwuqG7srOt86hMjF0o3No",
+   "name": "Rare Pleasure",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Rare Pleasure，2021）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1502240756_10.jpg",
+    "rgMbid": "0c65a9ea-7d36-4a15-a603-83ec04e1b8ff",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:mndsgn|snaxxx": {
+   "n": 16,
+   "artist": "Mndsgn",
+   "album": "Snaxxx",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:14.896Z",
+   "id": "5VNE8s8ecRnyLARsLXoI84",
+   "name": "Snaxxx",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Snaxxx，2023）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3510436372_10.jpg",
+    "rgMbid": "afb239be-ec64-41ce-994f-4bf6b4bc0704",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:mndsgn|obliquekitchn": {
+   "n": 17,
+   "artist": "Mndsgn",
+   "album": "ObliqueKitchn",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:20.737Z",
+   "id": "5FF7vlMLGJKvYI3ANFhbyF",
+   "name": "ObliqueKitchn",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（ObliqueKitchn，2013）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0035079636_10.jpg",
+    "rgMbid": "bc9e573a-2eab-4a32-a60a-667d393b34bb",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:nourished by time|erotic probiotic 2": {
+   "n": 18,
+   "artist": "Nourished by Time",
+   "album": "Erotic Probiotic 2",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:52:13.715Z",
+   "note": "同一張，首發廠牌",
+   "id": "6HPNCXxhRfj8tus7gw0dDI",
+   "name": "Erotic Probiotic 2",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1167472846_10.jpg",
+    "rgMbid": "0af7f21b-34f8-499e-af71-7ad34c05bf5d",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:mark pritchard|under the sun": {
+   "n": 19,
+   "artist": "Mark Pritchard",
+   "album": "Under the Sun",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:52:13.715Z",
+   "note": "同一張專輯，曲目與演出者一致",
+   "id": "39OlksvQLqQOOOctXERwmK",
+   "name": "Under The Sun",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2197200013_10.jpg",
+    "rgMbid": "433fe344-cadc-414f-84b0-cf467f0f5648",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:samiyam|animals have feelings": {
+   "n": 20,
+   "artist": "Samiyam",
+   "album": "Animals Have Feelings",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:27.614Z",
+   "id": "4AJYQCvG1btvkODfOoisao",
+   "name": "Animals Have Feelings",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Animals Have Feelings，2016）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1668140762_10.jpg",
+    "rgMbid": "a337a2d4-e188-4035-b45b-e979994f9a78",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:guts|hip hop after all": {
+   "n": 21,
+   "artist": "Guts",
+   "album": "Hip Hop After All",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:52:13.715Z",
+   "note": "豪華版含原專輯全部曲目",
+   "id": "5YTPqFcfWAMccgkChYSavY",
+   "name": "Hip Hop After All (Deluxe Edition)",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1678572652_10.jpg",
+    "rgMbid": "7510347b-ffb6-4b12-b396-b0246c0d43e8",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:slow magic|triangle": {
+   "n": 22,
+   "artist": "Slow Magic",
+   "album": "Triangle",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:56.492Z",
+   "id": "6B54ne5oOeIrQWunmlXrBs",
+   "name": "Triangle",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Triangle，2012）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://coverartarchive.org/release-group/d4fffa7b-1a40-43c1-acf3-d50c74ef44da/front-500",
+    "rgMbid": "d4fffa7b-1a40-43c1-acf3-d50c74ef44da",
+    "coverSource": "coverartarchive"
+   }
+  },
+  "cover6:leifur james|a louder silence": {
+   "n": 23,
+   "artist": "Leifur James",
+   "album": "A Louder Silence",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:30.419Z",
+   "id": "2iBubkygaX6SHYMKLajvVb",
+   "name": "A Louder Silence",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（A Louder Silence，2018）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3865411354_10.jpg",
+    "rgMbid": "e30d71a8-6373-4eaf-be16-90d6291cf844",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:madvillain|madvillainy demos": {
+   "n": 24,
+   "artist": "Madvillain",
+   "album": "Madvillainy Demos",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:28.567Z",
+   "id": "0i05SUICZ5jsvfvImWXlIJ",
+   "name": "Madvillainy Demos",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Madvillainy Demos，2025）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a4056191887_10.jpg",
+    "rgMbid": "308c3a72-d9eb-4923-8703-51bc0dd83e58",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:kid koala|12 bit blues": {
+   "n": 25,
+   "artist": "Kid Koala",
+   "album": "12 Bit Blues",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:34.093Z",
+   "id": "1zEEFEr99WZwn4cRKhDRNA",
+   "name": "12 bit Blues",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（12 bit Blues，2012）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1600055774_10.jpg",
+    "rgMbid": "35ca983b-4764-4657-b795-a13437e56ba2",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:silent poets|dawn": {
+   "n": 26,
+   "artist": "Silent Poets",
+   "album": "dawn",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:31.176Z",
+   "id": "0ol6nFQQjs3S3nC2o2YYsQ",
+   "name": "dawn",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（dawn，2018）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://coverartarchive.org/release-group/e4d4048b-2a81-42cb-b1d8-88d786733323/front-500",
+    "rgMbid": "e4d4048b-2a81-42cb-b1d8-88d786733323",
+    "coverSource": "coverartarchive"
+   }
+  },
+  "cover6:nightmares on wax|shape the future": {
+   "n": 27,
+   "artist": "Nightmares On Wax",
+   "album": "Shape The Future",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:34.981Z",
+   "id": "0F4JPdvb8zIeRxaUcpUDBD",
+   "name": "Shape The Future",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Shape The Future，2018）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3091756395_10.jpg",
+    "rgMbid": "258397c8-7fbc-476a-bb30-6201e2365f9e",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:nightmares on wax|shout out! to freedom...": {
+   "n": 28,
+   "artist": "Nightmares On Wax",
+   "album": "Shout Out! To Freedom...",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:33.370Z",
+   "id": "7aqqi7wkPw0zWqCqA5VQio",
+   "name": "Shout Out! To Freedom...",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Shout Out! To Freedom...，2021）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1991936559_10.jpg",
+    "rgMbid": "746e4281-2197-4df2-851a-3663dfff7886",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:nightmares on wax|echo45 sound system": {
+   "n": 29,
+   "artist": "Nightmares On Wax",
+   "album": "Echo45 Sound System",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:36.478Z",
+   "id": "4sHDNrCOWuHeTLvukNmQpp",
+   "name": "Echo45 Sound System",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Echo45 Sound System，2025）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a4041609876_10.jpg",
+    "rgMbid": "9f55a9f2-3c01-4705-8aea-a5a2351773fc",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:ibeyi|ash": {
+   "n": 30,
+   "artist": "Ibeyi",
+   "album": "Ash",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:40.918Z",
+   "id": "06z5kktv4TUsmlQk2vj0Wn",
+   "name": "Ash",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Ash，2017）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3182878488_10.jpg",
+    "rgMbid": "19f89c3e-3802-423e-b155-7e39104abff7",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:bluestaeb|rodalquilar": {
+   "n": 31,
+   "artist": "Bluestaeb",
+   "album": "Rodalquilar",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:39.728Z",
+   "id": "5eBgaPILSji6kZLUQJXx7R",
+   "name": "Rodalquilar",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Rodalquilar，2015）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1194421713_10.jpg",
+    "rgMbid": "04096733-1cdf-4856-bddc-d5b6e5c9713e",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:bluestaeb|giseke": {
+   "n": 32,
+   "artist": "Bluestaeb",
+   "album": "GISEKE",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:52:13.715Z",
+   "note": "同一張專輯，曲目與演出者一致",
+   "id": "697BmXjyTQ2M8bi7jGrova",
+   "name": "GISEKE",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3716511408_10.jpg",
+    "rgMbid": "63b729bc-858b-412e-8eeb-372a8b6723dd",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:bluestaeb|everything is always a process": {
+   "n": 33,
+   "artist": "Bluestaeb",
+   "album": "Everything Is Always A Process",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:42.940Z",
+   "id": "3dtl0cTAt482ddCZTCvDOa",
+   "name": "Everything Is Always a Process",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Everything Is Always a Process，2018）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a4169784327_10.jpg",
+    "rgMbid": "d70f9e9d-08ee-402c-97a3-b8d492893f0c",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:melodiesinfonie|a journey to you": {
+   "n": 34,
+   "artist": "Melodiesinfonie",
+   "album": "A Journey To You",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:44.246Z",
+   "id": "4NNMN80zFIHm7ceNbTckuu",
+   "name": "A Journey to You",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（A Journey to You，2019）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3954238725_10.jpg",
+    "rgMbid": "664a8618-8dd1-4ec6-a555-2ec497d558cf",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:melodiesinfonie|be thankful": {
+   "n": 35,
+   "artist": "Melodiesinfonie",
+   "album": "Be Thankful",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:45.557Z",
+   "id": "35vUyGdCk0aah6P6iX3QQy",
+   "name": "Be Thankful",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Be Thankful，2016）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2099591472_10.jpg",
+    "rgMbid": "3daccb07-732e-45d7-90d2-901d0ead5231",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:deru|1979": {
+   "n": 36,
+   "artist": "Deru",
+   "album": "1979",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:47.191Z",
+   "id": "71pc0KL3h4NpP21f3g31IE",
+   "name": "1979",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（1979，2014）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1731581464_10.jpg",
+    "rgMbid": "b8239dc7-1226-456e-bedc-c1366e63e153",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:cloud boat|book of hours": {
+   "n": 37,
+   "artist": "Cloud Boat",
+   "album": "Book Of Hours",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:48.634Z",
+   "id": "2YWOrFC2AbKrTSaPuBdRjE",
+   "name": "Book of Hours",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Book of Hours，2013）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0672348366_10.jpg",
+    "rgMbid": "d7545b41-f76f-4da0-9f7b-f29944e35614",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:tall black guy|8 miles to moenart": {
+   "n": 38,
+   "artist": "Tall Black Guy",
+   "album": "8 Miles to Moenart",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:50:03.524Z",
+   "id": "7wSig6uCYzfqpQxQaoRSJ9",
+   "name": "8 Miles to Moenart",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（8 Miles to Moenart，2013）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2731283108_10.jpg",
+    "rgMbid": "e1216847-91dc-49eb-a60e-b413baa0135f",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:suff daddy|basically sober": {
+   "n": 39,
+   "artist": "Suff Daddy",
+   "album": "Basically Sober",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:50.387Z",
+   "id": "1rsRZXgUExq5Y6hfDjG9i8",
+   "name": "Basically Sober",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Basically Sober，2022）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1612407678_10.jpg",
+    "rgMbid": "d1b2eea8-e6d4-4d58-9fde-077d6f756df8",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:suff daddy|birdsongs": {
+   "n": 40,
+   "artist": "Suff Daddy",
+   "album": "Birdsongs",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:51.885Z",
+   "id": "4KabyVNjl71QHmpO6Nioys",
+   "name": "Birdsongs",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Birdsongs，2016）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3598729736_10.jpg",
+    "rgMbid": "891634ec-0ab4-40a9-8030-6e9e3e59ce5b",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:suff daddy|hair of the dog": {
+   "n": 41,
+   "artist": "Suff Daddy",
+   "album": "Hair Of The Dog",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:53.336Z",
+   "id": "1ssgxPmLoYxfoMZwiFx0uy",
+   "name": "Hair Of The Dog",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Hair Of The Dog，2023）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0652999886_10.jpg",
+    "rgMbid": "b1daa22d-efe9-4e09-934b-aeeca62a5d0e",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:suff daddy|+efil4ffus": {
+   "n": 42,
+   "artist": "Suff Daddy",
+   "album": "+EFIL4FFUS",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:55.580Z",
+   "id": "14hbPVTA6iZYtCV1fIq8D6",
+   "name": "+EFIL4FFUS",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（+EFIL4FFUS，2012）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2010515507_10.jpg",
+    "rgMbid": "0370436a-f295-4d58-a149-01d5b877f33c",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:s. fidelity|fidelity radio club": {
+   "n": 43,
+   "artist": "S. Fidelity",
+   "album": "Fidelity Radio Club",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:52:13.715Z",
+   "note": "同一張專輯，曲目與演出者一致",
+   "id": "3n87Y3sMuW7qBSyOz88GMh",
+   "name": "Fidelity Radio Club",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2212761372_10.jpg",
+    "rgMbid": "03f41d95-0134-46ba-964a-4efd9753494a",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:freak heat waves|mondo tempo": {
+   "n": 44,
+   "artist": "Freak Heat Waves",
+   "album": "Mondo Tempo",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:57.923Z",
+   "id": "18C8u024uQ0i9LO9oYk6CP",
+   "name": "Mondo Tempo",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Mondo Tempo，2023）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0032879717_10.jpg",
+    "rgMbid": "6e2332c5-721b-462e-9dbb-2e2a92c7b8f2",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:balam acab|wander / wonder": {
+   "n": 45,
+   "artist": "Balam Acab",
+   "album": "Wander / Wonder",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:50:01.984Z",
+   "id": "4VwbypKQOZBQeDbg0U3BMm",
+   "name": "Wander/Wonder",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Wander/Wonder，2011）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0572211039_10.jpg",
+    "rgMbid": "4a6f1f41-1c95-46be-b262-f4d8e295eaa6",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:quickly, quickly|the long and short of it": {
+   "n": 46,
+   "artist": "quickly, quickly",
+   "album": "The Long and Short of It",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:49:59.221Z",
+   "id": "6pUiy5Z2QoIV0JOiKlu3aQ",
+   "name": "The Long and Short of It",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（The Long and Short of It，2021）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0428806149_10.jpg",
+    "rgMbid": "1834b1fc-5dd9-4f57-b8b6-d4b7ce056831",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:quickly, quickly|easy listening": {
+   "n": 47,
+   "artist": "quickly, quickly",
+   "album": "Easy Listening",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:50:11.020Z",
+   "id": "7tC9rKANwW84UPxA22zbzo",
+   "name": "Easy Listening",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Easy Listening，2023）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0723609734_10.jpg",
+    "rgMbid": "254dedff-b0a3-4bd4-b0d9-99d8c9d1c31f",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:dimlite|prismic tops": {
+   "n": 48,
+   "artist": "Dimlite",
+   "album": "Prismic Tops",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:50:07.978Z",
+   "id": "6k0ihn9i48y0yGTIdPRyWc",
+   "name": "Prismic Tops",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Prismic Tops，2010）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0151025505_10.jpg",
+    "rgMbid": "0b059677-446d-4e05-8859-67edcaf7dba4",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:huerta|junipero": {
+   "n": 49,
+   "artist": "Huerta",
+   "album": "Junipero",
+   "status": "linked",
+   "checkedAt": "2026-12-28T00:50:14.691Z",
+   "id": "1ZrM8aghuJvo3sF4L7zrjH",
+   "name": "Junipero",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Junipero，2020）",
+   "writtenAt": "2026-12-28T00:54:17.688Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3658246124_10.jpg",
+    "rgMbid": "79b8af92-7a0e-4c74-aabf-0f20f9ddcc35",
+    "coverSource": "bandcamp"
+   }
+  }
+ }
+}

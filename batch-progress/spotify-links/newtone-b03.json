@@ -1,0 +1,535 @@
+{
+ "manifest": "onboarding-manifest-newtone-b03.json",
+ "albums": {
+  "cover6:cousin kula|double dinners": {
+   "n": 1,
+   "artist": "Cousin Kula",
+   "album": "Double Dinners",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:05:45.288Z",
+   "id": "3WmU82FUs1deA2kzCu27DJ",
+   "name": "Double Dinners",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Double Dinners，2021）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2429431284_10.jpg",
+    "rgMbid": "5b059b5a-c4a2-4da4-b3a6-7a419be29ba7",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:ssiege|fading summer": {
+   "n": 2,
+   "artist": "Ssiege",
+   "album": "Fading Summer",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:14.761Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:huw marc bennett|days like now": {
+   "n": 3,
+   "artist": "Huw Marc Bennett",
+   "album": "Days Like Now",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:05:46.071Z",
+   "id": "73MS5ptsqNv5MPowjIgUou",
+   "name": "Days Like Now",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Days Like Now，2023）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3710851736_10.jpg",
+    "rgMbid": "65a120aa-d666-4d2d-ac1b-dba8b980147d",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:huw marc bennett|tresilian bay": {
+   "n": 4,
+   "artist": "Huw Marc Bennett",
+   "album": "Tresilian Bay",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:05:41.608Z",
+   "id": "4tfbLwcGrNRjsVorJaSdL3",
+   "name": "Tresilian Bay",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Tresilian Bay，2020）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a2499385375_10.jpg",
+    "rgMbid": "0525d8f2-4e02-4ed5-ab2c-84180c723477",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:meanderthals|desire lines": {
+   "n": 5,
+   "artist": "Meanderthals",
+   "album": "Desire Lines",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:05:46.872Z",
+   "id": "0hUC2a4dsq8z6637JruBtn",
+   "name": "Desire Lines",
+   "via": "upc",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Desire Lines，2009）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://coverartarchive.org/release-group/bbf8bc76-f355-3ed9-8fb5-ee392dcea8f9/front-500",
+    "rgMbid": "bbf8bc76-f355-3ed9-8fb5-ee392dcea8f9",
+    "coverSource": "coverartarchive"
+   }
+  },
+  "cover6:james pants|seven seals": {
+   "n": 6,
+   "artist": "James Pants",
+   "album": "Seven Seals",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:05:49.843Z",
+   "id": "60qfTZCZaGMPSjMsHTV3Iu",
+   "name": "Seven Seals",
+   "via": "text",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Seven Seals，2009）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0335471073_10.jpg",
+    "rgMbid": "39a3c975-ca1c-4eab-a466-0534f9760bf9",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:uffe|radio days": {
+   "n": 7,
+   "artist": "Uffe",
+   "album": "Radio Days",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:05:54.660Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:klein zage|feed the dog": {
+   "n": 8,
+   "artist": "Klein Zage",
+   "album": "Feed the Dog",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:05:49.289Z",
+   "id": "2hCmKeEULwKGblRtT9FoI0",
+   "name": "Feed the Dog",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Feed the Dog，2022）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a4286601083_10.jpg",
+    "rgMbid": "337862f5-b062-4e00-a3f8-62023d64385a",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:project pablo|come to canada you will like it": {
+   "n": 9,
+   "artist": "Project Pablo",
+   "album": "Come To Canada You Will Like It",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:05:51.888Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:ombre|believe you me": {
+   "n": 10,
+   "artist": "Ombre",
+   "album": "Believe You Me",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:05:58.025Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:sepalcure|folding time": {
+   "n": 11,
+   "artist": "Sepalcure",
+   "album": "Folding Time",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:05:58.818Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:swarvy|elderberry": {
+   "n": 12,
+   "artist": "Swarvy",
+   "album": "Elderberry",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:18.421Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:caural|mirrors for eyes": {
+   "n": 13,
+   "artist": "Caural",
+   "album": "Mirrors For Eyes",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:05:59.680Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:submerse|are you anywhere": {
+   "n": 14,
+   "artist": "Submerse",
+   "album": "Are you Anywhere",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:28.736Z",
+   "note": "主線看過：盤名、歌手、年份與曲目對得上",
+   "id": "4zoiwtkAUxSocfCKG6SkrD",
+   "name": "Are You Anywhere",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0107831136_10.jpg",
+    "rgMbid": "d58082df-9877-4921-a725-17711f301eba",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:d'eon|lp": {
+   "n": 15,
+   "artist": "d'Eon",
+   "album": "LP",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:03.912Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:anadol|felicita": {
+   "n": 16,
+   "artist": "Anadol",
+   "album": "Felicita",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:28.736Z",
+   "note": "主線看過：盤名、歌手、年份與曲目對得上",
+   "id": "4YG4c2Z5yW7tRv5nGJJ3m2",
+   "name": "Felicita",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3374926509_10.jpg",
+    "rgMbid": "f79ea7d0-aefd-4f47-b4f9-48347bf71df7",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:jabu|sweet company": {
+   "n": 17,
+   "artist": "Jabu",
+   "album": "Sweet Company",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:06.768Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:julien dyne|pins & digits": {
+   "n": 18,
+   "artist": "Julien Dyne",
+   "album": "Pins & Digits",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:06:10.461Z",
+   "id": "2bWAKxFejdtnuts3iRJ4fT",
+   "name": "Pins & Digits",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Pins & Digits，2009）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0954078771_10.jpg",
+    "rgMbid": "809e522b-0973-4e51-819a-060b1d130f0d",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:liam bailey|ekundayo": {
+   "n": 19,
+   "artist": "Liam Bailey",
+   "album": "Ekundayo",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:28.736Z",
+   "note": "主線看過：盤名、歌手、年份與曲目對得上",
+   "id": "0VxOyWZ002xEgJrqFHzS3G",
+   "name": "Ekundayo",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3750611037_10.jpg",
+    "rgMbid": "f9b686ab-7d8b-4b4b-83fb-83895f2f633f",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:king midas sound|without you": {
+   "n": 20,
+   "artist": "King Midas Sound",
+   "album": "Without You",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:11.859Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:tone|so i can see you": {
+   "n": 21,
+   "artist": "Tone",
+   "album": "So I Can See You",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:06:13.467Z",
+   "id": "6MRiDgydJF9mk2NjDyXTyo",
+   "name": "So I Can See You",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（So I Can See You，2022）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1281224053_10.jpg",
+    "rgMbid": "b244380a-e79c-4462-9839-f897a20ebe29",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:musette|drape me in velvet": {
+   "n": 22,
+   "artist": "Musette",
+   "album": "Drape Me In Velvet",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:15.171Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:musette|a cosmic serenade": {
+   "n": 23,
+   "artist": "Musette",
+   "album": "A Cosmic Serenade",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:15.632Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:cuthead|total sellout": {
+   "n": 24,
+   "artist": "Cuthead",
+   "album": "Total Sellout",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:51.425Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:pitch black|ape to angel": {
+   "n": 25,
+   "artist": "Pitch Black",
+   "album": "Ape To Angel",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:06:23.800Z",
+   "id": "2Fgy9qjxa90PO64OBAjuAA",
+   "name": "Ape to Angel",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Ape to Angel，2004）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3181097252_10.jpg",
+    "rgMbid": "e009e660-4d5f-3efa-9aea-4c46da39e1b6",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:jonwayne|oodles of doodles": {
+   "n": 26,
+   "artist": "Jonwayne",
+   "album": "Oodles of Doodles",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:21.634Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:1000names|toys room combat": {
+   "n": 27,
+   "artist": "1000names",
+   "album": "Toys Room Combat",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:22.439Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:1000names|invisible architect": {
+   "n": 28,
+   "artist": "1000names",
+   "album": "Invisible Architect",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:06:30.282Z",
+   "id": "24iLiVATed7ML8WRnHTBKJ",
+   "name": "Invisible Architect",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Invisible Architect，2011）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0371217481_10.jpg",
+    "rgMbid": "e779730c-870a-41bf-86e0-659142e4ef36",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:fid mella|tatas plottn": {
+   "n": 29,
+   "artist": "Fid Mella",
+   "album": "Tatas Plottn",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:25.963Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:john carroll kirby|dance ancestral": {
+   "n": 30,
+   "artist": "John Carroll Kirby",
+   "album": "Dance Ancestral",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:07:01.271Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:eddie chacon|lay low": {
+   "n": 31,
+   "artist": "Eddie Chacon",
+   "album": "Lay Low",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:33.866Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:dexter|the trip": {
+   "n": 32,
+   "artist": "Dexter",
+   "album": "The Trip",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:07:05.621Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:maara|ultra villain": {
+   "n": 33,
+   "artist": "Maara",
+   "album": "Ultra Villain",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:34.627Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:maara|the ancient truth": {
+   "n": 34,
+   "artist": "Maara",
+   "album": "The Ancient Truth",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:36.005Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:panoram|everyone is a door": {
+   "n": 35,
+   "artist": "Panoram",
+   "album": "Everyone Is A Door",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:38.058Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:felix laband|the soft white hand": {
+   "n": 36,
+   "artist": "Felix Laband",
+   "album": "The Soft White Hand",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:07:12.807Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:children of alice|children of alice": {
+   "n": 37,
+   "artist": "Children Of Alice",
+   "album": "Children of Alice",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:53.250Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:delay_ok|modern uganda": {
+   "n": 38,
+   "artist": "delay_ok",
+   "album": "Modern Uganda",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:28.736Z",
+   "note": "主線看過：盤名、歌手、年份與曲目對得上",
+   "id": "7yyNdeishrr78limvFPivT",
+   "name": "Modern Uganda",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3862106948_10.jpg",
+    "rgMbid": "01c39e47-2bde-4ca9-88ea-39da3be4a3dd",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:space ghost|endless light": {
+   "n": 39,
+   "artist": "Space Ghost",
+   "album": "Endless Light",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:55.733Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:union|analogtronics": {
+   "n": 40,
+   "artist": "Union",
+   "album": "Analogtronics",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:06:59.902Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:mara tk|bad meditation": {
+   "n": 41,
+   "artist": "Mara TK",
+   "album": "Bad Meditation",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:07:01.973Z",
+   "id": "5RWIVmCdGqBIQpKIFv8PIL",
+   "name": "Bad Meditation",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Bad Meditation，2021）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1733396935_10.jpg",
+    "rgMbid": "463ad238-6486-4ea0-b51b-71cbe88beae4",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:testiculo y uno|two": {
+   "n": 42,
+   "artist": "Testiculo Y Uno",
+   "album": "Two",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:07:06.408Z",
+   "id": "2EgRbPejJDF056DjGgk0x3",
+   "name": "Two",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Two，2020）",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a3261272615_10.jpg",
+    "rgMbid": "df27aa99-7731-477c-b5ff-79664d4dfc58",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:klein|star in the hood": {
+   "n": 43,
+   "artist": "Klein",
+   "album": "STAR IN THE HOOD",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:08:28.736Z",
+   "note": "主線看過：盤名、歌手、年份與曲目對得上",
+   "id": "6FHCuWri4QM7MR5EviyGEX",
+   "name": "STAR IN THE HOOD",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T01:17:32.903Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1253524228_10.jpg",
+    "rgMbid": "4a5dbea3-586a-43f1-a5a6-7d59cc449122",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:14kt|a friendly game of kt": {
+   "n": 44,
+   "artist": "14KT",
+   "album": "A Friendly Game of KT",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:07:14.983Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:dj harrison|shades of yesterday": {
+   "n": 45,
+   "artist": "DJ Harrison",
+   "album": "Shades of Yesterday",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:07:11.098Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  }
+ }
+}
