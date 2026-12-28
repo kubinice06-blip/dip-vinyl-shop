@@ -2786,4 +2786,11 @@ window.DipPreviewStatus = Object.freeze({
   "tuamie|masta killa": "unavailable",
   "k-def|night shift": "unavailable",
   "the audible doctor|brownies": "unavailable",
+  "torn hawk|time is a scam": "unavailable",
+  "mika vainio|reat": "unavailable",
+  "mister water wet|significant soil": "unavailable",
+  "dawuna|african family laptop musick": "unavailable",
+  "magical mistakes|everything uncertain": "unavailable",
+  "glenn astro & ajnascent|even": "unavailable",
+  "5am|pre zz": "unavailable",
 });
