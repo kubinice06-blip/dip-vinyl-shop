@@ -11,9 +11,10 @@ const w = t => [...t].reduce((a, ch) => a + (/[\x00-\x7F]/.test(ch) ? 0.5 : 1), 
 export function check(c, d) {
   const p = [], s = [], n = [...d].length;
   if (n > 240 || n < 150) p.push('字數 ' + n);
-  if (/[一-鿿][,;:?!]|[,;:?!][一-鿿]|\([一-鿿]|[一-鿿]\)/.test(d)) p.push('半形標點');
   const bare = d.replace(/《[^》]*》|〈[^〉]*〉/g, '');
-  if (simp.test(bare)) p.push('簡體? ' + bare.match(simp)[0]);
+  if (/[一-鿿][,;:?!]|[,;:?!][一-鿿]|\([一-鿿]|[一-鿿]\)/.test(bare)) p.push('半形標點');
+  const noName = c && c.artist ? bare.split(c.artist).join('') : bare; // 日文團名本來就寫「国」
+  if (simp.test(noName)) p.push('簡體? ' + noName.match(simp)[0]);
   if (ban.test(bare)) p.push('禁詞 ' + [...new Set(bare.match(new RegExp(ban, 'g')))].join('、'));
   if (soft.test(bare)) s.push('書面詞? ' + [...new Set(bare.match(new RegExp(soft, 'g')))].join('、'));
   const jg = bare.match(new RegExp(jargon, 'gi')); if (jg) s.push('術語有解釋嗎? ' + [...new Set(jg)].join('、'));
@@ -22,7 +23,7 @@ export function check(c, d) {
   if (/第\s?[一二三四五六七八九十\d]+\s?軌|軌數|[AB]\s?面/.test(d)) s.push('軌序?');
   if (/\d{4}\s?年\s?\d{1,2}\s?月\s?\d{1,2}\s?日/.test(d)) p.push('發行日到日');
   if (/不只[^。]*而是|不僅[^。]*而是|不是[^。，]*[，]?而是|與其說/.test(d)) p.push('不是…而是');
-  if (/？/.test(d)) p.push('設問');
+  if (/？/.test(bare)) p.push('設問');
   if (/受訪|訪談|表示|坦言|直言|自述|自陳|樂評|媒體形容|曾說|他說|她說|回憶說/.test(bare)) s.push('誰說的?');
   if (/告示牌|Billboard|排行榜|榜第|萬張|銷量|白金|金唱片/.test(bare)) s.push('榜位／銷量?');
   const h = (d.match(/^[^。！？]*[。！？]/) || [''])[0];

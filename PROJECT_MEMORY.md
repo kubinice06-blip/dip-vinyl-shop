@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 5 批：1,350 張上線，累計 7,100
+
+- 接 PR #769、#770、#772、#774 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p116–p142，共 1,350 張；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤、版本對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 1,400 張，接著做。
+- 檢查工具 `batch-progress/desc-plain-20261224/tools/plain.mjs` 修三個誤報：藝人名原文的「国」不算簡體字、專輯名與歌名裡的問號不算設問、半形標點不看專輯名。
+
 ### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 4 批：1,450 張上線，累計 5,750
 
 - 接 PR #769、#770、#772 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
