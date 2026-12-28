@@ -57,3 +57,21 @@
 ## s11
 - cut 40、more 4、keep 6。逐張讀完，沒有改。
 - 年份待核：#611 Molam 卡 2005（Soundohm 2004）。
+
+## s13
+- cut 44、more 2、keep 4。逐張讀完，沒有改。
+- 年份待核：#702 Amjad Ali Khan 卡 1979（兩處 1975）。
+
+## s12
+- cut 43、more 3、fix 1、keep 3。逐張讀完，沒有改。
+- `fix`：#637 Yes《Relayer》「剛出時評價不高」跟維基相反。
+- 年份待核：#642 Zagreb Jazz Quartet 卡 1966（1965）、#659 中村照夫卡 1976（1977-02）、#662 冨田勲《Firebird》卡 1976（日本 1975）。
+
+## s14
+- cut 38、more 9、keep 3。逐張讀完，沒有改。
+- 年份待核：#745 Caedmon 卡 1994（原版 1978）、#776 Don Cherry《Orient》卡 1973（維基 1974）。
+
+## s16
+- cut 47、more 1、keep 2。逐張讀完，沒有改。
+- #857 Jimmy Smith《Plays Fats Waller》：「收斂」跟維基引的 AllMusic 相反，兩邊都不寫。
+- 年份待核：#829 Radulescu 卡 2003（唱片 2016）、#847 Nilovic 卡 1973（1972／1974 改名重出）、#849 Jazz Studio Orchestra 卡 1970（1969）、#867 Jóhannsson 卡 2016（唱片 2019）、#872 Kazi & Madlib 卡 2014（2011 上 Bandcamp／2016 正式發行）。
