@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-28｜dip-vinyl-shop（claude/v7-fun）｜品味對決 v178：招牌改回單色簡潔
+
+- 店主：「又差太多了 維持單色簡潔」。v177 的黑膠圓盤招牌不用，改成素的米白底板、一個墨黑色、厚圓字、小寫 dip vinyl，不加其他裝飾。
+- 主要檔案：`game-lab/title-dip.png`、`title.js`、`index.html`（?v=178）、`dev/v22/sketch/photo/{art,sign}.py`、`dev/v22/SPEC.md`、RULINGS 570。
+- 驗證：起始畫面 6 項 ×5 種手機尺寸 30／30。只在預覽，正式站沒動。
+
 ## 2026-12-28｜dip-vinyl-shop（claude/v7-fun）｜品味對決 v177：招牌改成自己的設計（一個字一張黑膠）
 
 - 店主：「太像四四拍根本照抄 不行」。v176 那塊作廢。

@@ -1,6 +1,6 @@
 # 招牌（店主 2026-12-28「參考台灣老招牌」「dip vinyl用小寫」「太像四四拍根本照抄 不行」）：
-# 自己的版面：一個字一張黑膠（台灣老招牌常見的一字一圓），紅底、米色下緣、小寫 dip vinyl。大字逐格自己寫。
-# B、C 是沒選的兩案（草圖用，字用 Huninn／Noto Serif TC）
+# 「又差太多了 維持單色簡潔」→ D：素的米白底板、一個墨黑色、厚圓字、小寫 dip vinyl（字型 Huninn／粉圓的 Google Fonts 版，SIL OFL 1.1）。
+# 其他是沒選的：A 一字一張黑膠、B 墨綠底黃下緣、C 綠磁磚紅立體字、E 米底綠字、F 綠底米字
 import numpy as np
 from PIL import Image,ImageDraw,ImageFont
 F='../v27/fonts/';T='品味對決'
@@ -132,4 +132,16 @@ def C(im):    # 直接釘在牆上的立體字，沒有底板；旁邊一塊直�
     for i,ch in enumerate(T):
         g=ft(ch,'song',32,30,16,.5);X=x0+9+i*43;im=put(im,g,X+2,y0+4,(18,34,40));im=put(im,g,X+1,y0+3,(120,30,28));im=put(im,g,X,y0+2,(232,66,50))
     s='dip vinyl';d=ImageDraw.Draw(im);X=(x0+x1-lw(s))//2;d.rectangle([X-5,y1-12,X+lw(s)+4,y1-1],fill=(24,20,26));d.rectangle([X-4,y1-11,X+lw(s)+3,y1-2],fill=(250,236,196));return lat(im,s,X,y1-10,(150,34,34))
-SIGN={'A':A,'B':B,'C':C}
+def mono(im,bg,hi,lo,ink,font,sw,w=29,h=26,pit=41,disc=0,right=0):   # 素底板＋一個顏色的字
+    d=ImageDraw.Draw(im);x0,y0,x1,y1=56,241,238,285;d.rectangle([x0,y0,x1,y1],fill=(24,20,26));d.rectangle([x0+1,y0+1,x1-1,y1-1],fill=bg);d.line([x0+1,y0+1,x1-1,y0+1],fill=hi);d.rectangle([x0+1,y1-2,x1-1,y1-1],fill=lo)
+    rr=np.random.RandomState(6)
+    for _ in range(8):X=x0+4+rr.randint(172);d.line([X,y0+2,X,y0+3+rr.randint(5)],fill=lo)
+    s='dip vinyl';sp=3 if not right else 0;W1=lw(s)+sp*8
+    if right:X0=x0+10;Y=y0+9
+    else:X0=(x0+x1)//2-(pit*3+w)//2;Y=y0+5
+    for i,ch in enumerate(T):im=put(im,ft(ch,font,w,h,2 if ch=='對' else sw,.5),X0+i*pit,Y,ink)
+    X=(x0+x1-W1)//2+1 if not right else x1-W1-7;Y2=y1-11 if not right else y1-13
+    for c in s:im=lat(im,c,X,Y2,ink);X+=len(LAT[c][0])+1+sp
+    return im
+CR=((242,232,206),(255,248,228),(214,198,162))
+SIGN={'A':A,'B':B,'C':C,'D':lambda im:mono(im,*CR,(34,28,32),'round',4),'E':lambda im:mono(im,*CR,(22,84,70),'round',12),'F':lambda im:mono(im,(28,78,68),(50,112,96),(18,54,50),(246,234,204),'round',10)}

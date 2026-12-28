@@ -50,7 +50,7 @@ fl=subprocess.run(['fc-list',':','file','family'],capture_output=True,text=True)
 uni=[l.split(':')[0] for l in fl if 'Unifont' in l and 'Upper' not in l and 'Sample' not in l and 'CSUR' not in l]
 FU=sorted(uni,key=len)[0]
 from sign import SIGN
-KIND=sys.argv[2] if len(sys.argv)>2 else 'A'
+KIND=sys.argv[2] if len(sys.argv)>2 else 'D'
 def text(im,top,night):return SIGN[KIND](im) if KIND in SIGN else im
 def note(im,x0,y0,rows,fg,bg,edge,cw=11):
     # 每字 11 格、點陣
@@ -79,4 +79,4 @@ def go(name,src2,top,night):
     for k,cc in enumerate(((26,31,61),(31,38,72),(37,45,82),(44,53,92))):A[sk&(yy//18==min(k,9))&(yy<72)]=cc
     A[sk&(yy>=72)]=(44,53,92);im=Image.fromarray(A.astype('uint8'));c=im.crop((235,320,253,336));im.paste(c,(235,338));im.save('p-'+name+'.png');return im
 if __name__=='__main__':
-    top=177.8;go('scene' if KIND=='A' else 'k'+KIND,rain(extend(put_board(shut(src)))),top,True)
+    top=177.8;go('scene' if KIND=='D' else 'k'+KIND,rain(extend(put_board(shut(src)))),top,True)
