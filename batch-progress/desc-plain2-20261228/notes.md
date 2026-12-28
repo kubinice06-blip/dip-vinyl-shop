@@ -53,3 +53,11 @@
 - p079 待核：#3942 Mess 卡 1975 是錄音年（專輯 1995 才發行）；#3929 Memphis Slim《At the Gate of Horn》錄音室／現場兩說，稿子寫錄音室
 - p080 待核：#3968 Prokop《Město ER》1971／1972 兩說、#3999《Amnesia》卡 2011（遊戲 2010）；標籤：#3998 Miki Howard 卡標 jazz（R&B）
 - 補查名單再加 #3931 Menuets、#3935 Mercedes Sosa《Traigo un pueblo》、#3969《We'll Remember Komeda》、#3990 Mihály Dresch
+- p081 待核：#4006 Miles Davis Vol.1 卡 1955（1956）、#4008《Miles in Tokyo》卡 1969 是日本首發（1964 錄音）、#4010《Pangaea》卡 1975 是錄音年（1976 發行）、#4021 Milton Henry 卡 1985（1984）、#4035 Mengelberg 卡 1989（1988 錄、1990 發行）、#4049 Mocca 2002／2003 兩說；標籤：#4021 卡標 world（雷鬼）、#4036 MISIA 卡有 hiphop（R&B）
+- 補查名單再加 #4021 Milton Henry、#4023 MindSpring Memories、#4033 Maisky《Arpeggione》
+- p083 待核：#4132 Müzeyyen Senar 卡 1977（1972／1977／2004 三說）、#4143 Naná/Angelo/Novelli 卡 1974（多數 1975）、#4149 Nat King Cole《The Christmas Song》卡 1960（此名 1962 起）；主線改：#4145 刪「她唱得很貼近」
+- 補查名單再加 #4122 Mystic Eyes
+- p084 待核：#4157 Milstein《Paganiniana》卡 1975 是錄音年（1984？首發）、#4176 Neil Young《Chrome Dreams》卡 1977 是試聽盤（2023 發行）、#4178 Melba 卡 1913 查不到此名發行、#4189 New Risen Throne 卡 2007（AllMusic 2008）、#4191 Neşet Ertaş 卡 1999 是重出年
+- 補查名單再加 #4178 Melba、#4188／#4189 New Risen Throne
+- p082 待核：#4052 Modern Jazz Big Band 65（1965／1966）、#4057 Mohanik 卡 2014 查不到發行年、#4079 Rosenthal《Chopin: Piano Works》卡 1942 對不到版本、#4081 Molelekwa 卡 2000（1998）、#4082 Mother Earth 卡 1993（1994 年 2 月？）、#4092 Mr. Fingers《Ammnesia》卡 1988（1989）；標籤：#4053 Modern Talking 卡標 soul（synth-pop）
+- 補查名單再加 #4095 Mr. Sirius《Dirge》、#4079 Rosenthal、#4096 mt. fujitive
