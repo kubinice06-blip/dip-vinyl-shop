@@ -30,7 +30,7 @@
 //   28  要換掉、送走、賣掉的唱片帶籤：看得出來；救回來的那張寫「不能再洗」，全部洗好也洗不到它
 //   29  一到四個人留在店裡、右邊那兩樣補給、來賣唱片的人：泡泡不疊在一起，點哪顆就是哪一件
 //   30  小事：市集日點櫃子跟木箱有回話；自動換手時口袋小物的小框會收；半價的你已經有了寫清楚；連點兩下算選一次
-//   33  送給學生（店主 2026-12-28）：學生真的從門口走進來逛、泡泡跟著他、門口沒有泡泡；走到一半點他＝停下來；送了＝走出門；重新整理＝已經在店裡；換下一位＝走了；減少動態＝直接站在店裡也點得到
+//   33  送給學生、樂評寫一篇（店主 2026-12-28）：那個人真的從門口走進來逛、泡泡跟著他、門口沒有泡泡；走到一半點他＝停下來；送了＝走出門；重新整理＝已經在店裡；換下一位＝走了；減少動態＝直接站在店裡也點得到
 //   31  試玩面板「這次加的：每場之間」七顆（只有預覽站看得到）：按哪一顆就直接打開哪一樣；補給按兩次換兩樣不同的；手下敗將都站進店裡
 import { launch, newPage, record, results, sleep, Q, SEED, jsClick, waitScreen, duelReady, seedRun, openTitle as ot, tapReady, tapHot, passLoot } from './e2e-lib.mjs';
 const ONLY = (process.env.V17_ONLY || '').split(',').filter(Boolean), want = n => !ONLY.length || ONLY.includes(String(n));
@@ -92,7 +92,7 @@ const BAG = `(function(){var ids=Object.keys(C.cards).filter(function(id){var c=
 const FIXR = `E.fixLineup(r,C,{v16:true,v17:true});`;
 const swap = async (page, j, js, o = {}) => { await C(page, ([j, x]) => { const s = window.__lab.save, r = s.run = j ? JSON.parse(j) : s.run; (new Function('s', 'r', 'E', 'C', x))(s, r, window.DipLabEngine, window.DipLabContent); window.__lab.go('night'); }, [j, (o.raw ? '' : BAG) + js]); await sleep(700); for (let i = 0; i < 3; i++) if (!(await hush(page))) break; };
 // 留下來的人會自己走去站好（泡泡蓋到別顆會再換一格）：站定了才量
-const still = page => until(page, () => { const st = window.__lab.stage, z = JSON.stringify(['s0', 's1', 's2', 's3', 's4'].map(k => { const p = st.pos(k); return p && !p.hidden ? [p.x | 0, p.y | 0] : 0; })), o = window.__z14; window.__z14 = z; window.__n14 = o === z ? (window.__n14 || 0) + 1 : 0; return window.__n14 > 40; }, null, 9000);
+const still = page => until(page, () => { const st = window.__lab.stage, z = JSON.stringify(['s0', 's1', 's2', 's3', 's4', 's5'].map(k => { const p = st.pos(k); return p && !p.hidden ? [p.x | 0, p.y | 0] : 0; })), o = window.__z14; window.__z14 = z; window.__n14 = o === z ? (window.__n14 || 0) + 1 : 0; return window.__n14 > 40; }, null, 9000);
 const pick = n => ['[data-pick]', n], sel = n => ['[data-sel]', n], GO = ['[data-ev=go]', 0];
 const SUP = {
   tea: { s: [GO], ok: (a, z, N) => z.hp === a.hp + N.sup.tea.hp && z.nx.up === N.sup.tea.up },
@@ -415,18 +415,25 @@ for (const [W, H] of SIZES) {
     const nx = await until(page, () => { const P = document.querySelector('.dl .dl-pop.k17p'); return !P || P.hidden; }, null, 12000), n1 = await C(page, () => window.__lab.run.duel.n | 0); out.小框 = !!seen && nx && n1 > n0 || [seen, nx, n0, n1];
     rec(30, Object.values(out).every(x => x === true) && !errs(page).length, { out, e: errs(page) });
   });
-  // ---------------------------------------------------------------- 33 送給學生：真的有學生在店裡（店主 2026-12-28「送給學生為何在門口很奇怪 讓真的學生進來逛」）
-  await item(33, W, H, { pos: 7 }, '', async page => {
-    const S4 = () => C(page, () => { const st = window.__lab.stage, p = st.pos('s4'), x = ((st.bangState() || {}).list || []).find(z => z.id === 'x17:sup:0'); return p && !p.hidden ? { x: p.x | 0, y: p.y | 0, out: !!p.outside, b: x ? [x.x - (p.x | 0), (p.y | 0) - x.y] : null } : null; }), out = {};
-    await swap(page, null, `E.supPut(r,C,['give','tea']);` + FIXR); let L = []; for (let i = 0; i < 9; i++) { L.push(await S4()); await sleep(300); } L = L.filter(Boolean);
+  // ---------------------------------------------------------------- 33 送給學生：樂評寫一篇：真的有那個人在店裡（店主 2026-12-28「送給學生為何在門口很奇怪 讓真的學生進來逛」「樂評也改成真的走進來」）
+  for (const [kind, id, body] of [['give', 's4', -1], ['review', 's5', 0]]) await item(33, W, H, { pos: 7 }, '', async page => {
+    const S4 = () => C(page, id => { const st = window.__lab.stage, p = st.pos(id), x = ((st.bangState() || {}).list || []).find(z => z.id === 'x17:sup:0'); return p && !p.hidden ? { x: p.x | 0, y: p.y | 0, out: !!p.outside, b: x ? [x.x - (p.x | 0), (p.y | 0) - x.y] : null } : null; }, id), out = {};
+    await swap(page, null, `E.supPut(r,C,['${kind}','tea']);` + FIXR); let L = []; for (let i = 0; i < 9; i++) { L.push(await S4()); await sleep(300); } L = L.filter(Boolean);
     const J0 = await snap(page), a = L.find(q => !q.out), z = L[L.length - 1]; out.從門口走進來 = !!a && a.y < 175 && z.y - a.y > 25 || L; out.泡泡跟著 = L.filter(q => !q.out && q.b).length > 3 && L.every(q => !q.b || (Math.abs(q.b[0]) < 12 && q.b[1] > 34 && q.b[1] < 62)) || L;
-    out.點得到 = await openHot(page, 'x17:sup:0'); const p1 = await S4(); await sleep(500); const p2 = await S4(); out.停下來 = !!p1 && p1.x === p2.x && p1.y === p2.y; await shot(page, '33');
-    const n0 = (await me(page)).bag; await tapIn(page, '[data-pick]'); await sleep(200); await tapIn(page, '[data-ev=go]'); await done7(page); await shut(page); await sleep(500); const w = await S4(); out.走出去 = ((!w || !w.b) && await until(page, () => window.__lab.stage.pos('s4').hidden, null, 12000) && (await me(page)).bag === n0 - 1) || w;
+    out.點得到 = await openHot(page, 'x17:sup:0'); const p1 = await S4(); await sleep(500); const p2 = await S4(); out.停下來 = !!p1 && p1.x === p2.x && p1.y === p2.y; await shot(page, '33' + kind);
+    const n0 = (await me(page)).bag; await tapIn(page, '[data-pick]'); await sleep(200); await tapIn(page, '[data-ev=go]'); await done7(page); await shut(page); await sleep(500); const w = await S4(); out.走出去 = ((!w || !w.b) && await until(page, id => window.__lab.stage.pos(id).hidden, id, 12000) && (await me(page)).bag === n0 + body) || w;
     await again(page); await sleep(500); out.送過不再來 = !(await S4());
     await swap(page, J0, '', { raw: true }); const r1 = await S4(); out.回來已經在店裡 = !!r1 && !r1.out && r1.y > 120 || r1;
-    await C(page, () => { const r = window.__lab.run; window.DipLabEngine.jumpTo(r, window.DipLabContent, 8); window.__lab.go('night'); }); out.換下一位就走 = await until(page, () => window.__lab.stage.pos('s4').hidden, null, 12000);
+    await C(page, () => { const r = window.__lab.run; window.DipLabEngine.jumpTo(r, window.DipLabContent, 8); window.DipLabEngine.supPut(r, window.DipLabContent, ['tea', 'copy']); window.__lab.go('night'); }); out.換下一位就走 = await until(page, id => window.__lab.stage.pos(id).hidden, id, 12000);
     await page.emulateMedia({ reducedMotion: 'reduce' }); await swap(page, J0, '', { raw: true }); const m = await S4(); out.不走動 = !!m && !m.out && !!m.b && await openHot(page, 'x17:sup:0') || m;
-    rec(33, Object.values(out).every(x => x === true) && !errs(page).length, { out, e: errs(page) });
+    rec(33, Object.values(out).every(x => x === true) && !errs(page).length, { kind, out, e: errs(page) });
+  });
+  // 兩樣一起來：先後進門、各站各的、各點各的
+  await item(33, W, H, { pos: 7 }, '', async page => {
+    await swap(page, null, `E.supPut(r,C,['give','review']);` + FIXR); await until(page, () => ['s4', 's5'].every(k => { const p = window.__lab.stage.pos(k); return p && !p.hidden && !p.outside && p.y > 160; }), null, 20000); await still(page);
+    const q = await C(page, () => ['s4', 's5'].map(k => { const p = window.__lab.stage.pos(k); return p && [p.x | 0, p.y | 0]; })), apart = q[0] && q[1] && (Math.abs(q[0][0] - q[1][0]) >= 24 || Math.abs(q[0][1] - q[1][1]) >= 28), hit = []; await shot(page, '33two');
+    for (const k of ['give', 'review']) { const i = await C(page, k => window.DipLabEngine.supOf(window.__lab.run, window.DipLabContent).find(e => e.k === k).i, k); const o = await openHot(page, 'x17:sup:' + i), s = await S7(page); hit.push(o && s && s.k); await shut(page); await sleep(400); }
+    rec(33, apart && hit.join() === 'give,review' && !errs(page).length, { 兩位: q, hit, e: errs(page) });
   });
   // ---------------------------------------------------------------- 31 試玩面板「這次加的：每場之間」七顆（只有預覽站看得到）：按哪一顆就直接打開哪一樣；補給按兩次換兩樣不同的；手下敗將都站進店裡
   if (want(31)) {

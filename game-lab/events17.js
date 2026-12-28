@@ -58,8 +58,8 @@
   function go(k, on, o) { return foot([btn('no', at('no')), btn('go', on ? K().fill(at(k), o) : at(S.one ? 'pickOne' : 'pick'), { pri: true, off: !on })]); }
 
   // ================================================================ 補給
-  var WHO = { review: 'critic', give: 'student' };
-  function face(k) { return H.head ? H.head(WHO[k] === 'critic' ? H.person('critic').spr : WHO[k] && W.DipLabChars ? W.DipLabChars.npc(WHO[k]) : 'owner', 40) : ''; }
+  var WHO = { review: 'writer', give: 'student' };
+  function face(k) { return H.head ? H.head(WHO[k] && W.DipLabChars ? W.DipLabChars.npc(WHO[k]) : 'owner', 40) : ''; }
   var SUP = {
     tea: function (e) { return gp(T('sup.tea.get', e), T('sup.tea.pay', e)) + foot([btn('no', at('no')), btn('go', at('sup.tea.go'), { pri: true })]); },
     pocket: function (e) {

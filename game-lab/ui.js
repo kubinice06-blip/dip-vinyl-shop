@@ -7397,12 +7397,12 @@
   // ---------------- v17 每一場中間（店主 2026-12-26 挑的十八樣；規格 dev/v17/SPEC.md；面板 events17.js、店裡的東西 shop-props17.js）
   //   泡泡跟「！」同一份 UI.bangL：補給（圖）→ 店裡的小事（！）→ 剛留下來那位想做什麼（圖）→ 店貓叼東西來 → 櫃子有新提示 → 木箱第一次換得了；一次最多四顆（留下來的人、店貓叼來的照冒：過了就沒有）
   //   點過就不再冒的記在 run.ui17（只有畫面看）；沒冒泡泡的一樣點得到（人、櫃子、木箱、店貓本身就是熱點）
-  var AT17 = { tea: [221, 156], pocket: [221, 156], rescue: [221, 156], sleeve: [249, 276], copy: [273, 134], polish: [249, 276], review: [25, 175], poster: [24, 66], reissue: [142, 232], borrow: [112, 52], decor: [133, 268] };   // v162：換內袋、拋一次搬到工作檯；decor＝沙發區上面
+  var AT17 = { tea: [221, 156], pocket: [221, 156], rescue: [221, 156], sleeve: [249, 276], copy: [273, 134], polish: [249, 276], poster: [24, 66], reissue: [142, 232], borrow: [112, 52], decor: [133, 268] };   // v162：換內袋、拋一次搬到工作檯；decor＝沙發區上面
   function saw17(k, on) { var r = save.run, u = r && r.ui17 && typeof r.ui17 === 'object' ? r.ui17 : null; if (!r) return true; if (on) { u = r.ui17 = u || {}; u[k] = 1; } return !!(u && u[k]); }
   function lockKey(L) { return 'lock' + L.id + '#' + L.n; }
   function bang17(r, L) {
     var A = [], B = [], n = function () { return A.length + L.length; };
-    if (v17r(r, 'sup')) E.supOf(r, C).forEach(function (e) { if (e.st !== 2 && e.k === 'give') A.push({ id: 'x17:sup:' + e.i, action: 'x17:sup:' + e.i, label: V17U('sup.give.t'), k: 'sup' + e.i, follow: 's4', man: true, pic: e.k });   // 學生本人在店裡逛，泡泡跟著他（stu17）
+    if (v17r(r, 'sup')) E.supOf(r, C).forEach(function (e) { if (e.st !== 2 && VIS17[e.k]) A.push({ id: 'x17:sup:' + e.i, action: 'x17:sup:' + e.i, label: V17U('sup.' + e.k + '.t'), k: 'sup' + e.i, follow: VIS17[e.k].id, man: true, pic: e.k });   // 學生、樂評本人在店裡逛，泡泡跟著他（vis17）
       else if (e.st !== 2 && AT17[e.k]) A.push({ id: 'x17:sup:' + e.i, action: 'x17:sup:' + e.i, label: V17U('sup.' + e.k + '.t'), k: 'sup' + e.i, at: e.k === 'reissue' && L.some(function (b) { return b.bin === 'jazz'; }) ? [176, 232] : AT17[e.k], pic: e.k }); });   // 爵士那一箱有「！」：重新發行讓到隔壁
     var S = v17r(r, 'stay') ? E.stayOf(r, C) : [], nw = null;
     S.forEach(function (e) { if (e.st !== 2 && !saw17('stay' + e.pos)) nw = e; });                    // 最後留下來、還沒聊過的那位
@@ -7425,7 +7425,8 @@
   }
   // 留下來的人（店主 2026-12-28「平常在店裡閒晃 開打時聚集過來觀賽」）：沒在打＝在店裡走來走去（layout.roam 的每一格：翻箱、坐沙發、看喇叭…），開打前畫面到領獎＝圍在對戰區（watch1…4）；
   //   ?fast=1、自動遊玩、減少動態＝不走動，照舊坐沙發（stay1…4）、開打直接站到 watch1…4。標題、你家＝收起來
-  var ROAM_IDS = ['p', 'f', 'o', 'e1', 'q1', 'q2', 'w1', 'w2', 'w3', 's0', 's1', 's2', 's3', 's4'];   // s0…3＝留下來的人、s4＝來逛的學生（stu17）
+  var ROAM_IDS = ['p', 'f', 'o', 'e1', 'q1', 'q2', 'w1', 'w2', 'w3', 's0', 's1', 's2', 's3', 's4', 's5'];   // s0…3＝留下來的人、s4＝來逛的學生、s5＝樂評（vis17）
+  var VIS17 = { give: { id: 's4', j: 4, spr: 'student', got: 'gave' }, review: { id: 's5', j: 5, spr: 'writer', got: 'id' } };   // 補給裡有人的那兩樣：誰、第幾個演員、他帶走哪一張（got 的哪一格）
   function roamOff() { return FAST || !!UI.auto || !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function roamHead(k) { try { var c = UI.stage.camRect('strip'), q = stg('spot', k); return !!(c && q && q[1] - 44 < c.y); } catch (_) { return false; } }   // 矮手機的橫條太矮：頭會被切掉的那兩格不站人
   function roamAt(id, k, pose) { stg('faceTo', id, 'ref'); stg('pose', id, pose || null); }
@@ -7443,7 +7444,7 @@
     var L = (UI.stage && UI.stage.layout && UI.stage.layout.roam) || [], R = UI.roam, me = 's' + j;
     var ok = L.filter(function (q) {
       var s = stg('spot', q[0]); if (!s || (R[j] && R[j].at === q[0]) || !roamFree(j, s)) return false;
-      for (var i = 0; i < 5; i++) if (i !== j && R[i] && R[i].xy && Math.abs(R[i].xy[0] - s[0]) < 26 && Math.abs(R[i].xy[1] - s[1]) < 30) return false;
+      for (var i = 0; i < 6; i++) if (i !== j && R[i] && R[i].xy && Math.abs(R[i].xy[0] - s[0]) < 26 && Math.abs(R[i].xy[1] - s[1]) < 30) return false;
       return !ROAM_IDS.some(function (id) {
         var a = id !== me && stg('has', id) && stg('pos', id), r = R[id.charAt(1)], x = a && a.x, y = a && a.y; if (!a || a.hidden || a.outside) return false;
         if (id.charAt(0) === 's' && r && r.xy) { x = r.xy[0]; y = r.xy[1]; }   // 還在走的人看他要去的那一格
@@ -7459,11 +7460,11 @@
   }
   function roamTick() {
     if (UI.screen !== 'night' || !UI.roam || roamOff() || D.hidden || qs('.lb-sheet')) return;
-    if (save.run && !stuHere() && stuSup(save.run) && stuSup(save.run).st !== 2) stu17(save.run, false, false, 0);   // 剛剛沒有空位、還沒進來的學生
-    for (var j = 0; j < 5; j++) {
+    for (var vk in VIS17) { var ve = save.run && !visHere(VIS17[vk]) ? visSup(save.run, vk) : null; if (ve && ve.st !== 2) vis17(save.run, vk, false, false, 0); }   // 剛剛沒有空位、還沒進來的
+    for (var j = 0; j < 6; j++) {
       var x = UI.roam[j], bad = x && !x.walk && x.xy && !roamFree(j, x.xy); if (!x || x.walk || (!bad && now() < x.next)) continue;   // bad＝站的那一格現在不行了（別的泡泡後來才冒出來、鏡頭停好才知道上緣）：換一格
-      if (!bad && j < 4 && roamBub('s' + j)) { x.next = now() + 3000; continue; }   // 頭上有泡泡等你點：站著等（學生照逛，點他才停：stuStop）
-      if (!bad && [0, 1, 2, 3, 4].some(function (i) { return UI.roam[i] && UI.roam[i].walk; })) return;                                  // 一次只走一位（泡泡壓到別人的馬上讓，不等）
+      if (!bad && j < 4 && roamBub('s' + j)) { x.next = now() + 3000; continue; }   // 頭上有泡泡等你點：站著等（學生、樂評照逛，點他才停：visStop）
+      if (!bad && [0, 1, 2, 3, 4, 5].some(function (i) { return UI.roam[i] && UI.roam[i].walk; })) return;                                  // 一次只走一位（泡泡壓到別人的馬上讓，不等）
       var q = roamPick(j); if (q) roamGo(j, q); else x.next = now() + 4000; return;
     }
   }
@@ -7484,42 +7485,43 @@
       if (!here) { var n0 = j === L.length - 1 && UI.screen === 'night' && UI.sat17 === j ? ['stay' + (j + 1), j < 3 ? 'sit' : ''] : roamPick(j) || ['stay' + (j + 1), 'sit']; place(id, n0[0], enemySpr(en)); roamGo(j, n0, 'put'); if (UI.sat17 === j) UI.sat17 = null; }
       else if (!UI.roam[j]) { var n1 = roamPick(j); if (n1) roamGo(j, n1); }
     }
-    stu17(r, up, still, Math.min(4, L.length));
+    var n17 = Math.min(4, L.length); ['give', 'review'].forEach(function (k) { vis17(r, k, up, still, n17); var e = visSup(r, k); if (e && e.st !== 2) n17 = Math.min(4, n17 + 1); });
   }
-  // v182 送給學生（店主 2026-12-28「送給學生為何在門口很奇怪 讓真的學生進來逛」）：這一樣在的時候真的有一位學生（s4）推門進來，跟留下來的人一樣在店裡到處看，泡泡跟著他；點他＝停下來跟你說。
-  //   送了＝抱著那張走出去；沒送、換下一位了＝自己走出去；開打＝一起過去看。不走動的時候（roamOff）＝站在店裡一格
-  function stuSup(r) { return (r && v17r(r, 'sup') ? E.supOf(r, C) : []).filter(function (e) { return e.k === 'give'; })[0] || null; }
-  function stuHere() { var a = stg('has', 's4') && stg('pos', 's4'); return !!a && !a.hidden; }
-  function stuOut(card) {
-    if (UI.stuOut) return; UI.stuOut = true; UI.stuTk = (UI.stuTk | 0) + 1; if (UI.roam) delete UI.roam[4]; var tk = UI.stuTk;
-    stg('pose', 's4', null); if (card) stg('hold', 's4', { sleeve: card, carry: true }); stg('door', 'swing');
-    stgP('walk', 's4', ['door', 'leave'], 62).then(function () { if (UI.stuTk !== tk) return; UI.stuOut = false; stg('hold', 's4', null); hideActor('s4'); });
+  // v182 送給學生、v183 樂評寫一篇（店主 2026-12-28「送給學生為何在門口很奇怪 讓真的學生進來逛」「樂評也改成真的走進來」）：這一樣在的時候真的有那個人推門進來（VIS17），
+  //   跟留下來的人一樣在店裡到處看，泡泡跟著他；點他＝停下來跟你說。拿到了＝抱著那張走出去；沒給、換下一位了＝自己走出去；開打＝一起過去看。不走動的時候（roamOff）＝站在店裡一格
+  function visSup(r, k) { return (r && v17r(r, 'sup') ? E.supOf(r, C) : []).filter(function (e) { return e.k === k; })[0] || null; }
+  function visHere(V) { var a = stg('has', V.id) && stg('pos', V.id); return !!a && !a.hidden; }
+  function visOut(V, card) {
+    if (V.out) return; V.out = true; V.tk = (V.tk | 0) + 1; if (UI.roam) delete UI.roam[V.j]; var tk = V.tk;
+    stg('pose', V.id, null); if (card) stg('hold', V.id, { sleeve: card, carry: true }); stg('door', 'swing');
+    stgP('walk', V.id, ['door', 'leave'], 62).then(function () { if (V.tk !== tk) return; V.out = false; stg('hold', V.id, null); hideActor(V.id); });
   }
-  function stuGone() { UI.stuTk = (UI.stuTk | 0) + 1; UI.stuOut = false; if (UI.roam) delete UI.roam[4]; stg('hold', 's4', null); hideActor('s4'); }
-  function stuStop() {   // 點到他：走到一半就停在那裡、面向你
-    var a = stg('pos', 's4'), x = UI.roam && UI.roam[4]; if (!stuHere() || a.outside) stg('put', 's4', 'in', 'student'); else if (x && x.walk) stg('put', 's4', [a.x, a.y]);
-    a = stg('pos', 's4'); stg('hide', 's4', false); stg('pose', 's4', null); stg('faceTo', 's4', 'p');
-    if (UI.roam && !roamOff()) UI.roam[4] = { at: '', pose: '', xy: [a.x, a.y], walk: false, next: now() + 5000 };
+  function visGone(V) { V.tk = (V.tk | 0) + 1; V.out = false; if (UI.roam) delete UI.roam[V.j]; stg('hold', V.id, null); hideActor(V.id); }
+  function visStop(V) {   // 點到他：走到一半就停在那裡、面向你
+    var a = stg('pos', V.id), x = UI.roam && UI.roam[V.j]; if (!visHere(V) || a.outside) stg('put', V.id, 'in', V.spr); else if (x && x.walk) stg('put', V.id, [a.x, a.y]);
+    a = stg('pos', V.id); stg('hide', V.id, false); stg('pose', V.id, null); stg('faceTo', V.id, 'p');
+    if (UI.roam && !roamOff()) UI.roam[V.j] = { at: '', pose: '', xy: [a.x, a.y], walk: false, next: now() + 5000 };
   }
-  function stu17(r, up, still, n) {
-    if (!UI.stage) return; var scr = UI.screen, e = !/^(?:title|home|taipei|end)$/.test(scr) ? stuSup(r) : null, here = stuHere();
+  function vis17(r, kind, up, still, n) {   // n＝前面已經站了幾位（開打時接著站下一格）
+    if (!UI.stage) return; var V = VIS17[kind], scr = UI.screen, away = !r || /^(?:title|home|taipei|end)$/.test(scr), e = away ? null : visSup(r, kind), here = visHere(V), key = V.spr + (r ? r.pos : '');
     if (scr === 'scene' && here) return;
-    if (!r || /^(?:title|home|taipei|end)$/.test(scr)) { if (here) stuGone(); return; }
-    if (!e || e.st === 2) { if (here) { if (still || scr === 'duel') stuGone(); else stuOut(e && e.got && e.got.gave); } return; }
-    if (UI.stuOut) stuGone(), here = false;
-    if (scr === 'duel' && (n > 3 || roamHead('watch' + (n + 1)))) { if (here) stuGone(); return; }
+    if (away) { if (here) visGone(V); return; }
+    if (!e || e.st === 2) { if (here) { if (still || scr === 'duel') visGone(V); else visOut(V, e && e.got && e.got[V.got]); } return; }
+    if (V.out) { visGone(V); here = false; }
+    if (scr === 'duel' && (n > 3 || roamHead('watch' + (n + 1)))) { if (here) visGone(V); return; }
     if (still) up = scr === 'duel';
     if (still || (up && !here)) {
-      if (up && n > 3) return; var q = up ? ['watch' + (n + 1)] : roamPick(4, true); if (!q) return;
-      place('s4', q[0], 'student'); roamAt('s4', null, up || q[1] === 'sit' ? null : q[1]); return;
+      if (up && n > 3) return; var q = up ? ['watch' + (n + 1)] : roamPick(V.j, true); if (!q) return;
+      place(V.id, q[0], V.spr); roamAt(V.id, null, up || q[1] === 'sit' ? null : q[1]); return;
     }
-    if (up) { if (UI.roam) delete UI.roam[4]; stg('pose', 's4', null); stgP('walk', 's4', [n > 3 ? 'dig2' : 'watch' + (n + 1)], 120).then(function () { if (UI.roamUp) roamAt('s4'); }); return; }
+    if (up) { if (UI.roam) delete UI.roam[V.j]; stg('pose', V.id, null); stgP('walk', V.id, [n > 3 ? (V.j > 4 ? 'dig1' : 'dig2') : 'watch' + (n + 1)], 120).then(function () { if (UI.roamUp) roamAt(V.id); }); return; }
     if (scr !== 'night') return;
     if (!here) {
-      var p = roamPick(4); if (!p) return; if (saw17('stu' + r.pos)) { place('s4', p[0], 'student'); roamGo(4, p, 'put'); return; }   // 進來過了（重新整理、換畫面回來）＝已經在店裡
-      for (var k = 0; k < 6 && p[0] === 'aisle'; k++) p = roamPick(4) || p;   // 剛進門不停在門邊那一格：往店裡走
-      saw17('stu' + r.pos, true); place('s4', 'out', 'student'); stg('door', 'swing'); roamGo(4, p, ['door']);
-    } else if (!UI.roam[4]) { var w = roamPick(4); if (w) roamGo(4, w); }
+      var p = roamPick(V.j); if (!p) return; if (saw17(key)) { place(V.id, p[0], V.spr); roamGo(V.j, p, 'put'); return; }   // 進來過了（重新整理、換畫面回來）＝已經在店裡
+      if (Object.keys(VIS17).some(function (k) { var a = k !== kind && stg('has', VIS17[k].id) && stg('pos', VIS17[k].id); return a && !a.hidden && a.y < 150 && UI.roam[VIS17[k].j] && UI.roam[VIS17[k].j].walk; })) return;   // 兩位都要進來：前一位離開門口才換他（roamTick 會再叫）
+      for (var k = 0; k < 6 && p[0] === 'aisle'; k++) p = roamPick(V.j) || p;   // 剛進門不停在門邊那一格：往店裡走
+      saw17(key, true); place(V.id, 'out', V.spr); stg('door', 'swing'); roamGo(V.j, p, ['door']);
+    } else if (!UI.roam[V.j]) { var w = roamPick(V.j); if (w) roamGo(V.j, w); }
   }
   // 剛打贏的那位：不出門，走去唱盤台旁邊站著（留下來的人滿了、傳說藏家＝照舊出門；打贏傳說藏家＝站著的那幾位跟著一起走）。回 Promise｜null（＝照舊走 guestOut）
   function stayWalk(r) {
@@ -7537,7 +7539,7 @@
   function hit17(r, action) {
     var m21 = /^x21:(rack|bench|caps)$/.exec(action); if (m21) { if (!x21Now(r)) return true; saw17(m21[1] === 'rack' ? 'rack#' + r.round : m21[1], true); open17({ w: m21[1] }, 'x21-' + m21[1], m21[1]); return true; }
     var m = /^x17:(sup|stay|lock|cat|tri)(?::(\d+))?$/.exec(action), w = m ? m[1] : action === 'cat' && v17r(r, 'cat') ? 'cat' : null, i = m && m[2] != null ? +m[2] : null; if (!w) return false;
-    if (w === 'sup') { var u = v17r(r, 'sup') ? E.supOf(r, C).filter(function (x) { return x.i === i && x.st !== 2; })[0] : null; if (u && u.k === 'give') stuStop(); if (u) open17({ w: 'sup', i: i }, u.k === 'give' ? action + ':body' : action, 'sup' + i); return true; }
+    if (w === 'sup') { var u = v17r(r, 'sup') ? E.supOf(r, C).filter(function (x) { return x.i === i && x.st !== 2; })[0] : null; if (u && VIS17[u.k]) visStop(VIS17[u.k]); if (u) open17({ w: 'sup', i: i }, u && VIS17[u.k] ? action + ':body' : action, 'sup' + i); return true; }
     if (w === 'stay') {
       var e = v17r(r, 'stay') ? E.stayOf(r, C).filter(function (x) { return x.i === i; })[0] : null; if (!e) return true;
       if (e.st === 2) { var I = V17U('stay.idle') || []; if (I.length) { sfx('tick'); stageSay('s' + E.stayOf(r, C).indexOf(e), I[(e.pos + (UI.idle17 = (UI.idle17 | 0) + 1)) % I.length], null, 2200); } return true; }   // 聊過了：說一句「我留下來看你打」
