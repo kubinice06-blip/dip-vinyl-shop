@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop＋KV｜Newtone downtempo 線收尾：第 6–10 批 199 張上架，全線 433 張、藝人介紹 285 位
+
+- **全線**：店主「先上架」的 506 張 → 名單整理剩 472 → 上架 433（第 1–5 批 234 已由 #763 上線）。研究與審稿時再刪 39 張：EP 且 MusicBrainz 查無、單曲、DJ 混音、池裡已有的、查不到資料或沒有可靠封面；逐張理由在 `batch-progress/newtone-20261228/drop.json`。
+- **寫入（已即時生效）**：`card_catalog` 199、KV 簡介與封面、試聽。seed 23,087 → 23,286，PR 合併後才進卡池。
+- **修正**：第 2 批 Paul White《Paul White and the Purple Brain》補上試聽。iTunes 搜尋 API 中途回 403 被記成「查無」，改用 Apple Music 網頁重搜（`05c-apple3.py`）。
+- **子曲風**：369 位查不到標籤的藝人寫進 `genre-artist-map.json`（標籤落空時才用），全池未落位歸零。
+- **待補**：433 張裡 143 張接好 Spotify、4 張確認沒有、286 張因每日額度用完待補；`media-gaps` 線正在掃全池缺口，這條線不重複補。62 張 Apple 沒有上架，沒有試聽。
+- **主要檔案**：`batch-progress/newtone-20261228/`（`rulings.md`、`write/`、`research/`）、`onboarding-manifest-newtone-b*.json`、`desc-tools/batches/artist/*/ar-d-{974..978}*`、`data/artist-intros/`、`seed_cards.json`、`genre-artist-map.json`、`genre-tree.json`、`card-subgenres.json`、`data/mood/`、`draw-covers/`、試聽地圖。
+- **驗證**：十批 `verify-album-onboarding --published` 皆 0 error；`build-card-moods` 錨點 104/104；`qa-artist` 只剩長度差幾個字的提醒。
+
 ### 2026-12-28｜dip-vinyl-shop｜Newtone 新卡補 Spotify 連結 11 張（w84）
 
 - Newtone 新卡 109 張沒連結，用 Apple 正式盤名比歌手頁配到 11 張（每軌秒數與 Apple 相同），寫入 KV、讀回 11/11。卡池 23,087 張，缺口 4,147。
