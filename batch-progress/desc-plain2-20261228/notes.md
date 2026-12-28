@@ -61,3 +61,5 @@
 - 補查名單再加 #4178 Melba、#4188／#4189 New Risen Throne
 - p082 待核：#4052 Modern Jazz Big Band 65（1965／1966）、#4057 Mohanik 卡 2014 查不到發行年、#4079 Rosenthal《Chopin: Piano Works》卡 1942 對不到版本、#4081 Molelekwa 卡 2000（1998）、#4082 Mother Earth 卡 1993（1994 年 2 月？）、#4092 Mr. Fingers《Ammnesia》卡 1988（1989）；標籤：#4053 Modern Talking 卡標 soul（synth-pop）
 - 補查名單再加 #4095 Mr. Sirius《Dirge》、#4079 Rosenthal、#4096 mt. fujitive
+- p085 待核：#4208 Harnoncourt《The Symphonies》內容只有第四、五號、#4226 Nocturnal Emissions 卡 1981（一說 1980）、#4221 No Brain 第一張正規專輯兩說
+- 補查名單再加 #4204 Night Lovell、#4207 Nikhil Banerjee、#4217／#4218 Nisvanis
