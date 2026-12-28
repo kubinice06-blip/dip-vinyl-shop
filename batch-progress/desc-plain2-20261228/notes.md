@@ -18,3 +18,4 @@
 - 補查名單再加：#2218 Don Carlos《Suffering》（資料薄）
 - 補查名單再加（資料薄）：#2259 DSPS、#2273 Duo Kribo 原聲帶、#2275 Dusko Goykovich、#2286 E.S.G.、#2292 Earl Sixteen
 - 補查名單再加（資料薄）：#2469 Fast Eddie、#2494 Fermáta、#2496 Fernanda y Bernarda de Utrera
+- 補查名單再加（資料薄）：#2307 Ebi《Tapesh》、#2310 ECD、#2314 Eddie Fowlkes、#2325 Gismonti《Água e Vinho》、#2341 Arvanitaki；版本查不到：#2347 Schumann 舒伯特、#2349 Schwarzkopf《Wolf: Lieder》；標籤：#2321 Edna Gallmon Cooke 卡標 soul，其實是福音
