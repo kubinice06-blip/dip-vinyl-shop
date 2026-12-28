@@ -100,3 +100,7 @@
 ## s20
 - cut 44、more 4、keep 2。逐張讀完，沒有改。
 - 年份待核：#1029 Sun Ra《Astro Black》卡 1972（1973）、#1057 The Three Sounds《Elegant Soul》卡 1969（維基 1968-09，存疑）、#1058《Soul Symphony》卡 1970（發行日待核）、#1060 The Upsetters《Double Seven》卡 1974（1973）。
+
+## s22（35 張）
+- cut 29、more 3、keep 3。逐張讀完。
+- 年份待核：#1138《Zebra》卡 2020（2021-02-05 發行）。
