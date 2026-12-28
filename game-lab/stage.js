@@ -807,7 +807,7 @@
       if (!shop) return;
       var s = null;
       if (BLD.src) { try { s = BLD.src(); } catch (e) { console.error(e); } }
-      shop.state.blind = s ? { bin: s.bin || 'new', rm: reduced(), n: s.n > 1 ? 2 : 1 } : null;   // v8.2 S2（NOTES-U5）：n＝幾包（2＝畫兩個小包）
+      shop.state.blind = s ? { bin: s.bin || 'new', rm: reduced(), n: s.n > 1 ? 2 : 1, bub: !!s.bub } : null;   // v8.2 S2（NOTES-U5）：n＝幾包（2＝畫兩個小包）
     }
 
     // ---------------- v16 牆上的頂點名盤（dev/v16/SPEC.md §4）：wall(src)：src()→ { picks:{ cards:[id], sold:[bool], plate, gold, label }, feature:{…} }｜null（照店面資料畫）；每格讀一次填 shop.state.wall
@@ -986,6 +986,7 @@
       x17State: function () { return (shop && shop.state.x17) || null; },
       blindState: function () {
         var B = shop && shop.state.blind; if (!B) return null;
+        if (B.bub) return { bin: B.bin, rm: !!B.rm, n: B.n, prop: null, rect: null, bub: true };   // v164：來客畫面改冒一顆泡泡（bangState 的 bang-blind），箱子上不畫小紙包
         var o = (L.props || []).filter(function (p) { return p.type === 'blindPack' && (!p.crate || p.crate === B.bin); })[0] || null;
         //   v8.2 S2：兩包＝第二包畫在左後方（shop-props blindPack：x −11、低 1 格）→ rect 包住兩包
         var two = B.n > 1, ty = o ? (o.top != null ? o.top : o.y - 12) : 0;

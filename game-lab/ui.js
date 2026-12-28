@@ -7261,7 +7261,7 @@
   function blindNow() {
     var r = save && save.run;
     if (UI.screen !== 'night' || !v8r(r, 'blind') || typeof E.blindView !== 'function') return null;
-    var v = E.blindView(r, C); return v && !v.bought && v.why !== 'notNow' ? { bin: 'new', n: (v.packs || []).length || 1 } : null;   // v8.2 S2（NOTES-U5）：n＝幾包（兩包＝店景畫兩個小包）
+    var v = E.blindView(r, C); return v && !v.bought && v.why !== 'notNow' ? { bin: 'new', n: (v.packs || []).length || 1, bub: evLive(r), poor: v.why === 'noMoney' } : null;   // v8.2 S2（NOTES-U5）：n＝幾包（兩包＝店景畫兩個小包）
   }
   // v16 牆上的頂點名盤（dev/v16/SPEC.md §4；stage.wall 每格讀一次）：PICKS 那一排＝這一趟真的在賣的十張、金框；賣掉的那一格空著。FEATURE 那四張照店面資料，換回木框
   //   進行中、剛結束的一趟照它自己的快照；沒有這一套的一趟＝null（牆照舊）。還沒開局＝wall0 先掛十張給你看
@@ -7293,13 +7293,15 @@
     });
     L = bang17(r, L);                                              // v17 補給、留下來的人、櫃子、店貓、木箱：先後、最多幾顆都在那邊排
     var more = function (k, x) { if (L.filter(function (b) { return !b.off; }).length < 3 && x && !bangSeen(k)) L.push(Object.assign({ id: 'bang-' + k, k: k, label: U[k] || '' }, x)); };
-    var B = v8r(r, 'blind') && E.blindView ? E.blindView(r, C) : null, W0 = E.wallOf ? E.wallOf(r) : null;
-    more('blind', B && !B.bought && B.can ? { at: [33, 206], action: 'bin:new' } : null);
+    var W0 = E.wallOf ? E.wallOf(r) : null;
     more('wall', W0 && W0.list.some(function (x) { return !x.sold; }) && r.money >= W0.price ? { at: [147, 48], action: 'bin:picks' } : null);
     more('last', cdOn(r) && washN(r) > 0 && r.bag.some(function (id) { var q = E.condOf(r, id); return q && q.last && !q.fresh; }) && !L.some(function (b) { return !b.off && b.at && Math.abs(b.at[0] - 220) < 26 && Math.abs(b.at[1] - 154) < 26; }) ? { at: [220, 154], action: 'ev-wash' } : null);
+    // v164 新進那箱的盲選（店主 2026-12-28「新到貨的浮動圖示只要一個 而且尺寸跟其他圖示一樣大 讓人想點」）：箱子上不再畫兩個小紙包，只冒一顆一樣大的泡泡；買得起、還沒買就一直在，不佔別人的名額
+    if (v8r(r, 'blind') && E.blindView) L.push({ id: 'bang-blind', k: 'blind', label: U.blind || '', at: [27, 207], action: 'bin:new', pic: 'blind', off: !blindCan() });
     return L;
   }
-  function bangNow() { return UI.screen === 'night' && !UI.going ? UI.bangL || null : null; }
+  function blindCan() { var B = blindNow(); return !!B && !B.poor; }
+  function bangNow() { var L = UI.screen === 'night' && !UI.going ? UI.bangL || null : null; if (L) L.forEach(function (b) { if (b.id === 'bang-blind') b.off = !blindCan(); }); return L; }
   // 畫面一進來：算有哪幾顆、來賣（來換）的人站好
   function evNight(r) {
     sync17(); UI.bangL = bangMake(r); var man = evList(r).filter(function (e) { return e.k === 'sell' || e.k === 'swap'; })[0];
