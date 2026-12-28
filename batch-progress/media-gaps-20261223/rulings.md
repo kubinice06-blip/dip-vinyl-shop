@@ -1680,3 +1680,100 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
   de Larrocha《Iberia》（原配 1961 → 1973 Decca）；James Moody 1951 巴黎那張 Apple 沒有、YouTube 沒找到，撤掉 1961 年的錯試聽。這幾張是審稿時順手看到的，沒有全面查古典試聽。
 - **w84 11 張**：Newtone 新上架 234 張裡有 109 張沒連結（那條線遇到額度不夠）。同一套免費方法配到 11 張，每軌秒數都與 Apple 版相同，寫入並讀回 11/11。
   其餘的留給 `sp-official-search.mjs`；正式盤名與條碼已補查 93 張（86 張曲數相同）。
+
+## 12-28（三）全池已接連結對頁面稽核、更正 83 張；w85、w86
+
+- **做法**：`aud-linked.mjs` 把已接的 18,958 條連結對本機快取的專輯頁（18,815 頁有快取，143 頁沒有）比三件事：歌手名、盤名、曲數過少。
+  人工看過沒審過的 39＋525＋592 條。歌手名不合的多半只是中日韓文與羅馬字寫法不同。這三項都合、但其實是別的錄音的，這次查不出來。
+- **換成正確專輯 50 張**（`kv-fix-20261228c.json`，讀回 83/83）：
+  - `ennio morricone|per un pugno di dollari`：兩首的單曲 → 整張原聲帶
+  - `art blakey and the jazz messengers|moanin'`：單曲 → 整張
+  - `abdullah ibrahim|mindif`：單曲 → 整張八首
+  - `ultravox|vienna`：單曲 → 整張
+  - `interpol|this mirror weighs a ton`：先行單曲 → 整張十二首
+  - `brian eno|ambient 1: music for airports`：兩分鐘的單曲 → 整張四首
+  - `thelonious monk|thelonious monk with john coltrane`：單曲 → 整張七首
+  - `arcade fire|everything now`：單曲 → 整張十三首
+  - `kraftwerk|autobahn`：單曲版 → 整張五首
+  - `小柳ルミ子|京のにわか雨`：單曲 → 整張十二首
+  - `the lemonheads|it's a shame about ray`：四首的 EP → 整張
+  - `museo rosenbach|zarathustra`：只有五首的 EP → 整張八首
+  - `rhythim is rhythim|strings of life`：縮短版單曲 → 三首的 12 吋
+  - `love|love`：接到 Love Spells 的新專輯 → 正確的 1966 年首張（十六軌秒數與 Apple 相同）
+  - `westside gunn|pray for paris`：舊頁已空 → 正確版本
+  - `goblin|phenomena`：2007 合輯版 → 卡片寫的 1997 版
+  - `jule styne|gypsy`：2015 倫敦卡司 → 1959 原百老匯卡司
+  - `conan gray|kid krow`：Decomposed 重編版 → 原專輯
+  - `jpegmafia|lp!`：OFFLINE 版 → 《LP!》（秒數與 Apple 相同）
+  - `clifford brown & max roach|at basin street`：另一張現場錄音 → 正確的錄音室專輯
+  - `roni size / reprazent|new forms`：2008 重做版 New Forms2 → 原專輯
+  - `ultravox|lament`：2024 重混 → 2009 重製（含原專輯）
+  - `refused|the shape of punk to come`：2024 別人翻唱的致敬輯 → 原專輯
+  - `crystal castles|crystal castles`：接到第二張 → 2008 首張
+  - `rancid|rancid`：接到 2000 年第五張 → 1993 首張（秒數與 Apple 相同）
+  - `mylène farmer|ainsi soit je...`：伴奏版 → 原專輯
+  - `gary burton & chick corea|crystal silence: the ecm recordings 1972–79`：只有第一張 → 整套二十八首
+  - `grateful dead|workingman's dead`：2023 重混 → 原專輯
+  - `marvin gaye|what's going on`：2026 新編輯版 → 原專輯
+  - `蘇打綠 sodagreen|冬 未了`：2025 重錄的蘇打綠版 → 2015 原版
+  - `stone temple pilots|stone temple pilots`：接到 2018 同名專輯 → 2010 這張
+  - `philip glass|einstein on the beach`：1993 重錄 → 1979 原錄音
+  - `harry partch|delusion of the fury`：2022 別團重錄 → Innova 版（秒數與 Apple 相同）
+  - `dimmu borgir|enthrone darkness triumphant`：2008 重混 → 原專輯
+  - `gennady rozhdestvensky|schnittke: symphony no. 1`：不明單軌版 → Melodiya 版（四樂章秒數與 Apple 相同）
+  - `the weeknd|dawn fm`：Alternate World 版 → 原專輯
+  - `andrew lloyd webber|the phantom of the opera`：2004 電影版 → 1986 原倫敦卡司
+  - `eminem|the eminem show`：消音版 → 原版
+  - `slim thug|already platinum`：2015 Reloaded → 2005 原專輯（秒數與 Apple 相同）
+  - `florence + the machine|everybody scream`：Chamber Version → 原專輯
+  - `eddie gale|eddie gale's ghetto music`：2017 重錄 → 1968 原專輯（秒數與 Apple 相同）
+  - `otto klemperer|beethoven: fidelio`：匈牙利語選段 → 1962 錄音室全曲（秒數與 Apple 相同）
+  - `caetano veloso|caetano veloso`：接到 1986 同名專輯 → 1968 這張
+  - `aaron neville|tell it like it is`：2009 選輯 → 1966 原專輯（秒數與 Apple 相同）
+  - `diana ross|diana ross`：接到 1976 同名專輯 → 1970 首張
+  - `lykke li|eyeye`：整張倒放的版本 → 原專輯（秒數與 Apple 相同）
+  - `intrusion|the seduction of silence`：2025 另一張選曲 → 原專輯（秒數與 Apple 相同）
+  - `ligabue|buon compleanno elvis`：別人翻唱的致敬輯 → 原專輯（秒數與 Apple 相同）
+  - `chen qigang 陳其鋼|iris dévoilée`：2026 西雅圖現場 → 卡片寫的巴黎錄音（秒數與 Apple 相同）
+  - `lee konitz|lee konitz plays with the gerry mulligan quartet`：四首的 EP → 收齊那幾場的十二首
+- **連結拿掉 33 張**（目前這條是錯的，本機快取裡沒有正確的）；錯的 ID 記進 `sp-verdicts.json`（`rv-batches/sp-203.json`），不會再被提名：
+  - `bobby womack|across 110th street`：新混音單曲，不是原聲帶
+  - `ennio morricone|once upon a time in america`：單曲
+  - `abdullah ibrahim|water from an ancient well`：單曲
+  - `astor piazzolla|libertango`：單曲
+  - `ちあきなおみ|四つのお願い あなたに呼びかけるちあきなおみ`：單曲
+  - `john carpenter|christine`：2017 重錄單曲
+  - `john barry|goldfinger`：別的選輯，曲目不同
+  - `松田聖子|風立ちぬ`：四首的單曲
+  - `yuja wang 王羽佳|the berlin recital`：只有安可曲的 EP
+  - `smack|smack`：同名別人
+  - `ladysmith black mambazo|shaka zulu`：2017 重錄版
+  - `james brown|live at the apollo`：接到第二集
+  - `jonathan larson|rent`：2005 電影版，卡片是 1996 原百老匯卡司
+  - `vincent peirani|living being`：接到第二集
+  - `paolo fresu quintet|thinking`：接到另一張《Think》
+  - `jerry bock & sheldon harnick|fiddler on the roof`：2016 重演卡司，卡片是 1964 原卡司
+  - `social tension|macbethia`：2014 重錄專輯（找不到原版封面，圖先不動）
+  - `fathers|fathers`：接到 2005 年別的樂團
+  - `yehudi menuhin & ravi shankar|west meets east, volume 2`：接到第一集
+  - `peter brötzmann|nipples`：接到《More Nipples》
+  - `phương dung|sơn ca 11 - tiếng hát phương dung`：另一張選輯，曲目不同
+  - `sidney bechet|sidney bechet and his blue note jazz men`：另一張選輯，曲目不同
+  - `elmore james|the sky is crying`：另一張選輯，曲目不同
+  - `györgy kurtág|kafka-fragmente`：2022 別人錄的版本
+  - `pj harvey|dry`：接到 Demo 版；原專輯在 Spotify 台灣不能播
+  - `average white band|awb`：接到 2016 別張；原專輯在 Spotify 台灣不能播
+  - `patsy cline|patsy cline`：1998 選輯；1957 原專輯在 Spotify 台灣不能播
+  - `mica levi|monos`：單曲；整張原聲帶在 Spotify 台灣不能播
+  - `osvaldo golijov|la pasión según san marcos`：2025 新錄現場，卡片是 2000 首演錄音
+  - `julius eastman|femenine`：別團錄音，卡片是 Apartment House
+  - `istván kertész|dvořák: symphony no. 9 from the new world`：2015 出版的 SWR 現場，卡片是倫敦交響 Decca
+  - `vitorino|semear salsa ao reguinho`：2025 找來賓重錄的紀念版
+  - `various artists|music of indonesia, vol. 2: indonesian popular music: kroncong, dangdut, and langgam jawa`：接到 1961 年別的專輯
+  - 其中《Christine》和《FATHERS》隨後在歌手頁找到整張（每軌秒數與 Apple 相同），寫成 w86。
+  - 台灣不能播的四張（PJ Harvey、Average White Band、Patsy Cline、Mica Levi）照 sp-apply 既有規則不接。
+- **看過、留著不動**：Tetrack《Trouble》接的《Trouble Backstage》標 Mighty Diamonds，但 Tetrack 六首都在裡面；
+  左小祖咒接的是上集（Apple 也是分上下集）；Harry Partch、Schnittke 一號依 Apple 秒數換版。
+- **w85 12 張**：Teebs、Carlos Niño、Red Snapper、Actress 等，每軌秒數與 Apple 相同；Horace Silver Trio Vol. 2 接收齊 1953 年錄音的十六首合編版。讀回 12/12。
+- **試聽修 2 張**（`pv-fix-1228c.json`）：Hank Mobley Quartet 原配《Hank Mobley》→ 1955 年四重奏那張；Kertész《新世界》原來的西南廣播現場版已撤下 → 倫敦交響樂團 Decca 錄音。
+- **工具**：群星頁（Various Artists、Original Soundtrack）不再做「盤名差一點」比對，那只會提出別部電影的原聲帶。
