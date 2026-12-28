@@ -49,33 +49,8 @@ import subprocess
 fl=subprocess.run(['fc-list',':','file','family'],capture_output=True,text=True).stdout.splitlines()
 uni=[l.split(':')[0] for l in fl if 'Unifont' in l and 'Upper' not in l and 'Sample' not in l and 'CSUR' not in l]
 FU=sorted(uni,key=len)[0]
-def text(im,top,night):
-    d=ImageDraw.Draw(im);K=(24,24,32)
-    # 招牌
-    x0,y0=G(236,1120,top);x1,y1=G(894,1232,top);x0,y0,x1,y1=[int(round(v)) for v in(x0,y0,x1,y1)];w,h=x1-x0,y1-y0
-    A=(255,239,190) if night else (238,226,190);B=(238,206,140) if night else (214,198,156);Rd=(198,54,40) if night else (172,48,40);Rd2=(148,34,34) if night else (128,34,34)
-    d.rectangle([x0,y0,x1,y1],fill=K);d.rectangle([x0+1,y0+1,x1-1,y1-1],fill=A);d.rectangle([x0+1,y1-9,x1-1,y1-1],fill=Rd);d.line([x0+1,y1-1,x1-1,y1-1],fill=Rd2);d.line([x0+1,y1-10,x1-1,y1-10],fill=B)
-    r=np.random.RandomState(5)
-    for _ in range(13):
-        X=x0+3+r.randint(w-6);L=2+r.randint(7);d.line([X,y0+1,X,y0+1+L],fill=B)
-    for X,n in((x0+1,5),(x1-4,4),(x0+44,3),(x1-52,3)):
-        d.rectangle([X,y0+1,X+n-2,y0+1],fill=(160,98,56));d.line([X+1,y0+2,X+1,y0+4],fill=(160,98,56))
-    f=ImageFont.truetype(F+'kai.ttf',21);g=(20,92,68)
-    m=Image.new('L',(w*4,h*4));md=ImageDraw.Draw(m);f4=ImageFont.truetype(F+'kai.ttf',76)
-    for i,ch in enumerate('品味對決'):md.text((w*4*(.155+.23*i),(h-10)*2+4),ch,font=f4,fill=255,anchor='mm',stroke_width=2,stroke_fill=255)
-    mm=np.asarray(m.resize((w,h),Image.BOX))>118;p=np.asarray(im).copy();sub=p[y0:y1,x0:x1];sub[mm]=g;im=Image.fromarray(p);d=ImageDraw.Draw(im)
-    LAT={'D':['110','101','101','101','110'],'I':['1','1','1','1','1'],'P':['110','101','110','100','100'],'V':['101','101','101','101','010'],'N':['1001','1101','1011','1001','1001'],'Y':['101','101','010','010','010'],'L':['100','100','100','100','111'],' ':['000']*5}
-    s='DIP VINYL';tw=sum(len(LAT[c][0])+2 for c in s)-2;X=x0+(w-tw)//2
-    for c in s:
-        for j,row in enumerate(LAT[c]):
-            for i,v in enumerate(row):
-                if v=='1':d.point((X+i,y1-7+j),fill=(255,240,200))
-        X+=len(LAT[c][0])+2
-    return im
-def sharptext(im,box,t,fg,bg,cols,size,top,edge=(24,24,32),gap=0):   # 小牌子：底色重刷，用點陣字
-    x0,y0=G(box[0],box[1],top);x1,y1=G(box[2],box[3],top);x0,y0,x1,y1=[int(round(v)) for v in(x0,y0,x1,y1)];d=ImageDraw.Draw(im);d.fontmode='1';d.rectangle([x0,y0,x1,y1],fill=edge);d.rectangle([x0+1,y0+1,x1-1,y1-1],fill=bg)
-    f=ImageFont.truetype('/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',size) if False else ImageFont.truetype(F+'hei.ttf',size)
-    return im,(x0,y0,x1,y1)
+from sign import sign
+def text(im,top,night):return sign(im,58,239,236,285,night,'fonts12.ttf')
 def note(im,x0,y0,rows,fg,bg,edge,cw=11):
     # 每字 11 格、點陣
     f=ImageFont.truetype(CF,cw+1) if CF else None;d=ImageDraw.Draw(im);d.fontmode='1';w=max(len(r) for r in rows)*(cw+1)+4;h=len(rows)*(cw+1)+4;d.rectangle([x0,y0,x0+w,y0+h],fill=edge);d.rectangle([x0+1,y0+1,x0+w-1,y0+h-1],fill=bg)
@@ -88,7 +63,7 @@ def go(name,src2,top,night):
     a=cells(src2,top);a=flat(hsv_boost(a,1.5 if not night else 1.38,1.12));C=kmeans(a[:574],NC);o=apply(a,C)
     im=Image.fromarray(np.clip(o,0,255).astype('uint8'));im=text(im,top,night)
     if CF:
-        gx,gy=G(702,1441,top);im=note(im,int(gx)-4,int(gy)-6,['黑膠','二手'],(40,30,28),(240,214,146) if night else (228,204,150),(92,62,40))
+        gx,gy=G(702,1441,top);im=note(im,int(gx)-4,int(gy)-6,['歡迎','試聽'],(40,30,28),(240,214,146) if night else (228,204,150),(92,62,40))
         dd=ImageDraw.Draw(im)
         def R(x,y,w,h,c):dd.rectangle([x,y,x+w-1,y+h-1],fill=c)
         gx,gy=G(603.5,1401,top);x,y=int(gx)-65,int(gy)+7

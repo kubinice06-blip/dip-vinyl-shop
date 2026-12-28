@@ -5,14 +5,14 @@
  *   街景是一張底圖（FACE[id].img，寬 292 格、一格一個像素，跟店裡、人物同一種格子）；底圖從店主給的圖做出來，產生器在 dev/v22/sketch/photo/art.py。
  *   雨、燈、貓、人、開門都疊在底圖上面畫。看不到店裡：玻璃是霧面的，只透燈光。
  *   之後別家店：FACE[id]＝那家的底圖＋幾個位置（底圖的格子座標）；雨、人、進門共用。
- *   招牌大字取自 LXGW WenKai TC（霞鶩文楷）、小牌子取自 Cubic 11（俐方體 11 號），都是 SIL OFL 1.1。底圖換了＝改 FACE 的 img 與 index.html 預載那行的 ?a=。
+ *   招牌四個大字是逐格自己寫的（dev/v22/sketch/photo/gl.py）；小字取自 Cubic 11（俐方體 11 號，SIL OFL 1.1）。底圖換了＝改 FACE 的 img 與 index.html 預載那行的 ?a=。
  *   api＝DipLabTitle.mount(host, { me, sil（還沒捏過人＝剪影）, foe（輪到的那位也在門口）, best, ui:()=>面板高（CSS px）, still, onDoor, onCat }) → { enter(cb, speed), resize(), destroy(), state() }
  */
 (function () {
   'use strict';
   var W = window, D = document, AW = 292;
   // feet＝站在門前的人腳底那一列；door／sign／cat／lamps＝[x, y, 寬, 高]；tube＝日光燈；drip＝冷氣滴水 [x, 從, 到]
-  var FACE = { dip: { img: 'title-dip.png?a=1', h: 700, feet: 466, me: 158, foe: 126, door: [140, 326, 37, 83], sign: [61, 255, 172, 29], cat: [80, 422], tube: [126, 286, 41, 2], glass: [[85, 309, 24, 12], [111, 309, 25, 12], [142, 309, 33, 12], [182, 309, 27, 12]], drip: [214, 252, 452], leaf: ['#7a4f28', '#a06c3c', '#4a2e18', '#1d140e'] } };
+  var FACE = { dip: { img: 'title-dip.png?a=2', h: 700, feet: 466, me: 158, foe: 126, door: [140, 326, 37, 83], sign: [58, 239, 179, 47], cat: [80, 422], tube: [126, 286, 41, 2], glass: [[85, 309, 24, 12], [111, 309, 25, 12], [142, 309, 33, 12], [182, 309, 27, 12]], drip: [214, 287, 452], leaf: ['#7a4f28', '#a06c3c', '#4a2e18', '#1d140e'] } };
 
   function mount(host, o) {
     o = o || {};
