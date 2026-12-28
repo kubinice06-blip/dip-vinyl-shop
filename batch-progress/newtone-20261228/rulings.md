@@ -56,3 +56,16 @@
 - 刪 341（10 首裡 7 首是別人的混音）、357（EP 且 MusicBrainz 查無）、367（連續混音卡帶）、369（首發年份查不到）、374《Luvraw》（整張收在 423《Completo》裡）。
 - 336 Leslie Winer 是首套生涯精選，MusicBrainz 建檔 Album＋Compilation，照 Album 收；345、347、349 是同一人自己的作品集結或 dub 版，照 Album 收。
 - 名字照官方：Borngräber & Strüver、Move D & Thomas Meinecke、NICKELMAN、《It's Ok, B U》。
+- 365 Ogiyy《Duality》查不到材料，刪。
+- 試聽：iTunes 搜尋 API 中途開始回 403，`05b-apple2.py` 把失敗記成「查無」；改用 Apple Music 網頁重搜（`05c-apple3.py`），第 8 批補回 5 張，第 2 批 502 Paul White 也補回。
+
+## 第 9 批主線審稿
+- 刪 375（只有兩首歌加 dub 版）、426（接別人曲子的混音 CD）、425（CD 單曲）、409（曲子都是別人重組的，沒有本人）、416（EP 且 MusicBrainz 查無）、441（只有一個網站有資料、年份查不到）。
+- 418 Anji 是未成年人：簡介與介紹不寫年齡、學校、健康資訊。
+- 432《Kheper Wax》是 2012 年《Kheper》的 dub 版，身分掛 MusicBrainz 的《Kheper Dub》（2014）。
+- 380 Jesse Rae 是未發表電影配樂的首次發行，照 Album 收。
+- 名字照官方：Petr YAC、P-Sol、BBH、ind_fris、TRjj、Daylight Robbery!、こだま和文（卡池既有寫法）、《Small Moments》、《We're New Again: A Reimagining by Makaya McCraven》。
+
+## 第 10 批
+- 刪 480（6 首 EP，只有店家一個來源）、484、487（年份只有店家頁更新日、沒有第二個來源）。
+- 盤名照官方：《Voodoo of the Godsent》《A Way to Find the Day》《Dive Reflex Service 01》。
