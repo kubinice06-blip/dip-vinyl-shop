@@ -1303,11 +1303,11 @@ asection('LP6 talk 與隨手拿著（真 shop.js＋DipLabChars 樁）：pose tal
     // back(id, on)：站著也背對；拿著東西也維持背面；on=false 回正面
     shop.back('w1', true); frames(2); eq(shop.pos('w1').dir, 'back', 'back(w1, true)：背對鏡頭');
     shop.hold('w1', { sleeve: 'swans|filth', carry: true }); eq(shop.pos('w1').dir, 'back', '背對時拿著東西也維持背面（結帳把唱片遞給老闆）');
-    DOMLOG.length = 0; shop.render();
-    const iImg = DOMLOG.findIndex(d => d[0] === 'img' && /^w1:/.test(d[1])), iHold = DOMLOG.findIndex(d => d[0] === 'hold' && d[1] === 'w1');
+    DOMLOG.length = 0; shop.render();   // v186：畫之前會先空跑一次量外框（手上那張會多記一筆），看最後真的畫的那一次
+    const iImg = DOMLOG.findLastIndex(d => d[0] === 'img' && /^w1:/.test(d[1])), iHold = DOMLOG.findLastIndex(d => d[0] === 'hold' && d[1] === 'w1');
     ok(iHold >= 0 && iImg >= 0 && iHold < iImg, '背對時手上那張畫在身體後面（先畫唱片、再畫人）', DOMLOG.slice(0, 8));
     shop.back('w1', false); frames(1); DOMLOG.length = 0; shop.render();
-    const jImg = DOMLOG.findIndex(d => d[0] === 'img' && /^w1:/.test(d[1])), jHold = DOMLOG.findIndex(d => d[0] === 'hold' && d[1] === 'w1');
+    const jImg = DOMLOG.findLastIndex(d => d[0] === 'img' && /^w1:/.test(d[1])), jHold = DOMLOG.findLastIndex(d => d[0] === 'hold' && d[1] === 'w1');
     ok(jHold > jImg && jImg >= 0, 'back(w1, false)：正面時唱片畫在身體前面', DOMLOG.slice(0, 8));
     eq(shop.pos('w1').dir, 'front', 'back(w1, false)：回正面');
     shop.destroy();

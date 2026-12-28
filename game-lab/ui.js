@@ -11574,13 +11574,17 @@
   function fitFloor() {
     var st = UI.stage; if (!st || typeof st.floorExt !== 'function') return;
     var cur = UI.floorX = floorNow();
-    if (UI.econBusy && UI.screen === 'night' && save && save.run && save.run.v9) return;   // v12（MERGED 40）：新牌桌逛箱子＝地板留著不收（以前先收掉：下面那塊往上跳一截、抽屜上面空一塊黑）；抽屜本來就蓋在它前面，關掉再重算
+    // v12（MERGED 40）：新牌桌逛箱子＝地板留著不收（以前先收掉：下面那塊往上跳一截、抽屜上面空一塊黑）；抽屜本來就蓋在它前面，關掉再重算
+    //   v186：不收，但只准縮、不准把底下那排（對手、背包）擠到畫面外——關箱子、鏡頭還沒回來又開一箱，會接到上一個鏡頭的高。鏡頭什麼時候停不一定會通知，抽屜開著就一直看
+    var keep = UI.econBusy && UI.screen === 'night' && !!(save && save.run && save.run.v9);
+    if (keep && !UI.floorT) UI.floorT = setTimeout(function () { UI.floorT = 0; if (UI.econBusy) floorSoon(); }, 120);
+    if (keep && !cur) return;
     // 來客也接（V5-play-4：430×932 錢／包包那行下面空 193 px 白）；抽屜（econ）開著、面板蓋了 sheet 時不接——抽屜上面的空隙照 R2 是舞台黑
-    var night = UI.screen === 'night' && !UI.econBusy && !qs(':scope > .lb-sheet', UI.panel || D.body);
+    var night = keep || UI.screen === 'night' && !UI.econBusy && !qs(':scope > .lb-sheet', UI.panel || D.body);
     // 領獎前的掉落旁白（只有對白框、面板還沒開）：一樣接地板（審查 #7）
     var drop = UI.screen === 'reward' && !!UI.dropDq && UI.dropDq.parentNode === UI.panel && !qs(':scope > .lb-sheet', UI.panel || D.body);
     if ((UI.screen !== 'scene' && !night && !drop) || !UI.panel) { UI.floorX = 0; st.floorExt(0); return; }   // 要過、還沒畫出來的也收掉（floorExt(0) 已經是 0 就不重畫）
-    var p = UI.panel, pr = p.getBoundingClientRect(), free = app().getBoundingClientRect().bottom - pr.top; if (!pr.height && free > 0) return;   // free＝店景下面到畫面底還有多少：鏡頭換成比較高的（v160 night 406 列）、地板還沒收，面板會被擠到 0 高，不能拿面板的高來算
+    var p = UI.panel, pr = p.getBoundingClientRect(), free = app().getBoundingClientRect().bottom - pr.top; if (!pr.height && free > 0 && !keep) return;   // free＝店景下面到畫面底還有多少：鏡頭換成比較高的（v160 night 406 列）、地板還沒收，面板會被擠到 0 高，不能拿面板的高來算
     var cs = getComputedStyle(p), need = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + 10;   // 包包條下面留 10 px
     for (var i = 0; i < p.children.length; i++) {
       var c = p.children[i], cc = getComputedStyle(c);
@@ -11590,6 +11594,7 @@
     }
     if (UI.sheetNeed && qs(':scope > .lb-sheet', p)) need = Math.max(need, UI.sheetNeed);   // 面板開著：至少讓出面板要的高（RH-5）
     var want = Math.max(0, Math.floor(cur + (ace10() ? Math.min(pr.height || free, free) : pr.height) - need));
+    if (keep && want >= cur) return;
     if (want < 24) want = 0;                         // 一點點的空不值得接地板
     if (Math.abs(want - cur) < 2) return;
     UI.floorX = st.floorExt(want);

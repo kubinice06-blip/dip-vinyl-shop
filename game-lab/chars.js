@@ -1123,7 +1123,7 @@
   var BW = GC * 3 + 2, BH = GR * 3 + 2;            // 外框留 1 格給描邊
   function ax0(c) { return 1 + (c - C0) * 3; }
   function ay0(r) { return 1 + (r - R0) * 3; }
-  var memo = {}, memoN = 0, MEMO_MAX = 600;
+  var memo = new Map(), MEMO_MAX = 60;   // v186：600 → 60。畫好的成品圖另外有快取（cvCache、shop.js charCache），這份只是原始格子，留最近用的就夠（以前打越多場越重）
   function keyOf(s, pose, frame, o) { return JSON.stringify(s) + '|' + pose + '|' + frame + '|' + (o.flip ? 1 : 0) + o.dir.charAt(0) + (o.outline ? 1 : 0) + (o.shade ? 1 : 0) + '|' + (o.tint || '') + '|' + (o.sil || '') + '|' + o.mode + (o.bare ? '!' : ''); }
   // 朝向：dir 'front'｜'back'｜'side'（DIRS 裡的才算）；沒給 dir 時讀舊的 back:true；倒地一律正面；
   //       側面只有站（idle）、走（walk），其他姿勢（對決、翻箱、丟牌、拿東西…）退回正面；沒有側面頭的 NPC 預設頭也退回正面
@@ -1143,10 +1143,9 @@
     var o = { flip: !!opts.flip, dir: dirOf(opts, pose), outline: !plain && opts.outline !== false && mode === 'art', shade: !plain && opts.shade !== false && mode === 'art', tint: tint, sil: opts.sil || '', mode: mode, bare: !!opts.bare };
     if (o.dir === 'side' && !hasSide(s)) o.dir = 'front';
     var key = keyOf(s, pose, frame, o);
-    if (memo[key]) return memo[key];
+    var hit = memo.get(key); if (hit) { memo.delete(key); memo.set(key, hit); return hit; }
     var res = mode === 'sprite' ? composeSprite(s, pose, frame, o) : composeArt(s, pose, frame, o);
-    if (memoN > MEMO_MAX) { memo = {}; memoN = 0; }
-    memo[key] = res; memoN++;
+    memo.set(key, res); if (memo.size > MEMO_MAX) memo.delete(memo.keys().next().value);
     return res;
   }
   // 小人格層 → 一張格子圖（倒地＝整張轉 90°）

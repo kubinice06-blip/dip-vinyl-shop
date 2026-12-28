@@ -185,9 +185,9 @@
   }
   function prefetchE(v, cardsOf) {
     if (!v || !Array.isArray(v.eDeck)) return;
-    if (EIMG.size > EIMG_MAX) EIMG.clear();
-    const out = new Set(v.eThrownIds || []);
-    v.eDeck.forEach(x => { if (x && !out.has(x.id)) keepSmall(cardsOf(x.id)); });
+    const out = new Set(v.eThrownIds || []), want = new Set();
+    v.eDeck.forEach(x => { if (x && !out.has(x.id)) { const c = cardsOf(x.id); keepSmall(c); if (c) want.add(coverSrc(c)); } });
+    for (const u of EIMG.keys()) { if (EIMG.size <= EIMG_MAX) break; if (!want.has(u)) EIMG.delete(u); }   // v185b：從最舊的丟，這一副還會用到的留著（整包清掉會讓下一次翻牌來不及有圖）
   }
   // 打開的那張大圖還在抓：到了再換上（Open；duel.js renderV9Open → v9BigLater）。同一個網址只記一次（重畫不會越掛越多）
   const BIG_CB = new Map();

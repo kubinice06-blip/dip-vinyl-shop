@@ -2011,8 +2011,8 @@
     draw: function () {},
     glow: function (P, o, S) {
       var B = S.state && S.state.bang; if (!B) return;
-      B.list.forEach(function (b) { if (b.ic === 'phone' && !b.off) bangPhone(P, BANG_PHONE[0], BANG_PHONE[1], S.rt || 0, B.rm); });
-      B.list.forEach(function (b, i) { if (!b.off) (b.pic ? picBub : bangBub)(P, b.x, b.y - bangUp(B, S.rt || 0, i), b.pic); });
+      B.list.forEach(function (b) { if (b.ic === 'phone' && !b.off) { bangPhone(P, BANG_PHONE[0], BANG_PHONE[1], S.rt || 0, B.rm); if (P.cut) P.cut(); } });
+      B.list.forEach(function (b, i) { if (!b.off) { (b.pic ? picBub : bangBub)(P, b.x, b.y - bangUp(B, S.rt || 0, i), b.pic); if (P.cut) P.cut(); } });
     },
     hkey: function (o, S) { var B = S && S.state && S.state.bang; return B ? B.list.map(function (b) { return [b.id, b.x, b.y, b.action, b.label, b.off ? 1 : 0].join(','); }).join('|') : ''; },
     hots: function (o, S) {

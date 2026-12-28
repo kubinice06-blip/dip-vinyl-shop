@@ -1106,21 +1106,30 @@
   function hookO(name, fn) { O34.HOOKS[name] = fn; }
 
   // 斜俯視畫筆：美術格座標 → 裝置像素。T＝{ ctx, k, cx, cy, meas([x0,y0,x1,y1]｜null：只量外框), cover(id)→img, used{}, pool[] }
+  var markIds = new Map(), markN = 1;   // 顏色、字、圖 → 號碼
+  function idOf(c) {
+    if (c == null) return 0; if (typeof c === 'number') return c * 64 | 0;
+    if (typeof c === 'object') return c.__dipN || (c.__dipN = ++markN);
+    var n = markIds.get(c); if (!n) { if (markIds.size > 4000) markIds.clear(); markIds.set(c, n = ++markN); } return n;
+  }
   function OPainter(T) {
     function X(x) { return Math.round((x - T.cx) * T.k); }
     function Y(y) { return Math.round((y - T.cy) * T.k); }
-    function grow(x, y, w, h) { var m = T.meas; T.n = (T.n | 0) + 1; if (x < m[0]) m[0] = x; if (y < m[1]) m[1] = y; if (x + w > m[2]) m[2] = x + w; if (y + h > m[3]) m[3] = y + h; }
+    // 量外框時順便算指紋 T.h（每一筆的位置、大小、顏色、圖）：指紋跟上一格一樣＝畫出來一模一樣，不用重畫（v186）
+    function mark(v) { T.h = Math.imul((T.h | 0) ^ v, 16777619) + 0x9e37 | 0; }
+    function grow(x, y, w, h, c) { var m = T.meas; T.n = (T.n | 0) + 1; mark(x * 64 | 0); mark(y * 64 | 0); mark(w * 4096 + h * 64 | 0); mark(idOf(c)); if (x < m[0]) m[0] = x; if (y < m[1]) m[1] = y; if (x + w > m[2]) m[2] = x + w; if (y + h > m[3]) m[3] = y + h; }
     function font(size, bold) { return (bold ? 'bold ' : '') + (size * T.k) + 'px ' + O34.FONT_CSS; }
     var P = {
       C: O34.C, shade: O34.shade, mix: O34.mix, hash: O34.hash, X: X, Y: Y,
       get k() { return T.k; }, get ctx() { return T.ctx; },
       r: function (x, y, w, h, c) {
         if (!(w > 0 && h > 0)) return;
-        if (T.meas) { grow(x, y, w, h); return; }
+        if (T.meas) { grow(x, y, w, h, c); return; }
         var ctx = T.ctx, x0 = X(x), y0 = Y(y); ctx.fillStyle = c; ctx.fillRect(x0, y0, X(x + w) - x0, Y(y + h) - y0);
       },
       p: function (x, y, c) { P.r(x, y, 1, 1, c); },
-      a: function (al, fn) { if (T.meas) { fn(); return; } var c = T.ctx, g = c.globalAlpha; c.globalAlpha = g * al; try { fn(); } finally { c.globalAlpha = g; } },
+      cut: function () { if (T.meas && T.parts) T.parts(); },   // 一個道具分開畫好幾顆（泡泡）：畫完一顆叫一次，量外框時一顆一個框
+      a: function (al, fn) { if (T.meas) { mark(al * 4096 | 0); fn(); mark(7); return; } var c = T.ctx, g = c.globalAlpha; c.globalAlpha = g * al; try { fn(); } finally { c.globalAlpha = g; } },
       ell: function (cx, cy, rx, ry, c) {
         for (var yy = Math.floor(cy - ry); yy <= Math.ceil(cy + ry); yy++) {
           var dy = (yy + 0.5 - cy) / ry; if (Math.abs(dy) > 1) continue;
@@ -1141,14 +1150,14 @@
       },
       text: function (s, x, y, o) {
         o = o || {}; var size = o.size || 7;
-        if (T.meas) { var tw = String(s).length * size; grow(o.align === 'left' ? x : x - tw / 2, y - size / 2, tw, size); return; }
+        if (T.meas) { var tw = String(s).length * size; grow(o.align === 'left' ? x : x - tw / 2, y - size / 2, tw, size, String(s) + '|' + (o.color || '') + (o.bold ? 'b' : '') + (o.dy || 0)); return; }
         var ctx = T.ctx; if (typeof ctx.fillText !== 'function') return;
         ctx.font = font(size, o.bold); ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = o.color || '#111';
         ctx.fillText(String(s), (x - T.cx) * T.k, (y - T.cy) * T.k + (o.dy || 0) * T.k);
       },
       cover: function (id, x, y, w, h, o) {
         o = o || {};
-        if (T.meas) { grow(x, y, w, h); return; }
+        if (T.meas) { grow(x, y, w, h, String(id) + '|' + (id && T.cover && T.cover(id) ? 1 : 0) + '|' + (o.clipY || 0) + '|' + (o.shade || 0) + '|' + (o.glare === false ? 1 : 0)); return; }
         if (T.used && id) T.used[id] = 1;
         var ctx = T.ctx, im = (id && T.cover) ? T.cover(id) : null;
         var dx = X(x), dy = Y(y), dw = X(x + w) - dx, dh = Y(y + h) - dy;
@@ -1167,7 +1176,7 @@
       // 美術格解析度的小圖（小人、圖示）：最近鄰放大到裝置像素
       img: function (cv, x, y, w, h) {
         if (!cv) return;
-        if (T.meas) { grow(x, y, w, h); return; }
+        if (T.meas) { grow(x, y, w, h, cv); return; }
         var x0 = X(x), y0 = Y(y), ctx = T.ctx; ctx.imageSmoothingEnabled = false; ctx.drawImage(cv, x0, y0, X(x + w) - x0, Y(y + h) - y0);
       },
       // 字母列小圖（EMOTE、手指）：每格 q 美術格
@@ -1952,7 +1961,7 @@
       if (old) cache.bytes -= old.cv.width * old.cv.height * 4;
       if (en) cache.bytes += en.cv.width * en.cv.height * 4;
       if (j >= 0) { if (en) cache.entries[j] = en; else cache.entries.splice(j, 1); } else if (en) cache.entries.push(en);
-      it.en = en || undefined;
+      it.en = en || undefined; cache.ver++;
     }
     function syncKeyed() {
       if (!keyedProps.length) return;
@@ -1993,15 +2002,17 @@
     //   對決演出時每秒 60 格＝每秒十幾萬個，iPhone 會塞住、整個畫面凍住，GPU 被系統砍掉之後店面全黑（店主 2026-12-28「玩到一半變這樣」）。看不到的（鏡頭外）不畫；只有幾塊的直接畫
     //   演出時（fastN）道具每 45 ms 換一次就好；平常每一格都重畫（10 fps）
     var dynC = new Map(), DYN_MS = 45, DYN_MIN = 16;
-    function drawDyn(o) {
-      var d = dynC.get(o); if (!d) dynC.set(o, d = { cv: null, at: -1e9 });
+    function prepDyn(o) {   // 回這一格佔的裝置像素框（null＝沒畫到）
+      var d = dynC.get(o); if (!d) dynC.set(o, d = { cv: null, at: -1e9, ch: 0 });
       if (!fastN || now() - d.at >= DYN_MS) {
-        d.at = now(); d.mode = 0; d.vy = vy; T.meas = [1e9, 1e9, -1e9, -1e9]; T.n = 0; drawProp(o); var m = T.meas; T.meas = null;
+        d.at = now(); T.meas = [1e9, 1e9, -1e9, -1e9]; T.n = 0; T.h = 0; drawProp(o); var m = T.meas; T.meas = null;
+        var sg = T.h + '|' + T.n + '|' + cache.id + '|' + vy + '|' + vh; if (sg === d.sg) return d.box; d.sg = sg; d.ch++; d.mode = 0; d.vy = vy; d.box = null;
         var x0 = Math.max(-1, Math.floor(m[0]) - 1), y0 = Math.max(Math.floor(vy) - 1, Math.floor(m[1]) - 1), x1 = Math.min(W + 1, Math.ceil(m[2]) + 1), y1 = Math.min(Math.ceil(vy + vh) + 1, Math.ceil(m[3]) + 1);
-        if (!(x1 - x0 > 2 && y1 - y0 > 2)) return;   // 什麼都沒畫、整個在鏡頭外
+        if (!(x1 - x0 > 2 && y1 - y0 > 2)) return null;   // 什麼都沒畫、整個在鏡頭外
+        d.x = P.X(x0); d.y = P.Y(y0); d.w = Math.ceil((x1 - x0) * k) + 1; d.h = Math.ceil((y1 - y0) * k) + 1;
         if (T.n < DYN_MIN) d.mode = 1;
         else {
-          d.mode = 2; d.x = P.X(x0); d.y = P.Y(y0); d.w = Math.ceil((x1 - x0) * k) + 1; d.h = Math.ceil((y1 - y0) * k) + 1;
+          d.mode = 2;
           if (!d.cv) { d.cv = document.createElement('canvas'); d.cv.width = d.w; d.cv.height = d.h; d.c = d.cv.getContext('2d', SOFT); }
           else if (d.cv.width < d.w || d.cv.height < d.h) { d.cv.width = Math.max(d.cv.width, d.w); d.cv.height = Math.max(d.cv.height, d.h); }
           else { d.c.setTransform(1, 0, 0, 1, 0, 0); d.c.clearRect(0, 0, d.w, d.h); }
@@ -2009,8 +2020,9 @@
           withTarget(d.c, T.cx, T.cy, function () { drawProp(o); });
         }
       }
-      if (d.mode === 1) drawProp(o); else if (d.mode === 2) T.ctx.drawImage(d.cv, 0, 0, d.w, d.h, d.x, d.y + Math.round((d.vy - vy) * k), d.w, d.h);
+      return (d.box = d.mode ? [d.x, d.y + Math.round((d.vy - vy) * k), d.w, d.h] : null);
     }
+    function blitDyn(o) { var d = dynC.get(o); if (!d) return; if (d.mode === 1) drawProp(o); else if (d.mode === 2) T.ctx.drawImage(d.cv, 0, 0, d.w, d.h, d.x, d.y + Math.round((d.vy - vy) * k), d.w, d.h); }
     function paintEntry(en) {
       var c = en.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, en.cv.width, en.cv.height);
       en.used = {};
@@ -2028,14 +2040,14 @@
       return en;
     }
     // v185 畫布被手機清空（iOS 記憶體不夠、切到背景太久）：全部丟掉重畫。切回來、從上一頁回來一律重畫；在前景每 2 秒看一眼哨兵（底圖上有外站的封面，瀏覽器不准讀它的像素，所以另外放一張同樣在 GPU 上的小畫布），變透明＝被清了
-    function dropCache() { if (!cache) return; cache.entries.forEach(function (en) { dropCv(en.cv); }); dropCv(cache.mul); dropCv(cache.scr); dropCv(cache.sent); cache = null; }
+    function dropCache() { if (!cache) return; cache.entries.forEach(function (en) { dropCv(en.cv); }); dropCv(cache.mul); dropCv(cache.scr); dropCv(cache.sent); cache = null; lastBox = null; }
     function revive() {
       if (destroyed) return;
       dropCache(); dynC.forEach(function (d) { dropCv(d.cv); }); dynC.clear(); charCache.clear(); if (rowCache) rowCache = new WeakMap(); coverCache = {}; revived++;
       var CH = charsApi(); if (CH && CH.flush) CH.flush();
       fit();
     }
-    var revived = 0, probeAt = 0, probeCv = null, probeC = null;
+    var cacheN = 0, revived = 0, probeAt = 0, probeCv = null, probeC = null;
     function probe() {
       if (fastN || !cache || !cache.sent || now() - probeAt < 2000) return; probeAt = now();
       try {
@@ -2046,7 +2058,7 @@
     }
     function buildCache() {
       dropCache(); var t0 = now(), Wd = W, Hd = H;
-      cache = { k: k, entries: [], wall: [], stand: [], bytes: 0 };
+      cache = { k: k, id: ++cacheN, ver: 0, entries: [], wall: [], stand: [], bytes: 0 };
       var bgList = (L.props || []).filter(function (o) { return !o.hidden && OP[o.type] && layerOf(o) === 'bg'; });
       var bg = { bg: bgList, x: 0, y: 0, cv: document.createElement('canvas'), used: {} };
       bg.cv.width = Math.round(Wd * k); bg.cv.height = Math.round(Hd * k);
@@ -2066,7 +2078,7 @@
       bakeLight();
       cache.ms = now() - t0;
     }
-    function refreshDirty() { if (cache) cache.entries.forEach(function (en) { if (en.dirty) paintEntry(en); }); }
+    function refreshDirty() { if (cache) cache.entries.forEach(function (en) { if (en.dirty) { paintEntry(en); cache.ver++; } }); }
     // 打光：乘（暖色環境光＋暗角，量化成 6 階＋有序網點）＋濾色（燈池）。都在美術格解析度算，最近鄰放大（像素光）
     function bakeLight() {
       var lt = L.light || {};
@@ -2100,6 +2112,29 @@
 
     // ---------------- 一格畫面
     var bw = 1, bh = 1;
+    // v186 只重畫有動的地方：小人、會動的道具、燈光音符、選取框各量一個框（這一格的＋上一格的），合成幾塊，一塊一塊照原本的順序整疊重畫；其他像素留著上一格的。
+    //   保險：平常每 2 秒整張重畫一次（手機只清掉看得到的那張畫布時，沒動的地方才不會一直黑著）
+    //   以前每一格都把整間店（底圖、兩張光影）重畫一次，三次滿版。鏡頭、倍率、快取、明暗、聚光有變＝整張重畫；要重畫的超過六成也整張重畫
+    var lastFull = -1e9, lastBox = null, focusBoxes = null, lastKey = '', paintStat = { full: 0, part: 0, px: 0, all: 0 };
+    function measBox(fn) {
+      T.meas = [1e9, 1e9, -1e9, -1e9]; T.h = 0; try { fn(); } catch (e) { console.error(e); } var m = T.meas; T.meas = null;
+      var b = toBox(m); if (b) b.h = T.h; return b;
+    }
+    function toBox(m) { if (!(m[2] > m[0])) return null; var x = P.X(Math.floor(m[0]) - 2), y = P.Y(Math.floor(m[1]) - 2); return [x, y, P.X(Math.ceil(m[2]) + 2) - x, P.Y(Math.ceil(m[3]) + 2) - y]; }
+    function clipBox(b) { var x0 = Math.max(0, b[0]), y0 = Math.max(0, b[1]), x1 = Math.min(bw, b[0] + b[2]), y1 = Math.min(bh, b[1] + b[3]); return x1 > x0 && y1 > y0 ? [x0, y0, x1 - x0, y1 - y0] : null; }
+    function hitBox(a, b) { return a[0] < b[0] + b[2] && b[0] < a[0] + a[2] && a[1] < b[1] + b[3] && b[1] < a[1] + a[3]; }
+    function mergeBoxes(list) {
+      var out = list.map(clipBox).filter(Boolean), again = true, f = 1.15;
+      while (again) {
+        again = false;
+        for (var i = 0; i < out.length && !again; i++) for (var j = i + 1; j < out.length; j++) {
+          var a = out[i], b = out[j], x = Math.min(a[0], b[0]), y = Math.min(a[1], b[1]), w = Math.max(a[0] + a[2], b[0] + b[2]) - x, h = Math.max(a[1] + a[3], b[1] + b[3]) - y;
+          if (w * h <= (a[2] * a[3] + b[2] * b[3]) * f) { out[i] = [x, y, w, h]; out.splice(j, 1); again = true; break; }
+        }
+        if (!again && out.length > 14) { f *= 1.5; again = true; }   // 最多 14 塊：太碎就放寬合併
+      }
+      return out;
+    }
     function render() {
       if (destroyed) return;
       T.k = k; T.meas = null;
@@ -2107,26 +2142,53 @@
       syncKeyed();
       var ctx = vctx; T.ctx = ctx; T.k = k; T.cx = 0; T.cy = vy; T.meas = null; T.used = null;
       ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.imageSmoothingEnabled = false;
-      var sy = Math.round(vy * k), sh = Math.min(bh, cache.bg.cv.height - sy);
-      ctx.fillStyle = '#1a120c'; ctx.fillRect(0, 0, bw, bh);
-      ctx.drawImage(cache.bg.cv, 0, sy, bw, sh, 0, 0, bw, sh);
-      cache.wall.forEach(function (it) { if (it.en) ctx.drawImage(it.en.cv, P.X(it.en.x), P.Y(it.en.y)); else if (isDyn(it.p)) drawDyn(it.p); });
+      var sy = Math.round(vy * k), items = [], glows = [], boxes = new Map(), i;   // boxes：會動的東西 → 框（b.h＝指紋）
+      function still(en) { items.push({ en: en, x: P.X(en.x), y: P.Y(en.y), b: [P.X(en.x), P.Y(en.y), en.cv.width, en.cv.height] }); }
+      function dyn(o) { var b = prepDyn(o); if (b) { b.h = dynC.get(o).ch; items.push({ dyn: o, b: b }); boxes.set(o, b); } }
+      cache.wall.forEach(function (it) { if (it.en) still(it.en); else if (isDyn(it.p)) dyn(it.p); });
       var objs = cache.stand.map(function (it) { return { y: it.y, o: 0, it: it }; });
-      Object.keys(actors).forEach(function (id, i) { var a = actors[id]; if (!a.hidden && !a.outside && hasLook(a)) objs.push({ y: a.y + (a.zb || 0), o: 1 + i * 0.001, a: a }); });
+      Object.keys(actors).forEach(function (id, n) { var a = actors[id]; if (!a.hidden && !a.outside && hasLook(a)) objs.push({ y: a.y + (a.zb || 0), o: 1 + n * 0.001, a: a }); });
       objs.sort(function (A, B) { return A.y - B.y || A.o - B.o; });
       objs.forEach(function (e) {
-        if (e.a) drawActor(e.a, false);
-        else if (e.it.en) ctx.drawImage(e.it.en.cv, P.X(e.it.en.x), P.Y(e.it.en.y));
-        else if (isDyn(e.it.p)) drawDyn(e.it.p);
+        if (e.a) { var b = measBox(function () { drawActor(e.a, false); }); if (b) { items.push({ a: e.a, b: b }); b.y = e.a.y + (e.a.zb || 0); boxes.set(e.a, b); } }
+        else if (e.it.en) still(e.it.en);
+        else if (isDyn(e.it.p)) dyn(e.it.p);
       });
-      (L.props || []).forEach(function (o) { if (!o.hidden && layerOf(o) === 'fx') drawDyn(o); });
-      if (cache.mul && !state.noLight) {
-        ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(cache.mul, 0, 0, W, H, 0, -sy, Math.round(W * k), Math.round(H * k));
-        ctx.globalCompositeOperation = 'screen'; ctx.drawImage(cache.scr, 0, 0, W, H, 0, -sy, Math.round(W * k), Math.round(H * k)); ctx.restore();
+      (L.props || []).forEach(function (o) { if (!o.hidden && layerOf(o) === 'fx') dyn(o); });
+      (L.props || []).forEach(function (o, pi) {
+        var sp = OP[o.type]; if (!sp || !sp.glow || o.hidden) return;
+        var g = { fn: function () { sp.glow(P, o, S); }, bs: [] }, n = 0;
+        function part() { var b = toBox(T.meas); if (b) { b.h = T.h; g.bs.push(b); boxes.set('g' + pi + '_' + (n++), b); } T.meas = [1e9, 1e9, -1e9, -1e9]; T.h = 0; }
+        T.meas = [1e9, 1e9, -1e9, -1e9]; T.h = 0; T.parts = part; try { g.fn(); } catch (e) { console.error(e); } part(); T.parts = null; T.meas = null;
+        if (g.bs.length) glows.push(g);
+      });
+      focusBoxes = []; var fb = measBox(drawFocus); focusBoxes.concat(fb ? [fb] : []).forEach(function (b, n) { boxes.set('f' + n, b); }); var fa = focusBoxes; focusBoxes = null;
+      var key = [k, vy, vh, bw, bh, state.dim, state.noLight ? 1 : 0, state.spot ? 1 : 0, cache.id, cache.ver].join(), rects = null;
+      if (lastBox && key === lastKey && (fastN || now() - lastFull < 2000) && !state.spot && !state.fullDraw && typeof ctx.clip === 'function') {
+        var ch = [];   // 有變的：這一格的框＋上一格的框（位置、長相、前後順序任一個不同；多出來、不見了也算）
+        boxes.forEach(function (b, id) { var o = lastBox.get(id); if (!o) ch.push(b); else if (o.h !== b.h || o.y !== b.y || o[0] !== b[0] || o[1] !== b[1] || o[2] !== b[2] || o[3] !== b[3]) ch.push(b, o); });
+        lastBox.forEach(function (o, id) { if (!boxes.has(id)) ch.push(o); });
+        rects = mergeBoxes(ch);
+        var area = 0; for (i = 0; i < rects.length; i++) area += rects[i][2] * rects[i][3];
+        if (area > bw * bh * 0.6) rects = null; else { paintStat.part++; paintStat.px += area; }
       }
-      if (state.dim < 1) { ctx.fillStyle = 'rgba(8,5,3,' + (1 - state.dim).toFixed(3) + ')'; ctx.fillRect(0, 0, bw, bh); }
-      (L.props || []).forEach(function (o) { var sp = OP[o.type]; if (sp && sp.glow && !o.hidden) { try { sp.glow(P, o, S); } catch (e) { console.error(e); } } });
-      drawFocus();
+      paintStat.all += bw * bh; if (!rects) { lastFull = now(); paintStat.full++; paintStat.px += bw * bh; }
+      lastBox = boxes; lastKey = key;
+      function paint(R) {
+        var sh = Math.min(bh, cache.bg.cv.height - sy), see = function (b) { return !R || hitBox(R, b); };
+        ctx.fillStyle = '#1a120c'; ctx.fillRect(0, 0, bw, bh);
+        ctx.drawImage(cache.bg.cv, 0, sy, bw, sh, 0, 0, bw, sh);
+        items.forEach(function (it) { if (!see(it.b)) return; if (it.en) ctx.drawImage(it.en.cv, it.x, it.y); else if (it.a) drawActor(it.a, false); else blitDyn(it.dyn); });
+        if (cache.mul && !state.noLight) {
+          ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.drawImage(cache.mul, 0, 0, W, H, 0, -sy, Math.round(W * k), Math.round(H * k));
+          ctx.globalCompositeOperation = 'screen'; ctx.drawImage(cache.scr, 0, 0, W, H, 0, -sy, Math.round(W * k), Math.round(H * k)); ctx.restore();
+        }
+        if (state.dim < 1) { ctx.fillStyle = 'rgba(8,5,3,' + (1 - state.dim).toFixed(3) + ')'; ctx.fillRect(0, 0, bw, bh); }
+        glows.forEach(function (g) { if (g.bs.some(see)) { try { g.fn(); } catch (e) { console.error(e); } } });
+        if ((fb && see(fb)) || fa.some(see)) drawFocus();
+      }
+      if (!rects) paint(null);
+      else for (i = 0; i < rects.length; i++) { var q = rects[i]; ctx.save(); ctx.beginPath(); ctx.rect(q[0], q[1], q[2], q[3]); ctx.clip(); try { paint(q); } finally { ctx.restore(); } }
     }
     // 選取外框、教學聚光、今晚亮金框、提示星
     function frame(r, c1, c2, ph) {
@@ -2135,6 +2197,12 @@
     }
     // 熱點看得到的那一塊的外框（快取在 h._ol：鏡頭、跟著人走的位置變了才重算）
     function outlineVis(h, c1, c2, ph) {
+      if (focusBoxes && T.meas && h._ol && h._olKey === vy + ',' + vh + ',' + h.rect.join(',')) {   // 只量外框（v186）：一圈框切成 24 格一段一段，中間那一大塊沒動就不用重畫
+        var cells = {};
+        h._ol.forEach(function (p) { var id = Math.floor(p[0] / 24) + '_' + Math.floor(p[1] / 24), c = cells[id] || (cells[id] = [1e9, 1e9, -1e9, -1e9]); c[0] = Math.min(c[0], p[0]); c[1] = Math.min(c[1], p[1]); c[2] = Math.max(c[2], p[0] + 1); c[3] = Math.max(c[3], p[1] + 1); });
+        for (var ci in cells) { var c0 = cells[ci], bx = P.X(c0[0] - 1), by = P.Y(c0[1] - 1), bb = [bx, by, P.X(c0[2] + 1) - bx, P.Y(c0[3] + 1) - by]; bb.h = c1 + c2 + ph + h.id; focusBoxes.push(bb); }
+        return;
+      }
       var key = vy + ',' + vh + ',' + h.rect.join(',');
       if (!h._ol || h._olKey !== key) { syncFollow(); h._ol = regionOutline(hotRegion(hitList, h, [0, vy, W, vh], true)); h._olKey = key; if (!h._ol.length) h._ol = null; }
       if (!h._ol) { h.shape.forEach(function (r) { frame(r, c1, c2, ph); }); return; }
@@ -2636,6 +2704,7 @@
     // 手機 Chrome 的「觸控調整」（touch adjustment）只把有 click／mouse 監聽的元素當成點得到的目標：畫布只有 pointer 監聽時，
     // 點在舞台上緣附近會被吸到頂列的「捏角色」連結（e2e-taps 375×548 抓到）。掛一個空的 click 讓畫布自己就是點擊目標。
     view.addEventListener('click', function () {});
+    view.addEventListener('contextrestored', function () { revive(); });   // v186：系統說畫布壞掉又接回來了＝全部重畫
 
     // ---------------- 迴圈（10 fps；唱盤區演出時每個 rAF 都畫）；分頁藏起來時停
     var last = 0, raf = 0, t0 = now(), fixedT = opts.fixedTime, tPaused = 0, fastN = 0, ticks = [];
@@ -2955,9 +3024,11 @@
       strip: function (on) { if (stripOn !== !!on) { stripOn = !!on; layoutOverlay(); } return api; },
       sparkle: function (on) { sparkleOn = !!on; return api; },
       bump: bump,
-      toCss: toCss, hostCss: hostCss, render: render, fit: fit,
+      toCss: toCss, hostCss: hostCss, render: function () { lastBox = null; render(); }, fit: fit,
       setTime: function (t) { fixedT = t; state.t = t; render(); return api; },
-      cacheInfo: function () { return cache ? { ms: Math.round(cache.ms), entries: cache.entries.length, mb: Math.round(cache.bytes / 1048576 * 10) / 10, k: k, revived: revived } : null; },
+      cacheInfo: function () { return cache ? { ms: Math.round(cache.ms), entries: cache.entries.length, mb: Math.round(cache.bytes / 1048576 * 10) / 10, k: k, revived: revived, paint: paintStat } : null; },
+      // 測試用：同一刻的畫面，現在這張（只重畫有動的地方拼起來的）跟整張重畫比，差幾個像素（外站封面擋著讀不到＝-1）
+      paintCheck: function () { try { render(); var A = vctx.getImageData(0, 0, bw, bh).data, x0 = bw, y0 = bh, x1 = -1, y1 = -1, n = 0; state.fullDraw = true; render(); state.fullDraw = false; var B = vctx.getImageData(0, 0, bw, bh).data; for (var i = 0; i < A.length; i += 4) if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2]) { n++; var x = (i / 4) % bw, y = Math.floor(i / 4 / bw); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } return { n: n, box: n ? [x0 / k, y0 / k + vy, x1 / k, y1 / k + vy].map(Math.round) : null }; } catch (e) { state.fullDraw = false; return { n: -1, err: String(e) }; } },
       revive: revive,
       freeze: function (on) { freeze(on !== false); return api; },
       get frozen() { return frozen; },

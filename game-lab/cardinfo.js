@@ -280,7 +280,7 @@
     //   連點（V5-play-1）：揭曉時連點盤面加速，點到牌桌那兩張就開了這個面板，下一下 150 ms 後正好落在串流鈕上。
     //   打開之前就在連點的那一串（每下隔不到 SERIES_MS）都不算按下過；停一下（≥ SERIES_MS）再點才 armed。
     var armed = false, openAt = tnow();
-    m.addEventListener('pointerdown', function () { if (seriesAt >= openAt) armed = true; }, true);
+    m.addEventListener('pointerdown', function () { if (seriesAt >= openAt || tnow() - openAt > 1200) armed = true; }, true);   // v186：開了 1.2 秒以上，一直連點也算（以前一直快點「關閉」永遠關不掉）
     m.addEventListener('click', function (e) {
       if (armed || e.detail === 0) return;
       e.preventDefault(); e.stopPropagation();

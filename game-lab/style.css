@@ -2352,6 +2352,7 @@ html.v9c .lb-cv .badge.store~.cnd~.v8t,html.v9c .lb-cv .badge.lexp~.cnd~.v8t{bot
 .lb-panel.night .lb-bagline.b21{margin-top:auto;}
 .lb-bagline.b21 .lb-strip .bag.lab{display:grid;align-content:center;justify-items:start;gap:0;min-height:44px;margin:-3px 0 -7px -10px;padding:0 2px 4px 10px;font:400 12px/15px var(--zh);}
 .lb-bagline.b21 .lb-strip .bag.lab b{font:700 12px/15px var(--zh);}
+@media (max-height:560px){ .lb-bagline.b21 .lb-strip .bag.lab{margin:-6px 0 -4px -10px;padding:3px 2px 1px 10px;} }   /* v186：最矮的手機下緣只剩 4 px，點的範圍往上挪，不要超出畫面 */
 .lb-bagline.b21 .bag.fair i{color:#c25700;font-weight:700;}
 .lb-bagline.b21 .cells{align-self:stretch;}
 .lb-top .tt.t21{flex:none;}
