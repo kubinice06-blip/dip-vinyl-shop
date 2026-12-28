@@ -45,3 +45,6 @@
 - 待核：#3565 Melchior《Wagner: Arias》卡 1940 對不上任何發行、#3571 Lead Belly 卡 1994 是 CD 重發年（1948 錄、1953 首發）、#3587 Leeway 卡 1988（1989-01）、#3589 Lefthanded 卡 1987（1986）、#3595 Tristano 卡 1978 是美國版（日本 1976）；補查名單再加 #3556 Larry Marshall、#3589 Lefthanded
 - 待核年份：#3662 Lorelei 卡 1995（1994 兩說）、#3678 Los Wembler's 卡 1972（1971）、#3681《Y volveré》卡 1969（1970）、#3691 Louis Philippe 卡 1986（1987）；標籤：#3661 McKennitt 卡有 electronic，其實是凱爾特民謠
 - 補查名單再加（資料薄）：#3678 Los Wembler's、#3680 Los Ángeles Negros、#3691 Louis Philippe
+- 補查名單再加（資料薄）：#3755 Madame Edwarda、#3758 Madball《Droppin' Many Suckers》、#3789 MALTA《Sparkling》
+- 待核：#3810 Bliziński 卡 1980（1979）、#3819 Yudina／Mozart 卡 1996 是後來的 CD、#3834 Marion Sumner 卡 1979（1980）、#3843 Dietrich 卡 1964 是錄音年（1965 發行）；標籤：#3811 Margo Price 卡標 folk（鄉村）、#3848 Vandellas 卡有 hiphop（Motown）
+- 補查名單再加 #3819 Yudina、#3839 Mark Dresser、#3704 Pavarotti、#3750 Maceo Parker《Us》
