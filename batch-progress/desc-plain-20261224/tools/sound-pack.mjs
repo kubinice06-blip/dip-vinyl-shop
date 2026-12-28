@@ -24,6 +24,6 @@ export function wiki(x) {
 if (od) {
   const n = +per; let k = 0, made = 0, noW = 0;
   for (let i = 0; i < P.length; i += n) { k++; const c = P.slice(i, i + n), f = `${od}/${pre}${String(k).padStart(2, '0')}.txt`; if (fs.existsSync(f)) continue; if (rest.includes('--ready') && c.some(x => !W[x.n])) continue;
-    fs.writeFileSync(f, c.map(x => { const w = wiki(x); if (!w) noW++; return `@${x.n} ｜${x.artist}《${x.album}》${x.year}｜經典度 ${x.classic}｜${(x.genres || []).join('、')}\n現在線上：${x.desc}${x.facts ? `\n研究稿（全部只來自 ${x.hosts}）：` + x.facts.map(q => `\n [${q.block}] ${q.text}`).join('') : ''}\n${w ? `維基〈${w.t}〉：${w.o}` : '維基：沒有這張的條目'}`; }).join('\n\n----\n\n') + '\n'); made++; }
+    fs.writeFileSync(f, c.map(x => { const w = wiki(x); if (!w) noW++; return `@${x.n} ｜${x.artist}《${x.album}》${x.year}｜經典度 ${x.classic}｜${(x.genres || []).join('、')}\n現在線上：${x.desc}${x.facts ? `\n研究稿${x.hosts ? `（全部只來自 ${x.hosts}）` : ''}：` + x.facts.map(q => `\n [${q.block}${q.h ? '｜' + q.h : ''}] ${q.text}`).join('') + (x.notes ? `\n備註：${x.notes}` : '') : ''}\n${w ? `維基〈${w.t}〉：${w.o}` : '維基：沒有這張的條目'}`; }).join('\n\n----\n\n') + '\n'); made++; }
   console.log(`共 ${P.length} 張 ${k} 份，這次切出 ${made} 份，其中沒有維基條目 ${noW} 張`);
 }
