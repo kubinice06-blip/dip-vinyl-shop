@@ -12,7 +12,7 @@
   'use strict';
   var W = window, D = document, AW = 292;
   // feet＝站在門前的人腳底那一列；door／sign／cat／lamps＝[x, y, 寬, 高]；tube＝日光燈；drip＝冷氣滴水 [x, 從, 到]
-  var FACE = { dip: { img: 'title-dip.png?a=5', h: 700, feet: 466, me: 158, foe: 126, door: [140, 326, 37, 83], sign: [56, 238, 183, 48], cat: [80, 422], tube: [126, 286, 41, 2], glass: [[85, 309, 24, 12], [111, 309, 25, 12], [142, 309, 33, 12], [182, 309, 27, 12]], drip: [214, 287, 452], leaf: ['#7a4f28', '#a06c3c', '#4a2e18', '#1d140e'] } };
+  var FACE = { dip: { img: 'title-dip.png?a=6', h: 700, feet: 466, me: 158, foe: 126, door: [140, 326, 37, 83], sign: [56, 238, 183, 48], cat: [80, 422], tube: [126, 286, 41, 2], glass: [[85, 309, 24, 12], [111, 309, 25, 12], [142, 309, 33, 12], [182, 309, 27, 12]], drip: [214, 287, 452], leaf: ['#7a4f28', '#a06c3c', '#4a2e18', '#1d140e'] } };
 
   function mount(host, o) {
     o = o || {};

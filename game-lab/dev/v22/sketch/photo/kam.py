@@ -42,9 +42,36 @@ def L5(im):   # 藍底白字，單色
     im=board(im,((34,70,128),(66,104,160),(24,48,94)));im=big(im,X0+17,Y0+3,30,27,39,WH);g=en(15);return put(im,g,X0+(183-g.shape[1])//2,Y1-17,WH)
 def L6(im):   # 單色墨黑
     im=board(im,IV);im=big(im,X0+17,Y0+3,30,27,39,K);g=en(15);return put(im,g,X0+(183-g.shape[1])//2,Y1-17,K)
-SIGN={str(i+1):f for i,f in enumerate((L1,lambda im:L1(im,BLU),L2,L5,L3,L4,L6))}
+def F(im,mid,notch=2,side=('黑膠','唱片')):   # 四四拍的底做變化：白板黑框、黑大字置中、兩側紅小字；緞帶換成 mid
+    d=ImageDraw.Draw(im);bg=(240,235,222);lo=(212,205,188);d.rectangle([X0,Y0,X1,Y1],fill=K);d.rectangle([X0+2,Y0+2,X1-2,Y1-2],fill=bg)
+    a,b,c,e,n=X0+4,Y0+4,X1-4,Y1-4,notch
+    for p in([a+n,b,c-n,b],[a+n,e,c-n,e],[a,b+n,a,e-n],[c,b+n,c,e-n]):d.line(p,fill=K)
+    if n:                                                         # 內框四角往內凹＝老標籤的角
+        for x,sx in((a,1),(c,-1)):
+            for y,sy in((b,1),(e,-1)):d.line([x,y+sy*n,x+sx*n,y+sy*n],fill=K);d.line([x+sx*n,y,x+sx*n,y+sy*n],fill=K)
+    r=np.random.RandomState(9)
+    for _ in range(8):X=X0+10+r.randint(162);d.line([X,Y0+5,X,Y0+6+r.randint(4)],fill=lo)
+    im=big(im,X0+31,Y0+6,27,22,31,K,.55)
+    d=ImageDraw.Draw(im);d.fontmode='1';f=ImageFont.truetype('fonts12.ttf',12)
+    for x,t in((X0+11,side[0]),(X1-22,side[1])):
+        for k,q in enumerate(t):d.text((x,Y0+9+k*15),q,font=f,fill=RED)
+    g=en(12,.47);w=g.shape[1];x=X0+(183-w)//2;y=Y1-17;im=put(im,g,x,y,K);mid(ImageDraw.Draw(im),x,x+w-1,y+5);return im
+def disc(d,x,y,R=4):
+    for yy in range(-R,R+1):
+        for xx in range(-R,R+1):
+            q=(xx*xx+yy*yy)**.5
+            if q<=R+.3:d.point((x+xx,y+yy),fill=RED if q<1.5 else K)
+    d.point((x,y),fill=(240,235,222))
+def M1(d,l,r,y):   # 兩張小唱片
+    disc(d,l-12,y);disc(d,r+12,y)
+def M2(d,l,r,y):   # 兩道細線
+    for a,b in((X0+31,l-6),(r+6,X1-31)):d.line([a,y,b,y],fill=K);d.line([a,y+2,b,y+2],fill=K)
+def M3(d,l,r,y):   # 唱片＋細線
+    for a,b,c in((X0+31,l-17,l-10),(r+17,X1-31,r+10)):d.line([a,y,b,y],fill=K);disc(d,c,y)
+def M4(d,l,r,y):pass
+SIGN={str(i+1):(lambda m:lambda im:F(im,m))(m) for i,m in enumerate((M1,M2,M3,M4))}
 if __name__=='__main__':
-    b=Image.open('p-kE.png').convert('RGB');R=[f(b.copy()).crop((44,224,250,300)).resize((1030,380),0) for f in list(SIGN.values())[:6]]
-    c=Image.new('RGB',(2070,1160),(12,12,16))
+    b=Image.open('p-kE.png').convert('RGB');R=[f(b.copy()).crop((44,224,250,300)).resize((1030,380),0) for f in list(SIGN.values())]
+    c=Image.new('RGB',(2070,770),(12,12,16))
     for i,v in enumerate(R):c.paste(v,(i%2*1040,i//2*390))
-    c.save('k6.png')
+    c.save('k4.png')
