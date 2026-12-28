@@ -22,3 +22,6 @@
 - 待核：#2429 Eva Olmerová 可能就是《Jazz Feeling》；#2438 MacColl & Lloyd 這張只有 MacColl 一人唱，卡片藝人名可能要改；補查名單再加 #2416 Esplendor Geométrico
 - 待核年份：#2698 de Peyer／Amadeus《Mozart: Clarinet Quintet》卡 1968，查到是 1975 錄、1976 發行
 - 待核：#2542 Franco Vol.2 卡 1989 是 CD 再發年（原始 1976）；#2547《Guys and Dolls》卡標 jazz，其實是百老匯音樂劇；補查名單再加 #2535 傅聰《Nocturnes》、#2545 Corelli《Turandot》
+- 待核年份：#2564《Le Samouraï》卡 2018 是黑膠重發年（原作 1967）、#2589 Fennell 卡 1959（研究稿說是 1990 CD 合輯）、#2597 Kreisler 全集分不出哪一套、#2626 g.o.d 卡 1998（1999-01 發行）、#2630 Gabriela Ortiz 卡 2023（首演年，專輯可能 2024）、#2643 Gang Starr 卡 1990（1991-01 發行）、#2738／#2739 Googoosh 都是彙整盤
+- 補查名單再加（資料薄）：#2552 Frank Wakefield、#2560 Knuckles 合輯、#2576《Open Sesame》、#2599 Reiner Kijé、#2624 G-Schmitt
+- 補查名單再加（資料薄）：#2780 Guarneri 貝多芬、#2784 Manusardi、#2785 Novaes（卡 1957 查不到出處）、#2794 Csík
