@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-28｜dip-vinyl-shop＋KV｜補 Spotify 連結 w87：淨增 313 張，試聽換 5 張、撤 6 張
+
+- **摘要**：用 Apple 的正式盤名搜 Spotify，每軌秒數與 Apple 版比對後收。寫 317 張、複核撤 8 張（配到同名新專輯、只收全集一集或一軌等），另補 4 張。缺口 4,347 → **4,034**（卡池 23,286）。
+- **古典搜法**：改用「盤名＋演出者」，只搜盤名會拿到同曲別人的錄音。
+- **教訓**：秒數相同只證明 Spotify 和 Apple 是同一張，Apple 配錯會一起錯（Irish Coffee 1971 兩邊都配到 2004 年新專輯）。寫入前先跑 `sp-recheck.mjs`。
+- **待查**：Mississippi John Hurt《Worried Blues》簡介點名的歌，和 MusicBrainz 的 1964 年原盤歌單對不上。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`rv-batches/sp-208.json`、`sp-dur.mjs`、`sp-recheck.mjs`、`pv-withdraw.mjs`、`kv-fix-20261228d.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回 w87 317/317、修正 12/12；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
 ### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 2 批：1,450 張上線，累計 2,800
 
 - 接 PR #769 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
