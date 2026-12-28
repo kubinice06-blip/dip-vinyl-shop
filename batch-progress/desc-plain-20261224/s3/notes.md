@@ -75,3 +75,28 @@
 - cut 47、more 1、keep 2。逐張讀完，沒有改。
 - #857 Jimmy Smith《Plays Fats Waller》：「收斂」跟維基引的 AllMusic 相反，兩邊都不寫。
 - 年份待核：#829 Radulescu 卡 2003（唱片 2016）、#847 Nilovic 卡 1973（1972／1974 改名重出）、#849 Jazz Studio Orchestra 卡 1970（1969）、#867 Jóhannsson 卡 2016（唱片 2019）、#872 Kazi & Madlib 卡 2014（2011 上 Bandcamp／2016 正式發行）。
+
+## s15
+- cut 43、more 3、keep 4。逐張讀完，沒有改。
+- 年份待核：#778 Donald Byrd《Street Lady》卡 1973（維基 1974）、#799 Wallen 卡 2006（專輯 2016）、#801 Ewa Bem 卡 1987（1986）、#809 Feidman 卡 1990（首發 1986）、#822 Holliger 卡 1970（圖書館目錄 1971）。
+- 標籤待核：#779 Donna Summer 有 hiphop（這張是迪斯可）、#810 Glenn Jones 有 soul（同名歌手誤植）。
+
+## s17
+- cut 41、more 3、keep 6。逐張讀完，沒有改。
+- 年份待核：#888 Lala Kovačev 卡 1986（維基 1985、官網 1987）、#915 McCoy Tyner《Expansions》卡 1969（維基 1970-06）、#916《Extensions》卡 1972（維基 1973-01）。
+
+## s19
+- cut 47、more 1、keep 2。逐張讀完，沒有改。
+- 年份待核：#991 Sam Rivers《Hues》卡 1975（維基 1974）、#998 Shaa Khan 卡 1978（1977）、#1006 Sidney Bechet 卡 1953（1954）。標籤待核：#1000 Shackleton 有 soul。
+
+## s18
+- cut 45、more 3、keep 2。逐張讀完，沒有改。
+- 年份待核：#961 Favre & Centazzo《Dialogues》卡 1977（再版說明 1978 首發，維基 1977）、#967《Panpipe in Jazz》卡 1979（1978／1977）。標籤待核：#941 Nine Days' Wonder 有 electronic（這張是前衛搖滾）。
+
+## s21
+- cut 39、keep 11。逐張讀完，沒有改。
+- 年份待核：#1116 林強《電民謠》卡 2003（KKBOX 與年表 2002 年底）。
+
+## s20
+- cut 44、more 4、keep 2。逐張讀完，沒有改。
+- 年份待核：#1029 Sun Ra《Astro Black》卡 1972（1973）、#1057 The Three Sounds《Elegant Soul》卡 1969（維基 1968-09，存疑）、#1058《Soul Symphony》卡 1970（發行日待核）、#1060 The Upsetters《Double Seven》卡 1974（1973）。
