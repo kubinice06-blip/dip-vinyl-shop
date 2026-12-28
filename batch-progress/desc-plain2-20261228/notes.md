@@ -48,3 +48,5 @@
 - 補查名單再加（資料薄）：#3755 Madame Edwarda、#3758 Madball《Droppin' Many Suckers》、#3789 MALTA《Sparkling》
 - 待核：#3810 Bliziński 卡 1980（1979）、#3819 Yudina／Mozart 卡 1996 是後來的 CD、#3834 Marion Sumner 卡 1979（1980）、#3843 Dietrich 卡 1964 是錄音年（1965 發行）；標籤：#3811 Margo Price 卡標 folk（鄉村）、#3848 Vandellas 卡有 hiphop（Motown）
 - 補查名單再加 #3819 Yudina、#3839 Mark Dresser、#3704 Pavarotti、#3750 Maceo Parker《Us》
+- p078 待核：#3878 Mater Suspiria Vision 卡 2011（AllMusic 2010）、#3881 Mattie Moss Clark 卡 1971（另有 1972 說）、#3897 Mazhar ve Fuat 卡 1971（1973）；標籤：#3881 卡標 soul（福音合唱）、#3890 Maxine Brown 卡有 hiphop（60 年代靈魂樂）
+- 補查名單再加 #3878 Mater Suspiria Vision、#3881 Mattie Moss Clark
