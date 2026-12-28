@@ -242,3 +242,10 @@
 - 身分待核（重要）：#6791「Alone in a Crowd / Inside Out」查不到兩團出過合輯。
 - 資料薄：#6782 Akal Dub、#6794 Alpha & Omega《Watch and Pray》。
 - 主線審稿：逐張讀完，沒有改。
+
+## p139
+- 年份待核：#6914 Hutcherson《The View From the Inside》1976／1977 兩說、#6939 Brother Joe May 卡 1960 查無佐證。
+- 藝人名待核：#6910《Medina》是 Bobby Hutcherson 與 Harold Land 共同帶團。
+- 標籤待核：#6938、#6939 Brother Joe May 標 soul／blues（福音）。
+- 資料薄：#6926 Bozi Boziana、#6944 Burial Chamber Trio、#6919 boerd、#6934–#6937 BROCKBEATS 四張。
+- 主線審稿：逐張讀完，沒有改。
