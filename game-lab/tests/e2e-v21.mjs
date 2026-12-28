@@ -14,7 +14,8 @@ async function shop(W, H, patch, pos) {
 const saved = page => page.evaluate(() => JSON.parse(localStorage.dipGameLab_v1));
 // 真的用手指點店裡的東西（點熱點中間、看不到就算沒過）
 const spot = (page, id) => page.evaluate(id => { const st = window.__lab.stage, sh = st.shop, hb = st.host.getBoundingClientRect(), q = sh.hotPoints().find(z => z.id === id); if (!q) return null; const x = hb.left + q.x, y = hb.top + q.y; return document.elementFromPoint(x, y) === sh.canvas ? [x, y] : null; }, id);
-const open = async (page, id) => { const p = await spot(page, id); if (!p) return false; await page.mouse.click(...p); try { await page.waitForSelector('.lb-sheet.ev17', { timeout: 4000 }); } catch (e) { return false; } await sleep(450); return true; };
+// 有人剛好走過去、泡泡剛好蓋著：等他走開再點（最多 4 秒）
+const open = async (page, id) => { let p = null; for (let i = 0; i < 20 && !(p = await spot(page, id)); i++) await sleep(200); if (!p) return false; await page.mouse.click(...p); try { await page.waitForSelector('.lb-sheet.ev17', { timeout: 4000 }); } catch (e) { return false; } await sleep(450); return true; };
 // 面板：整塊在畫面裡、不用捲、沒有小於 12px 的字、沒有字被切掉、店裡那一樣看得到（不被面板蓋住）
 const fit = (page, id) => page.evaluate(id => {
   const s = document.querySelector('.lb-sheet.ev17'); if (!s) return ['沒有面板']; const bad = [], q = s.getBoundingClientRect(); if (q.bottom > innerHeight + 1 || q.top < 0) bad.push('出畫面'); if (s.scrollHeight > s.clientHeight + 1) bad.push('要捲 ' + s.scrollHeight + '>' + s.clientHeight);

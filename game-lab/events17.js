@@ -46,11 +46,8 @@
   function memo(k) { var r = R() || {}, id = [r.seedKey, r.runNo, r.pos].join('#'), m = MEM[k]; return m && m.id === id ? m : (MEM[k] = { id: id, n: 0 }); }   // 關掉再打開也記得的（這一位客人為止）
   function btn(a, label, o) { return K().btn(a, label, o); }
   function foot(a) { return K().foot(a); }
-  // 「拿到」「代價」兩格：字用 | 斷行；p 給 null＝沒有代價
-  function gp(g, p, extra) {
-    var ln = function (s) { return String(s || '').split('|').map(function (x) { return '<b>' + x + '</b>'; }).join(''); };
-    return '<div class="e17-gp' + (p == null ? ' one' : '') + '"><div class="g"><i>' + T('get') + '</i>' + ln(g) + '</div>' + (p == null ? '' : '<div class="p"><i>' + T('pay') + '</i>' + ln(p) + (extra || '') + '</div>') + '</div>';
-  }
+  // 鈕上、選項上看不出來的才寫，一行就好（店主 2026-12-28「不用寫拿到跟代價吧 這種簡單的事情不用特別佔版面寫」）：g 會拿到什麼、p 要付什麼（橘字）；沒有要寫的給 ''
+  function gp(g, p) { return '<p class="e17-gp">' + (g ? '<b>' + g + '</b>' : '') + (p ? '<b class="p">' + p + '</b>' : '') + '</p>'; }
   function row(ids, o) { o = o || {}; return '<div class="e16-row sc e17-pk">' + ids.map(function (id) { var c = card(id); return K().pick(id, { sel: 1, on: S.sel === id, off: o.off && o.off(id), more: (o.more ? o.more(id) : H.stars && c ? H.stars(c) : '') }); }).join('') + '</div>'; }
   // 三樣挑一樣：[{ v, pic, t, s }]
   function ops(L) { return '<div class="e17-op n' + L.length + '">' + L.map(function (x) { return '<button type="button" class="' + (S.sel === x.v ? 'on' : '') + '" data-sel="' + esc(x.v) + '" aria-pressed="' + (S.sel === x.v) + '">' + x.pic + '<b>' + x.t + '</b>' + (x.s ? '<small>' + x.s + '</small>' : '') + '</button>'; }).join('') + '</div>'; }
@@ -66,36 +63,36 @@
   var SUP = {
     tea: function (e) { return gp(T('sup.tea.get', e), T('sup.tea.pay', e)) + foot([btn('no', at('no')), btn('go', at('sup.tea.go'), { pri: true })]); },
     pocket: function (e) {
-      S.one = true; return ops(e.o.map(function (k) { return { v: k, pic: icon(k), t: esc(at('pk.' + k)[0]), s: F(at('pk.' + k)[1], { n: e.brush }).replace(/^(這一手|剛打完的)/, '$1<wbr>') }; })) + gp(S.sel ? esc(at('pk.' + S.sel)[0]) : esc(at('pickOne')), T('sup.pocket.pay', { n: e.price })) +
+      S.one = true; return ops(e.o.map(function (k) { return { v: k, pic: icon(k), t: esc(at('pk.' + k)[0]), s: F(at('pk.' + k)[1], { n: e.brush }).replace(/^(這一手|剛打完的)/, '$1<wbr>') }; })) +
         foot([btn('no', at('no')), btn('go', !e.can ? at('poor') : S.sel ? K().fill(at('sup.pocket.go'), { n: mt(e.price) }) : at('pickOne'), { pri: true, off: !S.sel || !e.can })]);
     },
-    sleeve: function (e) { return list('sleeve', by(e.ids, 1)) + gp(T('sup.sleeve.get', { n: e.n }), T('sup.sleeve.pay'), mini(e.d, cnd(e.from) + '<i class="ar">→</i>' + cnd(e.to))) + go('sup.sleeve.go', S.sel); },
+    sleeve: function (e) { return list('sleeve', by(e.ids, 1)) + gp(T('sup.sleeve.get', { n: e.n }), T('sup.sleeve.pay')) + mini(e.d, cnd(e.from) + '<i class="ar">→</i>' + cnd(e.to)) + go('sup.sleeve.go', S.sel); },
     copy: function (e) {
-      var p = S.sel ? e.p[S.sel] : 0, can = !!R() && R().money >= p; return list('copy', by(e.ids, 1), { more: function (id) { return stars(id) + '<i class="pr">$' + mt(e.p[id]) + '</i>'; } }) + gp(T('sup.copy.get'), S.sel ? T('sup.copy.pay', { n: p }) : T('sup.copy.pay0')) +
+      var p = S.sel ? e.p[S.sel] : 0, can = !!R() && R().money >= p; return list('copy', by(e.ids, 1), { more: function (id) { return stars(id) + '<i class="pr">$' + mt(e.p[id]) + '</i>'; } }) +
         foot([btn('no', at('no')), btn('go', !S.sel ? at('pick') : can ? K().fill(at('sup.copy.go'), { n: mt(p) }) : at('poor'), { pri: true, off: !S.sel || !can })]);
     },
     review: function (e) { var t = S.sel ? top(S.sel) : null; return list('review', by(e.ids, 1)) + gp(t ? T('sup.review.get', { a: t.a, n: t.n, m: Math.min(7, t.n + e.n) }) : T('sup.review.get0', { n: e.n }), T('sup.review.pay')) + go('sup.review.go', S.sel); },
     reissue: function (e) { var t = S.sel ? top(S.sel) : null; return list('reissue', by(e.ids, 1)) + gp(t ? T('sup.reissue.get', { n: t.n, m: Math.min(7, t.n + e.n) }) : T('sup.reissue.get0', { n: e.n }), T('sup.reissue.pay', e)) + go('sup.reissue.go', S.sel); },
-    give: function (e) { return list('give', by(e.ids, -1)) + gp(T('sup.give.get', e), T('sup.give.pay')) + go('sup.give.go', S.sel); },
+    give: function (e) { return list('give', by(e.ids, -1)) + gp(T('sup.give.get', e)) + go('sup.give.go', S.sel); },
     polish: function (e) {
-      if (!e.id) return list('polish', by(e.ids, 1)) + gp(T('sup.polish.get', { n: e.star }), T('sup.polish.pay')) + go('sup.polish.go', S.sel);
+      if (!e.id) return list('polish', by(e.ids, 1)) + go('sup.polish.go', S.sel);
       var risk = at('sup.polish.risk') || [], c = card(e.id);
       return '<div class="e17-po"><span class="cv">' + K().cover(e.id) + '<i class="sh"></i></span><div class="x"><b>' + esc(c.album) + '</b><span class="nw">' + T('sup.polish.now', { n: e.add }) + '</span><span>' + cnd(e.g) + '</span></div></div>' +
-        (e.more ? gp(T('sup.polish.get', { n: 1 }), T('sup.polish.pay') + '|<u class="rk r' + Math.min(2, e.n) + '">' + esc(risk[Math.min(risk.length - 1, e.n)] || '') + '</u>') : '') +
+        (e.more ? '<p class="e17-gp"><u class="rk r' + Math.min(2, e.n) + '">' + esc(risk[Math.min(risk.length - 1, e.n)] || '') + '</u></p>' : '') +
         foot([btn('stop', at('sup.polish.stop'), { pri: !e.more, cls: e.more ? '' : 'wide' })].concat(e.more ? [btn('toss', at('sup.polish.more'), { pri: true })] : []));
     },
     rescue: function (e) {
       if (!S.sel && e.ids.length === 1) S.sel = e.ids[0];
-      return (e.ids.length > 1 ? '<h4>' + T('sup.rescue.pick') + '</h4>' : '') + '<div class="e16-row n3 e17-pk">' + e.ids.map(function (id) { var s = e.s[id], c = Object.assign({}, card(id), s); return K().pick(id, { sel: 1, on: S.sel === id, more: H.stars ? H.stars(c) : '' }); }).join('') + '</div>' + gp(T('sup.rescue.get') + '|<em class="cd">' + cnd(e.g) + '</em>', T('sup.rescue.pay')) + go('sup.rescue.go', S.sel);
+      return (e.ids.length > 1 ? '<h4>' + T('sup.rescue.pick') + '</h4>' : '') + '<div class="e16-row n3 e17-pk">' + e.ids.map(function (id) { var s = e.s[id], c = Object.assign({}, card(id), s); return K().pick(id, { sel: 1, on: S.sel === id, more: (H.stars ? H.stars(c) : '') + '<em class="cd">' + cnd(e.g) + '</em>' }); }).join('') + '</div>' + go('sup.rescue.go', S.sel);
     },
     poster: function (e) {
       S.one = true; return ops(ABC.filter(function (a) { return e.o[a] > 0; }).map(function (a) { return { v: a, pic: '<span class="po k-' + a + '">' + icon('poster') + '</span>', t: K().ax(a), s: T('sup.poster.have', { n: e.o[a] }) }; })) + gp(S.sel ? T('sup.poster.get', { a: S.sel, n: e.n }) : T('sup.poster.get0', { n: e.n }), T('sup.poster.pay')) + go('sup.poster.go', S.sel);
     },
     borrow: function (e) {
-      return '<div class="e16-row n3 e17-pk">' + e.o.map(function (id) { return K().pick(id, { sel: 1, on: S.sel === id, more: st(id) }); }).join('') + '</div>' + gp(T('sup.borrow.get'), T('sup.borrow.pay'), mini(e.d, st(e.d))) + go('sup.borrow.go', S.sel);
+      return '<div class="e16-row n3 e17-pk">' + e.o.map(function (id) { return K().pick(id, { sel: 1, on: S.sel === id, more: st(id) }); }).join('') + '</div>' + gp('', T('sup.borrow.pay')) + mini(e.d, st(e.d)) + go('sup.borrow.go', S.sel);
     },
     decor: function (e) {
-      S.one = true; return ops(e.o.map(function (k) { return { v: k, pic: icon(k), t: esc(at('decor.' + k)[0]), s: F(at('decor.' + k)[1], { n: e[k] }) }; })) + gp(S.sel ? F(at('decor.' + S.sel)[1], { n: e[S.sel] }) : T('sup.decor.get0'), T('sup.decor.pay', { n: e.max })) + go('sup.decor.go', S.sel);
+      S.one = true; return ops(e.o.map(function (k) { return { v: k, pic: icon(k), t: esc(at('decor.' + k)[0]), s: F(at('decor.' + k)[1], { n: e[k] }) }; })) + gp('', T('sup.decor.pay', { n: e.max })) + go('sup.decor.go', S.sel);
     }
   };
   function stars(id) { var c = card(id); return H.stars && c ? H.stars(c) : ''; }
@@ -111,7 +108,7 @@
     else if (k === 'copy') { pic = K().cover(g.id); sub = T(p + 'gotSub'); }
     else if (k === 'review') { pic = K().cover(g.id); sub = T(p + 'gotSub', { album: alb(g.id), a: g.a, m: top(g.id).n }); }
     else if (k === 'reissue') { pic = K().cover(g.id); sub = T(p + 'gotSub', { hp: -g.hp }); ch = chip('', T('st', { a: 'c', n: g.to })); }
-    else if (k === 'give') { pic = K().cover(g.gave); sub = T(p + 'gotSub', { album: alb(g.gave) }); ch = T(p + 'get', { max: g.max, hp: g.hp }).split('|').slice(0, g.hp > 0 ? 2 : 1).map(function (x) { return chip('hp', x); }).join(''); }
+    else if (k === 'give') { pic = K().cover(g.gave); sub = T(p + 'gotSub', { album: alb(g.gave) }); ch = T(p + 'get', { max: g.max, hp: g.hp }).split('，').slice(0, g.hp > 0 ? 2 : 1).map(function (x) { return chip('hp', x); }).join(''); }
     else if (k === 'polish') { pic = K().cover(g.id); var q = E().condOf && R().bag.indexOf(g.id) >= 0 ? E().condOf(R(), g.id) : null; if (g.bust) { t = T(p + 'bust'); sub = T(p + (g.lost ? 'bustSub' : 'bustSub0'), { g: q ? H.condZh(q.k) : '' }); } else { t = T(p + 'got', { n: g.add }); sub = T(p + 'gotSub', { album: alb(g.id), a: g.a, m: top(g.id).n }); } }
     else if (k === 'rescue') { pic = K().cover(g.id); sub = T(p + 'gotSub', { album: alb(g.id) }); }
     else if (k === 'poster') { pic = '<span class="po big k-' + g.a + '">' + icon('poster', 'big') + '</span>'; sub = T(p + 'gotSub', g); }
@@ -329,7 +326,7 @@
     var k = S.sub;
     if (k) {
       var x = e[k], ids = by(x.ids, 1); if (S.sel && ids.indexOf(S.sel) < 0) S.sel = null; var can = R().money >= x.price;
-      return '<h4>' + T('@bench.pick.' + k) + '</h4>' + row(ids) + gp(T('@bench.get.' + k, { n: x.n, fx: mintFx() }), T('@bench.pay.' + k, { n: x.price })) + foot([btn('up', at('@bench.back')), btn('go', !S.sel ? at('pick') : !can ? at('poor') : K().fill(at('@bench.go.' + k), { n: mt(x.price) }), { pri: true, off: !S.sel || !can })]);
+      return '<h4>' + T('@bench.pick.' + k) + '</h4>' + row(ids) + (k === 'flat' ? gp(T('@bench.get.flat', { fx: mintFx() }), T('@bench.pay.flat')) : '') + foot([btn('up', at('@bench.back')), btn('go', !S.sel ? at('pick') : !can ? at('poor') : K().fill(at('@bench.go.' + k), { n: mt(x.price) }), { pri: true, off: !S.sel || !can })]);
     }
     var w = H.washN ? H.washN() : null, one = function (id, ic, t, s, off, pr) { return '<button type="button" data-bn="' + id + '"' + (off ? ' disabled' : '') + '>' + icon(ic) + '<b>' + t + '</b><small>' + s + '</small>' + (pr ? '<em>' + pr + '</em>' : '') + '</button>'; }, L = [];
     if (w != null) L.push(one('wash', 'wash', T('@bench.wash'), w ? T('@bench.washN', { n: w }) : T('@bench.washNo'), !w, ''));

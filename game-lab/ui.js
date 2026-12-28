@@ -7330,8 +7330,8 @@
   // 店面的高是一格一格跳的：面板剛好比留給它的矮一點，中間會露出底下半行字。算好店面會有多高（跟等一下對焦的鏡頭同一個算法），面板撐到接上
   // 說的話斷在標點後面（「喝一杯再打。／下一位我也幫他倒了。」），不切在詞中間；這樣排行數會變多的，照原來的排
   function say16(s) { s.querySelectorAll('.e16-s p').forEach(function (p) { if (p.children.length) return; var t = p.textContent, L = t.match(/[^，。！？…]+[，。！？…」]*/g) || [], h = p.offsetHeight; if (L.length < 2 || L.join('') !== t) return; p.innerHTML = L.map(function (x) { return '<span class="cl">' + esc(x) + '</span>'; }).join(''); if (p.offsetHeight > h) p.textContent = t; }); }
-  function tall16(s) { say16(s); s.classList.remove('tall'); s.style.minHeight = ''; var need = s.need16 = s.offsetHeight, h = 0; try { h = UI.stage.camCssH('full', { panelMin: need, noAuto: true }) || 0; } catch (e) { console.error(e); } var n = h ? app().clientHeight - UI.top.offsetHeight - h + 1 : 0; if (n > need) { s.style.minHeight = n + 'px'; s.classList.add('tall'); } }
-  function evFocus(s, i) { var st = UI.stage; if (!st || !st.focus || !s.isConnected) return; Promise.resolve(st.focus('ev:' + i, { panelMin: s.need16 || s.offsetHeight, ms: 300 })).catch(function (x) { console.error(x); }); }
+  function tall16(s) { say16(s); s.classList.remove('tall'); s.style.minHeight = ''; var need = s.need16 = s.offsetHeight, h = 0; try { h = UI.stage.camCssH('ev', { panelMin: need, noAuto: true }) || 0; } catch (e) { console.error(e); } var n = h ? app().clientHeight - UI.top.offsetHeight - h + 1 : 0; if (n > need) { s.style.minHeight = n + 'px'; s.classList.add('tall'); } }
+  function evFocus(s, i) { var st = UI.stage; if (!st || !st.focus || !s.isConnected) return; Promise.resolve(st.focus('ev:' + i, { panelMin: s.need16 || s.offsetHeight, ms: 300, cam: 'ev' })).catch(function (x) { console.error(x); }); }
   // 店裡的面板開著、又點到店裡別的東西：做完的（只剩「回店裡」，沒有 ✕，popDown 不管）＝先收掉，再照點到的那一樣走；正在演結果＝這一下不算
   function evAway() { if (!UI.evEl || !UI.evEl.isConnected) return true; if ((EV7() && EV7().busy && EV7().busy()) || (EV() && EV().busy && EV().busy())) return false; UI.evEl.remove(); syncFloat(); return true; }
   // 面板不在了（✕、點外面、回店裡）：有做到什麼＝重畫來客畫面（錢、聲望、背包、那個人走了）；沒有＝鏡頭回來就好
@@ -7468,7 +7468,7 @@
     crowdCall('chatClose'); bangSaw(k); sfx('tick'); persist();
     var s = floatSheet('', 'ev16 ev17'); UI.evEl = s; UI.evHot = q.w === 'ev' ? 'ev:' + q.i : (/^(?:rack|bench|caps)$/.test(q.w) ? 'x21:' : 'x17:') + q.w + (q.i != null ? ':' + q.i : ''); UI.evDid = false; UI.hot17 = hot; EV7().open(s, q); focus17(s);
   }
-  function focus17(s) { var st = UI.stage; if (!st || !st.focus || !s.isConnected) return; Promise.resolve(st.focus(UI.hot17, { panelMin: s.need16 || s.offsetHeight, ms: 300 })).catch(function (x) { console.error(x); }); }
+  function focus17(s) { var st = UI.stage; if (!st || !st.focus || !s.isConnected) return; Promise.resolve(st.focus(UI.hot17, { panelMin: s.need16 || s.offsetHeight, ms: 300, cam: 'ev' })).catch(function (x) { console.error(x); }); }
   var PX17 = {};
   function px17(spr, pose, n) {   // 小人的圖（events17.js 你來放那一格）
     var H7 = W.DipLabChars; if (!H7) return ''; var f = (n | 0) % ((H7.POSES && H7.POSES[pose]) || 1), k = spr + '|' + pose + '|' + f;
@@ -7635,13 +7635,49 @@
     var w = qs('.v8askw', box), go = qs('[data-a=go]', box); if (!w || !go || nightFits(box)) return;
     var row = el('div', 'v8gorow'); go.parentNode.insertBefore(row, go); row.appendChild(w); row.appendChild(go); w.classList.add('cmp');
   }
+  // v168 下面那一條右邊的「！」（店主 2026-12-28「右下角驚嘆號可以點擊後列出所有支線事件」）：現在店裡做得到的全部列出來，不管那件有沒有冒泡泡；點一格＝去做那一件（跟點店裡那個東西同一條路 onStageAction）
+  //   [{ go 動作, pic 圖示鍵, spr 小人, t 名字 }]；先後＝人託的、補給、這一位的小事、留下來的人、其他一直在店裡的
+  function sideList(r) {
+    var L = [], U = (V20() || {}).side || {}, U16 = V16U('ev') || {}, live = evLive(r), add = function (go, pic, t, spr) { if (t) L.push({ go: go, pic: pic, t: t, spr: spr }); }, A = askNow();
+    if (A && A.live && (A.state === 'got' || askOpen(A))) add('ask', 'ask', askBarTx(A) || U.ask);
+    if (!live) return L;
+    try {
+      if (v17r(r, 'sup')) E.supOf(r, C).forEach(function (e) { if (e.st !== 2) add('x17:sup:' + e.i, e.k, V17U('sup.' + e.k + '.t')); });
+      evList(r).forEach(function (e) { add('ev:' + e.i, 'ev' + e.k, e.k === 'odd' ? U.odd : evTitle(e)); });
+      if (v17r(r, 'stay')) E.stayOf(r, C).forEach(function (e, j) { var en = C.enemies[e.id] || {}; if (j < 4 && e.st !== 2) add('x17:stay:' + e.i, e.k, en.name, enemySpr(en)); });
+      var M = v17r(r, 'cat') ? E.catOf(r) : null, K = v17r(r, 'lock') ? E.lockOf(r) : null, T = v17r(r, 'tri') ? E.triOf(r, C) : null, W0 = E.wallOf ? E.wallOf(r) : null, B = blindNow(), n = washN(r), X = x21Now(r), g, p;
+      if (M && (M.gift || (!M.mad && (!M.did.brush || !M.did.pet || (!M.did.can && M.ok))))) add('x17:cat', 'cat', M.gift ? U.gift : V17U('cat.t'));
+      if (K && !K.open) add('x17:lock', 'lock', V17U('lock.t'));
+      if (T && !T.got && T.can) add('x17:tri', 'tri', V17U('tri.t'));
+      if (B && !B.poor) add('bin:new', 'blind', U16.blind);
+      if (W0 && W0.list.some(function (x) { return !x.sold; }) && r.money >= W0.price) add('bin:picks', 'wall', U16.wall);
+      if (X) {
+        g = E.singlesOf(r, C); if (g && g.on == null && g.L.some(function (x) { return !x.st && r.money >= x.price; })) add('x21:rack', 'single7', C.v21.ui.rack.t);
+        g = E.benchOf(r, C); if (n || (g && ['sleeve', 'flat'].some(function (q) { var y = g[q]; return y && !y.done && y.ids.length && r.money >= y.price; }))) add('x21:bench', 'wash', C.v21.ui.bench.t);
+        g = E.capsOf(r, C); if (g && g.can) add('x21:caps', 'caps', C.v21.ui.caps.t);
+      } else if (n) add('ev-wash', 'wash', U16.last);
+      p = plantOn() ? plantPeek() : null; if (p && plantOpen(p, plantCfg()) && !p.pend) { if (PLC().canWater(p)) add('plant', 'plant', U.plant); else if (PLC().canSplit(p)) add('plant', 'plant', U.split); }
+    } catch (e) { console.error(e); }
+    return L;
+  }
+  function sideHTML(r) {
+    return '<h4>' + esc(((V20() || {}).side || {}).t || '') + '</h4><div class="sl">' + sideList(r).map(function (x) {
+      return '<button type="button" data-a="sgo" data-go="' + esc(x.go) + '"><span class="ic">' + (x.spr ? headHTML(x.spr, 48) : W.DipLabIcons ? W.DipLabIcons.svg(W.DipLabIcons.has(x.pic) ? x.pic : 'mark') : '') + '</span><b>' + esc(x.t) + '</b></button>'; }).join('') + '</div>';
+  }
+  function sideGo(box, r, go) {
+    if (go !== 'ask') { box.side20(false); onStageAction(go); return; }
+    var A = askNow(); if (A && A.state === 'got') { box.side20(false); askBarTap(r, qs('.v8ask', box)); return; }
+    box.mini20(true); var b = qs('.v8ask', box); if (b && !qs('.v8pop', box)) askBarTap(r, b);   // 委託：拉開那一塊，他說的話照舊冒在那一條上面
+  }
   // v160 下面那一條：點開／收起。開著時點店裡別的地方＝收起（那一下照樣算）
   function nightMini(box) {
-    var bt = qs('.nmini', box), nb = qs('.nbox', box); if (!bt || !nb) return;
-    var set = function (on) { nb.hidden = !on; bt.setAttribute('aria-expanded', on ? 'true' : 'false'); bt.classList.toggle('on', on); UI.panel.classList.toggle('n20', on); };
+    var bt = qs('.nmini', box), nb = qs('#nbox', box), sb = qs('#sbox', box), sq = qs('.nq', box); if (!bt || !nb) return;
+    var one = function (b, p, on) { if (!b || !p) return; p.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.classList.toggle('on', on); };
+    var set = function (on, side) { one(bt, nb, on && !side); if (on && side) sb.innerHTML = sideHTML(save.run); one(sq, sb, on && !!side); UI.panel.classList.toggle('n20', on); };   // 兩塊一次只開一塊
     box.mini20 = function (on) { set(on == null ? nb.hidden : !!on); };
-    var out = function (e) { if (nb.hidden || !e.target || !e.target.closest || e.target.closest('.nbox,.nmini,.lb-sheet,.lb-modal,#modal')) return; set(false); };
-    var esc20 = function (e) { if (e.key === 'Escape' && !nb.hidden && !qs('.lb-sheet', app())) { set(false); bt.focus(); } };
+    box.side20 = function (on) { set(on == null ? sb.hidden : !!on, true); };
+    var out = function (e) { if ((nb.hidden && sb.hidden) || !e.target || !e.target.closest || e.target.closest('.nbox,.nmini,.nq,.lb-sheet,.lb-modal,#modal')) return; set(false); };
+    var esc20 = function (e) { if (e.key === 'Escape' && !(nb.hidden && sb.hidden) && !qs('.lb-sheet', app())) { var f = sb.hidden ? bt : sq; set(false); f.focus(); } };
     D.addEventListener('pointerdown', out, true); D.addEventListener('keydown', esc20);
     UI.offs.push(function () { D.removeEventListener('pointerdown', out, true); D.removeEventListener('keydown', esc20); UI.panel.classList.remove('n20'); });
   }
@@ -8425,12 +8461,12 @@
     // v160（店主 2026-12-27：「把這個縮小到最下方 點擊才顯示 平常是很簡易的縮圖 然後不要有那個很佔版面的去唱盤台」）：平常只有一條小頭像，點了往上拉出原本那一塊
     var ask20 = pre16 ? askBarHTML(r) : '', mini = pre16 ? '<button type="button" class="nmini" data-a="more" aria-expanded="false" aria-controls="nbox" aria-label="' + esc(TU('round', { r: r.round }) + '：這一輪的五位，點開看') + '"><span class="ms">' + E.roundGuests(r, C).map(function (g) {
       var en = C.enemies[g.id] || {}; return '<span class="mh' + (g.done ? ' done' : '') + (g.cur ? ' cur' : '') + (g.cls === 'boss' ? ' boss' : '') + '">' + headHTML(enemySpr(en), 30) + (g.done ? '<i>✓</i>' : '') + '</span>'; }).join('') + '</span>' +
-      (ask20 ? '<b class="mq" aria-label="有委託">!</b>' : '') + '<span class="mu" aria-hidden="true">▲</span></button>' : '';
+      '<span class="mu" aria-hidden="true">▲</span></button>' + (sideList(r).length ? '<button type="button" class="nq" data-a="side" aria-expanded="false" aria-controls="sbox" aria-label="' + esc(((V20() || {}).side || {}).t || '') + '"><b class="mq">!</b></button>' : '') : '';
     UI.bub20 = pre16 && (waits || (nen.boss && E.nextStep(r) === 'fight')) ? r : null;   // v162：傳說藏家還在門外也要有泡泡（大鈕拿掉以後，第 10 位店裡看不出要點唱盤台）
     var h = '<div class="lb-night' + (luRow ? ' lu' : '') + (a3 ? ' v7a' : '') + (flowT('seven') ? ' ten' : '') + (w15 ? ' wt' : '') + (pre16 ? ' p16' : '') + '" data-tut="night-box">' + (pre16 ? mini + '<div class="nbox" id="nbox" hidden>' : '') + '<div class="nh"><b>' + esc(TU('round', { r: r.round })) + '</b>' + tierTagHTML(r) + (flowT('cpInfo') ? '<button type="button" class="sub" data-a="cpinfo" aria-expanded="false">' : '<span class="sub">') +
         esc([again ? FLU('againSub') : toCp != null ? TU('toCheckpoint', { n: toCp }) : '', pleaText(r)].filter(Boolean).join('・')) + (flowT('cpInfo') ? '<i class="ni" aria-hidden="true">i</i></button>' : '</span>') + '</div>' +
       '<div class="nrow" data-tut="night">' + row + '</div>' + luRow + (w15 || (pre16 ? ask20 : askBarHTML(r)) + (pre16 ? '' :   // v8 委託：「下一位」上面那條細條（沒有委託＝空字串）；v15 的一趟＝整塊換成那兩顆鈕（want.js），委託縮成標題右邊的小框
-      '<button type="button" class="lb-btn pri big wide key" data-a="go" data-tut="night-next">' + esc(next || TU('next', { n: r.pos, name: nen.name || '' })) + '</button>')) + (pre16 ? '</div>' : '') + '</div>' +
+      '<button type="button" class="lb-btn pri big wide key" data-a="go" data-tut="night-next">' + esc(next || TU('next', { n: r.pos, name: nen.name || '' })) + '</button>')) + (pre16 ? '</div><div class="nbox sbox" id="sbox" hidden></div>' : '') + '</div>' +
       bagLineHTML(r);
     var box = el('div', 'lb-screen', h); panel.appendChild(box);
     guardClicks(box); if (w15) { spotGuard(box); if (/^(?:reward|duel)$/.test(UI.trail[UI.trail.length - 2] || '')) box._stick = '.wt-b,[data-a=go]'; }          // v15：兩顆鈕比原本高，剛好疊在領獎頁「收這張」上面 → 同一個地方緊接著的那一下不算（不然還沒逛店、沒選就開打了）
@@ -8451,6 +8487,8 @@
       if (b.hasAttribute('data-i')) { sfx('tick'); guestSheet(+b.getAttribute('data-i')); return; }
       var a = b.getAttribute('data-a');
       if (a === 'more') { sfx('tick'); box.mini20(); return; }
+      if (a === 'side') { sfx('tick'); box.side20(); return; }
+      if (a === 'sgo') { sideGo(box, r, b.getAttribute('data-go')); return; }
       if (a === 'go') nextGuest(b.hasAttribute('data-want') ? +b.getAttribute('data-want') : undefined);
       else if (a === 'cpinfo') cpInfoPop(b, r);                    // v143 S-07：中繼點、說情那行點開＝兩行小卡
       else if (a === 'me') meSheet(r);

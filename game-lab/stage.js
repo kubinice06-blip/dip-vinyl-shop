@@ -285,11 +285,12 @@
     }
     // 對焦一箱（抽屜開著時，SPEC-v4 §2.3.8）：full 的鏡頭規則、面板最少 panelMin，再把 y 移到形狀整個在畫面裡（上下各留 6 格）
     function focusView(hid, o) {
-      var c = (L.cameras || {}).full || { y: 0, h: L.core || L.size[1] }, tgt = fitCam('full', c, { panelMin: o.panelMin, screen: o.screen });
+      var C0 = L.cameras || {}, near = !!(o.cam && C0[o.cam]), c = (near ? C0[o.cam] : C0.full) || { y: 0, h: L.core || L.size[1] }, tgt = fitCam(near ? o.cam : 'full', c, { panelMin: o.panelMin, screen: o.screen });   // v168 o.cam＝'ev'（店裡的小事）：店面滿版不縮小，那一樣東西放中間
       var r = shapeOf(hid), H = L.core || L.size[1]; if (r && r[1] + r[3] + 6 > H) H = L.size[1];   // v162：下半間（沙發、工作檯、扭蛋機）在 core 底下，鏡頭要能往下移
       if (r) {
         var m = 6, y = tgt.y, h = tgt.h;
         if (H > (L.core || H)) { var v = shop.view(), see = Math.floor((visH() - 32 - (o.panelMin || 0)) / ((tgt.dev || v.baseDev) / (v.dpr || 1))); if (see > 60 && see < h) h = see; }   // 矮手機：畫面最少 250 格，底下那截被面板蓋住；看下半間時照真的看得到的高算
+        if (near) y = Math.round(r[1] + r[3] / 2 - h * 0.45);
         if (r[1] - m < y) y = r[1] - m;
         if (r[1] + r[3] + m > y + h) y = r[1] + r[3] + m - h;
         if (r[3] + 2 * m > h) y = r[1] - m;   // 比畫面還高：上緣優先
@@ -301,7 +302,7 @@
       o = o || {};
       if (!focusPrev) focusPrev = { name: lastCam.name, o: lastCam.o };   // unfocus 回到第一次 focus 之前的鏡頭
       var prev = focusPrev;
-      lastCam = { name: 'full', o: {}, focus: hid, fo: { panelMin: o.panelMin, screen: o.screen } };
+      lastCam = { name: 'full', o: {}, focus: hid, fo: { panelMin: o.panelMin, screen: o.screen, cam: o.cam } };
       camName = 'full';
       shop.sparkle(opts.sparkle !== false && !QS.nosparkle);
       if (typeof shop.strip === 'function') shop.strip(false);
