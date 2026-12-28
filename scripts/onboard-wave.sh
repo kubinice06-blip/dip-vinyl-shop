@@ -25,6 +25,12 @@ else
   echo "########## 2. （RERUN=1，跳過濾除）##########"
 fi
 
+# Spotify 連結（2026-12-28 起，ALBUM_ONBOARDING §5.8）：找很花時間，不放在這支裡面跑。
+# 先 PREP_ONLY=1 跑出 manifest，每批跑 spotify-link.mjs（找 → --show 審 → --decide），再跑一次這支；第 1 步重建 manifest 後，結論由 --merge 寫回去。
+if [ -n "$PREP_ONLY" ]; then echo "########## （PREP_ONLY=1，只建 manifest）下一步：node scripts/spotify-link.mjs onboarding-manifest-<批>-$STAMP.json ##########"; exit 0; fi
+echo "########## 2.5 寫回 Spotify 結論 ##########"
+for b in $BS; do f=onboarding-manifest-$b-$STAMP.json; [ -f "$f" ] || continue; node scripts/spotify-link.mjs $f --merge | head -1; done
+
 echo "########## 3. prepare gate ##########"
 # 重跑時卡已經在池裡，prepare gate 一定會報「已存在卡池」——那是它該報的，不是錯。重跑就略過，改由 published gate 把關。
 [ -n "$RERUN" ] && echo "（RERUN=1，略過 prepare gate）"
@@ -43,6 +49,9 @@ node scripts/push-card-catalog-patches.mjs $ARGS 2>&1 | grep -v Assertion | tail
 echo "########## 6. KV 固定簡介 ##########"
 for b in $BS; do f=onboarding-manifest-$b-$STAMP.json; [ -f "$f" ] || continue; node scripts/kv-from-manifest.mjs $f publish-stage/kv-$b-$STAMP.json 2>&1 | tail -1; done
 for b in $BS; do p=publish-stage/kv-$b-$STAMP.json; [ -f "$p" ] || continue; echo -n "$b:"; npx -y wrangler@4 kv bulk put $p --namespace-id $KVNS --remote 2>&1 | grep -cE "Success!"; done
+
+echo "########## 6.5 KV Spotify 連結 ##########"
+for b in $BS; do f=onboarding-manifest-$b-$STAMP.json; [ -f "$f" ] || continue; node scripts/spotify-link.mjs $f --write || { echo "✘ $b 的 Spotify 連結沒寫好，停在上架開關之前"; exit 1; }; done
 
 echo "########## 7. 靜態試聽 ##########"
 for b in $BS; do f=onboarding-manifest-$b-$STAMP.json; [ -f "$f" ] || continue; node scripts/publish-manifest.mjs $f --write-preview 2>&1 | grep -E "已寫入靜態試聽"; done

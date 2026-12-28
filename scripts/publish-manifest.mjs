@@ -206,6 +206,7 @@ if (WRITE_PREVIEW) {
   console.log('  2. KV 固定簡介：');
   console.log(`     node scripts/kv-from-manifest.mjs ${path.basename(manifestPath)} kv-bulk.json`);
   console.log('     npx -y wrangler@4 kv bulk put kv-bulk.json --namespace-id 5f65e74b17d644b68a3f542b08a5c105 --remote');
+  console.log(`     node scripts/spotify-link.mjs ${path.basename(manifestPath)} --write   （Spotify 連結；要先查好、審好）`);
   console.log(`  3. 試聽： node scripts/publish-manifest.mjs ${path.basename(manifestPath)} --write-preview`);
   console.log('           node scripts/fetch-apple-album-urls.mjs   （補 Apple 專輯網址名稱段，不跑 Apple 按鈕會灰）');
   console.log('           node scripts/build-apple-audio-runtime-map.mjs');
