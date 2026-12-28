@@ -84,3 +84,8 @@
 - 補查名單再加 #4664 Casadesus 23 & 24、#4700 Ponselle
 - p097 待核：#4816 Koussevitzky《Pictures》卡 1944（1943 廣播／1930 錄音室版）、#4819 Celibidache 柴五卡 1997（1991 錄音）、#4824 Shahram Nazeri 卡 1991（約 1988）、#4840 Sheer Terror 1989／1990／1994 三說；標籤：#4829 Shalamar 卡標 hiphop（R&B／放克）
 - 補查名單再加 #4820 Seringai、#4825 Shai Maestro、#4827／#4828 SHAKKAZOMBIE
+- p096 待核：#4770 Sandra Wright 卡 1989 是首發年（1974 錄音）、#4781 Sathima Bea Benjamin 卡 1997（1996）、#4795 Scolohofo 卡 2002（2003 年 1 月）、#4798 Scratch Acid 卡 1985（1984）
+- 補查名單再加 #4773 Sandy Harless、#4758 Accardo《Paganini》
+- p095 待核：#4717 Roy Orbison《Mystery Girl》卡 1988（1989）、#4725 Kempe《Ein Heldenleben》卡 1973（1972 錄音）、#4730 Ruhi Su 1972／1973 兩說、#4740《悲情城市》卡 1989（1990 年 4 月？）；標籤：#4705 Rose Royce、#4747 Sabrina Carpenter 有 hiphop，#4708 Rowland S. Howard 有 world，#4718 Royce da 5'9" 有 electronic，#4743／#4744 S.L.A.C.K. 有 jazz
+- 主線改：#4745 第一句改白
+- 補查名單再加 #4743 S.L.A.C.K.《MY SPACE》、#4719 大公三重奏、#4701 Tureck、#4723 Barshai
