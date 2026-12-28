@@ -37,15 +37,20 @@ for (const r of readJsonl('sp-mb.jsonl')) if (r.url) offer(r.kvKey, r.id, 'music
 for (const r of readJsonl('sp-mbdump.jsonl')) if (r.found) offer(r.kvKey, r.id, 'musicbrainz', r.how, r.name); // 12-24：MusicBrainz 整包資料庫離線比對
 for (const r of readJsonl('sp-albums.jsonl')) if (r.found) offer(r.kvKey, r.id, 'artist-albums-api', r.how, r.name);
 for (const r of readJsonl('sp-ws.jsonl')) if (r.found) offer(r.kvKey, r.id, 'web-search', r.how, r.name); // 12-25：網路搜尋逐張找專輯頁（sp-ws.mjs 核過藝人與盤名）
-for (const r of readJsonl('sp-official-pages.jsonl')) offer(r.kvKey, r.id, 'artist-page', titleMatch(inv.get(r.kvKey)?.album || '', r.name) === 'exact' && normalize(r.by) === normalize(inv.get(r.kvKey)?.artist || '') ? r.m : 'official-title', r.name); // 12-28：用 Apple 正式盤名重比歌手頁；盤名或歌手跟卡片不同的一律先審
+for (const r of [...readJsonl('sp-official-pages.jsonl'), ...readJsonl('sp-official-artists.jsonl')]) offer(r.kvKey, r.id, 'artist-page', titleMatch(inv.get(r.kvKey)?.album || '', r.name) === 'exact' && normalize(r.by) === normalize(inv.get(r.kvKey)?.artist || '') ? 'exact' : 'official-title', r.name); // 12-28：用 Apple 正式盤名重比歌手頁；盤名或歌手跟卡片不同的一律先審
 for (const r of readJsonl('sp-official-search.jsonl')) if (r.found) offer(r.kvKey, r.id, r.via, r.how, r.name); // 12-28：Apple 正式盤名／條碼搜尋；how=official-title 一律先審
 for (const r of readJsonl('sp-lb.jsonl')) if (r.found) offer(r.kvKey, r.id, 'listenbrainz', r.how, r.name);
 // 12-24：跨語言盤名人工配對（Boomerang↔ブーメラン、失語的鱷魚社會↔The Crocodile Society of Aphasia），how=xlang 一律交審核
 for (const r of readJsonl('sp-xlang.jsonl')) if (r.found) offer(r.kvKey, r.id, 'xlang-manual', r.how, r.name);
 // 審核通過的近似候選／高風險候選（rv-batches 裡帶 id；裁定只對那一個 id 有效）
-const rvId = new Map();
-for (const f of fs.readdirSync(D + 'rv-batches').filter(f => f.startsWith('sp-'))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (x.id) rvId.set(x.k, x);
-for (const [k, v] of Object.entries(verdicts)) if (v.verdict === 'accept' && rvId.has(k)) offer(k, rvId.get(k).id, 'review-' + (rvId.get(k).via || ''), 'reviewed', '');
+const rvId = new Map(), retroSeen = new Set(); // retroSeen＝古典題問過的 key:id
+for (const f of fs.readdirSync(D + 'rv-batches').filter(f => f.startsWith('sp-'))) for (const x of JSON.parse(fs.readFileSync(D + 'rv-batches/' + f, 'utf8'))) if (x.id) { rvId.set(x.k, x); if (x.k.startsWith('retro:')) retroSeen.add(x.k.slice(6) + ':' + x.id); }
+for (const [k, v] of Object.entries(verdicts)) if (v.verdict === 'accept' && !/^(prev|retro)/.test(k) && (v.id || rvId.has(k))) offer(k, v.id || rvId.get(k).id, 'review-' + (rvId.get(k)?.via || ''), 'reviewed', ''); // 12-28：以裁定上的 id 為準（改判成別張時，題目檔的 id 是被退掉的那張）
+for (const [k, v] of Object.entries(verdicts)) if (v.verdict === 'accept' && k.startsWith('retro:') && (v.id || rvId.has(k))) offer(k.slice(6), v.id || rvId.get(k).id, 'review-retro', 'reviewed', ''); // 12-28：古典題收下的也直接當候選
+// 12-28：退過的 key:id 全部記住（含改判時移到 prev-unsure: 的），不重複出題；同一張後來收下的不算
+const rejIds = new Set(), base = k => k.replace(/^((prev-unsure|prev|retro):)+/, '').replace(/\++$/, '');
+for (const [k, v] of Object.entries(verdicts)) if (v.id && v.verdict === 'reject') rejIds.add(base(k) + ':' + v.id);
+for (const [k, v] of Object.entries(verdicts)) if (v.id && v.verdict === 'accept' && !k.startsWith('prev')) rejIds.delete(base(k) + ':' + v.id);
 const rank = c => (c.how === 'reviewed' ? 0 : c.how === 'exact' ? 1 : 2) * 10 + Math.max(0, SRC_ORDER.indexOf(c.via));
 // 12-23（11:35 UTC 記）：Esplendor Geométrico《Comisario de la luz》被 ListenBrainz 對到《Comisario De La Luz: Blanco De Fuerza》（三卷合輯），
 // titleMatch 把冒號後面當副標、算 exact。Spotify 盤名＝卡片盤名＋「: 其他字」或「 / 其他字」、而且那段不是版本字樣時，一律交審核。
@@ -65,10 +70,11 @@ for (const [key, L] of cands) {
   let done = false;
   for (const p of L) {
     if (prevRej.has(key + ':' + p.id)) { skipped.push({ ...p, why: 'prev-review-reject' }); continue; }
+    if (rejIds.has(key + ':' + p.id)) { skipped.push({ ...p, why: 'review-reject (earlier)' }); continue; }
     const page = await spAlbum(p.id);
     if (!page || page.gone) { skipped.push({ ...p, why: 'page-gone' }); continue; }
     if (page.tw === false) { skipped.push({ ...p, why: 'not-in-TW' }); continue; }
-    const v = verdicts[key], vid = rvId.get(key)?.id;
+    const v = verdicts[key], vid = v?.id || rvId.get(key)?.id;
     const zeroRej = !!(v && vid === p.id && v.verdict !== 'accept' && zeroMk.has(key));
     // 可播市場 0 的舊 ID：先找台灣可播的現行版；找不到時，曲目能轉連結（本機市場 ≥80% 可播）才沿用舊 ID，否則跳過
     let use = page, relive = null;
@@ -80,19 +86,20 @@ for (const [key, L] of cands) {
     }
     // 古典卡（12-23 起）：同一位演奏家／指揮常錄同一曲目好幾次，盤名＋藝人對得上不代表是卡片那一次錄音。
     // 只認「古典規則」版審核（題目 k = retro:<key>，sp3 起）對這個 id 的 accept；沒出過題的先出題，舊審核的 accept 也要重審。
+    if (relive && rejIds.has(key + ':' + use.id)) { skipped.push({ ...p, why: 'review-reject (earlier, relive)' }); continue; }
     let classicalOk = false;
     if (isClassicalKv(key)) {
-      const rItem = rvId.get('retro:' + key), rv = verdicts['retro:' + key];
+      const rv = verdicts['retro:' + key], rItem = rv?.id ? { id: rv.id } : rvId.get('retro:' + key);
       if (rItem && rItem.id === use.id && rv) {
-        if (rv.verdict !== 'accept') { skipped.push({ ...p, why: 'classical-recheck-reject ' + (rv.reason || '').slice(0, 60) }); done = true; break; }
+        if (rv.verdict !== 'accept') { skipped.push({ ...p, why: 'classical-recheck-reject ' + (rv.reason || '').slice(0, 60) }); continue; } // 12-28：退的只是這一張，繼續看下一個候選
         classicalOk = true;
-      } else if (!rItem) {
+      } else if (!rItem || (rv && rv.verdict !== 'accept' && !retroSeen.has(key + ':' + use.id))) { // 12-28：上一張被退、這張沒問過 → 重新出題
         classicalPending.push({ k: 'retro:' + key, card: `${card.artist} — ${card.album} (${card.year})`, spotify: `${(use.artists || []).map(a => a.name).join(', ')} — ${use.name} (${use.date?.year || use.year}, ${use.type}, ${use.n} 軌, 台灣可播 ${use.tw})`, id: use.id, flags: 'classical-recording' + (relive ? `, relive (原候選 ${p.id} 是舊 ID)` : ''), via: p.via });
         done = true; break;
-      } else { skipped.push({ ...p, why: `classical-recheck-pending (asked ${rItem.id})` }); done = true; break; }
+      } else { skipped.push({ ...p, why: `classical-recheck-pending (asked ${rItem.id})` }); continue; } // 12-28：別擋住後面的候選
     }
     // 裁定只對出題時那一個 id 有效：舊 ID 或（換成現行版後再審的）現行版 ID
-    if (v && (vid === p.id || (relive && vid === relive.id))) {
+    if (!classicalOk && v && (vid === p.id || (relive && vid === relive.id))) { // 12-28：古典題重審收下的，不再被更早的一般裁定擋住
       if (v.verdict !== 'accept' && !(zeroRej && relive && vid === p.id)) { skipped.push({ ...p, why: 'review-reject ' + (v.reason || '').slice(0, 60) }); continue; }
       // 審過的是舊 ID、現行版只有版本後綴相符：不自動換（極少數，記下來）
       if (relive && vid === p.id && relive.how !== 'exact') { skipped.push({ ...p, why: `relive-edition ${relive.id} ${relive.name}` }); continue; }
@@ -104,6 +111,7 @@ for (const [key, L] of cands) {
       else if (extraTail(card.album, use.name)) flags.push('title-tail-after-colon-or-slash (twofer?)');
       const self = normalize(card.album) === normalize(card.artist) || normalize(card.artist).length <= 4 || normalize(card.album).length <= 3;
       if (self && card.year && use.year && Math.abs(use.year - card.year) > 2) flags.push('self-titled-or-short-name-year-gap');
+      if (use.type === 'SINGLE' && use.n <= 3) flags.push('single-not-album?'); // 12-28：Horace Andy《Skylarking》、張清芳《激情過後》等整張專輯接到同名單曲
       if (use.type === 'COMPILATION' && !isComp(card.album)) flags.push('compilation-type');
       if (card.year && card.year < 1940) flags.push('pre-1940-card (classical work?)');
       if (flags.length) { risky.push({ k: key, card: `${card.artist} — ${card.album} (${card.year})`, spotify: `${(use.artists || []).map(a => a.name).join(', ')} — ${use.name} (${use.date?.year || use.year}, ${use.type}, ${use.n} 軌, 台灣可播 ${use.tw})`, id: use.id, flags: flags.join(', ') + (relive ? `, relive (原候選 ${p.id} 是舊 ID)` : ''), via: p.via }); done = true; break; }

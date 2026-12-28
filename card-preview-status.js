@@ -2767,4 +2767,5 @@ window.DipPreviewStatus = Object.freeze({
   "mandrill|mandrilland": "unavailable",
   "杜麗莎|the magic of teresa carpio": "unavailable",
   "柳田ヒロ|hirocosmos": "unavailable",
+  "james moody|james moody with strings": "unavailable",
 });
