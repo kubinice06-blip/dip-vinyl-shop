@@ -2347,3 +2347,20 @@ html.v9c .lb-cv .badge.store~.cnd~.v8t,html.v9c .lb-cv .badge.lexp~.cnd~.v8t{bot
 .lb-night .nbox{position:absolute;left:0;right:0;bottom:100%;z-index:12;padding:9px 10px 10px;background:#fff;border-top:1.5px solid var(--ink,#111);}
 .lb-night .nbox[hidden]{display:none;} .lb-panel.n20{z-index:4;}
 .lb-night .go20{position:absolute;left:0;bottom:0;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;background:none;} .lb-night .go20:focus-visible{width:auto;height:44px;right:0;left:auto;z-index:13;padding:0 14px;clip-path:none;background:#111;color:#fff;font:700 14px/44px var(--zh);}
+/* v173（店主 2026-12-28）：店裡底下跟劇情畫面同一排唱片；聲望、錢、發燒配件在頂欄 */
+.lb-bagline.b21{display:block;height:auto;padding:0;overflow:visible;white-space:normal;}
+.lb-panel.night .lb-bagline.b21{margin-top:auto;}
+.lb-bagline.b21 .lb-strip .bag.lab{display:grid;align-content:center;justify-items:start;gap:0;min-height:44px;margin:-3px 0 -7px -10px;padding:0 2px 4px 10px;font:400 12px/15px var(--zh);}
+.lb-bagline.b21 .lb-strip .bag.lab b{font:700 12px/15px var(--zh);}
+.lb-bagline.b21 .bag.fair i{color:#c25700;font-weight:700;}
+.lb-bagline.b21 .cells{align-self:stretch;}
+.lb-top .tt.t21{flex:none;}
+.lb-top .lb-bagline.res21{flex:1 1 0;min-width:0;height:32px;margin:0;padding:0 2px 0 6px;border:0;justify-content:flex-end;gap:4px;overflow:visible;}
+.lb-top .res21 button{position:relative;min-height:32px;height:32px;padding:0 5px;}
+.lb-top .res21 button::after{top:-6px;bottom:-6px;}
+.lb-top .res21 .rl{padding:0 4px;} .lb-top .res21 .rl .ri{flex:none;} .lb-top .res21 .rl .more{flex:none;font:700 12px 'Space Mono',monospace;color:var(--ink);}
+.lb-top .res21 .me.lack::after{left:5px;right:5px;top:auto;bottom:3px;}
+.lb-night .nmini .rec{margin-left:2px;font:700 12px/1 var(--zh);color:var(--gold-ink,#8a6508);white-space:nowrap;} .lb-night .ct21{position:absolute;right:80px;top:0;height:44px;padding:0 2px;border:0;background:none;display:flex;align-items:center;cursor:pointer;}
+.lb-night .ct21 span{font:700 12px/20px var(--zh);color:#111;background:#f0c75e;padding:0 6px;white-space:nowrap;}
+.lb-top .res21.short .me .k{display:none;}
+.lb-top .res21.tight12{gap:1px;padding-left:4px;} .lb-top .res21.tight12 button,.lb-top .res21.tight12 .rl{padding:0 3px;}

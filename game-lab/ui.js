@@ -2251,16 +2251,19 @@
   function renderStrip(sc) {
     if (!sc.strip) return;
     var s = sc.stripState || stripFromRun(), r0 = save.run, early = !r0 || !s.bag.length || !!(E.canBargainPick && E.canBargainPick(r0)), n = Math.max(s.bag.length, s.plan | 0, early ? STRIP0 : 0), have = s.bag.filter(Boolean).length + (s.ace ? 1 : 0);
+    sc.strip.innerHTML = '<span class="lab"><b>背包</b><i>' + have + ' 張</i></span>' + stripCells(s, n, early);
+  }
+  // 那排唱片本身（v173 起店裡底下也是這一排，同一支畫的）
+  function stripCells(s, n, early, act) {
     var seeds = (save.run && save.run.seeds) || [];
     var slot = function (id, cls, key) {
       var c = card(id);
       return '<div class="slot' + cls + (c ? ' filled' : '') + '" data-slot="' + key + '"' + (c ? ' data-info="1" data-cid="' + esc(id) + '" role="button" aria-label="' + esc(c.artist + '《' + c.album + '》') + '"' : '') + '>' +
         (c ? '<img alt="" draggable="false" src="' + esc(coverSrc(c)) + '" onerror="DipCoverErr(this)">' : '') + '</div>';
     };
-    var h = '<span class="lab"><b>背包</b><i>' + have + ' 張</i></span><div class="cells">';
+    var h = '<div class="cells"' + (act || '') + '>';
     for (var i = 0; i < n; i++) h += slot(s.bag[i], s.bag[i] && seeds.indexOf(s.bag[i]) >= 0 ? ' seed' : '', i);
-    h += '</div>' + (s.ace || s.planAce || early ? '<span class="acelab" aria-hidden="true">名<br>盤</span>' + slot(s.ace, ' ace', 'ace') : '');
-    sc.strip.innerHTML = h;
+    return h + '</div>' + (s.ace || s.planAce || early ? '<span class="acelab" aria-hidden="true">名<br>盤</span>' + slot(s.ace, ' ace', 'ace') : '');
   }
   // 剛拿到的幾張飛進底下那排（v10）：add＝{ace}／{bag:[…]}；froms＝起點（面板裡那幾張封面的位置，或一個位置大家共用）。不擋對白；飛到一半換句、換畫面都沒關係
   function stripTake(sc, add, froms, gap) {
@@ -7985,6 +7988,7 @@
     if (!v7r(r, 'c2') || !save.seen || (r.round | 0) < 2 || save.seen.counterAt === counterKey7(r)) return;
     save.seen.counterAt = counterKey7(r); persist();
     qsa('.lb-bagline.v7new', app()).forEach(function (b) { b.classList.remove('v7new'); qsa('.v7ct', b).forEach(function (x) { x.remove(); }); });
+    qsa('.ct21', app()).forEach(function (x) { x.remove(); });
     if (ace10()) fitBagLine();
   }
   function bagLineInner(r) {
@@ -8023,11 +8027,37 @@
       a.hidden = true; b.classList.remove('tight12'); if (over()) b.classList.add('tight12');
     });
   }
-  function bagLineHTML(r) { if (ace10()) setTimeout(fitBagLine, 0); return '<div class="lb-bagline' + (counterNew7(r) ? ' v7new' : '') + '">' + bagLineInner(r) + '</div>'; }   // .v7new＝「櫃檯到貨」亮著：配件那格只留圖示（名字收掉，375 寬放不下）
+  // v173（店主 2026-12-28「原本下面教學時一整排專輯排看 開始遊戲後就沒了 不統一」）：店裡底下也是劇情畫面那一排（同一支 stripCells、同一個位置，點封面看唱片、點「背包」開背包）；
+  //   聲望、錢、發燒配件搬到頂欄右邊（res21），「櫃檯到貨」在小頭像那條，「第 n 輪」點開小頭像那條就有，「再贏 n 位破紀錄」寫在小頭像旁邊。只有店裡是一條小頭像的那種一趟（v16 up）才這樣，舊的一趟照舊
+  function on21(r) { return !!(r && v16r(r, 'up') && PR()); }
+  function strip21(r) {
+    var s = stripFromRun(), f = bagFairHTML(r), m = f && /^<button[^>]*class="bag (\w+)"/.exec(f), d = m && CD().dirty(r), n = bagN(r), t = m ? CD().ui(m[1] === 'fair' ? 'fairN' : 'dirtyN') : '', nn = m ? (m[1] === 'fair' ? d.last : d.n) : 0;
+    return '<div class="lb-strip"><button type="button" class="bag lab' + (m ? ' ' + m[1] : '') + '" data-a="bag" aria-label="' + esc(bagText(n) + (m ? '，' + fill(t, { n: nn }) : '')) + '"><b>背包</b><i>' + esc(m ? fill(t, { n: nn }).replace(/\s*張$/, '') : n + ' 張') + '</i></button>' + stripCells(s, s.bag.length, false, ' data-a="bag"') + '</div>';
+  }
+  function res21(r) {
+    var bar = UI.top; if (!bar || !on21(r)) return;
+    var tt = qs('.tt', bar), old = qs('.res21', bar); if (tt) { tt.innerHTML = esc(TU('pos', { n: r.pos })); tt.classList.add('t21'); }
+    if (old) old.remove();
+    var h = el('div', 'lb-bagline res21', bagLineInner0(r)), bag = qs('.bag', h), rn = qsa('.rn', h); if (bag) bag.remove(); rn.forEach(function (x) { x.remove(); });
+    h.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-a]'); if (!b || UI.going || !topTapOk(e) || save.run !== r) return; stopEv(e);
+      var a = b.getAttribute('data-a');
+      if (a === 'me') meSheet(r); else if (a === 'relics') relicSheet(r);
+    });
+    if (tt) tt.insertAdjacentElement('afterend', h); else bar.appendChild(h);
+    // 配件多到放不下：只留前幾個圖示，後面寫「+n」（點開是全部）
+    var rl = qs('.rl', h), ic = rl ? qsa('.ri', rl) : [], cut = 0; if (!rl) return;
+    var over = function () { return rl.scrollWidth > rl.clientWidth + 1; };
+    if (over()) h.classList.add('tight12');
+    if (over()) h.classList.add('short');                          // 還是放不下：「聲望」兩個字收掉，只留數字
+    while (over() && ic.length > 1) { ic.pop().remove(); cut++; var m = qs('.more', rl) || rl.appendChild(el('span', 'more')); m.textContent = '+' + cut; }
+    if (over() && !ic.length) rl.hidden = true;
+  }
+  function bagLineHTML(r) { if (on21(r)) return '<div class="lb-bagline b21">' + strip21(r) + '</div>'; if (ace10()) setTimeout(fitBagLine, 0); return '<div class="lb-bagline' + (counterNew7(r) ? ' v7new' : '') + '">' + bagLineInner(r) + '</div>'; }   // .v7new＝「櫃檯到貨」亮著：配件那格只留圖示（名字收掉，375 寬放不下）
   // ---- 今天的攤位（第 C 波 SPEC-C §4.3；pending stall）：來客畫面照畫（頂欄、舞台、錢與包包那條），「第 n 輪」底下那塊換成攤位面板（stalls.js；「下一位」不畫）。
   //   這一輪的客人還在門外排隊（第 1 位等攤位逛完才推門走到對戰台）；f 給站主用（同業老闆、算命阿姨、遞帖的）
   function stallNight(r) {
-    setTop(posLabel(r), { help: true, pause: true });
+    setTop(posLabel(r), { help: true, pause: true }); res21(r);
     var panel = UI.panel; panel.classList.add('night', 'stall');
     stg('interact', 'map');
     resetPoses(); stg('sil', 'p', false);
@@ -8413,7 +8443,7 @@
     // 第 I 波 I-2：換輪沒攤位／中繼點選秀完（lineupDue、還沒挑）＋前期省一下＝直接用「幫我挑」（上場列照新的畫）
     //   v7 b3 的一趟不走這一條：列上先擺 lineupPolicy 那五張＋「換」，按「下一位」才送（luRowV7／lu7Send）
     if (luDueNow(r) && !Array.isArray(r.lineup) && !v7r(r, 'b3') && E.lineupQuiet && E.lineupQuiet(r, C)) { var P0 = E.lineupPolicy(r, C); if (P0) luQuiet(r, { type: 'lineup', ids: P0.ids, bench: P0.bench }); }
-    setTop(posLabel(r), { help: true, pause: true });
+    setTop(posLabel(r), { help: true, pause: true }); res21(r);
     // 走到中繼點（SPEC §0「走到就記」）：到了這一位的來客畫面出一次吐司、記進 save.best（重新整理回來沒看過也補一次）
     if (r.checkpoints.indexOf(r.pos) >= 0 && r.cpShown !== r.pos) { r.cpShown = r.pos; noteCheckpoint(r.pos); persist(); toastAfter(FLU('cpToast', { n: r.pos }) || TU('checkpoint', { n: r.pos }), FLU('cpToast', { n: r.pos }) ? 'gold say' : 'gold'); }   // v143 S-07：新牌桌＝寫清楚下一趟可以從這裡開始，等點
     var panel = UI.panel; panel.classList.add('night');
@@ -8462,7 +8492,7 @@
     // v160（店主 2026-12-27：「把這個縮小到最下方 點擊才顯示 平常是很簡易的縮圖 然後不要有那個很佔版面的去唱盤台」）：平常只有一條小頭像，點了往上拉出原本那一塊
     var ask20 = pre16 ? askBarHTML(r) : '', mini = pre16 ? '<button type="button" class="nmini" data-a="more" aria-expanded="false" aria-controls="nbox" aria-label="' + esc(TU('round', { r: r.round }) + '：這一輪的五位，點開看') + '"><span class="ms">' + E.roundGuests(r, C).map(function (g) {
       var en = C.enemies[g.id] || {}; return '<span class="mh' + (g.done ? ' done' : '') + (g.cur ? ' cur' : '') + (g.cls === 'boss' ? ' boss' : '') + '">' + headHTML(enemySpr(en), 30) + (g.done ? '<i>✓</i>' : '') + '</span>'; }).join('') + '</span>' +
-      '<span class="mu" aria-hidden="true">▲</span></button>' + (sideList(r).length ? '<button type="button" class="nq" data-a="side" aria-expanded="false" aria-controls="sbox" aria-label="' + esc(((V20() || {}).side || {}).t || '') + '"><b class="mq">!</b></button>' : '') : '';
+      (toRecordN(r) && !counterNew7(r) ? '<small class="rec" data-tut="to-record">' + esc(TU('toRecord', { n: toRecordN(r) })) + '</small>' : '') + '<span class="mu" aria-hidden="true">▲</span></button>' + (counterNew7(r) ? '<button type="button" class="v7ct ct21" data-a="counter" aria-label="' + esc(V7U('counterNewAria')) + '"><span>' + esc(V7U('counterNew')) + '</span></button>' : '') + (sideList(r).length ? '<button type="button" class="nq" data-a="side" aria-expanded="false" aria-controls="sbox" aria-label="' + esc(((V20() || {}).side || {}).t || '') + '"><b class="mq">!</b></button>' : '') : '';
     UI.bub20 = pre16 && (waits || (nen.boss && E.nextStep(r) === 'fight')) ? r : null;   // v162：傳說藏家還在門外也要有泡泡（大鈕拿掉以後，第 10 位店裡看不出要點唱盤台）
     var h = '<div class="lb-night' + (luRow ? ' lu' : '') + (a3 ? ' v7a' : '') + (flowT('seven') ? ' ten' : '') + (w15 ? ' wt' : '') + (pre16 ? ' p16' : '') + '" data-tut="night-box">' + (pre16 ? mini + '<div class="nbox" id="nbox" hidden>' : '') + '<div class="nh"><b>' + esc(TU('round', { r: r.round })) + '</b>' + tierTagHTML(r) + (flowT('cpInfo') ? '<button type="button" class="sub" data-a="cpinfo" aria-expanded="false">' : '<span class="sub">') +
         esc([again ? FLU('againSub') : toCp != null ? TU('toCheckpoint', { n: toCp }) : '', pleaText(r)].filter(Boolean).join('・')) + (flowT('cpInfo') ? '<i class="ni" aria-hidden="true">i</i></button>' : '</span>') + '</div>' +
@@ -11579,7 +11609,7 @@
         want: function (id) { if (!card(id)) return null; if (save.want.indexOf(id) >= 0) return 'had'; if (save.want.length >= 200) return 'full'; save.want.push(id); if (save.run) save.run.want = save.want.slice(-200); persist(); return 'add'; },
         wantList: function () { return save.want.slice(); }, owned: function (id) { return isOwned(id); },
         // 錢、包包、配件那條（今天的攤位底部）照最新的 run 重畫
-        refresh: function () { var b = qs('.lb-panel.stall .lb-bagline', app()); if (b && save.run) { b.innerHTML = bagLineInner(save.run); if (ace10()) fitBagLine(); } },
+        refresh: function () { var b = qs('.lb-panel.stall .lb-bagline', app()); if (b && save.run && on21(save.run)) { b.innerHTML = strip21(save.run); res21(save.run); } else if (b && save.run) { b.innerHTML = bagLineInner(save.run); if (ace10()) fitBagLine(); } },
         done: function () { if (UI.screen === 'night' && save.run) { UI.keepP = true; go('night'); } },
         setSpot: function (k) { if (k) UI.lastSpot = k; },
         enemySpr: function (id) { return enemySpr(C.enemies[id]); },

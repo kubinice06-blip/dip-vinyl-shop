@@ -79,6 +79,16 @@ for (const [W, H] of SZ) {
     await page.evaluate(() => { window.__lab.run.shop.blind.bought = 0; }); await page.evaluate(() => window.__lab.go('night')); await sleep(1500); const c = await st();
     rec(8, sz, a.n === 1 && a.pic === 'blind' && a.has && !a.pack && (!a.same || a.same === a.sz) && a.bub && z0.n === 0 && !!p && d && c.n === 0 && !errs.length, { a, 錢不夠: z0.n, p, d, 買了: c.n, errs }); await ctx.close();
   });
+  // 9 店裡底下跟劇情畫面同一排唱片（v173）：背包每一張＋名盤都在、點封面＝唱片資訊、點「背包」＝背包；聲望、錢、配件在頂欄、不壓到「?」；店面還是整間看得到
+  item(9, async () => {
+    const { ctx, page, errs } = await shop(W, H, "r.money=12345; r.hp=5; r.relics=Object.keys(C.relics).filter(function(k){return C.relics[k]&&C.relics[k].name;}).slice(0,7); r.bag=Object.values(C.gifts).flat().concat(C.bargain.pool).filter(function(x,i,a){return a.indexOf(x)===i&&x!==r.aceId;}).slice(0,17);", 12);
+    const a = await page.evaluate(() => { const q = (s, p) => [...(p || document).querySelectorAll(s)].filter(e => e.getClientRects().length), R = e => e.getBoundingClientRect(), r = window.__lab.run, top = document.getElementById('top'), hp = q('[data-a=help]', top)[0], T = q('.tt,.res21 .me,.res21 .money,.res21 .rl', top).concat(hp).map(R), st = q('.b21 .lb-strip')[0], al = q('.b21 .slot.filled');
+      return { n: al.length, want: r.bag.length + 1, lab: (q('.b21 [data-a=bag]')[0] || {}).innerText, order: T.length === 5 && T.every((x, i) => !i || x.left >= T[i - 1].right - 1), cut: q('.res21 .rl').some(e => e.scrollWidth > e.clientWidth + 1), bottom: !!st && Math.abs(R(st).bottom - R(document.getElementById('app')).bottom) <= 1, tiny: q('.res21 *,.b21 *').filter(e => e.childNodes.length && [...e.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).length, stage: Math.round(R(document.querySelector('.lb-night')).top) }; });
+    await page.locator('.b21 .slot.ace').click(); const info = await page.waitForSelector('#cardInfoMask', { timeout: 3000 }).then(() => true, () => false); await page.evaluate(() => document.querySelector('#ciClose').click()); await sleep(500);
+    await page.locator('.b21 .bag.lab').click(); const bag = await page.waitForSelector('.lb-sheet.bag', { timeout: 3000 }).then(() => true, () => false); await page.evaluate(() => window.__lab.go('night')); await sleep(1200);
+    await page.locator('.res21 .rl').click(); const rl = await page.waitForSelector('.lb-sheet', { timeout: 3000 }).then(() => true, () => false);
+    rec(9, sz, a.n === a.want && /背包/.test(a.lab) && a.order && !a.cut && a.bottom && !a.tiny && info && bag && rl && !errs.length, { a, info, bag, rl, errs }); await ctx.close();
+  });
   // 5 改版前的一趟（沒有 v17）：三樣都不能點、店照樣開得起來
   item(5, async () => {
     const { ctx, page, errs } = await newPage(b, W, H, { v9: '1', v16: '1', v17: '0', hints: '0' }).then(async ({ ctx, page }) => { const errs = []; page.on('pageerror', e => errs.push(String(e))); await openTitle(page, Q('&v17=0')); await seedRun(page, { v7: '1', v9: '1', ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: 8, money: 9250, seen: SEEN, v17: false }); await openTitle(page, Q('&v17=0')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night'); await sleep(1000); return { ctx, page, errs }; });
