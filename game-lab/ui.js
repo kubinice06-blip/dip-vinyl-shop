@@ -6061,13 +6061,13 @@
         var w = Math.ceil((r - l) / k) + 1 + pad; if (!(r > l) || w >= w0 - 3) return;
         b.style.width = (cs.boxSizing === 'border-box' ? w : w - pad) + 'px'; if (b.offsetHeight > h0) b.style.width = '';
       },
-      naturalH: naturalH, cam: function (need, ms) { cam('reward', 'reward', ms, Math.max(260, need)); },
+      naturalH: naturalH, cam: function (need, ms) { cam(UI.rwS ? 'rewardS' : 'reward', 'reward', ms, Math.max(260, need)); UI.camName = 'reward'; }, low: function (on) { UI.rwS = !!on; },
       maxPanel: function () {                                             // 整間店那個鏡頭縮到最矮時，面板有多高（375×548 約 309、393×671 約 422）
         var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight, h = 0;
-        for (var pm = Math.round(vh * 0.72); pm > 260; pm -= 6) { try { h = UI.stage.camCssH('reward', { panelMin: pm, screen: 'reward' }) || 0; } catch (_) { h = 0; } if (h && vh - 32 - h >= pm - 3) return Math.floor(vh - 32 - h); }
+        for (var pm = Math.round(vh * 0.72); pm > 260; pm -= 6) { try { h = UI.stage.camCssH(UI.rwS ? 'rewardS' : 'reward', { panelMin: pm, screen: 'reward' }) || 0; } catch (_) { h = 0; } if (h && vh - 32 - h >= pm - 3) return Math.floor(vh - 32 - h); }
         return 260;
       },
-      panelAt: function (need) { var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight, h = 0; try { h = UI.stage.camCssH('reward', { panelMin: Math.max(260, need), screen: 'reward' }) || 0; } catch (_) {} return h ? Math.floor(vh - 32 - h) : need; },   // 要 need 這麼高，鏡頭停下來面板實際多高
+      panelAt: function (need) { var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight, h = 0; try { h = UI.stage.camCssH(UI.rwS ? 'rewardS' : 'reward', { panelMin: Math.max(260, need), screen: 'reward' }) || 0; } catch (_) {} return h ? Math.floor(vh - 32 - h) : need; },   // 要 need 這麼高，鏡頭停下來面板實際多高
       lootH: function (p) { var L = W.DipLabLoot; try { return p && p.type === 'reward' && L && L.measure ? L.measure(p) + 4 : 0; } catch (e) { return 0; } },
       shake: function (n, px, ms) { var f = FX(); if (f && f.shake && !rm()) try { f.shake(n, px, ms); } catch (_) {} },
       vibrate: function (ms) { var f = FX(); if (f && f.vibrate && !rm()) try { f.vibrate(ms); } catch (_) {} },

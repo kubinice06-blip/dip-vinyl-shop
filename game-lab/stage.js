@@ -260,7 +260,7 @@
       return shop.tweenView(tgt, ms).then(function () { tweening--; }, function (e) { tweening--; throw e; });
     }
     // v166 對戰區搬到最下面：有對戰區的畫面（劇情、領獎）用整間店那顆 full 時，改看到店的最底（cameras.scene）；標題、逛店照舊看上半間
-    function camOf(nm, o) { var cams = L.cameras || {}; return nm === 'full' && cams.scene && /^(?:scene|reward)$/.test((o && o.screen) || '') ? cams.scene : cams[nm] || cams.full; }
+    function camOf(nm, o) { var cams = L.cameras || {}; return nm === 'full' && cams.scene && /^(?:scene|reward)$/.test((o && o.screen) || '') ? cams.scene : cams[nm] || (nm === 'rewardS' && cams.reward) || cams.full; }
     function camera(name, o) {
       o = o || {};
       focusPrev = null;   // 換鏡頭＝抽屜那一箱的對焦結束

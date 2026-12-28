@@ -309,11 +309,12 @@
   //   小結算：三張蓋著的（有剩才露）→《專輯名》→ 封面縮小 →「最漂亮的一手」小字 → 洗片那列第二行。傳說：三格數字 → 小詞 → 送的那張封面
   //   hold＝這一頁開著、只換了洗片那一列：照現在的高重排，鏡頭不動
   function fit(s, hold, ms) {
-    var boss = s.classList.contains('boss'), own = boss && !qs('.tl-gv', s), ks = own ? ['k7', 'k1', 'k5', 'k2', 'k3', 'k4', 'k6'] : boss ? ['k1', 'k5', 'k2', 'k3', 'k4', 'k6', 'k8', 'k9'] : ['k1', 'k2', 'k3', 'k5', 'k4', 'k8', 'k9'], mx = hold ? Math.max(S.need, H.panelAt(S.need)) : H.maxPanel();   // k5＝唱片架、深耕那幾句（只留上面的數字）
+    var boss = s.classList.contains('boss'), own = boss && !qs('.tl-gv', s), ks = own ? ['k7', 'k1', 'k5', 'k2', 'k3', 'k4', 'k6'] : boss ? ['k1', 'k5', 'k2', 'k3', 'k4', 'k6', 'k8', 'k9'] : ['k1', 'k2', 'k3', 'k5', 'k4', 'k8', 'k9'], mx = hold ? Math.max(S.need, H.panelAt(S.need)) : (H.low && H.low(false), H.maxPanel());   // k5＝唱片架、深耕那幾句（只留上面的數字）
     ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8', 'k9', 'roomy', 'air', 'big', 'nt'].forEach(function (k) { s.classList.remove(k); }); s.style.removeProperty('--rg');
     var pk = qs('.tl-pk', s); if (pk) pk.classList.add('no');   // 先當作那一排不在，其他的排好再看放不放得下
     var nat = function () { return Math.ceil(H.naturalH(s)); }, h = nat(), high = function (n) { return hold ? mx : Math.max(n, H.panelAt(n)); };   // high＝要 n 這麼高，鏡頭停下來面板實際多高（高螢幕：鏡頭有上限，面板會比要的還高）
     for (var i = 0; i < ks.length && h > mx; i++) { s.classList.add(ks[i]); if (ks[i] === 'k1') s.classList.remove('k7'); h = nat(); }   // k7＝沒有「送你」那框：五格縮小、縫收緊，經驗那一列留著；還是放不下才照原本的順序收
+    if (h > mx && !hold && H.low) { H.low(true); mx = H.maxPanel(); }   // v168 全收了還差一點（375×548：第 17 版那行小字、拿到他的東西、洗片都在）：這一頁的店景再讓一點
     s.classList.toggle('scr', h > mx + 2);                         // 比五種螢幕最矮的（548）還矮：全收了還是放不下＝可以捲，不要被黑鈕切掉（五種螢幕都不會）
     if (pk) {
       // 蓋著的那一排：放得下就整張露出來，放不下就整排不出現；不要只露上緣（店主 2026-12-26「下面三張被遮住」）。跟上面那一列的 8 px 間隔算在 .tl-pk 自己身上（settle.css）
