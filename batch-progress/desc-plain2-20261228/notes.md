@@ -271,3 +271,9 @@
 - 資料薄（補查名單）：#6892 Blackbird、#6899、#6900 Blue Wednesday 兩張。
 - #6854 舊稿合格，保留。
 - 主線審稿：逐張讀完，沒有改。
+
+## p142
+- 年份待核：#7064 DJ Sneak 1996／1997 兩說、#7066 Doky Brothers 1995／1996 兩說、#7076 Donald Byrd《Half Note Vol. 2》1961／1963 兩說、#7092 Duke Pearson 1969／1970 兩說。
+- 身分／版本待核（重要）：#7067 Don Byas《Tenderly》查不到 1951 年有這個名字的唱片（只有 1986 年合輯）；#7057 Fischer-Dieskau《Schubert: Lieder Volume 1》分不出是哪一套。
+- 資料薄：#7054 DHAMIKA、#7069 Don Carlos & Gold、#7084 Doodle、#7098 dynArec、#7100 Earl Cunningham。
+- 主線審稿：#7051 Dexter Gordon 補上「次中音薩克斯風」（#7049、#7050 研究稿都有）。
