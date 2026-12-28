@@ -116,3 +116,7 @@
 - p112 待核：#5570 Tiit Paulus 1980／1981 兩說、#5580 Tina Brooks《Back to the Tracks》卡 1960 是錄音年、#5586 Titiek Puspa 卡 1964（1966）、#5589 Tlahoun 2003／2004 兩說、#5599 Tom Nehls 錄音 1972；標籤：#5579 Tim McGraw 卡標 folk（鄉村流行）
 - 補查名單再加 #5568 龍坡邦宮廷樂、#5572 Tim Berne《Mutant Variations》、#5586 Titiek Puspa
 - p111 待核：#5512 Tower Recordings 1998／1999 兩說、#5515《Cloak & Dagger》1972／1973 兩版、#5523 The Violinaires 1971／1973 兩說、#5546 Monk《Live at the Five Spot》1993／1997 兩版；標籤：#5532、#5543 有 hiphop，#5533 有 electronic，#5536《Quadrophenia》有 classical，#5541、#5542 有 world（都對不上）
+- p114：#5677 Turk 開頭軼事只有舊稿有、研究稿沒有出處，照留；#5693 Téléphone 第幾張說法不一
+- 補查名單再加 #5675 Tullycraft、#5698 Tõnis Mägi、#5682 Twinkie Clark、#5689 Tyree、#5690 Tyrone Davis
+- p113 待核：#5620 Koopman 清唱劇全集卡 1998（1995–2005 錄成）、#5630 Tony Williams《Life Time》卡 1964 是錄音年（1965 發行）；標籤：#5622、#5623、#5643 有 hiphop（R&B）、#5648 TOWA TEI 卡標 jazz（電子流行）
+- 補查名單再加 #5618 Tommy Smith、#5640 Tosca、#5617《June Apple》
