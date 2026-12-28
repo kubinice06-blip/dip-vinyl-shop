@@ -1644,3 +1644,19 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - 2026-12-28 店主：「要 加進新增專輯的固定流程」→ `scripts/spotify-link.mjs`、驗證器與 `ALBUM_ONBOARDING.md` §5.8。
   真資料試跑（副本，沒讓它看 KV 答案）：自動接上 7 張，全部跟 KV 相同。古典漏一張、配錯候選一張，原因都是 Spotify 用唱片公司正式盤名、
   歌手掛作曲家；改用 `preview.appleCollectionName` 查之後，配錯那張找到對的，漏掉那張在 Deezer 查到條碼，Spotify 額度用完還沒實搜。
+
+## 12-28，「繼續找連結」：改用 Apple 正式盤名找（w80／w81 55 張）
+
+- **原因**：以前拿卡片上的盤名去搜，Spotify 掛的是唱片公司的正式盤名（陳明章《幻之光》→《電影《幻之光》原聲帶》、부활《부활 Vol.1》→《Rock Will Never Die》、
+  六喩、Ekki enn），所以找不到。缺口卡有 1,655 張已配好 Apple 專輯，正式盤名和曲數用 iTunes lookup 查得到（`apple-official.mjs`，不花 Spotify 額度）。
+- `sp-official-pages.mjs`：拿正式盤名重比本機存過的 Spotify 歌手頁，197 張有對到，大多早已因台灣不能播或審退擋下；剩 75 張主線逐張看（sp-190／191，沒有另派反方代理），收 55、退 20。
+  - 退的多半是 Apple 本來就配到別張：Joe Tex《I Gotcha》（精選）、北島三郎／森進一／石原裕次郎的全曲集（別的年份）；或同曲別的錄音：大地之歌（Klemperer）、《浪子的歷程》（1953）、《艾格蒙》、Kullervo（2020）、布魯克納五號（皇家大會堂）。
+  - 貝多芬三重協奏曲（Barenboim／Perlman／馬友友）：2026 年盒裝裡的三重協奏曲是對的，但《合唱幻想曲》換成 Aimard／Harnoncourt 版，退。
+  - Marcelle Meyer 拉威爾、Rozhdestvensky 施尼特克一號：以前因看不到演奏者判「無法確認」，這次逐軌演出者確認是本人，改判收（舊裁定留在 `prev-unsure:`）。
+- `dz-official.mjs`：同樣用正式盤名在 Deezer 查條碼，1,655 張裡 788 張曲數與 Apple 相同、118 張曲數不同，留給 `sp-official-search.mjs`（花額度）。
+- **試聽配錯 4 張，撤掉**：The Gap Band 1977（播的是 1982 年的 IV）、Mandrill《Mandrilland》（1970 首張）、杜麗莎《The Magic of Teresa Carpio》（1975 同名盤）、柳田ヒロ《Hirocosmos》（1972《HIRO》）。
+  Apple 都沒有正確的那張，YouTube 也只找到精選或找不到，所以改成「沒有試聽」。找法：非古典、Apple 正式盤名與卡名沒有共同字的 78 張列出來看，其餘大多是譯名或拼法不同；
+  外道、坂本九、Erroll Garner、The Consolers 等播的是精選或再版裡的歌，沒動，也沒有逐首核對。
+- **Spotify 接錯 2 張，修正**（`kv-fix-20261228.json`）：Ultima Thule 1988 接到 Brian May 的混音單曲，連結拿掉、封面換回原盤；Tokimeki Records《透明なガール》接到單曲，換成十軌專輯。
+  - 查法：已接連結中有頁面快取的 11,578 條，挑「只有 1 軌且盤名對不上」或「盤名帶 mix」的逐條看。沒有快取的 7,152 條隨機抽 60 條，沒有發現錯的。
+- 봄여름가을겨울 的同名首張與《항상 기뻐하는 사람들》兩張卡配到同一張 Apple 專輯，可能是重複卡，未處理。
