@@ -111,18 +111,18 @@
       '............................', '..kkkk.kkkk.kkkk.kkkk.kkkk..', '..kkkk.kkkk.kkkk.kkkk.kkkk..',
       '............................',
     ],
-    // 心情選歌：戴耳機的臉
+    // 心情選歌：占卜球裡一張黑膠（2026-12-28 店主：占卜球從猜你喜歡換過來，愛心換成唱片）
     quiz: [
-      '............................', '............kkkk............', '.........kkkkkkkkkk.........',
-      '.......kkkkk....kkkkk.......', '.....kkkk..........kkkk.....', '....kkk..............kkk....',
-      '...kkk.....kkkkkk.....kkk...', '...kk....kk......kk....kk...', '..kk...kk..........kk...kk..',
-      '..kk..k..............k..kk..', '.kk...k..............k...kk.', '.kk..k................k..kk.',
-      '.rrr.k...kk......kk...k.rrr.', 'rwrrk....kk......kk....krwrr', 'rwrrk....kk......kk....krwrr',
-      'rwrrk....kk......kk....krwrr', 'rrrrk..................krrrr', 'rrrrk..................krrrr',
-      'rrrrk....k........k....krrrr', '.rrr.k....k......k....k.rrr.', '.....k.....kkkkkk.....k.....',
-      '......k..............k......', '......k..............k......', '.......kk..........kk.......',
-      '.........kk......kk.........', '...........kkkkkk...........', '............................',
-      '............................',
+      '............................', '............................', '........................g...',
+      '...........kkkkkk......ggg..', '...g.....kk......kk.....g...', '..ggg..ke..........kk.......',
+      '...g..ke.............k......', '......ke...kkkkkk....k......', '.....ke...kkkkkkkk....k.....',
+      '.....ke..kkdkkkkkkk...k.....', '....k.e.kkdkkkkkkkkk...k....', '....k.e.kkkkrrrrkkkk...k....',
+      '....k...kkkkrwwrkkkk...k....', '....k...kkkkrwwrkkkk...k....', '....k...kkkkrrrrkkkk...k....',
+      '....k...kkkkkkkkkdkk...k....', '.....k...kkkkkkkdkk...k.....', '.....k....kkkkkkkk....k.....',
+      '......k....kkkkkk....k......', '......k..............k......', '.......kk..........kk.......',
+      '.........kk......kk.........', '.......kkkkkkkkkkkkkk.......', '.....knoooooooooooooonk.....',
+      '.....knnnnnnnnnnnnnnnnk.....', '....knoooooooooooooooonk....', '....knnnnnnnnnnnnnnnnnnk....',
+      '.....kkkkkkkkkkkkkkkkkk.....',
     ],
     // 類型挑片：一疊封套，後面露出紅色的分類標
     genre: [
@@ -137,18 +137,18 @@
       '..k.....kkkkkd.....kkkk.....', '..k................k........', '..k................k........',
       '..kkkkkkkkkkkkkkkkkk........',
     ],
-    // 猜你喜歡：水晶球裡一顆心
+    // 猜你喜歡：三位藝人（2026-12-28 店主從十個提案裡選的 3 號）
     artist: [
-      '............................', '............................', '........................g...',
-      '...........kkkkkk......ggg..', '...g.....kk......kk.....g...', '..ggg..ke..........kk.......',
-      '...g..ke.............k......', '......ke.............k......', '.....ke...............k.....',
-      '.....ke...rr....rr....k.....', '....k.e..rrrr..rrrr....k....', '....k.e..rrrrrrrrrr....k....',
-      '....k....rrrrrrrrrr....k....', '....k.....rrrrrrrr.....k....', '....k......rrrrrr......k....',
-      '....k.......rrrr.......k....', '.....k.......rr.......k.....', '.....k................k.....',
-      '......k..............k......', '......k..............k......', '.......kk..........kk.......',
-      '.........kk......kk.........', '.......kkkkkkkkkkkkkk.......', '.....knoooooooooooooonk.....',
-      '.....knnnnnnnnnnnnnnnnk.....', '....knoooooooooooooooonk....', '....knnnnnnnnnnnnnnnnnnk....',
-      '.....kkkkkkkkkkkkkkkkkk.....',
+      '............................', '............................', '............................',
+      '.............kk.............', '...........kkrrkk...........', '..........krrrrrrk..........',
+      '.....kk...krrrrrrk...kk.....', '...kkeekkkrrrrrrrrkkkeekk...', '...keeeekkrrrrrrrrkkeeeek...',
+      '..keeeeeekkrrrrrrkkeeeeeek..', '..keeeeeekkrrrrrrkkeeeeeek..', '...keeeek..kkrrkk..keeeek...',
+      '...kkeekk....kk....kkeekk...', '.....kk..kkkkkkkkkk..kk.....', '...kkkkkkrrrrrrrrrrkkkkkk...',
+      '..keeeekrrrrrrrrrrrrkeeeek..', '.keeeeekrrrrrrrrrrrrkeeeeek.', '.keeeeekrrrrrrrrrrrrkeeeeek.',
+      '.keeeeekrrrrrrrrrrrrkeeeeek.', '.keeeeekrrrrrrrrrrrrkeeeeek.', '.keeeeekrrrrrrrrrrrrkeeeeek.',
+      '.keeeeekrrrrrrrrrrrrkeeeeek.', '.keeeeekrrrrrrrrrrrrkeeeeek.', '.kkkkkkkrrrrrrrrrrrrkkkkkkk.',
+      '.......krrrrrrrrrrrrk.......', '.......kkkkkkkkkkkkkk.......', '............................',
+      '............................',
     ],
     // 直接來一張：骰子
     random: [
