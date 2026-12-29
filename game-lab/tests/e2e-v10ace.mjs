@@ -202,8 +202,8 @@ S.A15 = [['A15', async (W, H, ok) => {
   const m = end && /收了\s*(\d+)\s*張/.exec(end.sum.join(' ')); const m15 = end && /走到第\s*(\d+)\s*位/.exec(end.sum.join(' ')); ok('打輸那場戲底下：有幾張畫幾格、張數＝結算頁的張數（v15 的結算頁不寫張數，看走到第幾位）', !!st && !!(m || m15) && st.slots === st.n && st.filled === st.n && (m ? +m[1] === st.n : +m15[1] === 9) && !errs.length, { st, end: end && end.sum, errs }); await ctx.close();
 }]];
 for (const ace of Object.keys(ACES).concat(Object.keys(SIX))) (S.A16 = S.A16 || []).push(['A16 ' + ace, async (W, H, ok) => {
-  const { ctx, page } = await mk(W, H, ace, { go: true, seed: { pos: 7 } }); await openAce(page);
-  const m = await page.evaluate(() => { const s = document.querySelector('.dl .a10cap small'); if (!s) return null; const R = s.getBoundingClientRect(); return [...s.children].map(x => { const r = x.getBoundingClientRect(); return [x.textContent, r.top < R.bottom - 2 ? (x.scrollWidth > x.clientWidth + 1 ? '切一半' : '看得到') : '不寫']; }); });
+  const { ctx, page } = await mk(W, H, ace, { go: true, seed: { pos: 7 } }); await openAce(page); if (process.env.SIX_SHOT) await page.screenshot({ path: `${process.env.SIX_SHOT}/cap-${ace}-${W}.png` });
+  const m = await page.evaluate(() => { const s = document.querySelector('.dl .a10cap small'); if (!s) return null; const R = s.getBoundingClientRect(); return [...s.children].map(x => { const r = x.getBoundingClientRect(); return [x.textContent, r.height && r.top < R.bottom - 2 ? (x.scrollWidth > x.clientWidth + 1 ? '切一半' : '看得到') : '不寫']; }); });
   ok('大封面底下那行沒有切一半的字、至少有專輯名', !!m && m.length >= 1 && m[0][1] === '看得到' && !m.some(x => x[1] === '切一半'), m); await ctx.close();
 }]);
 

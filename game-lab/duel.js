@@ -1708,6 +1708,7 @@
     function fitCap10() {
       const b = els.v9o && els.v9o.querySelector('.v9cv.a10 .a10cap b'), w = b ? b.parentNode.clientWidth - 20 : 0; if (!b || !(w > 0) || b.dataset.w === String(w)) return;
       b.dataset.w = String(w);
+      const sm = b.nextElementSibling, al = sm && sm.firstElementChild; if (al) { sm.classList.remove('lg'); if (al.scrollWidth > al.clientWidth + 1) sm.classList.add('lg'); }   // 專輯名一行放不下＝排兩行、只寫專輯名（Hear Nothing See Nothing Say Nothing）
       const seg = String(b.dataset.t || '').match(/[^，。]+[，。]?/g) || [], em = s => [...s].reduce((n, ch) => n + (ch === ' ' ? .3 : /[\x21-\x7e]/.test(ch) ? .6 : 1), 0);
       for (let fs = 17; fs >= 14; fs--) {
         const L = []; for (const s of seg) { const k = L.length - 1; if (k >= 0 && (em(L[k]) + em(s)) * fs <= w - (s === seg[seg.length - 1] ? 36 : 0)) L[k] += s; else L.push(s); }
