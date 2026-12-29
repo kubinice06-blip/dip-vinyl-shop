@@ -1797,3 +1797,16 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - **試聽**：換 5 張（`pv-fix-1228d.json`：The Persuaders 改錄音室版、Santa Esmeralda 改沒標重錄的版本、Mehta《Il trovatore》改 1969 年那套、Art Hodes 與 Lou Donaldson 改播卡片那場的曲子）；
   撤 6 張（`pv-withdraw-1228*.json`：Karajan《Boris Godunov》、Jochum 布魯克納五號、Big Bill Broonzy、The New Blockaders、Irish Coffee、Mississippi John Hurt），都是別的錄音，沒找到對的版本。
 - `apple-official.mjs` 每次先刪掉試聽已撤或已換的舊盤名（這次刪 14 筆）。
+
+## 12-29：Apple 正式盤名搜尋第二輪，w88
+
+- **結果**：寫入 332 張，讀回 332/332。缺口 4,034 → **3,702**（06:16 UTC）。裁定在 `rv-batches/sp-209.json`（收 332、退 53），人工決定在 `sp-dec-209.json`。
+- **命中**：古典 347 次中 230 張有候選；非古典 220 次中 151 張。API 用量 567 次（05:53～06:11 UTC）。
+- **寫入前先跑了 `sp-recheck.mjs`**，因此擋下兩張：Peter Brötzmann《Solo》1976（接到 2011 年現場的三首，MusicBrainz 的 FMP 原盤是另外十二首）、Era 1996（接到 2002 年重編版）。
+- **以前退過、這次有證據改收的**：
+  - Mravinsky 蕭五：與 1992 年 Erato（1984-04-04 現場）每軌差 2–4 秒，和 1973、1978 年現場差較多。
+  - Elision《Barrett: Chamber Works》1993：NMC 2012 年版有 Etcetera 原盤八軌，多一首〈Codex I〉。
+  - Kaaos、Hipnosis、High Tide、Lowlife、Alpha & Omega：原專輯整張都在擴充版或二合一裡。
+- **只收全集一部分、不接**：Koopman 清唱劇全集（只有第六集）、Kirkpatrick 六十首（只找到二十一首的選輯）。
+- **試聽撤 2 張**（`pv-withdraw-1229.json`）：Peter Brötzmann《Solo》、Shuko & F. of Audiotreats《Cookies & Cream》（配到 2021 年第五集，卡片是 2011 年第一集）。
+- **新工具 `sp-durrev.mjs`**：把秒數比對結果分成「合」和「待看」，套用人工決定後寫裁定檔。
