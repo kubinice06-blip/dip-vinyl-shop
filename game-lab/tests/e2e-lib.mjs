@@ -424,7 +424,7 @@ export async function waitStep(page, id, ms = 15000) {
   await page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && (t.mode === 'say' || t.mode === 'do') && !t.bump; }, id, { timeout: ms });
   await sleep(430);
 }
-// v12 教學六手（新牌桌那一套：content C.v9.ace.tut，步驟 s1a…）：照畫面真的演到哪一步走，不照清單等——有些步驟要看台上有沒有那種標籤才出現（when）。
+// v12 教學七手（新牌桌那一套：content C.v9.ace.tut，步驟 s1a…）：照畫面真的演到哪一步走，不照清單等——有些步驟要看台上有沒有那種標籤才出現（when）。
 //   tutNow(page, last)：等「換了一步、可以點了」；回 { id, mode:'say'|'do', point, text, hand }，教學放手了＝{ end:true, state }。o.bump＝撞牌還在演也算到了（自己要看動畫的）
 //   tutTap(page, w, h, s, o)：點這一步該點的。說話＝點空地；有手指＝點手指那裡；自己挑的（沒有手指）＝點台上寫「剋他」的第 o.free 張（由左到右、0 起算），已經打開了＝「出這張」
 //   tutWins(page)：台上寫「剋他」的有哪幾格
@@ -448,7 +448,7 @@ export async function tutTap(page, w, h, s, o = {}) {
   const at = open ? 'v9-go' : 'card-' + W[((o.free || 0) < W.length ? (o.free || 0) + again : W.length - 1 + again) % W.length];
   await tapAt(page, 'dt:' + at); return at;
 }
-// 走完六手。回傳跟舊的同一個形狀（log＝手指的位置不對、點錯的紀錄；callouts＝結算時講的那幾步的結果框），多 steps＝走過的每一步
+// 走完七手。回傳跟舊的同一個形狀（log＝手指的位置不對、點錯的紀錄；callouts＝結算時講的那幾步的結果框），多 steps＝走過的每一步
 //   variant 'wrong'：第 1 手點別張（回「那張等一下教，先點這張。」或「先點我指的這裡。」）、第 2 手點打開那張的別種屬性鈕（「先點我指的這裡。」）——都不會打開別張、不會出手
 async function walkTutorial12(page, w, h, variant, o = {}) {
   const tier = await page.evaluate(() => window.__lab.run ? window.__lab.run.ace : window.DipLabDuel.api().duel().tier || null).catch(() => null);

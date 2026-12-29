@@ -5,7 +5,7 @@
 // 第一段：上一版從新帳號真的玩（序章 → 教學六手 → 第 1 位 → 第 2 位），到了 PICK 那幾個時間點各抄一份 localStorage；第 2 位那場另外抄三份：打完一手、剛播王牌還沒出、播完又出一手。
 //   上一版從哪來：OLD_BASE＝已經開好的伺服器；沒給＝找 index.html 寫 ?v=<OLD_V> 的最後一筆提交（OLD_V 也沒給＝比現在小的那一號），git archive 到暫存資料夾、自己開一個伺服器（只關自己開的）。
 // 第二段：每一份放進這一版 → 標題按「繼續」→ 再過兩位客人。每一份都要：接得起來、主控台沒有錯誤、每一場的王牌格子點得開、整頁不捲、底下寫的張數＝背包＋王牌；
-//   正在打的那一場照開打時的規則（duel.p.ability.v10 跟存檔裡一樣），下一場起是這一版的；教學打到一半的：劇本後來改過＝從這一版的教學第 1 手重新開打、沒改過＝接著打，兩種都剛好第 6 手打完（ui.js tutStale）。
+//   正在打的那一場照開打時的規則（duel.p.ability.v10 跟存檔裡一樣），下一場起是這一版的；教學打到一半的：劇本後來改過＝從這一版的教學第 1 手重新開打、沒改過＝接著打，兩種都剛好第 7 手打完（ui.js tutStale）。
 //   教學打到一半已經按過「跳過教學」的（第 3 手那份另外改成按過）：不重教，照舊接在原來那一手、他的聲望不變（ui.js tutStale）。
 //   樂歷（店主 2026-12-23「樂歷 Lv 3 就改成開打換一張台上的唱片」）：LV3 那幾份另外把樂歷改成 Lv 3 再接一次＝正在打的那一場沒有、下一場起有；原本那幾份（樂歷沒到）一路都沒有。
 //   LAB_V16=1 LAB_HINTS=0 LAB_BASE=… node tests/e2e-oldsave.mjs＝出貨的樣子：舊存檔讀進來就換成開打前畫面那一套（engine move16），每一場都從那一頁按「開打」。
@@ -156,7 +156,7 @@ async function resume(b, tier, S) {                       // 第二段
         await auto(page, x);
       }, S.skip);
     }
-    if (tut0 && tutN !== 6) bad.push(`教學不是第 6 手打完（到第 ${tutN} 手）`);
+    if (tut0 && tutN !== 7) bad.push(`教學不是第 7 手打完（到第 ${tutN} 手）`);
     await sleep(600); await shot('3最後'); if (!end) { const x = await look(page); bad.push(`卡住了（${x.s} ${x.sheet} 第 ${x.pos} 位）`); }
     const f = await page.evaluate(() => { const r = window.__lab.run, e = document.querySelector('.lb-bagline .bag'); const K = window.DipLabCond, last = K && r && K.on(r) ? r.bag.filter(id => (K.of(id, r) || {}).last).length : 0; const E = window.DipLabEngine, dirty = K && r && K.on(r) && E.condWashList ? r.bag.filter(id => { const c = E.effCard(window.DipLabContent, r, id).cnd; return !!(c && c.noisy); }).length : 0; return r && e ? { bag: r.bag.length, last, dirty, line: e.innerText.replace(/\s+/g, ' ').trim() } : null; });   // last＝背包裡快壞（FAIR）的張數；dirty＝沒有快壞的時候寫「雜音 n 張」（v15）
     if (end && end.s === 'night' && !(f && +(/(\d+)/.exec(f.line) || [])[1] === (f.last || (/雜音/.test(f.line) ? f.dirty : f.bag + 1)) && (!f.last || /快壞/.test(f.line)))) bad.push('底下的張數不對 ' + JSON.stringify(f));

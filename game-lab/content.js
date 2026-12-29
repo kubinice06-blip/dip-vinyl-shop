@@ -4591,7 +4591,7 @@
         backTip: { up: '他說要出這張。唱片上排的字就是對它。', up1: '他說要出這張。唱片上的字就是對它。', no: '這張他這一手不出。', any: '他沒說要出哪一張，哪一張都有可能。' },
         cheatMay: ['虛線的唱片', '他可能偷換成它'],         // 牌桌小抄多一行（這一手有虛線那張才出）
         noSay: '他沒說，自己猜',                         // 他什麼都沒說的那一手（第 16 位起）：台上沒有「剋他／被剋」那排字，原地寫這句
-        word: { win: '剋他', hard: '難剋', tie: '比星', lose: '被剋' },   // hard＝顏色剋得到，但他這張可能高你 2 星以上（engine v9Tag）
+        word: { win: '剋', hard: '難剋', tie: '平手', lose: '被剋' },   // 店主 2026-12-29：「剋 被剋 平手 這樣比較清楚」（原本 剋他／比星）； hard＝顏色剋得到，但他這張可能高你 2 星以上（engine v9Tag）
         raiseAria: '他說要出{a}', mayAria: '也可能{a}', wordAria: '他說要出：{w}', wordMayAria: '也可能：{w}',
         go: '出這張', alt: '或改出', zero: '可能歸零',
         // v12（店主 2026-12-23；dev/v9/build/NEWTEXT-duel.md「v12・D 線」）。
@@ -4615,7 +4615,7 @@
           low: '聲望不多了，名盤還沒播。', lowB: '聲望不多了，B 面還沒播。',
           may: '他可能偷換成虛線這張。唱片下排的字就是對它。',
           swap: '他真的會換。上下兩排都沒寫『被剋』的，最穩。',
-          alt: '上排沒有『剋他』？打開這張，右邊能改出別種。', alt1: '沒有『剋他』？打開這張，右邊能改出別種。',
+          alt: '上排沒有『剋』？打開這張，右邊能改出別種。', alt1: '沒有『剋』？打開這張，右邊能改出別種。',
           pool: '出掉的回背包最底下，再抽一張。台上一直是{n}張。',
           worn: '有黃點的快聽膩了。再出一次，下一位起少 {n} 星。',
           atk: '『品』：他扣你會多扣。『底』：你扣他會少扣。', atkA: '『品』：他扣你會多扣。', atkD: '『底』：你扣他會少扣。',
@@ -4699,41 +4699,41 @@
     flip: { lvHit: [0, 0, 0], read: true, open: false },
     grow: { need: [10, 40], max: 3, cards: (() => { const o = {}; for (const id of ["radiohead|ok computer", "bob marley & the wailers|exodus", "barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "swans|filth", "les rallizes dénudés|'77 live", "einstürzende neubauten|kollaps"]) o[id] = [{ encore: true }, { encore: true, encN: 2 }]; return o; })() },
     notes: { heal: '名盤：聲望 +{d}', reveal: '名盤：掀開他的唱片', resay: '名盤：他換了一張', deckCut: '名盤：拿走他 {d} 張', deckCutHit: '名盤：拿走 {d} 張、他 −{q}', theirStar: '名盤：一定剋得動', theirStarOn: '名盤：還在播' },
-    // 教學六手的新劇本（v12，2026-12-23：老闆教的每一句跟畫面上的標籤、手指、數字一致；第 4 手自己挑）。engine tutOf 把這一份疊在 C.tutorial 上：
-    //   drop＝舊的每一步全部拿掉（C.tutorial.steps 不動：?v9=0、?apex=0 照舊）；他每手出什麼、你手上那四張照 C.tutorial.script，只有聲望與第 6 手換掉
-    //   六手：1 比星數 → 2 冷門剋經典 → 3 經典剋硬蕊 → 4 自己挑一張剋得到他的 → 5 差 2 星以上剋不動 → 6 先播王牌、照樣出一張（三派各一套，沒有王牌就難、播了就通）
-    //     經典流：第 5 手剛被扣聲望 → OK Computer 補回來，再拿大地剋他（−4）
-    //     冷門流：第 5 手那張百大專輯他再出一次 → Zodiac 之後台上五張都剋得動，隨你挑（扣大的那個星數 5）
+    // 教學七手的新劇本（v12，2026-12-23：老闆教的每一句跟畫面上的標籤、手指、數字一致；第 4 手自己挑）。engine tutOf 把這一份疊在 C.tutorial 上：
+    //   drop＝舊的每一步全部拿掉（C.tutorial.steps 不動：?v9=0、?apex=0 照舊）；他每手出什麼、你手上那四張照 C.tutorial.script，聲望與最後一手換掉、第 4 手後面插一手換屬性（店主 2026-12-29「三個相剋後 才教玩家換屬性 這樣才清楚」）
+    //   七手：1 比星數 → 2 冷門剋經典 → 3 經典剋硬蕊 → 4 自己挑一張剋得到他的 → 5 經典那張寫「被剋」，改出硬蕊就變「剋他」 → 6 差 2 星以上剋不動 → 7 先播王牌、照樣出一張（三派各一套，沒有王牌就難、播了就通）
+    //     經典流：第 6 手剛被扣聲望 → OK Computer 補回來，再拿大地剋他（−4）
+    //     冷門流：第 6 手那張百大專輯他再出一次 → Zodiac 之後台上五張都剋得動，隨你挑（扣大的那個星數 5）
     //     異端流：他說經典（say），真的要出的是硬蕊 → Filth 掀開來看，再拿經典剋（−5）
-    //   six[派]：hp＝他開場聲望；play.pull＝那張還在他牌堆裡就先抽上來；play.lead＝他嘴巴說的是哪一張（異端流：還是第 5 手那張百大專輯，台上「難剋」的照樣難剋，不會同一張忽然變「剋他」）；again＝你出過的照這個順序回到手上（不洗）；keep＋pick 'last'＝第 5 手剛出的那張馬上回到手上
-    //     hp 19／20／19 與 again：三派 × 特價箱每一種挑法 × 第 4 手每一張挑得下去的，都在第 6 手剛好倒、第 5 手台上沒有一張寫「剋他」、你沒有歸零（test/v12-t.test.mjs 全部走一遍）
+    //   six[派]：swap＝第 5 手換屬性那一手（他出什麼、提示、你要打開哪張改出哪一種；pick.swap:true＝那張先照它最高的屬性標「被剋」，按了「或改出」才換）；其他是第 7 手：hp＝他開場聲望；play.pull＝那張還在他牌堆裡就先抽上來；play.lead＝他嘴巴說的是哪一張（異端流：還是第 6 手那張百大專輯，台上「難剋」的照樣難剋，不會同一張忽然變「剋他」）；again＝你出過的照這個順序回到手上（不洗）；keep＋pick 'last'＝第 6 手剛出的那張馬上回到手上
+    //     hp 22／23／23 與 again：三派 × 特價箱每一種挑法 × 第 4 手每一張挑得下去的，都在第 7 手剛好倒、第 6 手台上沒有一張寫「剋他」、你沒有歸零（test/v12-t.test.mjs 全部走一遍）
     //   steps 的寫法照 C.tutorial.steps（標記 新），多的幾種（tutorial.js 檔頭有完整說明）：
     //     操作步的泡泡都放空的地方（bubble 'free'，多半是舞台那一塊）：不蓋台上那排的標籤、打開後底下那排、你的聲望；指哪裡有金框和手指
     //     字裡的 {p}＝你那張的星數、{e}＝他那張的、{d}＝這一手扣掉的、{hp}＝他現在的聲望（照這一手的結果代入，不寫死）
     //     allow.free 'win'＝自己挑：寫「剋他」的都收（打開後改出別種、還是「剋他」也收）；best＝那一派只收星數最多的那張
-    //       （冷門流：1000 Fragments 不在第 4 手出掉的話，第 5 手台上會多一張「剋他」，跟老闆要教的「難剋」打架）
+    //       （冷門流：1000 Fragments 不在第 4 手出掉的話，第 6 手台上會多一張「剋他」，跟老闆要教的「難剋」打架）
     //     when＝有才走的步：'lose' 台上有「被剋」／'nolose' 沒有（異端流特價箱沒挑經典的時候）、'alt' 要教的那一色不是那張先選的那一色、'far' 差 2 星以上才靠王牌剋動／'near' 本來就剋得動
     //     target 的 t:…＝牌桌上沒有名字的那幾塊（兩條聲望、最左邊那張「被剋」、台上那一排、虛線那張、掀開的那張…）
     //     bubble／keep／look 也能照派寫（{ heresy: … }）；只框相剋圖（target 只有 'tri'）的那一句：泡泡放舞台、他說要出的那張封套也亮（tutorial.js stepsFor——圖就貼在封套底下、他那句話旁邊，泡泡貼著圖一定蓋到一樣）
-    //   words＝第 1–5 手台上看得到哪幾種標籤（一手多教一個；第 6 手全部）：hooks.tut.words() 給 duel.js
+    //   words＝第 1–6 手台上看得到哪幾種標籤（一手多教一個；第 7 手全部）：hooks.tut.words() 給 duel.js
     //   say＝點錯時照那張是什麼回的那一句、跳過教學之後老闆的話、重看時的按鈕（全部標記 新）
     tut: {
       drop: ['m1', 'm2', 'm3', 'm4', 'm5', 'k0', 'k1', 'k2', 'k3', 'c0', 'c1', 'c2', 'c3', 'h0', 'h1', 'h2', 'h3', 'h4', 'b0', 'b1', 'b2', 'b3', 'b4', 'a1', 'a2', 'a3'],
       six: {
-        hall: { hp: 19, play: { id: "katy perry|prism", attr: 'c' }, hint: 'c2', again: ["daft punk|random access memories", "陳建年|大地"], pick: { id: "陳建年|大地", attr: 'o' }, expect: { kind: 'counter', toE: 4, toP: 0 } },
-        pearl: { hp: 20, play: { id: "eminem|the eminem show", attr: 'c', pull: true }, hint: 'c4', again: ["bark psychosis|hex"], keep: true, pick: 'last:o', expect: { kind: 'counter', toE: 5, toP: 0 } },
-        heresy: { hp: 19, play: { id: "limp bizkit|results may vary", attr: 'h', say: 'c', pull: true, lead: "eminem|the eminem show" }, hint: 'c1', again: ["the velvet underground|white light-white heat"], pick: { id: "the velvet underground|white light-white heat", attr: 'c' }, expect: { kind: 'counter', toE: 5, toP: 0 } }
+        hall: { hp: 22, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true }, hint: 'o1', pick: { id: "david bowie|low", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 3, toP: 0 } }, play: { id: "katy perry|prism", attr: 'c' }, hint: 'c2', again: ["david bowie|low", "daft punk|random access memories", "陳建年|大地"], pick: { id: "陳建年|大地", attr: 'o' }, expect: { kind: 'counter', toE: 4, toP: 0 } },
+        pearl: { hp: 23, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true, keep: true }, hint: 'o1', pick: { id: "bark psychosis|hex", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 3, toP: 0 } }, play: { id: "eminem|the eminem show", attr: 'c', pull: true }, hint: 'c4', again: ["bark psychosis|hex"], keep: true, pick: 'last:o', expect: { kind: 'counter', toE: 5, toP: 0 } },
+        heresy: { hp: 23, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true, keep: true }, hint: 'o1', pick: { id: "the velvet underground|white light-white heat", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 4, toP: 0 } }, play: { id: "limp bizkit|results may vary", attr: 'h', say: 'c', pull: true, lead: "eminem|the eminem show" }, hint: 'c1', again: ["the velvet underground|white light-white heat"], pick: { id: "the velvet underground|white light-white heat", attr: 'c' }, expect: { kind: 'counter', toE: 5, toP: 0 } }
       },
-      words: [['tie'], ['tie', 'win'], ['tie', 'win'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose', 'hard']],
+      words: [['tie'], ['tie', 'win'], ['tie', 'win'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose', 'hard']],
       steps: [
         // 第 1 手：聲望、他那一排封套、比星數
         { id: 's1a', kind: 'say', target: ['t:hpe', 't:hpp'], bubble: 'free', tag: '新', text: '這是聲望。誰先歸零，誰就輸。' },
         { id: 's1b', kind: 'say', target: ['e-hint'], bubble: 'below', tag: '新', text: '他說要出經典。另外兩張，這一手不出。' },
-        { id: 's1c', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, bubble: 'free', tag: '新', text: '先學比星數。你也拿經典，點這張。' },
+        { id: 's1c', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, bubble: 'free', tag: '新', text: '他出經典，你也出經典：『平手』。點這張。' },
         { id: 's1d', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, bubble: 'free', tag: '新', text: '出這張。' },
-        { id: 's1e', kind: 'say', target: ['result'], learn: 'L1', tag: '新', text: '你 {p}、他 {e}：扣他 {d}。一樣大就不扣。' },
+        { id: 's1e', kind: 'say', target: ['result'], learn: 'L1', tag: '新', text: '平手就比星數：你 {p}、他 {e}，扣他 {d}。' },
         // 第 2 手：冷門剋經典
-        { id: 's2a', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '看到『剋他』了嗎？冷門剋經典，點它。' },
+        { id: 's2a', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '看到『剋』了嗎？冷門剋經典，點它。' },
         { id: 's2b', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '出冷門。' },
         { id: 's2c', kind: 'say', target: ['result'], bump: 'hit', learn: 'L2', tag: '新', text: '剋中！不比星數，你的 {p} 顆星全扣他。' },
         // 第 3 手：經典剋硬蕊
@@ -4744,34 +4744,39 @@
         { id: 's4a', kind: 'say', when: 'lose', target: ['t:lose'], look: ['e-hint'], tag: '新', text: '他說冷門。寫『被剋』的別出，出了換你被扣。' },
         { id: 's4b', kind: 'say', when: 'nolose', target: ['tri'], tri: ['oc'], tag: '新', text: '他說冷門。經典碰上它會『被剋』，換你被扣。' },
         { id: 's4c', kind: 'do', target: ['t:row'], point: false, allow: { free: 'win', best: ['pearl'] }, tri: ['ho'], bubble: 'free', tag: '新', text: '換你挑。哪一張剋得到他？' },
-        { id: 's4d', kind: 'do', target: ['v9-go'], point: 'v9-go', look: ['v9-cover'], also: ['t:tabs', 't:alts'], allow: { free: 'win', best: ['pearl'], throw: true }, tri: ['ho'], bubble: 'free', tag: '新', text: '右邊能改出別種。這次先出這張。' },
+        { id: 's4d', kind: 'do', target: ['v9-go'], point: 'v9-go', look: ['v9-cover'], also: ['t:tabs', 't:alts'], allow: { free: 'win', best: ['pearl'], throw: true }, tri: ['ho'], bubble: 'free', tag: '新', text: '挑好了，出這張。' },
         { id: 's4e', kind: 'say', target: ['result'], bump: 'hit', learn: 'L4', tag: '新', text: '硬蕊剋冷門：稀有，不等於有料。' },
         { id: 's4f', kind: 'say', target: ['result', 'tri'], tri: ['oc', 'ch', 'ho'], tag: '新', text: '三種都剋過了。忘了誰剋誰，看這個圖。' },
-        // 第 5 手：差 2 星以上，剋不動
-        { id: 's5a', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '這次是真正的百大專輯，{e} 顆星。點這張。' },
-        { id: 's5b', kind: 'do', when: 'alt', target: ['v9-alt-o'], point: 'v9-alt-o', look: ['card:pick'], allow: { chip: { blocked: 'o' } }, tri: ['oc'], bubble: 'free', tag: '新', text: '每張唱片都能改出別種。點冷門。' },
-        { id: 's5c', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '冷門剋經典，可是寫『難剋』。出出看。' },
-        { id: 's5d', kind: 'say', target: ['result'], bump: 'bounce', learn: 'L5', tag: '新', text: '剋不動！他高你 2 星以上，就剋不動。' },
-        { id: 's5e', kind: 'say', target: ['result'], tag: '新', text: '改比星數：他 {e}、你 {p}，扣你 {d}。' },
-        // 第 6 手：先播王牌，照樣出一張
-        { id: 's6a', kind: 'say', tier: 'heresy', target: ['t:may'], tag: '新', text: '虛線這張要小心：他可能偷換成它。' },
-        { id: 's6b', kind: 'do', target: ['card-ace'], point: 'card-ace', allow: { apex: 'open' }, bubble: 'free', tag: '新', text: { hall: '剛剛扣的聲望，播名盤補回來。點它。', pearl: '又是百大專輯。這次先播名盤，點它。', heresy: '播名盤，掀開來看。點它。' } },
-        { id: 's6c', kind: 'do', target: ['apex-go'], point: 'apex-go', look: ['v9-cover'], allow: { apex: 'use' }, bubble: 'free', tag: '新', text: '名盤不用出，一場幫你一次。' },
-        { id: 's6d', kind: 'say', target: { hall: ['t:hpp'], pearl: ['t:row'], heresy: ['t:real'] }, look: { heresy: ['t:line'] }, after: 'apex', bubble: { heresy: 'free' }, keep: { heresy: ['v9-say', 't:row'] }, tag: '新', text: { hall: '補回來了。播完，照樣出一張。', pearl: '看，整排都變『剋他』：差幾星都剋得動。', heresy: '看，說經典，其實要出硬蕊。' } },
-        { id: 's6e', kind: 'do', tier: ['hall', 'heresy'], target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: { hall: ['oc'], heresy: ['ch'] }, bubble: 'free', tag: '新', text: { hall: '這次他只有 {e} 顆星，剋得動。扣 {p} 就歸零。', heresy: '硬蕊怕經典，挑星數最多的。' } },
-        { id: 's6f', kind: 'do', tier: ['hall', 'heresy'], target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: { hall: ['oc'], heresy: ['ch'] }, bubble: 'free', tag: '新', text: { hall: '出冷門。', heresy: '出經典。' } },
-        { id: 's6g', kind: 'do', tier: 'pearl', target: ['t:row'], point: false, allow: { free: 'win' }, tri: ['oc'], bubble: 'free', tag: '新', text: '每張都改出冷門。照樣出一張，隨你挑。' },
-        { id: 's6h', kind: 'do', tier: 'pearl', target: ['v9-go'], point: 'v9-go', look: ['v9-cover'], also: ['t:tabs', 't:alts'], allow: { free: 'win', throw: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '出冷門。' },
-        { id: 's6i', kind: 'say', tier: ['hall', 'heresy'], target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: { hall: '他歸零了。下一位客人，名盤又能播。', heresy: '說一套、出一套，被名盤掀開了。' } },
-        { id: 's6j', kind: 'say', tier: 'pearl', when: 'far', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: '靠名盤才剋得動，照他的 {e} 顆星扣。' },
-        { id: 's6k', kind: 'say', tier: 'pearl', when: 'near', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: '播了名盤，照他的 {e} 顆星扣。' }
+        // 第 5 手：換屬性（店主 2026-12-29「三個相剋後 才教玩家換屬性 這樣才清楚」）：他又說冷門，經典那張寫「被剋」→ 打開、改出硬蕊 → 變「剋他」→ 就出這張
+        { id: 's5a', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['ho'], bubble: 'free', tag: '新', text: '他又說冷門。這張寫『被剋』，打開它。' },
+        { id: 's5b', kind: 'do', target: ['v9-alt-h'], point: 'v9-alt-h', look: ['card:pick'], allow: { pick: 'alt' }, tri: ['ho'], bubble: 'free', tag: '新', text: '每張唱片都能換屬性。右邊，改出硬蕊。' },
+        { id: 's5c', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['ho'], bubble: 'free', tag: '新', text: '變成『剋』了！就出這張。' },
+        { id: 's5d', kind: 'say', target: ['result'], bump: 'hit', tag: '新', text: '換屬性也剋中！照硬蕊的 {p} 顆星扣。' },
+        // 第 6 手：差 2 星以上，剋不動
+        { id: 's6a', kind: 'do', target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '這次是真正的百大專輯，{e} 顆星。點這張。' },
+        { id: 's6b', kind: 'do', when: 'alt', target: ['v9-alt-o'], point: 'v9-alt-o', look: ['card:pick'], allow: { chip: { blocked: 'o' } }, tri: ['oc'], bubble: 'free', tag: '新', text: '跟剛剛一樣換屬性，點冷門。' },
+        { id: 's6c', kind: 'do', target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '冷門剋經典，可是寫『難剋』。出出看。' },
+        { id: 's6d', kind: 'say', target: ['result'], bump: 'bounce', learn: 'L5', tag: '新', text: '剋不動！他高你 2 星以上，就剋不動。' },
+        { id: 's6e', kind: 'say', target: ['result'], tag: '新', text: '改比星數：他 {e}、你 {p}，扣你 {d}。' },
+        // 第 7 手：先播王牌，照樣出一張
+        { id: 's7a', kind: 'say', tier: 'heresy', target: ['t:may'], tag: '新', text: '虛線這張要小心：他可能偷換成它。' },
+        { id: 's7b', kind: 'do', target: ['card-ace'], point: 'card-ace', allow: { apex: 'open' }, bubble: 'free', tag: '新', text: { hall: '剛剛扣的聲望，播名盤補回來。點它。', pearl: '又是百大專輯。這次先播名盤，點它。', heresy: '播名盤，掀開來看。點它。' } },
+        { id: 's7c', kind: 'do', target: ['apex-go'], point: 'apex-go', look: ['v9-cover'], allow: { apex: 'use' }, bubble: 'free', tag: '新', text: '名盤不用出，一場幫你一次。' },
+        { id: 's7d', kind: 'say', target: { hall: ['t:hpp'], pearl: ['t:row'], heresy: ['t:real'] }, look: { heresy: ['t:line'] }, after: 'apex', bubble: { heresy: 'free' }, keep: { heresy: ['v9-say', 't:row'] }, tag: '新', text: { hall: '補回來了。播完，照樣出一張。', pearl: '看，整排都變『剋』：差幾星都剋得動。', heresy: '看，說經典，其實要出硬蕊。' } },
+        { id: 's7e', kind: 'do', tier: ['hall', 'heresy'], target: ['card:pick'], point: 'card:pick', allow: { pick: true }, tri: { hall: ['oc'], heresy: ['ch'] }, bubble: 'free', tag: '新', text: { hall: '這次他只有 {e} 顆星，剋得動。扣 {p} 就歸零。', heresy: '硬蕊怕經典，挑星數最多的。' } },
+        { id: 's7f', kind: 'do', tier: ['hall', 'heresy'], target: ['pick'], point: 'pick', look: ['card:pick'], allow: { pick: true, throw: true }, tri: { hall: ['oc'], heresy: ['ch'] }, bubble: 'free', tag: '新', text: { hall: '出冷門。', heresy: '出經典。' } },
+        { id: 's7g', kind: 'do', tier: 'pearl', target: ['t:row'], point: false, allow: { free: 'win' }, tri: ['oc'], bubble: 'free', tag: '新', text: '每張都改出冷門。照樣出一張，隨你挑。' },
+        { id: 's7h', kind: 'do', tier: 'pearl', target: ['v9-go'], point: 'v9-go', look: ['v9-cover'], also: ['t:tabs', 't:alts'], allow: { free: 'win', throw: true }, tri: ['oc'], bubble: 'free', tag: '新', text: '出冷門。' },
+        { id: 's7i', kind: 'say', tier: ['hall', 'heresy'], target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: { hall: '他歸零了。下一位客人，名盤又能播。', heresy: '說一套、出一套，被名盤掀開了。' } },
+        { id: 's7j', kind: 'say', tier: 'pearl', when: 'far', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: '靠名盤才剋得動，照他的 {e} 顆星扣。' },
+        { id: 's7k', kind: 'say', tier: 'pearl', when: 'near', target: ['result'], bump: 'hit', learn: 'L6', tag: '新', text: '播了名盤，照他的 {e} 顆星扣。' }
       ],
       learned: { L1: '同一種比星數，差幾顆就扣幾點', L5: '差 2 星以上：剋不動，改比星數', L6: '名盤一場播一次，播完照樣出一張' },
       short: { L1: '同一種比星數', L5: '差 2 星以上：剋不動' },      // 規則卡「學會的規則」那一排用的短版（六行規則就在上面；長的會把 375×548 那一頁撐到要捲）
       say: {
         tag: '新',
-        lose: '這張會被他剋。找寫『剋他』的。', tie: '這張只能比星數。找寫『剋他』的。', hard: '這張星數太少，剋不動。找寫『剋他』的。', ace: '名盤先留著，等一下教。', later: '別張等一下教，先點這張。', less: '這張也剋得到。可是星數少，扣得少。', loseAlt: '改出這一種會被他剋。原本那種才剋得到。', tieAlt: '改出這一種只能比星數。原本那種才剋得到。', hardAlt: '改出這一種星數太少。原本那種才剋得到。',
-        solo: '好，你自己打。挑寫『剋他』的出，贏面最大。', soloTie: '好，你自己打。這一手剋不到他，挑『比星』星數高的。', soloAlt: '好，你自己打。點開唱片，有一張改出別種就剋得到。', hp: '名字下面那條是聲望，先歸零的人輸。', leave: '結束重看', where: '想重看教學：回標題，按『？』。'
+        lose: '這張會被他剋。找寫『剋』的。', tie: '這張是平手。找寫『剋』的。', hard: '這張星數太少，剋不動。找寫『剋』的。', ace: '名盤先留著，等一下教。', later: '別張等一下教，先點這張。', less: '這張也剋得到。可是星數少，扣得少。', loseAlt: '改出這一種會被他剋。原本那種才剋得到。', tieAlt: '改出這一種是平手。原本那種才剋得到。', hardAlt: '改出這一種星數太少。原本那種才剋得到。',
+        solo: '好，你自己打。挑寫『剋』的出，贏面最大。', soloTie: '好，你自己打。這一手剋不到他，挑『平手』星數高的。', soloAlt: '好，你自己打。點開唱片，有一張改出別種就剋得到。', hp: '名字下面那條是聲望，先歸零的人輸。', leave: '結束重看', where: '想重看教學：回標題，按『？』。'
       }
     },
     // 畫面上的字（duel.js U10；標記 新）。「／」＝換行的位置。{a} 屬性全名、{n} 數字、{from}{to} 前後

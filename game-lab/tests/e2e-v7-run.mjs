@@ -657,7 +657,7 @@ for (const [w, h] of SIZES) {
         console.log(`      （R0n [${size}] 種子 ${fseed} 在第 ${Rn.maxPos} 位陣亡，換種子重走）`);
       }
       const rr = Rn.resumed || {}, fl = Rn.flip || null, tt = Rn.tut || null;
-      const tutOk = !FRESH_TUT || (!!tt && tt.intro.length >= 1 && tt.held.intro && tt.held.dq && tt.held.T3 && tt.lines.length === 6 && (tt.hands || []).length === 6 && tt.learned >= 6 && !!tt.guess && tt.guess.line === 0 && tt.guess.toast === 1 && tt.guess.toastAt === 'O8r' && tt.guess.next);
+      const tutOk = !FRESH_TUT || (!!tt && tt.intro.length >= 1 && tt.held.intro && tt.held.dq && tt.held.T3 && tt.lines.length === 6 && (tt.hands || []).length === (process.env.LAB_V9 === '1' ? 7 : 6) && tt.learned >= 6 && !!tt.guess && tt.guess.line === 0 && tt.guess.toast === 1 && tt.guess.toastAt === 'O8r' && tt.guess.next);
       // 序章那一場：run 有快照（十一條）、對決沒有、.dl 沒有 v7；換成 v7 的那一刻＝序章那一場打完之後（已經打了 1 場）、之前一個 v7 的 class 都沒出現過；之後一路打到第 FRESH_TO 位、每一場第 1 手都有一張蓋著
       record('R0n', size, Rn.ok && !Rn.issues.length && !Rn.errN && Rn.v7cls === 0 && rr.prologue === 'pending' && rr.v7 === true && rr.rules === 11 && !rr.dv7 && !!fl && fl.duels === 1 && fl.v7cls === 0 && Rn.duels >= 2 && Rn.backsChecked > 0 && Rn.maxPos > FRESH_TO && Rn.hidSeen > 0 && tutOk,
         `新帳號（沒有存檔、不帶 &v7=0；種子 ${fseed}${ftries ? '，第 ' + (ftries + 1) + ' 次' : ''}）：${FRESH_TUT ? '開頭旁白 → 猜中 → 教學' : '直接開打'}＋走完第 ${FRESH_TO} 位：序章開打時 ${J(rr)}（這一趟有快照、那一場沒有）；序章那一場打完才換成 v7 的檢查 ${J(fl)}；序章那一段 v7 的 class 出現 ${Rn.v7cls} 次；之後色背對了 ${Rn.backsChecked} 手；`

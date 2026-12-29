@@ -11,14 +11,15 @@
 // v10（店主 2026-12-22「一開始的教學也沒有用到我後來更正的輔助牌模式」）：這場的王牌是輔助牌（duel.p.ability.v10）＝第 6 手換成 engine.tutOf 給的那一份（content.v9.ace.tut）：
 //   點王牌（allow.apex 'open'）→ 按「用這張」（allow.apex 'use'）→ 看效果（after:'apex'＝等演完、黑幕收掉）→ 照樣點一張、出一張。舊的 7 星那一套（?apex=0、?v9=0、舊存檔打到一半）照 C.tutorial
 //   步驟的 target／look／point／tri 可以寫成 {hall:…, pearl:…, heresy:…}；hint:false＝這一步不自動框他那一排封套與泡泡
-// v12（2026-12-23 教學稽核：老闆教的每一句要跟畫面上的標籤、手指、數字一致）：六手整份換新（content.v9.ace.tut.steps），舊的 26 步只剩 ?v9=0／?apex=0 用。多的寫法：
+// v12（2026-12-23 教學稽核：老闆教的每一句要跟畫面上的標籤、手指、數字一致）：整份換新（content.v9.ace.tut.steps），舊的 26 步只剩 ?v9=0／?apex=0 用。多的寫法：
 //   字裡的 {p} {e} {d} {hp}＝你那張、他那張的星數、這一手扣掉的、他現在的聲望（R.vars 照這一手的結果代入，fill）
 //   allow.free 'win'＝自己挑：台上（或打開後改出的那一種）寫「剋他」的都收；best:[派]＝那一派只收星數最多的那張。手指先不出來，點錯第二次或 NUDGE_MS 沒動才指一張
+//   第 5 手換屬性（店主 2026-12-29）：script.pick 帶 swap:true＝那張先照它自己最高的那一種標（「被剋」），老闆叫你打開、按「或改出」（allow.pick 'alt'）才換過去
 //   when＝有才走的步（whenOk：lose／nolose／alt／far／near）；also＝點得到、但不畫金框的洞（打開後底下那排、右邊「或改出」）
 //   target 的 t:…＝牌桌上沒有名字的那幾塊（DYN）。結算那幾步：兩張封面與這一手被扣的那條聲望一起亮（look clash＋t:hurt），條掉完才講（TELL_MS），
 //     講的時候「學會了」小卡就在旁邊（popLearn，舞台那一塊），點下去才飛走、不另外等；講完 duel.js 直接換手（hooks.told）
 //   點錯：照那張是什麼回一句（whyOf → content.v9.ace.tut.say）；點背景不罵，手指晃一下；「先點我指的這裡。」留著當保底
-//   標籤一手多教一個：hooks.words() 回這一手看得到哪幾種（content.v9.ace.tut.words；第 6 手起、沒在教＝null 全部）
+//   標籤一手多教一個：hooks.words() 回這一手看得到哪幾種（content.v9.ace.tut.words；最後一手、沒在教＝null 全部）
 //   跳過教學：engine.tutRelease 就地變成「選單直接跳過」的那一場，他的聲望縮到上限（duel.js api.released）、標籤全開、老闆一句（solo）
 // 畫面：壓暗＋挖洞（一張 SVG evenodd）、金框脈動、像素手指、貼著目標的老闆一句話（≤25 字）、說明步點一下繼續、
 // 操作步只放行指定的動作（點錯：目標震一下＋「先點我指的這裡。」）。三角亮邊交給 duel.js：DipLabDuel.tri(['oc'])。
@@ -105,7 +106,7 @@
         if (o.look) o.look = o.look.map(function (n) { return subPick(n, P); });
         if (o.point) o.point = subPick(o.point, P);
         if (o.allow && o.allow.pick) {
-          var al = {}, add = o.allow.throw ? P.shot : P.lift;
+          var al = {}, add = o.allow.throw || o.allow.pick === 'alt' ? P.shot : P.lift;      // pick 'alt'＝在打開的那張按「或改出」那一種（只換、不出；第 5 手）
           for (var q in o.allow) if (q !== 'pick') al[q] = o.allow[q];
           for (var r in add) al[r] = add[r];
           o.allow = al;
@@ -206,7 +207,7 @@
   function tagAt(Eng, duel, i, attr) { if (typeof i !== 'number' || !Eng || typeof Eng.v9Tag !== 'function') return null; try { return Eng.v9Tag(duel, { i: i, attr: attr }, 'raise') || null; } catch (_) { return null; } }
   // 寫「剋他」、星數最多的那一張（並列取最左；沒有＝null）
   function bestWin(row) { return row.filter(function (x) { return x.tag === 'win'; }).reduce(function (b, x) { return !b || x.star > b.star ? x : b; }, null); }
-  // 跳過教學之後老闆那句（words＝view().words）：台上一張『剋他』都沒有＝叫人挑『比星』星數高的；其實有一張改出別種就剋得到（alt）＝叫人點開來看（冷門流第 5、6 手；v143 審查 duel）
+  // 跳過教學之後老闆那句（words＝view().words）：台上一張『剋』都沒有＝叫人挑『平手』星數高的；其實有一張改出別種就剋得到（alt）＝叫人點開來看（冷門流第 6、7 手；v143 審查 duel）
   function soloKey(w, alt) { return !w || w.some(function (x) { return x && x.raise === 'win'; }) ? 'solo' : alt ? 'soloAlt' : 'soloTie'; }
   function altWin(Eng, duel) { try { return Eng.legalActions(duel).some(function (x) { return x && !x.ace && Eng.v9Tag(duel, x, 'raise') === 'win'; }); } catch (_) { return false; } }
   // 自己挑的那一步（allow.free 'win'）收不收：寫「剋他」就收；best＝只收星數最多的那張；台上一張「剋他」都沒有（照理不會）＝哪張都收，不把人卡住
@@ -315,6 +316,7 @@
       var f = (ctx.row || []).filter(function (x) { return x.i === a.i; })[0], at = a.attr || (f && f.attr), tag = at ? tagAt(Eng, R.duel, a.i, at) : null;
       var alt = a.attr && f && f.attr !== a.attr && tagAt(Eng, R.duel, a.i, f.attr) === 'win' ? 'Alt' : '';   // 打開之後按「或改出」換掉一張本來就剋得到的：說的是改出那一種，不是「這張」
       if (isFree(s)) return tag === 'lose' ? 'lose' + alt : tag === 'win' ? 'less' : tag === 'hard' ? 'hard' + alt : tag ? 'tie' + alt : null;   // hard＝剋得到、可是差 2 星以上（第 4 手那張還沒寫標籤）
+      if (s.pick && s.pick.swap) return null;      // 第 5 手換屬性：老闆指哪張就先點哪張，不比星數
       var w = s.pick ? R.want(s) : null; if (!w || w.i === a.i || tag !== 'win') return null;
       return tagAt(Eng, R.duel, w.i, w.attr) !== 'win' ? 'later' : ctx.starAt(a.i, at) < w.star ? 'less' : null;
     };
@@ -1628,8 +1630,8 @@
       attrFor: function (id) {
         var R = S.runner, L = S.lesson;
         if (!L || L.dead || !R || R.state !== 'run' || !id) return null;
-        if (R.v12) {     // v12：只看這一手（不往後找），而且只有指名那張、那一種的（第 5 手特價箱那張照它自己先選的那一種：要改出別種的話，老闆會叫你點）
-          for (var q = R.idx, hd = R.steps[q] ? R.steps[q].hand : 0; q < R.steps.length && R.steps[q].hand === hd; q++) { var pk = R.steps[q].pick; if (pk && typeof pk === 'object') return pk.id === id && ATTRS.indexOf(pk.attr) >= 0 ? pk.attr : null; }
+        if (R.v12) {     // v12：只看這一手（不往後找），而且只有指名那張、那一種的（第 6 手特價箱那張照它自己先選的那一種：要改出別種的話，老闆會叫你點）
+          for (var q = R.idx, hd = R.steps[q] ? R.steps[q].hand : 0; q < R.steps.length && R.steps[q].hand === hd; q++) { var pk = R.steps[q].pick; if (pk && pk.swap) return null; if (pk && typeof pk === 'object') return pk.id === id && ATTRS.indexOf(pk.attr) >= 0 ? pk.attr : null; }
           return null;
         }
         for (var k = R.idx; k < R.steps.length; k++) {
@@ -1658,7 +1660,7 @@
     S.tipQ.push({ id: '~say' + (++sayN), targets: (targets || []).slice(), text: text, h: typeof tipHand === 'function' ? tipHand() : null });   // h＝第幾手的（H 線 T-8：一手最多一則、只在那一手出）
     setTimeout(pumpTips, 0);
   }
-  // 「好，你自己打。…」後半照台上這一手有什麼講：一張『剋他』都沒有的（教學第 5 手、冷門流第 6 手按跳過）不叫人去挑『剋他』（v143 審查 words-A）
+  // 「好，你自己打。…」後半照台上這一手有什麼講：一張『剋』都沒有的（教學第 6 手、冷門流第 7 手按跳過）不叫人去挑『剋』（v143 審查 words-A）
   function soloText() {
     var a = duelApi(), w = null; try { w = Eng().view(a.duel()).words; } catch (_) {}
     return SAY(soloKey(w, w && altWin(Eng(), a.duel()))) || SAY('solo');
@@ -1771,10 +1773,10 @@
     var D = Duel(); if (S.apexHook === D || !D || !D.on) return;
     S.apexHook = D; D.on('apex', function (ev) { if (ev && ev.t === 'apex' && S.tip && S.tip.nb) hideTip('tap'); });
   }
-  // 新牌桌的小提示：一句一塊、句子裡一個逗號一小塊（換行先換在兩句中間，一句放不下才換在逗號後面，不會剩一兩個字掛在第二行）；『剋他』『被剋』跟唱片底下的標籤同一個顏色
+  // 新牌桌的小提示：一句一塊、句子裡一個逗號一小塊（換行先換在兩句中間，一句放不下才換在逗號後面，不會剩一兩個字掛在第二行）；『剋』『被剋』跟唱片底下的標籤同一個顏色
   function tipHTML9(t) {
     var cut = function (x, re) { return String(x).match(re) || [String(x)]; };
-    var hue = function (x) { return colorize(x, false).replace(/『(剋他|被剋)』/g, function (m, w) { return '『<b class="' + (w === '剋他' ? 'win' : 'lose') + '">' + w + '</b>』'; }); };
+    var hue = function (x) { return colorize(x, false).replace(/『(剋|被剋)』/g, function (m, w) { return '『<b class="' + (w === '剋' ? 'win' : 'lose') + '">' + w + '</b>』'; }); };
     return cut(t, /[^。！？]+[。！？]?/g).map(function (x) { return '<span class="ln">' + cut(x, /[^，]+，?/g).map(function (y) { return '<span class="ln">' + hue(y) + '</span>'; }).join('') + '</span>'; }).join('');
   }
   function hideTip(why) {

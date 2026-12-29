@@ -560,18 +560,18 @@ section('tutorial.js 在 Node 只輸出純邏輯，不碰 DOM／localStorage；v
 });
 
 // ===========================================================================
-// v10：第 6 手教輔助牌（C.v9.ace.tut；engine.tutOf）：名盤不佔手，播完照樣出一張
-// v12（2026-12-23）：六手整個換新劇本——字與步驟全部換掉（C.tutorial.steps 一個字不動，?v9=0、?apex=0 照舊用舊的）、第 4 手自己挑、字裡的數字用算的。
-//   這裡驗資料與走法（每一條特價箱挑法 × 照做／點錯／看唱片資訊）；第 4 手、冷門流第 6 手「每一張挑得下去的」全部走一遍在 test/v12-t.test.mjs
+// v10：第 7 手教輔助牌（C.v9.ace.tut；engine.tutOf）：名盤不佔手，播完照樣出一張
+// v12（2026-12-23）：七手整個換新劇本——字與步驟全部換掉（C.tutorial.steps 一個字不動，?v9=0、?apex=0 照舊用舊的）、第 4 手自己挑、字裡的數字用算的。
+//   這裡驗資料與走法（每一條特價箱挑法 × 照做／點錯／看唱片資訊）；第 4 手、冷門流第 7 手「每一張挑得下去的」全部走一遍在 test/v12-t.test.mjs
 // ===========================================================================
 C.v9.ace.on = true;
 const U12 = C.v9.ace.tut;
-const ALL12 = ['s1a', 's1b', 's1c', 's1d', 's1e', 's2a', 's2b', 's2c', 's3a', 's3b', 's3c', 's4a', 's4b', 's4c', 's4d', 's4e', 's4f', 's5a', 's5b', 's5c', 's5d', 's5e', 's6a', 's6b', 's6c', 's6d', 's6e', 's6f', 's6g', 's6h', 's6i', 's6j', 's6k'];
-const SIX12 = { hall: ['s6b', 's6c', 's6d', 's6e', 's6f', 's6i'], pearl: ['s6b', 's6c', 's6d', 's6g', 's6h', 's6j', 's6k'], heresy: ['s6a', 's6b', 's6c', 's6d', 's6e', 's6f', 's6i'] };
-const IDS10 = Object.fromEntries(TIERS.map(t => [t, ALL12.slice(0, 22).concat(SIX12[t])]));      // 那一派的步驟（有的步驟有條件，那一場用不到就跳過）
-const LEARN10 = { s1e: 'L1', s2c: 'L2', s3c: 'L3', s4e: 'L4', s5d: 'L5', s6i: 'L6', s6j: 'L6', s6k: 'L6' };
+const ALL12 = ['s1a', 's1b', 's1c', 's1d', 's1e', 's2a', 's2b', 's2c', 's3a', 's3b', 's3c', 's4a', 's4b', 's4c', 's4d', 's4e', 's4f', 's5a', 's5b', 's5c', 's5d', 's6a', 's6b', 's6c', 's6d', 's6e', 's7a', 's7b', 's7c', 's7d', 's7e', 's7f', 's7g', 's7h', 's7i', 's7j', 's7k'];
+const SIX12 = { hall: ['s7b', 's7c', 's7d', 's7e', 's7f', 's7i'], pearl: ['s7b', 's7c', 's7d', 's7g', 's7h', 's7j', 's7k'], heresy: ['s7a', 's7b', 's7c', 's7d', 's7e', 's7f', 's7i'] };
+const IDS10 = Object.fromEntries(TIERS.map(t => [t, ALL12.slice(0, 26).concat(SIX12[t])]));      // 那一派的步驟（有的步驟有條件，那一場用不到就跳過）
+const LEARN10 = { s1e: 'L1', s2c: 'L2', s3c: 'L3', s4e: 'L4', s6d: 'L5', s7i: 'L6', s7j: 'L6', s7k: 'L6' };
 const NEW_LEARNED = { L1: '同一種比星數，差幾顆就扣幾點', L5: '差 2 星以上：剋不動，改比星數', L6: '名盤一場播一次，播完照樣出一張' };
-const HP10 = { hall: 19, pearl: 20, heresy: 19 };
+const HP10 = { hall: 22, pearl: 23, heresy: 23 };
 const apexAct = op => ({ kind: 'apex', op, id: 'ace' });
 // 序章那一箱：冷門 4、經典 1、硬蕊 1（engine bargainLane）→ 挑三張最多一張經典、一張硬蕊。重看教學用的也是序章挑的那三張
 const LANE = id => E.bargainLane(C.cards[id]);
@@ -650,7 +650,7 @@ function route10(tier, bargain, variant = 'plain', o = {}) {
       ok(R.gate(a) === true && R.last.final === true, tag + ' ' + s.id + ' 點那張', a);
       continue;
     }
-    if (al.chip && !al.throw) {      // 第 5 手：那張先選的不是冷門 → 點「或改出 冷門」
+    if (al.chip && !al.throw) {      // 第 5 手換屬性（第 6 手那張先選的不是冷門也走這裡）：點「或改出」
       if (variant === 'wrong') no(shotAct(duel, want.i, want.attr), '還沒改就出');
       ok(R.gate(chipAct(duel, want.i, want.attr)) === true && R.last.final === true, tag + ' ' + s.id + ' 改出那一種');
       continue;
@@ -683,17 +683,20 @@ function route10(tier, bargain, variant = 'plain', o = {}) {
 function faceOf(duel, i) { const w = (E.view(duel).words || [])[i]; return (w && w.attr) || E.topAttr(duel.p.hand[i]); }
 const cardAct10 = (duel, i) => ({ kind: 'card', i, attr: faceOf(duel, i), id: duel.p.hand[i].id });
 
-section('v12 總開關與資料：出貨＝開；tutOf 換掉步驟、聲望與第 6 手（前五手他出什麼、提示、你手上那幾張一字不差）；C.tutorial 本身沒被動過；關掉＝回 C.tutorial 本身', () => {
+section('v12 總開關與資料：出貨＝開；tutOf 換掉步驟、聲望與第 7 手、第 5 手插進換屬性（其他五手他出什麼、提示、你手上那幾張一字不差）；C.tutorial 本身沒被動過；關掉＝回 C.tutorial 本身', () => {
   eq(ACE_ON, true, '出貨就是新教法（C.v9.ace.on）');
   for (const t of TIERS) {
     const X = E.tutOf(C, t);
     ok(X !== T && X.v10 === true, t + ' 開著＝新的那一份');
-    eq([X.plays.length, X.hints.length, X.script[t].pick.length, X.expect[t].length], [6, 6, 6, 6], t + ' 照舊六手');
-    eq(X.plays.slice(0, 5), T.plays.slice(0, 5), t + ' 他前五手出的一樣'); eq(X.hints.slice(0, 5), T.hints.slice(0, 5), t + ' 前五手的提示一樣');
-    eq(X.script[t].pick.slice(0, 5), T.script[t].pick.slice(0, 5), t + ' 你前五手一樣'); eq(X.expect[t].slice(0, 5), T.expect[t].slice(0, 5), t + ' 前五手的結果一樣');
+    eq([X.plays.length, X.hints.length, X.script[t].pick.length, X.expect[t].length], [7, 7, 7, 7], t + ' 七手');
+    const old5 = l => l.slice(0, 4).concat(l.slice(5, 6));      // 舊的第 1–5 手＝新的第 1–4、6 手
+    eq(old5(X.plays), T.plays.slice(0, 5), t + ' 那五手他出的一樣'); eq(old5(X.hints), T.hints.slice(0, 5), t + ' 那五手的提示一樣');
+    eq(old5(X.script[t].pick), T.script[t].pick.slice(0, 5), t + ' 那五手你出的一樣'); eq(old5(X.expect[t]), T.expect[t].slice(0, 5), t + ' 那五手的結果一樣');
+    // 第 5 手換屬性（店主 2026-12-29「三個相剋後 才教玩家換屬性」）：他又出冷門；老闆送的那張最高是經典（被剋），改出硬蕊就剋他
+    { const w = X.script[t].pick[4], c = C.cards[w.id]; ok(X.plays[4].attr === 'o' && w.swap === true && w.attr === 'h' && C.gifts[t].includes(w.id) && c.c > c.h && c.c > c.o, t + ' 第 5 手：打開最高是經典的那張、改出硬蕊', [w, c.c, c.o, c.h]); }
     eq([X.script[t].hand, X.script[t].draw, X.script[t].top], [T.script[t].hand, T.script[t].draw, true], t + ' 起手與抽牌順序一樣');
     eq(X.hp, HP10[t], t + ' 他的聲望 ' + HP10[t]);
-    eq(TUT.stepsFor(C, t).map(s => s.id), IDS10[t], t + ' 步驟：舊的 26 步全部拿掉、換成新的六手');
+    eq(TUT.stepsFor(C, t).map(s => s.id), IDS10[t], t + ' 步驟：舊的 26 步全部拿掉、換成新的七手');
     eq(X.learned, Object.assign({}, T.learned, NEW_LEARNED), t + ' 小卡 L1、L5、L6 換字，L2–L4 照舊');
     ok(E.tutOf(C, t) === X, t + ' 同一份、不重算');
   }
@@ -716,53 +719,54 @@ section('v12 步驟資料：≤25 字、沒有禁用字也沒有舊說法、目�
   for (const [k, v] of Object.entries(U12.short)) ok(k in U12.learned && len(v) < len(U12.learned[k]) && !BAD.test(v), '規則卡那一排的短版 ' + k + '：' + v);
   eq(Object.keys(U12.say).sort(), ['ace', 'hard', 'hardAlt', 'hp', 'later', 'leave', 'less', 'lose', 'loseAlt', 'solo', 'soloAlt', 'soloTie', 'tag', 'tie', 'tieAlt', 'where'], '另外那幾句（點錯、跳過、重看）');
   for (const [k, v] of Object.entries(U12.say)) if (k !== 'tag') ok(len(v) <= 25 && !BAD.test(v), 'say.' + k + ' ≤25 字：' + v);
-  eq(U12.words, [['tie'], ['tie', 'win'], ['tie', 'win'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose', 'hard']], '標籤一手多教一個（第 6 手沒寫＝全部）');
+  eq(U12.words, [['tie'], ['tie', 'win'], ['tie', 'win'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose', 'hard']], '標籤一手多教一個（第 7 手沒寫＝全部）');
   const known = n => n.startsWith('t:') ? TUT.DYN.includes(n) : /^v9-alt-[coh]$/.test(n) ? duelSrc.includes('data-tut="v9-alt-${x}"') : nameKnown(n) || nameKnown(n.replace(/^(chip|card):last:[coh]$/, '$1:last:'));
   for (const t of TIERS) {
-    const S = TUT.stepsFor(C, t), by = id => S.find(s => s.id === id), p = E.tutOf(C, t).script[t].pick[5];
+    const S = TUT.stepsFor(C, t), by = id => S.find(s => s.id === id), p = E.tutOf(C, t).script[t].pick[6];
     eq(S.map(s => s.hand), IDS10[t].map(id => +id[1]), t + ' 每一步算在對的那一手');
-    for (let h = 1; h <= 6; h++) eq(S.filter(s => s.hand === h && s.allow && s.allow.throw).length, 1, t + ' 第 ' + h + ' 手剛好出一張');
+    for (let h = 1; h <= 7; h++) eq(S.filter(s => s.hand === h && s.allow && s.allow.throw).length, 1, t + ' 第 ' + h + ' 手剛好出一張');
     for (const s of S) {
       for (const n of [...(s.target || []), ...(s.point ? [s.point] : []), ...(s.look || []), ...(s.also || [])]) { ok(typeof n === 'string' && n !== 'pick' && n !== 'card:pick', t + ' ' + s.id + ' 目標都代入了：' + JSON.stringify(n)); ok(known(n), t + ' ' + s.id + ' 目標名有這個東西：' + n); }
       ok(s.kind === 'say' ? !s.allow : !!s.allow, t + ' ' + s.id + ' 說明步不放行、操作步寫清楚放行什麼');
       if (s.kind === 'do') ok(s.bubble === 'free', t + ' ' + s.id + ' 操作步的泡泡放空的地方（不蓋要點的東西）');
     }
-    eq([by('s6b').allow, by('s6b').point, by('s6c').allow, by('s6c').point], [{ apex: 'open' }, 'card-ace', { apex: 'use' }, 'apex-go'], t + ' s6b 點名盤、s6c 按大封面');
-    ok(!TUT.isCommit(by('s6c')) && !TUT.isLift(by('s6b')), t + ' 播名盤不算出手、也不算打開唱片');
-    // 自己挑的：第 4 手（三派）、第 6 手（冷門流）
-    eq(S.filter(TUT.isFree).map(s => s.id), t === 'pearl' ? ['s4c', 's4d', 's6g', 's6h'] : ['s4c', 's4d'], t + ' 自己挑的那幾步');
+    eq([by('s7b').allow, by('s7b').point, by('s7c').allow, by('s7c').point], [{ apex: 'open' }, 'card-ace', { apex: 'use' }, 'apex-go'], t + ' s7b 點名盤、s7c 按大封面');
+    ok(!TUT.isCommit(by('s7c')) && !TUT.isLift(by('s7b')), t + ' 播名盤不算出手、也不算打開唱片');
+    eq([by('s5a').allow, by('s5b').allow, by('s5b').point, by('s5c').allow], (w => [{ card: { id: w.id } }, { chip: { id: w.id, attr: 'h' } }, 'v9-alt-h', { throw: true, chip: { id: w.id, attr: 'h' } }])(E.tutOf(C, t).script[t].pick[4]), t + ' 第 5 手：打開那張 → 按「或改出 硬蕊」→ 出這張');
+    // 自己挑的：第 4 手（三派）、第 7 手（冷門流）
+    eq(S.filter(TUT.isFree).map(s => s.id), t === 'pearl' ? ['s4c', 's4d', 's7g', 's7h'] : ['s4c', 's4d'], t + ' 自己挑的那幾步');
     eq([by('s4c').allow, by('s4d').allow], t === 'pearl' ? [{ free: 'win', best: true }, { free: 'win', throw: true, best: true }] : [{ free: 'win' }, { free: 'win', throw: true }], t + ' 第 4 手：寫「剋他」的都收（冷門流只收星數最多的那張）');
     ok(!by('s4c').point, t + ' 第 4 手一開始沒有手指');
-    if (t !== 'pearl') { eq([by('s6e').allow, by('s6f').allow], [{ card: { id: p.id } }, { throw: true, chip: { id: p.id, attr: p.attr } }], t + ' 第 6 手只放行那張、那個屬性'); eq([by('s6e').tri, by('s6f').tri], [[p.attr + BEATS[p.attr]], [p.attr + BEATS[p.attr]]], t + ' 三角亮的就是要出的那一條'); }
-    else eq([by('s6g').allow, by('s6h').allow, by('s6g').tri], [{ free: 'win' }, { free: 'win', throw: true }, ['oc']], t + ' 第 6 手：五張都收');
-    // 前四手的三角邊＝老闆講的那一條；撞牌：剋中那幾手撞、第 5 手彈回
-    eq(['s2a', 's2b', 's3a', 's3b', 's4c', 's4d', 's5a', 's5c'].map(id => (by(id).tri || [])[0]), ['oc', 'oc', 'ch', 'ch', 'ho', 'ho', 'oc', 'oc'], t + ' 三角亮的那一條');
-    eq(S.filter(s => s.bump).map(s => s.id + s.bump), ['s2chit', 's3chit', 's4ehit', 's5dbounce'].concat(t === 'pearl' ? ['s6jhit', 's6khit'] : ['s6ihit']), t + ' 撞牌：剋中的撞、剋不動的彈回');
+    if (t !== 'pearl') { eq([by('s7e').allow, by('s7f').allow], [{ card: { id: p.id } }, { throw: true, chip: { id: p.id, attr: p.attr } }], t + ' 第 7 手只放行那張、那個屬性'); eq([by('s7e').tri, by('s7f').tri], [[p.attr + BEATS[p.attr]], [p.attr + BEATS[p.attr]]], t + ' 三角亮的就是要出的那一條'); }
+    else eq([by('s7g').allow, by('s7h').allow, by('s7g').tri], [{ free: 'win' }, { free: 'win', throw: true }, ['oc']], t + ' 第 7 手：五張都收');
+    // 前四手的三角邊＝老闆講的那一條；撞牌：剋中那幾手撞、第 6 手彈回
+    eq(['s2a', 's2b', 's3a', 's3b', 's4c', 's4d', 's5a', 's5b', 's5c', 's6a', 's6c'].map(id => (by(id).tri || [])[0]), ['oc', 'oc', 'ch', 'ch', 'ho', 'ho', 'ho', 'ho', 'ho', 'oc', 'oc'], t + ' 三角亮的那一條');
+    eq(S.filter(s => s.bump).map(s => s.id + s.bump), ['s2chit', 's3chit', 's4ehit', 's5dhit', 's6dbounce'].concat(t === 'pearl' ? ['s7jhit', 's7khit'] : ['s7ihit']), t + ' 撞牌：剋中的撞、剋不動的彈回');
     ok(S.filter(s => s.learn).every(s => TUT.atResolve(s) && LEARN10[s.id] === s.learn), t + ' 小卡都在結算那一句給');
-    ok(by('s6d').after === 'apex', t + ' s6d 等名盤演完');
+    ok(by('s7d').after === 'apex', t + ' s7d 等名盤演完');
     // 老闆在講他說的那一種、他說的那句話：泡泡放舞台那塊空地，封套與那句話都不蓋；講到的一起亮（T-4）
-    const b4 = by('s4b'), b6 = by('s6d'); eq([b4.look, b4.bubble, b4.keep], [['t:said'], 'free', ['v9-say', 't:row']], t + ' s4b 框相剋圖：泡泡放舞台、他說要出的那張亮著');
-    eq([b6.look, b6.bubble, b6.keep], t === 'heresy' ? [['t:line'], 'free', ['v9-say', 't:row']] : [undefined, undefined, undefined], t + ' s6d ' + (t === 'heresy' ? '他那句話亮著、泡泡放舞台' : '照舊'));
+    const b4 = by('s4b'), b6 = by('s7d'); eq([b4.look, b4.bubble, b4.keep], [['t:said'], 'free', ['v9-say', 't:row']], t + ' s4b 框相剋圖：泡泡放舞台、他說要出的那張亮著');
+    eq([b6.look, b6.bubble, b6.keep], t === 'heresy' ? [['t:line'], 'free', ['v9-say', 't:row']] : [undefined, undefined, undefined], t + ' s7d ' + (t === 'heresy' ? '他那句話亮著、泡泡放舞台' : '照舊'));
   }
   // 規格的原話（老闆五條好句）沒被動到
   const flatAll = U12.steps.flatMap(s => typeof s.text === 'object' ? Object.values(s.text) : [s.text]);
   for (const q of ['硬蕊剋冷門：稀有，不等於有料。', '說一套、出一套，被名盤掀開了。', '經典剋硬蕊：百大專輯是時間淬煉過的。']) ok(flatAll.includes(q), '照用的那一句：' + q);
 });
 
-section('v12 三派 × 序章挑得到的每一種特價箱 × {照做、真的點、點錯、看唱片資訊}：走完、第 6 手先播名盤再出一張、他剛好倒、學到 L1–L6；名盤從頭到尾不佔手', () => {
+section('v12 三派 × 序章挑得到的每一種特價箱 × {照做、真的點、點錯、看唱片資訊}：走完、第 7 手先播名盤再出一張、他剛好倒、學到 L1–L6；名盤從頭到尾不佔手', () => {
   let n = 0;
   for (const t of TIERS) for (let k = 0; k < REAL.length; k++) for (const variant of ['plain', 'tap', 'wrong', 'info']) {
     const r = route10(t, k % 2 ? REAL[k].slice().reverse() : REAL[k], variant, { seedKey: 'tut10-' + t + '-' + k }), exp = r.T.expect[t]; n++;
-    const cut = new Set([r.steps.includes('s4a') ? 's4b' : 's4a', 's5b', ...(t === 'pearl' ? [r.steps.includes('s6j') ? 's6k' : 's6j'] : [])]);
+    const cut = new Set([r.steps.includes('s4a') ? 's4b' : 's4a', 's6b', ...(t === 'pearl' ? [r.steps.includes('s7j') ? 's7k' : 's7j'] : [])]);
     eq(r.steps, IDS10[t].filter(id => !cut.has(id)), r.tag + ' 步驟照順序（有條件的那幾步只走該走的）');
-    eq(r.clashes.length, 6, r.tag + ' 出 6 張唱片');
-    r.clashes.forEach((cl, h) => { const x = exp[h]; ok(cl.kind === x.kind && (x.toE == null || h === 3 || cl.toE === x.toE) && (h === 4 || cl.toP === x.toP) && (x.blocked == null || cl.blocked === x.blocked) && !cl.ace, r.tag + ' 第 ' + (h + 1) + ' 手＝expect、出的都是唱片', { cl: { kind: cl.kind, toE: cl.toE, toP: cl.toP, blocked: cl.blocked, ace: cl.ace }, x }); });
+    eq(r.clashes.length, 7, r.tag + ' 出 7 張唱片');
+    r.clashes.forEach((cl, h) => { const x = exp[h]; ok(cl.kind === x.kind && (x.toE == null || h === 3 || cl.toE === x.toE) && (h === 5 || cl.toP === x.toP) && (x.blocked == null || cl.blocked === x.blocked) && !cl.ace, r.tag + ' 第 ' + (h + 1) + ' 手＝expect、出的都是唱片', { cl: { kind: cl.kind, toE: cl.toE, toP: cl.toP, blocked: cl.blocked, ace: cl.ace }, x }); });
     r.clashes.forEach((cl, h) => eq([cl.eCard.id, cl.eAttr], [r.T.plays[h].id, r.T.plays[h].attr], r.tag + ' 他第 ' + (h + 1) + ' 手照劇本'));
     eq(r.hints, r.T.hints, r.tag + ' 每手提示句照劇本');
-    eq(r.clashes.map(c => c.tagWas), ['tie', 'win', 'win', 'win', 'hard', 'win'], r.tag + ' 出下去之前那張寫的：比星、剋他、剋他、剋他、難剋、剋他');
-    ok(r.hpAfter.slice(0, 5).every(([p, e]) => p > 0 && e > 0) && r.over && r.over.win && r.over.by === 'hp', r.tag + ' 前 5 手沒人歸零、第 6 手他歸零', r.hpAfter);
-    ok(r.duel.p.aceUsed === true && r.apex && r.apex.ev.n === 6, r.tag + ' 名盤在第 6 手用掉');
-    eq(r.words, U12.words.concat([null]), r.tag + ' 標籤一手多一個、第 6 手全部');
+    eq(r.clashes.map(c => c.tagWas), ['tie', 'win', 'win', 'win', 'win', 'hard', 'win'], r.tag + ' 出下去之前那張寫的：比星、剋他、剋他、剋他、剋他（改出來的）、難剋、剋他');
+    ok(r.hpAfter.slice(0, 6).every(([p, e]) => p > 0 && e > 0) && r.over && r.over.win && r.over.by === 'hp', r.tag + ' 前 6 手沒人歸零、第 7 手他歸零', r.hpAfter);
+    ok(r.duel.p.aceUsed === true && r.apex && r.apex.ev.n === 7, r.tag + ' 名盤在第 7 手用掉');
+    eq(r.words, U12.words.concat([null]), r.tag + ' 標籤一手多一個、第 7 手全部');
     eq([r.state, r.learned], ['done', ['L1', 'L2', 'L3', 'L4', 'L5', 'L6']], r.tag + ' 走完、六張小卡');
     ok(Object.entries(r.learnedAt).every(([L, id]) => LEARN10[id] === L) && Object.keys(r.learnedAt).length === 6, r.tag + ' 小卡在對的步驟', r.learnedAt);
     if (variant === 'wrong') ok(r.blocked >= 45, r.tag + ' 點錯都被擋（' + r.blocked + ' 次）');
@@ -770,58 +774,59 @@ section('v12 三派 × 序章挑得到的每一種特價箱 × {照做、真的�
   eq(n, 3 * REAL.length * 4, '路線數'); ok(REAL.length >= 60, '序章挑得到的組合（不看順序）' + REAL.length + ' 種');
 });
 
-section('v12 老闆說的話是真的：字裡的數字＝引擎真的算出來的；三派第 6 手都是「沒有名盤就難，播了就通」', () => {
+section('v12 老闆說的話是真的：字裡的數字＝引擎真的算出來的；三派第 7 手都是「沒有名盤就難，播了就通」', () => {
   for (const t of TIERS) {
-    const r = route10(t, null), cl = r.clashes, x = r.texts, [c5, c6] = cl.slice(4), A = r.apex, cid = r.duel.p.ability.id;
+    const r = route10(t, null), cl = r.clashes, x = r.texts, [c5, c6] = cl.slice(5), A = r.apex, cid = r.duel.p.ability.id;
     // 每一手：老闆唸的星數、扣幾點
-    eq(x.s1e, `你 ${cl[0].pStar}、他 ${cl[0].eStar}：扣他 ${cl[0].toE}。一樣大就不扣。`, t + ' 第 1 手的數字');
+    eq(x.s1e, `平手就比星數：你 ${cl[0].pStar}、他 ${cl[0].eStar}，扣他 ${cl[0].toE}。`, t + ' 第 1 手的數字');
     ok(cl[0].toE === cl[0].pStar - cl[0].eStar, t + ' 第 1 手：差幾顆扣幾點');
     eq(x.s2c, `剋中！不比星數，你的 ${cl[1].pStar} 顆星全扣他。`, t + ' 第 2 手的數字'); ok(cl[1].toE === cl[1].pStar, t + ' 第 2 手：你的星數全扣');
-    eq(x.s5a, `這次是真正的百大專輯，${c5.eStar} 顆星。點這張。`, t + ' 第 5 手他那張幾顆星');
-    eq(x.s5e, `改比星數：他 ${c5.eStar}、你 ${c5.pStar}，扣你 ${c5.toP}。`, t + ' 第 5 手的數字'); ok(c5.blocked === 'gap' && c5.eStar - c5.pStar >= 2 && c5.toP === c5.eStar - c5.pStar && c5.toE === 0, t + ' 第 5 手：高 2 星以上、剋不動、改比星數', c5);
+    { const c = cl[4], w = r.T.script[t].pick[4]; eq([c.pCard.id, c.pAttr, c.kind, c.toP], [w.id, 'h', 'counter', 0], t + ' 第 5 手：那張改出硬蕊、剋中'); eq(x.s5d, `換屬性也剋中！照硬蕊的 ${c.toE} 顆星扣。`, t + ' 第 5 手的數字'); }
+    eq(x.s6a, `這次是真正的百大專輯，${c5.eStar} 顆星。點這張。`, t + ' 第 6 手他那張幾顆星');
+    eq(x.s6e, `改比星數：他 ${c5.eStar}、你 ${c5.pStar}，扣你 ${c5.toP}。`, t + ' 第 6 手的數字'); ok(c5.blocked === 'gap' && c5.eStar - c5.pStar >= 2 && c5.toP === c5.eStar - c5.pStar && c5.toE === 0, t + ' 第 6 手：高 2 星以上、剋不動、改比星數', c5);
     ok(Object.values(x).every(s => !/\{\w+\}/.test(s)), t + ' 沒有一句留著沒代入的 {…}', x);
     ok(r.duel.p.ability.v10 === true && r.duel.p.ace.id === C.aces[t], t + ' 帶的就是老闆送的那一張、是輔助牌');
-    ok(!E.canApex(r.duel), t + ' s6c「一場幫你一次」：用過就不能再用');
-    eq(c6.kind, 'counter', t + ' 第 6 手剋中');
+    ok(!E.canApex(r.duel), t + ' s7c「一場幫你一次」：用過就不能再用');
+    eq(c6.kind, 'counter', t + ' 第 7 手剋中');
     if (t === 'hall') {
       eq(cid, 'okc-airbag', '經典流是 OK Computer');
-      ok(c5.toP > 0 && A.ev.heal === Math.min(4, c5.toP) && A.hp1[0] === A.hp0[0] + A.ev.heal, 's6b「剛剛扣的聲望，播名盤補回來」、s6d「補回來了」：第 5 手扣 ' + c5.toP + '、補 ' + A.ev.heal, A);
+      ok(c5.toP > 0 && A.ev.heal === Math.min(4, c5.toP) && A.hp1[0] === A.hp0[0] + A.ev.heal, 's7b「剛剛扣的聲望，播名盤補回來」、s7d「補回來了」：第 6 手扣 ' + c5.toP + '、補 ' + A.ev.heal, A);
       eq([A.look.from, A.look.to], [A.hp0[0], A.hp1[0]], '「現在播：聲望 a → b」說的就是真的');
-      eq(x.s6e, `這次他只有 ${c6.eStar} 顆星，剋得動。扣 ${c6.pStar} 就歸零。`, 's6e 的兩個數字'); ok(c5.eStar - c5.pStar >= 2 && c6.eStar - c6.pStar < 2 && c5.eAttr === c6.eAttr, 's6e「這次…剋得動」：上一手同一種差 2 星以上剋不動，這一手不是', [c5, c6]); ok(c6.pStar >= r.hpAfter[4][1] && c6.toE === c6.pStar, 's6e「就歸零」是真的', c6);
+      eq(x.s7e, `這次他只有 ${c6.eStar} 顆星，剋得動。扣 ${c6.pStar} 就歸零。`, 's7e 的兩個數字'); ok(c5.eStar - c5.pStar >= 2 && c6.eStar - c6.pStar < 2 && c5.eAttr === c6.eAttr, 's7e「這次…剋得動」：上一手同一種差 2 星以上剋不動，這一手不是', [c5, c6]); ok(c6.pStar >= r.hpAfter[5][1] && c6.toE === c6.pStar, 's7e「就歸零」是真的', c6);
     }
     if (t === 'pearl') {
       eq(cid, 'zodiac-borrow', '冷門流是 Zodiac');
-      ok(c5.blocked === 'gap' && c5.eCard.id === c6.eCard.id, 's6b「又是那張百大專輯」：第 5、6 手他出同一張', [c5.eCard.id, c6.eCard.id]);
-      ok(c6.toE === c6.eStar && c6.toE === 5, 's6j「照他的 5 顆星扣」', c6);
-      eq(c6.eStar - c6.pStar >= 2 ? x.s6j : x.s6k, (c6.eStar - c6.pStar >= 2 ? '靠名盤才剋得動，' : '播了名盤，') + `照他的 ${c6.eStar} 顆星扣。`, '本來就剋得動的那張不說「靠名盤才剋得動」');
+      ok(c5.blocked === 'gap' && c5.eCard.id === c6.eCard.id, 's7b「又是那張百大專輯」：第 6、7 手他出同一張', [c5.eCard.id, c6.eCard.id]);
+      ok(c6.toE === c6.eStar && c6.toE === 5, 's7j「照他的 5 顆星扣」', c6);
+      eq(c6.eStar - c6.pStar >= 2 ? x.s7j : x.s7k, (c6.eStar - c6.pStar >= 2 ? '靠名盤才剋得動，' : '播了名盤，') + `照他的 ${c6.eStar} 顆星扣。`, '本來就剋得動的那張不說「靠名盤才剋得動」');
     }
     if (t === 'heresy') {
       eq(cid, 'filth-expose', '異端流是 Filth');
-      eq([A.hint.attr, A.ev.reveal, A.ev.open && A.ev.open.attr, c6.eAttr, c6.bluff], ['c', 'bluff', 'h', 'h', true], 's6d「說經典，其實要出硬蕊」：掀開的就是他出的那張', A);
-      ok(c6.pAttr === 'c' && BEATS.c === 'h', 's6e「硬蕊怕經典」');
+      eq([A.hint.attr, A.ev.reveal, A.ev.open && A.ev.open.attr, c6.eAttr, c6.bluff], ['c', 'bluff', 'h', 'h', true], 's7d「說經典，其實要出硬蕊」：掀開的就是他出的那張', A);
+      ok(c6.pAttr === 'c' && BEATS.c === 'h', 's7e「硬蕊怕經典」');
       eq(A.ev.open.id, c6.eCard.id, '掀開的那張＝他真的出的那張');
     }
     // 沒播名盤：同一張出下去就倒不了他（名盤有用）
-    if (t !== 'heresy') { const { duel } = tutDuel10(t); const X = E.tutOf(C, t); for (let h = 0; h < 5; h++) { const w = target10(duel, X.script[t].pick[h]); E.resolveTurn(duel, { i: w.i, attr: w.attr }, {}); }
-      const w = target10(duel, X.script[t].pick[5]), c = E.resolveTurn(duel, { i: w.i, attr: w.attr }, {}).find(e => e.t === 'clash');
+    if (t !== 'heresy') { const { duel } = tutDuel10(t); const X = E.tutOf(C, t); for (let h = 0; h < 6; h++) { const w = target10(duel, X.script[t].pick[h]); E.resolveTurn(duel, { i: w.i, attr: w.attr }, {}); }
+      const w = target10(duel, X.script[t].pick[6]), c = E.resolveTurn(duel, { i: w.i, attr: w.attr }, {}).find(e => e.t === 'clash');
       if (t === 'pearl') ok(c.blocked === 'gap' && !duel.over, 'Zodiac 沒播：同一張又剋不動', c); else ok(duel.p.hp < r.duel.p.hp, 'OK Computer 沒播：聲望少 ' + (r.duel.p.hp - duel.p.hp)); }
   }
 });
 
-section('v12 重新整理：每一手接在那一手的第一步；名盤已經播了、唱片還沒出＝接在 s6d（不會再叫你點一顆已經沒有的鈕）；跳過、放手照舊全放行', () => {
-  const firstOf = { 1: 's1a', 2: 's2a', 3: 's3a', 4: 's4a', 5: 's5a' };
+section('v12 重新整理：每一手接在那一手的第一步；名盤已經播了、唱片還沒出＝接在 s7d（不會再叫你點一顆已經沒有的鈕）；跳過、放手照舊全放行', () => {
+  const firstOf = { 1: 's1a', 2: 's2a', 3: 's3a', 4: 's4a', 5: 's5a', 6: 's6a' };
   for (const t of TIERS) {
     let { duel } = tutDuel10(t); const X = E.tutOf(C, t);
-    for (let h = 1; h <= 6; h++) {
+    for (let h = 1; h <= 7; h++) {
       const back = JSON.parse(JSON.stringify(duel)), R = TUT.createRunner(C, t, back, { engine: E }), at = firstOf[h] || SIX12[t][0];
-      eq([R.cur().id, R.learnedIds, R.learnQ], [at, ['L1', 'L2', 'L3', 'L4', 'L5'].slice(0, h - 1), []], t + ' 第 ' + h + ' 手重新整理接在 ' + at);
+      eq([R.cur().id, R.learnedIds, R.learnQ], [at, ['L1', 'L2', 'L3', 'L4', 'L5'].slice(0, h <= 5 ? h - 1 : h - 2), []], t + ' 第 ' + h + ' 手重新整理接在 ' + at);
       eq(R.words(), U12.words[h - 1] || null, t + ' 第 ' + h + ' 手重新整理：標籤還是那幾種');
-      if (h < 6) { const w = target10(duel, X.script[t].pick[h - 1]); E.resolveTurn(duel, { i: w.i, attr: w.attr }, {}); }
+      if (h < 7) { const w = target10(duel, X.script[t].pick[h - 1]); E.resolveTurn(duel, { i: w.i, attr: w.attr }, {}); }
     }
     E.activateApex(duel);
     duel = JSON.parse(JSON.stringify(duel));
     const R = TUT.createRunner(C, t, duel, { engine: E });
-    eq(R.cur().id, 's6d', t + ' 播完名盤重新整理：接在 s6d');
+    eq(R.cur().id, 's7d', t + ' 播完名盤重新整理：接在 s7d');
     // 接著走完
     for (let g = 0; g < 9 && R.state === 'run'; g++) {
       if (!R.settle()) break; const s = R.begin(); if (s.kind === 'say') { R.done(); continue; }

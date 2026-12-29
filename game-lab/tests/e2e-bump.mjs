@@ -12,10 +12,10 @@
 //         動畫中 ▼ 沒亮、沒自己換句；做完 ▼ 亮；剋人的那張與第三張回原位，被剋的那張停在歪 4 度、縮 0.94、暗 0.55、去色 0.6 的樣子（留痕跡）；
 //         下一句出現後上一句的痕跡收掉（回正）；整段沒捲動、牌沒出畫面、沒蓋到對白框、沒壓到封套底下的字；元素上不留 inline style；一次約 1.2 秒
 //     BU4 T6：三條照 冷門→經典、經典→硬蕊、硬蕊→冷門 依序各撞一次（三次閃光）；相剋圖一次只亮現在撞的那一條，三撞都演完才三條全亮；演完三張都是正的；整段約 2.6 秒
-//     BU5 教學六手結算時講的那幾步：k3／c3／h3（你那張撞他那張）、b3（撞上去彈回來、他那張一動也不動）；同一套量法（位置用「封面相對自己那一格」，盤面自己的晃動不算）；
-//         歪下來、放大的封面不壓到底下「他・經典 3／你・冷門 4」那一行；結果框不壓到那一行（b3 四行字的框也一樣）；演完兩張都回正（教學六手不留痕跡）。
+//     BU5 教學七手結算時講的那幾步：k3／c3／h3（你那張撞他那張）、b3（撞上去彈回來、他那張一動也不動）；同一套量法（位置用「封面相對自己那一格」，盤面自己的晃動不算）；
+//         歪下來、放大的封面不壓到底下「他・經典 3／你・冷門 4」那一行；結果框不壓到那一行（b3 四行字的框也一樣）；演完兩張都回正（教學七手不留痕跡）。
 //         h4（指相剋圖那一步）不演：沒有動畫、▼ 一出來就亮、三條箭頭都亮、相剋圖不動
-//         LAB_V9=1（新牌桌，v12 六手新劇本 content C.v9.ace.tut）的同一批步驟叫：k3→s2c、c3→s3c、h3→s4e、b3→s5d、h4→s4f，第 6 手結算是 s6i（冷門流 s6j／s6k）；下面用 AT[…] 換
+//         LAB_V9=1（新牌桌，v12 七手新劇本 content C.v9.ace.tut）的同一批步驟叫：k3→s2c、c3→s3c、h3→s4e、b3→s6d、h4→s4f，第 7 手結算是 s7i（冷門流 s7j／s7k）；下面用 AT[…] 換
 //   B 一般速度、動畫演到一半點一下：
 //     BU6 唱盤前 T3／T4／T5：點下去那一刻（同一格）動畫就做完＝剋人的那張回原位、被剋的那張停在歪掉的樣子、▼ 亮、還是同一句；再點一下才換下一句（痕跡收掉）
 //         T6（第二撞時點）：三張都回正、三條箭頭全亮、▼ 亮
@@ -24,7 +24,7 @@
 //     BU8 唱盤前 T3–T6：沒有位移、不歪、不縮（三張從頭到尾 ±0.5 px）、沒有閃光；被剋的那張暗下去而且去色；T3／T4／T5 演完停在暗 0.55、去色 0.6；▼ 照樣等演完才亮
 //     BU9 教學那幾步：沒有位移；▼ 照樣等演完才亮
 //   D ?fast=1（測試用的加速）：
-//     BU10 唱盤前不點：六句自己照順序走完、面板自己收掉（牌撞牌不卡住）；每換一句上一句的痕跡都有收；接著教學六手照步驟點得完
+//     BU10 唱盤前不點：六句自己照順序走完、面板自己收掉（牌撞牌不卡住）；每換一句上一句的痕跡都有收；接著教學七手照步驟點得完
 //   E 一般速度、開視窗與被拆掉：
 //     BU11 唱盤前 T3 演到一半開規則視窗：動畫當場做完（被剋的那張停在歪掉的樣子、▼ 亮）、之後沒有撞擊聲；關掉視窗還是同一句
 //     BU12 教學 k3 演到一半按 ⏸、c3 演到一半按 ?：動畫當場做完（兩張回原位、▼ 亮）、視窗開著的時候沒有撞擊聲；關掉還是同一步，再點才換步
@@ -39,7 +39,7 @@ const EG_OF = { pearl: 'oc', hall: 'ch', heresy: 'ho' };            // 剋人的
 const TIERS = ['hall', 'pearl', 'heresy'];
 const LEAD = 450;                 // 唱盤前：句子出現後等這麼久才起跑（A1b 2）
 const ONE_INTRO = [860, 1560];    // 唱盤前一次：450＋720＋收尾，照理 1.2 秒上下（A1 是 140＋720＝0.9 秒上下、範圍 550–1250；起跑晚 310 ms，範圍跟著晚 310 ms）
-const ONE_LESSON = [450, 1250];   // 教學六手一次：180＋720＋收尾，照理 0.93 秒上下（沒變）
+const ONE_LESSON = [450, 1250];   // 教學七手一次：180＋720＋收尾，照理 0.93 秒上下（沒變）
 const SEQ = [1810, 2760];         // 唱盤前 T6 三連撞：450＋680×3＋收尾，照理 2.6 秒上下（A1 是 1500–2450；同樣晚 310 ms）
 const POSE = { rot: 4, scale: 0.94, dim: 0.55, gray: 0.6 };   // 被剋的那張留下來的樣子（A1b 3）
 const short = v => JSON.stringify(v);
@@ -88,7 +88,7 @@ const INIT = () => {
       requestAnimationFrame(f);
     })();
   });
-  // 教學六手：這一步的兩張大封面逐格取樣。位置＝相對自己那一格（盤面自己在晃不算）；who＝各自底下那一行字；call＝結果框
+  // 教學七手：這一步的兩張大封面逐格取樣。位置＝相對自己那一格（盤面自己在晃不算）；who＝各自底下那一行字；call＝結果框
   const q = n => document.querySelector('.dl [data-tut="' + n + '"]');
   const lessonEls = () => { const pe = q('slot-p'), ee = q('slot-e'); return { els: [pe.querySelector('.cvw'), ee.querySelector('.cvw')], refs: [pe, ee], names: ['p', 'e'] }; };
   const lessonFrame = (L, t) => {
@@ -246,7 +246,7 @@ function judgeIntro(id, W, o = {}) {
   return { bad, sum: sum.join('；') };
 }
 
-// 教學六手一步（s.bump＝hit／bounce）
+// 教學七手一步（s.bump＝hit／bounce）
 function judgeLesson(s, W, o = {}) {
   const bad = [], F = W.frames, last = F[F.length - 1], N = W.names, sum = [];
   if (!F.length) return { bad: ['沒有取樣'], sum: '' };
@@ -262,7 +262,7 @@ function judgeLesson(s, W, o = {}) {
   if (last.bump) bad.push('一直沒演完');
   if (last.hits) bad.push('閃光沒收掉');
   if (W.leftover) bad.push('data-bump 沒收掉');
-  // 教學六手不留痕跡：演完兩張都是正的
+  // 教學七手不留痕跡：演完兩張都是正的
   N.forEach((n, i) => { if (!homeAB(last.a[i], last.br[i], last.gr[i])) bad.push(`${n} 演完沒有回正（${r1(last.a[i][0])} 度、縮 ${r2(last.a[i][1])}、亮 ${r2(last.br[i])}）`); });
   const sc = Math.max(...F.map(f => Math.max(...f.sc.map(Math.abs)))); if (sc > 1) bad.push('有捲動 ' + sc);
   const out = F.find(f => f.r.some(r => r[0] < -0.5 || r[1] < -0.5 || r[0] + r[2] > W.vw + 0.5 || r[1] + r[3] > W.vh + 0.5)); if (out) bad.push(`出畫面（${Math.round(out.t)} ms）`);
@@ -349,9 +349,9 @@ async function toIntroT2(page) {
 }
 const lessonSteps = page => page.evaluate(() => window.DipLabTut._core.stepsFor(window.DipLabContent, window.__lab.run.ace).map(s => ({ id: s.id, kind: s.kind, point: s.point, bump: s.bump || null })));
 const shownSay = (page, id, ms = 20000) => page.waitForFunction(id => { const t = window.DipLabTut.debug(); return t.shown === id && t.mode === 'say'; }, id, { timeout: ms });
-const V12 = process.env.LAB_V9 === '1';       // 新牌桌＝v12 六手新劇本；沒有 v9＝舊牌桌、原本那 26 步
-const AT = V12 ? { k3: 's2c', c3: 's3c', h3: 's4e', h4: 's4f', b3: 's5d' } : { k3: 'k3', c3: 'c3', h3: 'h3', h4: 'h4', b3: 'b3' };
-const BUMPS = V12 ? 's2c s3c s4e s5d s6i' : 'k3 c3 h3 b3';      // 教學六手帶牌撞牌的步驟（指相剋圖那一步不演：A1b 1）；s6i＝播完王牌那一手的結算（舊規則沒有這一步）
+const V12 = process.env.LAB_V9 === '1';       // 新牌桌＝v12 七手新劇本；沒有 v9＝舊牌桌、原本那 26 步
+const AT = V12 ? { k3: 's2c', c3: 's3c', h3: 's4e', h4: 's4f', b3: 's6d' } : { k3: 'k3', c3: 'c3', h3: 'h3', h4: 'h4', b3: 'b3' };
+const BUMPS = V12 ? 's2c s3c s4e s5d s6d s7i' : 'k3 c3 h3 b3';      // 教學七手帶牌撞牌的步驟（指相剋圖那一步不演：A1b 1）；s7i＝播完王牌那一手的結算（舊規則沒有這一步）
 // 一步一步走：舊的照清單；v12 照畫面真的演到哪一步（有些步驟看台上有沒有那種標籤才出現），撞牌還在演就交出來
 async function* lesson(page) {
   await page.waitForFunction(() => window.DipLabTut && window.DipLabTut.debug().active && !!(window.DipLabDuel.api() && document.querySelector('.dl')), null, { timeout: 20000 }).catch(() => {});   // prologueToDuel 回來時盤面可能還沒掛上
@@ -377,7 +377,7 @@ async function fullRun(browser, w, h, still) {
       record(`${N[id]} ${tag} 唱盤前 ${id}`, size, !J.bad.length, `${J.bad.join('；') || 'ok'}；${J.sum}`);
       await sleep(320);   // 每句 280 ms 內的點不算
     }
-    // 教學六手
+    // 教學七手
     await jsClick(page, '.lb-sheet.tutintro .say');
     if (!(await prologueToDuel(page, 'tut', 'hall'))) throw new Error('沒有進到教學那一場');
     const n = still ? 'BU9' : 'BU5', seen = [];
@@ -467,7 +467,7 @@ async function tapRun(browser, w, h) {
         if (!after.nx) bad.push('點一下之後 ▼ 沒亮');
         if (after.shown !== s.id) bad.push('點一下就換步了（' + after.shown + '）');
         W.names.forEach((n, k) => { const d = Math.hypot(after.r[k][0] - after.ref[k][0] - home[k][0], after.r[k][1] - after.ref[k][1] - home[k][1]); if (d > 1) bad.push(`${n} 沒回原位（差 ${r1(d)} px）`);
-          if (!homeAB(after.a[k], after.br[k], after.gr[k])) bad.push(`${n} 沒有回正（教學六手不留痕跡；${r1(after.a[k][0])} 度、縮 ${r2(after.a[k][1])}、亮 ${r2(after.br[k])}）`); });
+          if (!homeAB(after.a[k], after.br[k], after.gr[k])) bad.push(`${n} 沒有回正（教學七手不留痕跡；${r1(after.a[k][0])} 度、縮 ${r2(after.a[k][1])}、亮 ${r2(after.br[k])}）`); });
         if (after.hits) bad.push('閃光沒收掉');
         const lim = 800; if (W.mid && !(W.mid.t < lim)) bad.push(`點的時候已經 ${Math.round(W.mid.t)} ms（要在動畫中段）`);
         // 隔 450 ms 以上再點（連點中的一下在結算那句要等滿 1 秒才算，RV11-4）：換下一步
@@ -532,7 +532,7 @@ async function fastRun(browser, w, h) {
     if (G.stray && G.stray.length) bad.push('換句之後上一句的痕跡沒收掉 ' + short(G.stray.slice(0, 4)));
     if (!(await prologueToDuel(page, 'tut', 'hall'))) bad.push('沒有進到教學那一場');
     let walked = null;
-    if (!bad.length) { walked = await walkTutorial(page, w, h); if (!walked || !walked.hands || walked.hands.length < 3) bad.push('教學六手沒有照步驟走完 ' + short(walked && walked.log)); if (walked && walked.log && walked.log.length) bad.push('教學點錯紀錄 ' + short(walked.log)); }
+    if (!bad.length) { walked = await walkTutorial(page, w, h); if (!walked || !walked.hands || walked.hands.length < 3) bad.push('教學七手沒有照步驟走完 ' + short(walked && walked.log)); if (walked && walked.log && walked.log.length) bad.push('教學點錯紀錄 ' + short(walked.log)); }
     const fin = await page.evaluate(() => ({ left: document.querySelectorAll('[data-bump]').length, hits: document.querySelectorAll('#tutHits .tut-hit').length }));
     if (fin.left || fin.hits) bad.push('收尾還有 data-bump／閃光 ' + short(fin));
     if (page._errors.length) bad.push('console ' + page._errors.slice(0, 2).join(' | '));

@@ -45,6 +45,8 @@ content.js、ui.js、duel.js、check-content.mjs、lint-copy.mjs 會有好幾條
 
 ## 2. T 線：老闆把六手教好、第一次遇到的事當場講
 
+> **2026-12-29 改成七手**（店主：「流程是三個相剋後 才教玩家換屬性 這樣才清楚」）：第 4 手後面插一手換屬性（`six[派].swap`，步驟 s5a–s5d），底下寫的第 5、6 手現在是第 6、7 手；`hp` 22／23／23。
+
 ### T-1 六手換新劇本（只在 `C.v9.ace.tut`；`C.tutorial.steps` 不動＝`?v9=0` 照舊）
 做法：`drop` 列出舊的全部 id（m1…b4、a1–a3），`steps` 寫完整的新一份。數字：`six.hall.hp 19`、`six.pearl.hp 20`、`six.heresy.hp 19`；`again`：hall `["daft punk|random access memories","陳建年|大地"]`、pearl `["bark psychosis|hex"]`（pearl 照舊 `keep:true`、`pick:'last:o'`）、heresy 不變；heresy `hint` 改 `'c1'`（開口說的句子：他唬人的那一手不能配「他做了什麼」）。目的：第 5 手台上不會有一張寫「剋他」卻叫玩家去出剋不動的（T-03）；三派每一種走法都在第 6 手剛好打倒（teach 稽核跑過 6,300 種走法；你要自己寫一支再跑一次：三派 × 特價箱每一種挑法 × 第 4 手每一張可以挑的，全部要在第 6 手倒、第 5 手沒有「剋他」、你沒有歸零）。
 

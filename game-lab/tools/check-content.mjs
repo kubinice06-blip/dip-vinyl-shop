@@ -2835,22 +2835,23 @@ export function ace10Problems(C, E) {
   }
   const F = A.flip || {}; ok(Array.isArray(F.lvHit) && F.lvHit.length === 3 && F.lvHit.every(n => Number.isInteger(n) && n >= 0 && n <= 2) && typeof F.read === 'boolean' && typeof F.open === 'boolean' && Object.keys(F).every(k => ['lvHit', 'read', 'open'].includes(k)), '.flip 要是 {lvHit 三個 0–2, read 布林, open 布林}');
   const N = A.notes || {}; for (const op of used) ok(typeof N[op] === 'string' && clen(N[op].replace(/\{\w+\}/g, '9')) <= 12, '.notes.' + op + ' 要有一句（≤12 字）');
-  // 教學六手（v12 新劇本；疊在 C.tutorial 上：舊的每一步全部拿掉、換成 tut.steps）
+  // 教學七手（v12 新劇本；第 5 手換屬性是 2026-12-29 插進去的；疊在 C.tutorial 上：舊的每一步全部拿掉、換成 tut.steps）
   const T = C.tutorial || {}, U = A.tut || {}, SIX = U.six || {}, ST = U.steps || [], peak = c => Math.max(...ATTRS.map(a => c[a])), BEAT = { o: 'c', c: 'h', h: 'o' };
   const plain = x => String(x).replace(/\{(p|e|d|hp)\}/g, '8'), OLDSAY = /7 星|丟|同色|\{/;      // 字裡的數字一兩位；代入後不准還有 {…}
   ok(JSON.stringify(U.drop) === JSON.stringify((T.steps || []).map(s => s.id)), '.tut.drop 要剛好是 C.tutorial 的每一步（舊教學整套拿掉，C.tutorial 本身不動）');
-  ok(ST.length > 0 && ST.every(s => /^s[1-6][a-z]$/.test(s.id) && !(T.steps || []).some(y => y.id === s.id)) && new Set(ST.map(s => s.id)).size === ST.length && ST.every((s, k) => !k || s.id > ST[k - 1].id), '.tut.steps：id 要 s1a、s1b…（第幾手＋順序），照順序、不跟 C.tutorial 撞');
+  ok(ST.length > 0 && ST.every(s => /^s[1-7][a-z]$/.test(s.id) && !(T.steps || []).some(y => y.id === s.id)) && new Set(ST.map(s => s.id)).size === ST.length && ST.every((s, k) => !k || s.id > ST[k - 1].id), '.tut.steps：id 要 s1a、s1b…（第幾手＋順序），照順序、不跟 C.tutorial 撞');
   for (const t of TIERS) {
     const L0 = ST.filter(s => !s.tier || [].concat(s.tier).includes(t)), kind = s => { const a = s.allow || {}; return a.apex ? 'apex:' + a.apex : a.throw ? 'throw' : a.pick || a.free || a.chip ? 'pick' : s.kind; };
-    for (let h = 1; h <= 6; h++) {
+    for (let h = 1; h <= 7; h++) {
       const al = L0.filter(s => +s.id[1] === h).map(kind), w = '.tut.steps ' + t + ' 第 ' + h + ' 手';
       ok(al.filter(k => k === 'throw').length === 1 && al.indexOf('pick') >= 0 && al.indexOf('pick') < al.indexOf('throw'), w + '：先點一張、再出，剛好出一張；現在 ' + al.join(' '));
       ok(al.lastIndexOf('do') < 0, w + '：操作步要寫清楚放行什麼（allow）');
-      if (h === 6) ok(['apex:open', 'apex:use', 'pick', 'throw'].every((k, i, l) => al.indexOf(k) >= 0 && (!i || al.indexOf(k) > al.indexOf(l[i - 1]))), w + ' 的順序要是：點名盤 → 播 → 點唱片 → 出（名盤用完照樣出一張）；現在 ' + al.join(' '));
-      else ok(!al.some(k => /^apex/.test(k)), w + '：名盤留到第 6 手才教');
+      if (h === 7) ok(['apex:open', 'apex:use', 'pick', 'throw'].every((k, i, l) => al.indexOf(k) >= 0 && (!i || al.indexOf(k) > al.indexOf(l[i - 1]))), w + ' 的順序要是：點名盤 → 播 → 點唱片 → 出（名盤用完照樣出一張）；現在 ' + al.join(' '));
+      else ok(!al.some(k => /^apex/.test(k)), w + '：名盤留到第 7 手才教');
     }
     ok(L0.length && L0[L0.length - 1].learn === 'L6', '.tut.steps ' + t + ' 最後一步學 L6');
-    ok(['L1', 'L2', 'L3', 'L4', 'L5'].every((L, i) => L0.filter(s => s.learn === L).length === 1 && L0.find(s => s.learn === L).id[1] === String(i + 1)), '.tut.steps ' + t + '：第 1–5 手各學一條 L1–L5');
+    ok(['L1', 'L2', 'L3', 'L4', 'L5'].every((L, i) => L0.filter(s => s.learn === L).length === 1 && L0.find(s => s.learn === L).id[1] === String([1, 2, 3, 4, 6][i])), '.tut.steps ' + t + '：第 1–4、6 手各學一條 L1–L5');
+    ok(L0.filter(s => s.allow && s.allow.pick === 'alt').map(s => s.id[1]).join() === '5', '.tut.steps ' + t + '：換屬性在第 5 手（三種相剋都教完之後；店主 2026-12-29）');
     for (const s of L0) { const tx = s.text && typeof s.text === 'object' ? s.text[t] : s.text; ok(typeof tx === 'string' && tx && clen(plain(tx)) <= 25 && !OLDSAY.test(plain(tx)), '.tut.steps.' + s.id + '（' + t + '）：要有一句、≤25 字、不提 7 星、丟、同色，數字只有 {p} {e} {d} {hp}：' + tx); }
   }
   ST.forEach(s => {
@@ -2861,7 +2862,7 @@ export function ace10Problems(C, E) {
   for (const [x, y] of [['lose', 'nolose'], ['far', 'near']]) ok(ST.filter(s => s.when === x).length === ST.filter(s => s.when === y).length, '.tut.steps：when ' + x + '／' + y + ' 要成對（不然有的走法老闆沒話講）');
   for (const L of ['L1', 'L5', 'L6']) ok((U.learned || {})[L] && !OLDSAY.test(U.learned[L]) && clen(U.learned[L]) <= 16, '.tut.learned.' + L + ' 要有、≤16 字、不提 7 星');
   for (const [k, v] of Object.entries(U.short || {})) ok(typeof v === 'string' && v && (U.learned || {})[k] && clen(v) < clen(U.learned[k]), '.tut.short.' + k + '：規則卡用的短版，要比 learned 那一條短');
-  ok(Array.isArray(U.words) && U.words.length === 5 && U.words.every((x, i, l) => Array.isArray(x) && x.every(k => ['tie', 'win', 'lose', 'hard'].includes(k)) && (!i || l[i - 1].every(k => x.includes(k)))), '.tut.words：第 1–5 手看得到哪幾種標籤，一手只能多不能少（第 6 手全部）');
+  ok(Array.isArray(U.words) && U.words.length === 6 && U.words.every((x, i, l) => Array.isArray(x) && x.every(k => ['tie', 'win', 'lose', 'hard'].includes(k)) && (!i || l[i - 1].every(k => x.includes(k)))), '.tut.words：第 1–6 手看得到哪幾種標籤，一手只能多不能少（第 7 手全部）');
   for (const k of ['lose', 'tie', 'hard', 'ace', 'later', 'less', 'loseAlt', 'tieAlt', 'hardAlt', 'solo', 'soloTie', 'soloAlt', 'hp', 'leave', 'where']) ok(typeof (U.say || {})[k] === 'string' && U.say[k] && clen(U.say[k]) <= 25 && !OLDSAY.test(U.say[k]), '.tut.say.' + k + ' 要有一句（≤25 字）');
   for (const t of TIERS) {
     const X = SIX[t], w = '.tut.six.' + t; if (!ok(obj(X), w + ' 要有')) continue;
@@ -2874,7 +2875,11 @@ export function ace10Problems(C, E) {
     ok(BEAT[a] === p.attr, w + '：你出的要剋他真的出的（' + a + ' 剋 ' + BEAT[a] + '，他出 ' + p.attr + '）');
     if (mine) ok(his[p.attr] - mine[a] < 2, w + '：差 2 星剋不動（你 ' + mine[a] + '、他 ' + his[p.attr] + '）'); else ok(AB[L[t][0]].op === 'theirStar', w + '：上一手剋不動的那張要剋得動，名盤得是 theirStar');
     const hit = mine ? mine[a] : his[p.attr], EX = X.expect || {}; ok(EX.kind === 'counter' && EX.toE === hit && EX.toP === 0, w + '.expect 要是 {counter, toE ' + hit + ', toP 0}');
-    const sum = (((T.expect || {})[t]) || []).slice(0, 5).reduce((n, x) => n + ((x && x.toE) | 0), 0); ok(Number.isInteger(X.hp) && sum < X.hp && sum + hit >= X.hp, w + '.hp＝' + X.hp + '：前五手扣 ' + sum + '、這一手扣 ' + hit + '，要剛好這一手倒');
+    const W = X.swap || {}, wp = W.play || {}, wh = CARDS[wp.id] || {}, wk = W.pick || {}, wm = CARDS[wk.id] || {}, WH = [...((C.hints || {})[(W.hint || '-')[0]] || [])].find(h => h.id === W.hint);      // 第 5 手換屬性
+    ok(deck.includes(wp.id) && wh[wp.attr] === peak(wh) && WH && W.hint[0] === wp.attr, w + '.swap.play／hint：他牌單裡的卡、出最高的屬性、提示照實');
+    ok(wk.swap === true && ((C.gifts || {})[t] || []).includes(wk.id) && BEAT[wk.attr] === wp.attr && BEAT[wp.attr] === ATTRS.find(a => wm[a] === peak(wm)) && wm[wk.attr] < peak(wm) && wh[wp.attr] - wm[wk.attr] < 2, w + '.swap.pick：老闆送的那張，最高的屬性被他剋、改出別種（不是最高）就剋他、星數沒差到 2 顆');
+    ok(JSON.stringify(W.expect) === JSON.stringify({ kind: 'counter', toE: wm[wk.attr], toP: 0 }), w + '.swap.expect 要是 {counter, toE ' + wm[wk.attr] + ', toP 0}');
+    const sum = (((T.expect || {})[t]) || []).slice(0, 5).reduce((n, x) => n + ((x && x.toE) | 0), 0) + ((W.expect || {}).toE | 0); ok(Number.isInteger(X.hp) && sum < X.hp && sum + hit >= X.hp, w + '.hp＝' + X.hp + '：前六手扣 ' + sum + '、這一手扣 ' + hit + '，要剛好這一手倒');
   }
   // 引擎算出來的
   if (A.on && C.assist && C.assist.on && typeof E.abilityOf === 'function') for (const id of all.concat(KEEP)) { const ab = E.abilityOf(C, id); ok(ab && ab.op === AB[id].op && ab.name === AB[id].name && ab.text === AB[id].text && ab.short === AB[id].short, '：engine abilityOf(' + id + ') 沒照這一份'); }

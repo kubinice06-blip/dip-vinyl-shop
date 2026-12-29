@@ -2565,7 +2565,7 @@
     }
     return d;
   }
-  // v10 教學（content.v9.ace.tut；店主 2026-12-22「一開始的教學也沒有用到我後來更正的輔助牌模式」）：第 1–5 手照 C.tutorial 一字不差；第 6 手換成「先用王牌、再出一張」，三派各一套劇本
+  // v10 教學（content.v9.ace.tut；店主 2026-12-22「一開始的教學也沒有用到我後來更正的輔助牌模式」）：前面照 C.tutorial；最後一手換成「先用王牌、再出一張」，三派各一套劇本；第 4 手後面插一手換屬性（six[派].swap）＝一共七手
   //   回跟 C.tutorial 同形狀的一份：hp、plays、hints、script[派]、expect[派]、steps、learned 換過，其他照原本。沒開（?v9=0、?apex=0 那一條由呼叫的人判斷）＝原本那一份
   const TUT10 = new WeakMap();
   function tutOf(content, tier) {
@@ -2579,6 +2579,7 @@
     if (X.keep) sc.plays[k - 1].keep = true;
     if (Array.isArray(X.again)) sc.again = X.again.slice();
     const ex = clone((T.expect && T.expect[tier]) || []); ex[k] = clone(X.expect);
+    if (isPlain(X.swap)) { const W = X.swap; sc.plays.splice(4, 0, clone(W.play)); sc.hints.splice(4, 0, W.hint); sc.pick.splice(4, 0, clone(W.pick)); ex.splice(4, 0, clone(W.expect)); }   // 三種相剋教完插一手「換屬性」（店主 2026-12-29）：後面兩手往後挪
     const drop = new Set(U.drop || []);
     return M.by[tier] = Object.assign({}, T, { v10: true, hp: X.hp, plays: sc.plays.map(p => ({ id: p.id, attr: p.attr })), hints: sc.hints.slice(),
       script: Object.assign({}, T.script, { [tier]: sc }), expect: Object.assign({}, T.expect, { [tier]: ex }),

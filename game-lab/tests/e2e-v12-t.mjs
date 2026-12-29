@@ -1,8 +1,8 @@
-// tests/e2e-v12-t.mjs — v12 教學六手在瀏覽器裡：看得到、講得對、點錯有回應、不空等、跳過、重看（dev/v12 T 線 T-1～T-7、T-9）
+// tests/e2e-v12-t.mjs — v12 教學七手在瀏覽器裡：看得到、講得對、點錯有回應、不空等、跳過、重看（dev/v12 T 線 T-1～T-7、T-9）
 // 跑法：LAB_BASE=http://localhost:8801 V12T=walk LAB_TIER=pearl LAB_SIZES=375x548 node tests/e2e-v12-t.mjs
 //   一段一段跑，每段 ≤110 秒（預設只跑 walk 的經典流 390×664）：
-//   V12T=walk   照手指走完六手（真人速度；一個尺寸一派約 35 秒）。LAB_TIER＝hall／pearl／heresy；V12T_FREE＝自己挑的那一步挑第幾張「剋他」（0 起算）；V12T_PICKS=ooh＝特價區那三張挑哪幾種（c 經典、o 冷門、h 硬蕊；沒給＝種好的那一份）；
-//               替身那兩句：LAB_TIER=heresy V12T_PICKS=ooh（沒挑經典 → 第 4 手 s4b 框相剋圖）、LAB_TIER=pearl V12T_PICKS=ooo V12T_FREE=2（第 6 手挑到只差 1 星那張 → s6k）；V12T_SHOT=<資料夾>＝每一步存一張圖
+//   V12T=walk   照手指走完七手（真人速度；一個尺寸一派約 35 秒）。LAB_TIER＝hall／pearl／heresy；V12T_FREE＝自己挑的那一步挑第幾張「剋他」（0 起算）；V12T_PICKS=ooh＝特價區那三張挑哪幾種（c 經典、o 冷門、h 硬蕊；沒給＝種好的那一份）；
+//               替身那兩句：LAB_TIER=heresy V12T_PICKS=ooh（沒挑經典 → 第 4 手 s4b 框相剋圖）、LAB_TIER=pearl V12T_PICKS=ooo V12T_FREE=2（第 7 手挑到只差 1 星那張 → s7k）；V12T_SHOT=<資料夾>＝每一步存一張圖
 //   V12T=wrong  點錯：背景、還沒教的「剋他」、王牌、被剋、比星、打開後底下那排、第二次還是錯與 6 秒沒動伸手指（約 60 秒）。LAB_TIER=pearl V12T_PICKS=ooh＝多一張星數少的「剋他」（只收大的那張，點小的回為什麼）
 //   V12T=skip   跳過教學：聲望直接換成 10／10（不演成被扣）、標籤全開、老闆一句不擋手、重新整理還在（約 45 秒）
 //   V12T=direct 選單第一個選項底下那行小字；直接選「手伸進袋子」那場的第 1、2 手老闆各一句（約 70 秒；走真的序章）
@@ -24,7 +24,7 @@ const J = x => JSON.stringify(x), PART = process.env.V12T || 'walk', TIER = proc
 const errs = page => (page._errors || []).filter(e => !/favicon/.test(e));
 const sizes = process.env.LAB_SIZES ? SIZES : PART === 'rules' ? [[390, 664], [375, 548], [430, 932], [360, 640], [393, 671]] : [[390, 664]];
 const BEFORE = { hall: 32460, pearl: 32690, heresy: 32970 };      // 改版前（v142）同一種點法、390×664 的總時間（毫秒）
-const WORDS = [['比星'], ['比星', '剋他'], ['比星', '剋他'], ['比星', '剋他', '被剋'], ['比星', '剋他', '被剋', '難剋'], ['比星', '剋他', '被剋', '難剋']];
+const WORDS = [['平手'], ['平手', '剋'], ['平手', '剋'], ['平手', '剋', '被剋'], ['平手', '剋', '被剋'], ['平手', '剋', '被剋', '難剋'], ['平手', '剋', '被剋', '難剋']];
 if (SHOT) fs.mkdirSync(SHOT, { recursive: true });
 
 // 進教學那一場（種好的序章存檔）
@@ -60,7 +60,7 @@ const probe = page => page.evaluate(() => {
 const over = (a, b, p = 1) => !!(a && b && a[0] < b[2] - p && a[2] > b[0] + p && a[1] < b[3] - p && a[3] > b[1] + p);
 const area = (a, b) => over(a, b, 0) ? (Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * (Math.min(a[3], b[3]) - Math.max(a[1], b[1])) : 0;
 const lit = (r, holes) => { if (!r) return false; const A = (r[2] - r[0]) * (r[3] - r[1]); let s = 0; for (let x = 0; x < 6; x++) for (let y = 0; y < 6; y++) { const X = r[0] + (r[2] - r[0]) * (x + 0.5) / 6, Y = r[1] + (r[3] - r[1]) * (y + 0.5) / 6; if (holes.some(h => X >= h[0] - 1 && X <= h[2] + 1 && Y >= h[1] - 1 && Y <= h[3] + 1)) s++; } return A > 0 && s >= 32; };   // 36 點裡 32 點以上在亮的地方
-const isRes = id => /^s(1e|2c|3c|4[ef]|5[de]|6[ijk])$/.test(id);
+const isRes = id => /^s(1e|2c|3c|4[ef]|5d|6[de]|7[ijk])$/.test(id);
 
 // 頁面裡每一格記：現在哪一步、可以點了沒；點下去的時間；機器掉的格子（兩格本來隔 17 ms，超過 30 ms 就把多的記下來；遊戲自己多等的時候格子照常走，扣不掉）
 const CLOCK = () => {
@@ -101,8 +101,8 @@ async function walk(browser, w, h) {
       // W3 泡泡、小卡不蓋
       const key = { '要點的東西': p.mode === 'do' ? p.ptR : null, '出這張': p.go };
       if (isRes(st.id)) Object.assign(key, { '你那張封面': p.covP, '他那張封面': p.covE, '你的星數': p.whoP, '他的星數': p.whoE, '結果框': p.call, '他的聲望': p.last && p.last.toE ? p.hpE : null, '你的聲望': p.last && p.last.toP ? p.hpP : null });
-      else if (st.id !== 's1a' && !(st.id === 's6d' && TIER !== 'heresy')) Object.assign(key, { '他那一排封套': p.sleeves, '他那句話': p.hint });      // s1a 講聲望、s6d 經典流講你的聲望、冷門流講台上那一排：他那邊暗著，不算
-      if (st.id === 's1a') Object.assign(key, { '他的聲望': p.hpE, '你的聲望': p.hpP }); if (st.id === 's6d' && TIER === 'hall') key['你的聲望'] = p.hpP;
+      else if (st.id !== 's1a' && !(st.id === 's7d' && TIER !== 'heresy')) Object.assign(key, { '他那一排封套': p.sleeves, '他那句話': p.hint });      // s1a 講聲望、s7d 經典流講你的聲望、冷門流講台上那一排：他那邊暗著，不算
+      if (st.id === 's1a') Object.assign(key, { '他的聲望': p.hpE, '你的聲望': p.hpP }); if (st.id === 's7d' && TIER === 'hall') key['你的聲望'] = p.hpP;
       for (const [n, r] of Object.entries(key)) { if (over(p.bub, r)) bad.w3.push(`${at} 泡泡蓋到${n} ${J(p.bub)}／${J(r)}`); for (const c of p.learn) if (over(c, r)) bad.w3.push(`${at} 小卡蓋到${n} ${J(c)}／${J(r)}`); }
       // 台上的標籤：要挑、要點、在講標籤的那幾步都不能蓋（s1a 講聲望、s1b 講他那一排：台上那一排還沒輪到，暗著）
       if (!isRes(st.id) && !p.open && !/^s1[ab]$/.test(st.id)) for (const r of p.wordR) { if (over(p.bub, r)) bad.w3.push(`${at} 泡泡蓋到標籤 ${J(p.bub)}／${J(r)}`); for (const c of p.learn) if (over(c, r)) bad.w3.push(`${at} 小卡蓋到標籤 ${J(c)}／${J(r)}`); }
@@ -120,7 +120,7 @@ async function walk(browser, w, h) {
         for (const x of nums) if (!new RegExp('(^|\\D)' + x + '(\\D|$)').test(on)) bad.w4.push(`${at} 的 ${x} 畫面上找不到（${on}）`);
         if (/你 (\d+)、他 (\d+)/.test(p.text) && !(p.whoTx[0].includes(RegExp.$1) && p.whoTx[1].includes(RegExp.$2))) bad.w4.push(at + ' 星數跟底下那兩行對不上 ' + p.whoTx.join('｜'));
       } else if (p.mode === 'say' || p.mode === 'do') {
-        const need = { s1a: [p.hpE, p.hpP], s1b: [p.sleeves, p.hint], s4b: [p.triR, p.said], s6d: TIER === 'hall' ? [p.hpP] : TIER === 'pearl' ? p.strip : [p.hint] }[st.id] || (p.mode === 'do' ? [p.point && /^card/.test(p.point) ? p.strip[+p.point.slice(5)] : p.ptR].filter(Boolean) : []);
+        const need = { s1a: [p.hpE, p.hpP], s1b: [p.sleeves, p.hint], s4b: [p.triR, p.said], s7d: TIER === 'hall' ? [p.hpP] : TIER === 'pearl' ? p.strip : [p.hint] }[st.id] || (p.mode === 'do' ? [p.point && /^card/.test(p.point) ? p.strip[+p.point.slice(5)] : p.ptR].filter(Boolean) : []);
         for (const r of need) if (!lit(r, p.holes)) bad.w4.push(`${at} 在講的東西沒有亮 ${J(r)} 洞 ${J(p.holes)}`);
       }
       // W5 標籤
@@ -128,21 +128,21 @@ async function walk(browser, w, h) {
         const okw = WORDS[p.n - 1], x = p.words.filter(z => z && !okw.includes(z)); if (x.length) bad.w5.push(`${st.id} 第 ${p.n} 手台上出現還沒教的「${x.join('、')}」`);
         if (st.id === 's4b' && p.words.includes('被剋')) bad.w5.push('台上明明有「被剋」，卻走替身那一句');
         for (const m of (p.text || '').matchAll(/『(.+?)』/g)) if (st.id !== 's4b' && !p.words.includes(m[1])) bad.w5.push(`${at} 台上沒有寫「${m[1]}」（${p.words.join('｜')}）`);
-        if (st.id === 's6d' && TIER === 'pearl' && !(p.words.length === 5 && p.words.every(z => z === '剋他'))) bad.w5.push(at + ' 不是整排都「剋他」 ' + p.words.join('｜'));
+        if (st.id === 's7d' && TIER === 'pearl' && !(p.words.length === 5 && p.words.every(z => z === '剋'))) bad.w5.push(at + ' 不是整排都「剋他」 ' + p.words.join('｜'));
       }
       const sc = await noScroll(page); if (!scrollOk(sc)) bad.w7.push(st.id + ' ' + J(sc));
       await sleep(60);
       await tutTap(page, w, h, st, { free: FREE });
     }
     const fin = await page.evaluate(() => { const D = window.DipLabDuel.api() && window.DipLabDuel.api().duel(), X = window.__v12; return { over: D && D.over, n: D && D.log.length, learned: Object.keys(window.__lab.save.learned || {}).length, ev: X.ev, taps: X.taps, stall: X.stall }; });
-    if (!(st && st.end && fin.over && fin.over.win && fin.over.by === 'hp' && fin.n === 6)) bad.w1.push('最後 ' + J(st) + ' ' + J(fin.over) + ' 第 ' + fin.n + ' 手'); if (fin.learned !== 6) bad.w1.push('學會 ' + fin.learned + ' 張');
+    if (!(st && st.end && fin.over && fin.over.win && fin.over.by === 'hp' && fin.n === 7)) bad.w1.push('最後 ' + J(st) + ' ' + J(fin.over) + ' 第 ' + fin.n + ' 手'); if (fin.learned !== 6) bad.w1.push('學會 ' + fin.learned + ' 張');
     // W6 節奏：這支每一步都多等一下才點（看圖、量東西），所以只看「點下去 → 下一步可以點」
     const slow = [], rows = []; let sum = 0;
     fin.ev.forEach((e, i) => { const tp = fin.taps.filter(t => t <= e.shown).pop(), L = list.find(x => x.id === e.id) || {}; if (tp == null || e.can == null || !i) return;
-      const st0 = fin.stall.filter(s => s[0] >= tp - 60 && s[0] <= e.can).reduce((a, s) => a + s[1], 0), ms = Math.round(e.can - tp - st0), first = /^s[2-6]a$|^s4b$|^s6b$/.test(e.id) && L.kind === 'say', lim = e.id === 's6i' && TIER === 'heresy' ? 3000 : L.bump || L.after || e.id === 's1e' ? 2600 : first ? 650 : 350; sum += e.can - tp;
+      const st0 = fin.stall.filter(s => s[0] >= tp - 60 && s[0] <= e.can).reduce((a, s) => a + s[1], 0), ms = Math.round(e.can - tp - st0), first = /^s[2-7]a$|^s4b$|^s7b$/.test(e.id) && L.kind === 'say', lim = e.id === 's7i' && TIER === 'heresy' ? 3000 : L.bump || L.after || e.id === 's1e' ? 2600 : first ? 650 : 350; sum += e.can - tp;
       rows.push(e.id + ' ' + ms); if (ms > lim) slow.push(`${e.id} ${ms} ms（要 ≤${lim}）`); });
     const total = Math.round(sum);
-    record('W1', size, !bad.w1.length, bad.w1.join('；') || `走過 ${seen.length} 步（${seen.join(' ')}）、第 6 手他歸零、學會六張`);
+    record('W1', size, !bad.w1.length, bad.w1.join('；') || `走過 ${seen.length} 步（${seen.join(' ')}）、第 7 手他歸零、學會六張`);
     record('W2', size, !bad.w2.length, bad.w2.join('；') || '泡泡都 ≤2 行、沒有孤字、沒切');
     record('W3', size, !bad.w3.length, bad.w3.join('；') || '泡泡與小卡沒蓋到要看的東西');
     record('W4', size, !bad.w4.length, bad.w4.join('；') || '在講的東西都亮著、唸的數字畫面上都有');
@@ -185,7 +185,7 @@ async function wrong(browser, w, h) {
     for (const x of T) if (x.i !== tgt) { const r = await poke(page, await stripXY(page, x.i)); expect('x1', '第 1 手點' + (x.tag === 'win' ? '別張剋他' : '別張'), r, x.tag === 'win' ? SAY.later : BASE, b); if (r.open) bad.x1.push('別張被打開了'); if (r.point !== b.point) bad.x1.push('手指跑到 ' + r.point); await sleep(330); }
     expect('x1', '第 1 手點名盤', await poke(page, await stripXY(page, 'ace')), SAY.ace, b); await shotTo(page, `wrong-${TIER}-${w}x${h}-1ace`); await sleep(330);
     await goTo(page, w, h, 's1d'); b = await look(page);
-    for (const x of T) if (x.i !== tgt) { const r = await poke(page, await midXY(page, `.dl .v9tab[data-i="${x.i}"]`)); expect('x1', '第 1 手打開後點底下' + (x.tag === 'win' ? '剋他' : '別張'), r, x.tag === 'win' ? SAY.later : BASE, b); if (r.go !== b.go) bad.x1.push('大封面換成別張了'); await sleep(330); }
+    for (const x of T) if (x.i !== tgt) { const r = await poke(page, await midXY(page, `.dl .v9tab[data-i="${x.i}"]`)); expect('x1', '第 1 手打開後點底下' + (x.tag === 'win' ? '剋' : '別張'), r, x.tag === 'win' ? SAY.later : BASE, b); if (r.go !== b.go) bad.x1.push('大封面換成別張了'); await sleep(330); }
     expect('x1', '第 1 手點改出', await poke(page, await midXY(page, '.dl .v9alt')), BASE, b); await sleep(330);
     // X2：第 4 手自己挑
     await goTo(page, w, h, 's4c'); b = await look(page); T = await tagsOf(page);
@@ -197,7 +197,7 @@ async function wrong(browser, w, h) {
     const ws = []; for (const x of W) ws.push(await stripXY(page, x.i));
     if (!r.hand || r.point !== 't:win') bad.x2.push('第二次點錯手指沒伸出來 ' + J(r)); else if (!ws.some(q => r.hand[2] > q.l && r.hand[0] < q.r && (r.hand[0] + r.hand[2]) / 2 > q.l - 6 && (r.hand[0] + r.hand[2]) / 2 < q.r + 22)) bad.x2.push('手指不在寫「剋他」的那張上 ' + J(r.hand) + ' ' + J(ws));
     expect('x2', '第 4 手點名盤', await poke(page, await stripXY(page, 'ace')), SAY.ace, b); await sleep(330);
-    // 冷門流只收星數最多的那張「剋他」（另一張留到第 5 手會多一張「剋他」）：點少的那張＝說清楚為什麼，不打開
+    // 冷門流只收星數最多的那張「剋他」（另一張留到第 6 手會多一張「剋他」）：點少的那張＝說清楚為什麼，不打開
     const less = TIER === 'pearl' ? W.filter(x => x.star < Math.max(...W.map(y => y.star))) : [];
     for (const x of less) { r = await poke(page, await stripXY(page, x.i)); expect('x2', '第 4 手點星數少的剋他', r, SAY.less, b); if (r.open) bad.x2.push('星數少的那張打開了'); await shotTo(page, `wrong-${TIER}-${w}x${h}-4less`); await sleep(330); }
     if (/h/.test(PICKS) && TIER === 'pearl' && !less.length) bad.x2.push('挑了硬蕊卻沒有星數少的「剋他」可以點 ' + J(W));
@@ -218,7 +218,7 @@ async function wrong(browser, w, h) {
     const hx = b.hand; await page.touchscreen.tap(hx[0] + 6, hx[1] - 6); await goTo(page, w, h, 's4d'); await tapAt(page, 'dt:v9-go'); await goTo(page, w, h, 's4e');
     const c = await page.evaluate(() => { const d = window.DipLabDuel.api().duel(), l = d.log[d.log.length - 1]; return { n: l.n, toE: l.toE, toP: l.toP, hp: d.e.hp }; }); if (!(c.n === 4 && c.toE > 0 && !c.toP && c.hp === hp - c.toE)) bad.x3.push('第 4 手沒剋中 ' + J(c));
     record('X1', size, !bad.x1.length, bad.x1.join('；') || '第 1 手點錯：照那張回一句，不打開、手指不跑、背景不罵');
-    record('X2', size, !bad.x2.length, bad.x2.join('；') || `第 4 手自己挑：點「${first.tag === 'lose' ? '被剋' : '比星'}」「${second.tag === 'lose' ? '被剋' : '比星'}」各回一句，第二次才伸手指`);
+    record('X2', size, !bad.x2.length, bad.x2.join('；') || `第 4 手自己挑：點「${first.tag === 'lose' ? '被剋' : '平手'}」「${second.tag === 'lose' ? '被剋' : '平手'}」各回一句，第二次才伸手指`);
     record('X3', size, !bad.x3.length, bad.x3.join('；') || '打開之後點別張、改出別種，照那一張回；出得去、剋中他 −' + c.toE);
     record('X4', size, !bad.x4.length, bad.x4.join('；') || `重新整理接在 ${s4.id}；${(ms / 1000).toFixed(1)} 秒沒動手指才伸`);
     record('X5', size, !errs(page).length, errs(page).length ? J(errs(page)) : '沒有錯誤；' + [...new Set(said)].join('、'));
@@ -227,7 +227,7 @@ async function wrong(browser, w, h) {
 }
 
 // 標籤寫的跟引擎算的一不一樣（四種全看得到＝教學放手之後）
-const WORD = { win: '剋他', lose: '被剋', tie: '比星', hard: '難剋' };
+const WORD = { win: '剋', lose: '被剋', tie: '平手', hard: '難剋' };
 const board = page => page.evaluate(() => {
   const A = window.DipLabDuel.api(), d = A.duel(), T = window.DipLabTut.debug(), tip = document.querySelector('#tutTip .tut-tip'), R = e => { const b = e.getBoundingClientRect(); return b.width > 1 && b.height > 1 ? [b.left, b.top, b.right, b.bottom].map(v => Math.round(v * 10) / 10) : null; }, on = tip && !tip.hidden && +getComputedStyle(tip).opacity > 0.05, ring = document.querySelector('#tutTip .tip-ring');
   return { n: d.n, eHp: d.e.hp, eMax: d.e.max, script: !!d.script, active: T.active, hpTx: (document.querySelector('.dl-e .hpn') || {}).textContent.replace(/[^\d/]/g, ''), tags: A.view().words.map(x => x && x.tag), words: [...document.querySelectorAll('.dl .tiles .tile:not(.gone):not(.ace)')].map(t => ([...t.querySelectorAll('.v9w')].map(x => x.textContent.trim()).filter(Boolean)[0] || '')),
@@ -255,7 +255,7 @@ async function skip(browser, w, h) {
   try {
     await page.addInitScript(hpRec); await enterTut(page, TIER); const SAY = await page.evaluate(() => window.DipLabContent.v9.ace.tut.say);
     await goTo(page, w, h, 's1a'); const b0 = await board(page), t0 = await page.evaluate(() => performance.now()), full = b0.hpTx.split('/')[1];
-    if (b0.words.some(x => x && x !== '比星')) bad.k1.push('第 1 手已經看得到別的標籤 ' + b0.words.join('｜'));
+    if (b0.words.some(x => x && x !== '平手')) bad.k1.push('第 1 手已經看得到別的標籤 ' + b0.words.join('｜'));
     await tapAt(page, '.tut-skip'); await page.waitForFunction(() => { const e = document.querySelector('.dl-e .hpn'); return e && /10\/10/.test(e.textContent); }, null, { timeout: 6000 }).catch(() => {}); await sleep(700);
     let b = await board(page), tr = await hpSince(page, t0), nums = [...new Set(tr.map(x => x.split(' ')[1]))]; await shotTo(page, `skip-${TIER}-${w}x${h}-1`);
     if (b.eHp !== 10 || b.eMax !== 10 || b.hpTx !== '10/10') bad.k1.push(`他的聲望 ${b.hpTx}（引擎 ${b.eHp}/${b.eMax}）`); if (nums.some(x => +x < 99)) bad.k1.push('條掉下去過＝看起來像被扣 ' + J(tr)); if (tr.some(x => x.startsWith('10/' + full))) bad.k1.push('閃過一下 10/' + full + '＝看起來像被扣 ' + J(tr));
@@ -366,5 +366,5 @@ try {
   for (const [w, h] of sizes) await RUN[PART](browser, w, h);
 } finally { await browser.close(); }
 const bad = results.filter(r => !r.ok);
-console.log('\n教學六手（' + PART + '）：' + (results.length - bad.length) + '／' + results.length + ' 通過');
+console.log('\n教學七手（' + PART + '）：' + (results.length - bad.length) + '／' + results.length + ' 通過');
 process.exit(bad.length ? 1 : 0);

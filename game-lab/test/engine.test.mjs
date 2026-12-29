@@ -12225,11 +12225,11 @@ section('71 v10 名盤融進牌桌（店主 2026-12-22；content C.v9.ace）：�
     for (const tut of [true, false]) for (const t of TIERS) { const r = EN.newRun(K, { seedKey: 'pro10', runNo: 1, ace: t, prologue: true, v7Prologue: true }); EN.choose(r, K, EN.bargainPolicy(r, K)); const d = EN.startFight(r, K, tut ? { tutorial: true } : {}).duel;
       ok(!d.p.enc && d.p.ability.v10 && d.p.ability.card === A.list[t][0], '序章那一場（' + (tut ? '教學' : '直接打') + '・' + t + '）：帶的就是那張名盤、沒有 B 面', d.p.enc); } }
 
-  // ---- 教學：第 1–5 手他出什麼、提示、你手上那幾張一字不差，第 6 手換成「先播王牌、再出一張」；老闆講的步驟整套是新劇本（v12） ----
-  for (const t of TIERS) { const T0 = K.tutorial, T = EN.tutOf(K, t), a = T0.script[t], b = T.script[t], k = a.plays.length - 1;
+  // ---- 教學：第 1–4、6 手他出什麼、提示、你手上那幾張一字不差（第 5 手換屬性是 2026-12-29 插進去的），第 7 手換成「先播王牌、再出一張」；老闆講的步驟整套是新劇本（v12） ----
+  for (const t of TIERS) { const T0 = K.tutorial, T = EN.tutOf(K, t), a = T0.script[t], b = T.script[t], k = a.plays.length - 1, w = l => l.slice(0, 4).concat(l.slice(5, k + 1));
     ok(EN.tutOf(KO, t) === KO.tutorial && T.v10 === true && EN.tutOf(K, t) === T, '教學・' + t + '：關著＝原本那份物件；開著＝合好的那份（快取）');
-    ok(J(b.plays.slice(0, k).map(p => [p.id, p.attr])) === J(a.plays.slice(0, k).map(p => [p.id, p.attr])) && J(b.hints.slice(0, k)) === J(a.hints.slice(0, k)) && J(b.pick.slice(0, k)) === J(a.pick.slice(0, k)) && J(T.expect[t].slice(0, k)) === J(T0.expect[t].slice(0, k)), '教學・' + t + '：第 1–5 手跟原本一樣');
-    ok(J(A.tut.drop) === J(T0.steps.map(x => x.id)) && J(T.steps) === J(A.tut.steps) && [1, 2, 3, 4, 5, 6].every(h => T.steps.some(x => x.id[1] === String(h))) && /名盤/.test(T.learned.L6) && !/7 星/.test(T.learned.L6), '教學・' + t + '：舊的每一步都拿掉、換成六手新劇本（丟 7 星名盤那幾步也在裡面）'); }
+    ok(J(w(b.plays).map(p => [p.id, p.attr])) === J(a.plays.slice(0, k).map(p => [p.id, p.attr])) && J(w(b.hints)) === J(a.hints.slice(0, k)) && J(w(b.pick)) === J(a.pick.slice(0, k)) && J(w(T.expect[t])) === J(T0.expect[t].slice(0, k)), '教學・' + t + '：第 1–4、6 手跟原本一樣');
+    ok(J(A.tut.drop) === J(T0.steps.map(x => x.id)) && J(T.steps) === J(A.tut.steps) && [1, 2, 3, 4, 5, 6, 7].every(h => T.steps.some(x => x.id[1] === String(h))) && /名盤/.test(T.learned.L6) && !/7 星/.test(T.learned.L6), '教學・' + t + '：舊的每一步都拿掉、換成七手新劇本（丟 7 星名盤那幾步也在裡面）'); }
 
   // ---- 換王牌、退出名單的那張、舊存檔 ----
   { const own = TIERS.flatMap(t => A.list[t]), un = { tiers: TIERS.slice(), start: 'hall', apex: own };
