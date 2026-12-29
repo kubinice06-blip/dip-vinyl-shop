@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-29｜dip-vinyl-shop＋KV｜補 Spotify 連結 w88：新增 332 張，撤 2 個配錯的試聽
+
+- **摘要**：接續用 Apple 正式盤名搜 Spotify，每軌秒數比對後審稿。缺口 4,034 → **3,702**（卡池 23,286）。古典的正式盤名已搜完，非古典還有 496 張可搜。
+- **試聽**：Peter Brötzmann《Solo》、Shuko & F. of Audiotreats《Cookies & Cream》配到別張，撤下。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`rv-batches/sp-209.json`、`sp-dec-209.json`、`sp-durrev.mjs`、`pv-withdraw-1229.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回 332/332；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
 ### 2026-12-29｜dip-vinyl-shop｜唱片櫃優化規劃書（只有規劃，還沒動工）
 
 - 店主：「擬出規劃書優化這項功能 結合現有功能」。新檔 `COLLECTION_PLAN.md`：把「抽過的 → 想要的 → 收進的」接成一條線，分四期（收得進來／找得到、開得快／想要清單接到店裡／櫃子會帶路），§6 有四題等店主決定。

@@ -1381,7 +1381,9 @@
  },
  "cover6:era|era": {
   "verdict": "reject",
-  "reason": "reject：2002 年合輯型的重編版，含多首 remix、曲序也改過，不是 1996 年原專輯的曲目。"
+  "reason": "主線審（12-29）：2002 年重編版，多了 remix、又少了原盤的曲子",
+  "rules": "main-1229",
+  "id": "5rHf6zD4ct5IkzoQL4S8p6"
  },
  "cover6:terry riley|in c": {
   "verdict": "reject",
@@ -2514,8 +2516,10 @@
   "reason": "同一藝人的同名專輯，2021 年是再發行。｜反方：2021 再版與 2000 年 Force Inc 原盤同序，只少短曲 Inhale（Nou／Nov 只是拼法不同），是同一張。"
  },
  "cover6:hipnosis|hipnosis": {
-  "verdict": "reject",
-  "reason": "unsure：無法確認 2023 版前九首就是 1984 年原 LP 的曲目，也可能是收錄 remix 的同名合輯。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0LSrdqJ05ClNLpYLDS3wmr"
  },
  "cover6:gaiser|blank fade": {
   "verdict": "accept",
@@ -3584,9 +3588,10 @@
   "rules": "sp3"
  },
  "retro:cover6:冨田勲|the planets": {
-  "verdict": "reject",
-  "reason": "reject：2011 年 Ultimate Edition 是重新錄製並加曲的新版，非 1976 原作。",
-  "rules": "sp3"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0zgiW5idLhm4scvGgqeotk"
  },
  "retro:cover6:maurice ravel|bolero": {
   "verdict": "reject",
@@ -5356,8 +5361,10 @@
   "reason": "10 段與 1978 年 INA-GRM 原版一致，1973 是創作年，同一份磁帶作品。｜反方：十個樂章就是這部 1973 年創作、1978 年發行的同一件磁帶作品，年份差距是創作年和發行年不同。"
  },
  "cover6:kaaos|totaalinen kaaos": {
-  "verdict": "reject",
-  "reason": "前 9 軌依原順序就是 1982 年那張 EP，後面是原廠牌 2008 年再版時加收的曲目。｜反方：Spotify 版是 2008 年 16 軌的合輯，同一首曲子收了兩個版本，無法確認曲目就是 1982 年原專輯，可能是加收 EP 的合集。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "09R4oR5xqT1BpxyIpJiTwA"
  },
  "cover6:dean hurley|anthology resource vol. 1: △△": {
   "verdict": "accept",
@@ -5566,8 +5573,10 @@
   "reason": "加註 Piano Solo 的同一張鋼琴獨奏專輯，曲目相符。｜反方：Intakt 原盤的副題就是 Piano Solo，十軌同序，是同一張。"
  },
  "cover6:funerary call|the mirror reversed, part 1": {
-  "verdict": "reject",
-  "reason": "unsure：Spotify 版是只有一軌的單曲，無法確認是否等於整張專輯。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "793q2pxagQ4wfs5flR3Ze7"
  },
  "cover6:joe morris|singularity": {
   "verdict": "accept",
@@ -9978,8 +9987,10 @@
   "reason": "reject：Spotify 為 1940 年代錄音合輯，非 1983 年的《New York Improvisations》。"
  },
  "cover6:junior delgado|more she love it - showcase": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 為另一張 Showcase，曲目不含 More She Love It，非 1981 年原專輯。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5QPdylBArIebRgmUzZWWzm"
  },
  "cover6:jan kubelík|violin recordings": {
   "verdict": "reject",
@@ -11338,8 +11349,10 @@
   "reason": "專輯名與 2010 年份相同，演出者列有 Arditti Quartet，收第 1–5 號弦樂四重奏加三重奏，就是卡片那張。｜反方：同名、2010 年、34 軌（四重奏 1–5 號加 Trio），Spotify 演出者列有 Arditti Quartet，與 Deezer 上 Arditti 的同名版一致，就是卡片這張錄音。"
  },
  "cover6:lowlife|permanent sleep": {
-  "verdict": "reject",
-  "reason": "Spotify 版是《Permanent Sleep》和迷你專輯《Rain》的二合一再版，前 9 軌就是原專輯，曲序完整。｜反方：Spotify 這張是《Permanent Sleep》原 8 軌加上 1985 年迷你專輯《Rain》等 7 軌的二合一重發（15 軌、年份標 1985），屬 twofer，不是原專輯。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3YBBwCK6lJ0X2SDTTjXgDT"
  },
  "cover6:the new blockaders|changez les blockeurs": {
   "verdict": "reject",
@@ -12008,22 +12021,26 @@
   "id": "6FDzmJ6ISF2xV6TOywhb5z"
  },
  "cover6:xpdc|timurbarat": {
-  "verdict": "reject",
-  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 1997 年版，卡片 1992 年，沒有原盤曲目可核對。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：十首秒數全在，順序不同",
+  "rules": "main-1229",
+  "id": "6o3y6DsoI5KEeIt5HaMn3D"
  },
  "retro:cover6:yehudi menuhin & ravi shankar|west meets east": {
   "verdict": "accept",
   "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：1966 原盤：前三首秒數逐首相符（242／707／527），Enescu 奏鳴曲 1427 秒在 Spotify 拆成樂章。"
  },
  "retro:cover6:lerner & loewe|camelot": {
-  "verdict": "reject",
-  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 1965 年 10 首的另一份錄音（精選型態），不是卡片 1960 年的版本。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5Fp6Y3gNufwzUeEBxuOZpo"
  },
  "retro:cover6:lerner & loewe|my fair lady": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：電影原聲，卡片是 1956 百老匯卡司",
-  "rules": "main-1228",
-  "id": "2jCEyDKXlwC5Fi1rmvfzjh"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "479BaTHQAGKuw4ojw7SpQE"
  },
  "retro:cover6:die verbannten kinder evas|in darkness let me dwell": {
   "verdict": "accept",
@@ -12700,8 +12717,10 @@
   "reason": "unsure：這是兩張專輯的合併版，無法從曲目確認完整收錄原盤。"
  },
  "cover6:alpha & omega|overstanding": {
-  "verdict": "reject",
-  "reason": "unsure：這是兩張專輯的合併版，且 Overstanding 排在後段，無法確認完整收錄。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7AUTLy9C6cIsijk9GzOW8T"
  },
  "cover6:james moody / george wallington|the beginning and end of bop": {
   "verdict": "reject",
@@ -13158,8 +13177,10 @@
   "reason": "reject：Spotify 是 2019 年 Lee Kelly 加長重混版，不是 2004 年原專輯。"
  },
  "cover6:high tide|sea shanties": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是《Sea Shanties》與第二張同名專輯《High Tide》的二合一，依二合一不收的口徑不採。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4Q6bzDdnTnluUp6PDaopqF"
  },
  "cover6:enrico caruso|the complete recordings": {
   "verdict": "reject",
@@ -14417,7 +14438,9 @@
  },
  "retro:cover6:arvo pärt|tabula rasa": {
   "verdict": "reject",
-  "reason": "reject：卡片是 1984 年 ECM 原版，這張是夏漢與賈維的 DG 1999 年另一錄音，曲目也不同。"
+  "reason": "主線審（12-29）：2012 年別人的錄音，不是 ECM 原盤",
+  "rules": "main-1229",
+  "id": "1NiyqXNZGyPkHdM4gBy9ii"
  },
  "retro:cover6:max richter|recomposed: the four seasons": {
   "verdict": "reject",
@@ -14520,12 +14543,16 @@
   "id": "3XdSNiGHFtgR04ixclvhKq"
  },
  "retro:cover6:rodgers & hammerstein|south pacific": {
-  "verdict": "reject",
-  "reason": "reject：卡片是 1949 年百老匯原卡司錄音，這張是電影版原聲帶。"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "37a5gwhtE6ZZbllt6PsnfC"
  },
  "retro:cover6:jule styne|funny girl": {
   "verdict": "reject",
-  "reason": "reject：卡片是 1964 年百老匯原卡司錄音，這張是 1968 年電影原聲帶。"
+  "reason": "主線審（12-29）：《Chicago》",
+  "rules": "main-1229",
+  "id": "3RH2do6C88Owoka8V51LsP"
  },
  "retro:cover6:john michael talbot|the lord's supper": {
   "verdict": "accept",
@@ -16484,9 +16511,10 @@
   "rules": "main-1225"
  },
  "cover6:aníbal troilo|quejas de bandoneón - 1944": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0T9dNMyNqt7W5ZFGVys6iO"
  },
  "prev:cover6:asin|himig ng pag-ibig:1k8p4UGxaX58gTfPiE3HMH": {
   "verdict": "reject",
@@ -17519,9 +17547,10 @@
   "rules": "main-1225"
  },
  "cover6:小曽根真|after": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "17nACsBdR0zJOkuJh5VnZ1"
  },
  "cover6:本田竹広|salaam salaam": {
   "verdict": "reject",
@@ -18233,9 +18262,10 @@
   "rules": "main-1225"
  },
  "retro:cover6:colin davis|berlioz: les troyens": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：2001 年 LSO 重錄，不是 1970 年版",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "5NdWTh33abq96MRWEHFCM8"
  },
  "retro:cover6:pierre boulez|sur incises / messagesquisse / anthèmes 2": {
   "verdict": "accept",
@@ -18943,9 +18973,10 @@
   "rules": "main-1225"
  },
  "retro:cover6:yevgeny mravinsky|shostakovich: symphony no. 5": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：Mravinsky 錄過多次，看不出是哪一次錄音",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：與 1992 年 Erato（1984-04-04 現場）每軌差 2–4 秒，和 1973、1978 年現場差較多",
+  "rules": "main-1229",
+  "id": "31WSFAR61YqSlu3514lMkk"
  },
  "retro:cover6:鷺巣詩郎|the end of evangelion": {
   "verdict": "accept",
@@ -20402,8 +20433,9 @@
  },
  "cover6:peter brötzmann|solo": {
   "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：2013 年上架的另一張獨奏（3 軌），不是 1976 年 FMP 版",
-  "rules": "main-1225"
+  "reason": "主線審（12-29）：2011 年 Victoriaville 現場的三首，MusicBrainz 的 1976 年 FMP 原盤是另外十二首",
+  "rules": "main-1229",
+  "id": "2DpexBhvOLGTFswGMMSHHd"
  },
  "cover6:giorgio moroder|e=mc²": {
   "verdict": "reject",
@@ -22531,10 +22563,10 @@
   "id": "4Vimm2oXqvFwdAthEC5et8"
  },
  "retro:cover6:gian carlo menotti|amahl and the night visitors": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：分軌與秒數和原班 1952 年版不同，無法確認",
-  "rules": "main-1228",
-  "id": "2bCLeLikDOj3lSnsiT15cJ"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6hxZaETC4zzcHdKfPNsAJL"
  },
  "retro:cover6:richard tauber|tauber & lehár": {
   "verdict": "accept",
@@ -22855,10 +22887,10 @@
   "id": "61z0CTrR8zhxdyOoieyMJi"
  },
  "retro:cover6:alicia de larrocha & rafael frühbeck de burgos|falla: nights in the gardens of spain / albéniz: rapsodia española": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：缺《西班牙狂想曲》",
-  "rules": "main-1228",
-  "id": "4PD1buv0oIbzgpivqLui60"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4tvuLIQK13DtrP4iWqf5Pm"
  },
  "cover6:adrian boult|elgar: symphonies nos. 1 & 2 / in the south": {
   "verdict": "accept",
@@ -22891,10 +22923,10 @@
   "id": "3YKGIfm1Suodhg8MXfX1Ng"
  },
  "retro:cover6:george szell|beethoven: egmont": {
-  "verdict": "reject",
-  "reason": "主線審（12-27）：Praga 合輯，不是 1970 Decca 那張",
-  "rules": "main-1227",
-  "id": "5E9fBpPw2mnVFsToMh6CB6"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "453Dd2nuk9JzCS4Arv0IyP"
  },
  "cover6:andré previn|gershwin: concerto in f / rhapsody in blue": {
   "verdict": "reject",
@@ -22957,10 +22989,10 @@
   "id": "0NedU6m0N41HySNgKxDBUL"
  },
  "retro:cover6:takako nishizaki 西崎崇子|the butterfly lovers violin concerto": {
-  "verdict": "reject",
-  "reason": "主線審（12-27）：群馬交響樂團版，卡片是 Kenneth Jean 指揮捷克斯洛伐克廣播交響",
-  "rules": "main-1227",
-  "id": "0NedU6m0N41HySNgKxDBUL"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4Y58fXtmqHdBvBVEUHfGX7"
  },
  "cover6:alexandrov ensemble|the red army choir": {
   "verdict": "accept",
@@ -22975,10 +23007,10 @@
   "id": "4FQidD9N8OzURNulck0vom"
  },
  "retro:cover6:sol gabetta|il progetto vivaldi": {
-  "verdict": "reject",
-  "reason": "主線審（12-27）：是第二集",
-  "rules": "main-1227",
-  "id": "4FQidD9N8OzURNulck0vom"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4mVed5IAxjQJK6QOONxSVw"
  },
  "cover6:avi avital|vivaldi": {
   "verdict": "reject",
@@ -23329,10 +23361,10 @@
   "id": "4IVSMovNNLQBzUw5rtZHms"
  },
  "retro:cover6:kazuhito yamashita 山下和仁|bach: complete suites for solo cello (guitar version), vol. 1": {
-  "verdict": "reject",
-  "reason": "主線審（12-27）：魯特琴作品，卡片是大提琴組曲",
-  "rules": "main-1227",
-  "id": "4IVSMovNNLQBzUw5rtZHms"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1NFzmlyvOEOD5F5vAcBF6V"
  },
  "cover6:choir of king's college, cambridge & david willcocks|handel: coronation anthems": {
   "verdict": "reject",
@@ -23408,9 +23440,9 @@
  },
  "retro:cover6:jiří bělohlávek|dvořák: stabat mater": {
   "verdict": "reject",
-  "reason": "主線審（12-27）：布拉格交響舊錄音，卡片是 2016 捷克愛樂",
-  "rules": "main-1227",
-  "id": "7sJHu10XCt4TGW82SKl3sN"
+  "reason": "主線審（12-29）：別的作品",
+  "rules": "main-1229",
+  "id": "4xsmL1PV36BB3MoHc6ogey"
  },
  "cover6:mstislav rostropovich & galina vishnevskaya|shostakovich: symphony no. 14": {
   "verdict": "accept",
@@ -23443,10 +23475,10 @@
   "id": "3uPQbLpfKv99fpAWIe4OEC"
  },
  "retro:cover6:iván fischer|brahms: hungarian dances": {
-  "verdict": "reject",
-  "reason": "主線審（12-27）：Hungaroton 舊錄音，卡片是 1998 Philips",
-  "rules": "main-1227",
-  "id": "3uPQbLpfKv99fpAWIe4OEC"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "61xN74Rar4MojQJ9ssqSKB"
  },
  "cover6:ensemble organum|machaut: messe de nostre dame": {
   "verdict": "accept",
@@ -23509,10 +23541,10 @@
   "id": "0h74x34PKsgelstX4ASusp"
  },
  "retro:cover6:david oistrakh|beethoven: violin concerto": {
-  "verdict": "reject",
-  "reason": "主線審（12-27）：是三重協奏曲",
-  "rules": "main-1227",
-  "id": "0h74x34PKsgelstX4ASusp"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：同是 ℗1959、Cluytens 與法國國家廣播樂團，每軌差 2–6 秒",
+  "rules": "main-1229",
+  "id": "3FR8EbOashbZ7lkdNVYK5e"
  },
  "cover6:今田勝トリオ|green caterpillar": {
   "verdict": "accept",
@@ -24316,9 +24348,9 @@
  },
  "retro:cover6:jános starker|kodály: sonata for solo cello": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：無法確認是 1950 年那次錄音",
-  "rules": "main-1228",
-  "id": "0p5UQkcO7A4zAKqERpbpfe"
+  "reason": "主線審（12-29）：1987 年 Delos 發行的那次錄音，卡片是 1950 年 Period",
+  "rules": "main-1229",
+  "id": "413dWYsWF9JJLHrhqZMwKN"
  },
  "retro:cover6:gennady rozhdestvensky|schnittke: symphony no. 1": {
   "verdict": "accept",
@@ -24340,9 +24372,9 @@
  },
  "retro:cover6:osmo vänskä|sibelius: kullervo": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：2020 明尼蘇達版，卡片是 2001 拉赫第版",
-  "rules": "main-1228",
-  "id": "6l9zJg5LFbt2WRK0YPdGys"
+  "reason": "主線審（12-29）：是小提琴協奏曲",
+  "rules": "main-1229",
+  "id": "6I0GCSp5tfBr4jizdLNT6s"
  },
  "retro:cover6:jennifer higdon|blue cathedral": {
   "verdict": "accept",
@@ -24916,10 +24948,10 @@
   "id": "0AwLZSJwZJelAl0Rd2V84s"
  },
  "retro:cover6:giuliano carmignola|vivaldi: late violin concertos": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：別的韋瓦第錄音",
-  "rules": "main-1228",
-  "id": "3lbSob7bEVQGvWHoOagjst"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "47rcTDNLNjXlm0YpGX35i5"
  },
  "retro:cover6:carlo maria giulini|mozart: don giovanni": {
   "verdict": "accept",
@@ -24946,16 +24978,16 @@
   "id": "1WZ0ThMIJTwHyRWkghIOnt"
  },
  "retro:cover6:vladimir horowitz|pictures at an exhibition (1951 carnegie)": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：無法確認是 1951 年卡內基現場",
-  "rules": "main-1228",
-  "id": "7am73YJABIOuHog0uwLtz7"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5qjFxsLMCxSgelcUtuWI5n"
  },
  "retro:cover6:sergei rachmaninoff|piano concertos (rca, 自彈)": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：王羽佳版",
-  "rules": "main-1228",
-  "id": "0v3T6fPnrptRXOrd854hIl"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "6ilqSHZhFTZRDLlz3Ml7Ei"
  },
  "retro:cover6:maurizio pollini|chopin: études opp. 10 & 25": {
   "verdict": "accept",
@@ -24977,9 +25009,9 @@
  },
  "retro:cover6:salvatore accardo|paganini: violin concertos": {
   "verdict": "reject",
-  "reason": "主線審（12-28 複核改退）：只有第三、四號，卡片是全集",
-  "rules": "main-1228",
-  "id": "79ZrtUOBPFwsEJb32IWlq0"
+  "reason": "主線審（12-29）：別套錄音，秒數全不合",
+  "rules": "main-1229",
+  "id": "1g3HzSsU9staoFZd4FWaWr"
  },
  "retro:cover6:anne-sophie mutter|beethoven: violin concerto (karajan)": {
   "verdict": "accept",
@@ -24989,27 +25021,27 @@
  },
  "retro:cover6:itzhak perlman|mendelssohn / bruch: violin concertos": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：貝爾格／史特拉汶斯基",
-  "rules": "main-1228",
-  "id": "36Ke5uOgPrbv3NWlnpZSAo"
+  "reason": "主線審（12-29）：1984 年 Haitink 版，卡片是 Previn 版",
+  "rules": "main-1229",
+  "id": "3tWpOBlh7gbhmpqTYkAJor"
  },
  "retro:cover6:bruno walter|brahms: symphony no. 4": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：是馬勒第四",
-  "rules": "main-1228",
-  "id": "5URxhUeivSYXccDjLW5u7f"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "54meL0AzdAExkcSWYdFjp3"
  },
  "retro:cover6:charles munch|berlioz: symphonie fantastique": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：1954 年版，卡片是 1962 年版",
-  "rules": "main-1228",
-  "id": "7DIsF0TXQMzUM368h9vCFA"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "074A7vmiiDADokK4T8b0Zu"
  },
  "retro:cover6:renata tebaldi|puccini: madama butterfly": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：選曲",
-  "rules": "main-1228",
-  "id": "7E7BU4WTee12JhfoYH3U6o"
+  "reason": "主線審（12-29）：1967 年 Barbirolli 版，卡片是 1958 年 Tebaldi／Serafin",
+  "rules": "main-1229",
+  "id": "6Mt85BLADvOj4YO7hF0mIT"
  },
  "retro:cover6:enrico caruso|the complete recordings": {
   "verdict": "reject",
@@ -25078,10 +25110,10 @@
   "id": "0Nh91U7vAxCJyF3TGb6SFS"
  },
  "retro:cover6:joshua bell|the red violin": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：別的作品",
-  "rules": "main-1228",
-  "id": "54bvfCjhLWtn4pNFIUK7kG"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7mxqUPUhPp3zhPSPvBOcgm"
  },
  "retro:cover6:james ehnes|bartók: violin concertos": {
   "verdict": "reject",
@@ -25168,16 +25200,16 @@
   "id": "1IoDKVDVFYyBvrMoX6od29"
  },
  "retro:cover6:菅野よう子|マクロスプラス オリジナルサウンドトラック": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：別的配樂",
-  "rules": "main-1228",
-  "id": "3zjLKUBam57KIIlHfuSXWX"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "13vrWwIfBEpGPJOfqfjNk8"
  },
  "retro:cover6:菅野よう子|∀gundam original sound tracks": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：不是卡片這張（The Show Must Go On (Original Motion Picture Soundtrack) (2024, ALBUM, 15 軌, 台灣可播 true)）",
-  "rules": "main-1228",
-  "id": "3ji9vgRDnWOb8aSEQtE9ke"
+  "reason": "主線審（12-29）：別部作品的原聲帶",
+  "rules": "main-1229",
+  "id": "356HeuMTwxtzeeIREkfJTo"
  },
  "retro:cover6:梶浦由記|madlax o.s.t.": {
   "verdict": "accept",
@@ -25187,9 +25219,9 @@
  },
  "retro:cover6:川井憲次|innocence o.s.t.": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的配樂",
-  "rules": "main-1228",
-  "id": "6caU5RvJgpBAYWtRh0utoG"
+  "reason": "主線審（12-29）：DOES 的專輯",
+  "rules": "main-1229",
+  "id": "3a6xv36wSZQeOxHO1A4Ukk"
  },
  "retro:cover6:daniel kawka|boulez: mémoriale / dérive 1 / dérive 2": {
   "verdict": "accept",
@@ -25252,10 +25284,10 @@
   "id": "572k9YtrTjku07ed5jf8rH"
  },
  "retro:cover6:midori 五嶋綠|dvořák: violin concerto": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：是大提琴協奏曲",
-  "rules": "main-1228",
-  "id": "27YGtqHXz26K4YLj9FO25D"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0SEWr9T6bY6tdsqWPGuDEU"
  },
  "retro:cover6:gidon kremer|eight seasons": {
   "verdict": "accept",
@@ -25270,10 +25302,10 @@
   "id": "27COCAjc1ZoVwHEyJWd9HO"
  },
  "retro:cover6:cecilia bartoli|arie antiche: se tu m'ami": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：精選輯",
-  "rules": "main-1228",
-  "id": "19CrvzdgNl4gtDtPBO8hZ2"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6K4I2VmJYqTjMbiC0fxqGZ"
  },
  "retro:cover6:lise davidsen|r. strauss: four last songs / wagner: arias": {
   "verdict": "accept",
@@ -25318,10 +25350,10 @@
   "id": "0kp5zk8SMD9vrhrX4DXsXi"
  },
  "retro:cover6:janusz olejniczak|the pianist (original soundtrack)": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：別的電影原聲帶",
-  "rules": "main-1228",
-  "id": "5XUhA9v9BBihWJBwTq2ZKs"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3wzrKpVf1i1ef4HxabBU83"
  },
  "prev-unsure:cover6:sun ra|the heliocentric worlds of sun ra, volume 2": {
   "verdict": "reject",
@@ -25851,10 +25883,10 @@
   "reason": "reject：這是 1957 年的《Hank Mobley Quintet》，不是 1955 年的《Quartet》。"
  },
  "cover6:miles davis|miles in tokyo: miles davis live in concert": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：Miles in the Sky 是另一張錄音室專輯",
-  "rules": "main-1228",
-  "id": "2lmGOFtczCsoZCzmWORyWt"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5To58CeyfEk88hNWPuug5H"
  },
  "cover6:the purge of tomorrow|the other side of devastation": {
   "verdict": "accept",
@@ -25899,10 +25931,10 @@
   "id": "4WMVFHCPiUEurlsWDF1Deq"
  },
  "retro:cover6:william christie|charpentier: médée": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：同指揮的另一部作品",
-  "rules": "main-1228",
-  "id": "5i6nRQg9y34me83IpqlyP7"
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "3d3IMwV49hd24cyRVPB9QF"
  },
  "prev-unsure:retro:cover6:崎元仁|vagrantstory original soundtrack++": {
   "verdict": "reject",
@@ -28460,5 +28492,2283 @@
   "reason": "主線審（12-28）：不是卡片這張（Libertango (2026, SINGLE, 1 軌, 台灣可播 true)）",
   "rules": "main-1228",
   "id": "2nzOruN4nitPoEOJDBIogo"
+ },
+ "prev-unsure:retro:cover6:salvatore accardo|paganini: violin concertos++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28 複核改退）：只有第三、四號，卡片是全集",
+  "rules": "main-1228",
+  "id": "79ZrtUOBPFwsEJb32IWlq0"
+ },
+ "retro:cover6:paul tortelier|fauré: cello sonatas / élégie": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6X1bt63QWc8knVLXmeWvbc"
+ },
+ "retro:cover6:leonidas kavakos|sibelius: violin concerto (original & final versions)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：同一張 ℗1991 BIS，演出者相同（Apple 查不到秒數）",
+  "rules": "main-1229",
+  "id": "3KbQl2Gn7Aq3UAdI0jDYNB"
+ },
+ "retro:cover6:janine jansen|12 stradivari": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5jIZtM0kpCavlQ1zYoMM1e"
+ },
+ "retro:cover6:natalia gutman|shostakovich: cello concertos / schnittke: dialogue": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7jOT9Agfr15yyMUJGXYkAO"
+ },
+ "retro:cover6:nana ou-yang 歐陽娜娜|15": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5JoSQrwia60FCSQgbHMLkF"
+ },
+ "prev-unsure:retro:cover6:sol gabetta|il progetto vivaldi": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是第二集",
+  "rules": "main-1227",
+  "id": "4FQidD9N8OzURNulck0vom"
+ },
+ "retro:cover6:hollywood string quartet|schoenberg: verklärte nacht / pelleas und melisande": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7E65T2BJu6hnDXoNd74M6n"
+ },
+ "retro:cover6:janáček quartet|the complete recordings": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "6IfJQvNjRHWZrRoALTbw65"
+ },
+ "retro:cover6:melos quartet & mstislav rostropovich|schubert: string quintet": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0PiZpNomPcTSwV6KpHydFZ"
+ },
+ "retro:cover6:fitzwilliam quartet|shostakovich: string quartets nos. 3, 8 & 13": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2fFIlid91F64N9T4Fo4HUd"
+ },
+ "retro:cover6:tokyo string quartet|bartók: the string quartets": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5tHG8pljpG926DuvpxBwXc"
+ },
+ "retro:cover6:lindsay string quartet|haydn: string quartets op. 76": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1pPJnfEnVB1PxZYHDi2fua"
+ },
+ "retro:cover6:siqing lu 呂思清|the butterfly lovers": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "47hosVvmbgGpm3SvlExzwK"
+ },
+ "retro:cover6:agnes baltsa|songs my country taught me": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2sTsGyBWUwcBNeJBedagma"
+ },
+ "retro:cover6:12 cellists of the berlin philharmonic|angel dances": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2iO6cHJxJ24kbku32cY2IK"
+ },
+ "retro:cover6:kathleen battle & wynton marsalis|baroque duet": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1Qhu4B7qy5Ut1E8iUSt2Qx"
+ },
+ "retro:cover6:frederica von stade|massenet: cendrillon": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "1kJOZUcYlCHZ7su6oPwYZu"
+ },
+ "retro:cover6:thomas quasthoff & anne sofie von otter|mahler: des knaben wunderhorn": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1epmeIIghzCVyPkziIbr19"
+ },
+ "retro:cover6:yumiko samejima 鮫島有美子|日本歌曲選集 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0GIOadEnwwWTj4JZuQ1YVJ"
+ },
+ "retro:cover6:angelika kirchschlager|mahler: lieder": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6NutoxIhuNwTExsOfuvLAV"
+ },
+ "retro:cover6:tito schipa|schipa: prima voce": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5vM3px8R36KE1KsxOHr6PI"
+ },
+ "retro:cover6:dmitri hvorostovsky|dark eyes: russian folk songs": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5LYNebsesARlua3bX24N4c"
+ },
+ "retro:cover6:les petits chanteurs à la croix de bois|chansons traditionnelles de france et d'ailleurs": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4Y86EuYfch9xgC5dZKr4Vb"
+ },
+ "retro:cover6:peter schreier & andrás schiff|schubert: winterreise": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5A3LZcEXug4i7N6BIo81wc"
+ },
+ "retro:cover6:thomas hampson, jay ungar & molly mason|ashokan farewell / beautiful dreamer: songs of stephen foster": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0SytFsehuc4As2drxua6XK"
+ },
+ "retro:cover6:nadia boulanger|charpentier: médée (excerpts) / monteverdi: madrigals": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0VNl7VMtN11kK2dG9npcCo"
+ },
+ "retro:cover6:daniel barenboim, waltraud meier & siegfried jerusalem|wagner: tristan und isolde": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "6BIzBPVDbAw4DdyMOENCFe"
+ },
+ "retro:cover6:michala petri & keith jarrett|bach: sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3cFa6OcigcuI7tfKIz4iRX"
+ },
+ "retro:cover6:severino gazzelloni|vivaldi: flute concertos op. 10": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7pL3aAMcQVK056NZk4VxbS"
+ },
+ "retro:cover6:david russell|aire latino": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2wag2RMIehuYKxjbg2VWI7"
+ },
+ "retro:cover6:richard stoltzman & richard goode|brahms: clarinet sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：演出者與 ℗1989 BMG 都相同，每軌差 1–10 秒",
+  "rules": "main-1229",
+  "id": "5mPrMWFqv3ZF0xyv6hNz0A"
+ },
+ "retro:cover6:manuel barrueco|fernando sor: the beethoven of the guitar": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6agCEcYKgvlatxp3Ku5Iov"
+ },
+ "retro:cover6:stanisław skrowaczewski|ravel: orchestral works": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7jBK5pJMvPq1xdHzS3MDrZ"
+ },
+ "retro:cover6:klaus thunemann|vivaldi: bassoon concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1mrndNpw5vF3DXPRbq12DB"
+ },
+ "retro:cover6:franz konwitschny|schumann: symphonies": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4rq9S0fo89Y5QYdeBL4ktN"
+ },
+ "prev-unsure:retro:cover6:iván fischer|brahms: hungarian dances": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Hungaroton 舊錄音，卡片是 1998 Philips",
+  "rules": "main-1227",
+  "id": "3uPQbLpfKv99fpAWIe4OEC"
+ },
+ "prev-unsure:retro:cover6:kazuhito yamashita 山下和仁|bach: complete suites for solo cello (guitar version), vol. 1": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：魯特琴作品，卡片是大提琴組曲",
+  "rules": "main-1227",
+  "id": "4IVSMovNNLQBzUw5rtZHms"
+ },
+ "prev-unsure:retro:cover6:janusz olejniczak|the pianist (original soundtrack)+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影原聲帶",
+  "rules": "main-1228",
+  "id": "5XUhA9v9BBihWJBwTq2ZKs"
+ },
+ "retro:cover6:rafael frühbeck de burgos|albéniz: suite española": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0cKEubXb4mfA3fqQRWhWlC"
+ },
+ "retro:cover6:paavo järvi|beethoven: symphonies nos. 3 & 8": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6GWPobTrcp0xBA94otGFSc"
+ },
+ "retro:cover6:leopold stokowski|tchaikovsky: francesca da rimini / hamlet": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "22eaQ099H9cra5whmYGP7i"
+ },
+ "retro:cover6:iván fischer|kodály: háry jános / dances of galánta": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0E45DxhNDh3dZjbpuZHfkD"
+ },
+ "retro:cover6:wilhelm kempff|schubert: piano sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "2lrJhlXVCBFFoAOzQCzIva"
+ },
+ "retro:cover6:josé van dam|le maître de musique (original soundtrack)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "06S6sEwyxn37lPHiAzHJvg"
+ },
+ "retro:cover6:radu lupu|brahms: piano concerto no. 1 / piano sonata no. 3 / piano pieces": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0bzJJ2hQXoMnbfdGRzEhhY"
+ },
+ "retro:cover6:paul paray|the music of chabrier": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "12IV1VIoU8J0azNf2L3cdT"
+ },
+ "retro:cover6:vladimir ashkenazy & andré previn|rachmaninoff: suites for two pianos nos. 1 & 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4NKaVy2btNfAZDECoXT3eu"
+ },
+ "retro:cover6:arleen auger|love songs": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2qrJ62UKNyoiFIK8R77KPB"
+ },
+ "prev-unsure:retro:cover6:jános starker|kodály: sonata for solo cello": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：無法確認是 1950 年那次錄音",
+  "rules": "main-1228",
+  "id": "0p5UQkcO7A4zAKqERpbpfe"
+ },
+ "prev-unsure:retro:cover6:osmo vänskä|sibelius: kullervo": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2020 明尼蘇達版，卡片是 2001 拉赫第版",
+  "rules": "main-1228",
+  "id": "6l9zJg5LFbt2WRK0YPdGys"
+ },
+ "retro:cover6:renaud capuçon|gabriel fauré (orchestre de chambre de lausanne)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：別人的錄音",
+  "rules": "main-1229",
+  "id": "4mWRTlgJohtw4B0XRh9uEk"
+ },
+ "prev-unsure:retro:cover6:gian carlo menotti|amahl and the night visitors+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：分軌與秒數和原班 1952 年版不同，無法確認",
+  "rules": "main-1228",
+  "id": "2bCLeLikDOj3lSnsiT15cJ"
+ },
+ "prev-unsure:retro:cover6:renata tebaldi|puccini: madama butterfly": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：選曲",
+  "rules": "main-1228",
+  "id": "7E7BU4WTee12JhfoYH3U6o"
+ },
+ "retro:cover6:hans zender|scelsi: yamaon / anahit / i presagi / tre pezzi / okanagon": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "09kPTLt8cBBySqLg2OgFC3"
+ },
+ "retro:cover6:leonard bernstein|liszt: a faust symphony": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1eUmkJMM6HmT7700OYQ2GE"
+ },
+ "prev-unsure:retro:cover6:colin davis|berlioz: les troyens": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：2001 年 LSO 重錄，不是 1970 年版",
+  "rules": "main-1225"
+ },
+ "prev-unsure:retro:cover6:william christie|charpentier: médée": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：同指揮的另一部作品",
+  "rules": "main-1228",
+  "id": "5i6nRQg9y34me83IpqlyP7"
+ },
+ "retro:cover6:stephen hough|liszt: sonata, ballades and polonaises": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：別人的李斯特全集第十集",
+  "rules": "main-1229",
+  "id": "79IMJulXtPP9ckPMc0OE5q"
+ },
+ "retro:cover6:florestan trio|debussy, fauré & ravel: piano trios": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：是鋼琴協奏曲",
+  "rules": "main-1229",
+  "id": "0uMPPy2lbRhzn0PPonpyaT"
+ },
+ "retro:cover6:carlos kleiber|j. strauss ii: die fledermaus": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "2g12QZ0wXFoyOyDo8nUUsM"
+ },
+ "prev-unsure:retro:cover6:冨田勲|the planets": {
+  "verdict": "reject",
+  "reason": "reject：2011 年 Ultimate Edition 是重新錄製並加曲的新版，非 1976 原作。",
+  "rules": "sp3"
+ },
+ "retro:cover6:matthias goerne & jan lisiecki|beethoven: lieder": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：是大提琴奏鳴曲",
+  "rules": "main-1229",
+  "id": "78ZbLKWcIAkdgY50qDRMIA"
+ },
+ "retro:cover6:leonie rysanek & karl böhm|r. strauss: die frau ohne schatten": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "0LKtsxehEw3OeH0S4uHPFz"
+ },
+ "retro:cover6:mao fujita 藤田真央|mozart: the complete piano sonatas": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Leonskaja 的錄音",
+  "rules": "main-1229",
+  "id": "3KogRncqGecaGICGu2XdUX"
+ },
+ "prev-unsure:retro:cover6:jiří bělohlávek|dvořák: stabat mater": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：布拉格交響舊錄音，卡片是 2016 捷克愛樂",
+  "rules": "main-1227",
+  "id": "7sJHu10XCt4TGW82SKl3sN"
+ },
+ "retro:cover6:vilde frang|britten / korngold: violin concertos": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Heifetz 的錄音",
+  "rules": "main-1229",
+  "id": "6ba5r3pHQcYD9ZeGCAL6Ot"
+ },
+ "retro:cover6:magdalena kožená|songs my mother taught me": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "7fA4rWLHEMd8C0uMgBGZ63"
+ },
+ "retro:cover6:amelita galli-curci|galli-curci: prima voce": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Hamelin 的專輯",
+  "rules": "main-1229",
+  "id": "2aOeb2vMqG7N9hjxmOwncB"
+ },
+ "retro:cover6:yeol eum son 孫烈音|mozart (marriner)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：別人的錄音",
+  "rules": "main-1229",
+  "id": "3BzKSn9G54nCz8ilaaxKER"
+ },
+ "retro:cover6:yo-yo ma, itzhak perlman & seiji ozawa|dvořák in prague: a celebration": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "2DcTafhuMYalvC5I0PIIsb"
+ },
+ "retro:cover6:ingrid haebler|mozart: piano concertos nos. 23 & 24": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0LNMo8EED7mV7JWuiLJnDQ"
+ },
+ "prev-unsure:retro:cover6:takako nishizaki 西崎崇子|the butterfly lovers violin concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：群馬交響樂團版，卡片是 Kenneth Jean 指揮捷克斯洛伐克廣播交響",
+  "rules": "main-1227",
+  "id": "0NedU6m0N41HySNgKxDBUL"
+ },
+ "retro:cover6:neville marriner|bach: brandenburg concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3x8N7VCXWbZaOAzNkPTwCf"
+ },
+ "prev-unsure:retro:cover6:arvo pärt|tabula rasa": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1984 年 ECM 原版，這張是夏漢與賈維的 DG 1999 年另一錄音，曲目也不同。"
+ },
+ "retro:cover6:arthur grumiaux|bach: sonatas & partitas": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "6pIoDDNGdb1OTHDZnwtcNS"
+ },
+ "retro:cover6:vladimir horowitz|scarlatti": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "13ZaM6xlNjd3UPESMWXAgo"
+ },
+ "retro:cover6:philippe herreweghe|bach: st. john passion": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：秒數不合，別的錄音",
+  "rules": "main-1229",
+  "id": "1azMzlNhWGGpM3G6VVbPBY"
+ },
+ "retro:cover6:john eliot gardiner|bach: mass in b minor": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0WOOMbCD7P4beo7ReMiK70"
+ },
+ "retro:cover6:jordi savall|tous les matins du monde": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7g60mBeDTlezLzn3I5dVUE"
+ },
+ "retro:cover6:ton koopman|bach: complete cantatas": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：只有第六集，卡片是清唱劇全集",
+  "rules": "main-1229",
+  "id": "0OVOHRNvsE53j6oRoOFHkV"
+ },
+ "retro:cover6:musica antiqua köln|biber: rosary sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3wUJ5shNntdvnXOlAG8b4d"
+ },
+ "retro:cover6:wanda landowska|bach: goldberg variations": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Gould 的錄音",
+  "rules": "main-1229",
+  "id": "1aCpHSQE5ghxibsQ5gkBe0"
+ },
+ "retro:cover6:trevor pinnock|bach: harpsichord concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "1gg1vTzgrdsN9284Ij7QWD"
+ },
+ "retro:cover6:ralph kirkpatrick|d. scarlatti: 60 sonatas": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：二十一首的選輯，沒查到是不是卡片那六十首的錄音",
+  "rules": "main-1229",
+  "id": "4SJdI4c86CGLPMZAiuVsKp"
+ },
+ "retro:cover6:joshua rifkin|bach: mass in b minor": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0HGkYHihQGR8MzA391Y4Gd"
+ },
+ "retro:cover6:wilhelm kempff|beethoven: complete piano sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "4c7AbiWN0CaG4kMhiiBtCa"
+ },
+ "retro:cover6:clara haskil|mozart: piano concertos 20 & 24": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0jkfLnBTAS5jOMf8QCHitf"
+ },
+ "retro:cover6:rubinstein / heifetz / feuermann|beethoven: archduke trio": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3Goy5TTwU7uYHplf4TzgdN"
+ },
+ "prev-unsure:retro:cover6:giuliano carmignola|vivaldi: late violin concertos": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的韋瓦第錄音",
+  "rules": "main-1228",
+  "id": "3lbSob7bEVQGvWHoOagjst"
+ },
+ "retro:cover6:emil gilels|beethoven: waldstein / appassionata": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1luQ6e9f2cMdyPr8NFhjHe"
+ },
+ "retro:cover6:david oistrakh & lev oborin|beethoven: violin sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "3nOccw5YvokOK6HCBOgKQU"
+ },
+ "retro:cover6:nikolaus harnoncourt|haydn: die schöpfung": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "3biXF1JSfb7LknnE2BS3DZ"
+ },
+ "prev-unsure:retro:cover6:david oistrakh|beethoven: violin concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：是三重協奏曲",
+  "rules": "main-1227",
+  "id": "0h74x34PKsgelstX4ASusp"
+ },
+ "prev-unsure:retro:cover6:vladimir horowitz|pictures at an exhibition (1951 carnegie)": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：無法確認是 1951 年卡內基現場",
+  "rules": "main-1228",
+  "id": "7am73YJABIOuHog0uwLtz7"
+ },
+ "retro:cover6:bruno walter|beethoven: symphony no. 6 pastoral": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5ONstJefClPHCABGnK9CrV"
+ },
+ "prev-unsure:retro:cover6:sergei rachmaninoff|piano concertos (rca, 自彈)": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：王羽佳版",
+  "rules": "main-1228",
+  "id": "0v3T6fPnrptRXOrd854hIl"
+ },
+ "retro:cover6:john williams (guitarist)|rodrigo: concierto de aranjuez": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "75IvH9WbeixSFHRA0hBx3Y"
+ },
+ "prev-unsure:retro:cover6:itzhak perlman|mendelssohn / bruch: violin concertos+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：貝爾格／史特拉汶斯基",
+  "rules": "main-1228",
+  "id": "36Ke5uOgPrbv3NWlnpZSAo"
+ },
+ "retro:cover6:ivo pogorelich|chopin: piano sonata no. 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5shSOLSkhYRFAixtsgn2zG"
+ },
+ "prev-unsure:retro:cover6:charles munch|berlioz: symphonie fantastique": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：1954 年版，卡片是 1962 年版",
+  "rules": "main-1228",
+  "id": "7DIsF0TXQMzUM368h9vCFA"
+ },
+ "prev-unsure:retro:cover6:bruno walter|brahms: symphony no. 4+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：是馬勒第四",
+  "rules": "main-1228",
+  "id": "5URxhUeivSYXccDjLW5u7f"
+ },
+ "retro:cover6:fritz wunderlich|schubert: die schöne müllerin": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0D7LoF2D0oj0gzGDTVGKnf"
+ },
+ "retro:cover6:takács quartet|bartók: the 6 string quartets": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2t60TvGuahxlDsPHLdahjt"
+ },
+ "retro:cover6:pierre boulez|webern: complete works": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "1DNZzKoX3NuZZzmmuMFwKk"
+ },
+ "retro:cover6:antoni wit|penderecki: st luke passion": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7qClRW3aHYe1RTg1KfqoXz"
+ },
+ "retro:cover6:thomas beecham|delius: orchestral works": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5YyQFewah6Oj9gu9ImGPIF"
+ },
+ "prev-unsure:retro:cover6:joshua bell|the red violin+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的作品",
+  "rules": "main-1228",
+  "id": "54bvfCjhLWtn4pNFIUK7kG"
+ },
+ "retro:cover6:vladimir ashkenazy|rachmaninoff: preludes": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2gRFTif5RpBq2MqbrZd7tl"
+ },
+ "retro:cover6:pierre boulez|schoenberg: pierrot lunaire": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7qho93jPr4pz3Aq2t2EJzq"
+ },
+ "retro:cover6:esa-pekka salonen|ligeti: le grand macabre": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2sYaPxEWUbKywxwGkoSPgq"
+ },
+ "retro:cover6:martyn brabbins|brian: symphony no. 1 gothic": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "56PJSZdGl2Z46NSP2GpHUz"
+ },
+ "retro:cover6:belcea quartet|britten: string quartets": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5MCRPZ7AU8mm5TRZDrNhCq"
+ },
+ "retro:cover6:yehudi menuhin|elgar: violin concerto (1932)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Zukerman 1977 年版",
+  "rules": "main-1229",
+  "id": "6XVCM1EephdyBXgN7PRWmp"
+ },
+ "retro:cover6:herbert von karajan|sibelius: symphonies 4-7": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "26YkRANMNsJSHplZWF41E1"
+ },
+ "retro:cover6:wilhelm furtwängler|bruckner: symphony no. 8 (1944)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：是第三號",
+  "rules": "main-1229",
+  "id": "7nxqpEbwiCvO5hlBhtf8sl"
+ },
+ "retro:cover6:mstislav rostropovich|prokofiev: romeo and juliet": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2bm1BWrK6mGeXY7cnUmpI0"
+ },
+ "retro:cover6:kronos quartet|steve reich: different trains": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3i8ojYITZwfiZilo8ShpxQ"
+ },
+ "retro:cover6:herbert henck|piano music": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6pAsyJVtB1aNoV9METa2Ei"
+ },
+ "retro:cover6:chih-yuan kuo 郭芝苑|樂典06：郭芝苑、徐頌仁 台灣印象": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：黃小琥的專輯",
+  "rules": "main-1229",
+  "id": "2Vce3LiV9H16no6CFvA9Cm"
+ },
+ "retro:cover6:serge koussevitzky|ravel: pictures at an exhibition": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5BGBuG3nv2ZEWT6Ac6o81r"
+ },
+ "prev-unsure:retro:cover6:lerner & loewe|camelot": {
+  "verdict": "reject",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 1965 年 10 首的另一份錄音（精選型態），不是卡片 1960 年的版本。"
+ },
+ "retro:cover6:trevor pinnock|haydn: nelson mass": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5H5NC7u3l8x5OSVTb5qpK8"
+ },
+ "retro:cover6:wen-pin chien 簡文彬|樂典05：蕭泰然": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "1HuMI9YQymF8NWBn2D8BdK"
+ },
+ "retro:cover6:harry christophers|victoria: requiem": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5FbvmfdEUgh6mqFfKiVj47"
+ },
+ "retro:cover6:shao-chia lü 呂紹嘉|樂典08：錢南章": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "6fQWn6AMg9PYShzE7b7awn"
+ },
+ "retro:cover6:barbara hannigan|abrahamsen: let me tell you": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "4wplnJsF9wNTS6k790jQ4H"
+ },
+ "retro:cover6:herbert von karajan|tchaikovsky / dvořák: serenades for strings": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3pDzSN6hdPZDi7bWOLkS5m"
+ },
+ "retro:cover6:盧律銘|返校 電影原聲帶": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2wMUTnmD8DoS3zaeVUXUds"
+ },
+ "prev-unsure:retro:cover6:lerner & loewe|my fair lady+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：電影原聲，卡片是 1956 百老匯卡司",
+  "rules": "main-1228",
+  "id": "2jCEyDKXlwC5Fi1rmvfzjh"
+ },
+ "retro:cover6:musica antiqua köln|bach: musical offering": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：選輯",
+  "rules": "main-1229",
+  "id": "5JGCHtq4Sz86hM8YO0LjMx"
+ },
+ "retro:cover6:趙季平|farewell my concubine": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "0cWNcK7ZiNykRBfozCrwkl"
+ },
+ "prev-unsure:retro:cover6:菅野よう子|マクロスプラス オリジナルサウンドトラック": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的配樂",
+  "rules": "main-1228",
+  "id": "3zjLKUBam57KIIlHfuSXWX"
+ },
+ "prev-unsure:retro:cover6:jule styne|funny girl": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1964 年百老匯原卡司錄音，這張是 1968 年電影原聲帶。"
+ },
+ "retro:cover6:эдуард артемьев|метаморфозы": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6EsWfzoCoQi1YnzCf1ODRz"
+ },
+ "retro:cover6:quartetto italiano|schubert: string quartet op. 161 d 887": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1ZYYtSQZlT4iXPqz1VS7GK"
+ },
+ "retro:cover6:nikolaus harnoncourt|monteverdi: l'incoronazione di poppea": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "3PQCDOmClQ5QKXYQrz76ta"
+ },
+ "retro:cover6:shui-long ma 馬水龍|素描・台灣：馬水龍鋼琴獨奏作品全集": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0hLPgco9Z0QxGhSVROjBbI"
+ },
+ "prev-unsure:retro:cover6:rodgers & hammerstein|south pacific": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 1949 年百老匯原卡司錄音，這張是電影版原聲帶。"
+ },
+ "retro:cover6:herbert blomstedt|hindemith: mathis der maler / symphonic metamorphosis": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5VsdWIhXuXHyHzt2ZjA7kN"
+ },
+ "prev-unsure:retro:cover6:川井憲次|innocence o.s.t.+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的配樂",
+  "rules": "main-1228",
+  "id": "6caU5RvJgpBAYWtRh0utoG"
+ },
+ "retro:cover6:elision ensemble|barrett: chamber works": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：MusicBrainz 的 1993 年 Etcetera 版八軌全在，多一首〈Codex I〉",
+  "rules": "main-1229",
+  "id": "5SiIXmHUJ543liTtdhaocW"
+ },
+ "retro:cover6:donatienne michel-dansac|aperghis: machinations": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5bRNxPiM4Fr1LxjSFXZ6YX"
+ },
+ "retro:cover6:arditti quartet|the arditti string quartet edition: mauricio kagel 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3aS3bI4230Td8Xwl1ksC8B"
+ },
+ "retro:cover6:久石譲|崖の上のポニョ サウンドトラック": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "15rOJIfBtL56saE9EIlocm"
+ },
+ "retro:cover6:pierre-laurent aimard|lachenmann: dal niente / pression / wiegenmusik / allegro sostenuto": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2TU3NG8ek4d2mWdBDs5a2F"
+ },
+ "retro:cover6:arditti quartet|reynolds: coconino... a shattered landscape / visions": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "2TajI3cBVGIFNms2N9KW8e"
+ },
+ "retro:cover6:dezső ránki|chopin: études op. 10, nocturne op. 9 no. 3 & ballades opp. 38 & 23": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7aHMQFMWJvXFtmS0M9Ex91"
+ },
+ "retro:cover6:ground zero|consume red": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：2021 年別團重演",
+  "rules": "main-1229",
+  "id": "1eia3gtsrOw9b2U28iMbto"
+ },
+ "retro:cover6:maurizio pollini|webern: variationen op. 27 / boulez: sonate no. 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4SwT2FIUyAHGFonLFM373i"
+ },
+ "retro:cover6:the group for contemporary music|wuorinen: six trios": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "2AJtDMMMuKh59N022NLKYe"
+ },
+ "retro:cover6:glenn gould|beethoven / liszt: symphony no. 5 / wagner: siegfried idyll": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：奏鳴曲那張",
+  "rules": "main-1229",
+  "id": "0isMuQNesHMv674ps90zDj"
+ },
+ "retro:cover6:jean-françois paillard|pachelbel: canon & suites / fasch: trumpet concerto": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "381syDXFFXj8cnhY0gTEWh"
+ },
+ "retro:cover6:la venexiana|monteverdi: selva morale e spirituale": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "69DPsPXmMGRQEqMidavVCs"
+ },
+ "prev-unsure:retro:cover6:yevgeny mravinsky|shostakovich: symphony no. 5": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：Mravinsky 錄過多次，看不出是哪一次錄音",
+  "rules": "main-1225"
+ },
+ "prev-unsure:retro:cover6:菅野よう子|∀gundam original sound tracks+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：不是卡片這張（The Show Must Go On (Original Motion Picture Soundtrack) (2024, ALBUM, 15 軌, 台灣可播 true)）",
+  "rules": "main-1228",
+  "id": "3ji9vgRDnWOb8aSEQtE9ke"
+ },
+ "retro:cover6:christoph eschenbach|burgmüller: 25 études, op. 100 (piano lessons)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "16G4QH6902skDjc44axflN"
+ },
+ "retro:cover6:itzhak perlman & pinchas zukerman|duets for two violins": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：協奏曲那張",
+  "rules": "main-1229",
+  "id": "5pDLWs5OL20lr6ZolUd7F7"
+ },
+ "retro:cover6:pascal rogé|satie: 3 gymnopédies & other piano works": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7IjGFO75lb5ZP9ACSIjEAr"
+ },
+ "retro:cover6:yin chengzong 殷承宗|the yellow river piano concerto / chinese piano favourites": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7ncOzLOiPfCb6Xa3XK6sFu"
+ },
+ "prev-unsure:retro:cover6:midori 五嶋綠|dvořák: violin concerto": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：是大提琴協奏曲",
+  "rules": "main-1228",
+  "id": "27YGtqHXz26K4YLj9FO25D"
+ },
+ "retro:cover6:keller quartett|kurtág: musik für streichinstrumente": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6httcQVLdQvGlz55uorgNi"
+ },
+ "retro:cover6:roby lakatos|lakatos": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7E0HEFTauH7UE3S5RL26hU"
+ },
+ "retro:cover6:the group for contemporary music|wolpe: string quartet / trio in two parts / second piece for violin alone / piece for oboe, cello, percussion and piano": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "3ttcqbXYZLuyCDPQIGDacR"
+ },
+ "retro:cover6:itzhak perlman & daniel barenboim|saint-saëns: violin concerto no. 3 / wieniawski: violin concerto no. 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4wX9s0fgh7UoFeYmunnXQu"
+ },
+ "retro:cover6:pacifica quartet|carter: string quartets nos. 1 and 5": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3VGzybFDFjjmMKndSGClbV"
+ },
+ "prev-unsure:retro:cover6:cecilia bartoli|arie antiche: se tu m'ami": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：精選輯",
+  "rules": "main-1228",
+  "id": "19CrvzdgNl4gtDtPBO8hZ2"
+ },
+ "retro:cover6:gundula janowitz & herbert von karajan|r. strauss: vier letzte lieder": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4leF5nlYYPmbo957yxtv6T"
+ },
+ "retro:cover6:empyrean ensemble|salvos: chamber music of mario davidovsky": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "45RpIIQcMh6BhP2J7s4mmH"
+ },
+ "retro:cover6:mstislav rostropovich & benjamin britten|schubert: arpeggione sonata / schumann: 5 stücke im volkston / debussy: cello sonata": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2MELmoII4G9YODa2iNG1c5"
+ },
+ "retro:cover6:hermann prey|loewe: balladen": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "654t5rmB4OK9fmOIJ8x77g"
+ },
+ "retro:cover6:篠崎史子 ayako shinozaki|ハープの個展 music now for harp": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5hejiKFxi9rAnOKKdaeOVh"
+ },
+ "retro:cover6:lisa della casa & georg solti|r. strauss: arabella": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "7irkWCd46MxxGACJDeaRQ3"
+ },
+ "retro:cover6:charles munch|berlioz: roméo et juliette": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6brnnSRB6FvcBIVK82jyFv"
+ },
+ "retro:cover6:kiri te kanawa|mozart: exsultate, jubilate / vesperae solennes": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "47b1o2Xdzw8HD5tdVSM36m"
+ },
+ "retro:cover6:kurt sanderling|shostakovich: symphony no. 15": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：拉赫曼尼諾夫",
+  "rules": "main-1229",
+  "id": "5JkBjXRwt3d92gBY3g84Mx"
+ },
+ "retro:cover6:bertrand chamayou|saint-saëns: piano concertos nos. 2 & 5": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：別人的全集",
+  "rules": "main-1229",
+  "id": "2irZlwJLV1fpx2l3a4O6L1"
+ },
+ "retro:cover6:hagen quartett|haydn: string quartets (the lark)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "58Tmh8UdlV0t6GQOaqWfms"
+ },
+ "retro:cover6:jean-yves thibaudet|warsaw concerto": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6aXAOwRF0sBiDeQZwIo9zK"
+ },
+ "retro:cover6:john rutter|rutter: requiem": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5nxI9OQNtMN2vmwS43cLav"
+ },
+ "retro:cover6:mstislav rostropovich & martha argerich|chopin: cello sonata / schumann: adagio und allegro": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "17rbpdWYp9K84FhQ8KQEIt"
+ },
+ "prev-unsure:retro:cover6:george szell|beethoven: egmont": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：Praga 合輯，不是 1970 Decca 那張",
+  "rules": "main-1227",
+  "id": "5E9fBpPw2mnVFsToMh6CB6"
+ },
+ "retro:cover6:charles dutoit|honegger: symphonies / pacific 231": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0WOBavT1ZYIl7x3IRjDIbG"
+ },
+ "retro:cover6:leopold wlach|brahms: clarinet quintet / horn trio": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Karl Leister 的錄音",
+  "rules": "main-1229",
+  "id": "0KZ2c9zTQvTs1BPedE6ctQ"
+ },
+ "retro:cover6:franz welser-möst|schmidt: symphony no. 4": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1GVFAK3lJkgmI1nmGoTZN2"
+ },
+ "retro:cover6:augustin dumay & maria joão pires|grieg: violin sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "060uawgNEqFMIKvUHl9v56"
+ },
+ "retro:cover6:pavel haas quartet|janáček: string quartet no. 1 kreutzer sonata / haas: string quartets nos. 1 & 3": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3azzOA9rsOaiDN1Bh5108v"
+ },
+ "prev-unsure:retro:cover6:alicia de larrocha & rafael frühbeck de burgos|falla: nights in the gardens of spain / albéniz: rapsodia española+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：缺《西班牙狂想曲》",
+  "rules": "main-1228",
+  "id": "4PD1buv0oIbzgpivqLui60"
+ },
+ "retro:cover6:katia & marielle labèque|poulenc: concerto for two pianos": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "76SpQIDQIBxcSkyFxzfupZ"
+ },
+ "retro:cover6:joseph keilberth|wagner: lohengrin (bayreuth 1953)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "4pkYxBpk9Y2NlryCLjPnkI"
+ },
+ "retro:cover6:leonard bernstein|stravinsky: les noces / mass": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0MRvdMQkO0Vlxz5IxtJSKQ"
+ },
+ "retro:cover6:eugene istomin, isaac stern & leonard rose|mendelssohn: piano trios": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6xe512IzsQfh25HYvEWcar"
+ },
+ "retro:cover6:trevor pinnock & barbara bonney|mozart: coronation mass / exsultate, jubilate / vesperae solennes": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6GamWfZCmXKRr4ftaLRR3E"
+ },
+ "retro:cover6:michael tilson thomas|ives: an american journey": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "16pUdrkCaqcCUywzRYcFa0"
+ },
+ "retro:cover6:andrew marriner & neville marriner|finzi: clarinet concerto / dies natalis": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2Qd2EaxozFnKbIS6UxmjjD"
+ },
+ "retro:cover6:christopher parkening|a bach celebration": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1BPd4zP3DRYzhMKbVNSlXM"
+ },
+ "retro:cover6:小澤征爾 seiji ozawa|poulenc: gloria / organ concerto / concert champêtre": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：雙鋼琴協奏曲那張",
+  "rules": "main-1229",
+  "id": "76SpQIDQIBxcSkyFxzfupZ"
+ },
+ "retro:cover6:giuseppe di stefano|neapolitan songs": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：2009 年別的選輯，二十一首只有十首秒數相同",
+  "rules": "main-1229",
+  "id": "5LUncvvd2f4P2tqxa62K0T"
+ },
+ "retro:cover6:stephen kovacevich|grieg & schumann: piano concertos": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1opmiIbsKXwVyFaxRVrpWW"
+ },
+ "retro:cover6:olivier latry|messiaen: complete organ works": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "5TCwJo7od1h794HRQdaTHD"
+ },
+ "retro:cover6:benjamin britten|mozart: symphonies nos. 25 & 29 / serenata notturna": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5Gnjlpe2KtIhQUQYMFCj7t"
+ },
+ "retro:cover6:george malcolm|the world of the harpsichord": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2xaPvBmxxJKYvYBeyFMGW8"
+ },
+ "retro:cover6:truls mørk|britten: cello suites": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1Le8GNucJy40s2JkOlaTgr"
+ },
+ "retro:cover6:herbert von karajan|r. strauss: eine alpensinfonie": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4U5v1gQrlbbZgy5Gt8DOVY"
+ },
+ "retro:cover6:gary graffman|prokofiev: piano concertos nos. 1 & 3": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4PDSMYxJB5ur1erQGzNeNv"
+ },
+ "retro:cover6:howard hanson|hanson: symphonies nos. 1 & 2 / song of democracy": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "74mV5SSd6CbRFwmQXhtsAi"
+ },
+ "retro:cover6:david hirschfelder & david helfgott|shine (original soundtrack)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "7mYLvOvCwFieHsXCb4J5sX"
+ },
+ "retro:cover6:sándor végh & camerata salzburg|mozart: eine kleine nachtmusik / salzburg symphonies nos. 1 & 2 / serenata notturna": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2HZF82ArXZ2fOAYQd38Wgj"
+ },
+ "retro:cover6:anner bylsma|bach: suites for violoncello solo": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "34rMJitNldIJBLxFdDNU8Q"
+ },
+ "retro:cover6:george enescu|bach: sonatas & partitas for solo violin": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5vVoXZqnySe4KxxhA2CbnU"
+ },
+ "retro:cover6:carlo bergonzi, ettore bastianini & fiorenza cossotto|verdi: il trovatore": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：《茶花女》鋼琴版",
+  "rules": "main-1229",
+  "id": "692ftiaoFbJZQAaQdH2yuY"
+ },
+ "retro:cover6:he hui 和慧|he hui sings verdi & puccini": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "00BBMD3qpMD3G04DacCQzx"
+ },
+ "retro:cover6:the swingle singers|jazz sebastian bach": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1YyGhSoUgtblfSXfrm32Vt"
+ },
+ "retro:cover6:tenebrae|joby talbot: path of miracles": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3h26ZrnBBtfRWAMAI7R5zQ"
+ },
+ "retro:cover6:clifford curzon & vienna philharmonic quartet|dvořák: piano quintet / string quartet op. 51": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3kZJRkUH58Qo9Tn54Aqv4J"
+ },
+ "retro:cover6:klaus mäkelä|sibelius: symphonies nos. 1–7 / tapiola": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7uGbWBY2KSfC4t5Ek6yfXP"
+ },
+ "retro:cover6:kim kashkashian|shostakovich: viola sonata": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5PdZKZcAU98mcfxtIZgtzZ"
+ },
+ "retro:cover6:charles munch|roussel: symphonies nos. 3 & 4 / suite in f": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Perlman 的專輯",
+  "rules": "main-1229",
+  "id": "5pDLWs5OL20lr6ZolUd7F7"
+ },
+ "retro:cover6:jaap van zweden|wagner: das rheingold (hong kong philharmonic)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Rattle 2015 年版",
+  "rules": "main-1229",
+  "id": "7sq9gTqi18BvzEJS5ce5hG"
+ },
+ "retro:cover6:pascal rogé|poulenc: piano works, vol. 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "4TRJJ5oTxfQ93RwERkxdj7"
+ },
+ "retro:cover6:marin alsop|bernstein: chichester psalms": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：同一張 ℗2003 Naxos，演出者相同，每軌差 0–15 秒",
+  "rules": "main-1229",
+  "id": "72eNKBljnOmsGflmFejAuO"
+ },
+ "retro:cover6:yuri temirkanov|prokofiev: alexander nevsky (complete film score)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3JwnWuq5OfCNPXKVkTWBxT"
+ },
+ "retro:cover6:ken-ichiro kobayashi 小林研一郎|tchaikovsky: symphony no. 5 / marche slave (czech philharmonic)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3j4t2f4MpI2xrZYqsY4EM9"
+ },
+ "retro:cover6:mieczysław horszowski|beethoven: piano sonata no. 29 hammerklavier": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4P4YvwnedvRC8hip39RNOg"
+ },
+ "retro:cover6:richard goode|mozart: piano concertos nos. 23 & 24": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3V5fBPGDIM9EI77O4TeSy6"
+ },
+ "prev-unsure:cover6:miles davis|miles in tokyo: miles davis live in concert": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：Miles in the Sky 是另一張錄音室專輯",
+  "rules": "main-1228",
+  "id": "2lmGOFtczCsoZCzmWORyWt"
+ },
+ "retro:cover6:cyprien katsaris|beethoven: the symphonies (transcr. liszt)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "6FqRLd3MrOwk2cE7dceX7x"
+ },
+ "retro:cover6:anna moffo|arias from faust, la bohème, dinorah, carmen, semiramide, turandot, lakmé": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4keaEonLk7La3DJyndFw6K"
+ },
+ "retro:cover6:juan diego flórez|rossini arias": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0vqmo4299oZPVlheQE6n7z"
+ },
+ "retro:cover6:evelyn glennie|macmillan: veni, veni, emmanuel": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1i02MLOIW004lYBUKPtj1t"
+ },
+ "retro:cover6:takashi asahina 朝比奈隆|bruckner: symphony no. 8 (osaka philharmonic)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：新日本愛樂版，卡片是大阪愛樂",
+  "rules": "main-1229",
+  "id": "1KjDkgNUVhXIWQkzwjjarH"
+ },
+ "prev-unsure:cover6:小曽根真|after": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:mad professor|dub me crazy, part 2: beyond the realms of dub": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3D3XE9JIudbun2JFAYS0B4"
+ },
+ "cover6:muluken melesse & the dahlak band|muluken melesse with the dahlak band": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1OGLKL3GaPBygOFfCw3HOo"
+ },
+ "cover6:carlos di sarli|archivo rca: 1954 / 1958": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6mxcEO3nZz1CN5DHex96wx"
+ },
+ "prev-unsure:cover6:hipnosis|hipnosis": {
+  "verdict": "reject",
+  "reason": "unsure：無法確認 2023 版前九首就是 1984 年原 LP 的曲目，也可能是收錄 remix 的同名合輯。"
+ },
+ "cover6:don carlos & gold|them never know natty dread have him credential": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "36Y9U690hcQSjCVAhZBQr2"
+ },
+ "cover6:ellery eskelin with andrea parkins & jim black|one great day...": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2TES06b1A0gbrEAs8TaAlK"
+ },
+ "cover6:matthew shipp duo with william parker|zo": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6mZNQUW25pfsivp1uqOmMp"
+ },
+ "prev-unsure:cover6:peter brötzmann|solo": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：2013 年上架的另一張獨奏（3 軌），不是 1976 年 FMP 版",
+  "rules": "main-1225"
+ },
+ "prev-unsure:cover6:alpha & omega|overstanding": {
+  "verdict": "reject",
+  "reason": "unsure：這是兩張專輯的合併版，且 Overstanding 排在後段，無法確認完整收錄。"
+ },
+ "prev-unsure:cover6:aníbal troilo|quejas de bandoneón - 1944": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "prev-unsure:cover6:xpdc|timurbarat": {
+  "verdict": "reject",
+  "reason": "主線（12-24 網路搜尋補藝人 ID 後的爬取命中）：Spotify 是 1997 年版，卡片 1992 年，沒有原盤曲目可核對。"
+ },
+ "prev-unsure:cover6:lowlife|permanent sleep": {
+  "verdict": "reject",
+  "reason": "Spotify 版是《Permanent Sleep》和迷你專輯《Rain》的二合一再版，前 9 軌就是原專輯，曲序完整。｜反方：Spotify 這張是《Permanent Sleep》原 8 軌加上 1985 年迷你專輯《Rain》等 7 軌的二合一重發（15 軌、年份標 1985），屬 twofer，不是原專輯。"
+ },
+ "cover6:mad professor|bitter sweet dub (dub you crazy with love) (part.3)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7gFtLesmV5orxbsVTwjmmg"
+ },
+ "cover6:anthony braxton|dortmund (quartet) 1976": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4Ss5bj1vTPUOnCPdj4zWyG"
+ },
+ "prev-unsure:cover6:junior delgado|more she love it - showcase": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 為另一張 Showcase，曲目不含 More She Love It，非 1981 年原專輯。"
+ },
+ "prev-unsure:cover6:funerary call|the mirror reversed, part 1": {
+  "verdict": "reject",
+  "reason": "unsure：Spotify 版是只有一軌的單曲，無法確認是否等於整張專輯。"
+ },
+ "cover6:mad professor|dub me crazy, part 11: hijacked to jamaica": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6GtIIAldbTBHBstGTHd7K0"
+ },
+ "cover6:mad professor|dub me crazy, part 5: who knows the secret of the master tape?": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0krVrYs4Quog0ivKyikbe8"
+ },
+ "cover6:seke molenga & kalo kawongolo|from the heart of the congo": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5qTsrJmh8aieDx3tAOM9eO"
+ },
+ "prev-unsure:cover6:high tide|sea shanties": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是《Sea Shanties》與第二張同名專輯《High Tide》的二合一，依二合一不收的口徑不採。"
+ },
+ "cover6:沖山秀子 hideko okiyama|summertime": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1AUZdAb6pw7lg4DBZikmUJ"
+ },
+ "cover6:wojciech karolak, michał urbaniak & czesław bartkowski|moving south": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0zZJPyUD3KLyaBuLi8XBnl"
+ },
+ "cover6:modern jazz big band 65|modern jazz big band 65": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1lN8FBUQIEsNuUvVqVP4Th"
+ },
+ "cover6:mad professor|dub me crazy, part 4: escape to the asylum of dub": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1tZYJDHHYj0md3l49Rvkjb"
+ },
+ "prev-unsure:cover6:era|era": {
+  "verdict": "reject",
+  "reason": "reject：2002 年合輯型的重編版，含多首 remix、曲序也改過，不是 1996 年原專輯的曲目。"
+ },
+ "cover6:stefano battaglia, tony oxley|explore": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4aywfJlYTGZAeE4MlkMZ6V"
+ },
+ "cover6:well pleased & satisfied|love train": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0ZmAXkotIkc5YLJUesBJ3c"
+ },
+ "cover6:the 天国畑 japon|boronge": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2lfxdCiIWhutTRL9aEh1hJ"
+ },
+ "cover6:ssiege|fading summer": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0zfkxnLC0aUeqpSkecrKR8"
+ },
+ "cover6:janusz zabiegliński|janusz zabiegliński and his swingtet": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0ZMht6UYLWeJ4w1FowZC7i"
+ },
+ "cover6:ombre|believe you me": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1t4l4n0vXLRhy2svgmnOYW"
+ },
+ "cover6:klaus lenz modern soul big band|klaus lenz modern soul big band": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7ogsihKPRIUAbPoP4Bbn9K"
+ },
+ "cover6:swarvy|elderberry": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "05UxX9FlbCjdZn0ZY8kgh6"
+ },
+ "prev-unsure:cover6:kaaos|totaalinen kaaos": {
+  "verdict": "reject",
+  "reason": "前 9 軌依原順序就是 1982 年那張 EP，後面是原廠牌 2008 年再版時加收的曲目。｜反方：Spotify 版是 2008 年 16 軌的合輯，同一首曲子收了兩個版本，無法確認曲目就是 1982 年原專輯，可能是加收 EP 的合集。"
+ },
+ "cover6:jabu|sweet company": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "50EUB98E7S0ZKghylbbF8L"
+ },
+ "cover6:rejoicer|energy dreams": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3wSXOY68kl1mYshppvvFr7"
+ },
+ "cover6:musette|a cosmic serenade": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "19KCsB0BXszI3RVw1dkf5Q"
+ },
+ "cover6:jonwayne|oodles of doodles": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1229",
+  "id": "1vCszJpZgtAeWebPg8Gwmm"
+ },
+ "cover6:dexter|the trip": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5W9GdCYD5TCIEeQdlwvkLt"
+ },
+ "cover6:uffe|radio days": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5N3fUqvGV69FQaozOsfeMk"
+ },
+ "cover6:maara|the ancient truth": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5STK4lk9JLkQOCadRoNKQR"
+ },
+ "cover6:sepalcure|folding time": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0mKX3egQkBbyiKopsi0OCW"
+ },
+ "cover6:caural|mirrors for eyes": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7FqVc3aprIrGraVULYiIqN"
+ },
+ "cover6:musette|drape me in velvet": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6JeUhvQxlWUoM6tIZ38WPi"
+ },
+ "cover6:felix laband|the soft white hand": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0MI8KRz9FnzSlbTICDDEMW"
+ },
+ "cover6:cuthead|total sellout": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "76qwU0D2YDNbIpeRPsUjFx"
+ },
+ "cover6:space ghost|endless light": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5hukdj4k7sjlfL3wUloOSK"
+ },
+ "cover6:john carroll kirby|dance ancestral": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "20BoLUZgIPSXtK4m5jE64n"
+ },
+ "cover6:14kt|a friendly game of kt": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5IfVWP6pIYWvq6u4bf89FV"
+ },
+ "cover6:maara|ultra villain": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7vz5dW5cPZeyp9L27A76tf"
+ },
+ "cover6:kuzich|dawn chorus": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6UmbiPMs5Ac1H4oMVtjq9I"
+ },
+ "cover6:tarwater|inside the ships": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4beYNuDOZpaTId1xden5Lh"
+ },
+ "cover6:panoram|everyone is a door": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5Ndio9KyBHiTPwXV5cgpY1"
+ },
+ "cover6:clubroot|clubroot (iii - mmxii)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2PExdzGxnYXuf1EMMKzMyF"
+ },
+ "cover6:flako|mini tollbooth": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7L6KX7D4Q9Eq0O15P87WEA"
+ },
+ "cover6:froid dub|deep blue bass": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0XsvtKLT7ZBDsZ658kB0eh"
+ },
+ "cover6:children of alice|children of alice": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7AnAtLrO3TuRT3R0OflU37"
+ },
+ "cover6:e b u|hinge": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0kIxlU1O8hBXd2nUrH6fqm"
+ },
+ "cover6:union|analogtronics": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5tanp5J3cie0ewFMh19DuX"
+ },
+ "cover6:nobody|all too familiar": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2qnVqPBXiwKgHkrIg1ahWH"
+ },
+ "cover6:dj harrison|shades of yesterday": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1IcqyDz4QNFHVipsoYcArU"
+ },
+ "cover6:dj piper|a dream in a dream": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4hGt1pkE92zgTnzovyDGfV"
+ },
+ "cover6:the growth eternal|parasail-18": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3CxjpcGcoVCRxdX51MfNq3"
+ },
+ "cover6:summers sons|undertones": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0sRCGTl4y9HmJfjQh9qw7L"
+ },
+ "cover6:stillhead|iceberg": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4H616ut4uqwGBNa7O17Gs3"
+ },
+ "cover6:greg foat|psychosynthesis": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0jP6nohGKcsWzwlIaioijA"
+ },
+ "cover6:local artist|expanding horizons": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "07C3q7UD3eekAG39Okxikz"
+ },
+ "cover6:noda & wolfers|tascam space season": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0c1gh0Lr6DK4SKMDPtoX8Q"
+ },
+ "cover6:astronautica|gemini": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7cT0t5YNP2RzQ88tMYbVyz"
+ },
+ "cover6:ali dada|sum": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "28HnYzY8VVEc4fr7HXLidB"
+ },
+ "cover6:sun araw|the inner treaty": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1xqjzkulLIPm8ctfO0jBTi"
+ },
+ "cover6:jonas munk|pan": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "76DTnfmmULuru2H0Fy0mTx"
+ },
+ "cover6:cupp cave|retina waves": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "358mQ6e2wlb7Yxe047pFn2"
+ },
+ "cover6:lionmilk|when the flowers bloom": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2Y6dP2OI1FsVczD54VynY6"
+ },
+ "cover6:taggy matcher|push push": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "73npYj7orm7hDSD7AKIwKT"
+ },
+ "cover6:videotapemusic|revisit": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "11RyKiGfteYgn10PWuePrX"
+ },
+ "cover6:georgia anne muldrow|kings ballad": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4NHxZ780xLYGUGoTnWI64e"
+ },
+ "cover6:kennebec|departure": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4dv7kuSNt0hTQ4uG6o1C6k"
+ },
+ "cover6:antoine kogut|sphere of existence": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1XuKUJPj4wogALGfCXsuek"
+ },
+ "cover6:the lewis express|the lewis express": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3ZxprleF9xKonxKZ4jR6BO"
+ },
+ "cover6:kwjaz|kwjaz": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3JxGc4xKEe3ttZfiZroLis"
+ },
+ "cover6:daisuke tanabe|hole on layers": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2synwvfa95gDOjmEHP78l4"
+ },
+ "cover6:brigade|unlimited dreams corporation": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3ZZggnDcLmRknnJxyw6Kvs"
+ },
+ "cover6:gaijin blues|gaijin blues ii": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "16h7UdESa5SkjdJCiyobcz"
+ },
+ "cover6:stimulator jones|round spiritual ring": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "34Ltim3WEUyKyMQNeXplGu"
+ },
+ "cover6:shuko|electric relaxation": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6P9duR6ykVCeJTvFzSxoEC"
+ },
+ "cover6:ali omar|hashish hits": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0ZDa1NybCHkczaJFPwA5Dw"
+ },
+ "cover6:teal|love comes thru": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3zDVLxRAGpUW8ab3bGIoqW"
+ },
+ "cover6:waqwaq kingdom|shinsekai": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7HZ2Irr68IRnqUr1bPwWOd"
+ },
+ "cover6:knowsum|cosmic breeze": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0bnePLeSVUTAL3vkEVnrUq"
+ },
+ "cover6:krts|the foreigner": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1Hq70GRKi25lJ8Z26xTHIe"
+ },
+ "cover6:kennebec|without star or compass": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "44E0Ws6jWVlvhbjtZf5Ddy"
+ },
+ "cover6:bolbec|foutu félin": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3SZJXtSVSvZtJneyUtaXHz"
+ },
+ "cover6:young druid|young druid": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5WdEz0it5KUDKdADPs9qLz"
+ },
+ "cover6:like|gabriel": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2iMiojjGEkPQ0TqRbUcF19"
+ },
+ "cover6:big yawn|ngbe": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1OVS2xVRBYuKJ7uiwOUqGA"
+ },
+ "cover6:san ignacio|la identidad es una trampa": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1egBYAPm3wAdTXJlH9wvxK"
+ },
+ "cover6:sasha renkas|safe place": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "330zEdLUJObno1ODIHsNZH"
+ },
+ "cover6:coatshek|sound bath": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3mhoSPCEidFSSj3Fwvzyr1"
+ },
+ "cover6:shuko & f. of audiotreats|cookies & cream": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：2021 年第五集，卡片是 2011 年第一集",
+  "rules": "main-1229",
+  "id": "6Vbl61vWs2S1sKo7bc0t2j"
+ },
+ "cover6:ogawa & tokoro|mutual mutation": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6Ooa3F2AlDmIdmMkOlewAr"
+ },
+ "cover6:gifted & blessed|heard and unheard": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5HyeQRYQ0XrTMohpWlfl1L"
+ },
+ "cover6:jon iverson|many worlds interpretation": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3VHlzYWN0YNKcLgJxismJv"
+ },
+ "cover6:uji|timebeing": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0LyRz7Sp3hw0I2MTKR0YCi"
+ },
+ "cover6:memotone & soosh|memoosh": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4vz8qnM6LxnivuFk7g2lfg"
+ },
+ "cover6:emmplekz|your crate has changed": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2QRz0yC2RN6frPFGxzeug1"
+ },
+ "cover6:alek lee|cold feet": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7zyx7qEOTBhIz4eFMD05mI"
+ },
+ "cover6:jex opolis|ambiente": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1q68QQrRvIi0kdhiWevNnk"
+ },
+ "cover6:chimp beams|slowly": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4wBC8BIni3d5Pv1izCFxNf"
+ },
+ "cover6:the steoples|wide through the eyes of no one": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7eWpOsIiXo7YQF3l7s46wt"
+ },
+ "cover6:material things|2015-2020": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3T747JHDz7U4Wypxi0ZG3J"
+ },
+ "cover6:downstairs people|underground pop": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4J3NYQ0ym7205pFGryM2iO"
+ },
+ "cover6:benoit b|kismet": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2J0TtFij1N9Ekh8D7erjFJ"
+ },
+ "cover6:brian ellis|lifetime supply": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6QAoBcm1Axs6sbcpMU8Tss"
+ },
+ "cover6:whizz vienna|the souloist": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0sqrHGOyrnjgkOJd7AAKtN"
+ },
+ "cover6:lambent|smoothness extract (deep night at ishigaki)": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "31w6sSbxishd17cjrpQIqK"
+ },
+ "cover6:samuel rohrer|continual decentering": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3iUXvA6zCuCoH1Sgxa8j4L"
+ },
+ "cover6:misha sultan|roots": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5Clx0PYtEJ5m4gAASHI1WZ"
+ },
+ "cover6:mr. käfer & phlocalyst|now / again": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5xEAyf7uCr6rFCTnpHccvh"
+ },
+ "cover6:inventing masks|2nd": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2d26NXMcmZEodTbQYZelb3"
+ },
+ "cover6:guohan|lost sound book": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6Q6k7ieFP8cc2hcCAUZGaR"
+ },
+ "cover6:alek lee|blue bird": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0UVS1RC5qXDY3y4fZYZijI"
+ },
+ "cover6:lost weekend|down the road": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2TdP5YKOY97f2WM4pZKX9r"
+ },
+ "cover6:kixnare|asteria": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1HPnEsAFbdTDgtcpR7jUzx"
+ },
+ "cover6:michal turtle|same songs, different room": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7vJTRe82sseOHpFbTI29cB"
+ },
+ "cover6:peter power|new dance energy": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "66AdVhbR46ynAOr8VnvC7H"
+ },
+ "cover6:mahbie|space brothers": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0YkSA9xMvjyhDtp56K73Pz"
+ },
+ "cover6:tony soprano band|downtempo 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3CXlXYPVmLF4McoFZgfcZ5"
+ },
+ "cover6:yogtze|yogtze": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "3KJ97Vxo1EjZ9Vxjj0diKQ"
+ },
+ "cover6:exotic gardens|morning dubs": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5OFgYA2rEhp4JTMPFcofvS"
+ },
+ "cover6:gianni brezzo|tak €2": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0T903Mg5GQ1eso4YBfJdfl"
+ },
+ "cover6:ando laj|dog insight": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0Eex3WXWcNDtoLcpLx6xXn"
+ },
+ "cover6:baleine 3000|the nap": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6r1XmrrUkpprscUgs6EDq4"
+ },
+ "cover6:the degrees|the day out of time": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0L4KwwInRB33veyYKJKVCy"
+ },
+ "cover6:tarotplane|the ektachrome dawn": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "662Kbu7nOvFUP96xRYKYNO"
+ },
+ "cover6:igaxx|new lights": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "4fmuFvUpTZCAsRPykg27fl"
+ },
+ "cover6:vesu's|tokage no risuto": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "5RW31p1rpXPP6nk2eKaDzI"
+ },
+ "cover6:dj himitsu|exotic animals": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0Dp4uel4ruBgGCMoPgUYH5"
+ },
+ "cover6:alien d|for the early hours of a world in bloom": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "54PWsMSYV9fEAsWW4tjZUs"
+ },
+ "cover6:five green moons|moon 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "0Eu5HvRbegsFQnaCxcNSQr"
+ },
+ "cover6:pin park|blind spot": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "2ZODuaEOGve1vU1cNyt7n9"
+ },
+ "cover6:ambient warrior|ii": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "11X6pdADMUifzyTl0sf1nx"
+ },
+ "cover6:juju rogers & bluestaeb|lost in translation": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6CTpbvZOzVmp3TaXbx7SpK"
+ },
+ "cover6:henrik raabe|lds": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "78QVcbPR42U9tCshcllUKM"
+ },
+ "cover6:the mole|high hopes": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "1k0vRN5NKWfRfAfz7IjmK3"
+ },
+ "cover6:echo park|can't help it": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "005iewtdfvOWegIoYzvSga"
+ },
+ "cover6:bokoya & flofilz|yurika": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "6PZiIfCdJ85sMqxJqOtbMK"
+ },
+ "cover6:garagen uwe|low lights": {
+  "verdict": "accept",
+  "reason": "主線審（12-29）：每軌秒數與 Apple 版相同",
+  "rules": "main-1229",
+  "id": "7kQfDfg9CwGL0h9M1yu5N5"
+ },
+ "prev-unsure:retro:cover6:mao fujita 藤田真央|mozart: the complete piano sonatas": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：別人的錄音",
+  "rules": "main-1229",
+  "id": "39E5TLqxXs6QttsbEDPvzZ"
+ },
+ "prev-unsure:retro:cover6:yehudi menuhin|elgar: violin concerto (1932)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：孟德爾頌協奏曲",
+  "rules": "main-1229",
+  "id": "0Oopx6trV1Sq7oYRFJfG7u"
+ },
+ "prev-unsure:retro:cover6:chih-yuan kuo 郭芝苑|樂典06：郭芝苑、徐頌仁 台灣印象": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "7Jx7AkjH18dy4gnaqCMNNz"
+ },
+ "prev-unsure:retro:cover6:leopold wlach|brahms: clarinet quintet / horn trio": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：鋼琴三重奏",
+  "rules": "main-1229",
+  "id": "3a2kTXpoz3B4nBGv0v9tSz"
+ },
+ "prev-unsure:retro:cover6:takashi asahina 朝比奈隆|bruckner: symphony no. 8 (osaka philharmonic)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：另一次錄音，秒數不合",
+  "rules": "main-1229",
+  "id": "7nU70nUBYziBt9F9tawvCi"
  }
 }
