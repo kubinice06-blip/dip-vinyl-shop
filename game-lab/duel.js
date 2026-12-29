@@ -264,6 +264,7 @@
     const ace = c.ace ? T('aceWord') : '';
     const a = ace + ZH[c.pAttr], a0 = ZH[c.pAttr], b = ZH[c.eAttr];
     if (c.blocked === 'gap') return T(c.by === 'e' ? 'blockedHim' : 'blockedYou', { a, b });
+    if (c.tieHit && Cn10().tieRule) return fillU(Cn10().tieRule, { a, b });                            // v188 口是心非：平手也算你剋中
     if (c.kind === 'counter') return T('counter', { a, b });
     if (c.kind === 'countered') return T('countered', { a, b });
     return T('mirror', { a: a0, b });                                                                  // 「同樣是經典」：同色不加「王牌」
@@ -325,7 +326,7 @@
     // 他讀到你（11-17）：他照你上一手的應付方式出（why read／readHonest）而且剋中你 → l1「他讀到你了！」、l3 講你上一手（rel）
     const gotRead = !!h && (c.why === 'read' || c.why === 'readHonest') && c.kind === 'countered';
     const caught = v7 && read && c.why === 'read';     // v7：他想抓你上一手、唬人、被你剋中
-    if (read && !saw && T('readRight') && (!v7 || (!!h && hk !== 'none' && !caught))) l1 = T('readRight') + l1;
+    if (read && !saw && !c.tieHit && T('readRight') && (!v7 || (!!h && hk !== 'none' && !caught))) l1 = T('readRight') + l1;
     if (h && c.script) {                               // 教學那場（有劇本）：照舊念關鍵字「『key』是 X」
       const x = hintOf(hints, h), key = x && x.key ? x.key : null, hz = ZH[h.attr], e = ZH[c.eAttr];
       if (c.bluff) {
@@ -381,10 +382,11 @@
     const head = t => String(t || '').split(/[：:！!]/)[0].replace(/\s*[+−-]?\d+\s*$/, '');           // 「原版側標：多扣 2」→「原版側標」
     const rel = id => (P.relics || []).find(x => x && x.id === id) || null, fx = (id, key) => { const g = rel(id); return g && g.fx ? g.fx[key] | 0 : 0; };
     const N = (c.notes || []).filter(n => n && typeof n === 'object'), stat = k => N.find(n => n.stat === k) || null, facN = k => N.find(n => n.fac && n.kind === k) || null;
-    const aceIn = !!A && !!A.hit && A.op !== 'theirStar' && !!((A.dE | 0) || (A.dP | 0));
+    const aceIn = !!A && !!A.hit && !['theirStar', 'tieHit', 'eOne', 'duo'].includes(A.op) && !!((A.dE | 0) || (A.dP | 0));
     // 底數
     const ps = A && A.pStar != null ? A.pStar | 0 : c.pStar | 0, es = A && A.eStar != null ? A.eStar | 0 : c.eStar | 0, plus = [];
     let more = ps - (c.pBase == null ? ps : c.pBase | 0);
+    if (c.mate) more = 0;                                                                          // v188 兩張一起出：你的星數本來就是兩張加起來的，不當成別的東西加的
     const star = (t, n) => { if (n > 0) { plus.push(`${t} +${n}`); more -= n; } };
     N.forEach(n => { if (n.relic && /^boost_/.test(n.relic)) star(head(n.text), G.boostStar || 1); else if (n.enc === 'star') star(W.enc || '', n.n | 0); });
     if (more > 0) star(W.fac || '', more);                                                         // 本派選項加的星（識貨、失真）：引擎沒有另外寫一句
@@ -535,7 +537,7 @@
     }
     // v18（標籤、配件；engine duel.p.t18）：沒有的場 T18＝false，一個元素都不多
     const T18 = !!(duel && duel.p && duel.p.t18), U18 = (content.v18 && content.v18.ui) || {};
-    const l18Tx = L => (Array.isArray(L) ? L : []).map(x => `${x.g ? ((content.relics || {})[x.k] || {}).name || '' : tagName(x.k)}\u00a0${x.n > 0 ? '+' : '−'}${Math.abs(x.n)}`).join('・');
+    const l18Tx = L => (Array.isArray(L) ? L : []).map(x => `${x.g === 2 ? (((content.v9 || {}).ace || {}).ui || {}).tag || '' : x.g ? ((content.relics || {})[x.k] || {}).name || '' : tagName(x.k)}\u00a0${x.n > 0 ? '+' : '−'}${Math.abs(x.n)}`).join('・');
     const tagSpan = (k, extra) => k && T18 && E.tagGood(k) ? (extra && extra.all ? E.tagKs(k).map(x => tagSpan(x, extra)).join('') : `<span class="v8t full${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.tut ? ` data-tut="${esc(extra.tut)}"` : ''} data-v8t="${esc(k)}" aria-hidden="true">${esc(U18.tags3 || '')}</span>`) : k && tagName(k) ? `<span class="v8t ${esc(k)}${extra && extra.cls ? ' ' + extra.cls : ''}"${extra && extra.tut ? ` data-tut="${esc(extra.tut)}"` : ''} data-v8t="${esc(k)}" aria-hidden="true">${esc(tagName(k))}</span>` : '';
     // v9 新牌桌（dev/v9/SPEC.md 第 1 節；施工筆記 dev/v9/build/NOTES-UI.md）：這一場舉牌（engine v9Raise）而且快照的 board 開著才畫，根節點 .dl.v9b。
     //   他手上三張封套一排（舉的推高、也可能虛線、這一手不會出的變淡）、相剋圖只亮指向舉的那色的一條箭頭、他那句話放泡泡、手牌屬性標底下的詞（view().words）、
@@ -994,7 +996,7 @@
     const cardOf = (v, i) => i === 'ace' ? (v.aceCard || v.ace || null) : (v.hand || [])[i] || null;
     const aceLive = v => !!(v.ace && !v.aceUsed);
     const aceAx = v => v.aceAxis || aceAxisOf(v.aceCard || v.ace);
-    function actOf(sel) { return sel.i === 'ace' ? { ace: true, attr: aceAx(S.v) } : { i: sel.i, attr: sel.attr }; }
+    function actOf(sel) { return sel.i === 'ace' ? { ace: true, attr: aceAx(S.v) } : sel.j != null ? { i: sel.i, attr: sel.attr, j: sel.j } : { i: sel.i, attr: sel.attr }; }
     function legal(sel) {
       if (!sel) return false;
       try { return !!E.isLegal(duel, actOf(sel)); } catch (_) { return false; }
@@ -1371,12 +1373,12 @@
       if (!d) { el.innerHTML = `<span class="ph">${esc(T(side === 'e' ? 'slotE' : 'slotP'))}</span>`; return; }
       if (d.hidden) { el.innerHTML = `<span class="cvw">${sleeveHTML('cv')}</span><div class="who">${who}<span class="z">${esc(T('sleeve'))}</span></div>`; return; }
       // 王牌：封面左上角掛「王牌」小標（跟手牌一樣），字只寫「你・經典 7」——字短才不會伸進中間的浮框
-      el.innerHTML = `<span class="cvw">${V9B ? `<span class="v9ld" data-a="${esc(d.attr)}" aria-hidden="true">${esc(ZH[d.attr] || '')}</span>` : ''}${img(d.card)}${d.ace ? `<span class="acetag">${esc(side === 'e' && A10() && U10.backAce ? U10.backAce : T('aceWord'))}</span>` : side === 'p' && d.card ? wearHTML(d) + tagSpan(tagK(d.card.id)) : ''}${V9B ? rvMarksHTML(side, d) : ''}</span><div class="who">${who}<span class="${d.attr}">${ZH[d.attr]} <span class="num">${d.star}</span></span>${nm9HTML(d.card)}</div>`;
+      el.innerHTML = `<span class="cvw">${V9B ? `<span class="v9ld" data-a="${esc(d.attr)}" aria-hidden="true">${esc(ZH[d.attr] || '')}</span>` : ''}${img(d.card)}${d.ace ? `<span class="acetag">${esc(side === 'e' && A10() && U10.backAce ? U10.backAce : T('aceWord'))}</span>` : side === 'p' && d.card ? wearHTML(d) + tagSpan(tagK(d.card.id)) + mateHTML(d) : ''}${V9B ? rvMarksHTML(side, d) : ''}</span><div class="who">${who}<span class="${d.attr}">${ZH[d.attr]} <span class="num">${d.star}</span></span>${nm9HTML(d.card)}</div>`;
       el.classList.toggle('ace', !!d.ace); el.classList.toggle('s7', side === 'e' && !!d.ace && !!A10());   // s7：他帶的那張 7 星（黑白框，不是你的金色王牌）
       if (V9B) el.classList.toggle('v9hurt', !!d.hurt);
       if (WR15 && side === 'p' && d.card && !d.ace) { el.classList.add('wr'); if (d.wr) wearSet(el, d); }
       // 新牌桌偷換那一手（D20）：他那張的讀屏字接「他說要出冷門」（他唬你那句在結果框的 aria-live 裡）
-      if (d.card) { el.dataset.card = d.card.id; el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', (side === 'e' ? '他丟的：' : '你丟的：') + title(d.card) + (V9B && side === 'e' && d.said && U9.raiseAria ? '。' + fillU(U9.raiseAria, { a: ZH[d.said] || '' }) : '')); }
+      if (d.card) { el.dataset.card = d.card.id; el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', (side === 'e' ? '他丟的：' : '你丟的：') + title(d.card) + (d.mate ? '＋' + title(d.mate.card) : '') + (V9B && side === 'e' && d.said && U9.raiseAria ? '。' + fillU(U9.raiseAria, { a: ZH[d.said] || '' }) : '')); }
     }
     // ---- v15 每出一次降一級（SPEC §8 第 7 條；引擎 clash.wear）----
     //   丟出去的那張封面左下角帶著原本的貼紙；停住那一刻（撞完、數字跳完）貼紙往下翻一格（0.25 秒，一聲輕的），不擋點、不多等：這時候本來就要停 0.25 秒才收點。
@@ -1393,6 +1395,7 @@
       return el.querySelector('.cnd');
     }
     function wearFlip(cl) {
+      const mt = cl && cl.mate && cl.mate.wear, me = els.sp && els.sp.querySelector('.v9mt'); if (WR15 && mt && me && !me.querySelector('.cnd')) { me.insertAdjacentHTML('beforeend', CD.wearStk(mt)); if (mt.broke) me.classList.add('bk'); }   // v188 第二張也降一級：直接貼上新的等級
       const w = cl && cl.wear, d = S.table && S.table.p, el = els.sp; if (!WR15 || !w || !d || d.ace || d.wr) return;
       d.wr = w; if (w.broke) d.bk = true;
       const old = el.querySelector('.cnd'), go = !!old && !rm() && !FAST && !S.auto; log('wear:' + w.from + '>' + (w.broke ? 'x' : w.g) + (go ? '' : ':still'));
@@ -1687,11 +1690,11 @@
     function now10(v) {
       const X = v && v.apex; if (!X || (content.quiet && content.quiet.on && (X.why === 'full' || X.why === 'done'))) return '';
       const N = U10.now || {}, st = st10(X, v), L = look10(v);
-      if (X.why != null) return st === 'live' ? (X.stay && N.liveStay) || N.live || '' : (X.why === 'used' && X.op === 'reveal' && !((E.ace9(content) || {}).flip || {}).open && N.usedOpen) || N[X.why] || '';   // 會掀開他那張的王牌：掀開的那一手不算看穿，要自己看穿一次
+      if (X.why != null) return st === 'live' ? (X.stay && (X.op === 'guard' ? N.liveGuard : X.op === 'crit' ? N.liveCrit : N.liveStay)) || (X.duo && N.liveDuo) || N.live || '' : (X.why === 'used' && X.op === 'reveal' && !((E.ace9(content) || {}).flip || {}).open && N.usedOpen) || N[X.why] || '';   // 會掀開他那張的王牌：掀開的那一手不算看穿，要自己看穿一次
       if (!L) return '';
       const nb = Array.isArray(v.eBacks) ? v.eBacks.length : 0;   // 他沒說要出哪張（或切磋沒有封套）＝照張數寫，不寫「他只掛一張」；剋不剋得動說不準＝寫它做什麼
       const k = L.op === 'theirStar' ? (L.any ? 'theirAny' : L.n > 0 ? 'theirStar' : L.up > 0 ? 'theirUp' : L.may > 0 && N.theirMay ? 'theirMay' : X.stay && N.theirStay ? (L.can && N.theirAny ? 'theirAny' : 'theirStay') : 'theirNone')
-        : L.op === 'reveal' ? (L.any ? (nb > 2 ? 'reveal3' : nb === 2 ? 'reveal2' : nb === 1 ? 'reveal1' : 'revealAny') : L.two ? 'reveal2' : 'reveal1') : L.op === 'resay' && !L.attr ? 'resay0' : L.op === 'resay' && N.resayTo && (L.to || []).length ? 'resayTo' : L.op === 'deckCut' && L.hit > 0 && N.deckCutHit ? 'deckCutHit' : L.op;
+        : L.op === 'reveal' ? (L.any ? (nb > 2 ? 'reveal3' : nb === 2 ? 'reveal2' : nb === 1 ? 'reveal1' : 'revealAny') : L.two ? 'reveal2' : 'reveal1') : L.op === 'resay' && !L.attr ? 'resay0' : L.op === 'resay' && N.resayTo && (L.to || []).length ? 'resayTo' : L.op === 'deckCut' && L.hit > 0 && N.deckCutHit ? 'deckCutHit' : L.op === 'tieHit' ? (L.any ? 'tieHitAny' : L.n > 0 ? 'tieHit' : 'tieHitNone') : L.op === 'eOne' ? (L.n > 0 ? 'eOne' : 'eOneNone') : L.op;
       return fillT(N[k], Object.assign({}, L, { a: ZH[L.attr] || '' }, k === 'theirMay' ? { n: L.may } : k === 'resayTo' ? { b: L.to.map(a => ZH[a]).join(N.or || '或') } : {}));
     }
     function cover10(v, c) {
@@ -1795,11 +1798,12 @@
       return true;
     }
     // 發動（＝按「發動」）：engine.activateApex（不推進手數、不取亂數）；演出 ≤400 ms＋提示框下面那行 1.2 秒
-    function fireApex() {
+    function fireApex(pick) {
       if (!canAct() || typeof E.canApex !== 'function' || !E.canApex(duel)) return false;
       if (A10() && !gate({ kind: 'apex', op: 'use' })) return false;
-      if (apx9()) return fireApex9();
-      let evs; try { evs = E.activateApex(duel) || []; } catch (e) { console.error(e); return false; }
+      if (S.v.apex && S.v.apex.op === 'fetch' && pick == null && packOn() && !S.auto) return fetchOpen();   // v188 再見理想：先挑好哪一張才播
+      if (apx9()) return fireApex9(pick);
+      let evs; try { evs = E.activateApex(duel, pick) || []; } catch (e) { console.error(e); return false; }
       const ev = evs.find(e => e.t === 'apex'); if (!ev) return false;
       if (opts.onSave) try { opts.onSave(duel); } catch (e) { console.error(e); }
       closeApex();
@@ -1836,9 +1840,9 @@
     //   老闆把王牌放上店裡那台唱盤（舞台上看得到、那首歌響起來，留到這一手有人贏了換別張）；
     //   他那句話的位置蓋一條金底大字「♪《專輯》／做了什麼」；然後落在它碰到的東西上：回聲望＝你的條長回來、掀開／封住／拿走＝他那一排封套當場換樣子、剋得動＝你台上的詞翻成「剋他」。
     //   那個樣子一直留到揭曉（view() 給的，重新整理也在）。S.apxRun＝這一段；S.busy 開著＝不能出唱片
-    function fireApex9() {
+    function fireApex9(pick) {
       const v0 = S.v, c = v0.aceCard;
-      let evs; try { evs = E.activateApex(duel) || []; } catch (e) { console.error(e); return false; }
+      let evs; try { evs = E.activateApex(duel, pick) || []; } catch (e) { console.error(e); return false; }
       const ev = evs.find(e => e.t === 'apex'); if (!ev) return false;
       if (opts.onSave) try { opts.onSave(duel); } catch (e) { console.error(e); }
       closeApex();
@@ -1897,7 +1901,9 @@
           ghosts.push(g);
         });
       }
+      const F = op === 'fetch' ? ev.fetch : null, fr = F && !quick ? rectOf(els.tiles.querySelector(`.tile[data-i="${F.i}"] .cv`)) : null;
       renderV9Backs(); renderHand(v1);
+      if (F) { if (!quick) poolTurn(fr, (content.cards || {})[F.out], F.i); sfx('pop'); }   // 換下去的那張飛回背包、挑的那張上台（跟平常換手同一段）
       ghosts.forEach((g, i) => {
         els.fx.appendChild(g);
         const a = A(g, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(-26px) rotate(-8deg)', opacity: 1, offset: .35 }, { transform: 'translate(40vw,-120px) rotate(28deg)', opacity: 0 }], { duration: 620, delay: i * 90, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'both' });
@@ -1908,7 +1914,9 @@
       const pop = (el, d) => el && A(el, [{ transform: 'scale(.9)', opacity: .2 }, { transform: 'scale(1.08)', opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 320, delay: d || 0, easing: 'cubic-bezier(.2,.7,.3,1)' });
       if (op === 'reveal') { const sq = els.v9s.querySelector('.bk.real .sq'); if (sq) A(sq, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 260, easing: 'ease-out' }); const fg = els.v9s.querySelector('.bk.real .fg'); if (fg) A(fg, [{ opacity: 0 }, { opacity: 0, offset: .4 }, { opacity: 1 }], { duration: 380 }); sfx('flip'); }
       else if (op === 'resay') { const tp = els.v9s.querySelector('.bk.ban .tape'); if (tp) A(tp, [{ opacity: 0, transform: 'translateY(-50%) rotate(-8deg) scale(1.7)' }, { opacity: 1, transform: 'translateY(-50%) rotate(-8deg) scale(1)' }], { duration: 220, easing: 'cubic-bezier(.3,0,.6,1)' }); sfx('scratch'); }
-      else if (op === 'theirStar') { els.tiles.querySelectorAll('.tile .v9w.win:not(.d)').forEach((w, i) => { pop(w, i * 70); const q = w.closest('.v7c'); if (q) A(q, [{ boxShadow: '0 0 0 0 rgba(184,134,11,0)' }, { boxShadow: '0 0 0 4px rgba(184,134,11,.9)', offset: .4 }, { boxShadow: '0 0 0 0 rgba(184,134,11,0)' }], { duration: 700, delay: i * 70 }); }); sfx('readHit'); }
+      else if (op === 'guard' || op === 'crit') { const el = op === 'guard' ? els.php : els.ehp; if (el) A(el, [{ boxShadow: '0 0 0 0 rgba(184,134,11,0)' }, { boxShadow: '0 0 0 5px rgba(184,134,11,.9)', offset: .35 }, { boxShadow: '0 0 0 0 rgba(184,134,11,0)' }], { duration: 760 }); sfx('readHit'); }   // 擋一次＝你的聲望條亮一圈；看穿兩倍＝他的
+      else if (op === 'duo') { els.tiles.querySelectorAll('.tile .v9d2').forEach((w, i) => pop(w, i * 70)); sfx('readHit'); }
+      else if (op === 'theirStar' || op === 'tieHit' || op === 'eOne') { els.tiles.querySelectorAll('.tile .v9w.win:not(.d)').forEach((w, i) => { pop(w, i * 70); const q = w.closest('.v7c'); if (q) A(q, [{ boxShadow: '0 0 0 0 rgba(184,134,11,0)' }, { boxShadow: '0 0 0 4px rgba(184,134,11,.9)', offset: .4 }, { boxShadow: '0 0 0 0 rgba(184,134,11,0)' }], { duration: 700, delay: i * 70 }); }); sfx('readHit'); }
     }
     // ---- v6 第 3 段 debuff 的演出（content.assist；view().eCutIds／eSeal／eSealNext）----
     // 拿牌（deckCut）：「他還有 N 張」那條先重畫成新的張數，剛拿掉的那幾格（新張數…舊張數）閃紅收掉；條上方飄「他的牌組 −n」；
@@ -2020,9 +2028,9 @@
       let w9 = V9B ? tag9(isAce ? (v.apex ? null : v.aceWord || null) : (Array.isArray(v.words) ? v.words[i] || null : null)) : null;
       const ta9 = V9B && !isAce && w9 ? tutAttr(c) : null;
       if (ta9) w9 = { raise: tagOf9({ i, attr: ta9 }, 'raise'), may: w9.may ? tagOf9({ i, attr: ta9 }, 'may') : null };
-      const wa = v9WordsAria(w9);
+      const wa = v9WordsAria(w9), d2 = !isAce && v.apex && v.apex.duo ? mate9({ i, attr: topAttr9(c) }) : null;   // v188 兩張一起出：有得配的那幾張寫「＋n」
       return `<div class="tile${isAce ? ' ace' + encCls(v) : ''}${wm.cls}${rn > 0 ? ' v7rest' : ''}${tg ? ' v8tg' : ''}" data-tut="${isAce ? 'hand-ace' : 'hand-' + i}" data-card="${esc(c.id)}" data-i="${i}">`
-        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '名盤：' : '') + title(c) + ta + ea + wm.aria + ra + wa)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${(V7 || V9B) && !isAce ? chipHTML(c, pzT, w9) : ''}${V9B && isAce && !v.apex ? `<span class="v9aw" aria-hidden="true">${v9WordsHTML(w9)}</span>` : ''}${rn > 0 ? restTagHTML(rn, i) : ''}${CD && !isAce ? CD.tileStk(c) : ''}${tg}</div>`;   // 片況貼紙排在籤前面：籤自己站到它上面（cond.css .cnd~.v8t）
+        + `<button type="button" class="cvw" data-tut="${isAce ? 'card-ace' : 'card-' + i}" data-act="pick"${rn > 0 ? ' aria-disabled="true"' : ''} aria-label="${esc((isAce ? '名盤：' : '') + title(c) + ta + ea + wm.aria + ra + wa)}（按住看唱片資訊）">${img(c)}${isAce ? `<span class="acetag">${esc(T('aceSlot'))}</span>` : ''}${et}${wm.html}</button>${(V7 || V9B) && !isAce ? chipHTML(c, pzT, w9) : ''}${V9B && isAce && !v.apex ? `<span class="v9aw" aria-hidden="true">${v9WordsHTML(w9)}</span>` : ''}${rn > 0 ? restTagHTML(rn, i) : ''}${d2 ? `<span class="v9d2" aria-hidden="true">${esc(fillU((U10.duo || {}).plus || '', { n: d2.add }))}</span>` : ''}${CD && !isAce ? CD.tileStk(c) : ''}${tg}</div>`;   // 片況貼紙排在籤前面：籤自己站到它上面（cond.css .cnd~.v8t）
     }
     // 新牌桌：手牌屬性標底下的詞（SPEC D4、D12、D17；v12 D-1 起讀 tag）。實線＝對他說要出的那張、虛線（.d）＝對也可能那張；剋他綠底白字、難剋與比星灰底深字、被剋白底橘框橘字；
     //   'unk'（也可能那張蓋著）＝「？」。兩顆底下留一格給天賦的「本」（.v9h：佔位、不畫）
@@ -2090,6 +2098,8 @@
       P.t.classList.remove('v9pw', 'v9pf'); P.t.style.zIndex = P.z;
       setPool(poolN(S.v));
     }
+    // v188 同時換兩格的第二格：不另外飛，等第一張抽上來的時候一起從底下滑上來
+    function riseIn(i) { const t = els.tiles.querySelector(`.tile[data-i="${i}"] .cvw`); if (t && !rm()) A(t, [{ transform: 'translateY(40px)', opacity: 0 }, { transform: 'translateY(40px)', opacity: 0, offset: .4 }, { transform: 'none', opacity: 1 }], { duration: 560, easing: 'cubic-bezier(.2,.7,.3,1)' }); }
     // from＝出掉的那張在牌桌上的位置（rectOf）、card＝那張、i＝空出來的那一格。三段接著演（每一段都掛在 A() 上：⏸ 會一起停）：飛回去 → 那一疊頓一下（張數 +1）→ 抽上來（張數 −1）
     function poolTurn(from, card, i) {
       poolStop();
@@ -2161,10 +2171,18 @@
       return (duel.p.draw || []).filter(Boolean).map(c => { const a = topAttrOf(c); return { c, a, n: starOf(c, a) }; })
         .sort((x, y) => ATTRS.indexOf(x.a) - ATTRS.indexOf(y.a) || y.n - x.n || String(x.c.id).localeCompare(String(y.c.id)));
     }
-    function packClose() { const el = S.pk; if (!el) return false; S.pk = null; el.remove(); if (els.pool) els.pool.removeAttribute('aria-expanded'); return true; }
-    function packOpen() {
+    // v188 自己挑一張上台：同一塊背包小卡，標題換成「挑一張換上台」＋會換下去的是哪張；換上去就剋得到他的排前面、綠框。點一張＝就換這張；太多張＝最後一格翻頁
+    function fetchList(out) {
+      const L = packList(); let D = null; try { D = JSON.parse(JSON.stringify(duel)); } catch (_) { return L; }
+      L.forEach(x => { D.p.hand[out] = x.c; let w = null; try { w = E.v9Tag(D, { i: out, attr: x.a }, 'raise'); } catch (_) {} x.w = w; });
+      const R = { win: 3, hard: 2, tie: 1 };
+      return L.map((x, k) => ({ x, k })).sort((p, q) => (R[q.x.w] | 0) - (R[p.x.w] | 0) || p.k - q.k).map(o => o.x);
+    }
+    function fetchOpen() { const out = S.v.apex.out; if (!(out >= 0) || !cardOf(S.v, out)) return false; closeApex(); return packOpen({ out, page: 0 }); }
+    function packClose() { const el = S.pk; if (!el) return false; if (el._pick) els.tiles.querySelectorAll('.tile.v9out').forEach(t => t.classList.remove('v9out')); S.pk = null; el.remove(); if (els.pool) els.pool.removeAttribute('aria-expanded'); return true; }
+    function packOpen(pick) {
       if (!canAct() || !packOn() || S.sel) return false;
-      const L = packList(), W = root.clientWidth, PAD = 10, PADY = 8, GAP = 6, LAB = 16;
+      const UFt = U10.fetch || {}, L = pick ? fetchList(pick.out) : packList(), W = root.clientWidth, PAD = 10, PADY = 8, GAP = 6, LAB = 16;
       let hy = 0; for (let e = els.hand; e && e !== root; e = e.offsetParent) hy += e.offsetTop;
       const room = hy - 8 - 6, inW = W - 24 - 2 * PAD - 2, inH = room - 2 * PADY - 4 - 18 - 16 - 8;   // 上面留 8、跟手牌隔 6（給小尖角）；兩行字 18＋16
       let cw = 0, cols = 0, best = 99, show = L.length;      // 每格多寬：行數最少的裡面挑最大的；太多張放不下才縮到 42
@@ -2173,15 +2191,17 @@
         if (w === 42 ? best === 99 : fits && r < best) { cw = w; cols = c; best = r; }
       }
       const cap = cols * Math.max(1, Math.floor((inH + GAP) / (cw + LAB + GAP))); if (L.length > cap) show = cap - 1;
-      const PL9 = CD ? CD.ui('pack') : UF.packLine || '';     // 片況的一趟不寫「不會用完」
+      const at = pick ? pick.page * show : 0;
+      const PL9 = pick ? UFt.say || '' : CD ? CD.ui('pack') : UF.packLine || '';     // 片況的一趟不寫「不會用完」
       const el = document.createElement('div'); el.className = 'v9bag'; el.dataset.tut = 'pack'; el.setAttribute('role', 'group'); el.setAttribute('aria-label', PL9);
-      el.innerHTML = `<p>${esc(L.length ? PL9 : UF.packEmpty || '')}</p>` + (L.length ? `<small>${esc(fillU(UF.packLeft || '', { n: L.length }))}</small><div class="g">`
-        + L.slice(0, show).map((x, k) => `<button type="button" class="pk" data-k="${k}" data-card="${esc(x.c.id)}" data-a="${x.a}" aria-label="${esc(fillU(UF.packCell || '', { t: title(x.c), a: ZH[x.a], s: x.n }) + (CD ? CD.tileAria(x.c) : ''))}"><span class="tl" aria-hidden="true"><b>${ZH[x.a]}</b><b class="n">${x.n}</b></span>${img(x.c)}${CD ? CD.tileStk(x.c) : ''}</button>`).join('')
-        + (show < L.length ? `<span class="pk more">${br10(fillU(UF.packMore || '', { n: L.length - show }))}</span>` : '') + '</div>' : '');
+      el.innerHTML = `<p>${esc(L.length ? PL9 : UF.packEmpty || '')}</p>` + (L.length ? `<small>${esc(pick ? fillU(UFt.out || '', { album: cardOf(S.v, pick.out).album }) : fillU(UF.packLeft || '', { n: L.length }))}</small>${pick ? `<button type="button" class="pkx">${esc(UFt.close || '')}</button>` : ''}<div class="g">`
+        + L.map((x, k) => ({ x, k })).slice(at, at + show).map(({ x, k }) => `<button type="button" class="pk${pick && x.w === 'win' ? ' win' : ''}" data-k="${k}" data-card="${esc(x.c.id)}" data-a="${x.a}" aria-label="${esc(fillU((pick ? UFt.aria : UF.packCell) || '', { t: title(x.c), a: ZH[x.a], s: x.n }) + (CD ? CD.tileAria(x.c) : ''))}"><span class="tl" aria-hidden="true"><b>${ZH[x.a]}</b><b class="n">${x.n}</b></span>${img(x.c)}${CD ? CD.tileStk(x.c) : ''}</button>`).join('')
+        + (show < L.length ? pick ? `<button type="button" class="pk more pg">${esc(UFt.next || '')}</button>` : `<span class="pk more">${br10(fillU(UF.packMore || '', { n: L.length - show }))}</span>` : '') + '</div>' : '');
       el.style.setProperty('--pw', cw + 'px'); el.style.setProperty('--pc', String(Math.min(cols, Math.max(1, L.length))));
       el.style.bottom = (root.clientHeight - hy + 6) + 'px';
       const pr = els.pool.getBoundingClientRect(), rr = root.getBoundingClientRect(); el.style.setProperty('--px', Math.max(10, Math.round(rr.right - 12 - (pr.left + pr.width / 2) - 7)) + 'px');   // 尖角對著那一疊
-      el._list = L; root.appendChild(el); S.pk = el; els.pool.setAttribute('aria-expanded', 'true');
+      el._list = L; if (pick) { el.classList.add('pick'); el._pick = pick; el._pages = Math.ceil(L.length / show); el._t = performance.now(); const t = els.tiles.querySelector(`.tile[data-i="${pick.out}"]`); if (t) t.classList.add('v9out'); }
+      root.appendChild(el); S.pk = el; els.pool.setAttribute('aria-expanded', 'true');
       if (!rm()) A(el, [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 140, easing: 'ease-out' });
       sfx('select'); log('pack:' + L.length); emit('pack', L.length);
       return true;
@@ -2346,6 +2366,28 @@
     const v9Rest = i => REST && i !== 'ace' ? restAt(S.v, i) : 0;
     const v9WordNow = which => (S.sel ? tagOf9(actOf(S.sel), which) : null);
     function v9PeekNow() { if (!S.sel) return null; try { return (typeof E.v9Peek === 'function' && E.v9Peek(duel, actOf(S.sel))) || null; } catch (_) { return null; } }
+    // v188 兩張一起出（view.apex.duo）：打開這張、照這個屬性，會跟哪一張一起出 {i, c, n, sum, more（還有別張可以換）}；沒有＝null
+    function mate9(sel) {
+      const X = S.v && S.v.apex; if (!X || !X.duo || !sel || sel.i === 'ace' || typeof E.duoMate !== 'function') return null;
+      let j = -1; try { j = E.duoMate(duel, actOf(sel)); } catch (e) { console.error(e); }
+      const m = j >= 0 ? cardOf(S.v, j) : null, c = cardOf(S.v, sel.i); if (!m || !c) return null;
+      const n = starOf(m, sel.attr), L = E.duoMates(duel, sel.i, sel.attr); let sum = starOf(c, sel.attr) + n;
+      try { sum = E.actPlay ? E.actPlay(duel, actOf(sel)).star : sum; } catch (_) {}
+      return { i: j, c: m, n, sum, add: Math.max(0, sum - starOf(c, sel.attr)), L };   // add＝實際多幾星（有上限：5 星配 5 星、最多 7 星＝＋2，畫面寫 ＋2，才加得起來）
+    }
+    function duoHTML(sel) {
+      const m = mate9(sel), D = U10.duo || {}; if (!m) return '';
+      const more = m.L.length > 1;
+      return `<button type="button" class="v9duo" data-tut="v9-duo"${more ? '' : ' aria-disabled="true"'} aria-label="${esc(fillU(D.aria || '', { t: title(m.c), n: m.add }))}"><span class="dc">${img(m.c)}</span><span class="dt"><b>${esc(fillU(D.plus || '', { n: m.add }))}</b><small>${esc(more ? D.swap || '' : D.one || '')}</small></span></button>`;
+    }
+    function duoTap() {                                  // 換一起出的那張：照順序輪
+      const m = mate9(S.sel); if (!m || m.L.length < 2) return false;
+      S.sel = { i: S.sel.i, attr: S.sel.attr, j: m.L[(m.L.indexOf(m.i) + 1) % m.L.length] };
+      sfx('select'); renderPop(); layoutHand(false);
+      const d = els.v9o && els.v9o.querySelector('.v9duo .dc'); if (d && !rm()) A(d, [{ transform: 'scale(.8)' }, { transform: 'none' }], { duration: 140, easing: 'ease-out' });
+      log('duo:' + S.sel.j);
+      return true;
+    }
     const v9Star = (i, c, a) => i === 'ace' ? aceStarOf(S.v, c, a) : starOf(c, a);
     // D-6：大圖底下永遠墊著小圖（同一個 <img> 的背景）：大圖萬一又要重抓、解碼慢一格，看到的是小圖，不會是一塊灰
     const v9Under = u => u ? 'background-image:url(\x22' + String(u).split('\x22').join('%22') + '\x22)' : '';   // \x22＝雙引號（直接寫，lint-copy 會把後面整段程式當成字串）
@@ -2393,7 +2435,7 @@
     // 或改出那兩顆的位置：換過去之後，原來那一種留在剛剛點的那一格——同一個地方再點一下＝換回來，不會跳成第三種（S.alt9：這次打開之後的順序，applySel 換一張就歸零）
     const alts9 = a => (S.alt9 && !S.alt9.includes(a) ? S.alt9 : ATTRS.filter(x => x !== a));
     function v9ColHTML(v, sel, c, pk) {
-      const i = sel.i, ace = i === 'ace', rn = v9Rest(i), a = sel.attr, n = v9Star(i, c, a);
+      const i = sel.i, ace = i === 'ace', rn = v9Rest(i), a = sel.attr, dm = mate9(sel), n = dm ? dm.sum : v9Star(i, c, a);   // 兩張一起出＝大鈕上寫加起來的
       const alts = ace || rn ? [] : alts9(a), wn = rn ? null : words9(i, a);
       const z = pk && pk.zero && U9.zero ? '，' + U9.zero : '';
       const go = rn ? `${UR.restTag || ''} ${rn}` : (U9.go || '');
@@ -2635,7 +2677,7 @@
       root.classList.add('v9open');
       if (prevId !== cid) {
         const oldTabs = els.v9o.querySelector('.v9tabs'), keep = turn && from && !rm() && !FAST && !S.swRun, oldCv = keep ? els.v9o.querySelector('.v9cv') : null, oldCol = keep ? els.v9o.querySelector('.v9col') : null;
-        els.v9o.innerHTML = `${nowH()}<div class="v9cw">${covH()}</div>${apx ? '' : swapHTML(v, sel, c)}<div class="v9col" role="group">${colH()}</div><div class="v9tabs" role="group"></div>`;
+        els.v9o.innerHTML = `${nowH()}<div class="v9cw">${covH()}</div>${apx ? '' : duoHTML(sel) + swapHTML(v, sel, c)}<div class="v9col" role="group">${colH()}</div><div class="v9tabs" role="group"></div>`;
         v9TabsFill(els.v9o.querySelector('.v9tabs'), v, sel, oldTabs);
         if (oldCv) { const pv = document.createElement('div'); pv.className = 'v9pv'; pv.appendChild(oldCv); els.v9o.append(mvBare(pv)); }   // 放在最後面：程式找 .v9cv／.v9col 找到的是新的那張
         if (oldCol) { oldCol.className = 'v9col v9colg'; els.v9o.append(mvBare(oldCol)); }
@@ -2648,6 +2690,7 @@
       } else {   // 同一張換屬性（或改出）：大封面不重畫（圖不閃），只換屬性標、右欄、頁籤
         const ab = els.v9o.querySelector('.v9cv .v9ab.big'), n = v9Star(sel.i, c, sel.attr);
         if (ab) { ab.dataset.a = sel.attr; ab.querySelector('.a').textContent = ZH[sel.attr]; ab.querySelector('.n').textContent = String(n); ab.querySelector('.n').classList.toggle('u17', up17(c, sel.attr)); }
+        { const o = els.v9o.querySelector('.v9duo'), h = duoHTML(sel); if (o) o.remove(); if (h) els.v9o.querySelector('.v9cw').insertAdjacentHTML('afterend', h); }
         const wx = els.v9o.querySelector('.v9cv .v9wn'); if (wx) { wx.textContent = wornTx9(sel); wx.hidden = !wx.textContent; }
         els.v9o.querySelector('.v9col').innerHTML = v9ColHTML(v, sel, c, pk);
         v9TabsFill(els.v9o.querySelector('.v9tabs'), v, sel);
@@ -2737,9 +2780,10 @@
       const inf = t.closest('.v9i') || mvInfo(t, ev);
       const same = v9SameSpot(ev), dt = same ? performance.now() - S.openTap.t : Infinity;
       if (dt < DBL_MS) { log('v9:tap:dbl'); return; }
-      if (dt < V9_SAME_MS && (inf || t.closest('.v9go, .v9alt, .v9sw'))) { log('v9:tap:same'); closeHand(true); return; }
+      if (dt < V9_SAME_MS && (inf || t.closest('.v9go, .v9alt, .v9sw, .v9duo'))) { log('v9:tap:same'); closeHand(true); return; }
       const sd = S.swEnd;                          // 剛換好：連點的那一下落在新的大封面上不算「再點＝收起來」；點一下跳過演出之後，手指還沒看到新的那張，那一小段什麼都不算
       if (sd && ev && ev.detail && performance.now() - sd.t < RUSH_MS && (sd.skip || t.closest('.v9cw'))) { log('swap:guard'); return; }
+      if ((x = t.closest('.v9duo'))) { if (!duoTap()) bumpEl(x); return; }
       if ((x = t.closest('.v9sw'))) { swapTap(x); return; }
       if ((x = t.closest('.v9go'))) {
         if (v9Rest(S.sel.i)) return;               // 休息中：大鈕灰的，按了沒反應（J-ux 5-4）
@@ -3489,6 +3533,14 @@
       if (!els.cheat.hidden) { setCheat(false); if (t.closest('.cheat, .tri')) return; }
       else if (t.closest('.tri') && !S.busy) { setCheat(true); return; }
       if (S.pk) {                                    // D-14 背包小卡開著：點小卡裡的封面＝唱片資訊、點小卡別處沒事；點外面＝收起來，那一下照常有作用
+        const K = S.pk._pick;
+        if (K && t.closest('.v9bag')) {                // v188 挑一張換上台（剛打開那一下的連點不算）
+          const b = t.closest('.pk'); if (performance.now() - S.pk._t < 300) return;
+          if (t.closest('.pkx')) { packClose(); return; }
+          if (b && b.classList.contains('pg')) { const n = S.pk._pages; packClose(); packOpen({ out: K.out, page: (K.page + 1) % n }); return; }
+          const y = b && S.pk._list[+b.dataset.k]; if (y) { packClose(); fireApex(y.c.id); }
+          return;
+        }
         const pc = t.closest('.v9bag .pk[data-card]'); if (pc) { const x = S.pk._list[+pc.dataset.k]; if (x) openInfo(x.c, 'bag', x.a); return; }
         if (t.closest('.v9bag')) return;
         packClose(); if (t.closest('.v9pl')) return;
@@ -3966,7 +4018,11 @@
     function koBar() { if (!rm()) A(els.ehp, [0, 1, 0, 1, 0].map(k => ({ filter: `invert(${k})` })), { duration: 340, easing: 'steps(1,end)' }); }
     // 音效：counter→readHit、countered／mirrorLose→hurt、其他→mirror（§2.5.1）
     const hitSfx = c => c.kind === 'counter' ? 'readHit' : (c.kind === 'countered' || (c.kind === 'mirrorLose' && (c.toP | 0) > 0)) ? 'hurt' : 'mirror';   // 比星輸了但王牌免扣（toP 0）＝不是被打（旗標關時 mirrorLose 一定 toP>0）
+    // v188 兩張一起出：結算事件裡的第二張 {card, star, one}（重新整理＝從 view().last）
+    function mateOf(cl) { const m = cl && cl.mate, c = m && (content.cards || {})[m.id]; return c ? { card: c, add: Math.max(0, (cl.pStar | 0) - (m.one | 0)), wear: m.wear || null } : null; }
+    const mateHTML = d => (d && d.mate ? `<span class="v9mt" aria-hidden="true">${img(d.mate.card)}<b>${esc(fillU((U10.duo || {}).plus || '', { n: d.mate.add }))}</b></span>` : '');
     function flashOf(c) {
+      if (c.tieHit) return { ring: c.pAttr };              // v188 平手也算剋中：同一種屬性，沒有那條箭頭可以亮
       if (c.kind === 'counter') return { edge: c.pAttr + c.eAttr, tone: 'g' };
       if (c.kind === 'countered') return { edge: c.eAttr + c.pAttr, tone: 'r' };
       if (c.blocked && c.by) return c.by === 'p' ? { edge: c.pAttr + c.eAttr, tone: 'f' } : { edge: c.eAttr + c.pAttr, tone: 'f' };
@@ -4197,6 +4253,7 @@
       const v0 = S.v;
       const tileEl = els.tiles.querySelector(`.tile[data-i="${sel.i}"]`);
       const srcP = rectOf((V9B && root.classList.contains('v9open') && els.v9o.querySelector('.v9cv .cv')) || (tileEl && tileEl.querySelector('.cv')));   // 新牌桌：從打開的大封面飛出去
+      const mj = mate9(sel), mTile = mj && els.tiles.querySelector(`.tile[data-i="${mj.i}"]`), srcM = rectOf((V9B && root.classList.contains('v9open') && els.v9o.querySelector('.v9duo .cv')) || (mTile && mTile.querySelector('.cv')));   // v188 一起出的第二張
       const srcE = rectOf(els.se.querySelector('.sleeve-bk'));
       const bk9 = V9B ? rvSnap() : null;                  // 新牌桌揭曉：他手上那一排現在的位置（打開那層收起來之前量）
       let evs;
@@ -4233,16 +4290,17 @@
       emit('selected', null);
       // ---- t=0：你的牌飛上牌桌、手牌收回疊好；他那格「蓋著」；舞台一台唱盤開演
       S.lastCt = null; S.flash = null;
-      S.table = { e: { card: cl.eCard, attr: cl.eAttr, star: cl.eStar, ace: !!cl.eAce, hidden: true }, p: { card: cl.pCard, attr: cl.pAttr, star: cl.pStar, ace: !!cl.ace }, dim: false };
+      S.table = { e: { card: cl.eCard, attr: cl.eAttr, star: cl.eStar, ace: !!cl.eAce, hidden: true }, p: { card: cl.pCard, attr: cl.pAttr, star: cl.pStar, ace: !!cl.ace, mate: mateOf(cl) }, dim: false };
       S.lpFade = true;                                   // 上一手小列變淡、籤藏起：牌桌兩格才是這一手
       if (V9B) root.classList.add('v9rv');               // 新牌桌揭曉：牌桌兩格放大、手牌縮小（版面的高不動）
       renderTable(v0);
       // v7 休息的場（REST）：丟出去的那張留在原格（.v7out：看不到、照樣算一張），其餘的牌揭曉停住時一張都不動（裁定 12）；
       //   休息表在「點一下繼續」之後才套（這一手結束 renderHand(v1) 時它在原地變成休息）。王牌不休息，照舊 .gone
       if (tileEl) tileEl.classList.add(REST && sel.i !== 'ace' ? 'v7out' : 'gone');
+      if (mTile && cl.mate) mTile.classList.add('gone');
       renderPop(); layoutHand(true);
       renderRec(v0, 1);
-      if (V9B) { fly(els.sp.querySelector('.cv'), srcP, RV_FLY); fadeIn(els.sp.querySelector('.who'), 260); }   // 新牌桌：打開的大封面縮到牌桌右格（他那格由揭曉那一段演）
+      if (V9B) { fly(els.sp.querySelector('.cv'), srcP, RV_FLY); fly(els.sp.querySelector('.v9mt'), srcM, RV_FLY); fadeIn(els.sp.querySelector('.who'), 260); }   // 新牌桌：打開的大封面縮到牌桌右格（他那格由揭曉那一段演）
       else {
         fly(els.sp.querySelector('.cv'), srcP, 260); fadeIn(els.sp.querySelector('.who'), 260);
         fly(els.se.querySelector('.cv'), srcE, 260);
@@ -4327,7 +4385,7 @@
       if (S.relHp) v1 = view();                          // v12：揭曉演到一半按了跳過教學＝他的聲望上限已經縮了（relHp 接著演條）
       S.v = v1;
       // 牌桌兩張搬進上一手小列（第一次＝長出來，版面縮一號；之後＝換掉）：先量大封面，換完版面再飛
-      const bigE = rectOf(els.se.querySelector('.cv')), bigP = rectOf(els.sp.querySelector('.cv'));
+      const bigE = rectOf(els.se.querySelector('.cv')), bigP = rectOf(els.sp.querySelector('.cv')); S.lpMt = rectOf(els.sp.querySelector('.v9mt'));
       if (S.table && S.table.e && S.table.p) { S.lpd = { e: lpSnap(S.table.e), p: lpSnap(S.table.p), n: cl.n }; S.lpOn = !!(S.lpd.e && S.lpd.p); }
       S.lpFade = false;
       if (S.table) S.table.dim = true;
@@ -4343,6 +4401,9 @@
       if (gone) wearGone(bigP, cl.pCard, !!(S.table && S.table.p && S.table.p.hurt));
       lpFly(bigE, dk || gone ? null : bigP);                     // 整包輪流：你那張不飛進上一手小列（小封面淡入），它飛回卡池
       if (dk) poolTurn(gone ? null : bigP, cl.pCard, dr.i);
+      const dr2 = cl.mate ? evs.find(e => e.t === 'draw' && e.i === cl.mate.i) : null;   // v188 第二張也放回背包、也補一張：跟第一張一起從底下上來
+      if (dr2 && dr2.card && !dr2.twin) riseIn(dr2.i);
+      if (WR15 && cl.mate && cl.mate.wear && cl.mate.wear.broke && S.lpMt) wearGone(S.lpMt, (content.cards || {})[cl.mate.id], false);
       // 提示從半透明開始：中間字帶不會只剩「提示」兩個字（R-05b）
       if (!rm()) { A(els.htx, [{ opacity: .45, transform: 'translateY(-3px)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'ease-out' }); A(els.rounds, [{ opacity: .2 }, { opacity: 1 }], { duration: 320 }); }
       if (hs) onEvent(hs);
@@ -4576,7 +4637,7 @@
       const l = S.v.last;
       if (!l || S.v.over) return;
       S.lastCt = v8Ct(clashText(l, T, hints, l && 'apex' in l ? apxUI() : undefined, CT_O), l);
-      S.table = { e: { card: l.eCard, attr: l.eAttr, star: l.eStar, ace: !!l.eAce }, p: { card: l.pCard, attr: l.pAttr, star: l.pStar, ace: !!l.ace }, dim: true };
+      S.table = { e: { card: l.eCard, attr: l.eAttr, star: l.eStar, ace: !!l.eAce }, p: { card: l.pCard, attr: l.pAttr, star: l.pStar, ace: !!l.ace, mate: mateOf(l) }, dim: true };
       if (WR15 && l.wear && l.wear.broke) S.table.p.bk = true;
       S.lpd = { e: lpSnap(S.table.e), p: lpSnap(S.table.p), n: l.n }; S.lpOn = !!(S.lpd.e && S.lpd.p);   // 上一手小列一開始就在
     }
@@ -4794,7 +4855,7 @@
       swapOn: () => swapOn(S.v),
       pocket: () => { const K = pkOf(); return K ? Object.assign({ ask: !!S.q17 }, K) : null; }, pocketUse: () => k7Use(),   // v17
       apex: open => (open === false ? closeApex() : open === true ? (S.apxOpen || openApex()) : apexTap()),   // 頂點卡試做：開／收能力框
-      fireApex: () => fireApex(),
+      fireApex: pick => fireApex(pick),
       tri: (lit, peek) => { S.triForce = lit == null ? null : [].concat(lit); if (V9B) root.classList.toggle('v9tri', !!peek); renderTri(); },   // peek：新牌桌揭曉時把相剋圖擺回結果框左邊（教學 h4）
       autoplay: p => autoplay(p),
       stopAuto: () => { S.auto = false; },

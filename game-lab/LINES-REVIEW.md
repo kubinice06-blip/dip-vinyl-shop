@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3618（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3653（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -2862,6 +2862,8 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・why.none | 先留著 | 本規格新寫 | `v9.ace.ui.why.none` |
 | （畫面字）・why.mute | 他沒說 | 本規格新寫 | `v9.ace.ui.why.mute` |
 | （畫面字）・why.dup | ♪ 正在播 | 本規格新寫 | `v9.ace.ui.why.dup` |
+| （畫面字）・why.bag | 背包沒了 | 本規格新寫 | `v9.ace.ui.why.bag` |
+| （畫面字）・why.pair | 湊不到 | 本規格新寫 | `v9.ace.ui.why.pair` |
 | （畫面字）・off.live | 正在播 | 本規格新寫 | `v9.ace.ui.off.live` |
 | （畫面字）・off.used | 看穿他／再播 | 本規格新寫 | `v9.ace.ui.off.used` |
 | （畫面字）・off.usedOpen | 自己看穿／再播 | 本規格新寫 | `v9.ace.ui.off.usedOpen` |
@@ -2871,6 +2873,22 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・off.none | 先留著 | 本規格新寫 | `v9.ace.ui.off.none` |
 | （畫面字）・off.mute | 先留著 | 本規格新寫 | `v9.ace.ui.off.mute` |
 | （畫面字）・off.dup | 正在播 | 本規格新寫 | `v9.ace.ui.off.dup` |
+| （畫面字）・off.bag | 先留著 | 本規格新寫 | `v9.ace.ui.off.bag` |
+| （畫面字）・off.pair | 先留著 | 本規格新寫 | `v9.ace.ui.off.pair` |
+| （畫面字）・now.bag | 背包裡沒有別張了，先留著。 | 本規格新寫 | `v9.ace.ui.now.bag` |
+| （畫面字）・now.pair | 台上沒有兩張同屬性的，先留著。 | 本規格新寫 | `v9.ace.ui.now.pair` |
+| （畫面字）・now.guard | 會播到擋下一次為止。 | 本規格新寫 | `v9.ace.ui.now.guard` |
+| （畫面字）・now.tieHit | 現在播：台上多 {n} 張剋他 | 本規格新寫 | `v9.ace.ui.now.tieHit` |
+| （畫面字）・now.tieHitNone | 台上沒有平手的，先留著比較好。 | 本規格新寫 | `v9.ace.ui.now.tieHitNone` |
+| （畫面字）・now.tieHitAny | 平手也算你剋中。 | 本規格新寫 | `v9.ace.ui.now.tieHitAny` |
+| （畫面字）・now.eOne | 現在播：台上多 {n} 張剋他 | 本規格新寫 | `v9.ace.ui.now.eOne` |
+| （畫面字）・now.eOneNone | 他這一手的唱片，只剩 1 星。 | 本規格新寫 | `v9.ace.ui.now.eOneNone` |
+| （畫面字）・now.fetch | 現在播：背包裡 {n} 張，自己挑。 | 本規格新寫 | `v9.ace.ui.now.fetch` |
+| （畫面字）・now.duo | 現在播：兩張加起來，最多 {n} 星 | 本規格新寫 | `v9.ace.ui.now.duo` |
+| （畫面字）・now.crit | 會播到你看穿他為止。 | 本規格新寫 | `v9.ace.ui.now.crit` |
+| （畫面字）・now.liveGuard | 播到擋下一次為止。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.liveGuard` |
+| （畫面字）・now.liveCrit | 播到你看穿他為止。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.liveCrit` |
+| （畫面字）・now.liveDuo | 正在播。打開一張，另一張會跟著出。 | 本規格新寫 | `v9.ace.ui.now.liveDuo` |
 | （畫面字）・now.live | 正在播。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.live` |
 | （畫面字）・now.liveStay | 播到你剋中他為止。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.liveStay` |
 | （畫面字）・now.used | 他唬你、你照樣猜對，就能播 B 面。 | 本規格新寫 | `v9.ace.ui.now.used` |
@@ -2902,6 +2920,22 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・big.theirStar | 一定剋得動！ | 本規格新寫 | `v9.ace.ui.big.theirStar` |
 | （畫面字）・big.deckCut | 拿走他 {n} 張！ | 本規格新寫 | `v9.ace.ui.big.deckCut` |
 | （畫面字）・big.reveal | 他真的要出這張！ | 本規格新寫 | `v9.ace.ui.big.reveal` |
+| （畫面字）・big.guard | 下一次，少扣 3 點！ | 本規格新寫 | `v9.ace.ui.big.guard` |
+| （畫面字）・big.tieHit | 平手也算剋中！ | 本規格新寫 | `v9.ace.ui.big.tieHit` |
+| （畫面字）・big.fetch | 換這張上台！ | 本規格新寫 | `v9.ace.ui.big.fetch` |
+| （畫面字）・big.duo | 兩張一起出！ | 本規格新寫 | `v9.ace.ui.big.duo` |
+| （畫面字）・big.crit | 看穿他，扣兩倍！ | 本規格新寫 | `v9.ace.ui.big.crit` |
+| （畫面字）・big.eOne | 只剩 1 星！ | 本規格新寫 | `v9.ace.ui.big.eOne` |
+| （畫面字）・tieRule | {a}對{b}，平手也算剋中， | 本規格新寫 | `v9.ace.ui.tieRule` |
+| （畫面字）・fetch.say | 挑一張換上台 | 本規格新寫 | `v9.ace.ui.fetch.say` |
+| （畫面字）・fetch.out | 換下《{album}》 | 本規格新寫 | `v9.ace.ui.fetch.out` |
+| （畫面字）・fetch.aria | 換上{t}，{a} {n} 星 | 本規格新寫 | `v9.ace.ui.fetch.aria` |
+| （畫面字）・fetch.close | 先不換 | 本規格新寫 | `v9.ace.ui.fetch.close` |
+| （畫面字）・fetch.next | 下一頁 | 本規格新寫 | `v9.ace.ui.fetch.next` |
+| （畫面字）・duo.plus | ＋{n} | 本規格新寫 | `v9.ace.ui.duo.plus` |
+| （畫面字）・duo.one | 一起出 | 本規格新寫 | `v9.ace.ui.duo.one` |
+| （畫面字）・duo.swap | 換一張 | 本規格新寫 | `v9.ace.ui.duo.swap` |
+| （畫面字）・duo.aria | 一起出的是{t}，多 {n} 星。點一下換別張 | 本規格新寫 | `v9.ace.ui.duo.aria` |
 | （畫面字）・opened | 他說{hint}，其實出{e}。 | 本規格新寫 | `v9.ace.ui.opened` |
 | （畫面字）・openedKey | 『{key}』是{hint}，他其實出{e}。 | 本規格新寫 | `v9.ace.ui.openedKey` |
 | （畫面字）・lit | 名盤翻到 B 面，再播一次 | 本規格新寫 | `v9.ace.ui.lit` |
@@ -2924,6 +2958,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・two.say | 「你老播同一張。這張也拿去聽聽。」 | 本規格新寫 | `v9.ace.ui.two.say` |
 | （畫面字）・two.got | 多了一張名盤：《{album}》，在背包裡換。 | 本規格新寫 | `v9.ace.ui.two.got` |
 | （畫面字）・two.left | 播了名盤又打贏，再 {n} 場，老闆就再給你一張。 | 本規格新寫 | `v9.ace.ui.two.left` |
+| （畫面字）・two.leftOf | 播了名盤又打贏，再 {n} 場就給你這張。 | 本規格新寫 | `v9.ace.ui.two.leftOf` |
 | （畫面字）・two.bag | 換名盤 | 本規格新寫 | `v9.ace.ui.two.bag` |
 | （畫面字）・two.swap | 換一張名盤 | 本規格新寫 | `v9.ace.ui.two.swap` |
 | （畫面字）・two.swapSub | 帶《{album}》 | 本規格新寫 | `v9.ace.ui.two.swapSub` |

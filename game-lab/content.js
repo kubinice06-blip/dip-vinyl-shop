@@ -4673,19 +4673,19 @@
   C.v9EggTg = 'throbbing gristle|20 jazz funk greats';
   // v10 王牌融進牌桌（店主 2026-12-22「現在的王牌模式無法融入遊戲…」；規格 dev/v10/SPEC.md、裁定 dev/v9/build/RULINGS.md 63 起；引擎＝assistCfg 那一層覆蓋）。
   //   ⚠⚠ on 關掉（畫面 ?v9=0、sim --v9 off 也會關）＝王牌整套回到 C.assist／C.v7.flip（名單、能力、翻面、教學第六手丟 7 星）。這一塊不進快照：進行中的一趟下一場開打就換過來。
-  //   list  每派兩張：第一張＝老闆在開場送你的那一張（跟 C.aces 同一張，從教學一路帶下去）；第二張＝用過王牌再打贏 need2 場老闆才給。keep＝退出名單、但舊存檔已經帶著的照樣能用
+  //   list  每派四張：第一張＝老闆在開場送你的那一張（跟 C.aces 同一張，從教學一路帶下去）；後面三張＝用過王牌再打贏 need 那幾場老闆才給。keep＝退出名單、但舊存檔已經帶著的照樣能用
   //   abil  六張都是「這一手就看得到」：回聲望、封住他說要出的那張（重說）、剋得動、拿走他手上最大的、掀開他真的要出的那張。text＝大封面上那句（一句話；數字要跟 params 一樣，check-content ace10Problems 驗）；short＝王牌格下緣那一行（≤6 字）
   //   flip  A 面、B 面（每一張同一條）：這一場第一次看穿他（用王牌之前也算）＝翻到 B 面、可以再用一次；lvHit＝Lv1／2／3 用 B 面那一手剋中多扣幾（都是 0＝升級不加東西；立功照記在 save.aceXp、畫面不寫 Lv）；read＝他照實出、但你讀對他想躲的那一手也算看穿；open＝王牌掀開來看的那一手算不算（不算）
   // ===================================================================
   C.v9.ace = {
     on: true,
     list: {
-      hall: ["radiohead|ok computer", "bob marley & the wailers|exodus"],
-      pearl: ["barney wilen|zodiac", "高柳昌行|eclipse-侵蝕"],
-      heresy: ["swans|filth", "einstürzende neubauten|kollaps"]
+      hall: ["radiohead|ok computer", "bob marley & the wailers|exodus", "miles davis|kind of blue", "張雨生|口是心非"],
+      pearl: ["barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "beyond|再見理想", "生活向上委員会|生活向上委員会ニューヨーク支部"],
+      heresy: ["swans|filth", "einstürzende neubauten|kollaps", "discharge|hear nothing see nothing say nothing", "零與聲音解放組織|z.s.l.o."]
     },
     keep: ["les rallizes dénudés|'77 live"],
-    need2: 3,         // 同一派的第二張：用過王牌又打贏幾場老闆就給（那一派每一張加起來；畫面照 save.aceXp 算，引擎沒有這條規則）
+    need: [3, 8, 15], // 同一派的第二、三、四張：播了名盤又打贏，累積幾場老闆就給一張（那一派每一張加起來；畫面照 save.aceXp 算，引擎沒有這條規則；店主 2026-12-29「再各規劃兩張」「開始動工」）
     openAt: 1,        // 第幾位客人開場，台上就是開局那五張（老闆送的；店主「教學送的後來也沒有出現在遊戲裡」）。拿掉＝照舊洗
     abil: {
       "radiohead|ok computer": { id: 'okc-airbag', name: '安全氣囊', text: '補回這場最痛的那一下，2 到 4 聲望。', short: '補回聲望', timing: 'hand', op: 'heal', params: { n: 2, back: true, cap: 4 }, hold: null },
@@ -4693,12 +4693,20 @@
       "barney wilen|zodiac": { id: 'zodiac-borrow', name: '黃道借星', text: '下一次你剋他，一定剋得動，照兩張裡比較多的星數扣。', short: '一定剋得動', timing: 'hand', op: 'theirStar', params: { stay: true }, hold: null },
       "高柳昌行|eclipse-侵蝕": { id: 'takayanagi-erode', name: '侵蝕', text: '拿走他手上最大的一張，這場不還他，再扣 3 聲望。', short: '拿走 1 張', timing: 'hand', op: 'deckCut', params: { n: 1, hit: 3 }, hold: null },
       "swans|filth": { id: 'filth-expose', name: '揭穿髒招', text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
+      // v188 六張新的（規格 dev/v10/SPEC-six.md）
+      "miles davis|kind of blue": { id: 'kob-so-what', name: '那又怎樣', text: '下一次他扣你，少扣 3 點。播到擋下那一次為止。', short: '少扣 3 點', timing: 'hand', op: 'guard', params: { stay: true, max: 3 }, hold: null, fact: '開場曲〈So What〉＝那又怎樣。' },
+      "張雨生|口是心非": { id: 'chang-two-faced', name: '口是心非', text: '這一手平手也算你剋中，你的星數全扣他。', short: '平手也算', timing: 'hand', op: 'tieHit', params: {}, hold: null, fact: '同名曲〈口是心非〉：他嘴上說的跟實際出的不一樣，你也有兩種屬性能贏他。' },
+      "beyond|再見理想": { id: 'beyond-selffund', name: '自掏腰包', text: '從背包自己挑一張換上台，這一手多 2 星。', short: '自己挑', timing: 'hand', op: 'fetch', params: { star: 2 }, hold: null, fact: '出道前自己出錢錄、以卡帶發行。' },
+      "生活向上委員会|生活向上委員会ニューヨーク支部": { id: 'seikatsu-ny', name: '紐約支部', text: '同屬性的兩張一起出，星數相加，最多 7 星。', short: '兩張一起', timing: 'hand', op: 'duo', params: { cap: 7 }, hold: null, fact: '梅津和時、原田依幸 1975 年在紐約跟當地樂手一起錄下的一張。' },
+      "discharge|hear nothing see nothing say nothing": { id: 'hnsnsn-hear-nothing', name: '什麼都不聽', text: '下一次你看穿他，扣兩倍。播到你看穿為止。', short: '看穿兩倍', timing: 'hand', op: 'crit', params: { mult: 2, stay: true }, hold: null, fact: '專輯名：什麼都沒聽見、沒看見、不說。' },
+      "零與聲音解放組織|z.s.l.o.": { id: 'zslo-zero', name: '往零推', text: '他這一手的唱片，只剩 1 星。', short: '他剩 1 星', timing: 'hand', op: 'eOne', params: {}, hold: null, fact: '團名的「零」。1990 年代初台灣噪音先驅。' },
       "les rallizes dénudés|'77 live": { id: 'rallizes-denuded', name: '赤裸裸', text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
       "einstürzende neubauten|kollaps": { id: 'neubauten-collapse', name: '一拆就塌', text: '拿走他手上最大的兩張，這場不還他。', short: '拿走 2 張', timing: 'hand', op: 'deckCut', params: { n: 2 }, hold: null }
     },
     flip: { lvHit: [0, 0, 0], read: true, open: false },
-    grow: { need: [10, 40], max: 3, cards: (() => { const o = {}; for (const id of ["radiohead|ok computer", "bob marley & the wailers|exodus", "barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "swans|filth", "les rallizes dénudés|'77 live", "einstürzende neubauten|kollaps"]) o[id] = [{ encore: true }, { encore: true, encN: 2 }]; return o; })() },
-    notes: { heal: '名盤：聲望 +{d}', reveal: '名盤：掀開他的唱片', resay: '名盤：他換了一張', deckCut: '名盤：拿走他 {d} 張', deckCutHit: '名盤：拿走 {d} 張、他 −{q}', theirStar: '名盤：一定剋得動', theirStarOn: '名盤：還在播' },
+    grow: { need: [10, 40], max: 3, cards: (() => { const o = {}; for (const id of ["radiohead|ok computer", "bob marley & the wailers|exodus", "barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "swans|filth", "les rallizes dénudés|'77 live", "einstürzende neubauten|kollaps", "miles davis|kind of blue", "張雨生|口是心非", "beyond|再見理想", "生活向上委員会|生活向上委員会ニューヨーク支部", "discharge|hear nothing see nothing say nothing", "零與聲音解放組織|z.s.l.o."]) o[id] = [{ encore: true }, { encore: true, encN: 2 }]; return o; })() },
+    notes: { heal: '名盤：聲望 +{d}', reveal: '名盤：掀開他的唱片', resay: '名盤：他換了一張', deckCut: '名盤：拿走他 {d} 張', deckCutHit: '名盤：拿走 {d} 張、他 −{q}', theirStar: '名盤：一定剋得動', theirStarOn: '名盤：還在播',
+      guard: '名盤：擋下 {d} 點', tieHit: '名盤：平手也算剋中', fetch: '名盤：換一張上台', duo: '名盤：兩張一起出', crit: '名盤：看穿，扣兩倍', eOne: '名盤：他只剩 1 星' },
     // 教學七手的新劇本（v12，2026-12-23：老闆教的每一句跟畫面上的標籤、手指、數字一致；第 4 手自己挑）。engine tutOf 把這一份疊在 C.tutorial 上：
     //   drop＝舊的每一步全部拿掉（C.tutorial.steps 不動：?v9=0、?apex=0 照舊）；他每手出什麼、你手上那四張照 C.tutorial.script，聲望與最後一手換掉、第 4 手後面插一手換屬性（店主 2026-12-29「三個相剋後 才教玩家換屬性 這樣才清楚」）
     //   七手：1 比星數 → 2 冷門剋經典 → 3 經典剋硬蕊 → 4 自己挑一張剋得到他的 → 5 經典那張寫「被剋」，改出硬蕊就變「剋他」 → 6 差 2 星以上剋不動 → 7 先播王牌、照樣出一張（三派各一套，沒有王牌就難、播了就通）
@@ -4785,14 +4793,23 @@
       go: '播這張', goB: '播 B 面', sideA: 'A 面', sideB: 'B 面', hold: '按住看唱片資訊',
       st: { can: '可以播', hold: '先留著', next: '接著播', live: '正在播', done: '播過了', lock: '要看穿他' },   // hold＝這一面有得播、但現在播沒用（聲望是滿的、這一手已經在播同一張…）；next＝還沒播 A 面就看穿他了：B 面排在 A 面後面
       tile: { heal: '補回 {n}', cut: '拿走 {n} 張', live: '♪ 正在播', used: '看穿他／再播一次', usedOpen: '自己看穿／再播一次', done: '播過了', twice: '×2' },   // twice＝還沒播 A 面就看穿過他了：這一場可以播兩次
-      why: { full: '聲望是滿的', none: '先留著', mute: '他沒說', dup: '♪ 正在播' },
-      off: { live: '正在播', used: '看穿他／再播', usedOpen: '自己看穿／再播', usedOpenTab: '自己／看穿', done: '播過了', full: '聲望／是滿的', none: '先留著', mute: '先留著', dup: '正在播' },
+      why: { full: '聲望是滿的', none: '先留著', mute: '他沒說', dup: '♪ 正在播', bag: '背包沒了', pair: '湊不到' },
+      off: { live: '正在播', used: '看穿他／再播', usedOpen: '自己看穿／再播', usedOpenTab: '自己／看穿', done: '播過了', full: '聲望／是滿的', none: '先留著', mute: '先留著', dup: '正在播', bag: '先留著', pair: '先留著' },
       now: {
+        // v188 六張新的
+        bag: '背包裡沒有別張了，先留著。', pair: '台上沒有兩張同屬性的，先留著。',
+        guard: '會播到擋下一次為止。', tieHit: '現在播：台上多 {n} 張剋他', tieHitNone: '台上沒有平手的，先留著比較好。', tieHitAny: '平手也算你剋中。', eOne: '現在播：台上多 {n} 張剋他', eOneNone: '他這一手的唱片，只剩 1 星。',
+        fetch: '現在播：背包裡 {n} 張，自己挑。', duo: '現在播：兩張加起來，最多 {n} 星', crit: '會播到你看穿他為止。',
+        liveGuard: '播到擋下一次為止。照樣出一張唱片。', liveCrit: '播到你看穿他為止。照樣出一張唱片。', liveDuo: '正在播。打開一張，另一張會跟著出。',
         live: '正在播。照樣出一張唱片。', liveStay: '播到你剋中他為止。照樣出一張唱片。', used: '他唬你、你照樣猜對，就能播 B 面。', usedOpen: '下次他唬你，你自己猜對，就能播 B 面。', done: '播過了，下一位客人再播。', full: '聲望是滿的，先留著。', none: '他剩沒幾張了，先留著。', mute: '他沒說要出哪張，先留著。', dup: '正在播。照樣出一張唱片。',
         heal: '現在播：聲望 {from} → {to}', deckCut: '現在播：他手上剩 {to} 張', deckCutHit: '現在播：他手上剩 {to} 張，聲望 −{hit}', resay: '現在播：他說的{a}不准出', resayTo: '現在播：{a}不准出，他得換{b}', or: '或', resay0: '現在播：他得換一張',
         reveal2: '現在播：兩張裡，他真的要出哪張', reveal3: '現在播：三張裡，他真的要出哪張', revealAny: '現在播：他真的要出哪張', reveal1: '他只掛一張，就是出這張。', theirStar: '現在播：台上多 {n} 張剋得動', theirUp: '現在播：剋中他，扣更多', theirMay: '現在播：他改出{a}，多 {n} 張剋得動', theirNone: '這一手播了也沒差。', theirAny: '現在播：下一次剋他，一定剋得動', theirStay: '這一手剋不到他，會播到你剋中他為止。'
       },
-      big: { heal: '聲望 +{n}', resay: '這張不准出！', theirStar: '一定剋得動！', deckCut: '拿走他 {n} 張！', reveal: '他真的要出這張！' },
+      big: { heal: '聲望 +{n}', resay: '這張不准出！', theirStar: '一定剋得動！', deckCut: '拿走他 {n} 張！', reveal: '他真的要出這張！', guard: '下一次，少扣 3 點！', tieHit: '平手也算剋中！', fetch: '換這張上台！', duo: '兩張一起出！', crit: '看穿他，扣兩倍！', eOne: '只剩 1 星！' },
+      tieRule: '{a}對{b}，平手也算剋中，',
+      // v188 自己挑一張上台：背包那一塊的標題、會換下去的是哪張；兩張一起出：打開一張時封面上那一條、換一張
+      fetch: { say: '挑一張換上台', out: '換下《{album}》', aria: '換上{t}，{a} {n} 星', close: '先不換', next: '下一頁' },
+      duo: { plus: '＋{n}', one: '一起出', swap: '換一張', aria: '一起出的是{t}，多 {n} 星。點一下換別張' },
       opened: '他說{hint}，其實出{e}。', openedKey: '『{key}』是{hint}，他其實出{e}。',   // 王牌掀開的那一手：結果框那一句（他沒唬到你，不寫「他唬你！」）
       lit: '名盤翻到 B 面，再播一次', litPre: '名盤播完，還能播 B 面',   // 結果框的金籤（上面那行已經寫「你看穿了！」）、紀錄
       first: '看到沒？看穿他，名盤就翻到 B 面，再播一次。',   // 老闆：第一次看穿之後說（save.seen.encore；接替 C.encore.ui.first）。v12 T-8：「唱片」會讀成剛出的那張，改「王牌」
@@ -4802,8 +4819,8 @@
       pick: '這張是你的名盤，一場幫你一次。', pickAb: '{text}',
       flip: '看穿他，翻到 B 面，再播一次。', flipOpen: '自己看穿他，翻到 B 面，再播一次。',   // flipOpen＝會掀開他那張的王牌（Filth、’77 Live）：王牌掀開的那一手不算你看穿的
       swapTitle: '「帶哪一張？」', swapGo: '帶這張', swapSame: '還是帶這張',
-      // 同一派的第二張（C.v9.ace.need2）：{n} 還差幾場
-      two: { say: '「你老播同一張。這張也拿去聽聽。」', got: '多了一張名盤：《{album}》，在背包裡換。', left: '播了名盤又打贏，再 {n} 場，老闆就再給你一張。', bag: '換名盤', swap: '換一張名盤', swapSub: '帶《{album}》', later: '想換別派？下一趟開門前再說。' },
+      // 同一派的第二、三、四張（C.v9.ace.need）：{n} 還差幾場
+      two: { say: '「你老播同一張。這張也拿去聽聽。」', got: '多了一張名盤：《{album}》，在背包裡換。', left: '播了名盤又打贏，再 {n} 場，老闆就再給你一張。', leftOf: '播了名盤又打贏，再 {n} 場就給你這張。', bag: '換名盤', swap: '換一張名盤', swapSub: '帶《{album}》', later: '想換別派？下一趟開門前再說。' },
       swapTier: '換別派，老闆送的唱片也跟著換。',
       rule: '名盤不用出，一場播一次；看穿他，翻到 B 面再播一次。', ruleSpar: '名盤不用出，一場播一次。',
       gift: '老闆送的', giftFirst: '「先用我送你的五張。」', giftKeep: '「那五張，也替你留著。」', giftKeepN: '「另外{n}張，也替你留著。」',   // giftKeepN：這一趟帶了自己的唱片，老闆送的就少幾張（說真的張數）

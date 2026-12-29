@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-29｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v188：六張新名盤，每派四張
+
+- 店主：「店長私藏釋出就可以不用上架這幾張卡了／再各規劃兩張」「開始動工」。經典流加《Kind of Blue》《口是心非》，冷門流加《再見理想》《生活向上委員会ニューヨーク支部》，異端流加《Hear Nothing See Nothing Say Nothing》《Z.S.L.O.》。能力與數字見 `game-lab/dev/v10/SPEC-six.md`。
+- 照模擬改過三張：Kind of Blue 整個擋掉→少扣 3 點；紐約支部最多加到 7 星；再見理想挑上台那張這一手多 2 星。
+- 給片改三段：播了名盤又打贏，累積 3／8／15 場給第二／三／四張（`C.v9.ace.need`；存檔 `seen.ace2[派]`＝已多給幾張，舊存檔接得上）。牆上「店長私藏釋出」不賣這十二張，頂點剩 32 張可抽。
+- 主要檔案：`content.js`（`C.v9.ace`）、`engine.js`（op `guard／tieHit／fetch／duo／eOne`、`crit stay`、`duoMates`、`fetchDo`、`wallPool`）、`duel.js`、`duel.css`、`ui.js`、`style.css`、`recap.js`、`tools/check-content.mjs`；測試 `engine.test.mjs` 第 87 節、`e2e-v10ace.mjs` B1–B7；`RULINGS.md` 586–589。
+- 驗證：單元第 1–55、70–87 節過（第 20、72 節的測試清單跟著補上新能力）、e2e-v10ace 六張新的（三種尺寸）與給片三段過、e2e-v12-t 三派 24／24、e2e-v12-m 92／92、e2e-v12-d 13／13、check-content、lint-copy 過；其餘回歸跑完再補數字。
+
 ## 2026-12-29｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v187：教學加「換屬性」、標籤改成剋／被剋／平手
 
 - 店主：「教學能把 換牌屬性 這個加進去教學步驟嗎？」「流程是三個相剋後 才教玩家換屬性 這樣才清楚」。序章教學從六手變七手：三種相剋（第 2–4 手）教完，第 5 手他再出一次冷門，老闆指一張寫「被剋」的經典 → 打開 → 按「或改出 硬蕊」→ 變「剋」→ 就出這張、剋中。差 2 星剋不動、名盤往後挪成第 6、7 手；他的聲望 22／23／23，照樣第 7 手剛好倒。

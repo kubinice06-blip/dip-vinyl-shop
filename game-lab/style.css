@@ -2115,6 +2115,8 @@ html.v9c .drawcard .v8line.first{color:var(--ink);}   /* 紅只給硬蕊 */
 .lb-sheet.apxpick.ten .apx-tabs[hidden]{display:none;}
 .lb-sheet.apxpick.ten .apx-grid{max-width:304px;gap:16px;}
 .lb-sheet.apxpick.ten .apx-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:336px;gap:12px;}   /* 舊存檔多一張以前帶過的 */
+.lb-sheet.apxpick.ten .apx-grid.n4{max-width:264px;gap:10px 16px;}   /* v188 每派四張：兩排兩張 */
+@media (max-height:660px){.lb-sheet.apxpick.ten .apx-grid.n4{max-width:240px;gap:8px 16px;}}
 .lb-sheet.apxpick.ten .apx-c .nm{margin-top:5px;font-size:14px;line-height:19px;}
 .lb-sheet.apxpick.ten .apx-det{min-height:calc(2 * 1.55em);font-size:13px;}
 .lb-sheet.apxpick.ten .apx-enc{font-size:13px;}
@@ -2125,6 +2127,8 @@ html.v9c .drawcard .v8line.first{color:var(--ink);}   /* 紅只給硬蕊 */
   .lb-sheet.owner.ten .ow-ace .lb-cv{width:72px;height:72px;}
   .lb-sheet.apxpick.ten .apx-grid{max-width:236px;gap:12px;}
   .lb-sheet.apxpick.ten .apx-grid.n3{max-width:300px;gap:10px;}
+  .lb-sheet.apxpick.ten .apx-grid.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:8px;}   /* 矮螢幕：四張一排 */
+  .lb-sheet.apxpick.ten .apx-grid.n4 .nm{font-size:13px;letter-spacing:0;}
   .lb-sheet.apxpick.ten .apx-det{font-size:12px;}
 }
 /* v10：規則卡少了翻面那一段，說明字都放到 12 級；761–880 高的視窗（一般筆電）三角收小，不捲 */
