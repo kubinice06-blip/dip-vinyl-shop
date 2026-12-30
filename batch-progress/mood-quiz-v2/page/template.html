@@ -174,7 +174,9 @@ const lit = () => A.map(o => COL[o]);
 const im = (k, x) => { const n = +k.at(-1) * 3 + D.read[k].findIndex(y => y.i === x.i); return `<span class="im" role="img" aria-label="${esc(x.a)}《${esc(x.b)}》封面" style="background-image:url(c/${k.slice(0, -1)}.jpg);background-position:${n % 4 / 3 * 100}% ${(n >> 2) * 50}%"></span>`; };      // 前兩題一樣的十二張拼在同一張圖
 const face = c => `<div class="card"><small>${esc(c.y)}</small>${im(c.k, c)}<b>${esc(c.b)}</b></div>`;
 
-const SEEN = ['sleep', 'lie', 'closet'];      // 店主玩過這三題了，先出新的六題
+const SEEN = [];
+/* 他說無聊、已經重寫的那一題，下一局先出一次。改了別題就換掉 REDO，換了才會再出一次 */
+const REDO = 'closet 1230'; if (store.get('mt-redo', '') !== REDO) { const id = REDO.split(' ')[0], L = store.get('mt-dq', []).filter(x => x !== id && DG.ids.includes(x)); store.set('mt-dq', [id, ...(L.length > 1 ? L : shuf(DG.ids.filter(x => x !== id)))]); store.set('mt-redo', REDO); }
 /*GAME*/
 const tail = at => `<div class="two"${at}><button type="button" class="flag" data-do="more">再玩一次</button><button type="button" class="flag" data-do="fix">改這一份</button></div>`;
 const over = () => `<div id="said"><p role="status">${S.said === 'yes' ? '好，記下來了。' : '好，你藏得很好。'}</p></div>`;
