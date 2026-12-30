@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-30｜dip-vinyl-shop＋KV｜補 Spotify 連結 w89：新增 122 張，改正 2 個試聽
+
+- **摘要**：用 Apple 正式盤名搜 Spotify，文字搜尋做完，條碼還有 130 張。缺口 3,702 → **3,580**（卡池 23,286）。剩下的多半是 Apple 沒配到、也沒有候選的卡（2,273 張）。
+- **試聽**：Dfalt《Dfalt》、Вагиф Мустафазаде《Джазовые Композиции》原本配到別張，改接正確專輯。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`rv-batches/sp-210.json`、`sp-dec-210.json`、`sp-gapstat.mjs`、`pv-fix-1230.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回 122/122；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
 ### 2026-12-30｜dip-vinyl-shop｜心情選歌：五題每一題都會變成解答裡的一句
 
 - 店主聽完規則（沒被挑到的兩題，選了等於沒選）：**「不行啊 不能選了卻沒影響 不好玩」**。

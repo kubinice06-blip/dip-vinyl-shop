@@ -1619,7 +1619,9 @@
  },
  "cover6:milt jackson|wizard of the vibes": {
   "verdict": "reject",
-  "reason": "reject：2001 年 17 軌重編合輯缺原 10 吋的 1951 年 Monk 場次三軌，又加 1948 年場次與替代版，曲目不是原盤。"
+  "reason": "主線審（12-30）：2001 年重編版缺原盤的 Criss Cross、Eronel、Willow Weep For Me",
+  "rules": "main-1230",
+  "id": "3DfX2LdvDIcrF4rdE3gxd0"
  },
  "cover6:horace silver|the stylings of silver": {
   "verdict": "accept",
@@ -2731,7 +2733,9 @@
  },
  "cover6:ザ・スターリン|fish inn": {
   "verdict": "reject",
-  "reason": "unsure：這是 2015 年德間數位版，與 MB 另立的《Fish Inn (re-mix)》同一天發行，無法確認是 1984 原混音而非 Bill Laswell 重混版。"
+  "reason": "主線審（12-30）：秒數和 1984 年原盤差到 36 秒，可能是重混版，無法確認",
+  "rules": "main-1229",
+  "id": "2MQE4zIIkwAxaDAPhpeN8R"
  },
  "cover6:matthew halsall & the gondwana orchestra|when the world was one": {
   "verdict": "accept",
@@ -4007,8 +4011,9 @@
  },
  "cover6:exos|strength": {
   "verdict": "reject",
-  "reason": "unsure：2025 年版收了重新剪輯和未發表曲目，無法確認核心曲目是不是 2001 年原專輯。",
-  "rules": "sp3"
+  "reason": "主線審（12-30）：2025 年版缺原盤的〈In Front Of〉〈Reds〉",
+  "rules": "main-1229",
+  "id": "5dPfO4XMdE4mz72C1EQ3WH"
  },
  "cover6:little john|reggae dance": {
   "verdict": "accept",
@@ -5763,8 +5768,10 @@
   "reason": "是 Kékélé 的首張同名專輯，1996 年是錯誤日期。｜反方：藝人與盤名完全相同、14 軌，Kékélé 只有這一張 Rumba Congo；1996 是發行商把年份標錯（同頁其他專輯年份也錯）。"
  },
  "cover6:a cryo chamber collaboration|cthulhu": {
-  "verdict": "reject",
-  "reason": "unsure：這是 2017 年的單軌單曲，無法確認是否為 2014 年合作專輯的全長版本。"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0RyBKaRaCH2hQmOVs9A1cR"
  },
  "cover6:robert calvert|freq": {
   "verdict": "accept",
@@ -6169,7 +6176,9 @@
  },
  "cover6:青山|淚的小花": {
   "verdict": "reject",
-  "reason": "reject：「國語懷念精選1」是後來出的精選輯，選片時已確認不是 1969 年麗歌唱片的青山原盤。"
+  "reason": "主線審（12-30）：精選輯，沒有原盤曲目可核對十首是否都在",
+  "rules": "main-1229",
+  "id": "6u2xZ9walcqO6zGuSztext"
  },
  "cover6:青山|青山之歌": {
   "verdict": "reject",
@@ -10098,7 +10107,9 @@
  },
  "cover6:フランク永井|フランク永井全曲集": {
   "verdict": "reject",
-  "reason": "reject：這是 2004 年的吉田正作品集，不是 1960 年的《フランク永井全曲集》。"
+  "reason": "主線審（12-30）：2005 年精選，不是這套全曲集",
+  "rules": "main-1230",
+  "id": "2XWXdwakVCxGMTX5vArI7W"
  },
  "cover6:marlene dietrich|marlene dietrich in london": {
   "verdict": "reject",
@@ -10274,7 +10285,9 @@
  },
  "cover6:五木ひろし|五木ひろし全曲集": {
   "verdict": "reject",
-  "reason": "reject：全曲集每年改版，這張是 2019 年版，曲目和卡片的 2015 年版不同。"
+  "reason": "主線審（12-30）：2019 年版，卡片是 2015 年版",
+  "rules": "main-1230",
+  "id": "0splmnq5bF7AfKcQWcBTh0"
  },
  "cover6:grumiaux trio|mozart: complete string quintets": {
   "verdict": "reject",
@@ -10875,7 +10888,9 @@
  },
  "cover6:ザ・ピーナッツ|ゴールデン☆ベスト ザ・ピーナッツ": {
   "verdict": "reject",
-  "reason": "reject：1974 年另一張精選輯，與卡片的 Golden☆Best 選集不是同一張。"
+  "reason": "主線審（12-30）：2013 年《決定版》，不是 1999 年《ゴールデン☆ベスト》",
+  "rules": "main-1230",
+  "id": "7l0u99oTUxRhJWKGu8ikIb"
  },
  "cover6:queen|queen": {
   "verdict": "accept",
@@ -11467,8 +11482,10 @@
   "reason": "同一張 1971 年《No Roses》，九首曲目與原專輯一致，藝人只差一個 The。｜反方：九首曲目與曲序和 1971 年原盤完全相同，只是團名少了 The。"
  },
  "cover6:эдуард артемьев|картины-настроения": {
-  "verdict": "reject",
-  "reason": "與 Deezer《Картины - настроения》同一個 UPC，Spotify 用的是英譯盤名 Mood - Pictures，是同一張專輯的數位版。｜反方：1984 年 Melodiya 原盤 13 軌，含〈Медитация〉〈Созвездие ушедших времён〉；這張 2010 年 18 軌的版本找不到這兩首，可能是同名重編的另一張，無法確認是同一張。"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3SAC5eCENBD3x5IDtHKY6S"
  },
  "cover6:ялла|три колодца": {
   "verdict": "accept",
@@ -11555,8 +11572,10 @@
   "reason": "reject：這是 2016 年由和田薫指揮日本センチュリー交響楽団的新錄音，不是卡片那張專輯。"
  },
  "cover6:葉蒨文|珍重": {
-  "verdict": "reject",
-  "reason": "reject：《珍重經典13首》是 1991 年的精選輯，收了《祝福》等舊作，不是 1990 年的錄音室大碟《珍重》。"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1SX7BoTQ50DcaUmOm2inrB"
  },
  "cover6:蔡健雅|呼吸": {
   "verdict": "reject",
@@ -12771,8 +12790,10 @@
   "reason": "Jomonsho 為縄文頌的羅馬拼音，1984 年同藝人。｜反方：Jomonsho 是縄文頌的羅馬字，1984 年 11 軌為原盤。"
  },
  "cover6:鈴木良雄|wings": {
-  "verdict": "unsure",
-  "reason": "主線：卡片 1981、Spotify 1987，查無證據是同一張（12-24 第一次也退），維持不收"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5tstqSzFhccCFoz8rPrnPN"
  },
  "cover6:渋谷毅|shibuyan": {
   "verdict": "accept",
@@ -15622,9 +15643,10 @@
   "rules": "main-1225"
  },
  "cover6:eleh|homage to the square wave": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5wiZraNKzkUN6CwbXJnVAF"
  },
  "cover6:eric dolphy|stockholm sessions": {
   "verdict": "accept",
@@ -16787,9 +16809,10 @@
   "rules": "main-1225"
  },
  "cover6:interior|interior": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2nlRxcZ9V8ThoqhElYFGw6"
  },
  "cover6:james cleveland and the angelic choir|peace be still": {
   "verdict": "accept",
@@ -16798,8 +16821,9 @@
  },
  "cover6:koerner, ray & glover|blues, rags & hollers + lots more blues, rags & hollers": {
   "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "reason": "主線審（12-30）：只有第一張，卡片是兩張合一",
+  "rules": "main-1230",
+  "id": "09JqIPTesvufvyRFcMoJuM"
  },
  "cover6:kuba więcek trio|multitasking": {
   "verdict": "accept",
@@ -17392,9 +17416,10 @@
   "rules": "main-1225"
  },
  "cover6:quadra|sketch from a moment": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1thCazwoI0ykttsUlM9D1w"
  },
  "cover6:rahsaan roland kirk|rip, rig and panic": {
   "verdict": "accept",
@@ -20909,9 +20934,10 @@
   "rules": "main-1225"
  },
  "cover6:チューリップ|take off（離陸）": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：同一張 14 軌",
+  "rules": "main-1230",
+  "id": "1Um6A4XHP2OngAf8wmQr1i"
  },
  "cover6:ツトム・ヤマシタ & 佐藤允彦|metempsychosis": {
   "verdict": "reject",
@@ -21066,9 +21092,10 @@
   "rules": "main-1225"
  },
  "cover6:e.t. mensah & the tempos|king of highlife anthology": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1230",
+  "id": "3fgzM7fzKsp2u4AO2vdTh1"
  },
  "cover6:mother earth (tracy nelson)|living with the animals": {
   "verdict": "accept",
@@ -21345,10 +21372,10 @@
   "id": "7g3YpF5MrjUzQeBFw8Croz"
  },
  "cover6:metró|metro": {
-  "verdict": "reject",
-  "reason": "主線審（12-26）：印尼樂團 METRO，不是匈牙利 Metró",
-  "rules": "main-1226",
-  "id": "32s2xSiC5dsJWdpbccNaZU"
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2j0fpjmQdCAK5yf6Fj4POl"
  },
  "cover6:miles davis|miles davis, vol. 2": {
   "verdict": "accept",
@@ -24264,9 +24291,9 @@
  },
  "cover6:little richard|little richard": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：精選輯，缺〈I'll Never Let You Go〉",
-  "rules": "main-1228",
-  "id": "250aqfd2kGUcVKV0tdIOjm"
+  "reason": "主線審（12-30）：2010 年混合精選，之前同一個 ID 已退過，維持",
+  "rules": "main-1230",
+  "id": "5uYlMIICdP4Z23bMgB3Egc"
  },
  "cover6:daniel barenboim, itzhak perlman & yo-yo ma|beethoven: triple concerto / choral fantasy": {
   "verdict": "reject",
@@ -28877,9 +28904,9 @@
  },
  "retro:cover6:mao fujita 藤田真央|mozart: the complete piano sonatas": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：Leonskaja 的錄音",
-  "rules": "main-1229",
-  "id": "3KogRncqGecaGICGu2XdUX"
+  "reason": "主線審（12-30）：別人的錄音",
+  "rules": "main-1230",
+  "id": "39E5TLqxXs6QttsbEDPvzZ"
  },
  "prev-unsure:retro:cover6:jiří bělohlávek|dvořák: stabat mater": {
   "verdict": "reject",
@@ -29169,9 +29196,9 @@
  },
  "retro:cover6:yehudi menuhin|elgar: violin concerto (1932)": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：Zukerman 1977 年版",
-  "rules": "main-1229",
-  "id": "6XVCM1EephdyBXgN7PRWmp"
+  "reason": "主線審（12-30）：孟德爾頌協奏曲",
+  "rules": "main-1230",
+  "id": "0Oopx6trV1Sq7oYRFJfG7u"
  },
  "retro:cover6:herbert von karajan|sibelius: symphonies 4-7": {
   "verdict": "accept",
@@ -29205,9 +29232,9 @@
  },
  "retro:cover6:chih-yuan kuo 郭芝苑|樂典06：郭芝苑、徐頌仁 台灣印象": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：黃小琥的專輯",
-  "rules": "main-1229",
-  "id": "2Vce3LiV9H16no6CFvA9Cm"
+  "reason": "主線審（12-30）：不相干的專輯",
+  "rules": "main-1230",
+  "id": "7Jx7AkjH18dy4gnaqCMNNz"
  },
  "retro:cover6:serge koussevitzky|ravel: pictures at an exhibition": {
   "verdict": "accept",
@@ -29582,9 +29609,9 @@
  },
  "retro:cover6:leopold wlach|brahms: clarinet quintet / horn trio": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：Karl Leister 的錄音",
-  "rules": "main-1229",
-  "id": "0KZ2c9zTQvTs1BPedE6ctQ"
+  "reason": "主線審（12-30）：鋼琴三重奏",
+  "rules": "main-1230",
+  "id": "3a2kTXpoz3B4nBGv0v9tSz"
  },
  "retro:cover6:franz welser-möst|schmidt: symphony no. 4": {
   "verdict": "accept",
@@ -29864,9 +29891,9 @@
  },
  "retro:cover6:takashi asahina 朝比奈隆|bruckner: symphony no. 8 (osaka philharmonic)": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：新日本愛樂版，卡片是大阪愛樂",
-  "rules": "main-1229",
-  "id": "1KjDkgNUVhXIWQkzwjjarH"
+  "reason": "主線審（12-30）：另一次錄音，秒數不合",
+  "rules": "main-1230",
+  "id": "7nU70nUBYziBt9F9tawvCi"
  },
  "prev-unsure:cover6:小曽根真|after": {
   "verdict": "reject",
@@ -30770,5 +30797,800 @@
   "reason": "主線審（12-29）：另一次錄音，秒數不合",
   "rules": "main-1229",
   "id": "7nU70nUBYziBt9F9tawvCi"
+ },
+ "prev-unsure:retro:cover6:mao fujita 藤田真央|mozart: the complete piano sonatas+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Leonskaja 的錄音",
+  "rules": "main-1229",
+  "id": "3KogRncqGecaGICGu2XdUX"
+ },
+ "prev-unsure:retro:cover6:yehudi menuhin|elgar: violin concerto (1932)+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Zukerman 1977 年版",
+  "rules": "main-1229",
+  "id": "6XVCM1EephdyBXgN7PRWmp"
+ },
+ "prev-unsure:retro:cover6:chih-yuan kuo 郭芝苑|樂典06：郭芝苑、徐頌仁 台灣印象+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：黃小琥的專輯",
+  "rules": "main-1229",
+  "id": "2Vce3LiV9H16no6CFvA9Cm"
+ },
+ "prev-unsure:retro:cover6:leopold wlach|brahms: clarinet quintet / horn trio+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Karl Leister 的錄音",
+  "rules": "main-1229",
+  "id": "0KZ2c9zTQvTs1BPedE6ctQ"
+ },
+ "prev-unsure:retro:cover6:takashi asahina 朝比奈隆|bruckner: symphony no. 8 (osaka philharmonic)+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：新日本愛樂版，卡片是大阪愛樂",
+  "rules": "main-1229",
+  "id": "1KjDkgNUVhXIWQkzwjjarH"
+ },
+ "cover6:pássaro|antes de existir o mundo": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6fYV0MhfxNCCElux6DcqzA"
+ },
+ "cover6:dip friso|crocodile or real?": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7y0DFg7m46QqQ1CMOdBtHS"
+ },
+ "cover6:rlhbslcn|30 huevo mi patrona": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2f19hzUi7uq8WqFdxdjU6u"
+ },
+ "cover6:fumitake tamura & dakim|mudai version": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1j0m1vCSArFoirakKGtZWn"
+ },
+ "cover6:aristidez|uncultured rhythms": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7fa4qt92GoyW05lKUme3hu"
+ },
+ "cover6:slowly|two steps ahead": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7yAKhEhxHeQGnCy29wKppd"
+ },
+ "cover6:running out of time|business trip": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5IsuCb9qDkP5PeuTsIXWGy"
+ },
+ "cover6:aquadab & mc a|all over there": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4K0ZcXbSzPXXba0vH8Gt7U"
+ },
+ "cover6:bergur anderson|night time transmissions": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2oFdyEwDNz2PtRwrQFfn2z"
+ },
+ "cover6:phonorem|algorythm": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6TdpmATC7gEJ8u4uUJTxyE"
+ },
+ "cover6:technical drawings|the ruined map": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "49sizl9KdNK7uJkhKjwbd8"
+ },
+ "cover6:borngräber & strüver|in g": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "30XRvrxVxWp9S7dvc2BVM4"
+ },
+ "cover6:kundan lal|power of ra": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "58GejXLGhAWb7ia5UPCDuT"
+ },
+ "cover6:walter thomas|chicago knights": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3CZcGex1fFFed7hKyCJhe6"
+ },
+ "cover6:brenk sinatra|gumbo 2: pretty ugly": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3N2yWceuIdO2lz419Hjyhk"
+ },
+ "cover6:the knob, the finger & the it|astro camping": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0RrDEM0y1dQdKZepsv6H33"
+ },
+ "cover6:tagi & steven beatberg|youaresurrounded": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1vxSjHK9M0mXAHuSiGvl1g"
+ },
+ "cover6:mamazu|alias": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3NpPE0crHoIBSV4uVlyUsg"
+ },
+ "cover6:the group shower|live": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6PrbQhPCasaNKUUNro1SwR"
+ },
+ "cover6:luv master x|lmx #1": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4UgkBQw3kM5snrvpljgXoz"
+ },
+ "cover6:nickelman|mangoes ii": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0Ykho22ZA6tggT40pgn7bN"
+ },
+ "cover6:rkls|rkls": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "035idRK9UgFWCpVHjS6svT"
+ },
+ "cover6:nico motte|the missing person": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6FC3guLnluTB757vNu3tTR"
+ },
+ "cover6:nickelman|pinkroom daydreams": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6u225puarrpMXBBsU2IOx9"
+ },
+ "cover6:idealism x lucid green|undone": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "01N6a2XvTOrm5U0PR9bwki"
+ },
+ "cover6:moebius/neumeier/engler|other places": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6lVoUa2dbMYCp0RcKAcoOW"
+ },
+ "cover6:daylight robbery!|moons of jupiter": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1AcUrdOB61lJmyGvUqwugr"
+ },
+ "cover6:gama|microscopic cookbook": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0tCScE5NNXIFZDWJH79l1x"
+ },
+ "cover6:puli|swirling": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0zRjrgkh6HIlZDhFlk21OL"
+ },
+ "cover6:scientist|launches dubstep into outer space": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4BIRfnnn4RXRZYSgq6Ufdu"
+ },
+ "cover6:idealism x lucid green|unsaid": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4HvcQwwYWXHVaqOXNvbUNr"
+ },
+ "cover6:aybee / afrikan sciences|sketches of space": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "45FRGtPzL2pu5u7cb04MqB"
+ },
+ "cover6:anji|わたしのすき": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6PgIOLMyG2tEsTwD2nJ4NW"
+ },
+ "cover6:p-sol|nothing to it": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "34vIfglkBAcslrd0g14f8c"
+ },
+ "cover6:petr yac|we have much more in common than what divides us": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1iZG4PMgwHvRCpnVF8dRGB"
+ },
+ "cover6:rahill|flowers at your feet": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2SAtIfz2jFRAn36xCUT8xd"
+ },
+ "cover6:doctor zygote|grupo zygote": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3xaubcRzLvrS2n0AsTldHW"
+ },
+ "cover6:yana pavlova / pavel milyakov|thrill": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5cT22hKxdxPxQq6h6mq7lK"
+ },
+ "cover6:mal|primal dub": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4NLgfqKSjpwBs41SqPQU7B"
+ },
+ "cover6:beluga stone|beluga trigga and master stone's spiritual surfing": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2xyS9IQOBhlrbyEXC3l9B0"
+ },
+ "cover6:samizdat / michael j.blood|disenfranchised refuseniks": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5dsdIKJGVWhs0nPwmx1voA"
+ },
+ "cover6:sølyst|lead": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4CTnqjhLAk2Ew9TArQZeSZ"
+ },
+ "cover6:mal|primal dub 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5enAC4KNwxzDpyXI1jRchw"
+ },
+ "cover6:okokon|turkson side": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2HW1JhCiaKzRy32g4psHpU"
+ },
+ "cover6:藤原ヒロシ|nothing much better to do": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：六首全在，多一首",
+  "rules": "main-1230",
+  "id": "4jUMCXdIQXQ2NNOabPNqfw"
+ },
+ "cover6:ekoplekz|skalectrikz": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1230",
+  "id": "3AsXQpMUNwBXhQqo6rVpwU"
+ },
+ "cover6:dr. dundiff|muneybeats": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7urPj2dNksyc1LwbcP0Exa"
+ },
+ "cover6:gossamer|automaton": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7t1pZJbKNiX7XTfgWpmjNI"
+ },
+ "cover6:burnt friedman & the nu dub players|can't cool": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "721nf3Y1J1XQ1KN00AWMff"
+ },
+ "prev-unsure:cover6:milt jackson|wizard of the vibes": {
+  "verdict": "reject",
+  "reason": "reject：2001 年 17 軌重編合輯缺原 10 吋的 1951 年 Monk 場次三軌，又加 1948 年場次與替代版，曲目不是原盤。"
+ },
+ "cover6:dexter gordon quartet|the shadow of your smile": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "29JQjvCGyukA0NcCbswI1J"
+ },
+ "prev-unsure:cover6:ザ・ピーナッツ|ゴールデン☆ベスト ザ・ピーナッツ": {
+  "verdict": "reject",
+  "reason": "reject：1974 年另一張精選輯，與卡片的 Golden☆Best 選集不是同一張。"
+ },
+ "cover6:elephant & castle|transitions": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：只差 Apple 的加曲",
+  "rules": "main-1230",
+  "id": "6AZmZHVslvwH6gsUPshUTT"
+ },
+ "cover6:shafiq husayn|jank random vs. earl leonne the frequency clash": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2IKcz8YLtOFRuzHsxcZ7jN"
+ },
+ "prev-unsure:cover6:little richard|little richard": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：精選輯，缺〈I'll Never Let You Go〉",
+  "rules": "main-1228",
+  "id": "250aqfd2kGUcVKV0tdIOjm"
+ },
+ "prev-unsure:cover6:チューリップ|take off（離陸）": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:stefon harris / jason moran / greg osby / mark shim|new directions": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2PDOc4XQaSqyqCQ5ktaXoW"
+ },
+ "prev-unsure:cover6:koerner, ray & glover|blues, rags & hollers + lots more blues, rags & hollers": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:林子祥|愛到發燒": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2SGNO2btZf6o7Lsl9NjANC"
+ },
+ "prev-unsure:cover6:五木ひろし|五木ひろし全曲集": {
+  "verdict": "reject",
+  "reason": "reject：全曲集每年改版，這張是 2019 年版，曲目和卡片的 2015 年版不同。"
+ },
+ "prev-unsure:cover6:interior|interior": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:various artists|băng nhạc shotguns 7 (yêu)": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2kHaSwl5RQJWYhqBLEmGAF"
+ },
+ "cover6:江蕙|酒後的心聲": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2mnA436gQgkB7u5cfcWvwc"
+ },
+ "prev-unsure:cover6:葉蒨文|珍重": {
+  "verdict": "reject",
+  "reason": "reject：《珍重經典13首》是 1991 年的精選輯，收了《祝福》等舊作，不是 1990 年的錄音室大碟《珍重》。"
+ },
+ "cover6:charlie moore|avery county": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5mGJ5ympYH2G4vvit3Qvu3"
+ },
+ "cover6:various artists|dengue fever presents: electric cambodia": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2zfaBmo864X4b0WiKB0Gan"
+ },
+ "cover6:丸山繁雄|a young father's song": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7gyhbul1U1M5Q9AQM4jcaH"
+ },
+ "cover6:丸山繁雄|yu yu": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6xmOsiEIHAIh00DnK0ROU5"
+ },
+ "cover6:中川イサト|1970年": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "05iwJBkgoG0rOR6sEoXtKE"
+ },
+ "cover6:宮里ひろし|長い旅がいやになる": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1ahyt086Vg4EjPB50EAczr"
+ },
+ "cover6:伴よしかず|青春彷徨": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "32xxIOL8rTGifNzwxFlGAt"
+ },
+ "cover6:mushroom now!|traveller's light": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5jMqvHc1JL9yo4Xw44nkxa"
+ },
+ "cover6:김수철|불림소리": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6OHRyyDhqPYGUL7glENhc5"
+ },
+ "cover6:吉沢元治|inland fish": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6R6c1EM5Ar8ZwF0uyE5e2Q"
+ },
+ "cover6:八城一夫|drivin'": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0aAwv61Cr4rTsNcyRdLNsw"
+ },
+ "prev-unsure:cover6:quadra|sketch from a moment": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "prev-unsure:cover6:e.t. mensah & the tempos|king of highlife anthology": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:önder focan|tunes sung by the vocalists": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "07lgSHBfzhXmgov66Srf41"
+ },
+ "cover6:wha-ha-ha|下駄はいてこなくちゃ": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5AgEl654f0doUcttjGBrj0"
+ },
+ "cover6:トメ北川|青春から": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5vdhedCk3SseCu64iXGgJF"
+ },
+ "prev-unsure:cover6:ザ・スターリン|fish inn": {
+  "verdict": "reject",
+  "reason": "unsure：這是 2015 年德間數位版，與 MB 另立的《Fish Inn (re-mix)》同一天發行，無法確認是 1984 原混音而非 Bill Laswell 重混版。"
+ },
+ "cover6:永田一直|the world of electronic sound 4": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6yEc7Vf5xoiawh5z0xZpja"
+ },
+ "cover6:菊地雅章|east wind": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7uEEazSRNSn55QwH5Jzr0T"
+ },
+ "cover6:笠井紀美子 & oliver nelson|in person": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "466K38q8vdbopKfG0iq92z"
+ },
+ "cover6:bill charlap & sandy stewart|love is here to stay": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3aZfHPZvyIfNjrX0MSGN2Z"
+ },
+ "cover6:舌頭|這就是你": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4AXpM1bM5C5lzZPIpJ7XTQ"
+ },
+ "cover6:鈴木弘とハピー・キャッツ|up up and away": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0ZfrYiPOFEvdHL1Eb48pGn"
+ },
+ "cover6:ခင်မောင်တိုး|live 94": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1yhDjOdQTv4VpDyiyKmlCL"
+ },
+ "cover6:various artists|inspiration & power 14 free jazz festival 1": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3J121FV3kjn3n9my910Iq8"
+ },
+ "cover6:julius watkins|new faces - new sounds": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3QGgLFKj9GuXIAdWNfUNEj"
+ },
+ "cover6:笠井紀美子|we can fall in love": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2CRUbsNg9LdmzO8ZeR4kpD"
+ },
+ "cover6:antti sarpila & severi pyysalo|new moods - new sounds": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3gzsJnBP8B23YQOY6zzx6b"
+ },
+ "cover6:wha-ha-ha|死ぬ時は別": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7bk3Lm7a0uMOeIPSQY2Dz8"
+ },
+ "cover6:日野皓正|speak to loneliness": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "13Ia0CbFPzafoWxzvDg5KH"
+ },
+ "prev-unsure:cover6:鈴木良雄|wings": {
+  "verdict": "unsure",
+  "reason": "主線：卡片 1981、Spotify 1987，查無證據是同一張（12-24 第一次也退），維持不收"
+ },
+ "cover6:da vàng|s.o.s.": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：同樣十一首，順序不同",
+  "rules": "main-1230",
+  "id": "4uXqgKW8khzQwmnzt0aIBx"
+ },
+ "prev-unsure:cover6:exos|strength": {
+  "verdict": "reject",
+  "reason": "unsure：2025 年版收了重新剪輯和未發表曲目，無法確認核心曲目是不是 2001 年原專輯。",
+  "rules": "sp3"
+ },
+ "cover6:revolutionary ensemble|revolutionary ensemble": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3vZ7OBCp77BSod0h51laKC"
+ },
+ "prev-unsure:cover6:a cryo chamber collaboration|cthulhu": {
+  "verdict": "reject",
+  "reason": "unsure：這是 2017 年的單軌單曲，無法確認是否為 2014 年合作專輯的全長版本。"
+ },
+ "cover6:inner vision laboratory|austeros": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7k3LlVbojlll0g6YcjOy3Y"
+ },
+ "cover6:smasher|so high": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "46If2D71P49OdtBtuZU9vH"
+ },
+ "cover6:my skin against your skin 激膚|問號": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7yOeoPm6rmiedySEG6ERdM"
+ },
+ "cover6:solar bears|advancement": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2mZhktVLQv8ZWhfgc15Ef9"
+ },
+ "cover6:三枝成章|眼": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4Y36dEQ9NwGphQkOHtbks8"
+ },
+ "cover6:dfalt|dfalt": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：卡片就是 2015 年 Plug Research 這張（MusicBrainz），配錯的是 Apple 2011 年 EP",
+  "rules": "main-1230",
+  "id": "7D70r4mJEaKo2I7x9052jT"
+ },
+ "cover6:dj motive|sunset sunrise": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0YYnjEQN4WbEWCFW1nyjoa"
+ },
+ "cover6:dronny darko|neuroplasticity": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2MwwsHNEWsrXmmRdlH8GnF"
+ },
+ "cover6:j.a.k.a.m.|astral dub worx": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "0q2TlNLYzPulvbKYiCM4q9"
+ },
+ "cover6:nickelman & keta ra|hibiki": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1zPMiGF9xWWR44Fuq8nA8o"
+ },
+ "cover6:bob ostertag|say no more": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "47VmsQn7Ot3hEadX1mL2ux"
+ },
+ "prev-unsure:cover6:eleh|homage to the square wave": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:evisbeats & nagipan|萃点": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "15mvjNIAA2AE42Enz0Poau"
+ },
+ "cover6:game show|machines of loving grace": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "64QZDh6JoflWK4jcVuDVHO"
+ },
+ "cover6:marc kate|deface": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3F6B059eoZ3eA3lGoCE8kt"
+ },
+ "cover6:radart|blips & bleeps": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2nmxvJjJldZWJGIscXgq7F"
+ },
+ "cover6:romansoff|bean soup": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "2vGRJ3zRGbiZBBUjRho65o"
+ },
+ "cover6:physics|spectramorphic iridescence": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "6cnN24bpftCL0Ic0uBM7vu"
+ },
+ "prev-unsure:cover6:青山|淚的小花": {
+  "verdict": "reject",
+  "reason": "reject：「國語懷念精選1」是後來出的精選輯，選片時已確認不是 1969 年麗歌唱片的青山原盤。"
+ },
+ "cover6:вагиф мустафазаде|джазовые композиции": {
+  "verdict": "reject",
+  "reason": "主線審（12-30）：1975 年《Севиль》，沒有簡介點名的〈Чернобровая〉",
+  "rules": "main-1230",
+  "id": "0PtcQWcwl2w6YW776NxNDe"
+ },
+ "prev-unsure:cover6:metró|metro": {
+  "verdict": "reject",
+  "reason": "主線審（12-26）：印尼樂團 METRO，不是匈牙利 Metró",
+  "rules": "main-1226",
+  "id": "32s2xSiC5dsJWdpbccNaZU"
+ },
+ "cover6:稲垣次郎とソウル・メディア|dosojin": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4HrDnlLjb9Rfwr5e51oCP4"
+ },
+ "cover6:yuima enya / j.a.k.a.m. / dj kensei|祝詞 - norito -": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "10rEAje5greI1XNmOKimPo"
+ },
+ "prev-unsure:cover6:フランク永井|フランク永井全曲集": {
+  "verdict": "reject",
+  "reason": "reject：這是 2004 年的吉田正作品集，不是 1960 年的《フランク永井全曲集》。"
+ },
+ "prev-unsure:cover6:эдуард артемьев|картины-настроения": {
+  "verdict": "reject",
+  "reason": "與 Deezer《Картины - настроения》同一個 UPC，Spotify 用的是英譯盤名 Mood - Pictures，是同一張專輯的數位版。｜反方：1984 年 Melodiya 原盤 13 軌，含〈Медитация〉〈Созвездие ушедших времён〉；這張 2010 年 18 軌的版本找不到這兩首，可能是同名重編的另一張，無法確認是同一張。"
+ },
+ "cover6:the human instinct|stoned guitar": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：同一張 10 軌，轉速略差",
+  "rules": "main-1230",
+  "id": "3y1jVgHXDJ63YZssobENCd"
+ },
+ "cover6:the host|the host": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3O63OSbMCJ5I9BjtKjx3wQ"
+ },
+ "cover6:スカイドッグ・ブルース・バンド|北27西4 札幌へ来てから": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "78cWr83GjuVJ2ASE7IWcwN"
+ },
+ "cover6:大滝詠一|ナイアガラ・カレンダー": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "3lZ7WpI3SX1QzxoZTBLMNS"
+ },
+ "cover6:原信夫とシャープス・アンド・フラッツ|western dynamics": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "7iZ62f12RcllKnwzEt4PSB"
+ },
+ "cover6:арсенал|джаз-рок ансамбль «арсенал»": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "1hBwQnBoCl1ETuZArrF9RL"
+ },
+ "cover6:sumiko yoseyama|introducing": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "5YWZwla1YLmAcB0FLtiLu8"
+ },
+ "cover6:謝天笑與冷血動物|冷血動物": {
+  "verdict": "accept",
+  "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
+  "rules": "main-1230",
+  "id": "4PNU0eQArCNzj0X1xbvVpp"
  }
 }
