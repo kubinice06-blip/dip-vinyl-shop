@@ -39,7 +39,8 @@ for (const [key, entry] of Object.entries(source.entries).sort(([left], [right])
   }
   // 第 4 欄是 Apple 正式專輯網址的名稱段（collectionViewUrl 的 /album/<slug>/<id>），
   // 串流按鈕靠它組出 App 認得的網址；專輯已下架或尚未 lookup 則留空、前台退回搜尋。
-  const slug = entry.collectionGone ? '' : (String(entry.collectionViewUrl || '').match(/\/album\/([^/?#]+)\/\d+/)?.[1] || '');
+  // previewOnly＝試聽借自同一段錄音的精選／套裝，那張不是這張專輯，不能當串流連結
+  const slug = (entry.collectionGone || entry.previewOnly) ? '' : (String(entry.collectionViewUrl || '').match(/\/album\/([^/?#]+)\/\d+/)?.[1] || '');
   // [storefront, collectionId, previewUrl, albumSlug] is deliberately positional to minimize transfer size.
   entries[key] = [storefront, collectionId, previewUrl, slug];
 }
@@ -61,5 +62,5 @@ console.log(JSON.stringify({
   missingSlug:Object.values(entries).filter(entry => !entry[3]).length
 }));
 // 名稱段空白的列，前台 Apple 串流按鈕會灰（下架的除外）；多半是忘了先跑 fetch-apple-album-urls.mjs
-const unfetched = Object.values(source.entries).filter(entry => entry?.status === 'matched' && !entry.collectionViewUrl && !entry.collectionGone).length;
+const unfetched = Object.values(source.entries).filter(entry => entry?.status === 'matched' && !entry.collectionViewUrl && !entry.collectionGone && !entry.previewOnly).length;
 if (unfetched) console.warn(`⚠ ${unfetched} 張還沒有 Apple 專輯網址：先跑 node scripts/fetch-apple-album-urls.mjs 再重建`);
