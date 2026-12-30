@@ -1,5 +1,55 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v190：天賦樹與三十張名盤調平衡、整套回歸、上預覽
+
+- 天賦樹開著時客人每位多 1 點聲望、第 6 位起再多 6：第一趟跟改版前一樣難（平均走到第 10 位上下），三派差不到 1 位。
+- 跟店主看過的表不同的數字：經典流少扣 3→2、長銷少扣 4、重低音多扣三倍底氣、留兩張出別的剋中少扣 1、安全氣囊補 3–5；沒有拍子、關門、正負號改成播之前先付聲望；斷頭台賭對扣到剩 1。數字以 `content.js` 為準，試算結果在 `game-lab/dev/v10/TREE.md`。
+- 生涯模擬會存天賦樹點數（`career.mjs`）：只練一派半數帳號第 25 趟點滿，三派輪流第 50 趟 48 點全滿。
+- 修兩個小地方：375×548「他沒說，自己猜」最後一個字被切；「安靜地重新推門」按第二下的字太長，把樂歷那行推出畫面。
+- 裁定 605–638 在 `game-lab/dev/v9/build/RULINGS.md`。
+- 主要檔案：`game-lab/content.js`、`game-lab/engine.js`、`game-lab/duel.js`、`game-lab/ui.js`、`game-lab/career.mjs`、`game-lab/dev/v10/TREE.md`、`game-lab/dev/v10/LIST-30.md`、`game-lab/index.html`（`?v=190`）與測試。
+- 驗證：引擎 90 節與十支單元測試 0 失敗，結果框對帳另跑 2 萬手；畫面測試新規則那一組 29 支全過（舊規則那一組 49 支跑完再補）；三十張名盤各一隻機器人亂點 80 秒沒有錯；五種尺寸的對決畫面各量十種組合；v189 玩到一半的存檔換成新版接著打完。
+
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜每打贏一次傳說藏家給一張名盤、開局挑一張帶；名盤不列屬性
+
+- 店主：「應該是每打贏一次傳說藏家就給一張專輯 當下可以選擇換卡 然後未來玩家開局選流派後可以選不同專輯」「在品味對決裡這幾張輔助卡就不用特別列出屬性」。
+- 打贏第 5 位：他送一張這一派還沒拿到的，當場「換這張」或「先帶原本的」；這一派收齊才給別派。開局選完流派，從那一派拿到的挑一張帶。3／8／15 場的舊規則拿掉，舊存檔已拿到的留著。
+- 三十張名盤在唱片資訊、唱片櫃、背包都不列三種星數，改寫哪一派、會做什麼、一句故事；藏家手上那張照舊寫「7 星」。
+- 主要檔案：`game-lab/engine.js`、`game-lab/ui.js`、`game-lab/settle.js`、`game-lab/pre.js`、`game-lab/cardinfo.js`、`game-lab/content.js`、`game-lab/style.css`、`game-lab/tools/check-content.mjs`、`game-lab/README.md` 與測試。
+- 驗證：引擎第 74、78、90 節；`e2e-v10ace` A1–A16、B1–B8；`e2e-settle` 五種尺寸；`e2e-want`、`e2e-v12-s`、`e2e-unlock`。
+
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜18 張新名盤的對決畫面
+
+- 挑一張（沒簽約、外援、即興、砸場、關門）、他停一手、標出真假、借來的唱片、還要還的聲望，各有自己的樣子；小牌子點得開。
+- 主要檔案：`game-lab/duel.js`、`game-lab/style.css`、`game-lab/content.js`、`game-lab/tests/e2e-v10ace.mjs`。
+- 驗證：18 張各在 390×664 播過一次、挑選面板與結果框看過圖；`e2e-v10ace` B 段。
+
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜三十張名盤：18 張新能力（規則、卡片、封面）
+
+- 店主定案的三十張（經典、冷門、硬蕊各十張）全部接上；《Hear Nothing See Nothing Say Nothing》改成剋中扣兩倍。能力照流派分：經典管聲望，冷門借東西，硬蕊拆他的。
+- 7 張不是頂點的標 `aux`：只在品味對決當名盤，藏家不出、卡池不動。Otha Turner 換到最後一格，原本那格換成 Thomas Mapfumo，舊存檔讀進來換一次。
+- 主要檔案：`game-lab/engine.js`、`game-lab/content.js`、`game-lab/cards.js`、`game-lab/tools/check-content.mjs`、`game-lab/tools/legacy-ids.json`、`game-lab/test/engine.test.mjs`、名盤封面圖。
+- 驗證：引擎第 89 節；18 張各隨機打 30 場沒有錯；換卡後的對照值重算，舊卡池配同一支引擎跟改版前一樣。
+
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜天賦樹：對決畫面看得到
+
+- 爆音、少扣、不算各有小牌子與封面上的章；結果框一格一格寫；點小牌子看這一趟點了什麼；打贏的小結算寫補了幾點、帶到下一位什麼。
+- 主要檔案：`game-lab/duel.js`、`game-lab/settle.js`、`game-lab/style.css`、`game-lab/content.js`。
+- 驗證：三派整棵點滿各打一場看過圖；五種尺寸不捲、字 12px 以上。
+
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜天賦樹：樂歷頁一排五格、一趟結束拿點數
+
+- 樂歷頁改成 硬蕊流｜經典流｜冷門流｜共用｜等級；一格一格點、點錯可以整棵收回；一趟結束寫三派各剋中幾次、拿到幾點。
+- 主要檔案：`game-lab/ui.js`、`game-lab/style.css`、`game-lab/content.js`、`game-lab/tests/e2e-talent.mjs`、`game-lab/tests/e2e-career.mjs`。
+- 驗證：`e2e-talent`、`e2e-career`。
+
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜天賦樹：三派加成、點數、五層格子的規則
+
+- 店主：「這樣所有頂點卡都要重新評估一下…另開一個支線檢查 然後這裡可以開工了」。頂點卡檢查在另一個工作階段做；這邊照 `dev/v10/TREE.md` 動工，先只放預覽。
+- 出那一派的唱片剋中存那一派的點數，樂歷升級開新的一層；第一、二、四層點過的都有效，第三、五層二選一。舊天賦點、熟練度拿掉，舊存檔的熟練度換成點數。
+- 主要檔案：`game-lab/engine.js`、`game-lab/content.js`、`game-lab/test/engine.test.mjs`。
+- 驗證：引擎第 88 節；關掉樹時跟改版前逐位元相同。
+
 ## 2026-12-30｜dip-vinyl-shop（分支 claude/v7-fun）｜名盤不升頂點卡、不列屬性（設計稿）
 
 - 店主：「如果幫這幾張升級 可能本來不符合頂點卡的能力 這樣玩家在其他遊戲抽到會很問號嗎？」「或是在品味對決裡這幾張輔助卡就不用特別列出屬性」。

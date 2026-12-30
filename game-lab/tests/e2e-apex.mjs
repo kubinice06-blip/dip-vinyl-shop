@@ -362,12 +362,12 @@ async function runSize(browser, w, h) {
       const ok7 = !auto && up && pk.h3 === aceAsk && pk.n === 3 && pk.tiers === 'hall,pearl,heresy' && pk.apx === 0 && pk.locked === 0 && pk.acex.every(x => / 7/.test(x)) && !pk.apexFlag &&
         !plate && !t.mode && /\bace\b/.test(t.tile) && !/\bapx\b/.test(t.tile) && t.legal && !t.view && chip && /7/.test(chip) && inf && !ci.apx && !ci.ns && l6.includes('名盤 7 星');
       record(7, size, ok7 && !errs(page).length, `沒旗標：來客自動跳 ${auto}；換名盤面板 ${up} ${JSON.stringify(pk)}；標題牌小字 ${plate}；對決 ${JSON.stringify(t)} 屬性鈕「${chip}」；唱片資訊 ${JSON.stringify(ci)}；規則第 6 行「${l6}」`);
-      // 唱片櫃分母＝卡池扣掉試做的 42 張（旗標關時不算）：5,003（第 B 波卡池 368 → 5,045；之前 326，特價箱換牌前 316）
+      // 唱片櫃分母＝卡池扣掉試做的 42 張（旗標關時不算）：5,014（卡池 5,056：第 B 波 368 → 5,045，三十張名盤再加 11；之前 326，特價箱換牌前 316）
       await jsClick(page, '.lb-modal [data-x]'); await sleep(200);
       await C(page, () => window.__lab.openPage('shelf')); await sleep(500);
       const sh = await C(page, () => (document.querySelector('.lb-top.page .tt small') || {}).textContent || '');
       const only = await C(page, () => window.DipLabContent.apexTrialOnly.length);
-      record(7.1, size, sh.includes('／' + (shelf - only)) && only === 42 && shelf === 5045, `唱片櫃「${sh}」（cards ${shelf}、試做 ${only} 張；分母要是 ${shelf - only}）`);
+      record(7.1, size, sh.includes('／' + (shelf - only)) && only === 42 && shelf === 5056, `唱片櫃「${sh}」（cards ${shelf}、試做 ${only} 張；分母要是 ${shelf - only}）`);
     } catch (e) { record(7, size, false, 'error ' + e.message); }
     await ctx.close();
   }
