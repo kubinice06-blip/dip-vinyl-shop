@@ -1703,6 +1703,76 @@ body.lb-tune-open{overflow:hidden;}
 .lb-menu .row.go2 .lb-btn{min-width:0;padding-left:8px;padding-right:8px;letter-spacing:.04em;white-space:nowrap;}
 .tl-best ul{list-style:none;margin:0;padding:0;}
 .tl-best li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;}
+/* ===================== 三棵天賦樹（dev/v10/TREE.md；前綴 t9-） =====================
+   --k＝這一派的顏色（硬蕊紅、經典藍、冷門紫、共用黑）。點開的格子整格上色；二選一點過但沒在用的＝白底、框上色；等級還沒到＝虛線灰。代價用橘（紅色只給硬蕊） */
+.t9{--k:var(--ink);letter-spacing:.02em;}
+.t9.h{--k:var(--h);} .t9.c{--k:var(--c);} .t9.o{--k:var(--o);}
+.cx-page.t9{padding-top:9px;padding-bottom:4px;}
+.t9-sw{flex:none;display:grid;grid-template-columns:3fr 3fr 3fr 2.2fr 2.2fr;border-bottom:1px solid var(--ink);background:#fff;}
+.t9-sw button{position:relative;min-width:0;min-height:44px;padding:0;border-left:1px solid var(--ink);font-family:var(--zh);color:var(--ink);}
+.t9-sw button:first-child{border-left:0;}
+.t9-sw b{font-size:16px;line-height:1.3;white-space:nowrap;}
+.t9-sw .cx-dot{position:absolute;right:5px;top:6px;margin:0;}
+.t9-sw .h{color:var(--h);} .t9-sw .c{color:var(--c);} .t9-sw .o{color:var(--o);}
+.t9-sw .on{color:#fff;}
+.t9-sw .on.h{background:var(--h);} .t9-sw .on.c{background:var(--c);} .t9-sw .on.o{background:var(--o);} .t9-sw .on.s{background:var(--ink);}
+.t9-sw .cx-dot{background:var(--gold);}
+.t9-root{display:flex;align-items:center;gap:10px;margin:2px 3px 0;padding:5px 10px 6px;background:var(--k);color:#fff;box-shadow:0 0 0 1px #fff,0 0 0 3px var(--k);}
+.t9-root .t9-ic{flex:none;}
+.t9-root .tx{flex:1;min-width:0;}
+.t9-root p{margin:0;font-size:13px;line-height:1.4;}
+.t9-root p:first-child{font-size:16px;font-weight:700;}
+.t9-pt{flex:none;padding:3px 8px 5px;background:#fff;color:var(--ink);text-align:center;}
+.t9-pt b{display:block;font-size:15px;line-height:1.35;color:var(--gray2);}
+.t9-pt.has b{color:var(--ink);}
+.t9 .sg,.t9-bars .sg{display:inline-flex;gap:1px;}
+.sg i{display:block;width:6px;height:8px;background:#d5d5d5;} .sg i.f{background:var(--k);}
+.t9-l{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:12px;line-height:16px;font-weight:700;color:#555;}
+.t9-l::before,.t9-l::after{content:'';flex:1;height:2px;background:var(--ink);}
+.t9-l span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;}
+.t9-l em{display:none;font-style:normal;font-weight:400;}
+.t9-l.lk{color:#707070;} .t9-l.lk::before,.t9-l.lk::after{background:#bbb;}
+.t9-t{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.t9-n{position:relative;display:flex;flex-direction:column;min-width:0;min-height:44px;padding:3px 8px 5px;border:2px solid var(--ink);background:#fff;text-align:left;font-family:var(--zh);color:var(--ink);}
+.t9-n>b{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:15px;line-height:1.35;}
+.t9-n p{margin:0;font-size:12.5px;line-height:1.32;letter-spacing:0;color:#333;word-break:keep-all;overflow-wrap:anywhere;}
+.t9-n p.pay{color:#b35900;font-weight:700;}
+.t9-n .pp{display:flex;gap:3px;}
+.t9-n .pp i{display:block;box-sizing:border-box;width:10px;height:10px;border:2px solid var(--k);background:#fff;} .t9-n .pp i.f{background:var(--k);}
+.t9-n u{text-decoration:none;}
+.t9-n .up u{opacity:.72;} .t9-n .up u.now{opacity:1;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+.t9-n.own{border-color:var(--k);}
+.t9-n.on{border-color:var(--k);background:var(--k);color:#fff;} .t9-n.on p{color:#fff;} .t9-n.on p.pay{color:#ffe0b8;}
+.t9-n.on .pp i{border-color:#fff;background:transparent;} .t9-n.on .pp i.f{background:#fff;}
+.t9-n.lk{border:2px dashed #aaa;color:#707070;} .t9-n.lk p{color:#707070;} .t9-n.lk p.pay{color:#8a6540;font-weight:400;} .t9-n.lk .pp i{border-color:#aaa;}
+.t9-n.pop{animation:t9pop .32s steps(4,end);}
+@keyframes t9pop{0%{transform:scale(.94);box-shadow:0 0 0 0 var(--gold);}50%{transform:scale(1.04);box-shadow:0 0 0 4px var(--gold);}100%{transform:none;box-shadow:0 0 0 0 transparent;}}
+.t9 .no{animation:t9no .28s steps(4,end);}
+@keyframes t9no{0%,100%{transform:none;}25%{transform:translateX(-4px);}75%{transform:translateX(4px);}}
+.t9-f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 0;font-size:12px;line-height:1.35;color:#555;}
+.t9-f button{flex:none;min-height:44px;padding:0 10px;margin-right:-4px;font:700 13px var(--zh);color:var(--ink);text-decoration:underline;text-underline-offset:3px;}
+.t9-f button.ask{color:#b35900;} .t9-f button:disabled{opacity:.4;text-decoration:none;}
+/* 共用（.tl-row 跟結算頁 settle.css 撞名：這裡一律照區塊排） */
+.cx-page .tl-row{display:block;}
+.t9.s .tl-row{margin-top:14px;} .t9.s .tl-row:first-child{margin-top:4px;} .t9.s .tl-cell{justify-content:flex-start;} .t9.s .tl-cell .nm{font-size:14px;}
+.t9.s .tl-cell .sh{letter-spacing:0;}
+.t9-say{margin:0;font-size:13px;line-height:1.45;color:#333;} .tl-row.lock .t9-say{color:#707070;}
+.t9-say.foot{margin-top:14px;font-size:12px;color:#555;text-align:center;}
+.t9-sub{display:grid;grid-template-columns:repeat(4,1fr);margin-top:6px;border:1px solid var(--ink);}
+.t9-sub button{min-height:44px;border-left:1px solid var(--ink);font:700 14px var(--zh);color:var(--ink);} .t9-sub button:first-child{border-left:0;}
+.t9-sub .h{color:var(--h);} .t9-sub .c{color:var(--c);} .t9-sub .o{color:var(--o);}
+.t9-sub .on{color:#fff;background:var(--ink);} .t9-sub .on.h{background:var(--h);} .t9-sub .on.c{background:var(--c);} .t9-sub .on.o{background:var(--o);}
+/* 一趟結束的三派點數（樂歷明細、升級那張面板） */
+.t9-bars{display:grid;gap:4px;margin:8px 0 0;}
+.t9-bars>div{--k:var(--ink);display:flex;align-items:center;gap:8px;font-family:var(--zh);font-size:13px;}
+.t9-bars .h{--k:var(--h);} .t9-bars .c{--k:var(--c);} .t9-bars .o{--k:var(--o);}
+.t9-bars b{color:var(--k);} .t9-bars .sg i{width:9px;height:9px;} .t9-bars span:last-child{margin-left:auto;font-size:12px;color:#555;}
+.t9-bars .up span:last-child{color:var(--gold-ink);font-weight:700;font-size:13px;}
+/* 放不下才收（ui.js renderT9 量的）：f1＝還沒開的層收成一行、只留名字；f2＝行距收緊 */
+.t9.f1 .t9-l.lk em{display:inline;margin-left:6px;} .t9.f1 .t9-t.lk{display:none;}
+.t9.f2{padding-top:5px;padding-bottom:0;} .t9.f2 .t9-root{padding:3px 8px 4px;} .t9.f2 .t9-root p{line-height:1.3;} .t9.f2 .t9-l{margin:3px 0 1px;line-height:15px;}
+.t9.f2 .t9-n{padding:1px 7px 3px;} .t9.f2 .t9-n>b{font-size:14px;line-height:1.3;} .t9.f2 .t9-n p{font-size:12px;line-height:1.28;} .t9.f2 .t9-f{margin-top:0;}
+@media (prefers-reduced-motion:reduce){ .t9-n.pop,.t9 .no{animation:none;} }
 .tl-best .sub{margin:0;font-size:12px;}
 /* 說明卡、挑本命 */
 .lb-modal .pane.tlcard,.lb-modal .pane.tlfav{padding:14px 16px 0;border:1px solid var(--ink);}

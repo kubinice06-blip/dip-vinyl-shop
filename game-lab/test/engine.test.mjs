@@ -21,7 +21,13 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const EN = require(path.join(HERE, '../engine.js'));
 const C0TR = require(path.join(HERE, '../content.js'));   // 出貨 content（天賦樹 C.v9.tal.rules.fac true；天賦樹的段落 #88 起用它）
 // 天賦樹（店主 2026-12-30；dev/v10/TREE.md）：#1–#87 一律用天賦樹關掉的拷貝（FACOFF）＝沒有「一直有」、沒有技能點、客人聲望不加；黃金與斷言一條都不改。天賦樹自己的規則在 #88 驗
-const FACOFF = c => { if (!(c && c.v9 && c.v9.tal && c.v9.tal.rules && c.v9.tal.rules.fac)) return c; const rules = Object.assign({}, c.v9.tal.rules); delete rules.fac; return Object.assign({}, c, { v9: Object.assign({}, c.v9, { tal: Object.assign({}, c.v9.tal, { rules }) }) }); };
+//   關掉＝天賦板子回到上線前那一版：本命、怎麼找 Lv2、隨身 Lv3，每格 1 點
+const FACOFF = c => {
+  const T = c && c.v9 && c.v9.tal; if (!(T && T.rules && T.rules.fac)) return c;
+  const tal = Object.assign({}, T, { rules: Object.assign({}, T.rules), ui: Object.assign({}, T.ui), rows: T.rows.map(R => Object.assign({}, R, { open: { fav: 2, find: 2, kit: 3 }[R.id] || R.open })), nodes: Object.fromEntries(Object.entries(T.nodes).map(([k, N]) => [k, Object.assign({ cost: 1 }, N)])) });
+  delete tal.rules.fac; delete tal.ui.fac; delete tal.fac;
+  return Object.assign({}, c, { v9: Object.assign({}, c.v9, { tal }) });
+};
 const C0V18 = FACOFF(C0TR);   // 出貨 content 的天賦樹關掉拷貝（v18 的 C.v18.on true；v18 的段落 #84 用它）
 // v18（dev/v18/SPEC.md；標籤、配件、店長私藏釋出）：#1–#83 一律用 v18 關掉、六件新配件拿掉的拷貝（V18OFF）；黃金與斷言一條都不改。v18 的規則在 #84 驗
 const V18OFF = c => Object.assign({}, c, { v18: Object.assign({}, c.v18, { on: false }), relics: Object.fromEntries(Object.entries(c.relics).filter(([, r]) => !r.v18)) });
@@ -13771,6 +13777,9 @@ section('88 天賦樹（店主 2026-12-30「硬蕊偏爆擊 經典偏防禦力�
     const bad = EN.careerFix(K, at(20, { hall: 41 }, { board: { fav: null, on: {}, fac: { hall: { tie: 3 }, pearl: 5, heresy: { chain: 99, x: 1 } }, use: { hall: { 3: 'mix' } }, sub: 'nope' } })); eq([bad.board.fac, bad.board.use, 'sub' in bad.board], [{ hall: {}, pearl: {}, heresy: {} }, { hall: {}, pearl: {}, heresy: {} }, false], '點數不夠的那一棵整棵退回、亂寫的丟掉'); }
   { let c = EN.careerFix(K, at(24, { pearl: 1560 })); eq(EN.tr9Sub(K, c, 'pearl').error, 'lv', 'Lv 24 還不能副修'); c = EN.careerFix(K, at(25, { pearl: 1560 })); c = EN.tr9Buy(K, c, 'pearl', 'left').career; c = EN.tr9Sub(K, c, 'pearl').career; eq(EN.talentArgs(K, c).tree, { pearl: { left: 1 }, sub: 'pearl', rows: 0 }, 'Lv 25 副修：只有一直有的'); eq([30, 40, 50].map(l => EN.talentArgs(K, Object.assign({}, c, { xp: EN.careerXpAt(K, l) })).tree.rows), [1, 2, 3], 'Lv 30／40／50 用到第一、二、三層'); ok(!('sub' in EN.tr9Sub(K, c, null).career.board), '可以不選'); }
   { const c = EN.careerFix(K, at(19, {})), d = EN.careerFix(K, at(20, {})); ok(!(EN.talentArgs(K, c).talent || {}).plea && EN.talentArgs(K, d).talent.plea === 1 && EN.talentBuy(K, d, 'plea').error === 'locked', '備用說情 Lv 20 自動有、不用買'); eq(EN.careerPoints(K, d).left, 0, '升級不再給天賦點'); }
+  { const G = EN.tr9Gain(K, at(3, { hall: 10 }), 'pearl', undefined, 400), n = Math.round(400 * F.pts.old);   // 改版前開的那一趟（沒記三派各剋中幾次）
+    eq([G.pts, G.per.pearl.add, G.per.pearl.hits, G.per.hall.add], [{ hall: 10, pearl: n, heresy: 0 }, n, 0, 0], '改版前開的那一趟打完：照那一趟的樂歷換，記在開局那一派');
+    eq([EN.tr9Gain(K, at(3), 'pearl', undefined), EN.tr9Gain(K, at(3), null, undefined, 400), EN.tr9Gain(KX, at(3), 'pearl', undefined, 400)], [null, null, null], '沒有樂歷可以換、不知道哪一派、天賦樹關著＝不記'); }
   { const G = EN.tr9Gain(K, at(3, { hall: 10 }), 'hall', { hall: 4, pearl: 2, heresy: 0 }); eq([G.pts, G.per.hall.up, G.per.hall.add, G.per.pearl.add], [{ hall: 22, pearl: 2, heresy: 0 }, 1, 12, 2], '一趟結束：選的那一派一次存 3、別派存 1'); }
   // 共用頁：不用點數、等級到了就能挑、挑過的照用
   { const own = () => true; let c = EN.careerFix(K, at(2, {})); eq([EN.boardFav(K, c, 'jazz', own).error, EN.boardUse(K, c, 'kit', 'cash').error], ['locked', 'locked'], 'Lv 2 還不能挑'); c = EN.careerFix(K, at(4, {})); eq(EN.boardUse(K, c, 'find', 'peek').error, 'fav', '先挑本命'); c = EN.boardFav(K, c, 'jazz', own).career; c = EN.boardUse(K, c, 'find', 'peek').career; c = EN.boardUse(K, c, 'kit', 'cash').career; eq(EN.talentArgs(K, c, { owned: own }).board, { fav: 'jazz', find: 'peek', kit: 'cash' }, '不用買就能用'); c = EN.tr9Buy(K, Object.assign({}, c, { pts: { hall: 0, pearl: 0, heresy: 20 } }), 'heresy', 'raw').career; c = EN.boardUse(K, c, 'kit', 'swap').career; eq([c.board.fac.heresy, EN.careerFix(K, c).board.on], [{ raw: 1 }, { find: 'peek', kit: 'swap' }], '換共用的不會弄掉樹、反過來也是');

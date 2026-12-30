@@ -102,10 +102,11 @@ async function seedTal(page, o) {
   await page.evaluate(o => {
     const E = window.DipLabEngine, Cn = window.DipLabContent, IX = E.favIndex(Cn);
     const lv = o.lv || 1;
-    const career = { key: 'e2e-tal', xp: E.careerXpAt(Cn, lv), spent: Object.assign({}, o.spent || {}), off: false, prof: { hall: 0, pearl: 0, heresy: 0 }, tree: { hall: {}, pearl: {}, heresy: {} }, drawn: [], banked: true, lastGain: null };
+    const career = { key: 'e2e-tal', xp: E.careerXpAt(Cn, lv), spent: Object.assign({}, o.spent || {}), off: false, prof: Object.assign({ hall: 0, pearl: 0, heresy: 0 }, o.prof || {}), tree: { hall: {}, pearl: {}, heresy: {} }, drawn: [], banked: true, lastGain: null };
     for (let n = 2; n <= lv; n++) career.drawn.push(n);
     if (o.board) career.board = JSON.parse(JSON.stringify(o.board));
-    const ace = (o.run && o.run.ace) || 'hall';
+    if (o.pts) career.pts = Object.assign({ hall: 0, pearl: 0, heresy: 0 }, o.pts);
+    const ace = (o.run && o.run.ace) || o.run0 || 'hall';
     const s = { v: 8, seen: Object.assign({ night: true, apexPick: true, unlockHint: true, aceSwap: true, tip_v8tag: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: true }, player: null, run: null,
       runs: [{ seedKey: '20261101', runNo: 1, ace: 'hall', result: 'dead', reached: 4, bestStreak: 2, taken: 1, wins: 3, level: 2, checkpoints: [] }], best: { far: 4, checkpoints: [], bestStreak: 2 },
       shelf: {}, relics: [], tutorialDone: true, prologueDone: true, lastAce: ace, lastBargain: null, career };
@@ -132,6 +133,21 @@ const TU = page => C(page, () => { const Cn = window.DipLabContent; return Objec
   points: Cn.career.ui.points, respecDone: Cn.career.ui.respecDone, powerName: Cn.career.ui.ladder.power, plea: (Cn.career.ui.names || {}).plea, safety: (Cn.career.ui.names || {}).safety, nTx: Object.fromEntries(Object.keys(Cn.v9.tal.nodes).map(k => [k, Cn.v9.tal.nodes[k].n != null ? window.DipLabEngine.moneyText(Cn.v9.tal.nodes[k].n) : ''])) }); });
 // 這一頁的 E.boardView（owned＝唱片櫃擁有的，跟畫面 ownFn 一樣）
 const view = page => C(page, () => { const S = window.__lab.save; return window.DipLabEngine.boardView(window.DipLabContent, S.career, id => !!(S.shelf[id] && S.shelf[id].own)); });
+// 天賦樹（E.tr9View）與它的字；倍數寫國字
+const t9V = (page, t) => C(page, t => window.DipLabEngine.tr9View(window.DipLabContent, window.__lab.save.career, t), t);
+const FT = page => C(page, () => { const Cn = window.DipLabContent; return Object.assign({}, Cn.v9.tal.ui.fac, { title: Cn.career.ui.title, power: Cn.career.ui.ladder.power }); });
+const zhX = x => Object.assign({}, x, x.mul ? { mul: { 2: '兩', 3: '三' }[x.mul] || x.mul } : {});
+const fxOf = (F, N) => fill(F.fx[N.id], Object.assign(zhX(N.x), { n: N.vals.join('／') }));
+const lean = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => v && Object.keys(v).length));   // 存檔裡沒點過的派是空的
+const N0 = (d, id) => d.rows.flatMap(R => R.nodes).find(n => n.id === id);
+const t9Dom = page => C(page, () => {
+  const pg = document.querySelector('.lb-page'); if (!pg) return null;
+  const tx = e => (e ? e.textContent.trim() : null), sc = pg.querySelector('.lb-scroll');
+  return { top: tx(pg.querySelector('.lb-top .tt')), over: sc.scrollHeight - sc.clientHeight, pts: tx(pg.querySelector('.t9-pt b')), root: [...pg.querySelectorAll('.t9-root .tx p')].map(tx), resetDis: (pg.querySelector('[data-a=t9reset]') || {}).disabled,
+    tabs: [...pg.querySelectorAll('.t9-sw [data-t9]')].map(b => ({ t: b.getAttribute('data-t9'), tx: tx(b), on: b.classList.contains('on'), dot: !!b.querySelector('.cx-dot') })),
+    rows: [...pg.querySelectorAll('.t9-l')].map(l => ({ tx: tx(l), lk: l.classList.contains('lk'), nodes: [...l.nextElementSibling.querySelectorAll('.t9-n')].map(b => ({ id: b.getAttribute('data-tn'), k: +b.getAttribute('data-k'), nm: b.querySelector('b').firstChild.textContent, pips: b.querySelectorAll('.pp i').length,
+      fx: tx(b.querySelector('p:not(.pay)')), pay: tx(b.querySelector('.pay')), on: b.classList.contains('on'), own: b.classList.contains('own'), can: b.classList.contains('can'), now: tx(b.querySelector('u.now')) })) })) };
+});
 const board = page => C(page, () => JSON.parse(JSON.stringify((window.__lab.save.career || {}).board || null)));
 
 // ---- 量畫面 ----
@@ -145,7 +161,7 @@ const careerDom = page => C(page, () => {
     rows: [...pg.querySelectorAll('.tl-row')].map(R => ({ id: R.getAttribute('data-row'), lock: R.classList.contains('lock'), need: R.classList.contains('need'), hd: tx(R.querySelector('.tl-hd b')), sm: tx(R.querySelector('.tl-hd small')),
       txt: R.textContent.trim(), fav: R.querySelector('.tl-fav') ? { none: R.querySelector('.tl-fav').classList.contains('none'), v: tx(R.querySelector('.tl-fav .v')), ow: tx(R.querySelector('.tl-fav .ow')), go: tx(R.querySelector('.tl-fav .go')) } : null,
       cells: [...R.querySelectorAll('.tl-cell')].map(b => ({ id: b.getAttribute('data-node'), nm: tx(b.querySelector('.nm')), sh: tx(b.querySelector('.sh')), st: tx(b.querySelector('.st')), on: b.classList.contains('on'), own: b.classList.contains('own'), buy: b.classList.contains('buy'),
-        h: b.getBoundingClientRect().height, bg: getComputedStyle(b).backgroundColor, stC: getComputedStyle(b.querySelector('.st')).color })) })),
+        h: b.getBoundingClientRect().height, bg: getComputedStyle(b).backgroundColor, stC: b.querySelector('.st') ? getComputedStyle(b.querySelector('.st')).color : null })) })),
     next: [...pg.querySelectorAll('.tl-next p')].map(p => p.textContent.trim()), nextT: tx(pg.querySelector('.tl-next .tt')),
     best: [...pg.querySelectorAll('.tl-best li')].map(p => p.textContent.trim()), bestNone: tx(pg.querySelector('.tl-best p.sub')),
     plea: !!pg.querySelector('[data-buy=plea]'), safety: [...pg.querySelectorAll('.cx-row.auto b')].map(b => b.textContent.trim()), oldRows: [...pg.querySelectorAll('.cx-row[data-id]')].map(r => r.getAttribute('data-id')),
@@ -279,174 +295,131 @@ async function runSize(browser, w, h) {
   const size = `${w}x${h}`;
   const LV5 = { lv: 5, spent: { money: 2, pay: 1 }, bins: ['jazz', 'rock', 'soul', 'tw', 'citypop'] };
 
-  // ---------------------------------------------------------------- 1 樂歷頁兩個分頁、退點那一句、天賦分頁的樣子、階梯分頁
-  if (want(1)) {
-    const { ctx, page } = await newPage(browser, w, h);
+  // ---------------------------------------------------------------- 1 一排五格、五層格子、點一格
+  // ---------------------------------------------------------------- 2 疊三次、二選一換、點數不夠、等級沒到、全部收回
+  if (want(1) || want(2)) {
+    const { ctx, page } = await newPage(browser, w, h); await watchToasts(page);
     try {
-      await openTitle(page, Q()); await seedTal(page, LV5); await openTitle(page, Q());
-      const T = await TU(page), opened = await openCareer(page);
-      const d = await careerDom(page), V = await view(page), seen = await C(page, () => !!window.__lab.save.seen.talMoved);
-      const ns = noScroll(page), sz = await sizes(page, '.lb-page', '.lb-page .tl-cell, .lb-page .tl-fav, .lb-page .tl-moved, .lb-page .cx-tabs button, .lb-page [data-buy], .lb-page [data-sell]');
-      await shot(page, size, '1a-talent');
-      const rowIds = V.rows.map(R => R.id), exRows = d.rows.map(R => R.id);
-      const tabsOk = J(d.tabs.map(t => [t.t, t.tx.replace(/\s/g, ''), t.on])) === J([['talent', T.tab, true], ['ladder', T.tabLadder, false]]) && d.tabs[0].dot;
-      const ptsOk = d.pts === fill(T.points, { n: 4 }) && V.points.left === 4 && V.refund > 0;
-      const fav = d.rows.find(R => R.id === 'fav'), find = d.rows.find(R => R.id === 'find'), kit = d.rows.find(R => R.id === 'kit');
-      const cellTx = (R, id) => { const N = V.rows.find(x => x.id === R).nodes.find(x => x.id === id), n = T.nTx[id]; return { nm: T.node[id], sh: fill(T.short[id], { n }), st: fill(T.cost, { n: N.cost }) }; };
-      const cellsOk = [find, kit].every(R => R && R.cells.length === V.rows.find(x => x.id === R.id).nodes.length && R.cells.every(c => { const e = cellTx(R.id, c.id); return c.nm === e.nm && c.sh === e.sh && c.st === e.st && c.buy && !c.on && c.stC === ORANGE; }));
-      const favOk = fav && fav.fav && fav.fav.none && fav.fav.v === T.favNone && fav.fav.go === T.favPick && fav.hd === T.row.fav;
-      const needOk = find && find.need && find.sm === T.needFav && kit && !kit.need && kit.sm === fill(T.rowPick, { n: 2 });
-      const safeOk = d.plea && d.safety.includes(T.safety) && J(d.oldRows) === J(['plea']) && d.respec && d.respec.dis;
-      const nextOk = d.nextT === T.nextTitle && J(d.next) === J(V.lines) && d.next.length === V.rows.length;
-      record(1, size, opened && tabsOk && d.moved === T.moved && seen && ptsOk && J(exRows) === J(rowIds) && J(rowIds) === J(['fav', 'find', 'kit']) && favOk && needOk && cellsOk && safeOk && nextOk &&
-        sz.min >= 12 && sz.minH >= 44 && scrollOk(await ns) && !errs(page).length,
-        `開頁 ${opened}；分頁 ${J(d.tabs.map(t => t.tx + (t.on ? '*' : '') + (t.dot ? '•' : '')))}；退點那句「${d.moved}」seen ${seen}；${d.pts}（left ${V.points.left}、退回 ${V.refund}）；排 ${J(exRows)}；` +
-        `本命格 ${J(fav && fav.fav)}；怎麼找「${find && find.sm}」；格子字／橘 ${cellsOk}（${J(find && find.cells.map(c => c.nm + '｜' + c.sh + '｜' + c.st + '｜' + c.stC))}）；說情組 ${safeOk}；摘要 ${J(d.next)}；` +
-        `字最小 ${sz.min}（${sz.at}）、最矮 ${Math.round(sz.minH)}（${sz.hAt}）；捲 ${J(await ns)}；${errTx(page)}`);
-      // 1b 點掉退點那句 → 沒了；關掉再開不再出
-      const t1 = await tapIn(page, '.lb-page .tl-moved'); await sleep(400);
-      const g1 = await C(page, () => !document.querySelector('.tl-moved'));
-      await closeCareer(page); await openCareer(page);
-      const g2 = await C(page, () => !document.querySelector('.tl-moved'));
-      await openTitle(page, Q()); await openCareer(page);
-      const g3 = await C(page, () => !document.querySelector('.tl-moved'));
-      // 1c 階梯分頁
-      const t2 = await tapReady(page, '.lb-page .cx-tabs [data-tab=ladder]'); await sleep(500);
-      const L = await careerDom(page), ns2 = await noScroll(page), sz2 = await sizes(page, '.lb-page', '.lb-page .cx-tabs button');
-      await shot(page, size, '1c-ladder');
-      const ladOk = L.ladder.length === LADT && !L.ladder.some(t => t.includes(T.powerName)) && L.ladder.filter(t => t.includes(LV3)).length === 1 && !L.ladder.some(t => t.includes(LV3NO)) && L.tabs[1].on && !L.rows.length && L.pts === fill(T.points, { n: 4 });
-      record('1b', size, t1 && g1 && g2 && g3 && t2 && ladOk && sz2.min >= 12 && scrollOk(ns2) && !errs(page).length,
-        `點掉退點那句 ${t1 && g1}、再開 ${g2}、重新整理 ${g3}；階梯分頁 ${t2}：${L.ladder.length} 格（要 ${LADT}）、沒有「${T.powerName}」${!L.ladder.some(t => t.includes(T.powerName))}、Lv3「${LV3}」${L.ladder.some(t => t.includes(LV3))}、${L.pts}；字最小 ${sz2.min}；捲 ${J(ns2)}；${errTx(page)}`);
-    } catch (e) { record(1, size, false, 'exception ' + e.message); }
+      // 老存檔：Lv5、舊七條點過、熟練度 heresy 300（沒有技能點＝照比例換：300×0.2＝60＝2 點）
+      await openTitle(page, Q()); await seedTal(page, Object.assign({ prof: { heresy: 300 }, run0: 'heresy' }, LV5)); await openTitle(page, Q());
+      const F = await FT(page), opened = await openCareer(page), d = await t9Dom(page), V = await t9V(page, 'heresy');
+      const ns = await noScroll(page), sz = await sizes(page, '.lb-page', '.lb-page .t9-sw button, .lb-page .t9-n, .lb-page .t9-f button');
+      await shot(page, size, '1a-tree');
+      const tabsOk = J(d.tabs.map(t => [t.t, t.tx, t.on])) === J([['heresy', F.name.heresy, true], ['hall', F.name.hall, false], ['pearl', F.name.pearl, false], ['shop', F.shop, false], ['lv', F.lv, false]]) && d.tabs[0].dot && !d.tabs[1].dot && !d.tabs[4].dot;
+      const rootOk = J(d.root) === J(F.root.heresy.map(x => fill(x, { mul: '兩' }))), ptsOk = V.pts.n === 2 && d.pts === fill(F.left, { n: 2 });
+      const nodesOk = d.rows.length === 5 && d.rows.every((R, i) => { const X = V.rows[i]; return R.tx.startsWith(fill(F.tier, { k: F.kth[i], n: X.lv }) + (X.one ? '・' + F.one : '')) && R.lk === !X.open &&
+        J(R.nodes.map(n => [n.id, n.nm, n.pips, n.fx, n.pay, n.on, n.can])) === J(X.nodes.map(N => [N.id, F.node[N.id], N.max, fxOf(F, N), X.one && F.pay[N.id] ? fill(F.pay[N.id], zhX(N.x)) : null, N.on, N.can === 'buy'])); });
+      record(1, size, opened && d.top === fill(F.title, { n: 5 }) && tabsOk && rootOk && ptsOk && nodesOk && d.over <= 1 && sz.min >= 12 && sz.minH >= 44 && scrollOk(ns) && !errs(page).length,
+        `開頁 ${opened}「${d.top}」；五格 ${J(d.tabs.map(t => t.tx + (t.on ? '*' : '') + (t.dot ? '•' : '')))}；一直有 ${J(d.root)}；${d.pts}（熟練度 300 換 ${V.pts.n} 點）；五層格子 ${nodesOk}；要捲 ${d.over}；字最小 ${sz.min}（${sz.at}）、最矮 ${Math.round(sz.minH)}（${sz.hAt}）；捲 ${J(ns)}；${errTx(page)}`);
+      // 1b 等級那一格：Lv 幾、每一級開什麼（沒有天賦點、熟練度）
+      const t2 = await tapReady(page, '.lb-page [data-t9=lv]'); await sleep(450);
+      const L = await careerDom(page), ns2 = await noScroll(page), sz2 = await sizes(page, '.lb-page', '.lb-page .t9-sw button'), all = await C(page, () => document.querySelector('.lb-page').textContent);
+      await shot(page, size, '1b-lv');
+      const treeLv = await C(page, () => window.DipLabContent.career.ladder.filter(x => x.needs === 'tree').map(x => window.DipLabContent.career.ui.ladder[x.key]));
+      record('1b', size, t2 && treeLv.every(x => L.ladder.some(t => t.includes(x))) && L.ladder.some(t => t.includes(LV3)) && !L.ladder.some(t => t.includes(LV3NO)) && !L.ladder.some(t => t.includes(F.power)) && !/天賦點|熟練/.test(all) && !L.pts && sz2.min >= 12 && scrollOk(ns2) && !errs(page).length,
+        `等級 ${t2}：${L.ladder.length} 格、天賦樹那幾級都在 ${treeLv.every(x => L.ladder.some(t => t.includes(x)))}（${J(treeLv)}）；沒有天賦點、熟練度 ${!/天賦點|熟練/.test(all)}；字最小 ${sz2.min}；捲 ${J(ns2)}；${errTx(page)}`);
+
+      // 2：Lv14、每派 3 點（20＋21＋24＝65）：疊三次的點三下、第四下沒點數＝那一格閃；沒開的層點了什麼都不變；二選一換；全部收回要按兩下
+      await seedTal(page, { lv: 14, seen: { talMoved: true }, bins: ['jazz'], pts: { heresy: 65, hall: 200, pearl: 0 }, run0: 'heresy' }); await openTitle(page, Q()); await openCareer(page);
+      const tap = async id => { const ok = await tapIn(page, `.lb-page [data-tn=${id}]`); await sleep(160); return ok; };
+      const h0 = await t9V(page, 'heresy');
+      const a1 = await tap('chain'), v1 = await t9Dom(page), a2 = await tap('chain'), a3 = await tap('chain'), v3 = await t9Dom(page), V3 = await t9V(page, 'heresy');
+      const chain = v3.rows[0].nodes[0];
+      await tap('raw'); const no1 = await C(page, () => !!document.querySelector('.lb-page .t9-pt.no')), B3 = await board(page);
+      const lkTap = await tap('pent'), no2 = await C(page, () => !!document.querySelector('.lb-page .t9-l.no')) || await C(page, () => !document.querySelector('.lb-page [data-tn=pent]') || !document.querySelector('.lb-page [data-tn=pent]').getClientRects().length);
+      const B4 = await board(page);
+      await shot(page, size, '2a-chain3');
+      const step1 = h0.pts.left === 3 && a1 && v1.rows[0].nodes[0].k === 1 && v1.pts === fill(F.left, { n: 2 }) && a2 && a3 && chain.k === 3 && chain.on && chain.now === String(V3.rows[0].nodes[0].vals[2]) && v3.pts === fill(F.left, { n: 0 }) && no1 && J(lean(B3.fac)) === J({ heresy: { chain: 3 } }) && no2 && J(B4) === J(B3);
+      // 經典流：5 點 → 和聲 1、重低音、長銷（二選一兩格都點開＝後點的那格在用），再點重低音＝換回來（不扣點）
+      await tapReady(page, '.lb-page [data-t9=hall]'); await sleep(350);
+      const c0 = await t9V(page, 'hall'); await tap('tie'); await tap('bass'); const c1 = await t9Dom(page); await tap('long'); const c2 = await t9Dom(page); await tap('bass'); const c3 = await t9Dom(page), cB = await board(page);
+      const N3 = (d, id) => d.rows.flatMap(R => R.nodes).find(n => n.id === id);
+      const step2 = c0.pts.left >= 3 && N3(c1, 'bass').on && !N3(c1, 'long').on && !N3(c2, 'bass').on && N3(c2, 'bass').own && N3(c2, 'long').on && N3(c3, 'bass').on && !N3(c3, 'long').on && N3(c3, 'long').own && c3.pts === fill(F.left, { n: c0.pts.left - 3 }) && c2.pts === c3.pts && J(lean(cB.use)) === J({ hall: { 3: 'bass' } });
+      await shot(page, size, '2b-one');
+      // 全部收回：第一下變成一句話、第二下才收；只收這一派
+      const r1 = await tapIn(page, '.lb-page [data-a=t9reset]'); await sleep(200);
+      const ask = await C(page, () => document.querySelector('.lb-page [data-a=t9reset]').textContent), rB1 = await board(page);
+      await shot(page, size, '2c-reset');
+      const r2 = await tapIn(page, '.lb-page [data-a=t9reset]'); await sleep(350);
+      const c4 = await t9Dom(page), rB = await board(page), ts = await toasts(page);
+      const step3 = r1 && ask === fill(F.resetAsk, { t: F.name.hall }) && J(rB1.fac) === J(cB.fac) && r2 && c4.pts === fill(F.left, { n: c0.pts.left }) && c4.rows.every(R => R.nodes.every(n => !n.k)) && ts.includes(F.resetDone) && J(lean(rB.fac)) === J({ heresy: { chain: 3 } }) && c4.resetDis;
+      record(2, size, step1 && step2 && step3 && !errs(page).length,
+        `連播點三下 ${chain.k}（亮 ${chain.now}）、點數 ${v1.pts}→${v3.pts}、沒點數閃 ${no1}、沒開的層 ${no2}、存檔 ${J(B4.fac)} ${step1}；二選一 重低音→長銷→重低音 ${J([N3(c1, 'bass').on, N3(c2, 'long').on, N3(c3, 'bass').on])}、${c3.pts}、use ${J(cB.use)} ${step2}；` +
+        `全部收回「${ask}」→ ${c4.pts}、${J(rB.fac)} ${step3}；${errTx(page)}`);
+    } catch (e) { record('1-2', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 
-  // ---------------------------------------------------------------- 2 沒挑本命 → 說明卡「先挑本命」→ 挑本命
-  // ---------------------------------------------------------------- 3 買、換、摘要
-  // ---------------------------------------------------------------- 4 全部重配
-  if (want(2) || want(3) || want(4)) {
+  // ---------------------------------------------------------------- 3 共用：本命、怎麼找、隨身、備用說情、副修（不用點數，點一格就換）
+  // ---------------------------------------------------------------- 4 副修（Lv25 起）、點滿
+  if (want(3) || want(4)) {
     const { ctx, page } = await newPage(browser, w, h); await watchToasts(page);
     try {
       await openTitle(page, Q()); await seedTal(page, Object.assign({ seen: { talMoved: true } }, LV5)); await openTitle(page, Q());
-      const T = await TU(page);
-      await openCareer(page);
-      // 2：點「老闆幫你留」
-      const t1 = await tapIn(page, '.tl-cell[data-node=keep]'); await modalOpen(page, 'tlcard'); await sleep(350);
-      const c1 = await cardDom(page), f1 = await modalFit(page);
-      await shot(page, size, '2a-card-needfav');
-      const c1Ok = c1 && c1.h === T.node.keep && c1.fx === fill(T.fx.keep, { n: T.nodesCfg.keep.n }) && c1.need === T.needFav && c1.main && c1.main.a === 'fav' && c1.main.tx === T.favPick && !c1.main.dis && c1.rw === T.row.find + '・' + fill(T.rowPick, { n: 3 });
-      const t2 = await tapReady(page, '.lb-modal [data-a=fav]'); await page.waitForSelector('.lb-modal .tl-bins', { timeout: 4000 }).catch(() => {}); await sleep(400);
-      const p1 = await favDom(page), f2 = await modalFit(page), sz = await sizes(page, '.lb-modal', '.lb-modal .tl-bin, .lb-modal .mfoot .lb-btn');
-      await shot(page, size, '2b-picker');
-      // 擁有幾張照唱片櫃（種的五箱各 6 張＋這派預設那張、老闆送的落在哪箱就多算）；沒擁有過的箱「還沒有」按不下去
+      const T = await TU(page), F = await FT(page);
+      await openCareer(page); await tapReady(page, '.lb-page [data-t9=shop]'); await sleep(400);
+      const d0 = await careerDom(page), x0 = await C(page, () => [...document.querySelectorAll('.lb-page .tl-row')].map(R => [R.getAttribute('data-row'), R.classList.contains('lock'), (R.querySelector('.tl-hd small') || {}).textContent]));
+      const o0 = await C(page, () => { const b = document.querySelector('.lb-page .lb-scroll'); return b.scrollHeight - b.clientHeight; });
+      const sz0 = await sizes(page, '.lb-page', '.lb-page .tl-cell, .lb-page .tl-fav, .lb-page .t9-sw button');
+      await shot(page, size, '3a-shop');
+      const rowsOk = J(x0) === J([['fav', false, T.rowFav], ['find', false, T.needFav], ['kit', false, fill(T.rowPick, { n: 2 })], ['plea', true, fill(T.rowLock, { n: 20 })], ['sub', true, fill(T.rowLock, { n: 25 })]]);
+      const cellTx = id => ({ nm: T.node[id], sh: fill(T.fx[id], { n: T.nTx[id], bin: '' }).replace(/。$/, '') });
+      const cells = d0.rows.flatMap(R => R.cells), cellsOk = cells.length === 5 && ['peek', 'blind', 'cash', 'swap'].every(id => { const c = cells.find(x => x.id === id), e = cellTx(id); return c.nm === e.nm && c.sh === e.sh; });
+      // 沒挑本命：點怎麼找那一格＝直接開「挑本命」
+      const t1 = await tapIn(page, '.tl-cell[data-node=keep]'); await page.waitForSelector('.lb-modal .tl-bins', { timeout: 4000 }).catch(() => {}); await sleep(400);
+      const p1 = await favDom(page), f1 = await modalFit(page), sz = await sizes(page, '.lb-modal', '.lb-modal .tl-bin, .lb-modal .mfoot .lb-btn');
+      await shot(page, size, '3b-picker');
       const VB = (await view(page)).rows.find(R => R.id === 'fav').bins, ownOf = id => (VB.find(b => b.id === id) || {}).own | 0;
       const binsOk = p1 && J(p1.bins.map(b => b.id)) === J(T.binsCfg) && p1.bins.length === 13 && LV5.bins.every(id => ownOf(id) >= 6) && p1.bins.some(b => b.dis) &&
-        p1.bins.every(b => b.nm === T.zh[b.id] && (ownOf(b.id) > 0 ? !b.dis && b.sm === fill(T.favOwn, { n: ownOf(b.id) }) : b.dis && b.sm === T.favNo)) && !p1.clear && p1.go && p1.go.dis && p1.go.tx === T.favPick && p1.h === T.favTitle && p1.hint === T.favHint;
-      // 點一箱（爵士）→ 就挑爵士
+        p1.bins.every(b => b.nm === T.zh[b.id] && (ownOf(b.id) > 0 ? !b.dis && b.sm === fill(T.favOwn, { n: ownOf(b.id) }) : b.dis && b.sm === T.favNo)) && !p1.clear && p1.go && p1.go.dis && p1.h === T.favTitle && p1.hint === T.favHint;
       const t3 = await tapIn(page, '.lb-modal .tl-bin[data-bin=jazz]'); await sleep(250);
-      const p2 = await favDom(page);
       const t4 = await tapReady(page, '.lb-modal [data-a=go]'); await modalGone(page); await sleep(400);
-      const b2 = await board(page), d2 = await careerDom(page);
-      await shot(page, size, '2c-fav-picked');
-      const fav2 = d2.rows.find(R => R.id === 'fav'), find2 = d2.rows.find(R => R.id === 'find');
-      record(2, size, t1 && c1Ok && f1 && f1.ok && t2 && binsOk && f2 && f2.ok && sz.min >= 12 && sz.minH >= 44 && t3 && p2.go.tx === fill(T.favGo, { bin: T.zh.jazz }) && !p2.go.dis &&
-        p2.bins.find(b => b.id === 'jazz').sel && t4 && b2 && b2.fav === 'jazz' && fav2.fav && !fav2.fav.none && fav2.fav.v === T.zh.jazz && fav2.fav.ow === fill(T.favOwn, { n: ownOf('jazz') }) && fav2.fav.go === T.favChange &&
-        !find2.need && find2.sm === fill(T.rowPick, { n: 3 }) && !errs(page).length,
-        `說明卡 ${J(c1)}、在畫面裡 ${J(f1)}；挑本命 ${t2}：${p1 && p1.bins.length} 箱、對帳 ${binsOk}（${J(p1 && p1.bins.map(b => b.nm + (b.dis ? '×' : '') + b.sm))}）、在畫面裡 ${J(f2)}、字最小 ${sz.min}（${sz.at}）、最矮 ${Math.round(sz.minH)}（${sz.hAt}）；` +
-        `點爵士 → ${J(p2 && p2.go)}；挑了 → board.fav ${b2 && b2.fav}、本命格 ${J(fav2.fav)}、怎麼找「${find2.sm}」；${errTx(page)}`);
+      const d2 = await careerDom(page), fav2 = d2.rows.find(R => R.id === 'fav');
+      const favOk = t1 && binsOk && f1 && f1.ok && sz.min >= 12 && sz.minH >= 44 && t3 && t4 && fav2.fav && !fav2.fav.none && fav2.fav.v === T.zh.jazz && fav2.fav.go === T.favChange;
+      // 點一格就換：留 → 多看一張；隨身：預支 → 換一批
+      const on = async id => { await tapIn(page, `.tl-cell[data-node=${id}]`); await sleep(300); const q = await careerDom(page); return q.rows.flatMap(R => R.cells).filter(c => c.on).map(c => c.id); };
+      const s1 = await on('keep'), s2 = await on('peek'), s3 = await on('cash'), s4 = await on('swap'), B5 = await board(page), V5 = await view(page);
+      await shot(page, size, '3c-picked');
+      const swOk = J([s1, s2, s3, s4]) === J([['keep'], ['peek'], ['peek', 'cash'], ['peek', 'swap']]) && J(B5.on) === J({ find: 'peek', kit: 'swap' }) && B5.fav === 'jazz' && V5.next && V5.next.find === 'peek' && V5.next.kit === 'swap';
+      // 挑了本命再開：多一顆「先不挑本命」
+      await tapIn(page, '.lb-page .tl-fav'); await page.waitForSelector('.lb-modal .tl-bins', { timeout: 4000 }).catch(() => {}); await sleep(350);
+      const p3 = await favDom(page), f3 = await modalFit(page); await tapReady(page, '.lb-modal [data-x]'); await modalGone(page); await sleep(250);
+      record(3, size, rowsOk && cellsOk && sz0.min >= 12 && sz0.minH >= 44 && o0 <= 60 && favOk && swOk && p3 && p3.clear === T.favClear && f3 && f3.ok && !errs(page).length,
+        `排 ${rowsOk ? 'ok' : J(x0)}；格子字 ${cellsOk}；要捲 ${o0}；字最小 ${sz0.min}、最矮 ${Math.round(sz0.minH)}（${sz0.hAt}）；挑本命 ${favOk}（${p1 && p1.bins.length} 箱、在畫面裡 ${J(f1)}）；點一格就換 ${J([s1, s2, s3, s4])} ${swOk}；再開 ${p3 && p3.clear}；${errTx(page)}`);
 
-      // 3：買老闆幫你留 → 在用
-      const V0 = await view(page);
-      await tapIn(page, '.tl-cell[data-node=keep]'); await modalOpen(page, 'tlcard'); await sleep(350);
-      const c3 = await cardDom(page);
-      await shot(page, size, '3a-card-buy');
-      const b31 = await tapReady(page, '.lb-modal [data-a=buy]'); await modalGone(page); await sleep(400);
-      const d31 = await careerDom(page), V1 = await view(page);
-      await shot(page, size, '3b-keep-on');
-      const k31 = d31.rows.find(R => R.id === 'find').cells.find(c => c.id === 'keep');
-      // 買多看一張 → 它在用、留的那格「買了」
-      await tapIn(page, '.tl-cell[data-node=peek]'); await modalOpen(page, 'tlcard'); await sleep(300);
-      const b32 = await tapReady(page, '.lb-modal [data-a=buy]'); await modalGone(page); await sleep(400);
-      const d32 = await careerDom(page), V2 = await view(page);
-      const f32 = d32.rows.find(R => R.id === 'find').cells;
-      // 改用老闆幫你留（不花點）
-      await tapIn(page, '.tl-cell[data-node=keep]'); await modalOpen(page, 'tlcard'); await sleep(300);
-      const c33 = await cardDom(page);
-      await shot(page, size, '3c-card-use');
-      const b33 = await tapReady(page, '.lb-modal [data-a=use]'); await modalGone(page); await sleep(400);
-      const d33 = await careerDom(page), V3 = await view(page);
-      const f33 = d33.rows.find(R => R.id === 'find').cells;
-      // 在用那格的說明卡：主鈕「在用」按不下去
-      await tapIn(page, '.tl-cell[data-node=keep]'); await modalOpen(page, 'tlcard'); await sleep(300);
-      const c34 = await cardDom(page);
-      await tapReady(page, '.lb-modal [data-x]'); await modalGone(page); await sleep(300);
-      // 買預支
-      await tapIn(page, '.tl-cell[data-node=cash]'); await modalOpen(page, 'tlcard'); await sleep(300);
-      const b35 = await tapReady(page, '.lb-modal [data-a=buy]'); await modalGone(page); await sleep(400);
-      const d35 = await careerDom(page), V5 = await view(page), B5 = await board(page);
-      await C(page, () => { const s = document.querySelector('.tl-next'); if (s) s.scrollIntoView({ block: 'center' }); }); await sleep(250);
-      await shot(page, size, '3d-summary');
-      const kit5 = d35.rows.find(R => R.id === 'kit').cells.find(c => c.id === 'cash');
-      const expLines = [fill(T.sumFav, { bin: T.zh.jazz }), fill(T.sumRow.find, { line: fill(T.sum.keep, { bin: T.zh.jazz, n: T.nodesCfg.keep.n }) }), fill(T.sumRow.kit, { line: fill(T.sum.cash, { n: T.nTx.cash }) })];
-      const blackOn = c => c.on && c.st === T.using && /^rgb\((\d+), \1, \1\)$/.test(c.bg) && +c.bg.match(/\d+/)[0] < 60;
-      record(3, size, c3.main && c3.main.a === 'buy' && c3.main.tx === fill(T.buy, { n: 1 }) && !c3.main.dis && !c3.need && !c3.lack && b31 && blackOn(k31) && V1.points.left === V0.points.left - 1 &&
-        b32 && f32.find(c => c.id === 'peek').on && f32.find(c => c.id === 'keep').own && f32.find(c => c.id === 'keep').st === T.bought && V2.points.left === V0.points.left - 2 &&
-        c33.main && c33.main.a === 'use' && c33.main.tx === T.use && b33 && f33.find(c => c.id === 'keep').on && f33.find(c => c.id === 'peek').st === T.bought && V3.points.left === V2.points.left &&
-        c34.main && c34.main.dis && c34.main.tx === T.using && b35 && blackOn(kit5) && V5.points.left === V0.points.left - 3 &&
-        J(d35.next) === J(V5.lines) && J(d35.next) === J(expLines) && J(B5.on) === J({ find: 'keep', kit: 'cash' }) && d35.pts === fill(T.points, { n: V5.points.left }) && !errs(page).length,
-        `買：卡 ${J(c3.main)} → 留的那格 ${J(k31 && [k31.st, k31.bg])}、點數 ${V0.points.left}→${V1.points.left}；買多看 → ${J(f32.map(c => c.id + ':' + c.st))}、${V2.points.left}；` +
-        `改用 ${J(c33.main)} → ${J(f33.map(c => c.id + ':' + c.st))}、${V3.points.left}；在用那張 ${J(c34.main)}；買預支 → ${J(kit5 && kit5.st)}、${V5.points.left}；摘要 ${J(d35.next)}（要 ${J(expLines)}）；board.on ${J(B5.on)}；${errTx(page)}`);
-      // 3b 挑了本命再開挑本命：多一顆「先不挑本命」、整張在畫面裡
-      await tapIn(page, '.lb-page .tl-fav'); await page.waitForSelector('.lb-modal .tl-bins', { timeout: 4000 }).catch(() => {}); await sleep(400);
-      const p3 = await favDom(page), f3 = await modalFit(page), sz3 = await sizes(page, '.lb-modal', '.lb-modal .tl-bin, .lb-modal .tl-clear, .lb-modal .mfoot .lb-btn');
-      await shot(page, size, '3e-picker-set');
-      await tapReady(page, '.lb-modal [data-x]'); await modalGone(page); await sleep(300);
-      record('3b', size, p3 && p3.clear === T.favClear && p3.bins.find(b => b.id === 'jazz').sel && p3.go.tx === fill(T.favGo, { bin: T.zh.jazz }) && f3 && f3.ok && sz3.min >= 12 && sz3.minH >= 44 && !errs(page).length,
-        `再開挑本命：先不挑 ${p3 && p3.clear}、爵士選著 ${p3 && p3.bins.find(b => b.id === 'jazz').sel}、主鈕 ${J(p3 && p3.go)}；在畫面裡 ${J(f3)}；字最小 ${sz3.min}、最矮 ${Math.round(sz3.minH)}（${sz3.hAt}）；${errTx(page)}`);
-
-      // 4：全部重配
-      if (want(4)) {
-        const t5 = await tapIn(page, '.lb-page [data-a=respec]'); await sleep(600);
-        const d4 = await careerDom(page), V4 = await view(page), B4 = await board(page), ts = await toasts(page);
-        await shot(page, size, '4-respec');
-        const cells = d4.rows.filter(R => R.id !== 'fav').flatMap(R => R.cells);
-        record(4, size, t5 && cells.length === 5 && cells.every(c => c.buy && c.st === fill(T.cost, { n: 1 })) && B4.fav === 'jazz' && J(B4.own) === '{}' && J(B4.on) === '{}' && V4.points.left === 4 &&
-          d4.pts === fill(T.points, { n: 4 }) && ts.includes(T.respecDone) && d4.respec.dis && J(d4.next) === J(V4.lines) && !errs(page).length,
-          `重配 ${t5}：格子 ${J(cells.map(c => c.id + ':' + c.st))}；board ${J(B4)}；${d4.pts}；吐司 ${J(ts)}；摘要 ${J(d4.next)}；${errTx(page)}`);
-      }
-    } catch (e) { record('2-4', size, false, 'exception ' + e.message); }
+      // 4：Lv32：備用說情有了、副修挑一派（用到第一層）；硬蕊流整棵點滿
+      const full = { chain: 3, raw: 1, over: 3, scare: 1, full: 1, ramp: 1, echo: 3, stay: 1, pent: 1 };
+      await seedTal(page, { lv: 32, seen: { talMoved: true }, bins: ['jazz'], pts: { heresy: 1560, hall: 0, pearl: 0 }, board: { fac: { heresy: full }, use: { heresy: { 3: 'ramp', 5: 'pent' } } }, run0: 'heresy' }); await openTitle(page, Q()); await openCareer(page);
+      const g0 = await t9Dom(page), sf = await sizes(page, '.lb-page', '.lb-page .t9-n'), tO = await tapIn(page, '.lb-page [data-tn=open]'); await sleep(300);
+      const g1 = await t9Dom(page), GV = await t9V(page, 'heresy');
+      await shot(page, size, '4a-full');
+      const fullOk = g0.pts === fill(F.left, { n: 1 }) && tO && g1.pts === F.full && GV.pts.left === 0 && g1.rows.every(R => R.nodes.every(n => n.k === n.pips)) && N0(g1, 'open').on && N0(g1, 'pent').own && !g1.tabs[0].dot && g1.over <= 60 && sf.min >= 12 && sf.minH >= 44;
+      await tapReady(page, '.lb-page [data-t9=shop]'); await sleep(350);
+      const u0 = await C(page, () => [...document.querySelectorAll('.lb-page [data-sub]')].map(b => [b.getAttribute('data-sub'), b.textContent.trim(), b.classList.contains('on')]));
+      const u1 = await tapIn(page, '.lb-page [data-sub=hall]'); await sleep(250); const uB = await board(page), a1 = await C(page, () => { const E = window.DipLabEngine, S = window.__lab.save; return E.talentArgs(window.DipLabContent, S.career, {}).tree; });
+      await shot(page, size, '4b-sub');
+      await tapIn(page, '.lb-page [data-sub=""]'); await sleep(250); const uB2 = await board(page);
+      const plea = await C(page, () => { const e = document.querySelector('.lb-page [data-row=plea]'); return e ? [e.classList.contains('lock'), e.textContent.trim()] : null; });
+      const subOk = J(u0) === J([['', F.sub.none, true], ['heresy', F.name.heresy, false], ['hall', F.name.hall, false], ['pearl', F.name.pearl, false]]) && u1 && uB.sub === 'hall' && a1.sub === 'hall' && a1.rows === 1 && !uB2.sub && plea && !plea[0] && plea[1].includes(F.auto);
+      record(4, size, fullOk && subOk && !errs(page).length, `硬蕊流 ${g0.pts}→${g1.pts}、整棵 ${g1.rows.every(R => R.nodes.every(n => n.k === n.pips))}、要捲 ${g1.over} ${fullOk}；副修 ${J(u0)} → ${J(uB && uB.sub)}（開局 ${J(a1 && [a1.sub, a1.rows])}）→ ${J(uB2 && uB2.sub)}；備用說情 ${J(plea)} ${subOk}；${errTx(page)}`);
+    } catch (e) { record('3-4', size, false, 'exception ' + e.message); }
     await ctx.close();
   }
 
-  // ---------------------------------------------------------------- 5 點數不夠、等級不夠
+  // ---------------------------------------------------------------- 5 新帳號（Lv1）：每一層都還沒開、共用每一排都寫 Lv N 開放
   if (want(5)) {
     const { ctx, page } = await newPage(browser, w, h);
     try {
-      await openTitle(page, Q()); await seedTal(page, { lv: 2, bins: ['jazz'], board: { fav: 'jazz', own: { keep: true }, on: { find: 'keep' } } }); await openTitle(page, Q());
-      const T = await TU(page); await openCareer(page);
-      const d1 = await careerDom(page), V = await view(page);
-      await shot(page, size, '5a-lv2');
-      await tapIn(page, '.tl-cell[data-node=peek]'); await modalOpen(page, 'tlcard'); await sleep(350);
-      const c1 = await cardDom(page);
-      await shot(page, size, '5b-card-lack');
-      // 按不下去的鈕真點：什麼都不變
-      await C(page, () => { const b = document.querySelector('.lb-modal [data-a=buy]'); if (b) { const r = b.getBoundingClientRect(); window.__pt = { x: r.left + r.width / 2, y: r.top + r.height / 2 }; } });
-      const pt = await C(page, () => window.__pt || null); if (pt) await page.touchscreen.tap(pt.x, pt.y); await sleep(300);
-      const B1 = await board(page);
-      await tapReady(page, '.lb-modal [data-x]'); await modalGone(page);
-      const kit = d1.rows.find(R => R.id === 'kit');
-      const ok1 = V.points.left === 0 && c1.main && c1.main.a === 'buy' && c1.main.dis && c1.main.tx === fill(T.buy, { n: 1 }) && c1.lack === fill(T.lack, { n: 1 }) && c1.lackC === ORANGE &&
-        kit && kit.lock && kit.cells.length === 0 && kit.sm === fill(T.rowLock, { n: 3 }) && kit.txt === T.row.kit + fill(T.rowLock, { n: 3 }) && !B1.own.peek;
-      // Lv1：每一排都只有「Lv N 開放」
-      await seedTal(page, { lv: 1, bins: ['jazz'] }); await openTitle(page, Q());
-      const line1 = await C(page, () => !!document.querySelector('.lb-foot.cxline button'));
-      if (!line1) await C(page, () => window.__lab.openPage('career')); else await openCareer(page);
+      await openTitle(page, Q()); await seedTal(page, { lv: 1, bins: ['jazz'], pts: { heresy: 3 }, run0: 'heresy' }); await openTitle(page, Q());
+      const T = await TU(page), F = await FT(page);
+      if (!(await C(page, () => !!document.querySelector('.lb-foot.cxline button')))) await C(page, () => window.__lab.openPage('career')); else await openCareer(page);
       await pageOpen(page); await sleep(400);
-      const d2 = await careerDom(page), V2 = await view(page), ns = await noScroll(page);
-      await shot(page, size, '5c-lv1');
-      const ok2 = d2.rows.length === V2.rows.length && d2.rows.every(R => R.lock && R.cells.length === 0 && !R.fav && R.sm === fill(T.rowLock, { n: V2.rows.find(x => x.id === R.id).lv }));
-      record(5, size, ok1 && ok2 && scrollOk(ns) && !errs(page).length,
-        `Lv2：點數 ${V.points.left}、說明卡 ${J(c1)}、按了 board.own ${J(B1.own)}；隨身那排 ${J(kit && [kit.lock, kit.txt])}；Lv1（標題第二行 ${line1}）：${J(d2.rows.map(R => R.id + ':' + R.sm + (R.lock ? '' : '!')))}；捲 ${J(ns)}；${errTx(page)}`);
+      const d = await t9Dom(page); await shot(page, size, '5a-lv1');
+      const t0 = await tapReady(page, '.lb-page [data-t9=shop]'); await sleep(350);
+      const s = await careerDom(page), ns = await noScroll(page); await shot(page, size, '5b-lv1-shop');
+      const lockOk = s.rows.length === 5 && s.rows.every(R => R.lock && !R.cells.length && !R.fav && /^Lv \d+ 開放$/.test(R.sm));
+      record(5, size, d.rows.length === 5 && d.rows.every(R => R.lk) && d.pts === fill(F.left, { n: 0 }) && d.over <= 1 && !d.tabs.some(t => t.dot) && t0 && lockOk && scrollOk(ns) && !errs(page).length,
+        `五層都還沒開 ${d.rows.every(R => R.lk)}、${d.pts}、要捲 ${d.over}；共用 ${J(s.rows.map(R => R.id + ':' + R.sm))} ${lockOk}；捲 ${J(ns)}；${errTx(page)}`);
     } catch (e) { record(5, size, false, 'exception ' + e.message); }
     await ctx.close();
   }
@@ -456,18 +429,18 @@ async function runSize(browser, w, h) {
     const { ctx, page } = await newPage(browser, w, h);
     try {
       await openTitle(page, Q());
-      await seedTal(page, Object.assign({}, LV5, { seen: { talMoved: true }, board: { fav: 'jazz', own: { keep: true, cash: true }, on: { find: 'keep', kit: 'cash' } } }));
+      await seedTal(page, Object.assign({}, LV5, { seen: { talMoved: true }, run0: 'heresy', pts: { heresy: 200, hall: 0, pearl: 0 }, board: { fav: 'jazz', own: {}, on: { find: 'keep', kit: 'cash' }, fac: { heresy: { chain: 2, raw: 1, scare: 1 } }, use: {} } }));
       await openTitle(page, Q());
-      const T = await TU(page);
+      const T = await TU(page), F6 = await FT(page);
       await openCareer(page);
-      const dC = await careerDom(page);
+      const VC = await view(page), exp6 = [fill(F6.runMain, { t: F6.name.heresy, list: F6.node.chain + ' 2、' + F6.node.raw + '、' + F6.node.scare })].concat(VC.lines);
       await closeCareer(page);
       const base = await C(page, () => { const r = window.DipLabEngine.newRun(window.DipLabContent, { seedKey: 'e2e-base', runNo: 1, ace: 'hall' }); return { atk: r.atk, def: r.def, maxHp: r.maxHp, money: r.money }; });
       const pushed = await tapReady(page, '[data-a=push]', 6000);
       const night = pushed && await driveToNight(page);
-      const r = await C(page, () => { const r = window.__lab.run; return { board: r.v9 && r.v9.tal ? r.v9.tal.board || null : null, money: r.money, atk: r.atk, def: r.def, maxHp: r.maxHp, talent: r.talent || null, payMul: r.payMul || null }; });
+      const r = await C(page, () => { const r = window.__lab.run; return { ace: r.ace, board: r.v9 && r.v9.tal ? r.v9.tal.board || null : null, tree: r.v9 && r.v9.tal ? r.v9.tal.tree || null : null, money: r.money, atk: r.atk, def: r.def, maxHp: r.maxHp, talent: r.talent || null, payMul: r.payMul || null }; });
       const BR = await C(page, () => window.DipLabEngine.boardRun(window.__lab.run, window.DipLabContent));
-      const runOk = J(r.board) === J({ fav: 'jazz', find: 'keep', kit: 'cash' }) && r.money === base.money + T.nodesCfg.cash.n && r.atk === base.atk && r.def === base.def && r.maxHp === base.maxHp && !r.talent && !r.payMul;
+      const runOk = r.ace === 'heresy' && J(r.tree) === J({ heresy: { chain: 2, raw: 1, scare: 1 } }) && J(r.board) === J({ fav: 'jazz', find: 'keep', kit: 'cash' }) && r.money === base.money + T.nodesCfg.cash.n && r.atk === base.atk && r.def === base.def && r.maxHp === base.maxHp && !r.talent && !r.payMul;
       // 暫停
       await nightReady(page, 8000);
       const op = await openPause(page); await sleep(500);
@@ -477,13 +450,13 @@ async function runSize(browser, w, h) {
       await shot(page, size, '6a-pause');
       await tapReady(page, '.lb-modal [data-x]', 3000); await modalGone(page);
       // 樂歷頁改板子（換多看一張）→ 暫停那段不變
-      await C(page, () => { const S = window.__lab.save, E = window.DipLabEngine, Cn = window.DipLabContent; const a = E.boardBuy(Cn, S.career, 'peek'); if (a.ok) S.career = a.career; localStorage.setItem('dipGameLab_v1', JSON.stringify(S)); });
+      await C(page, () => { const S = window.__lab.save, E = window.DipLabEngine, Cn = window.DipLabContent; const a = E.boardUse(Cn, S.career, 'find', 'peek'); if (a.ok) S.career = a.career; const b = E.tr9Reset(Cn, S.career, 'heresy'); if (b.ok) S.career = b.career; localStorage.setItem('dipGameLab_v1', JSON.stringify(S)); });
       await openPause(page); await sleep(400);
       const pz2 = await pauseDom(page);
       await tapReady(page, '.lb-modal [data-x]', 3000); await modalGone(page);
-      record(6, size, pushed && night && runOk && op && pz && pz.has && pz.tt === T.runTitle && J(pz.lines) === J(dC.next) && J(pz.lines) === J(BR.lines) && f && f.ok && sz.min >= 12 && sz.minH >= 44 &&
+      record(6, size, pushed && night && runOk && op && pz && pz.has && pz.tt === T.runTitle && J(pz.lines) === J(exp6) && J(VC.lines) === J(BR.lines) && f && f.ok && sz.min >= 12 && sz.minH >= 44 &&
         go2 && go2.n === 2 && !go2.tight.length && J(pz2.lines) === J(pz.lines) && !errs(page).length,
-        `推門 ${pushed}、來客 ${night}；run ${J(r)}（新帳號 ${J(base)}）；暫停 ${op}：${J(pz)}；樂歷頁那幾行 ${J(dC.next)}；在畫面裡 ${J(f)}；字最小 ${sz.min}（${sz.at}）、鈕最矮 ${Math.round(sz.minH)}；` +
+        `推門 ${pushed}、來客 ${night}；run ${J(r)}（新帳號 ${J(base)}）；暫停 ${op}：${J(pz)}；該寫的 ${J(exp6)}；在畫面裡 ${J(f)}；字最小 ${sz.min}（${sz.at}）、鈕最矮 ${Math.round(sz.minH)}；` +
         `繼續｜回標題 ${J(go2)}；改了板子之後 ${J(pz2 && pz2.lines)}；${errTx(page)}`);
     } catch (e) { record(6, size, false, 'exception ' + e.message); }
     await ctx.close();
@@ -583,7 +556,7 @@ async function runSize(browser, w, h) {
       const end = await loseToEnd(page, 45000);
       const reached = await C(page, () => { const R = window.__lab.save.runs; return R.length ? R[R.length - 1].reached : null; });
       const B = await board(page);
-      await C(page, () => window.__lab.openPage('career')); await pageOpen(page); await sleep(400);
+      await C(page, () => window.__lab.openPage('career')); await pageOpen(page); await sleep(400); await tapReady(page, '.lb-page [data-t9=shop]'); await sleep(350);
       await C(page, () => { const s = document.querySelector('.tl-best'); if (s) s.scrollIntoView({ block: 'center' }); }); await sleep(250);
       const d = await careerDom(page);
       await shot(page, size, '8-best');

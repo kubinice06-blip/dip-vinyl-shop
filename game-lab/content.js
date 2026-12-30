@@ -4969,9 +4969,9 @@
       }
     },
     ui: {
-      tab: '天賦', tabLadder: '階梯與熟練度',                           // 樂歷頁的兩個分頁
+      tab: '天賦', tabLadder: '每一級開什麼',                           // 樂歷頁的兩個分頁
       row: { fav: '本命', find: '怎麼找', kit: '隨身' },                // 每一排的小標
-      rowFav: '一趟一個', rowPick: '{n} 個開一個',                      // 小標後面的灰字（本命那一排／其他排；{n}＝那一排有幾格）
+      rowFav: '挑一箱愛聽的', rowPick: '{n} 個挑一個',                      // 小標後面的灰字（本命那一排／其他排；{n}＝那一排有幾格）
       node: { keep: '老闆幫你留', peek: '多看一張', blind: '盲選有底', cash: '預支', swap: '換一批' },
       short: { keep: '櫃檯多擺 {n} 張', peek: '打贏多 {n} 張可挑', blind: '一包一定是本命', cash: '開局多帶 ${n}', swap: '配件換一批' },   // 格子上那一行短效果（不用點開就看得到）；swap 的配件＝relic（櫃檯的發燒配件）
       fx: {                                                             // 說明卡上的整句（SPEC 3-2 的那一句）
@@ -4999,11 +4999,12 @@
       swapBtn: '換一批', swapLeft: '這一輪還能換 {n} 次', swapUsed: '這一輪換過了', swapDone: '配件換了一批。', swapEmpty: '沒有別的配件可以換。',   // 櫃檯的配件（relic）那一排
       // 三派的天賦樹。{n}＝疊起來的數字（頁面寫成 1／2／3，現在是哪一個畫底線）；{mul} 寫國字（兩、三）
       fac: {
-        name: { heresy: '硬蕊流', hall: '經典流', pearl: '冷門流' }, shop: '共用',      // 四個分頁
+        name: { heresy: '硬蕊流', hall: '經典流', pearl: '冷門流' }, shop: '共用', lv: '等級',      // 四個分頁
         axis: { heresy: '硬蕊', hall: '經典', pearl: '冷門' },
         root: { heresy: ['出硬蕊剋中就爆音', '那一手扣{mul}倍'], hall: ['出過一次經典', '這場每次被扣，少扣 {cut}'], pearl: ['出冷門剋中，存一次', '下次他扣你，不算'] },   // 一直有的（不用點）
         tier: '第{k}層・樂歷 Lv {n}', one: '二選一', kth: ['一', '二', '三', '四', '五'],
         left: '剩 {n} 點', full: '點滿了', how: '出{t}剋中就存，存滿拿 1 點', reset: '全部收回', resetAsk: '再按一次，{t}全部收回', resetDone: '點數退回來了，重新點。', nextRun: '下一趟開局才算',
+        auto: '每趟一次', plea: '輸了可以多回店裡準備一次', gotPts: '拿到 {n} 點', gotHits: '剋中 {n} 次', runMain: '{t}：{list}', runSub: '副修：{t}',   // 共用頁的備用說情；一趟結束那三條
         node: {
           chain: '連播', raw: '破音', over: '餘音', scare: '嚇住', full: '全開', ramp: '漸強', echo: '殘響', stay: '回放', pent: '爆點', open: '開場曲',
           tie: '和聲', again: '耐聽', last: '再版', owe: '回授', bass: '重低音', long: '長銷', keep: '保值', fresh: '常青', mix: '合輯', grow: '典藏',

@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3653（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3775（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -1342,7 +1342,17 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | （畫面字）・ladderTitle | 每一級開什麼 | 本規格新寫 | `career.ui.ladderTitle` |
 | （畫面字）・ladderRow | Lv{n} {name} | 本規格新寫 | `career.ui.ladderRow` |
-| （畫面字）・ladder.talents | 天賦頁 | 本規格新寫 | `career.ui.ladder.talents` |
+| （畫面字）・ladder.talents | 流派天賦第一層 | 本規格新寫 | `career.ui.ladder.talents` |
+| （畫面字）・ladder.tree2 | 流派天賦第二層 | 本規格新寫 | `career.ui.ladder.tree2` |
+| （畫面字）・ladder.tree3 | 流派天賦第三層 | 本規格新寫 | `career.ui.ladder.tree3` |
+| （畫面字）・ladder.tree4 | 流派天賦第四層 | 本規格新寫 | `career.ui.ladder.tree4` |
+| （畫面字）・ladder.tree5 | 流派天賦第五層 | 本規格新寫 | `career.ui.ladder.tree5` |
+| （畫面字）・ladder.pick3 | 挑本命 | 本規格新寫 | `career.ui.ladder.pick3` |
+| （畫面字）・ladder.kit4 | 隨身二選一 | 本規格新寫 | `career.ui.ladder.kit4` |
+| （畫面字）・ladder.sub | 副修一派 | 本規格新寫 | `career.ui.ladder.sub` |
+| （畫面字）・ladder.sub1 | 副修用到第一層 | 本規格新寫 | `career.ui.ladder.sub1` |
+| （畫面字）・ladder.sub2 | 副修用到第二層 | 本規格新寫 | `career.ui.ladder.sub2` |
+| （畫面字）・ladder.sub3 | 副修用到第三層 | 本規格新寫 | `career.ui.ladder.sub3` |
 | （畫面字）・ladder.power | 對決天賦 | 本規格新寫 | `career.ui.ladder.power` |
 | （畫面字）・ladder.relic3 | 達人、藏家的配件三選一 | 本規格新寫 | `career.ui.ladder.relic3` |
 | （畫面字）・ladder.off | 可以關掉樂歷 | 本規格新寫 | `career.ui.ladder.off` |
@@ -3038,12 +3048,12 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | （畫面字）・tab | 天賦 | 本規格新寫 | `v9.tal.ui.tab` |
-| （畫面字）・tabLadder | 階梯與熟練度 | 本規格新寫 | `v9.tal.ui.tabLadder` |
+| （畫面字）・tabLadder | 每一級開什麼 | 本規格新寫 | `v9.tal.ui.tabLadder` |
 | （畫面字）・fav | 本命 | 本規格新寫 | `v9.tal.ui.row.fav` |
 | （畫面字）・find | 怎麼找 | 本規格新寫 | `v9.tal.ui.row.find` |
 | （畫面字）・kit | 隨身 | 本規格新寫 | `v9.tal.ui.row.kit` |
-| （畫面字）・rowFav | 一趟一個 | 本規格新寫 | `v9.tal.ui.rowFav` |
-| （畫面字）・rowPick | {n} 個開一個 | 本規格新寫 | `v9.tal.ui.rowPick` |
+| （畫面字）・rowFav | 挑一箱愛聽的 | 本規格新寫 | `v9.tal.ui.rowFav` |
+| （畫面字）・rowPick | {n} 個挑一個 | 本規格新寫 | `v9.tal.ui.rowPick` |
 | （畫面字）・keep | 老闆幫你留 | 本規格新寫 | `v9.tal.ui.node.keep` |
 | （畫面字）・peek | 多看一張 | 本規格新寫 | `v9.tal.ui.node.peek` |
 | （畫面字）・blind | 盲選有底 | 本規格新寫 | `v9.tal.ui.node.blind` |
@@ -3103,6 +3113,118 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・swapUsed | 這一輪換過了 | 本規格新寫 | `v9.tal.ui.swapUsed` |
 | （畫面字）・swapDone | 配件換了一批。 | 本規格新寫 | `v9.tal.ui.swapDone` |
 | （畫面字）・swapEmpty | 沒有別的配件可以換。 | 本規格新寫 | `v9.tal.ui.swapEmpty` |
+| （畫面字）・heresy | 硬蕊流 | 本規格新寫 | `v9.tal.ui.fac.name.heresy` |
+| （畫面字）・hall | 經典流 | 本規格新寫 | `v9.tal.ui.fac.name.hall` |
+| （畫面字）・pearl | 冷門流 | 本規格新寫 | `v9.tal.ui.fac.name.pearl` |
+| （畫面字）・shop | 共用 | 本規格新寫 | `v9.tal.ui.fac.shop` |
+| （畫面字）・lv | 等級 | 本規格新寫 | `v9.tal.ui.fac.lv` |
+| （畫面字）・heresy | 硬蕊 | 本規格新寫 | `v9.tal.ui.fac.axis.heresy` |
+| （畫面字）・hall | 經典 | 本規格新寫 | `v9.tal.ui.fac.axis.hall` |
+| （畫面字）・pearl | 冷門 | 本規格新寫 | `v9.tal.ui.fac.axis.pearl` |
+| （畫面字）・0 | 出硬蕊剋中就爆音 | 本規格新寫 | `v9.tal.ui.fac.root.heresy.0` |
+| （畫面字）・1 | 那一手扣{mul}倍 | 本規格新寫 | `v9.tal.ui.fac.root.heresy.1` |
+| （畫面字）・0 | 出過一次經典 | 本規格新寫 | `v9.tal.ui.fac.root.hall.0` |
+| （畫面字）・1 | 這場每次被扣，少扣 {cut} | 本規格新寫 | `v9.tal.ui.fac.root.hall.1` |
+| （畫面字）・0 | 出冷門剋中，存一次 | 本規格新寫 | `v9.tal.ui.fac.root.pearl.0` |
+| （畫面字）・1 | 下次他扣你，不算 | 本規格新寫 | `v9.tal.ui.fac.root.pearl.1` |
+| （畫面字）・tier | 第{k}層・樂歷 Lv {n} | 本規格新寫 | `v9.tal.ui.fac.tier` |
+| （畫面字）・one | 二選一 | 本規格新寫 | `v9.tal.ui.fac.one` |
+| （畫面字）・0 | 一 | 本規格新寫 | `v9.tal.ui.fac.kth.0` |
+| （畫面字）・1 | 二 | 本規格新寫 | `v9.tal.ui.fac.kth.1` |
+| （畫面字）・2 | 三 | 本規格新寫 | `v9.tal.ui.fac.kth.2` |
+| （畫面字）・3 | 四 | 本規格新寫 | `v9.tal.ui.fac.kth.3` |
+| （畫面字）・4 | 五 | 本規格新寫 | `v9.tal.ui.fac.kth.4` |
+| （畫面字）・left | 剩 {n} 點 | 本規格新寫 | `v9.tal.ui.fac.left` |
+| （畫面字）・full | 點滿了 | 本規格新寫 | `v9.tal.ui.fac.full` |
+| （畫面字）・how | 出{t}剋中就存，存滿拿 1 點 | 本規格新寫 | `v9.tal.ui.fac.how` |
+| （畫面字）・reset | 全部收回 | 本規格新寫 | `v9.tal.ui.fac.reset` |
+| （畫面字）・resetAsk | 再按一次，{t}全部收回 | 本規格新寫 | `v9.tal.ui.fac.resetAsk` |
+| （畫面字）・resetDone | 點數退回來了，重新點。 | 本規格新寫 | `v9.tal.ui.fac.resetDone` |
+| （畫面字）・nextRun | 下一趟開局才算 | 本規格新寫 | `v9.tal.ui.fac.nextRun` |
+| （畫面字）・auto | 每趟一次 | 本規格新寫 | `v9.tal.ui.fac.auto` |
+| （畫面字）・plea | 輸了可以多回店裡準備一次 | 本規格新寫 | `v9.tal.ui.fac.plea` |
+| （畫面字）・gotPts | 拿到 {n} 點 | 本規格新寫 | `v9.tal.ui.fac.gotPts` |
+| （畫面字）・gotHits | 剋中 {n} 次 | 本規格新寫 | `v9.tal.ui.fac.gotHits` |
+| （畫面字）・runMain | {t}：{list} | 本規格新寫 | `v9.tal.ui.fac.runMain` |
+| （畫面字）・runSub | 副修：{t} | 本規格新寫 | `v9.tal.ui.fac.runSub` |
+| （畫面字）・chain | 連播 | 本規格新寫 | `v9.tal.ui.fac.node.chain` |
+| （畫面字）・raw | 破音 | 本規格新寫 | `v9.tal.ui.fac.node.raw` |
+| （畫面字）・over | 餘音 | 本規格新寫 | `v9.tal.ui.fac.node.over` |
+| （畫面字）・scare | 嚇住 | 本規格新寫 | `v9.tal.ui.fac.node.scare` |
+| （畫面字）・full | 全開 | 本規格新寫 | `v9.tal.ui.fac.node.full` |
+| （畫面字）・ramp | 漸強 | 本規格新寫 | `v9.tal.ui.fac.node.ramp` |
+| （畫面字）・echo | 殘響 | 本規格新寫 | `v9.tal.ui.fac.node.echo` |
+| （畫面字）・stay | 回放 | 本規格新寫 | `v9.tal.ui.fac.node.stay` |
+| （畫面字）・pent | 爆點 | 本規格新寫 | `v9.tal.ui.fac.node.pent` |
+| （畫面字）・open | 開場曲 | 本規格新寫 | `v9.tal.ui.fac.node.open` |
+| （畫面字）・tie | 和聲 | 本規格新寫 | `v9.tal.ui.fac.node.tie` |
+| （畫面字）・again | 耐聽 | 本規格新寫 | `v9.tal.ui.fac.node.again` |
+| （畫面字）・last | 再版 | 本規格新寫 | `v9.tal.ui.fac.node.last` |
+| （畫面字）・owe | 回授 | 本規格新寫 | `v9.tal.ui.fac.node.owe` |
+| （畫面字）・bass | 重低音 | 本規格新寫 | `v9.tal.ui.fac.node.bass` |
+| （畫面字）・long | 長銷 | 本規格新寫 | `v9.tal.ui.fac.node.long` |
+| （畫面字）・keep | 保值 | 本規格新寫 | `v9.tal.ui.fac.node.keep` |
+| （畫面字）・fresh | 常青 | 本規格新寫 | `v9.tal.ui.fac.node.fresh` |
+| （畫面字）・mix | 合輯 | 本規格新寫 | `v9.tal.ui.fac.node.mix` |
+| （畫面字）・grow | 典藏 | 本規格新寫 | `v9.tal.ui.fac.node.grow` |
+| （畫面字）・left | 全身而退 | 本規格新寫 | `v9.tal.ui.fac.node.left` |
+| （畫面字）・first | 前奏 | 本規格新寫 | `v9.tal.ui.fac.node.first` |
+| （畫面字）・dodge | 撲空 | 本規格新寫 | `v9.tal.ui.fac.node.dodge` |
+| （畫面字）・carry | 沒聽過 | 本規格新寫 | `v9.tal.ui.fac.node.carry` |
+| （畫面字）・box | 壓箱寶 | 本規格新寫 | `v9.tal.ui.fac.node.box` |
+| （畫面字）・two | 留兩張 | 本規格新寫 | `v9.tal.ui.fac.node.two` |
+| （畫面字）・rare | 限量 | 本規格新寫 | `v9.tal.ui.fac.node.rare` |
+| （畫面字）・dig | 出土 | 本規格新寫 | `v9.tal.ui.fac.node.dig` |
+| （畫面字）・cut | 插播 | 本規格新寫 | `v9.tal.ui.fac.node.cut` |
+| （畫面字）・flip | 唱反調 | 本規格新寫 | `v9.tal.ui.fac.node.flip` |
+| （畫面字）・chain | 剋中之後，下一手出硬蕊多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.chain` |
+| （畫面字）・raw | 你的硬蕊多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.raw` |
+| （畫面字）・over | 扣過頭的，下一位先扣，最多 {n} | 本規格新寫 | `v9.tal.ui.fac.fx.over` |
+| （畫面字）・scare | 爆音之後，他下一手不敢唬你 | 本規格新寫 | `v9.tal.ui.fac.fx.scare` |
+| （畫面字）・full | 爆音改扣{mul}倍 | 本規格新寫 | `v9.tal.ui.fac.fx.full` |
+| （畫面字）・ramp | 每爆音一次，再多扣 {n}，最多 {top} | 本規格新寫 | `v9.tal.ui.fac.fx.ramp` |
+| （畫面字）・echo | 爆音的下一手，不管輸贏再扣他 {n} | 本規格新寫 | `v9.tal.ui.fac.fx.echo` |
+| （畫面字）・stay | 爆音的唱片留在台上，片況也不降 | 本規格新寫 | `v9.tal.ui.fac.fx.stay` |
+| （畫面字）・pent | 每出一手別的，下次爆音多扣 {n}，最多 {top} | 本規格新寫 | `v9.tal.ui.fac.fx.pent` |
+| （畫面字）・open | 每場第一手出硬蕊多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.open` |
+| （畫面字）・tie | 每場第一次出經典平手，補 {n} 聲望 | 本規格新寫 | `v9.tal.ui.fac.fx.tie` |
+| （畫面字）・again | 出經典剋中，下一手被扣再少 {n} | 本規格新寫 | `v9.tal.ui.fac.fx.again` |
+| （畫面字）・last | 最後一手出經典打贏，補回 {n} 聲望 | 本規格新寫 | `v9.tal.ui.fac.fx.last` |
+| （畫面字）・owe | 被扣多少，下次出經典剋中就還他 | 本規格新寫 | `v9.tal.ui.fac.fx.owe` |
+| （畫面字）・bass | 出經典剋中，多扣{mul}倍底氣 | 本規格新寫 | `v9.tal.ui.fac.fx.bass` |
+| （畫面字）・long | 每次被扣，改成少扣 {cut} | 本規格新寫 | `v9.tal.ui.fac.fx.long` |
+| （畫面字）・keep | 聲望過半時，出經典剋中多扣 {n} | 本規格新寫 | `v9.tal.ui.fac.fx.keep` |
+| （畫面字）・fresh | 出經典剋中，唱片片況不降 | 本規格新寫 | `v9.tal.ui.fac.fx.fresh` |
+| （畫面字）・mix | 三種都出過，出經典剋中扣{mul}倍 | 本規格新寫 | `v9.tal.ui.fac.fx.mix` |
+| （畫面字）・grow | 最後一手出經典打贏，聲望上限多 {n}，最多 {top} | 本規格新寫 | `v9.tal.ui.fac.fx.grow` |
+| （畫面字）・left | 打贏還沒用掉，補 {n} 聲望 | 本規格新寫 | `v9.tal.ui.fac.fx.left` |
+| （畫面字）・first | 每場第一次出冷門，他扣你不算 | 本規格新寫 | `v9.tal.ui.fac.fx.first` |
+| （畫面字）・dodge | 不算的那一下，換他扣，最多 {n} | 本規格新寫 | `v9.tal.ui.fac.fx.dodge` |
+| （畫面字）・carry | 沒用掉的，留到下一位 | 本規格新寫 | `v9.tal.ui.fac.fx.carry` |
+| （畫面字）・box | 還沒用掉時，冷門多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.box` |
+| （畫面字）・two | 一次存兩次 | 本規格新寫 | `v9.tal.ui.fac.fx.two` |
+| （畫面字）・rare | 台上只剩一張冷門時，它多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.rare` |
+| （畫面字）・dig | 用掉之後，下次出冷門剋中扣{mul}倍 | 本規格新寫 | `v9.tal.ui.fac.fx.dig` |
+| （畫面字）・cut | 上一手出別的，冷門多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.cut` |
+| （畫面字）・flip | 出冷門被剋，反過來算你剋中，一場一次 | 本規格新寫 | `v9.tal.ui.fac.fx.flip` |
+| （畫面字）・full | 出別的，剋中少扣 {weak} | 本規格新寫 | `v9.tal.ui.fac.pay.full` |
+| （畫面字）・ramp | 被他扣到就重來 | 本規格新寫 | `v9.tal.ui.fac.pay.ramp` |
+| （畫面字）・pent | 連出硬蕊，第二手少 {less} 星 | 本規格新寫 | `v9.tal.ui.fac.pay.pent` |
+| （畫面字）・open | 第一手出別的，少 {less} 星 | 本規格新寫 | `v9.tal.ui.fac.pay.open` |
+| （畫面字）・bass | 每次被扣，只少扣 {cut} | 本規格新寫 | `v9.tal.ui.fac.pay.bass` |
+| （畫面字）・long | 出別的，剋中少扣 {weak} | 本規格新寫 | `v9.tal.ui.fac.pay.long` |
+| （畫面字）・mix | 還沒出齊，剋中少扣 {weak} | 本規格新寫 | `v9.tal.ui.fac.pay.mix` |
+| （畫面字）・grow | 開局聲望上限少 {pay} | 本規格新寫 | `v9.tal.ui.fac.pay.grow` |
+| （畫面字）・box | 用掉之後，這場不再存 | 本規格新寫 | `v9.tal.ui.fac.pay.box` |
+| （畫面字）・two | 出別的，剋中少扣 {weak} | 本規格新寫 | `v9.tal.ui.fac.pay.two` |
+| （畫面字）・cut | 連出冷門，第二手少 {less} 星 | 本規格新寫 | `v9.tal.ui.fac.pay.cut` |
+| （畫面字）・flip | 用了這場就不再存 | 本規格新寫 | `v9.tal.ui.fac.pay.flip` |
+| （畫面字）・title | 副修 | 本規格新寫 | `v9.tal.ui.fac.sub.title` |
+| （畫面字）・what | 開局多選一派，拿它一直有的 | 本規格新寫 | `v9.tal.ui.fac.sub.what` |
+| （畫面字）・none | 不選 | 本規格新寫 | `v9.tal.ui.fac.sub.none` |
+| （畫面字）・lock | 樂歷 Lv {n} | 本規格新寫 | `v9.tal.ui.fac.sub.lock` |
+| （畫面字）・rows | 用到第{k}層 | 本規格新寫 | `v9.tal.ui.fac.sub.rows` |
+| （畫面字）・next | Lv {n} 用到下一層 | 本規格新寫 | `v9.tal.ui.fac.sub.next` |
 
 ## 活店・小魚・打招呼（第一次見面，一輩子一次）
 

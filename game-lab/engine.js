@@ -2569,11 +2569,12 @@
   const TR9_OF = { c: 'hall', o: 'pearl', h: 'heresy' };
   function tr9Hits(d, add) { const o = { hall: 0, pearl: 0, heresy: 0 }; if (isPlain(add)) for (const t of TIERS) o[t] = nonNeg(add[t]); for (const l of (d && d.log) || []) if (l && l.kind === 'counter' && l.toE > 0 && !l.ace && TR9_OF[l.pAttr]) o[TR9_OF[l.pAttr]]++; return o; }
   // 一趟結束的技能點（畫面叫；hits＝runSummary(run).hits、ace＝開局選的那一派）→ { pts（新的累計）, per:{派:{hits, add, a:{n,into,need,top} 之前, b:{…} 之後, up 拿到幾點}} }｜null（沒有樹）
-  function tr9Gain(content, career, ace, hits) {
-    const F = tr9Cfg(content); if (!F || !isPlain(hits)) return null;
+  //   hits 沒有（改版前開的那一趟，沒記三派各剋中幾次）＝照那一趟的樂歷 xp 換，記在開局那一派（跟舊存檔的熟練度同一個比例）
+  function tr9Gain(content, career, ace, hits, xp) {
+    const F = tr9Cfg(content), old = !isPlain(hits); if (!F || (old && !(nonNeg(xp) > 0 && TIERS.includes(ace)))) return null;
     const P = tr9Store(F, career), pts = {}, per = {};
     for (const t of TIERS) {
-      const h = nonNeg(hits[t]), add = h * ((t === ace ? F.pts.own : F.pts.hit) | 0), a = tr9Pts(F, t, P[t]); pts[t] = Math.min(tr9Full(F, t), P[t] + add);
+      const h = old ? 0 : nonNeg(hits[t]), add = old ? (t === ace ? Math.round(nonNeg(xp) * (+F.pts.old || 0)) : 0) : h * ((t === ace ? F.pts.own : F.pts.hit) | 0), a = tr9Pts(F, t, P[t]); pts[t] = Math.min(tr9Full(F, t), P[t] + add);
       const b = tr9Pts(F, t, pts[t]); per[t] = { hits: h, add: pts[t] - P[t], a, b, up: b.n - a.n };
     }
     return { pts, per };

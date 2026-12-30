@@ -34,9 +34,11 @@
 //      到第 10 位後 Lv19 打贏 → Lv20 升級面板第 4 格本派照出
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import { createRequire } from 'module';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, SEED, jsClick, tapAt, tapReady, waitScreen, noScroll, scrollOk, openTitle, seedRun,
+import { launch, newPage as newPage0, SIZES as SIZES0, record, results, sleep, Q, SEED, jsClick, tapAt, tapReady, waitScreen, noScroll, scrollOk, openTitle, seedRun,
   prologueToDuel, passLoot, watchSay, longPress, infoOpen, closeInfo, answerBargain } from './e2e-lib.mjs';
 
+// ?fac=1（2026-11 的流派試做）在天賦樹開著時不再生效（ui.js facBoot）：這一支驗的是它自己，所以一律把天賦樹關掉
+const newPage = (b, w, h, o) => newPage0(b, w, h, Object.assign({ tree: '0' }, o || {}));
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.FAC_ONLY || '').split(',').filter(Boolean).map(Number);
 const want = n => !ONLY.length || ONLY.includes(n);

@@ -167,7 +167,7 @@ async function runSize(browser, w, h) {
       const x = await TU(page);
       const b = await titleState(page);
       await C(page, () => window.__lab.openPage('career')); await sleep(600);
-      const pg = await C(page, () => ({ trl: !!document.querySelector('.lb-page .cx-trl'), tabs: [...document.querySelectorAll('.lb-page .cx-tabs [data-tab]')].map(b => b.getAttribute('data-tab')), want: window.DipLabEngine.talOn(window.DipLabContent) ? ['talent', 'ladder'] : [], tree: !!document.querySelector('.lb-page .tr-page') }));   // v9 天賦板子：分頁「天賦｜階梯與熟練度」；旗標關＝沒有「派樹」那一頁
+      const pg = await C(page, () => ({ trl: !!document.querySelector('.lb-page .cx-trl'), tabs: [...document.querySelectorAll('.lb-page .cx-tabs [data-tab], .lb-page .t9-sw [data-t9]')].map(b => b.getAttribute('data-tab') || b.getAttribute('data-t9')), want: window.DipLabEngine.tr9Cfg(window.DipLabContent) ? ['heresy', 'hall', 'pearl', 'shop', 'lv'] : window.DipLabEngine.talOn(window.DipLabContent) ? ['talent', 'ladder'] : [], tree: !!document.querySelector('.lb-page .tr-page') }));   // v9 天賦板子：分頁「天賦｜階梯與熟練度」；旗標關＝沒有「派樹」那一頁
       await jsClick(page, '.lb-page [data-a=close]'); await sleep(500);
       await jsClick(page, '[data-a=quiet]');
       const dn = await driveToNight(page);
@@ -321,7 +321,7 @@ async function runSize(browser, w, h) {
 
   // ---------------------------------------------------------------- 6 派樹（?fac=1）點／退
   if (want(6)) {
-    const { ctx, page } = await newPage(browser, w, h, { dpr });
+    const { ctx, page } = await newPage(browser, w, h, { dpr, tree: '0' });
     const QF = Q('&fast=1&fac=1');
     try {
       await openTitle(page, QF);
@@ -378,7 +378,7 @@ async function runSize(browser, w, h) {
 
   // ---------------------------------------------------------------- 7 挑著學：升級面板 5 顆
   if (want(7)) {
-    const { ctx, page } = await newPage(browser, w, h, { dpr });
+    const { ctx, page } = await newPage(browser, w, h, { dpr, tree: '0' });
     const QF = Q('&fast=1&fac=1');
     try {
       await openTitle(page, QF);

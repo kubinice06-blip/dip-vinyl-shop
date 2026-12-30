@@ -600,7 +600,7 @@ async function runSize(browser, w, h) {
   //   第 1 手同色比贏（王牌還沒丟）→ 不算 → 第 2 手丟王牌、剋中＋看穿（異端不吃看穿）→ 不翻面 → 第 3 手同色比贏 → 王牌回到手上 5 星；
   //   按住王牌＝唱片資訊寫的是同色比贏那句（修正輪 finding 3：cardinfo 讀得到 run.fac；只開 ?fac=1 也一樣）
   if (want(9)) {
-    const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
+    const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1, tree: '0' });
     try {
       const fails = [];
       await openTitle(page, Q('&fast=1&fac=1&apex=0'));

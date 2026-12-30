@@ -656,7 +656,7 @@ async function runSize(browser, w, h) {
       await ctx.close();
     }
     { // ?fac=1：試錄；中繼點；黑膠特賣
-      const { ctx, page } = await newPage(browser, w, h); await watchToasts(page);
+      const { ctx, page } = await newPage(browser, w, h, { tree: '0' }); await watchToasts(page);
       try {
         await start(page, { q: QM('&fac=1'), extra: 3 });
         const x = await UI(page);
@@ -847,7 +847,7 @@ async function runSize(browser, w, h) {
 
   // ---------------------------------------------------------------- 10 版面（攤位格、每一種攤位面板）
   if (want(10)) {
-    const { ctx, page } = await newPage(browser, w, h);
+    const { ctx, page } = await newPage(browser, w, h, { tree: '0' });
     try {
       await start(page, { q: QM('&fac=1'), extra: 3 });
       const rows = [], bad = [], hidden = [];

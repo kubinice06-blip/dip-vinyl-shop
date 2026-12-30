@@ -43,6 +43,8 @@ export const HINTS_DEFAULT = process.env.LAB_HINTS == null ? '1' : String(proces
 // 對決放音樂（店主 2026-12-26 起預設開；C.duelMusic）：既有的對決測項不需要音樂，開著每一場會真的去抓好幾首試聽，所以預設關（環境變數 LAB_MU，沒設＝'0'）。
 //   '1'＝照 content＝玩家真的會遇到的樣子（e2e-duelmusic.mjs 用這個）；newPage 的 opts.mu 收一樣的值
 export const MU_DEFAULT = process.env.LAB_MU == null ? '0' : String(process.env.LAB_MU);
+// 三派天賦樹（2026-12-30；C.v9.tal.fac）：'0'＝整塊拿掉、天賦板子回到上線前那一版（跟 engine.test FACOFF 同一個改法），給只驗舊規則的測項用；沒設＝照 content。環境變數 LAB_TREE、newPage 的 opts.tree
+export const TREE_DEFAULT = process.env.LAB_TREE == null ? '1' : String(process.env.LAB_TREE);
 // 自己開 context 的測項（不走 newPage）也要叫這一支：頁面載入 content.js 的那一刻照開關改 C.v16、C.v17、C.quiet、C.duelMusic。網址自己寫了 v16=／v17=／hints=／mu= 的不動
 export async function labSwitches(ctx, opts = {}) {
   // v174 起始畫面換成站在店門口（title.js）：走進門要演 1.5 秒、沒有「安靜地推門」那顆——舊測項要的是店裡的事，照舊從改版前那一頁進去。opts.title:'1'／LAB_TITLE=new＝玩家現在看到的
@@ -51,20 +53,22 @@ export async function labSwitches(ctx, opts = {}) {
   const v16r = opts.v16 != null ? String(opts.v16) : V16_DEFAULT;
   if (!V16_KEEP(v16r) && process.env.LAB_ROOM !== 'new') await ctx.route(/\/shops\/dip\.json(\?|$)/, r => r.fulfill({ contentType: 'application/json; charset=utf-8', body: ROOM165 }));
   const v16q = opts.v16 != null ? String(opts.v16) : V16_DEFAULT, hq = opts.hints != null ? String(opts.hints) : HINTS_DEFAULT, mq = opts.mu != null ? String(opts.mu) : MU_DEFAULT, v17q = opts.v17 != null ? String(opts.v17) : V17_DEFAULT;
-  if (V16_KEEP(v16q) && V16_KEEP(v17q) && hq !== '1' && mq !== '0') return;
-  await ctx.addInitScript(([v, h, on, m, v7, on7]) => {
+  const noTree = (opts.tree != null ? String(opts.tree) : TREE_DEFAULT) === '0';
+  if (V16_KEEP(v16q) && V16_KEEP(v17q) && hq !== '1' && mq !== '0' && !noTree) return;
+  await ctx.addInitScript(([v, h, on, m, v7, on7, noTree]) => {
     try {
       if (!/\/game-lab\/(index\.html|dev\/[\w-]*harness\.html)?$/.test(location.pathname)) return;
-      const u16 = !on && !/[?&]v16=/.test(location.search), uh = h === '1' && !/[?&]hints=/.test(location.search), um = m === '0' && !/[?&]mu=/.test(location.search), u17 = !on7 && !/[?&]v17=/.test(location.search); if (!u16 && !uh && !um && !u17) return;
+      const u16 = !on && !/[?&]v16=/.test(location.search), uh = h === '1' && !/[?&]hints=/.test(location.search), um = m === '0' && !/[?&]mu=/.test(location.search), u17 = !on7 && !/[?&]v17=/.test(location.search); if (!u16 && !uh && !um && !u17 && !noTree) return;
       let c; const keep = v.split(',').map(x => x.trim());
       Object.defineProperty(window, 'DipLabContent', { configurable: true, enumerable: true, get: () => c, set(x) {
         c = x; const X = x && x.v16;
+        const T9 = noTree && x && x.v9 && x.v9.tal; if (T9 && T9.rules && T9.rules.fac) { delete T9.rules.fac; delete T9.fac; if (T9.ui) delete T9.ui.fac; T9.rows.forEach(R => { R.open = { fav: 2, find: 2, kit: 3 }[R.id] || R.open; }); Object.values(T9.nodes).forEach(N => { if (N.cost == null) N.cost = 1; }); }
         if (uh && x && x.quiet) x.quiet.on = false; if (um && x && x.duelMusic) x.duelMusic.on = false;
         const Y = x && x.v17; if (u17 && Y) { if (v7 === '0') Y.on = false; else { const k7 = v7.split(',').map(q => q.trim()); for (const k of ['sup', 'spin', 'dj', 'stay', 'tri', 'lock', 'cat', 'late']) if (!k7.includes(k)) delete Y[k]; } }
         if (!u16 || !X) return; if (v === '0') X.on = false; else for (const k of ['up', 'ev', 'wall', 'ap']) if (!keep.includes(k)) delete X[k];
       } });
     } catch (_) {}
-  }, [v16q, hq, V16_KEEP(v16q), mq, v17q, V16_KEEP(v17q)]);
+  }, [v16q, hq, V16_KEEP(v16q), mq, v17q, V16_KEEP(v17q), noTree]);
 }
 export const ALLOWED_LS = new Set(['dipGameLab_v1', 'dipGameLab_v1.bringKey', 'dipGameLab_v1.daily', 'dipGameLab_v1.bak6', 'dipGameLab_v1.bak7', 'dipGameLab_v1.bak8', 'dip:autoplay', 'dip:autoplay-consent', 'dipAutoplayHintSeen', 'dip:autoplay-hint']);
 export const results = [];

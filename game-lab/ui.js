@@ -282,7 +282,7 @@
       lexpBank: { base: 0, gig: 0, home: 0, promo: 0, packet: 0, demo: 0, runs: 0 }, chestDry: 0,
       wcLog: { ground: 0, lootRows: 0, leave: 0, sessions: 0, resumeInStall: 0 },
       // 第 D 波（SPEC-D §2.5；SAVE_V 不升，維持 8：只多 career、trial 兩個鍵，C 版頁面讀到照留）：樂歷（等級、點數由 xp／spent 算、不存）、試煉階級（棒三才用）
-      career: { key: '', xp: 0, spent: {}, off: false, prof: { hall: 0, pearl: 0, heresy: 0 }, tree: { hall: {}, pearl: {}, heresy: {} }, drawn: [], got: [], banked: false, lastGain: null },
+      career: { key: '', xp: 0, spent: {}, off: false, prof: { hall: 0, pearl: 0, heresy: 0 }, pts: { hall: 0, pearl: 0, heresy: 0 }, tree: { hall: {}, pearl: {}, heresy: {} }, drawn: [], got: [], banked: false, lastGain: null },
       trial: { open: 0, pick: 0, best: {} },
       // 活店（SPEC-H §8；SAVE_V 不升：只多 regulars 一個頂層鍵）：n＝總共聊過幾段（輪替雜湊）、met＝見過的熟客（talks、againAt、每一類最近講過的句子）、
       //   seen＝路人共用環與老闆按類、enc＝一輩子切磋戰績（第二階段；只給台詞條件用）
@@ -765,6 +765,8 @@
   function careerOk() { return !!(E && E.careerLevel && E.talentArgs && E.careerGain && C && C.career && save && save.career); }
   function careerLv() { return careerOk() ? E.careerLevel(C, save.career.xp) : { level: 1, into: 0, need: 100, total: 0 }; }
   function careerPts() { return careerOk() ? E.careerPoints(C, save.career) : { level: 1, total: 0, spent: 0, left: 0 }; }
+  // 樂歷旁邊的小圓點：天賦那一頁現在有沒有東西點得下去
+  function careerDot() { return trUI() ? trDot() || talDot(talView()) : careerPts().left > 0 || treePtsLeft(); }
   // 下一趟開局帶進 newRun 的（talentArgs：Lv8 前只有錢類；關樂歷＝{}）
   //   v9：createRun 帶這一趟的 ?v9（nro.v9）＝talentArgs 照這一趟用不用板子給（板子＝board、舊七條不給）；沒帶＝照 content
   function careerArgs(v9) { if (!careerOk()) return {}; try { return E.talentArgs(C, save.career, { v9: v9 }) || {}; } catch (e) { console.error(e); return {}; } }
@@ -804,7 +806,7 @@
     var d = null; try { d = E.careerDeposit(C, save); } catch (e) { console.error(e); }
     if (!d) return;
     var c = save.career;
-    c.xp = d.xp; c.prof = d.prof;
+    c.xp = d.xp; c.prof = d.prof; if (d.pts) c.pts = d.pts;
     (d.runs || []).forEach(function (k) { if (save.runs[k] && typeof save.runs[k] === 'object') save.runs[k].banked = 1; });
     ['base'].concat(E.LEXP_ROUTE || ['gig', 'home', 'promo', 'packet', 'demo']).forEach(function (k) { save.lexpBank[k] = 0; });
     UI.careerDeposit = { n: d.total, from: d.from, to: d.to, first: !!d.first };
@@ -839,14 +841,17 @@
     var lv0 = careerLv().level;
     c.xp = (+c.xp || 0) + g.total;
     var pg = { prof: c.prof, add: 0, lag: false, stamps: 0, levelUps: 0 };
-    try { pg = E.profGain(C, c.prof, r.ace, g.total); c.prof = pg.prof; } catch (e) { console.error(e); }
+    var tg = null; if (trUI()) { try { tg = E.tr9Gain(C, c, r.ace, sum.hits, g.total); if (tg) c.pts = tg.pts; } catch (e) { console.error(e); } }   // 天賦樹：點數照這一趟剋中幾次算（出哪一派的就存哪一派；開局選的那一派三倍），熟練度不再記
+    if (!tg) try { pg = E.profGain(C, c.prof, r.ace, g.total); c.prof = pg.prof; } catch (e) { console.error(e); }
     var lv1 = careerLv().level;
     // v9 天賦：本命履歷（這一趟有本命＝那一箱「最遠走到第幾位」取大的；只是紀錄）
     if (E.boardRecord && sum && sum.board) { try { var br = E.boardRecord(C, c, sum); if (br && br.up) save.career = c = br.career; } catch (e) { console.error(e); } }
     c.lastGain = Object.assign({ at: runTag(r), ace: r.ace, off: !!r.careerOff, prof: { add: pg.add, lag: !!pg.lag, stamps: pg.stamps | 0, levelUps: pg.levelUps | 0 } }, g);
+    var tr = tg && trGainOf(tg.per); if (tr) c.lastGain.tr = tr;
     var ups = careerUps(lv0, lv1), q = ups.slice();
+    if (tr && tr.some(function (x) { return x.up > 0; })) q.push({ tr: tr });
     if ((pg.levelUps | 0) > 0) q.push({ prof: r.ace, n: E.profLevel(C, c.prof[r.ace]).level, up: pg.levelUps | 0 });   // up：升了幾級（?fac=1＝派點 +up）
-    if (why === 'abandon') { if (lv1 > lv0) toastAfter(CU('lvUp', { n: lv1 }), 'gold'); return; }   // 放棄（重新推門）：接著就開新的一趟，不演過場卡，吐司說一聲
+    if (why === 'abandon') { if (lv1 > lv0) toastAfter(CU(tg ? 'lvList' : 'lvUp', { n: lv1 }), 'gold'); return; }   // 放棄（重新推門）：接著就開新的一趟，不演過場卡，吐司說一聲
     UI.careerQ = (UI.careerQ || []).concat(q);
   }
   // 這一趟的明細：剛結束那趟＝career.lastGain；舊的（重新整理、看上一趟結算）照 runSummary 重算（沒有熟練那行）。
@@ -882,7 +887,7 @@
     var html = '<div class="cx-gain"><div class="lb-h1">' + esc(CU('gainTitle', { n: g.total })) + '</div>' +
       '<ul class="cx-parts">' + parts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
       (g.cut > 0 ? '<p class="sub">' + esc(CU('routeCap')) + '</p>' : '') +
-      (pr ? '<p class="sub cx-prof">' + esc(pr) + '</p>' : '') + (g.off ? '<p class="sub">' + esc(CU('partOff')) + '</p>' : '') +
+      (pr ? '<p class="sub cx-prof">' + esc(pr) + '</p>' : '') + (g.tr ? trBarsHTML(g.tr) : '') + (g.off ? '<p class="sub">' + esc(CU('partOff')) + '</p>' : '') +
       '<div class="cx-lvrow"><b>' + esc(CU('title', { n: lv.level })) + '</b><span class="n">' + esc(CU('bar', { a: lv.into, b: lv.need })) + '</span></div>' + careerBar(lv, 'big') +
       '<button type="button" class="lb-btn wide key cx-topage" data-a="cxpage">' + esc(CU('toPage')) + '</button></div>';
     var m = modal('cxgain', html);
@@ -893,12 +898,12 @@
   //   最後一張有「去點天賦」（有沒點的點數才出）＋「繼續」。回 Promise：'talent'｜'done'
   function careerCards(q) {
     q = (q || []).slice(); UI.careerQ = [];
-    var lvs = q.filter(function (x) { return x && x.lv; }), profs = q.filter(function (x) { return x && x.prof; });
+    var lvs = q.filter(function (x) { return x && x.lv; }), profs = q.filter(function (x) { return x && x.prof; }), trs = q.filter(function (x) { return x && x.tr; }), T9 = trUI();
     var tiers = q.filter(function (x) { return x && x.tierOpen > 0; });   // 第 D 波棒三：開了下一階（recordRun；SPEC-D §5.4）
     var cards = lvs.length > 1 ? [{ list: lvs.length, lv: lvs[lvs.length - 1].lv, ids: lvs.map(function (x) { return x.id; }).filter(Boolean),
       lad: [].concat.apply([], lvs.map(function (x) { return x.lad || []; })) }] : lvs.slice();
     tiers.forEach(function (x) { cards.push({ tierOpen: x.tierOpen, text: x.text || '' }); });   // 升級那幾張之後；熟練升級照舊接在最後一張
-    if (profs.length && !cards.length) cards.push({ profOnly: true });
+    if ((profs.length || trs.length) && !cards.length) cards.push({ profOnly: true });
     if (!cards.length) return Promise.resolve('done');
     return new Promise(function (res) {
       var i = 0, s = null;
@@ -906,17 +911,17 @@
       function profHTML() { return profs.map(function (x) { var up = Math.max(1, x.up | 0);
         return '<p class="cx-open prof">' + esc(CU('profUp', { title: (C.aceTitle || {})[x.prof] || '', n: x.n })) + (treeOn() && FU('treePtsUp') ? '<span class="pp">' + esc(FU('treePtsUp', { n: up })) + '</span>' : '') + '</p>'; }).join(''); }
       function draw() {
-        var k = cards[i], last = i === cards.length - 1, P = careerPts(), TP = last && !(P.left > 0) && treePtsLeft();   // TP：天賦點用完、派點有剩＝最後一張的鈕改「去點派樹」
+        var k = cards[i], last = i === cards.length - 1, P = T9 ? { left: last && careerDot() ? 1 : 0 } : careerPts(), TP = last && !T9 && !(P.left > 0) && treePtsLeft();   // TP：天賦點用完、派點有剩＝最後一張的鈕改「去點派樹」
         var ids = k.list ? k.ids : (k.id ? [k.id] : []), many = ids.length > 1;
         var h = '<div class="cx-card' + (k.list ? ' list' : '') + (k.tierOpen ? ' tier' : '') + '" data-a="next"' + (k.tierOpen ? ' data-tier="' + k.tierOpen + '"' : '') + '>' +
           (k.tierOpen ? '<div class="cx-hd tr"><b>' + esc(TU('tierOpen', { k: k.tierOpen, text: k.text })) + '</b></div>' +   // 第 D 波棒三：「開了第 k 階：…」＋怎麼選、樂歷倍率
             '<p class="cx-open tr">' + esc(TU('tierOpenSub', { m: trialMulTx(k.tierOpen) })) + '</p>' :
-          k.profOnly ? '' : '<div class="cx-hd"><b>' + esc(k.list ? CU('lvList', { n: k.lv }) : CU('lvUp', { n: k.lv })) + '</b>' + (k.list ? '<span class="sub">' + esc(CU('lvPts', { n: k.list })) + '</span>' : '') + '</div>') +
+          k.profOnly ? '' : '<div class="cx-hd"><b>' + esc(k.list || T9 ? CU('lvList', { n: k.lv }) : CU('lvUp', { n: k.lv })) + '</b>' + (k.list && !T9 ? '<span class="sub">' + esc(CU('lvPts', { n: k.list })) + '</span>' : '') + '</div>') +
           (ids.length ? '<div class="cx-got' + (many ? ' many' : '') + '"><span class="cvs">' + ids.slice(0, 6).map(function (id) { return coverHTML(card(id), { info: false, badge: false }); }).join('') + '</span>' +
             '<span class="tx"><b>' + esc(many ? CU('drawGotN', { n: ids.length }) : CU('drawGot')) + '</b>' + (!many && card(ids[0]) ? '<small>' + esc(card(ids[0]).artist + '《' + card(ids[0]).album + '》') + '</small>' : '') + '</span></div>' : '') +
           (k.list ? (k.lad.length ? '<p class="cx-open">' + esc(CU('lvNew', { list: k.lad.map(ladderName).filter(Boolean).join('、') })) + '</p>' + k.lad.map(ladderHow).join('') : '')
             : (k.lad || []).map(function (key) { return '<p class="cx-open">' + esc(CU('ladderOpen', { name: ladderName(key) })) + '</p>' + ladderHow(key); }).join('')) +
-          (last ? profHTML() : '') +
+          (last ? profHTML() + (trs.length ? trBarsHTML(trs[trs.length - 1].tr, true) : '') : '') +
           '<div class="foot' + (last && (P.left > 0 || TP) ? ' two' : '') + '">' + (last && P.left > 0 ? '<button type="button" class="lb-btn key" data-a="talent">' + esc(CU('goTalent')) + '</button>' :
             TP ? '<button type="button" class="lb-btn key" data-a="tree">' + esc(FU('goTree')) + '</button>' : '') +
           '<button type="button" class="lb-btn pri key" data-a="next">' + esc(CU('cardNext')) + '</button></div>' +
@@ -950,8 +955,8 @@
     var mem = UI.liveLv || (UI.liveLv = {}), tag = runTag(r), prev = mem[tag], up = typeof prev === 'number' && L.level > prev;
     mem[tag] = Math.max(L.level, typeof prev === 'number' ? prev : 0);
     var p = L.need > 0 ? Math.max(0, Math.min(100, Math.round(L.into * 100 / L.need))) : 100;
-    var norm = CU('live', { n: L.n }), upTx = CU('liveUp', { n: L.level });
-    var html = '<div class="cx-live' + (up ? ' up' : '') + '" data-a="cxlive" role="status" data-lv="' + L.level + '" data-n="' + L.n + '">' +
+    var norm = CU('live', { n: L.n }), upTx = CU(trUI() ? 'lvList' : 'liveUp', { n: L.level });
+    var html = '<div class="cx-live' + (up ? ' up' : '') + '" data-a="cxlive" role="status" data-lv="' + L.level + '" data-n="' + L.n + '"' + (trUI() ? ' data-plain="1"' : '') + '>' +   // data-plain：市集頂列不換成「可點天賦」那句（點數另外賺）
       '<span class="t">' + esc(up ? upTx : norm) + '</span><span class="lv">' + esc(CU('liveLv', { n: L.level })) + '</span>' +
       '<span class="cx-bar sm" aria-hidden="true"><i style="width:' + p + '%"></i></span></div>';
     return { html: html, up: up, live: L, norm: norm };
@@ -971,7 +976,7 @@
     if (!careerOk() || firstEver()) return '';
     var lv = careerLv(); if (lv.level < 2) return '';
     var nx = null; try { nx = ladNext(lv.level); } catch (_) {}
-    var dot = careerPts().left > 0 || treePtsLeft() ? '<i class="cx-dot" aria-hidden="true"></i>' : '';   // 棒三審查：?fac=1 派點有剩也亮（原本只看天賦點）
+    var dot = careerDot() ? '<i class="cx-dot" aria-hidden="true"></i>' : '';   // 棒三審查：?fac=1 派點有剩也亮（原本只看天賦點）
     var mark = function (t) { return esc(t).replace('\u0001', lv.level + dot); };
     var full = nx && ladderName(nx.key) ? CU('line', { n: '\u0001', m: nx.lv, name: ladderName(nx.key) }) : CU('lineAll', { n: '\u0001' });
     return '<p class="lb-foot cxline"><button type="button" class="key" data-a="career" aria-label="' + esc(full.replace('\u0001', lv.level)) + '">' +
@@ -1080,11 +1085,11 @@
     var sc0 = qs('.lb-scroll', pg), keepTop = top0 ? 0 : sc0 ? sc0.scrollTop : 0;
     pg.innerHTML = '';
     var c = save.career, K = E.careerCfg(C), U = (C.career && C.career.ui) || {}, lv = careerLv(), P = careerPts();
-    var bar = el('div', 'lb-top page', '<div class="tt">' + esc(CU('page')) + '</div><button type="button" class="lnk" data-a="close">關閉</button>');
+    var bar = el('div', 'lb-top page', '<div class="tt">' + esc(trUI() ? CU('title', { n: lv.level }) : CU('page')) + '</div><button type="button" class="lnk" data-a="close">關閉</button>');
     pg.appendChild(bar);
     qs('[data-a=close]', bar).addEventListener('click', function (e) { stopEv(e); closePage(); });
     // v9 天賦板子開著（E.talOn：C.v9.on＋C.v9.tal 至少一排成立）：分頁「天賦｜階梯與熟練度」（?fac=1 再加「派樹」）＝renderTal；關著＝下面原本那一頁，一個字不動
-    var BV = talView(); if (BV) { renderTal(pg, keepTop, BV); return; }
+    var BV = talView(); if (BV) { (trUI() ? renderT9 : renderTal)(pg, keepTop, BV); return; }
     // 第 D 波棒三（SPEC-D §2.8-2、§3.7；?fac=1 才有）：分頁「天賦｜派樹」。旗標關＝沒有分頁、派樹一行都不畫
     if (treeOn()) {
       var tab = UI.careerTab === 'tree' ? 'tree' : 'talent', tdot = treeAces().some(treeCanBuy);
@@ -1122,7 +1127,7 @@
   // ---- 樂歷頁的幾段（原本那一頁＝開關關著整頁照用；v9 天賦板子開著時「天賦」「階梯與熟練度」兩個分頁各拿要的那幾段；字串跟拆出來之前一個字都一樣）
   //   頭：樂歷 Lv n・天賦點 n・進度條・這一級 a／b・下一級還要 n
   function cxHeadHTML(lv, P) {
-    return '<div class="cx-head"><b class="lv">' + esc(CU('title', { n: lv.level })) + '</b><span class="pts' + (P.left > 0 ? ' has' : '') + '">' + esc(CU('points', { n: Math.max(0, P.left) })) + '</span></div>' +
+    return '<div class="cx-head"><b class="lv">' + esc(CU('title', { n: lv.level })) + '</b>' + (trUI() ? '' : '<span class="pts' + (P.left > 0 ? ' has' : '') + '">' + esc(CU('points', { n: Math.max(0, P.left) })) + '</span>') + '</div>' +
       careerBar(lv, 'big') + '<p class="sub cx-nx"><span>' + esc(CU('bar', { a: lv.into, b: lv.need })) + '</span><span>' + esc(CU('nextLv', { n: Math.max(0, lv.need - lv.into) })) + '</span></p>';
   }
   //   天賦表：一類一組（only＝只畫這幾組的 key；板子開著＝只畫 'safe'：備用說情＋新手保底）
@@ -1172,7 +1177,7 @@
       '<section class="cx-grp"><div class="lb-h2">' + esc(CU('ladderTitle')) + '</div><ul class="cx-ladder">' + lad + '</ul><p class="sub">' + esc(CU('drawRow')) + '</p></section>' +
       (unl || stl || trl ? '<section class="cx-grp"><div class="lb-h2">' + esc(CU('unlockTitle')) + '</div>' + (unl ? '<p class="sub lb-unl">' + lockIcon(10, true) + esc(unl) + '</p>' : '') + (stl ? '<p class="sub cx-stl">' + esc(stl) + '</p>' : '') +
         (trl ? '<p class="sub cx-trl">' + esc(trl) + '</p>' : '') + '</section>' : '') +
-      (prof ? '<section class="cx-grp"><div class="lb-h2">' + esc(CU('profTitle')) + '</div><ul class="cx-prof">' + prof + '</ul></section>' : '');
+      (prof && !trUI() ? '<section class="cx-grp"><div class="lb-h2">' + esc(CU('profTitle')) + '</div><ul class="cx-prof">' + prof + '</ul></section>' : '');
   }
   //   ＋／－（備用說情、開關關著時的舊天賦）、全部重配、關掉樂歷：改存檔、重畫
   function cxAct(pg, b) {
@@ -1365,9 +1370,144 @@
   function talRunHTML() {
     var r = save.run; if (!r || UI.screen === 'title' || !r.v9 || !r.v9.tal || !E.boardRun) return '';
     var b = null; try { b = E.boardRun(r, C); } catch (e) { console.error(e); }
-    var lines = b && b.lines.length ? b.lines : null;
+    var lines = t9RunLines(r).concat(b ? b.lines : []); if (!lines.length) lines = null;
     if (!lines) { var BV = talView(); if (!BV) return ''; var lo = BV.rows.reduce(function (m, R) { return Math.min(m, R.lv | 0); }, 99); if (careerLv().level < lo) return ''; lines = [TL('runNone')]; }
     return '<section class="tl-run" aria-label="' + esc(TL('runTitle')) + '"><b class="tt">' + esc(TL('runTitle')) + '</b>' + lines.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
+  }
+  // ======================================================================= 三棵天賦樹（店主 2026-12-30「開工」；規格 dev/v10/TREE.md、草圖 dev/v10/tree/mock.mjs）
+  //   content C.v9.tal.fac（數字）＋C.v9.tal.ui.fac（字）；算法全在引擎 tr9*（畫面只把點了什麼寫回 save.career）。前綴 t9-。
+  //   樂歷頁上面一排五格：硬蕊流｜經典流｜冷門流｜共用｜等級。前三格＝那一派的樹（一直有的＋五層），共用＝本命、怎麼找、隨身、備用說情、副修，等級＝每一級開什麼。
+  //   點一格＝點開（疊三次的再點一次多一級）；二選一那兩層都點開過＝點一下就換。點錯了「全部收回」，不花東西。改了下一趟開局才算（createRun → careerArgs → tree）
+  var T9S = ['heresy', 'hall', 'pearl'], T9K = { heresy: 'h', hall: 'c', pearl: 'o' };
+  var T9IC = { h: ['...........x..', '.....x..x...x.', '....xx...x...x', '.xxxxx.x..x..x', '.xxxxx..x.x..x', '.xxxxx..x.x..x', '.xxxxx..x.x..x', '.xxxxx.x..x..x', '....xx...x...x', '.....x..x...x.', '...........x..'],
+    c: ['xxxxxxxxxxxxxx', 'x............x', 'x....xxxx....x', 'x...xxxxxx...x', 'x..xxx..xxx..x', 'x..xx.xx.xx..x', 'x..xxx..xxx..x', 'x...xxxxxx...x', 'x....xxxx....x', 'x............x', 'xxxxxxxxxxxxxx'],
+    o: ['.xxxxxxxxxxxx.', '.x..........x.', '.x...xxxx...x.', '.x..x....x..x.', '.x.......x..x.', '.x.....xx...x.', '.x....x.....x.', '.x..........x.', '.x....x.....x.', '.x..........x.', '.xxxxxxxxxxxx.'] };   // 喇叭開很大聲、裱框的唱片、問號封套（跟道具同一種畫法：一格一塊）
+  function trUI() { return !!(talUI() && E.tr9View && E.tr9Cfg && E.tr9Cfg(C)); }
+  function TT(k, o) { var U = talUi().fac || {}; return typeof U[k] === 'string' ? fill(U[k], o) : ''; }
+  function TTg(g, k, o) { var G = (talUi().fac || {})[g]; return G && typeof G[k] === 'string' ? fill(G[k], o) : ''; }
+  function t9View(t) { if (!trUI()) return null; try { return E.tr9View(C, save.career, t); } catch (e) { console.error(e); return null; } }
+  function t9Can(V) { return !!V && V.rows.some(function (R) { return R.nodes.some(function (N) { return N.can === 'buy'; }); }); }
+  function trDot() { return T9S.some(function (t) { return t9Can(t9View(t)); }); }
+  // 倍數寫國字（扣兩倍、扣三倍）；其他數字照設定
+  function t9X(x) { var o = Object.assign({}, x); if (o.mul) o.mul = { 2: '兩', 3: '三', 4: '四' }[o.mul] || o.mul; return o; }
+  function t9Nw(t) { return esc(t).replace(/([\u4e00-\u9fff]{1,2} )?(\d+|\u0001)( ?(?:聲望|星|點|次))?/g, '<span class="nw">$&</span>'); }   // 「最多 12」「多 1／2／3 星」不拆成兩行
+  // 一格的效果：{n} 寫成「1／2／3」，點到第幾級那個數字亮著（還沒點＝三個一樣亮）
+  function t9Fx(N, cls) {
+    var t = TTg('fx', N.id, Object.assign(t9X(N.x), { n: '\u0001' })), v = N.vals || [];
+    return t9Nw(t).replace('\u0001', v.length < 2 ? String(v[0] == null ? '' : v[0]) : '<span class="ns' + (N.k ? ' up' : '') + '">' + v.map(function (n, i) { return '<u' + (i === N.k - 1 ? ' class="now"' : '') + '>' + n + '</u>'; }).join('／') + '</span>');
+  }
+  function t9Icon(t, u) { var r = ''; T9IC[T9K[t]].forEach(function (l, y) { for (var x = 0; x < l.length; x++) if (l.charAt(x) === 'x') r += 'M' + x + ' ' + y + 'h1v1h-1z'; }); return '<svg class="t9-ic" width="' + 14 * u + '" height="' + 11 * u + '" viewBox="0 0 14 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="' + r + '"/></svg>'; }
+  function t9Segs(p) { var n = p.need > 0 ? Math.min(9, Math.floor(p.into * 10 / p.need)) : 10, h = ''; for (var i = 0; i < 10; i++) h += '<i' + (i < n ? ' class="f"' : '') + '></i>'; return '<span class="sg" aria-hidden="true">' + h + '</span>'; }
+  function t9SwHTML(cur, BV) {
+    return T9S.concat('shop', 'lv').map(function (t) {
+      var on = t === cur, dot = t === 'shop' ? talDot(BV) : t !== 'lv' && t9Can(t9View(t));
+      return '<button type="button" class="key ' + (T9K[t] || 's') + (on ? ' on' : '') + '" role="tab" data-t9="' + t + '" aria-selected="' + (on ? 'true' : 'false') + '"><b>' + esc(T9K[t] ? TTg('name', t) : TT(t)) + '</b>' + (dot ? '<i class="cx-dot" aria-hidden="true"></i>' : '') + '</button>';
+    }).join('');
+  }
+  function t9TreeHTML(t) {
+    var V = t9View(t); if (!V) return '';
+    var P = V.pts, all = P.n >= P.top && P.left < 1, root = ((talUi().fac || {}).root || {})[t] || [], b = t9X(V.base);
+    var h = '<div class="t9-root">' + t9Icon(t, 2.4) + '<div class="tx">' + root.map(function (x) { return '<p>' + esc(fill(x, b)) + '</p>'; }).join('') + '</div>' +
+      '<div class="t9-pt' + (P.left > 0 ? ' has' : '') + '" role="status" aria-label="' + esc(TT('left', { n: P.left }) + '。' + TT('how', { t: TTg('axis', t) })) + '"><b>' + esc(all ? TT('full') : TT('left', { n: P.left })) + '</b>' + t9Segs(P) + '</div></div>';
+    V.rows.forEach(function (R) {
+      var kth = ((talUi().fac || {}).kth || [])[R.k - 1] || R.k, names = R.nodes.map(function (N) { return TTg('node', N.id); }).join('・');
+      h += '<div class="t9-l' + (R.open ? '' : ' lk') + '"><span>' + (R.open ? '' : lockIcon(10)) + esc(TT('tier', { k: kth, n: R.lv })) + (R.one ? '・' + esc(TT('one')) : '') + '<em>' + esc(names) + '</em></span></div><div class="t9-t' + (R.open ? '' : ' lk') + (R.one ? ' one' : '') + '">' +
+        R.nodes.map(function (N) {
+          var own = N.k > 0 && !N.on, nm = TTg('node', N.id), pay = R.one ? TTg('pay', N.id, t9X(N.x)) : '', pips = '';
+          for (var i = 0; i < N.max; i++) pips += '<i' + (i < N.k ? ' class="f"' : '') + '></i>';
+          return '<button type="button" class="t9-n key' + (N.on ? ' on' : own ? ' own' : '') + (N.can === 'buy' ? ' can' : '') + (R.open ? '' : ' lk') + '" data-tn="' + esc(N.id) + '" data-t="' + t + '" data-k="' + N.k + '" aria-pressed="' + (N.on ? 'true' : 'false') + '"' + (R.open ? '' : ' aria-disabled="true"') + '>' +
+            '<b>' + esc(nm) + '<span class="pp" aria-label="' + N.k + '／' + N.max + '">' + pips + '</span></b><p>' + t9Fx(N) + '</p>' + (pay ? '<p class="pay">' + t9Nw(pay) + '</p>' : '') + '</button>';
+        }).join('') + '</div>';
+    });
+    return h + '<div class="t9-f"><span>' + esc(TT('how', { t: TTg('axis', t) })) + '<br>' + esc(TT('nextRun')) + '</span><button type="button" class="key" data-a="t9reset"' + (P.used ? '' : ' disabled') + '>' + esc(TT('reset')) + '</button></div>';
+  }
+  // 共用：本命／怎麼找／隨身／備用說情／副修。不用點數，點一格就換
+  function t9ShopHTML(BV) {
+    var lv = careerLv().level;
+    var hd = function (name, sub, lock) { return '<div class="tl-hd"><b>' + esc(name) + '</b><small' + (lock ? ' class="lk"' : '') + '>' + (lock ? lockIcon(10) + esc(TL('rowLock', { n: lock })) : esc(sub || '')) + '</small></div>'; };
+    var h = BV.rows.map(function (R) {
+      var name = TLg('row', R.id);
+      if (!R.open) return '<section class="tl-row lock" data-row="' + esc(R.id) + '">' + hd(name, '', R.lv) + '</section>';
+      if (R.id === 'fav') {
+        var B = R.bin ? R.bins.filter(function (b) { return b.id === R.bin; })[0] : null, any = R.bins.some(function (b) { return b.can; });
+        return '<section class="tl-row" data-row="fav">' + hd(name, TL('rowFav')) + (B ? '<button type="button" class="tl-fav key" data-a="fav"><span class="r1"><b class="v">' + esc(B.zh) + '</b>' + (B.own != null ? '<small class="ow">' + esc(TL('favOwn', { n: B.own })) + '</small>' : '') + '<span class="go">' + esc(TL('favChange')) + '</span></span>' + talMixHTML(B.mix) + '</button>'
+          : '<button type="button" class="tl-fav none key' + (any ? ' lit' : '') + '" data-a="fav"><span class="r1"><b class="v">' + esc(TL('favNone')) + '</b><span class="go">' + esc(TL('favPick')) + '</span></span></button>') + '</section>';
+      }
+      var need = R.why === 'fav', n = R.nodes.length;
+      return '<section class="tl-row' + (need ? ' need' : '') + '" data-row="' + esc(R.id) + '">' + hd(name, need ? TL('needFav') : TL('rowPick', { n: n })) + '<div class="tl-seg n' + n + '" role="group" aria-label="' + esc(name) + '" style="--n:' + n + '">' +
+        R.nodes.map(function (N) { var on = N.on && R.active; return '<button type="button" class="tl-cell key' + (on ? ' on' : ' own') + '" data-row="' + esc(R.id) + '" data-node="' + esc(N.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><b class="nm">' + esc(TLg('node', N.id)) + '</b><span class="sh">' + t9Nw(talTx('fx', N).replace(/。$/, '')) + '</span></button>'; }).join('') + '</div></section>';
+    }).join('');
+    var U = (C.career && C.career.ui) || {}, pl = BV.plea || { lv: 20 };
+    h += '<section class="tl-row' + (pl.open ? '' : ' lock') + '" data-row="plea">' + hd((U.names || {}).plea || '', pl.open ? TT('auto') : '', pl.open ? 0 : pl.lv) + '<p class="t9-say">' + esc(TT('plea')) + '</p></section>';
+    var V = t9View('hall'), S = V && V.sub;
+    if (S) {
+      h += '<section class="tl-row' + (S.open ? '' : ' lock') + '" data-row="sub">' + hd(TTg('sub', 'title'), S.rows > 0 ? TTg('sub', 'rows', { k: ((talUi().fac || {}).kth || [])[S.rows - 1] }) : '', S.open ? 0 : S.lv) + '<p class="t9-say">' + esc(TTg('sub', 'what')) + (S.open && S.next ? '。' + esc(TTg('sub', 'next', { n: S.next })) : '') + '</p>' +
+        (S.open ? '<div class="t9-sub" role="group" aria-label="' + esc(TTg('sub', 'title')) + '">' + [''].concat(T9S).map(function (t) { var on = (S.on || '') === t; return '<button type="button" class="key ' + (T9K[t] || 's') + (on ? ' on' : '') + '" data-sub="' + t + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t ? TTg('name', t) : TTg('sub', 'none')) + '</button>'; }).join('') + '</div>' : '') + '</section>';
+    }
+    if (BV.best && BV.best.length) h += '<section class="cx-grp tl-best"><div class="lb-h2">' + esc(TL('bestTitle')) + '</div><ul>' + BV.best.map(function (b) { return '<li>' + esc(TL('best', { bin: b.zh, n: b.n })) + '</li>'; }).join('') + '</ul></section>';
+    return h + '<p class="t9-say foot">' + esc(TT('nextRun')) + '</p>';
+  }
+  // 一排五格（三派｜共用｜等級）：開到哪一格記在記憶體（UI.t9）；第一次打開＝上次玩的那一派
+  function t9Tab() { var t = UI.t9; if (t !== 'shop' && t !== 'lv' && T9S.indexOf(t) < 0) t = T9S.indexOf(save.lastAce) >= 0 ? save.lastAce : T9S[0]; return (UI.t9 = t); }
+  function renderT9(pg, keepTop, BV) {
+    var t = t9Tab(), c = save.career, lv = careerLv(), last = c.lastGain && typeof c.lastGain.total === 'number' ? CU('lastLine', { n: c.lastGain.total }) : '';
+    var sw = el('div', 't9-sw', t9SwHTML(t, BV)); sw.setAttribute('role', 'tablist'); pg.appendChild(sw);
+    var body = el('div', 'lb-scroll');
+    body.innerHTML = '<div class="lb-pad cx-page tl-on t9 ' + (T9K[t] || 's') + '">' + (t === 'lv' ? cxHeadHTML(lv, BV.points) + (last ? '<p class="sub cx-last">' + esc(last) + '</p>' : '') + cxLowerHTML(lv) : t === 'shop' ? t9ShopHTML(BV) : t9TreeHTML(t)) + '</div>';
+    pg.appendChild(body);
+    // 五層放不下才收：先把還沒開的層收成一行（只留名字），再把行距收緊；還是放不下就捲
+    var box = body.firstChild, over = function () { return body.scrollHeight > body.clientHeight + 1; };
+    if (T9K[t]) ['f1', 'f2'].forEach(function (k) { if (over()) box.classList.add(k); });
+    if (keepTop) body.scrollTop = keepTop;
+    var on = function (e) {
+      var b = e.target.closest && e.target.closest('[data-t9],[data-tn],[data-sub],[data-node],[data-a]'); if (!b || b.disabled) return;
+      stopEv(e); if (!t9Act(pg, b)) { if (b.getAttribute('data-a') === 'fav') { sfx('tick'); talFavPick(pg); } else cxAct(pg, b); }
+    };
+    sw.addEventListener('click', on); body.addEventListener('click', on);
+  }
+  // 點一格：能點就點（或換成這個）；點數不夠＝右上角那格閃一下、等級沒到＝那一層的字閃一下（字本來就寫著，不另外跳說明）
+  function t9Tap(pg, b) {
+    var id = b.getAttribute('data-tn'), t = b.getAttribute('data-t'), V = t9View(t), N = null, res = null;
+    (V ? V.rows : []).forEach(function (R) { R.nodes.forEach(function (x) { if (x.id === id) N = x; }); }); if (!N) return;
+    var shake = function (n) { if (!n) return; n.classList.remove('no'); void n.offsetWidth; n.classList.add('no'); };
+    if (!N.can) { sfx('tick'); shake(N.why === 'points' ? qs('.t9-pt', pg) : N.why === 'lv' ? b.parentNode.previousElementSibling : null); return; }
+    try { res = N.can === 'use' ? E.tr9Use(C, save.career, t, id) : E.tr9Buy(C, save.career, t, id); } catch (e) { console.error(e); }
+    if (!res || !res.ok) { sfx('tick'); return; }
+    save.career = res.career; persist(); sfx(N.can === 'use' ? 'select' : 'coin', { k: N.k + 1 });
+    renderCareer(pg);
+    var nb = qs('[data-tn="' + id + '"]', pg); if (nb) { if (N.can === 'buy') nb.classList.add('pop'); try { nb.focus({ preventScroll: true }); } catch (_) {} }
+  }
+  function t9Act(pg, b) {
+    var a = b.getAttribute('data-a'), t = t9Tab(), res = null;
+    if (b.hasAttribute('data-t9')) { t = b.getAttribute('data-t9'); if (t === UI.t9) return true; UI.t9 = t; sfx('tick'); renderCareer(pg, true); return true; }
+    if (b.hasAttribute('data-tn')) { t9Tap(pg, b); return true; }
+    if (b.hasAttribute('data-sub')) { try { res = E.tr9Sub(C, save.career, b.getAttribute('data-sub') || null); } catch (e) { console.error(e); } if (res && res.ok) { sfx('select'); save.career = res.career; persist(); renderCareer(pg); } return true; }
+    if (b.hasAttribute('data-node')) {
+      var BV = talView(), R = BV && BV.rows.filter(function (x) { return x.id === b.getAttribute('data-row'); })[0]; if (!R) return true;
+      if (R.why === 'fav') { sfx('tick'); talFavPick(pg); return true; }
+      try { res = E.boardUse(C, save.career, R.id, b.getAttribute('data-node')); } catch (e) { console.error(e); }
+      if (res && res.ok) { sfx('select'); save.career = res.career; persist(); renderCareer(pg); } else sfx('tick'); return true;
+    }
+    if (a === 't9reset') {                                  // 全部收回：第一下變成一句話，再按一次才收（點數全部退回來，不花東西）
+      if (!b.classList.contains('ask')) { b.classList.add('ask'); b.textContent = TT('resetAsk', { t: TTg('name', t) }); sfx('tick'); return true; }
+      try { res = E.tr9Reset(C, save.career, t); } catch (e) { console.error(e); }
+      if (res && res.ok) { sfx('skip'); save.career = res.career; persist(); renderCareer(pg); toast(TT('resetDone')); } return true;
+    }
+    return false;
+  }
+  // 暫停「這一趟我帶了什麼」：開局帶的那一派點了哪些（疊的寫幾級）、副修哪一派（照開局快照 run.v9.tal.tree；什麼都沒點＝沒有這一行）
+  function t9RunLines(r) {
+    var T = r.v9 && r.v9.tal && r.v9.tal.tree, V = T && t9View(r.ace), K = T && T[r.ace], out = [];
+    if (V && K) { var L = []; V.rows.forEach(function (R) { R.nodes.forEach(function (N) { if (K[N.id] > 0) L.push(TTg('node', N.id) + (N.max > 1 ? ' ' + K[N.id] : '')); }); }); if (L.length) out.push(TT('runMain', { t: TTg('name', r.ace), list: L.join('、') })); }
+    if (V && T.sub && T.sub !== r.ace) out.push(TT('runSub', { t: TTg('name', T.sub) }));
+    return out;
+  }
+  // 一趟結束的三派點數：這一趟剋中幾次、那條跑到哪、多了幾點（careerRecord 記進 lastGain.tr；沒剋中過的派不列）
+  function trGainOf(per) { var L = T9S.filter(function (t) { return per[t] && per[t].add > 0; }).map(function (t) { var x = per[t]; return { t: t, hits: x.hits, add: x.add, up: x.up, into: x.b.into, need: x.b.need, n: x.b.n }; }); return L.length ? L : null; }
+  function trBarsHTML(L, brief) {
+    return '<div class="t9-bars' + (brief ? ' brief' : '') + '">' + (L || []).map(function (x) {
+      return '<div class="' + T9K[x.t] + (x.up > 0 ? ' up' : '') + '"><b>' + esc(TTg('name', x.t)) + '</b>' + t9Segs(x) + '<span>' + esc(x.up > 0 ? TT('gotPts', { n: x.up }) : x.hits > 0 ? TT('gotHits', { n: x.hits }) : '') + '</span></div>';
+    }).join('') + '</div>';
   }
   // ======================================================================= 派樹（第 D 波棒三；SPEC-D §3.6–§3.7；契約 build3/CONTRACT.md §3；?fac=1 才有）
   //   樂歷頁「派樹」分頁：派別切換（已解鎖的派）→ 熟練（Lv・章・進度條）＋派點 → 三條路線（本派／代價／收藏）× 三層 → 全部重配（只這一派、免費）。
@@ -3325,7 +3465,7 @@
   function FAC() { return E && typeof E.facCfg === 'function' ? E.facCfg(C) : null; }
   function FU(k, o) { var F = FAC(), U = (F && F.ui) || {}; return fill(U[k] || '', o); }
   function facBoot() {
-    UI.fac = QS.fac === '1' && !!FAC() && typeof E.facFxOf === 'function';
+    UI.fac = QS.fac === '1' && !!FAC() && typeof E.facFxOf === 'function' && !(E.tr9Cfg && E.tr9Cfg(C));   // 三棵天賦樹開著＝舊派樹與本派被動收掉（dev/v10/TREE.md「拿掉的」）
     // 第一次觸發被動或代價那手的老闆小提示（tutorial.js 照 C.coachTips 找字；duel.js 只在有派別的對決送 tip_fac）
     if (FAC() && FU('firstTip')) { if (!C.coachTips) C.coachTips = {}; if (!C.coachTips.tip_fac) C.coachTips.tip_fac = FU('firstTip'); }
   }
@@ -4319,7 +4459,7 @@
     if (canCharEdit()) T.push(tile('char', headHTML(mySpec() || 'e0', 32), '捏角色'));
     T.push(tile('shelf', px('14 14', P('#1a120c', 'M0 0h14v14H0z') + P('#c1433a', 'M1 2h2v11H1z') + P('#f3e7cf', 'M3 1h2v12H3z') + P('#2f6fae', 'M5 3h1v10H5z') + P('#d59a2c', 'M6 2h2v11H6z') + P('#5a9c8c', 'M8 1h1v12H8z') + P('#f3e7cf', 'M9 3h2v10H9z') + P('#6a3fa0', 'M11 2h2v11h-2z')), '唱片櫃'));
     T.push(tile('taipei', px('14 14', P('#3f9fa6', 'M0 0h14v14H0z') + P('#e8dcb8', 'M0 2h5v4H0zM7 0h7v5H7zM0 8h6v6H0zM8 7h6v7H8z') + P('#f0c75e', 'M6 0h1v14H6z') + P('#c25700', 'M8 2h4v4H8zM9 6h2v2H9zM9 8h1v1H9z') + P('#fff', 'M9 3h2v2H9z')), '台北'));
-    if (lv && lv.level >= 2) T.push(tile('career', '<b class="lv">' + (lv.level | 0) + '</b>' + (careerPts().left > 0 || treePtsLeft() ? '<i class="cx-dot"></i>' : ''), '樂歷'));
+    if (lv && lv.level >= 2) T.push(tile('career', '<b class="lv">' + (lv.level | 0) + '</b>' + (careerDot() ? '<i class="cx-dot"></i>' : ''), '樂歷'));
     if (dc) T.push(tile('daily', cv && coverSrc(cv) ? '<img alt="" draggable="false" src="' + esc(coverSrc(cv)) + '" onerror="DipCoverErr(this)">' : px('14 14', P('#f0c75e', 'M0 0h14v14H0z') + P('#111', 'M3 3h8v8H3z') + P('#f0c75e', 'M6 6h2v2H6z')), dailyCard() ? '今日推薦' : '集點卡', ' aria-label="' + esc(dc.replace(/\s*▸$/, '')) + '"'));
     h += '<div class="t22-ts">' + T.join('') + '</div>' + (UI.discardedOld ? '<p class="t22-n">規則改版了，舊的存檔已經清掉。</p>' : '') + (UI.migrateFail || UI.poolMissing ? '<p class="t22-n ro">' + esc(SU(UI.migrateFail ? 'migrateFail' : 'poolMissing')) + '</p>' : '');
     return h + '</div>';
@@ -5925,7 +6065,7 @@
       }).then(function () {
         // 第 D 波（SPEC-D §3.6）：第一次解鎖某派＝那派熟練度先蓋兩章（老闆「老客人，先蓋兩個章。」；那派玩過、給過就不再給）
         var pf = null;
-        if (un && careerOk() && E.profFirst) { try { pf = E.profFirst(C, save.career.prof, un); } catch (e) { console.error(e); } if (pf && pf.add > 0) { save.career.prof = pf.prof; persist(); } else pf = null; }
+        if (un && careerOk() && !trUI() && E.profFirst) { try { pf = E.profFirst(C, save.career.prof, un); } catch (e) { console.error(e); } if (pf && pf.add > 0) { save.career.prof = pf.prof; persist(); } else pf = null; }
         go('reward', { said: true });     // 他那句剛說完：領獎畫面不再補說（審查 #2）
         if (un) (brokeOn() ? toastAfter : toast)(TU('unlocked', tierVars(un)), 'gold');   // 領獎畫面再提醒一次（面板收掉之後）。片況（2026-12-24）：播壞了的小卡還開著＝排到它後面
         if (flowT('profSay')) { if (pf) save.seen.profSay = un; if (un) save.seen.tierNew = un; persist(); return; }   // v143 S-11、S-17（新牌桌）：這一頁先讓你挑唱片；蓋章那句回店裡空下來再講，剛解鎖的派下一趟開打前講一次
@@ -6051,7 +6191,7 @@
     var id = out.aceWon, un = out.aceUnlock && TIERS.indexOf(out.aceUnlock) >= 0 ? out.aceUnlock : null, nth = save.seen.bossGift | 0, give = [].concat((C.lines.boss || {}).give || []);
     if (un) tlog('unlock', 'tier', { tier: un, card: id });
     if (isNew) save.seen.bossGift = nth + 1;            // 那一句存在 run.tally.say：重新整理回來還是同一句，不會漏聽
-    if (un && careerOk() && E.profFirst) { try { var pf = E.profFirst(C, save.career.prof, un); if (pf && pf.add > 0) { save.career.prof = pf.prof; if (flowT('profSay')) save.seen.profSay = un; } } catch (e) { console.error(e); } }
+    if (un && careerOk() && !trUI() && E.profFirst) { try { var pf = E.profFirst(C, save.career.prof, un); if (pf && pf.add > 0) { save.career.prof = pf.prof; if (flowT('profSay')) save.seen.profSay = un; } } catch (e) { console.error(e); } }
     if (un && flowT('profSay')) save.seen.tierNew = un;
     var b = { id: id, say: !isNew && (C.lines.boss || {}).own ? '「' + C.lines.boss.own + '」' : nth && give.length ? '「' + give[(nth - 1) % give.length] + '」' : ((C.script.bossDown || [])[0] || {}).text || '' };
     if (!isNew) b.own = 1; else if (un) b.fac = (C.aceTitle || {})[un] || ''; else b.isNew = 1;
@@ -9417,7 +9557,7 @@
     // 第 D 波（SPEC-D §2.8-4）：樂歷那一行＝標題同一列右邊「樂歷 +612 ›」＋細進度條（不多佔一行：375×548 原本就壓到剛好）；點了開明細。升級、抽盤放主鈕之後的過場卡
     var cg = careerOk() ? gainOf(r) : null;
     var cxBtn = cg ? '<button type="button" class="lb-cxp key" data-a="cxp"><span class="t">' + esc(CU('endLine', { n: cg.total })) + '</span>' + careerBar(careerLv()) + '</button>' : '';
-    if (on15 && !(UI.careerQ || []).length && Array.isArray(r.cxq)) UI.careerQ = r.cxq.filter(function (x) { return x && (x.lv || x.prof || x.tierOpen > 0); });   // 還沒看過升級那張面板就重新整理：接著等第一下
+    if (on15 && !(UI.careerQ || []).length && Array.isArray(r.cxq)) UI.careerQ = r.cxq.filter(function (x) { return x && (x.lv || x.prof || x.tr || x.tierOpen > 0); });   // 還沒看過升級那張面板就重新整理：接著等第一下
     if (on15) return endPage15(r, { sum: sum, lostEn: lostEn, cpLine: cpLine, cg: cg, cxBtn: cxBtn });
     if (flowT('end')) return endPage10(r, { sum: sum, lostEn: lostEn, got: got, ace0: ace0, keep: keep, near: near, cpLine: cpLine, cg: cg, cxBtn: cxBtn, cam: cm });   // v143 S-05：新牌桌的結算頁
     var h = '<div class="lb-scroll"><div class="lb-pad"><div class="lb-endhero"><div class="cx-hrow"><div class="lb-h1">' + esc(S.title || '') + '</div>' + cxBtn + '</div>' +
@@ -9717,7 +9857,7 @@
     UI.offs.push(function () { clearInterval(iv); });
   }
   // 「去點天賦」：直接開到天賦那一頁（S-17；原本停在上次看的分頁＝常常是「階梯與熟練度」）
-  function openTalent() { if (UI.careerTab !== 'tree') UI.careerTab = 'talent'; openPage('career'); }
+  function openTalent() { if (trUI()) { var o = [save.lastAce].concat(T9S).filter(function (t) { return T9S.indexOf(t) >= 0 && t9Can(t9View(t)); }); UI.t9 = o[0] || (talDot(talView()) ? 'shop' : save.lastAce); } if (UI.careerTab !== 'tree') UI.careerTab = 'talent'; openPage('career'); }
   // ---- 一趟留一張（店主 11-13 §0；§1 裁定 6）：候選＝這一趟進過包包的（獎勵、買的、特價箱的；送的、種子不算）＋客人掉落（獎勵候選，沒拿的也算）；
   //   已經擁有的、頂點卡不列（engine.keepCandidates）。可以不拿。拿了＝擁有、src 'run'（店內取得：金框），一趟只能一次（engine.keepOne：run.kept）
   function keepIds(r) { return E.keepCandidates(r, C, save.shelf); }

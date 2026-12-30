@@ -841,7 +841,7 @@
     S.drop = null;
     var lx = qs('.st-lxs', S.slot); if (S.live && lx) lx.appendChild(S.live);
     // 跨過一級那一刻的字在頂列放不下（中繼點 4 顆月亮＋錢）：市集頂列換短的（照樣寫「樂歷」；點了收回原本那行照 ui）
-    if (S.live && S.live.classList.contains('up') && U('mkLiveUp')) { var lt = qs('.t', S.live); if (lt) { lt.textContent = U('mkLiveUp', { n: S.live.getAttribute('data-lv') }); if (N9() && U('mkLiveUpS') && lt.scrollWidth > lt.clientWidth + 1) lt.textContent = U('mkLiveUpS', { n: S.live.getAttribute('data-lv') }); } }
+    if (S.live && S.live.classList.contains('up') && U('mkLiveUp') && !S.live.hasAttribute('data-plain')) { var lt = qs('.t', S.live); if (lt) { lt.textContent = U('mkLiveUp', { n: S.live.getAttribute('data-lv') }); if (N9() && U('mkLiveUpS') && lt.scrollWidth > lt.clientWidth + 1) lt.textContent = U('mkLiveUpS', { n: S.live.getAttribute('data-lv') }); } }
     lightUp(isleLit());
     fitPick('market');
     H.auto(function () {
