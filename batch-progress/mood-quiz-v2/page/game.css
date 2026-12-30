@@ -44,7 +44,11 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 #hear{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #snd{min-height:44px;padding:0 8px;margin-left:auto;font:400 15px/1 var(--px);color:var(--dim)}
 #res2{max-width:600px;margin:14px auto 0}
-#oh{font:400 17px/1.5 var(--px);color:var(--hot);margin-bottom:14px}
+#three{display:grid;gap:12px;margin:0 0 30px}
+#three div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:0 14px;align-items:baseline}
+#three dt{font:400 15px/1.7 var(--px);color:var(--dim)}
+#three dd{margin:0;font:400 17px/1.7 var(--sans);color:#f1ebd6;text-wrap:pretty}
+#oh{font:400 17px/1.5 var(--px);color:var(--hot);margin-bottom:14px;scroll-margin-top:68px}
 .lead{font:400 16px/1.5 var(--px);color:var(--dim)}
 #mood{font:400 clamp(44px,13vw,64px)/1.2 var(--px);color:var(--hot);overflow-wrap:anywhere}
 #say2{margin-top:14px;font:400 clamp(22px,6vw,28px)/1.45 var(--px);color:#fff3c8;text-wrap:balance}
@@ -62,7 +66,9 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 #said{margin-top:32px;font:400 19px/1.5 var(--px);color:var(--hot)}
 #how{margin-top:22px;border-block:2px solid var(--line)}
 #how>div{padding-bottom:18px;color:var(--dim);font:400 16px/1.8 var(--sans)}
+#how p+p{margin-top:10px}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin-bottom:12px}
+.bar b{grid-column:1/-1;font:400 15px/1.5 var(--px)}
 .bar i{grid-column:1/-1;height:8px;background:linear-gradient(var(--dim) 0 0) 0/var(--w) 100% no-repeat #1c1a21}
 .bar.hit{color:var(--hot)}.bar.hit i{background-image:linear-gradient(var(--hot) 0 0)}
 summary{min-height:58px;display:flex;align-items:center;gap:10px;cursor:pointer;font:400 19px/1.4 var(--px);color:#fff3c8;list-style:none}
@@ -72,6 +78,6 @@ summary::before{content:'＋';color:var(--hot)}
 @media(hover:hover){#opts button:hover,.go2 button:hover{border-color:#fff3c8}}
 @media(min-width:900px){#game{min-height:min(calc(100svh - 52px),740px)}.play{max-width:none}#ask1{max-width:540px;margin-inline:auto}}
 @media(prefers-reduced-motion:no-preference){.in{animation:in .3s steps(5)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
-.seq>*{animation:up .45s steps(6) both;animation-delay:calc(var(--i,0)*1s)}@keyframes up{from{opacity:0;transform:translateY(12px)}}
-.seq .disc{animation:out .7s 2.5s steps(9) both}@keyframes out{from{transform:none}}
+.seq>*,.seq #three>div{animation:up .45s steps(6) both;animation-delay:calc(var(--i,0)*1s)}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.seq .disc{animation:out .7s calc((var(--z,0) + 2.5)*1s) steps(9) both}@keyframes out{from{transform:none}}
 .jolt{animation:jolt .42s steps(4) 4}@keyframes jolt{25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,2px)}75%{transform:translate(2px,3px)}}}
