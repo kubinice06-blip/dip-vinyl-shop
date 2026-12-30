@@ -160,7 +160,7 @@ for (const [W, H] of SIZES) {
   const look = page => C(page, () => { const v = s => [...document.querySelectorAll(s)].filter(e => { const q = e.getBoundingClientRect(); return q.width > 2 && q.height > 2 && getComputedStyle(e).opacity > .2; }).map(e => e.innerText.replace(/\s+/g, ' ').trim()); return { o: v('.ds-say.owner').join('|'), t: v('.lb-toast:not(.out):not(.cash)').join('|'), c: v('.pl-pop.on').join('|'), s: v('.lb-sheet').join('|').slice(0, 40) }; });
   if (want(5)) try {
     const PL = "s.plant = { v: 1, st: 1, g: 0, w: 3, buds: [], ear: { c: 0, o: 0, h: 0 }, heard: 6, col: null, at: 'x', pend: { st: 0, g: 0 }, wn: 1, said: true, hint: true }; s.v8 = {};";
-    const A = await open(W, H, { pos: 4, hp: 9, money: 4300, seen: { v8ask: false, bossSay: false }, patch: 'const t = r.ace; s.seen.ace2 = s.seen.ace2 || {}; s.seen.ace2[t] = 1; s.seen.ace2Say = t;' + PL }), F = await FL(A.page), page = A.page;
+    const A = await open(W, H, { pos: 5, hp: 9, money: 4300, seen: { v8ask: false, bossSay: false }, patch: PL }), F = await FL(A.page), page = A.page;   // 傳說藏家來了那一句
     await waitScreen(page, 'night'); const seq = []; let last = '', most = 0, tapped = false, saidAt = 0, held = null; const t0 = Date.now();
     while (Date.now() - t0 < 15000) {
       const L = await look(page), on = ['o', 't', 'c', 's'].filter(k => L[k]); most = Math.max(most, on.length); const k = on.map(x => x + ':' + L[x].slice(0, 26)).join('＋'); if (k !== last) { last = k; seq.push(k || '（安靜）'); }
@@ -168,20 +168,12 @@ for (const [W, H] of SIZES) {
       if (saidAt && !tapped && Date.now() - saidAt > 4200) { held = !!L.o; tapped = true; const q = await C(page, () => { const e = document.querySelector('.ds-say.owner.wait'); if (!e) return null; const r = e.getBoundingClientRect(); return [r.right - 26, r.top + r.height / 2]; }); if (q) await page.touchscreen.tap(q[0], q[1]); }
       if (tapped && L.c) break; await sleep(150);
     }
-    const nm = await C(page, () => { const E = window.DipLabEngine; return ''; });
-    rec('5a', most === 1 && held === true && seq.some(x => /^o:/.test(x)) && seq.findIndex(x => /^c:/.test(x)) > seq.findIndex(x => /^o:/.test(x)) && seq.some(x => x.includes(F.ace2Say.split('{')[0].slice(0, 6))), { 同時最多: most, 等點: held, 順序: seq });
+    rec('5a', most === 1 && held === true && seq.some(x => /^o:/.test(x)) && seq.findIndex(x => /^c:/.test(x)) > seq.findIndex(x => /^o:/.test(x)) && seq.some(x => x.startsWith('o:') && x.includes(F.bossSay.split('{')[0].slice(0, 6))), { 同時最多: most, 等點: held, 順序: seq });
     await A.ctx.close();
-    // 點小封面＝開「帶哪一張？」
-    const B2 = await open(W, H, { pos: 4, hp: 9, money: 4300, patch: 'const t = r.ace; s.seen.ace2 = s.seen.ace2 || {}; s.seen.ace2[t] = 1; s.seen.ace2Say = t; s.v8 = {};' }); await waitScreen(B2.page, 'night');
-    const cv = await B2.page.waitForSelector('.ds-say.owner .say-cv', { timeout: 9000 }).catch(() => null); await sleep(700); const q2 = cv && await cv.boundingBox(); if (q2) await press(B2.ctx, B2.page, [q2.x + q2.width / 2, q2.y + q2.height / 2]); await sleep(700);
-    const pick = await C(B2.page, () => { const s = document.querySelector('.lb-sheet'); return s ? s.innerText.replace(/\s+/g, ' ').slice(0, 80) : null; });
-    rec('5b', !!pick && /帶哪一張/.test(pick), { 點封面開: pick }); await B2.ctx.close();
-    // 剛解鎖的派：下一趟第 1 位前講一次
-    const D = await open(W, H, { pos: 1, hp: 14, money: 1000, ownAces: ['hall', 'pearl'], patch: "s.seen.tierNew = 'pearl'; s.v8 = {};" }); await waitScreen(D.page, 'night');
-    const line = await C(D.page, () => window.DipLabContent.aceTitle.pearl), ok5 = await D.page.waitForFunction(t => [...document.querySelectorAll('.ds-say.owner')].some(e => e.innerText.replace(/\s/g, '').includes(t)), fill(F.tierSay, { name: line }).replace(/\s/g, ''), { timeout: 9000 }).then(() => true, () => false);
-    await sleep(700); await C(D.page, () => { const e = document.querySelector('.ds-say.owner.wait'); if (e) e.click(); }); await sleep(600);
-    const g5 = await C(D.page, () => ({ mark: window.__lab.save.seen.tierNew || null, say: !!document.querySelector('.ds-say.owner.wait') }));
-    rec('5c', ok5 && !g5.mark, { 說了: ok5, 記號: g5.mark }); await D.ctx.close();
+    // 又多一張名盤、剛解鎖一派：老闆不再提醒（2026-12-30：送的那一頁跟開局那一頁自己就挑得到），舊存檔留著的記號也清掉
+    const D = await open(W, H, { pos: 1, hp: 14, money: 1000, ownAces: ['hall', 'pearl'], patch: "s.seen.tierNew = 'pearl'; s.seen.ace2 = { hall: 1 }; s.seen.ace2Say = 'hall'; s.v8 = {};" }); await waitScreen(D.page, 'night'); const says = [];
+    for (let k = 0; k < 24; k++) { const t = await C(D.page, () => [...document.querySelectorAll('.ds-say.owner,.lb-toast:not(.out)')].map(e => e.innerText.replace(/\s+/g, '')).join('|')); if (t && !says.includes(t)) says.push(t); await sleep(250); }
+    const g5 = await C(D.page, () => ['tierNew', 'ace2', 'ace2Say'].filter(k => k in window.__lab.save.seen)); rec('5b', !g5.length && !says.some(x => /名盤|換派|冷門流/.test(x)), { 舊記號: g5, 說了: says }); await D.ctx.close();
   } catch (e) { rec(5, false, 'threw ' + (e.stack || e)); }
 
   // ---------------------------------------------------------------- 6 D-11 後半
@@ -230,7 +222,7 @@ for (const [W, H] of SIZES) {
     await passTally(page); for (let k = 0; !up && k < 100; k++) { if (await page.$('.lt-c.up')) up = await C(page, () => Date.now()); else await sleep(100); }   // v143：木箱等你點（4 秒沒點才自己開），老闆那句會先到：等到真的翻開那一刻
     rec('8a', !!got && got.in && got.box[1] <= got.vw, got || '沒看到那句'); rec('8b', !(await cut(page, '.lb-worn.s')).length, { 標題那格: await T(page, '.lb-worn'), 切: await cut(page, '.lb-worn.s') });
     const pre = await C(page, ids => { const C0 = window.DipLabContent; const p = window.__lab.run.pending; return (p && p.cards || []).map(id => { const c = C0.cards[id], u = c.localCover || c.coverUrl || ''; const h = (window.__img || []).find(x => x[1] === u); return h ? h[0] : 0; }); });
-    const un8 = await C(page, () => [window.__lab.save.seen.tierNew || null, window.__lab.save.seen.profSay || null]); rec('8d', !!un8[0] && un8[0] === say8 && un8[1] === say8, { 預告: say8, 真的解鎖: un8[0], 蓋章那句等回店裡講: un8[1] });
+    const un8 = await C(page, t => { const s = window.__lab.save, id = window.DipLabContent.aces[t]; return [window.DipLabEngine.unlockedTiers(window.DipLabContent, x => !!(s.shelf[x] && s.shelf[x].own), { start: 'hall' }).includes(t), !!(s.shelf[id] && s.shelf[id].own)]; }, say8); rec('8d', un8[0] && un8[1], { 預告: say8, 真的解鎖: un8[0], 那一派第一張也有了: un8[1] });
     rec('8c', pre.length > 0 && !!up && pre.every(t => t && t <= up), { 先抓的早幾毫秒: up ? pre.map(t => (t ? up - t : null)) : '沒翻' }); await ctx.close();
   } catch (e) { rec(8, false, 'threw ' + (e.stack || e)); }
 

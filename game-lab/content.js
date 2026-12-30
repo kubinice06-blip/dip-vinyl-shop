@@ -3,7 +3,7 @@
  * 瀏覽器：讀 window.DipLabCards（cards.js 先載入）、window.DipLabPool（cards-pool.js，可沒有）與 window.DipLabBins（bins.js，可沒有），輸出 window.DipLabContent，
  *   並把 window.DipLabCards 換成展開後的整池（C.cards；cardinfo.js、stage.js 呼叫當下才讀它）。
  * Node：require('./cards.js')、try require('./cards-pool.js')、try require('./bins.js')，module.exports = 同一份物件；展開後再 try 套 ./cards-media.json（封面、試聽）。
- *   require('./cards.js') 永遠只有核心 368 張（C.cards 是另一個新物件）；要整池一律讀 require('./content.js').cards。
+ *   require('./cards.js') 永遠只有核心 379 張（C.cards 是另一個新物件）；要整池一律讀 require('./content.js').cards。
  * 只有資料，沒有邏輯；engine.js 只讀不改。
  *
  * v4：三相剋＋門檻 N=2（被剋方高 2 星以上剋不動，改比星）、對手暗選（提示＋誠實度，會唬人）、王牌 7 星（一場一次；沒有「不會被剋」，FIXLIST 2）、
@@ -27,7 +27,7 @@
   var node = typeof module === 'object' && module.exports;
   var cards = node ? require('./cards.js') : root.DipLabCards;
   var bins = node ? (function () { try { return require('./bins.js'); } catch (_) { return {}; } })() : root.DipLabBins;
-  // 精選新卡（第 B 波 SPEC-B §1.3；cards-pool.js，bake-cards.mjs --pool-only 產生）：沒有＝只有核心 368 張（dev harness 不載；正式頁沒載到 C.poolLoaded false → ui.js 整份唯讀）
+  // 精選新卡（第 B 波 SPEC-B §1.3；cards-pool.js，bake-cards.mjs --pool-only 產生）：沒有＝只有核心 379 張（dev harness 不載；正式頁沒載到 C.poolLoaded false → ui.js 整份唯讀）
   var pool = node ? (function () { try { return require('./cards-pool.js'); } catch (_) { return null; } })() : (root.DipLabPool || null);
   var content = factory(cards || {}, bins || {}, pool);
   if (node) {
@@ -42,7 +42,7 @@
   'use strict';
   var C = {};
   C.version = 'lab-4';
-  // 卡池（第 B 波 SPEC-B §1.2／§1.3）：核心 368 張（cards.js）＋精選新卡（cards-pool.js 展開，pool: true）。C.cards 是新物件（不改 cards.js 的匯出）。
+  // 卡池（第 B 波 SPEC-B §1.2／§1.3）：核心 379 張（cards.js；368 張＋2026-12-30 新名盤的 11 張）＋精選新卡（cards-pool.js 展開，pool: true）。C.cards 是新物件（不改 cards.js 的匯出）。
   C.cards = Object.assign({}, CARDS);
   // 卡片 id（第 B 波 SPEC-B §1.1）：一律是主站 catalogId＝(藝人+'|'+專輯).toLowerCase()、斜線換連字號（＝主站 index.html cardIdOf、bake-cards.mjs catalogId、
   //   dip-tune.js idOf、主站唱片櫃 Firestore 文件 id）。含 | 與空白，可能有 ' " & + % 等字元：進網址要 encodeURIComponent、進 CSS 選擇器要 CSS.escape。
@@ -159,9 +159,9 @@
   // 王牌、老闆送的四張（§4.2）、特價箱（§4.3）。每一趟包包開局＝老闆四張（第二趟起種子佔掉幾格）；特價箱挑三張後 7 張；包包不限張數（店主 11-16；engine CFG.bagMax＝Infinity），一趟結束才重置
   // ===================================================================
   C.aces = { hall: "radiohead|ok computer", pearl: "barney wilen|zodiac", heresy: "swans|filth" };
-  // 第 D 波（SPEC-D §3.1；預設就換，不跟旗標）：流派名＝經典流／冷門流／異端流（店主 11-16 定的新名稱，原本括號帶著的「殿堂（經典）」拿掉）；
+  // 第 D 波（SPEC-D §3.1；預設就換，不跟旗標）：流派名＝經典流／冷門流／硬蕊流（店主 11-16 定的新名稱，原本括號帶著的「殿堂（經典）」拿掉；硬蕊流原本叫異端流，2026-12-30 起跟店主說的、天賦頁一樣）；
   //   一字圖示 aceIcon（比／借／拆：對決頂欄王牌格旁、開局派系卡）。殿堂／流亡／異端只留給頂點卡等級名（apexTierName：唱片櫃頂點卡標、C.apexTrial 的 grade）
-  C.aceTitle = { hall: '經典流', pearl: '冷門流', heresy: '異端流' };    // 流派名（{title}；挑王牌面板、解鎖、換王牌那行）
+  C.aceTitle = { hall: '經典流', pearl: '冷門流', heresy: '硬蕊流' };    // 流派名（{title}；挑王牌面板、解鎖、換王牌那行）
   C.aceIcon = { hall: '比', pearl: '借', heresy: '拆' };
   C.apexTierName = { hall: '殿堂', pearl: '流亡', heresy: '異端' };      // 頂點卡等級名（唱片櫃、卡角的章；原本借用 aceTitle）
   // 新手推薦標（SPEC-D §3.9，§14-1 建議 B）：只在序章第一次挑派時標；冷門「新手推薦」、經典「前期較難」，異端不標（不寫機率、百分比；不跟 ?fac=1）
@@ -697,8 +697,8 @@
       titleFmt: '{t}級', titleLine: '稱號：{t}',
       // 第 A 波 4（演出與字）：對決頂欄離最遠紀錄 3 位內（{n}＝再贏幾位才破）；打贏時大章下的連勝（{n}＝打贏這位之後的連勝）；剩 1–2 聲望贏下的大章
       toRecord: '再贏 {n} 位破紀錄', streak: '連勝 +1（{n} 連勝）', closeWin: '險勝！',
-      // 流派解鎖（店主 11-16「流派的頂點卡要透過遊戲蒐集才能解鎖」）：新玩家只有第一次挑的那派（初始流派），其他派打倒傳說藏家才解鎖（被剋鏈：冷門流→經典流→異端流→冷門流）。
-      //   {title}＝經典流／冷門流／異端流（C.aceTitle）、{axis}＝經典／冷門／硬蕊、{icon}＝比／借／拆。第 D 波（SPEC-D §3.1）：名字本身就帶軸，樣板拿掉「派」與「（{axis}）」
+      // 流派解鎖（店主 11-16「流派的頂點卡要透過遊戲蒐集才能解鎖」）：新玩家只有第一次挑的那派（初始流派），其他派打倒傳說藏家才解鎖（被剋鏈：冷門流→經典流→硬蕊流→冷門流）。
+      //   {title}＝經典流／冷門流／硬蕊流（C.aceTitle）、{axis}＝經典／冷門／硬蕊、{icon}＝比／借／拆。第 D 波（SPEC-D §3.1）：名字本身就帶軸，樣板拿掉「派」與「（{axis}）」
       aceLocked: '打贏傳說藏家解鎖',                                  // 挑王牌面板：鎖住那派封面下面那行；點老闆小選單「換一張王牌」換不了時的小字
       aceLockedNote: '{title}還鎖著，打贏傳說藏家解鎖。',               // 挑王牌面板：點了鎖住的那派，說明那行
       aceSwapNone: '其他流派還鎖著',                                  // 點老闆小選單：只有一派能挑時，「換一張王牌」改成這句（按不下去）
@@ -706,7 +706,7 @@
       firstPickNote: '挑了就是初始流派。其他兩派，打贏傳說藏家解鎖。',   // 序章 O9 挑王牌（新玩家第一次挑）：說明那行最後一行（審查 11-16：這一挑會定下初始流派，原本沒講）
       lockHint: '其他流派還鎖著：打贏傳說藏家，解鎖{title}。',   // 只解鎖一派時，第 1 位開打前的一次性吐司（第一晚等老闆四句看完才出；同一次櫃檯賣給老闆的提示出了就不出、下次再說；save.seen.unlockHint）
       unlocked: '解鎖了{title}',                                       // 打倒傳說藏家、他那張讓新的一派解鎖（送牌那段的大字、吐司）
-      unlockedSub: '下一趟開局，點老闆就能換。',
+      unlockedSub: '下一趟開局就能選。',
       newOwn: '新收藏',                                                // 送牌那段封面角的章：這張是新收進「我的收藏」的（原本的章寫「新認識」）
       unlockProg: '流派 {n}／3',                                       // 標題畫面紀錄那行、唱片櫃：解鎖進度
       unlockNext: '下一派：{title}',                                   // 接在進度後面：下一次打倒傳說藏家會解鎖哪一派
@@ -1941,7 +1941,7 @@
       fromBag: '進過背包',
       fromDrop: '客人掉的',
       shelfOwn: '我的收藏 {n} 張',
-      shelfOwnSub: '可以帶來開局；名盤只展示。',
+      shelfOwnSub: '可以帶來開局；名盤跟著流派挑。',
       shelfOwnEmpty: '還沒有收藏。挑過的名盤那組、每一趟帶走的，都會收進來。',
       shelfKnown: '認識過 {n}／{total}',
       shelfKnownSub: '客人丟的、你收的、老闆送的都算。',            // 360／375 寬也排一行（審查 #9）
@@ -2524,9 +2524,9 @@
       seven: '帶 {n} 星', eliteRelic: '達人：難一點。贏了錢更多，也能改拿一件配件。', flat: '品味 0、底氣 0：照星數扣。',
       cpShort: '離中繼點 {n} 位', cpInfo: '中繼點：走到那裡，下一趟可以從那裡開始。', retryInfo: '輸了，老闆會幫你說情，同一位再打一次，一趟一次。', retryUsed: '這一趟的用掉了。', cpToast: '中繼點：第 {n} 位。下一趟可以從這裡開始。',
       bossSay: '他是藏家，手上有 {n} 星。贏了，木箱給你挑。',
-      // 一次一件新事（S-11、S-17）：回到店裡老闆講的，一位最多一句、等點。ace2Say 旁邊放小封面（點了開「帶哪一張？」），ace2Sub 是封面下的小字；tierSay＝剛解鎖的那一派、下一趟第 1 位開打前講一次；
+      // 一次一件新事（S-11、S-17）：回到店裡老闆講的，一位最多一句、等點。想換名盤、流派開了＝不講（2026-12-30 起開局那一頁就挑得到；店主「整體不用這麼多提示」）；
       //   profSay＝第一次解鎖某派送的兩個章（引擎 profFirst.stamps），開木箱那頁不講了，之後回店裡空下來才講
-      ace2Say: '你老播同一張。《{album}》也拿去聽聽。', ace2Sub: '點封面，挑要帶哪一張', tierSay: '{name}開了，想換就點我。', swapSay: '想換名盤，點我。', sellSay: '背包越塞越滿？拿來櫃檯賣給我，半價。',
+      sellSay: '背包越塞越滿？拿來櫃檯賣給我，半價。',
       profSay: '{name}的章，我先幫你蓋兩個。樂歷頁看得到。',
       // 樂歷頁（S-17）：what 接在「改了下一趟開局才算」前面；favHow＝本命空格底下（{n}＝要本命的那一排有幾格）；pick／pickFav＝有點數、又有東西點得下去（別格還點不下去＝先挑本命）。fastTip＝第一趟結束講一次
       tal: { what: '玩越多趟，樂歷越高，下一趟開局多一點東西。', favHow: '挑一箱，下面 {n} 格都照這一箱給。', pick: '有 {n} 點，先挑一格。', pickFav: '有 {n} 點，先挑一箱當本命。' },
@@ -3080,7 +3080,7 @@
       washed: '《{album}》洗好了', washedSub: '第一次播多 1 星', washedN: '{k} 張都洗好了', washedLast: '多 1 星，下次洗不動了',
       flip: '翻開他掉的{n}張 ▸', flipNew: '翻開{n}張全新的 ▸', flipSame: '翻開{n}張{a} ▸', back: '回店裡 ▸', num: '零一二三四五六七八九',
       // 打贏傳說藏家
-      round: '第 {n} 輪，五位都打贏了', roundCut: '第 {n} 輪，打贏了傳說藏家', give: '《{album}》送你', giveOwn: '他又給你一次《{album}》', unlock: '解鎖了{fac}，下一趟點老闆就能換', giveNew: '收進唱片櫃了', top: '最漂亮', lid: '掀開他的木箱 ▸',
+      round: '第 {n} 輪，五位都打贏了', roundCut: '第 {n} 輪，打贏了傳說藏家', top: '最漂亮', lid: '掀開他的木箱 ▸',
       // 每一位一個小詞（一輪裡不重複；由上往下第一個符合的）
       w: { close: '險勝', up: '以小贏大', read: '看穿他', ace: '名盤收尾', chain: '連剋三次', clean: '沒被剋', quick: '速戰速決', ok: '贏下來了', again: '第二次才贏' },
       // 一趟結束
@@ -4137,9 +4137,9 @@
         { id: 'c1', name: '翻箱人', soon: 'later', text: '打贏多翻一張可以挑。' },
         { id: 'c2', name: '尋寶眼光', soon: 'apex', text: '藏家的木箱更常翻到本派的頂點唱片。' },
         { id: 'c3', name: '雙唱盤', soon: 'apex', text: '可以帶兩張頂點唱片上場。' } ] },
-    heresy: { name: '異端流', icon: '拆', deepCell: 'honest',
+    heresy: { name: '硬蕊流', icon: '拆', deepCell: 'honest',
       tagline: '賭他在唬，拆穿他。', passive: '他唬你、你剛好剋中（拆穿）：多扣 1，回 2 聲望。', cost: '比星輸：多扣 1。',
-      read: '賭他在唬；他少唬的時候就信。', first: '異端流：拆穿多扣 1、回 2 聲望；比星輸多扣 1。',
+      read: '賭他在唬；他少唬的時候就信。', first: '硬蕊流：拆穿多扣 1、回 2 聲望；比星輸多扣 1。',
       fx: { critMult: 1, critPre: 1, critHeal: 2, loseCost: 1 },
       picks: [
         { id: 'x_crack', name: '破音', op: 'critPrePlus', n: 1, text: '拆穿那手再多扣 1。' },
@@ -4687,7 +4687,7 @@
   C.v9EggTg = 'throbbing gristle|20 jazz funk greats';
   // v10 王牌融進牌桌（店主 2026-12-22「現在的王牌模式無法融入遊戲…」；規格 dev/v10/SPEC.md、裁定 dev/v9/build/RULINGS.md 63 起；引擎＝assistCfg 那一層覆蓋）。
   //   ⚠⚠ on 關掉（畫面 ?v9=0、sim --v9 off 也會關）＝王牌整套回到 C.assist／C.v7.flip（名單、能力、翻面、教學第六手丟 7 星）。這一塊不進快照：進行中的一趟下一場開打就換過來。
-  //   list  每派四張：第一張＝老闆在開場送你的那一張（跟 C.aces 同一張，從教學一路帶下去）；後面三張＝用過王牌再打贏 need 那幾場老闆才給。keep＝退出名單、但舊存檔已經帶著的照樣能用
+  //   list  每派十張：第一張＝老闆在開場送你的那一張（跟 C.aces 同一張，從教學一路帶下去）；其他九張＝打贏傳說藏家送的（give）。keep＝退出名單、但舊存檔已經帶著的照樣能用
   //   abil  六張都是「這一手就看得到」：回聲望、封住他說要出的那張（重說）、剋得動、拿走他手上最大的、掀開他真的要出的那張。text＝大封面上那句（一句話；數字要跟 params 一樣，check-content ace10Problems 驗）；short＝王牌格下緣那一行（≤6 字）
   //   flip  A 面、B 面（每一張同一條）：這一場第一次看穿他（用王牌之前也算）＝翻到 B 面、可以再用一次；lvHit＝Lv1／2／3 用 B 面那一手剋中多扣幾（都是 0＝升級不加東西；立功照記在 save.aceXp、畫面不寫 Lv）；read＝他照實出、但你讀對他想躲的那一手也算看穿；open＝王牌掀開來看的那一手算不算（不算）
   // ===================================================================
@@ -4702,7 +4702,10 @@
         "非常階段|蔵六の奇病", "peter brötzmann|machine gun", "ryoji ikeda|+--", "pierre henry|variations pour une porte et un soupir", "death grips|exmilitary", "jonathan nott|ligeti: atmosphères - lontano"]
     },
     keep: ["les rallizes dénudés|'77 live"],
-    need: [3, 8, 15], // 同一派的第二、三、四張：播了名盤又打贏，累積幾場老闆就給一張（那一派每一張加起來；畫面照 save.aceXp 算，引擎沒有這條規則；店主 2026-12-29「再各規劃兩張」「開始動工」）
+    // 給片（店主 2026-12-30「應該是每打贏一次傳說藏家就給一張專輯 當下可以選擇換卡 然後未來玩家開局選流派後可以選不同專輯」）：打贏傳說藏家一定送一張還沒有的名盤——先給這一趟這一派的，收齊了才給別派；
+    //   開打前那一頁看得到是哪張、當場選「換這張」或「先帶原本的」；之後只有開局（選流派那一頁）換得了。解鎖別派照舊：他那張 7 星＝那一派的第一張。拿掉＝名單上的一開始都有
+    give: true,
+    first: { hall: "michael jackson|thriller", pearl: "fraction|moon blood", heresy: "discharge|hear nothing see nothing say nothing" },   // 那一派只有第一張的人，第一次拿到的固定這一張（一句話就懂的先來）；之後不照順序
     openAt: 1,        // 第幾位客人開場，台上就是開局那五張（老闆送的；店主「教學送的後來也沒有出現在遊戲裡」）。拿掉＝照舊洗
     abil: {
       "radiohead|ok computer": { id: 'okc-airbag', name: '安全氣囊', text: '補回這場最痛的那一下，2 到 4 聲望。', short: '補回聲望', timing: 'hand', op: 'heal', params: { n: 2, back: true, cap: 4 }, hold: null },
@@ -4785,15 +4788,15 @@
     //   七手：1 比星數 → 2 冷門剋經典 → 3 經典剋硬蕊 → 4 自己挑一張剋得到他的 → 5 經典那張寫「被剋」，改出硬蕊就變「剋他」 → 6 差 2 星以上剋不動 → 7 先播王牌、照樣出一張（三派各一套，沒有王牌就難、播了就通）
     //     經典流：第 6 手剛被扣聲望 → OK Computer 補回來，再拿大地剋他（−4）
     //     冷門流：第 6 手那張百大專輯他再出一次 → Zodiac 之後台上五張都剋得動，隨你挑（扣大的那個星數 5）
-    //     異端流：他說經典（say），真的要出的是硬蕊 → Filth 掀開來看，再拿經典剋（−5）
-    //   six[派]：swap＝第 5 手換屬性那一手（他出什麼、提示、你要打開哪張改出哪一種；pick.swap:true＝那張先照它最高的屬性標「被剋」，按了「或改出」才換）；其他是第 7 手：hp＝他開場聲望；play.pull＝那張還在他牌堆裡就先抽上來；play.lead＝他嘴巴說的是哪一張（異端流：還是第 6 手那張百大專輯，台上「難剋」的照樣難剋，不會同一張忽然變「剋他」）；again＝你出過的照這個順序回到手上（不洗）；keep＋pick 'last'＝第 6 手剛出的那張馬上回到手上
+    //     硬蕊流：他說經典（say），真的要出的是硬蕊 → Filth 掀開來看，再拿經典剋（−5）
+    //   six[派]：swap＝第 5 手換屬性那一手（他出什麼、提示、你要打開哪張改出哪一種；pick.swap:true＝那張先照它最高的屬性標「被剋」，按了「或改出」才換）；其他是第 7 手：hp＝他開場聲望；play.pull＝那張還在他牌堆裡就先抽上來；play.lead＝他嘴巴說的是哪一張（硬蕊流：還是第 6 手那張百大專輯，台上「難剋」的照樣難剋，不會同一張忽然變「剋他」）；again＝你出過的照這個順序回到手上（不洗）；keep＋pick 'last'＝第 6 手剛出的那張馬上回到手上
     //     hp 22／23／23 與 again：三派 × 特價箱每一種挑法 × 第 4 手每一張挑得下去的，都在第 7 手剛好倒、第 6 手台上沒有一張寫「剋他」、你沒有歸零（test/v12-t.test.mjs 全部走一遍）
     //   steps 的寫法照 C.tutorial.steps（標記 新），多的幾種（tutorial.js 檔頭有完整說明）：
     //     操作步的泡泡都放空的地方（bubble 'free'，多半是舞台那一塊）：不蓋台上那排的標籤、打開後底下那排、你的聲望；指哪裡有金框和手指
     //     字裡的 {p}＝你那張的星數、{e}＝他那張的、{d}＝這一手扣掉的、{hp}＝他現在的聲望（照這一手的結果代入，不寫死）
     //     allow.free 'win'＝自己挑：寫「剋他」的都收（打開後改出別種、還是「剋他」也收）；best＝那一派只收星數最多的那張
     //       （冷門流：1000 Fragments 不在第 4 手出掉的話，第 6 手台上會多一張「剋他」，跟老闆要教的「難剋」打架）
-    //     when＝有才走的步：'lose' 台上有「被剋」／'nolose' 沒有（異端流特價箱沒挑經典的時候）、'alt' 要教的那一色不是那張先選的那一色、'far' 差 2 星以上才靠王牌剋動／'near' 本來就剋得動
+    //     when＝有才走的步：'lose' 台上有「被剋」／'nolose' 沒有（硬蕊流特價箱沒挑經典的時候）、'alt' 要教的那一色不是那張先選的那一色、'far' 差 2 星以上才靠王牌剋動／'near' 本來就剋得動
     //     target 的 t:…＝牌桌上沒有名字的那幾塊（兩條聲望、最左邊那張「被剋」、台上那一排、虛線那張、掀開的那張…）
     //     bubble／keep／look 也能照派寫（{ heresy: … }）；只框相剋圖（target 只有 'tri'）的那一句：泡泡放舞台、他說要出的那張封套也亮（tutorial.js stepsFor——圖就貼在封套底下、他那句話旁邊，泡泡貼著圖一定蓋到一樣）
     //   words＝第 1–6 手台上看得到哪幾種標籤（一手多教一個；第 7 手全部）：hooks.tut.words() 給 duel.js
@@ -4906,14 +4909,17 @@
       pick: '這張是你的名盤，一場幫你一次。', pickAb: '{text}',
       flip: '看穿他，翻到 B 面，再播一次。', flipOpen: '自己看穿他，翻到 B 面，再播一次。',   // flipOpen＝會掀開他那張的王牌（Filth、’77 Live）：王牌掀開的那一手不算你看穿的
       swapTitle: '「帶哪一張？」', swapGo: '帶這張', swapSame: '還是帶這張',
-      // 同一派的第二、三、四張（C.v9.ace.need）：{n} 還差幾場
-      two: { say: '「你老播同一張。這張也拿去聽聽。」', got: '多了一張名盤：《{album}》，在背包裡換。', left: '播了名盤又打贏，再 {n} 場，老闆就再給你一張。', leftOf: '播了名盤又打贏，再 {n} 場就給你這張。', bag: '換名盤', swap: '換一張名盤', swapSub: '帶《{album}》', later: '想換別派？下一趟開門前再說。' },
+      two: { bag: '換名盤', swap: '換一張名盤', swapSub: '帶《{album}》' },   // 第 1 位開打前：背包頁、點老闆
+      // 給片（C.v9.ace.give）：pre＝開打前那一頁、go＝結算頁的黑鈕、其他＝他送的那一頁。{fac} 流派名、{n}／{all} 這一派拿到第幾張、un＝這一場解鎖的那一派也給一張、other＝這一派收齊了、送的是別派的；
+      //   lock＝挑名盤那一頁點了還沒有的、always＝「一直有」那一格的標（內容讀 C.v9.tal.ui.fac.root）
+      give: { pre: '還送你名盤《{album}》', go: '收下他的名盤 ▸', title: '他送你一張名盤', n: '{fac} {n}／{all}', now: '現在帶的', swap: '換這張', keep: '先帶原本的', un: '解鎖了{fac}，《{album}》也給你。', other: '下一趟開局選{fac}，就能帶這張。', take: '收下',
+        lock: '還沒拿到。打贏傳說藏家，他會送一張。', always: '一直有' },
       swapTier: '換別派，老闆送的唱片也跟著換。',
       rule: '名盤不用出，一場播一次；看穿他，翻到 B 面再播一次。', ruleSpar: '名盤不用出，一場播一次。',
       gift: '老闆送的', giftFirst: '「先用我送你的五張。」', giftKeep: '「那五張，也替你留著。」', giftKeepN: '「另外{n}張，也替你留著。」',   // giftKeepN：這一趟帶了自己的唱片，老闆送的就少幾張（說真的張數）
       miss: '這場的名盤還沒播。',
       // 試玩面板（只有預覽站有）最上面那一段
-      tryk: { sec: '名盤', tut: '重看開場教學', tutSub: '從老闆那六句開始；第 4 手換你自己挑', one: '從第 1 位重來', oneSub: '放棄這一趟；第 1 位，台上就是老闆送的五張', ace: '名盤《{album}》', aceGo: '名盤換成《{album}》，在最右邊那一格。', two: '老闆再給一張名盤', twoSub: '直接給：看老闆怎麼說，再到背包裡換' },
+      tryk: { sec: '名盤', tut: '重看開場教學', tutSub: '從老闆那六句開始；第 4 手換你自己挑', one: '從第 1 位重來', oneSub: '放棄這一趟；第 1 位，台上就是老闆送的五張', ace: '這一場換一張名盤打打看', aceGo: '名盤換成《{album}》，在最右邊那一格。', give: '傳說藏家送名盤', giveSub: '直接開他送的那一頁', all: '三十張都給我', allSub: '放棄這一趟，重開一趟自己挑', tal: '天賦樹全開', talSub: '樂歷拉到 Lv 18，三派各 16 點，自己點' },
       box: { slot: '名盤', use: '播這張', eAceNote: '他這張是 7 星。', healToast: '聲望 +{n}' }   // 舊的小框（切磋、舊存檔的牌桌）蓋過 C.apexTrial.ui 同名的字
     }
   };
@@ -5118,9 +5124,9 @@
 
   // ---------------- 提示刪減（店主 2026-12-26「整體不用這麼多提示」）：自動跳出來教你怎麼做的話，只出 keep 這幾則，其他一律不出（ui.js hush；?hints=1＝舊的照出，舊測試用）。
   //   點了才說的（點老闆、點他的封套、？規則頁、攤位上的字）照舊。
-  //   night＝打完序章第一次回到店裡，只講一句（原本三句，留 C.v9.duel.ui.shop.night 的第幾句）；ace2＝老闆送你同一派的第二張王牌；condFound＝播壞的那張幫你找回來了
-  //   （後面兩則是有東西給你，不是教你怎麼玩）
-  C.quiet = { on: true, keep: ['night', 'ace2', 'condFound'], night: 1 };
+  //   night＝打完序章第一次回到店裡，只講一句（原本三句，留 C.v9.duel.ui.shop.night 的第幾句）；condFound＝播壞的那張幫你找回來了
+  //   （後面這則是有東西給你，不是教你怎麼玩）。原本還有 ace2（老闆在店裡送你第二張名盤）：2026-12-30 起名盤改成打贏傳說藏家當場給，拿掉
+  C.quiet = { on: true, keep: ['night', 'condFound'], night: 1 };
 
   return C;
 });

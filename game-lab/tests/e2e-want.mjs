@@ -5,7 +5,7 @@
 //   2  最擠：委託＋名字兩行＋帶 7 星＋盆栽水滴＋老闆提示泡泡同時在：一樣不捲、不蓋到
 //   3  真手指點左邊、點右邊＝講好那一樣、直接開打、對決頂欄一顆小籤寫同一樣（不溢出；「全部洗好」也是）
 //   4  點客人、點唱盤台＝照左邊那樣直接開打；鍵盤 Enter 按右邊那顆＝右邊那一樣；自動玩、?fast=1 都開得了打
-//   5  只有一顆的：第一趟第 1 位「老闆免費幫你洗一張」、傳說藏家（木箱、他那張；他那張已經有了＝不寫、圖也換木箱）；點了開打
+//   5  只有一顆的：第一趟第 1 位「老闆免費幫你洗一張」、傳說藏家（木箱＋「還送你名盤《…》」；三十張都有了＝不寫、圖也換木箱）；點了開打
 //   6  說情後先回店裡：一顆「再打一次：…」＋「講好的還在：…」（全部洗好、他手上那張的片名），不能改；藏家那一場也一樣
 //   7  擋法照舊：委託買到了還沒決定＝先開委託、不開打、還沒講好；切磋的熟客在等＝照常先請他改天再開打；還在逛市集＝沒有這兩顆
 //   8  舊的一趟（沒有 run.v15；?v9=0 也是）：沒有兩顆鈕、沒有小籤、沒有黑底貼紙，「下一位」照舊、開得了打
@@ -30,6 +30,7 @@ const SEEN = { v8blind: true, v8ask: true, unlockHint: true, counterSell: true, 
 async function open(W, H, o = {}, extra = '', v9 = '1') {
   const { ctx, page } = await newPage(b, W, H, { v9, dpr: 1 }); page.setDefaultTimeout(20000);
   await openTitle(page, Q(extra));
+  if (o.all30) o = Object.assign({}, o, { ownIds: await C(page, () => Object.values(window.DipLabContent.v9.ace.list).flat()) });
   await seedRun(page, Object.assign({ v7: '1', v9, ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: 4, money: 3000 }, o, { seen: Object.assign({}, SEEN, o.seen || {}) }));
   await C(page, src => { const s = JSON.parse(localStorage.dipGameLab_v1), r = s.run; if (src) (new Function('s', 'r', 'E', 'C', src))(s, r, window.DipLabEngine, window.DipLabContent); localStorage.dipGameLab_v1 = JSON.stringify(s); }, o.patch || '');
   await openTitle(page, Q(extra)); if (!o.noCont) await jsClick(page, '[data-a=cont]'); return { ctx, page };
@@ -50,7 +51,7 @@ const CASES = {
   all: { pos: 7, patch: NOASK + WANT({ k: 'more' }, { k: 'wash', all: 1 }), n: ['多翻一張', '全部洗好'] },
   cash: { pos: 8, patch: ASK() + WANT({ k: 'same', a: 'o' }, { k: 'cash' }), n: ['三張都冷門', '多給 $1,000'] },
   same: { pos: 14, patch: WANT({ k: 'same', a: 'h' }, { k: 'gear', c: 'chain' }), n: ['三張都硬蕊', null] },
-  boss: { pos: 5, one: true }, boss2: { pos: 5, one: true }, first: { pos: 1, money: 1500, patch: WANT(null, { k: 'wash' }, { one: 1 }), one: true }
+  boss: { pos: 5, one: true }, boss2: { pos: 5, one: true, all30: true }, first: { pos: 1, money: 1500, patch: WANT(null, { k: 'wash' }, { one: 1 }), one: true }
 };
 const night = async page => { await waitScreen(page, 'night'); await until(page, () => document.querySelector('.lb-night') && !document.querySelector('.lb-night .arming'), null, 5000); await sleep(1100); };
 const toDuel = async page => { await until(page, () => window.__lab.screen() === 'duel', null, 15000); return duelReady(page, 30000); };
@@ -130,10 +131,10 @@ for (const [W, H] of SIZES) {
   } catch (x) { rec(4, false, how + ' ' + x.message.slice(0, 200)); } finally { await ctx.close(); } }
   // ---------------------------------------------------------------- 5 只有一顆
   if (want(5)) for (const k of ['first', 'boss', 'boss2']) { const { ctx, page } = await open(W, H, CASES[k]); try {
-    await night(page); if (k === 'boss2') { await C(page, () => { window.__lab.own([window.__lab.run.bossCard], 'boss'); window.__lab.go('night'); }); await sleep(600); await night(page); }   // 他那張王牌已經有了
+    await night(page);
     const g = await nightGeo(page), tap = await tapReady(page, '.wt-one'), d = await until(page, () => window.__lab.screen() !== 'night', null, 12000);
     await until(page, () => (window.__lab.run.want15 || {}).f === 1 || !!window.__lab.run.duel, null, 20000); const w = await W15(page);
-    const ok = k === 'first' ? /老闆免費幫你洗一張/.test(g.q) && w.pick === 1 : /木箱/.test(g.q) && w.pick == null && (k === 'boss' ? /三張挑一張.*他的《/.test(g.go[0].s) && /k-his/.test(g.go[0].pic) : /三張挑一張/.test(g.go[0].s) && !/他的《|《/.test(g.go[0].s) && /k-crate/.test(g.go[0].pic));
+    const ok = k === 'first' ? /老闆免費幫你洗一張/.test(g.q) && w.pick === 1 : /木箱/.test(g.q) && w.pick == null && (k === 'boss' ? /三張挑一張.*還送你名盤《/.test(g.go[0].s) && /k-his/.test(g.go[0].pic) : /三張挑一張/.test(g.go[0].s) && !/《/.test(g.go[0].s) && /k-crate/.test(g.go[0].pic));
     rec(5, g.go.length === 1 && /^下一位：/.test(g.go[0].t) && /▸/.test(g.go[0].t) && ok && tap && d && !errs(page).length, { k, q: g.q, b: g.go[0].t, s: g.go[0].s, 圖: g.go[0].pic, w, e: errs(page) });
   } catch (x) { rec(5, false, k + ' ' + x.message.slice(0, 200)); } finally { await ctx.close(); } }
   // ---------------------------------------------------------------- 6 說情後先回店裡

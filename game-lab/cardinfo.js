@@ -12,6 +12,8 @@
  *     v8 唱片籤：config({v8tag}) 有設＝你帶籤的那張三軸下面多一行「首版：剋中多扣 2，被剋多扣 1。」（他丟的那張不出）
  *     v12 P 線：config({big}) 回 true（ui.js ace10()＝新牌桌那一邊）＝整頁掛 .p12、字都 12 px 以上；open(c, {plain:true})＝猜歌那一步，只給看唱片本身：
  *       沒有星數、等級徽章、「王牌不比星。」與王牌黃框（還沒教王牌；挑王牌那一頁的小 i 照出）
+ *     名盤不列屬性（店主 2026-12-30）：config({assist}) 有設、這張是幫你一次的名盤（assist(id) 回 {flow, a, story}）＝沒有三軸、沒有等級徽章、沒有「名盤不比星。」，
+ *       「名盤」那一塊寫哪一派＋能力＋怎麼翻 B 面＋一句故事（老闆那句介紹就不再出，免得兩句並排）。他手上那張（from 結尾 -e）照舊列星數，徽章寫「7 星」
  *     v6 第 3 段（輔助牌出貨：ui.js 不加網址也設 apex）：config({grow}) 有設＝「王牌能力」那塊照養成等級算能力，多一行「王牌 Lv1　立功 3／10，下一級：學會翻面」＋小字怎麼立功
  * }
  *
@@ -31,7 +33,7 @@
   var ACE_ZH = { hall: '殿堂', pearl: '流亡', heresy: '異端' };
   // worker 只對正式站、Pages 預覽與 localhost:5179 開 CORS；其他來源（例如本機 8765）不打，主控台不噴錯（B07）
   var DESC_OK = (function () { try { var h = location.hostname; return /(^|\.)dipvinyl\.tw$/.test(h) || /\.pages\.dev$/.test(h) || location.port === '5179'; } catch (_) { return false; } })();
-  var CFG = { onSoundUnlock: null, cardOf: null, apex: false, run: null, grow: null, v8tag: null, big: null, noCond: null };   // v8tag：(id, opts) → {k, name, line}｜null（v8 唱片籤那一行；ui.js 照這一趟／這一場的快照給，他的牌一律 null）   // grow：(id) → {lv, label, line, how}｜null（v6 第 3 段王牌養成；ui.js 出貨模式設）   // apex：頂點卡純輔助卡試做（?apex=1；ui.js 設）；run：() → 這一趟（第 D 波棒二 ?fac=1&apex=1 換一格；ui.js 設）
+  var CFG = { onSoundUnlock: null, cardOf: null, apex: false, run: null, grow: null, v8tag: null, big: null, noCond: null, assist: null };   // v8tag：(id, opts) → {k, name, line}｜null（v8 唱片籤那一行；ui.js 照這一趟／這一場的快照給，他的牌一律 null）   // grow：(id) → {lv, label, line, how}｜null（v6 第 3 段王牌養成；ui.js 出貨模式設）   // apex：頂點卡純輔助卡試做（?apex=1；ui.js 設）；run：() → 這一趟（第 D 波棒二 ?fac=1&apex=1 換一格；ui.js 設）
   var S = { mask: null, card: null, resolve: null, offMusic: null, offSound: null, prev: null, started: false, keyH: null, lastFocus: null, cbs: { open: [], close: [] } };
 
   function FX() { return W.DipLabFx || null; }
@@ -144,10 +146,11 @@
     var L = String(t.line), nm = String(t.name || ''), h = nm && L.indexOf(nm) === 0 ? '<b>' + esc(nm) + '</b>' + esc(L.slice(nm.length)) : esc(L);
     return '<div class="v8line ' + t.k + '" data-tut="info-v8">' + h + '</div>';
   }
-  function apexHTML(A) {
+  function apexHTML(A, X10) {
     var U9 = (((W.DipLabContent.v9 || {}).ace || {}).ui) || {};
     if (U9.flip && W.DipLabEngine && typeof W.DipLabEngine.ace9 === 'function' && W.DipLabEngine.ace9(W.DipLabContent)) {          // v10 王牌：叫什麼、會做什麼、怎麼翻面（沒有時機小字、沒有等級）
-      return '<div class="apx ten" data-ab="' + esc(A.id) + '"><div class="k">名盤</div><div class="nm"><b>' + esc(A.name) + '</b></div><div class="tx">' + esc(A.text) + '</div><div class="enc" data-tut="info-enc">' + esc(U9.flip) + '</div></div>';
+      return '<div class="apx ten" data-ab="' + esc(A.id) + '"><div class="k">名盤' + (X10 && X10.flow ? '<span class="fl ' + esc(X10.a) + '">' + esc(X10.flow) + '</span>' : '') + '</div><div class="nm"><b>' + esc(A.name) + '</b></div><div class="tx">' + esc(A.text) + '</div><div class="enc" data-tut="info-enc">' + esc(U9.flip) + '</div>' +
+        (X10 && X10.story ? '<div class="sy">' + esc(X10.story) + '</div>' : '') + '</div>';
     }
     var U = (W.DipLabContent.apexTrial || {}).ui || {}, tm = (U.timing || {})[A.timing] || '';
     var X = W.DipLabContent.assist;   // v6 第 3 段：封幾手的（seal params.n）寫「下一手」不寫「整場」
@@ -245,7 +248,9 @@
     var cd = condOwn(card, opts);                        // 片況：星數下面多一行「片況 VG 有雜音，經典少 1 星」（cond.js line），排在籤那一行上面
     var o = toOrigCard(cd ? Object.assign({}, card, { c: cd.card.c, o: cd.card.o, h: cd.card.h }) : card);
     var act = opts.attr || o._attr || null;
-    var aceTag = opts.plain ? '' : o.ace ? '<span class="acebadge ' + o.ace + '">' + ACE_ZH[o.ace] + '</span>' : (o.gold ? '<span class="acebadge gold">私藏</span>' : '');
+    var his = /-e$/.test(String(opts.from || '')), X10 = null;
+    if (o.ace && !opts.plain && !his && CFG.assist) try { X10 = CFG.assist(o.id) || null; } catch (_) { X10 = null; }
+    var aceTag = opts.plain || X10 ? '' : o.ace ? (his && CFG.big && CFG.big() ? '<span class="acebadge k7">7 星</span>' : '<span class="acebadge ' + o.ace + '">' + ACE_ZH[o.ace] + '</span>') : (o.gold ? '<span class="acebadge gold">私藏</span>' : '');
     var mods = o.painted ? '<span class="mod">店裡的手繪封面</span>' : '';
     var apx = opts.plain ? null : apexOf(o, opts), apxU = apx ? ((W.DipLabContent.apexTrial || {}).ui || {}) : null;
     var cover = o.coverUrl
@@ -261,10 +266,10 @@
       '<div class="al">' + esc(o.album) + '</div>' +
       '<div class="yr">' + esc(o.year) + mods + '</div>' + tuneHTML(o) +
       (aceTag ? '<div class="acerow">' + aceTag + '</div>' : '') +
-      (o.painted || opts.plain ? '' : '<div class="stats' + (apx ? ' apxdim' : '') + '">' + starsHTML(o, act, cd && cd.card.cnd) + '</div>') + (cd ? W.DipLabCond.line(o.id, cd.run, cd.fr) : '') + v8HTML(o, opts) +
-      (apx ? '<div class="apxns">' + esc(apxU.noStar || '') + '</div>' + apexHTML(apx) : opts.plain ? '' : aceEncOf(o, opts)) +
+      (o.painted || opts.plain || X10 ? '' : '<div class="stats' + (apx ? ' apxdim' : '') + '">' + starsHTML(o, act, cd && cd.card.cnd) + '</div>') + (cd ? W.DipLabCond.line(o.id, cd.run, cd.fr) : '') + v8HTML(o, opts) +
+      (apx ? (X10 ? '' : '<div class="apxns">' + esc(apxU.noStar || '') + '</div>') + apexHTML(apx, X10) : opts.plain ? '' : aceEncOf(o, opts)) +
       (o.previewUrl ? '<button class="lb-mini-player muted" type="button" aria-pressed="false" aria-label="播放試聽"><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span></button>' : '<div class="lb-mini-none">（這張沒有試聽）</div>') +
-      (o.pitch ? '<div class="pitch">' + esc(o.pitch) + '</div>' : '') +
+      (o.pitch && !(X10 && X10.story) ? '<div class="pitch">' + esc(o.pitch) + '</div>' : '') +
       '<div class="intro wait">介紹載入中…</div>' +
       streamingBtnsHtml(o) +
       '<div class="ci-foot"><button class="btn pri" type="button" id="ciClose" data-tut="info-close">關閉</button></div>' +

@@ -49,6 +49,8 @@
 .p16-r .plus{display:none;}
 .p16-ask.up .plus{display:grid;place-items:center;position:absolute;left:50%;top:50%;z-index:1;width:26px;height:26px;margin:-13px 0 0 -13px;font:700 17px/1 var(--zh);font-style:normal;color:#fff;background:#c25700;border:2px solid #fff;border-radius:50%;box-sizing:border-box;-webkit-animation:p16hot .42s cubic-bezier(.3,1.7,.5,1);animation:p16hot .42s cubic-bezier(.3,1.7,.5,1);}
 .p16-one{display:flex;align-items:center;gap:10px;min-height:60px;padding:6px 10px 6px 8px;box-sizing:border-box;border:2px solid var(--ink);}
+/* 傳說藏家：木箱右邊＝他還會送的那張名盤 */
+.p16-one.gv{padding-right:7px;gap:9px;} .p16-one .lb-cv{flex:none;width:46px;height:46px;box-shadow:0 0 0 2px var(--gold);border-width:0;} .p16-one .lb-cv .alt{display:none;} .p16-one .x small.g{margin-top:1px;font-weight:700;color:var(--gold-ink);}
 /* 挑戰 */
 .p16-up{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 10px;box-sizing:border-box;text-align:left;font-family:var(--zh);color:var(--ink);background:#fff;border:2px dashed #c25700;border-radius:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .16s,color .16s;}
 .p16-up .sw{position:relative;flex:none;width:38px;height:22px;box-sizing:border-box;border:2px solid var(--ink);border-radius:12px;background:#fff;transition:background .16s;}
@@ -69,7 +71,7 @@
 .pre16.t1{gap:6px;padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));}
 .pre16.t1 .p16-who{min-height:44px;} .pre16.t1 .p16-who .hd{width:44px;height:44px;} .pre16.t1 .p16-who .hd svg{-webkit-transform:translateX(-50%) scale(1.25);transform:translateX(-50%) scale(1.25);}
 .pre16.t1 .p16-vs{padding:2px 0;row-gap:0;} .pre16.t1 .p16-vs .n{line-height:22px;} .pre16.t1 .p16-vs .w{line-height:22px;}
-.pre16.t1 .p16-c{min-height:56px;padding-top:2px;padding-bottom:2px;} .pre16.t1 .p16-one{min-height:52px;padding-top:2px;padding-bottom:2px;}
+.pre16.t1 .p16-c{min-height:56px;padding-top:2px;padding-bottom:2px;} .pre16.t1 .p16-one{min-height:52px;padding-top:2px;padding-bottom:2px;} .pre16.t1 .p16-one .lb-cv{width:42px;height:42px;}
 .pre16.t1 .p16-up{min-height:46px;padding-top:3px;padding-bottom:3px;}
 .pre16.t1 .p16-ask h4{margin-bottom:3px;}
 .pre16.t2 .p16-f .lb-btn{min-height:46px;}
@@ -80,14 +82,14 @@
 .pre16.t4 .p16-ask h4{display:none;} .pre16.t4{gap:5px;} .pre16.t4 .p16-x{gap:3px 4px;} .pre16.t4 .p16-x .c{min-height:22px;gap:4px;padding:0 5px;font-size:12px;line-height:18px;border-width:1px;} .pre16.t4 .p16-x .c .lb-cv{width:18px;height:18px;margin-left:-4px;} .pre16.t4 .p16-x .c .lb-cv+.lb-cv{margin-left:0;} .pre16.t4 .p16-x .c .ax{padding:0 3px;line-height:16px;}
 .pre16.t5{gap:4px;} .pre16.t5 .p16-who{min-height:38px;} .pre16.t5 .p16-who .hd{width:38px;height:38px;} .pre16.t5 .p16-who .hd svg{-webkit-transform:translateX(-50%) scale(1.08);transform:translateX(-50%) scale(1.08);} .pre16.t5 .p16-vs{padding:0;} .pre16.t5 .p16-up{min-height:42px;padding-top:1px;padding-bottom:1px;} .pre16.t5 .p16-c{min-height:46px;} .pre16.t5 .p16-f .lb-btn{min-height:44px;}
 .pre16.t6 .p16-x{flex-wrap:nowrap;overflow:hidden;} .pre16.t6 .p16-x .c{white-space:nowrap;flex:none;} .pre16.t6 .p16-x .c.tp{flex:0 1 auto;min-width:0;}
-@media (max-width:379px){.p16-c{gap:6px;padding-left:6px;} .p16-c .x b{font-size:15px;letter-spacing:-.01em;}}
+@media (max-width:379px){.p16-c{gap:6px;padding-left:6px;} .p16-c .x b{font-size:15px;letter-spacing:-.01em;} .p16-one.gv{gap:7px;} .p16-one.gv .x b{font-size:15px;letter-spacing:-.01em;}}
 /* 高的螢幕：面板放大一點，不要整塊縮在最下面 */
 @media (min-height:800px){
 .lb-screen.pre16{gap:13px;padding-top:14px;}
 .p16-who .hd{width:64px;height:64px;} .p16-who .hd svg{-webkit-transform:translateX(-50%) scale(1.85);transform:translateX(-50%) scale(1.85);} .p16-who .nm{font-size:24px;line-height:30px;}
 .p16-vs{padding:7px 0 8px;} .p16-vs .n{font-size:25px;line-height:32px;} .p16-vs .w{line-height:32px;}
 .p16-m{font-size:15px;} .p16-ask h4{font-size:16px;margin-bottom:7px;}
-.p16-c{min-height:78px;} .p16-c .x b,.p16-one .x b{font-size:17px;} .p16-one{min-height:72px;} .p16-c .x small,.p16-one .x small{font-size:13px;line-height:17px;}
+.p16-c{min-height:78px;} .p16-c .x b,.p16-one .x b{font-size:17px;} .p16-one{min-height:72px;} .p16-one .lb-cv{width:56px;height:56px;} .p16-c .x small,.p16-one .x small{font-size:13px;line-height:17px;}
 .p16-up{min-height:64px;} .p16-f .lb-btn{min-height:58px;}
 }
 @media (prefers-reduced-motion:reduce){.p16-vs .n.hot,.p16-ask.up .plus{-webkit-animation:none;animation:none;}}

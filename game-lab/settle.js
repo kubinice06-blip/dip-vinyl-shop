@@ -141,7 +141,8 @@
     return { t: U('deal', { t: wantName(w) }), ok: true };
   }
   function goTx(o) {
-    var p = o.p, n = p && p.type === 'reward' && p.cards ? p.cards.length : 0, t = (S && S.t) || {}, sm = gotW(t, 'same');
+    var p = o.p, n = p && p.type === 'reward' && p.cards ? p.cards.length : 0, t = (S && S.t) || {}, sm = gotW(t, 'same'), G = (((C().v9 || {}).ace || {}).ui || {}).give || {};
+    if (t.boss && t.boss.give && G.go) return G.go;       // 傳說藏家要送你一張名盤：下一頁先收名盤（ui.js givePage），收完才掀木箱
     if (!n) return U('back');
     if (p.kind === 'chest') return U('lid');
     if (gotW(t, 'fresh')) return U('flipNew', { n: numZh(n) });
@@ -299,29 +300,27 @@
     return L.slice(-5);
   }
   function bossHTML(t, o) {
-    var L = roundOf(t), top = L.reduce(function (a, x, i) { return a < 0 || (x.v | 0) > (L[a].v | 0) ? i : a; }, -1), B = t.boss || {}, W0 = T().w || {}, all = L.length >= 5, tp = L.length > 1 ? top : -1;
+    var L = roundOf(t), top = L.reduce(function (a, x, i) { return a < 0 || (x.v | 0) > (L[a].v | 0) ? i : a; }, -1), W0 = T().w || {}, all = L.length >= 5, tp = L.length > 1 ? top : -1;
     var c5 = L.map(function (x, i) {
       var en = (C().enemies || {})[x.e] || {};
       return '<div class="c' + (i === top ? ' top' : '') + (x.p === t.pos ? ' gold' : '') + '"><span class="hd" aria-hidden="true">' + H.headHTML(en, 28) + '</span><span class="cv">' + cvOf(i === tp && card(x.b) ? x.b : i !== tp && card(x.s) ? x.s : x.c) +   // 「最漂亮」「看穿他」「以小贏大」講的是那一手＝放那一手的那張（note）；其他講整場的照舊放最後一手那張
         (i === top && L.length > 1 ? '<b class="tt">' + esc(U('top')) + '</b>' : '') + '</span><small>' + esc(W0[i === tp && x.w2 || x.w] || '') + '</small></div>';
     }).join('');
-    var sub = B.fac ? U('unlock', { fac: B.fac }) : B.isNew ? U('giveNew') : '';
     return '<div class="tl-bt' + (t.rec ? ' rec' : '') + '"><b class="tl-st' + (t.close ? ' cl' : '') + '">' + esc(stampTx(t)) + '</b><h3>' + U(all ? 'round' : 'roundCut', { n: t.round }).split('，').map(function (x, i, a) { return '<span>' + esc(x + (i < a.length - 1 ? '，' : '')) + '</span>'; }).join('') + '</h3>' + cashHTML(t, ' c1') + (t.rec ? '<b class="tl-rec">' + esc(U('record')) + '</b>' : '') + '</div>' +
       '<div class="tl-b5 n' + L.length + '">' + c5 + '</div>' +
-      (B.id && card(B.id) && !B.own ? '<div class="tl-gv"><span class="cv">' + H.coverHTML(card(B.id), { badge: false }) + '</span><span class="gt"><b>' + esc(U('give', { album: alb(B.id) })) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span></div>' : '') +
       '<div class="tl-row">' + cashHTML(t) + totHTML() + xpHTML(t) + '</div>' +
       dealHTML(t) + gotHTML(t) + rowHTML(t) + footHTML(o);
   }
 
   // ------------------------------------------------------------------ 擺得下：店景最矮有底（鏡頭），面板最多就那麼高；照規格的順序一樣一樣收
-  //   小結算：三張蓋著的（有剩才露）→《專輯名》→ 封面縮小 →「最漂亮的一手」小字 → 洗片那列第二行。傳說：三格數字 → 小詞 → 送的那張封面
+  //   小結算：三張蓋著的（有剩才露）→《專輯名》→ 封面縮小 →「最漂亮的一手」小字 → 洗片那列第二行。傳說：五格縮小 → 三格數字 → 小詞
   //   hold＝這一頁開著、只換了洗片那一列：照現在的高重排，鏡頭不動
   function fit(s, hold, ms) {
-    var boss = s.classList.contains('boss'), own = boss && !qs('.tl-gv', s), ks = own ? ['k7', 'k1', 'k5', 'k2', 'k3', 'k4', 'k6'] : boss ? ['k1', 'k5', 'k2', 'k3', 'k4', 'k6', 'k8', 'k9'] : ['k1', 'k2', 'k3', 'k5', 'k4', 'k8', 'k9'], mx = hold ? Math.max(S.need, H.panelAt(S.need)) : (H.low && H.low(false), H.maxPanel());   // k5＝唱片架、深耕那幾句（只留上面的數字）
+    var boss = s.classList.contains('boss'), ks = boss ? ['k7', 'k1', 'k5', 'k2', 'k4', 'k6', 'k8', 'k9'] : ['k1', 'k2', 'k3', 'k5', 'k4', 'k8', 'k9'], mx = hold ? Math.max(S.need, H.panelAt(S.need)) : (H.low && H.low(false), H.maxPanel());   // k5＝唱片架、深耕那幾句（只留上面的數字）
     ['k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7', 'k8', 'k9', 'roomy', 'air', 'big', 'nt'].forEach(function (k) { s.classList.remove(k); }); s.style.removeProperty('--rg');
     var pk = qs('.tl-pk', s); if (pk) pk.classList.add('no');   // 先當作那一排不在，其他的排好再看放不放得下
     var nat = function () { return Math.ceil(H.naturalH(s)); }, h = nat(), high = function (n) { return hold ? mx : Math.max(n, H.panelAt(n)); };   // high＝要 n 這麼高，鏡頭停下來面板實際多高（高螢幕：鏡頭有上限，面板會比要的還高）
-    for (var i = 0; i < ks.length && h > mx; i++) { s.classList.add(ks[i]); if (ks[i] === 'k1') s.classList.remove('k7'); h = nat(); }   // k7＝沒有「送你」那框：五格縮小、縫收緊，經驗那一列留著；還是放不下才照原本的順序收
+    for (var i = 0; i < ks.length && h > mx; i++) { s.classList.add(ks[i]); if (ks[i] === 'k1') s.classList.remove('k7'); h = nat(); }   // k7＝傳說那頁：五格縮小、縫收緊，經驗那一列留著；還是放不下才往下收
     if (h > mx && !hold && H.low) { H.low(true); mx = H.maxPanel(); }   // v168 全收了還差一點（375×548：第 17 版那行小字、拿到他的東西、洗片都在）：這一頁的店景再讓一點
     s.classList.toggle('scr', h > mx + 2);                         // 比五種螢幕最矮的（548）還矮：全收了還是放不下＝可以捲，不要被黑鈕切掉（五種螢幕都不會）
     if (pk) {
@@ -330,14 +329,14 @@
       var hf = nat(), ok = one > 0 && hf <= mx; if (!ok) pk.classList.add('no');
       h = Math.max(ok ? hf : h, Math.min(mx, H.lootH ? H.lootH(S.o.p) : 0));   // 跟等一下那一排唱片要的高對齊：按下去鏡頭才不會再動一次
     }
-    // 高螢幕：面板比內容高一大截＝封面、「送你」那框放大，再有剩的平分給每一列中間（不要在黑鈕上面空一大塊）
+    // 高螢幕：面板比內容高一大截＝封面放大，再有剩的平分給每一列中間（不要在黑鈕上面空一大塊）
     var gap = function () { return high(h) - nat(); };
     if (gap() > 60) {
       s.classList.add('roomy'); if (!pk) h = nat();
-      if (own && gap() > 150) { s.classList.add('big'); h = nat(); }   // 傳說那頁沒有「送你」那框、也沒有洗片列：錢自己一行放大、經驗條占滿一行
-      var n = qsa(':scope > *', s).filter(function (x) { return x.offsetHeight && !x.matches('.tl-sp,.tl-pk.no'); }).length - 1, g = n > 0 ? Math.min(!own ? (pk || boss ? 24 : 54) : s.classList.contains('big') ? 54 : 36, Math.floor((gap() - 6) / n)) : 0;   // 傳說那頁沒有「送你」那框（那張王牌已經有了）＝列數少，每一列中間多分一點
+      if (boss && gap() > 150) { s.classList.add('big'); h = nat(); }   // 傳說那頁沒有洗片列：錢自己一行放大、經驗條占滿一行
+      var n = qsa(':scope > *', s).filter(function (x) { return x.offsetHeight && !x.matches('.tl-sp,.tl-pk.no'); }).length - 1, g = n > 0 ? Math.min(!boss ? (pk ? 24 : 54) : s.classList.contains('big') ? 54 : 36, Math.floor((gap() - 6) / n)) : 0;   // 傳說那頁列數少，每一列中間多分一點
       if (g > 2) { s.style.setProperty('--rg', g + 'px'); if (!pk) h = nat(); }
-    } else if ((pk && pk.classList.contains('no') && gap() > 6) || (boss && !own && gap() > 24)) {   // 那排唱片沒出現、只剩一點高：平分給每一列中間，黑鈕上面、下面都不要空一塊
+    } else if (boss ? gap() > 24 : pk && pk.classList.contains('no') && gap() > 6) {   // 那排唱片沒出現、只剩一點高：平分給每一列中間，黑鈕上面、下面都不要空一塊（傳說那頁沒有那一排）
       var n2 = qsa(':scope > *', s).filter(function (x) { return x.offsetHeight && !x.matches('.tl-pk,.tl-sp'); }).length - 1, g2 = n2 > 0 ? Math.floor(gap() / n2) : 0;
       if (g2 > 0) { s.classList.add('air'); s.style.setProperty('--rg', g2 + 'px'); }
     }
@@ -412,13 +411,11 @@
   }
   function bossPlan(t, quick) {
     var el = S.el, cs = qsa('.tl-b5 .c', el), L = [];
-    var giveIn = function (q) { var gv = qs('.tl-gv', el); show(gv, q ? '' : 'gin'); if (!q && gv) sfx('chime'); if (t.boss && t.boss.id) H.playCard(t.boss.id); };
-    if (quick) return [[90, stampIn], [200, function () { cs.forEach(function (n) { show(n, 'up'); }); qsa('.tl-b5 .c.top', el).forEach(function (n) { n.classList.add('on'); }); }], [250, function (q) { giveIn(q); each('.pre', function (n) { show(n, 'up'); }); cashRun(cashEl(), t, true); xpRun(t, true); }]];
+    if (quick) return [[90, stampIn], [200, function () { cs.forEach(function (n) { show(n, 'up'); }); qsa('.tl-b5 .c.top', el).forEach(function (n) { n.classList.add('on'); }); }], [250, function () { each('.pre', function (n) { show(n, 'up'); }); cashRun(cashEl(), t, true); xpRun(t, true); }]];
     L.push([160, stampIn]);
     cs.forEach(function (n, i) { L.push([360 + i * 140, function (q) { show(n, q ? '' : 'drop'); if (!q) sfx('tick', { k: i }); }]); });
     L.push([1080, function (q) { var x = qs('.tl-b5 .c.top', el); if (x) x.classList.add('on'); if (!q) sfx('pop', { k: 4 }); if (t.rec) show(qs('.tl-rec', el), q ? '' : 'pop'); }]);
-    L.push([1220, giveIn]);
-    L.push([1420, function (q) { each('.tl-row,.c1,.tl-deal,.tl-note,.tl-w', function (n) { show(n, q ? '' : 'up'); }); cashRun(cashEl(), t, q); xpRun(t, q); }]);
+    L.push([1220, function (q) { each('.tl-row,.c1,.tl-deal,.tl-note,.tl-w', function (n) { show(n, q ? '' : 'up'); }); cashRun(cashEl(), t, q); xpRun(t, q); }]);
     return L;
   }
 
@@ -529,7 +526,7 @@
     var known = (H.seenN() | 0) >= KNOW, quick = known || H.rm() || H.fast();
     if (S.final) { cashRun(cashEl(), t, true); if (t.lv) qs('.tl-xp', s) && qs('.tl-xp', s).classList.add('up'); var x = qs('.tl-xp .bar i', s); if (x && t.xp) x.style.width = pct(t.xp.to, t.xp.need) + '%'; qsa('.tl-b5 .c.top', s).forEach(function (n) { n.classList.add('on'); }); }
     else {
-      qsa(boss ? '.tl-st,.tl-b5 .c,.tl-gv,.tl-row,.c1,.tl-deal,.tl-note,.tl-w,.tl-rec' : '.tl-st,.tl-h,.tl-b0,.tl-big,.tl-al,.tl-cl,.tl-xp,.tl-deal,.tl-note,.tl-w,.tl-rec,.tl-pk', s).forEach(function (n) { n.classList.add('pre'); });
+      qsa(boss ? '.tl-st,.tl-b5 .c,.tl-row,.c1,.tl-deal,.tl-note,.tl-w,.tl-rec' : '.tl-st,.tl-h,.tl-b0,.tl-big,.tl-al,.tl-cl,.tl-xp,.tl-deal,.tl-note,.tl-w,.tl-rec,.tl-pk', s).forEach(function (n) { n.classList.add('pre'); });
       s.classList.add('rise');
       plan(boss ? bossPlan(t, quick) : smallPlan(t, quick)); play();
     }

@@ -292,7 +292,7 @@ export async function seedRun(page, o = {}) {
     // v8.1 R2（dev/v8/build/NOTES-U3.md）：唱片籤第一次的小提示（tip_v8tag）也算看過——它改成戰利品列帶籤那張翻開就出、真的等點（它還在時收不走那張），
     //   種好的存檔每一趟第一次戰利品都有一張帶籤；要測它的傳 seen: { tip_v8tag: false }（e2e-v8 U4／U6／U15／U16）。新帳號那幾條（e2e-prologue、e2e-v8 U14）照真的走
     // v12 T-8（tests/e2e-v12-h.mjs）：「第一次遇到的事，老闆當場講一句」那十則也算看過（新牌桌的測項種的是老玩家）；要測的傳 seen: { tip_may: false }；hpCarry＝這輩子第一次打贏第 1 位回到店裡那句（v12 S-01），同理
-    const s = { v: 5, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true, tip_low: true, tip_may: true, tip_swap: true, tip_alt: true, tip_pool: true, tip_worn: true, tip_atk: true, tip_tell: true, tip_six: true, tip_hid: true, tip_mute: true, hpCarry: true, tip_cond: true, tip_fair: true, fresh15: true, wear15: true, condNoise: true, condLast: true, condBroke: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
+    const s = { v: 5, moved9: true, seen: Object.assign({ night: true, apexPick: true, tip_v8tag: true, tip_low: true, tip_may: true, tip_swap: true, tip_alt: true, tip_pool: true, tip_worn: true, tip_atk: true, tip_tell: true, tip_six: true, tip_hid: true, tip_mute: true, hpCarry: true, tip_cond: true, tip_fair: true, fresh15: true, wear15: true, condNoise: true, condLast: true, condBroke: true }, o.seen || {}), learned: {}, settings: { fastAnim: false, sound: false, autoNext: o.autoNext !== false }, player: null, run: r, runs: [],
       best: { far: 0, checkpoints: [], bestStreak: 0 }, shelf: {}, relics: [], tutorialDone: o.tutorialDone !== false, prologueDone: !o.prologue,
       lastAce: o.ace || 'pearl', lastBargain: null };
     [C.aces[r.ace]].concat(r.bag).forEach(id => { s.shelf[id] = { at: r.seedKey + '#1', seen: false }; });
@@ -333,6 +333,18 @@ export async function passTally(page, ms = 6000) {
     if (s === 'on' && await tapReady(page, '.lb-sheet.tally:not(.gone) [data-a=next]', 1500).catch(() => false)) { await page.waitForFunction(() => { const r = window.__lab.run; return !r || !r.tally || r.tally.seen; }, null, { timeout: 1500 }).catch(() => {}); }
     else await sleep(120);
     s = await st();
+  }
+  await passGive(page);
+  return 1;
+}
+// 傳說藏家送名盤那一頁（2026-12-30；run.give9 還在＝這一頁還沒選）：act 'keep'＝先帶原本的／收下、'swap'＝換這張。沒有要送的就馬上回 0
+export async function passGive(page, act = 'keep', ms = 8000) {
+  const has = () => page.evaluate(() => { const L = window.__lab, r = L && L.run; return !!(r && r.give9 && L.screen() === 'reward'); }).catch(() => false);
+  if (!(await has())) return 0;
+  const t0 = Date.now();
+  while (Date.now() - t0 < ms && await has()) {
+    if (await page.$('.lb-sheet.gv')) await tapReady(page, `.lb-sheet.gv [data-a=${act}]`, 1500).catch(() => false);
+    await sleep(150);
   }
   return 1;
 }
@@ -645,9 +657,10 @@ export async function tipAway(page, ms = 1200) {
 //   o.ms：等面板多久（預設 20 秒）。回 { ok, kind, cards, picked, money0, money1, screen, tries }
 export async function passLoot(page, o = {}) {
   const ms = o.ms || 20000;
-  const at = () => page.waitForFunction(() => window.__lab && window.__lab.screen() === 'reward' && (document.querySelector('.lb-sheet.tally:not(.gone)') ? 'tally' : null) || (window.__lab && window.__lab.screen() === 'reward' &&
+  const at = () => page.waitForFunction(() => window.__lab && window.__lab.screen() === 'reward' && (document.querySelector('.lb-sheet.tally:not(.gone)') ? 'tally' : document.querySelector('.lb-sheet.gv') ? 'gift' : null) || (window.__lab && window.__lab.screen() === 'reward' &&
     (!!document.querySelector('#panel .lb-sheet.reward') || !!document.querySelector('#panel .lb-sheet.level [data-lv]')) ? 'ok' : null), null, { timeout: ms }).then(h => h.jsonValue(), () => null);
   let ok0 = await at();
+  if (ok0 === 'gift') { await passGive(page); ok0 = await at(); }        // 重新整理回來停在送名盤那一頁
   if (ok0 === 'tally') { await passTally(page); ok0 = (await screen(page)) === 'night' ? null : await at(); }   // v15：先過小結算
   if (!ok0) return { ok: false, why: 'no reward sheet', screen: await screen(page) };
   const s0 = await lootState(page);

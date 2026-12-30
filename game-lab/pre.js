@@ -38,16 +38,16 @@
     return '<button type="button" class="p16-c' + (on ? ' on' : '') + '" data-a="pick" data-want="' + i + '" aria-pressed="' + !!on + '" aria-label="' + esc(w.name(x) + '，' + sb) + '">' + w.pic(x) +
       '<span class="x"><b>' + esc(w.name(x)) + '</b><small>' + esc(sb) + '</small></span><i class="ck" aria-hidden="true"></i></button>';
   }
-  function one(pic, t, s) { return '<div class="p16-one">' + pic + '<span class="x"><b>' + esc(t) + '</b>' + (s ? '<small>' + esc(s) + '</small>' : '') + '</span></div>'; }
+  function one(pic, t, s, gv) { return '<div class="p16-one' + (gv ? ' gv' : '') + '">' + pic + '<span class="x"><b>' + esc(t) + '</b>' + (s ? '<small>' + esc(s) + '</small>' : '') + (gv ? '<small class="g">' + esc(gv.tx) + '</small>' : '') + '</span>' + (gv && CFG.cover ? CFG.cover(gv.id) : '') + '</div>'; }
   // 現在挑的是哪一張（沒挑過＝左邊；左邊沒有＝右邊）
   function pickOf(w) { return !w ? null : w.pick != null ? w.pick : w.l ? 0 : 1; }
-  // o：{ ace 藏家那張王牌的 id（還沒有的才給） }
+  // o：{ ace 藏家那張王牌的 id（還沒有的才給；沒有送名盤的那一套）, give { id, tx } 打贏他會送的那張名盤（店主 2026-12-30：開打前看得到是哪張；封面點得到唱片資訊） }
   function prize(w, P, o) {
     var T = WT(); if (!T || !w) return '';
     var card = function (id) { return (C().cards || {})[id] || {}; };
     if (w.boss) {
       var up0 = P.up && P.up.on, ac = o.ace && card(o.ace).album ? U('bossAce', { album: card(o.ace).album }) : '', base = U(P.noGear ? 'bossSub0' : 'bossSub', { n: w.n || 3 });   // 挑戰開著：配件全有了的那一種＝照樣挑一樣，另外多給錢
-      return '<div class="p16-ask one' + (up0 ? ' up' : '') + '"><h4>' + esc(U('boss')) + '</h4>' + one(T.pic({ k: 'crate' }), up0 && !P.up.cash ? U('bossBoth') : base, [up0 && P.up.cash ? upGain(P.up) : '', ac].filter(Boolean).join('，')) + '</div>';
+      return '<div class="p16-ask one' + (up0 ? ' up' : '') + '"><h4>' + esc(U('boss')) + '</h4>' + one(T.pic({ k: 'crate' }), up0 && !P.up.cash ? U('bossBoth') : base, [up0 && P.up.cash ? upGain(P.up) : '', ac].filter(Boolean).join('，'), o.give) + '</div>';
     }
     if (!w.l || !w.r) { var x = w.l || w.r; if (!x) return ''; return '<div class="p16-ask one"><h4>' + esc(U('one')) + '</h4>' + one(T.pic(x), T.name(x), T.sub(x)) + '</div>'; }
     var pk = pickOf(w), up = !!(P.up && P.up.on);
@@ -88,7 +88,7 @@
     return '<button type="button" class="p16-up' + (x.on ? ' on' : '') + '" data-a="up" role="switch" aria-checked="' + !!x.on + '"><i class="sw" aria-hidden="true"></i><span class="x"><b>' + esc(U('up')) + '<span class="g">' + esc(upGain(x)) + '</span></b><small>' + esc(upText(x)) + '</small></span></button>';
   }
 
-  // ---- 整頁 ----  o：{ name, spr, tags [字…], line 名字下面那行, ace }
+  // ---- 整頁 ----  o：{ name, spr, tags [字…], line 名字下面那行, ace, give }
   function html(P, w, o) {
     return '<div class="p16-who"><span class="hd">' + (CFG.head ? CFG.head(o.spr, 48) : '') + '</span><div class="t"><b class="nm">' + esc(o.name) + '</b>' + (o.tags || []).map(function (t) { return '<span class="gtag">' + esc(t) + '</span>'; }).join('') +
       (o.line ? '<small>' + esc(o.line) + '</small>' : '') + '</div></div>' + vs(P) + habit(P) + more(P) + '<div class="p16-pz">' + prize(w, P, o) + '</div>' + chal(P) +

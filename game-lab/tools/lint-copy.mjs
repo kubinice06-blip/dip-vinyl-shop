@@ -502,7 +502,7 @@ else {
 // v12 教學六手的新劇本（C.v9.ace.tut；engine tutOf 疊在 C.tutorial 上；登記在 dev/v9/build/NEWTEXT-duel.md）：上面那段只掃 C.tutorial、「v9・畫面字」只掃 .ui，這一份在這裡掃——
 //   老闆的泡泡、點錯回的話 ≤25 字（字裡的 {p} {e} {d} {hp} 算一個字）、小卡 ≤16；不准破折號、百分比；不准退回舊說法（同色、丟、7 星）；單引號一律用『』
 if (C.v9 && C.v9.ace && C.v9.ace.tut) {
-  const Y = C.v9.ace.tut, tierZh = { hall: '經典流', pearl: '冷門流', heresy: '異端流' };
+  const Y = C.v9.ace.tut, tierZh = { hall: '經典流', pearl: '冷門流', heresy: '硬蕊流' };
   const one12 = (where, v, tag, max, scene, who) => {
     if (typeof v !== 'string' || !v) { err(where, '沒有台詞'); return; }
     if (!TAG_OK(tag)) err(where, '沒有合法 tag');
@@ -684,7 +684,7 @@ if (C.apexTrial) {
 // v6 第 3 段「王牌＝輔助牌」出貨（C.assist、assistTag；scratchpad v6/s3）：出貨三張 debuff 能力（名 ≤8、說明 ≤25）、結果句 ≤25、畫面字 ≤30（規則卡頁尾那行、序章換句照原句長度）、
 //   老闆小提示 ≤20（不算 {x}）；abilLab（量過沒出貨）、grow.numbers（量過不用）不上畫面、不列；fact 不上畫面
 if (C.assist) {
-  const A = C.assist, TZ = { hall: '經典流', pearl: '冷門流', heresy: '異端流' }, TM = ((C.apexTrial || {}).ui || {}).timing || {};
+  const A = C.assist, TZ = { hall: '經典流', pearl: '冷門流', heresy: '硬蕊流' }, TM = ((C.apexTrial || {}).ui || {}).timing || {};
   const one = (where, v, scene, max, who, text) => {
     if (typeof v !== 'string' || !v) { err(where, '不是字串'); return; }
     if (!TAG_OK(C.assistTag)) err(where, '沒有 tag（assistTag）');
@@ -981,7 +981,7 @@ const CROWD_RULED = {};   // { 句子 id: '主線裁定（rulings.md 哪一條�
 const COLLECT = /首版|初版|原版|日版|美版|英版|德版|再版|復刻|壓片|母帶|音質|錄音|混音|樂手|名盤|神盤|經典之作|史上|最好|最強|最偉大|公認|被譽為/;
 const CROWD_FACT_HAND = /年代|得獎|葛萊美|金曲|銷量|賣了.*張|排行|榜|出道|解散|團員|製作人|廠牌|首張|最後一張|遺作|影響了/;
 const CROWD_FACT_TPL = /首張|最後一張|得獎|葛萊美|金曲|銷量|賣了.*張|排行|榜|出道|解散|團員|製作人|廠牌|遺作|影響了|名盤|百大專輯|首版|原版|壓片|音質/;
-const CROWD_FLOW = /經典流|冷門流|異端流|殿堂|流亡/;
+const CROWD_FLOW = /經典流|冷門流|硬蕊流|異端流|殿堂|流亡/;
 const CROWD_ZH_YEAR = /[〇零一二三四五六七八九十]{2,}年/;
 const CROWD_THIS_BIN = /這箱|這區|這排|這邊的/;
 const CROWD_SOUND = /鼓|貝斯|吉他|人聲|唱腔|節奏|旋律|編曲|合成器|弦樂|取樣|鋼琴|管樂|和聲/;

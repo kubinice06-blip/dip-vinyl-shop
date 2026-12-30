@@ -22,7 +22,7 @@
 }
 /* v12 紅色只給硬蕊（店主規定；dev/v11/SPEC-teach.md、MERGED 39）：照新牌桌打的一趟（沒在打＝下一趟會拿到的），ui.js toneNow 在 <html> 掛 v9c。
    少了、花掉、警告、章、「!」一律橘（跟對決的「被剋」同一個 #c25700，白底 4.5:1）；硬蕊用 --h，不受影響。?v9=0 的一趟不掛＝一個顏色都沒變。
-   不改的：派別自己的色（異端流 --ace-heresy、暗紅亮條）、封面上的首版章、扭蛋機與包裹繩這種「東西本身的顏色」 */
+   不改的：派別自己的色（硬蕊流 --ace-heresy、暗紅亮條）、封面上的首版章、扭蛋機與包裹繩這種「東西本身的顏色」 */
 html.v9c{--red:#c25700;}
 html.v9c .ds-float,html.v9c .ds-float.dmg,html.v9c .ds-float.r{color:var(--red);}
 html.v9c .ds-float.heal,html.v9c .ds-float.g{color:var(--win);}
@@ -242,6 +242,7 @@ html.v9c .lb-cv>.alt,html.v9c .ec-alt{padding:2px;justify-content:safe center;al
 @keyframes shimmer{0%{background-position:200% 0;}100%{background-position:0 0;}}
 .lb-cv .badge{position:absolute;top:0;left:0;z-index:4;font:700 10px var(--zh);padding:0 4px;color:#fff;line-height:15px;letter-spacing:.06em;}
 .lb-cv .badge.hall{background:var(--ace-hall);} .lb-cv .badge.pearl{background:var(--ace-pearl);} .lb-cv .badge.heresy{background:var(--ace-heresy);}
+.lb-cv .badge.fl.c{background:var(--c);} .lb-cv .badge.fl.o{background:var(--o);} .lb-cv .badge.fl.h{background:var(--h);} .lb-cv .badge.fl{letter-spacing:0;}   /* 名盤：哪一派（2026-12-30） */
 .lb-cv .badge.gold{background:var(--gold);}
 .lb-cv .badge.new{left:auto;right:0;background:var(--red);font-family:var(--zh);letter-spacing:0;}
 .lb-cv .badge.mod{top:auto;bottom:0;background:rgba(17,17,17,.82);}
@@ -498,7 +499,7 @@ html.v9c .lb-toast:not(.mk){animation-name:lbToastIn;}   /* v143（複核 ui-7�
 .drawcard .tn:not([data-tune]) .ci-tune{margin-left:0;}
 .drawcard .tn i,.pv-who .bl.tn i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tn,#ccc);box-shadow:0 0 0 1px var(--ink,#111);margin:0 5px 0 6px;vertical-align:-1px;}
 .drawcard .acebadge{display:inline-block;font-size:10px;font-weight:700;color:#fff;background:#9aa0a8;padding:1px 6px;letter-spacing:.1em;}
-.drawcard .acebadge.pearl{background:#5b4a8a;}.drawcard .acebadge.heresy{background:#a01020;}.drawcard .acebadge.gold{background:#b8860b;}
+.drawcard .acebadge.pearl{background:#5b4a8a;}.drawcard .acebadge.heresy{background:#a01020;}.drawcard .acebadge.gold{background:#b8860b;}.drawcard .acebadge.k7{background:#111;letter-spacing:.04em;}
 .drawcard .stats{width:max-content;margin:0 auto 12px;display:flex;flex-direction:column;gap:2px;}
 .drawcard .st{display:flex;align-items:center;gap:5px;font-size:9px;}
 .drawcard .st .sl{width:26px;color:#888;font-size:9px;text-align:left;letter-spacing:0;}
@@ -1990,6 +1991,7 @@ body[data-screen="duel"]:has(.lb-top .wt-chip) .lb-try-chip{right:auto;left:2px;
 .lb-try .lb-btn{margin:0 0 6px;padding:6px 10px;min-height:44px;}
 .lb-try .bg{border:1px dashed var(--ink);padding:5px 8px;margin:0 0 6px;font-size:12px;line-height:1.55;letter-spacing:.02em;}
 .lb-try .bg[hidden]{display:none;}
+.lb-try .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 0 8px;}.lb-try .g3 .lb-btn{margin:0;padding:4px 2px;min-height:38px;font-size:13px;letter-spacing:0;}
 .lb-try .nt{margin:0;font-size:12px;color:var(--gray);letter-spacing:.02em;}
 .lb-try .sec{margin:2px 0 4px;font-size:12px;font-weight:700;color:var(--gray);letter-spacing:.06em;}   /* v6 第 2 段：第 2 段那幾顆在上、第 1 段在下 */
 /* v6 第 4 段 gear2：削弱對手的配件圖示右上角小紅點（領獎挑一件、配件清單）；說明多一行灰字（削弱對手／有代價、唱片架進度） */
@@ -2156,6 +2158,9 @@ html.v9c .drawcard .v8line.first{color:var(--ink);}   /* 紅只給硬蕊 */
 .lb-bagline .bag .bga{flex:none;display:inline-block;width:24px;height:24px;margin-right:6px;vertical-align:-7px;object-fit:cover;border:2px solid var(--gold);background:#fff;}
 .lb-sheet.float.bag .acet .lb-cv{outline:3px solid var(--gold);outline-offset:0;}
 .lb-sheet.float.bag .lb-pick .acet .a10sw{font-size:12px;}
+.lb-ct .stars.ab10{display:block;font:700 12px/16px var(--zh);color:var(--ink);letter-spacing:0;}   /* 名盤不列屬性：寫它會做什麼 */
+.drawcard .apx.ten .k .fl{display:inline-block;margin-left:8px;padding:0 5px;color:#fff;letter-spacing:.04em;font-weight:700;}.drawcard .apx.ten .k .fl.c{background:var(--c);}.drawcard .apx.ten .k .fl.o{background:var(--o);}.drawcard .apx.ten .k .fl.h{background:var(--h);}
+.drawcard .apx.ten .sy{margin-top:7px;padding-top:6px;border-top:1px solid rgba(184,134,11,.45);font-size:13px;line-height:1.6;color:#5a4200;}
 .lb-ct .afx{display:block;margin-top:3px;font:700 12px/16px var(--zh);color:var(--ink);text-align:center;white-space:nowrap;}   /* v10：背包裡的王牌，封面下寫它會做什麼 */
 .lb-ct .sdtag.at{margin-top:4px;font-size:12px;line-height:17px;color:#fff;background:var(--gold);letter-spacing:.08em;}
 .lb-ct .acex .al.one.ab10{font-size:12px;line-height:17px;color:#333;white-space:nowrap;}
@@ -2163,6 +2168,8 @@ html.v9c .drawcard .v8line.first{color:var(--ink);}   /* 紅只給硬蕊 */
 .lb-sheet.acepick .note.detail.ten .wh{display:block;font-size:14px;line-height:1.5;color:var(--ink);}
 .lb-sheet.acepick .note.detail.ten .ab{display:block;}
 .lb-sheet.acepick .note.detail.ten .ab b{color:var(--cream-ink,#5a4a10);}
+.lb-sheet.acepick .note.detail.ten .aw9{display:flex;align-items:flex-start;gap:7px;margin-top:5px;color:var(--ink);}
+.aw9>b{flex:none;padding:0 5px;border:1.5px solid var(--ink);font:700 12px/17px var(--zh);}.aw9>span{flex:1;min-width:0;text-wrap:balance;}.aw9 .nw{white-space:nowrap;}
 .lb-sheet.acepick .note.detail.ten .fp{display:flex;align-items:center;margin-top:3px;font-size:12px;color:var(--gray2);}
 /* 老闆送的那五張：一頁看得完（封面小一點，名字與星數同一行、一句話最多兩行） */
 .lb-recs.five{gap:7px;}
@@ -2181,25 +2188,50 @@ html.v9c .drawcard .v8line.first{color:var(--ink);}   /* 紅只給硬蕊 */
 .lb-sheet.owner.ten .ow-ace .tx{margin:3px 0 0;font-size:13px;line-height:1.5;color:#333;}
 .lb-sheet.owner.ten .ow-ace .lf{margin:3px 0 0;font-size:12px;line-height:1.45;color:var(--gray2);}
 .lb-sheet.owner.ten .two{margin-top:10px;}
-/* 換王牌：兩張大封面，下面寫它會做什麼 */
-.lb-sheet.apxpick.ten .apx-tabs[hidden]{display:none;}
-.lb-sheet.apxpick.ten .apx-grid{max-width:304px;gap:16px;}
-.lb-sheet.apxpick.ten .apx-grid.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:336px;gap:12px;}   /* 舊存檔多一張以前帶過的 */
-.lb-sheet.apxpick.ten .apx-grid.n4{max-width:264px;gap:10px 16px;}   /* v188 每派四張：兩排兩張 */
-@media (max-height:660px){.lb-sheet.apxpick.ten .apx-grid.n4{max-width:240px;gap:8px 16px;}}
-.lb-sheet.apxpick.ten .apx-c .nm{margin-top:5px;font-size:14px;line-height:19px;}
-.lb-sheet.apxpick.ten .apx-det{min-height:calc(2 * 1.55em);font-size:13px;}
-.lb-sheet.apxpick.ten .apx-enc{font-size:13px;}
-.lb-sheet.apxpick.ten .apx-sw{font-size:12px;}
+/* 選流派、挑名盤（ui.js acePick9；每派十張：5×2）。金框＝選的那張與它的說明；沒拿到的灰＋鎖，點了看得到會做什麼（說明換成虛線框） */
+.lb-sheet.apxpick.p9{padding-top:10px;}
+.lb-sheet.apxpick.p9 .hd h3{font-size:16px;line-height:24px;}
+.lb-sheet.apxpick.p9 .apx-tabs button{height:36px;font-size:15px;letter-spacing:.06em;}
+.p9-rt{display:flex;align-items:center;gap:8px;flex:none;min-height:30px;margin-top:6px;font:400 13px/18px var(--zh);color:var(--ink);}
+.p9-rt[hidden]{display:none;}
+.p9-rt>b{flex:none;padding:0 5px;border:1.5px solid var(--ink);font:700 12px/17px var(--zh);}
+.p9-rt>span{flex:1;min-width:0;text-wrap:balance;}.p9-rt .nw{white-space:nowrap;}
+.p9-rt .lb-btn{position:relative;flex:none;min-height:30px;padding:0 10px;font-size:13px;}
+.p9-rt .cx-dot{position:absolute;right:3px;top:3px;margin:0;background:var(--gold);}
+.lb-sheet.apxpick.p9 .apx-grid{gap:7px 8px;margin-top:7px;max-width:none;}
+.lb-sheet.apxpick.p9 .apx-c .lb-cv{width:100%;max-width:var(--cv,none);margin:0 auto;display:block;}
+.lb-sheet.apxpick.p9 .apx-c .nm{display:block;margin:4px -3px 0;font:400 12px/16px var(--zh);letter-spacing:-.01em;color:var(--ink);text-align:center;white-space:nowrap;overflow:hidden;}
+.lb-sheet.apxpick.p9 .apx-c.sel .nm{font-weight:700;color:var(--gold-ink);}
+.lb-sheet.apxpick.p9 .apx-c.unowned .nm{color:var(--gray2);}
+.lb-sheet.apxpick.p9 .apx-c .lockov{height:auto;}
+.lb-sheet.apxpick.p9 .apx-grid.n6{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px 4px;}.lb-sheet.apxpick.p9 .apx-grid.n6 .nm{letter-spacing:-.05em;}
+.lb-sheet .p9-d.apx-det{position:relative;flex:none;box-sizing:border-box;min-height:0;margin:9px 0 9px;padding:8px 10px;border:2px solid var(--gold);background:var(--cream);line-height:1.5;}
+.lb-sheet .p9-d.apx-det.no{border:2px dashed #9a9a9a;background:#fff;}
+.lb-sheet .p9-d.apx-det.m{position:absolute;left:12px;visibility:hidden;margin:0;}
+.p9-d .al{display:flex;align-items:baseline;gap:4px;min-width:0;padding-right:28px;white-space:nowrap;}
+.p9-d .al b{flex:0 1 auto;min-width:0;margin-left:-.42em;overflow:hidden;text-overflow:ellipsis;font:900 15px/21px var(--zh);color:var(--ink);}
+.p9-d .al small{flex:1 1 30%;min-width:0;overflow:hidden;text-overflow:ellipsis;font:400 12px/21px var(--zh);color:var(--cream-ink);}
+.p9-d .ab{margin:2px 0 0;font:400 14px/20px var(--zh);color:var(--ink);}
+.p9-d .ab b{margin-right:7px;font-weight:900;color:var(--gold-ink);white-space:nowrap;}.p9-d .nw{white-space:nowrap;}
+.p9-d .st{margin:3px 0 0;font:400 13px/19px var(--zh);color:var(--cream-ink);text-wrap:pretty;}
+.p9-d .lk{display:flex;align-items:flex-start;gap:4px;margin:3px 0 0;font:700 13px/19px var(--zh);color:var(--ink);}.p9-d .lk svg{flex:none;margin-top:3px;}
+.p9-d .p12i{position:absolute;right:-2px;top:-2px;z-index:2;width:44px;height:44px;display:flex;align-items:flex-start;justify-content:flex-end;padding:8px 8px 0 0;border:0;background:none;}
+.p9-d .p12i i{display:block;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);font:italic 700 13px/16px Georgia,'Times New Roman',serif;text-align:center;}
+.lb-sheet.apxpick.p9 .apx-sw{margin:-4px 0 6px;font-size:12px;}
+.lb-sheet.apxpick.p9.q1{--cv:54px;}.lb-sheet.apxpick.p9.q1 .apx-grid{gap:5px 8px;}
+.lb-sheet.apxpick.p9.q2 .p9-d .st{display:none;}
+.lb-sheet.apxpick.p9.q3 .hd{display:none;}
+.lb-sheet.apxpick.p9.q4{--cv:48px;padding-top:7px;}.lb-sheet.apxpick.p9.q4 .p9-rt{margin-top:3px;min-height:28px;}.lb-sheet.apxpick.p9.q4 .p9-d{margin:6px 0;padding:5px 9px;}.lb-sheet.apxpick.p9.q4 .foot .lb-btn{min-height:46px;}.lb-sheet.apxpick.p9.q4 .apx-tabs{margin-top:0;}
+@media (min-height:800px){
+  .lb-sheet.apxpick.p9 .hd h3{font-size:19px;line-height:28px;}.lb-sheet.apxpick.p9 .apx-tabs button{height:42px;font-size:16px;}
+  .p9-rt{margin-top:10px;font-size:15px;line-height:21px;}.p9-rt .lb-btn{min-height:36px;font-size:14px;}
+  .lb-sheet.apxpick.p9 .apx-grid{margin-top:11px;gap:11px 10px;}.lb-sheet.apxpick.p9 .apx-c .nm{font-size:13px;line-height:18px;}
+  .lb-sheet .p9-d.apx-det{margin:13px 0;padding:11px 13px;}.p9-d .al b{font-size:18px;line-height:25px;}.p9-d .al small{font-size:14px;}.p9-d .ab{margin-top:4px;font-size:16px;line-height:23px;}.p9-d .st{margin-top:5px;font-size:14px;line-height:21px;}.p9-d .lk{font-size:14px;line-height:21px;}
+}
 @media (max-height:600px){
   .lb-recs.five{gap:5px;}
   .lb-recs.five .rc .lb-cv{width:42px !important;height:42px !important;}
   .lb-sheet.owner.ten .ow-ace .lb-cv{width:72px;height:72px;}
-  .lb-sheet.apxpick.ten .apx-grid{max-width:236px;gap:12px;}
-  .lb-sheet.apxpick.ten .apx-grid.n3{max-width:300px;gap:10px;}
-  .lb-sheet.apxpick.ten .apx-grid.n4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none;gap:8px;}   /* 矮螢幕：四張一排 */
-  .lb-sheet.apxpick.ten .apx-grid.n4 .nm{font-size:13px;letter-spacing:0;}
-  .lb-sheet.apxpick.ten .apx-det{font-size:12px;}
 }
 /* v10：規則卡少了翻面那一段，說明字都放到 12 級；761–880 高的視窗（一般筆電）三角收小，不捲 */
 .lb-help .lb-rules.a10 .rrel,.lb-help .lb-rules.a10 .rrel.rlu,.lb-help .lb-rules.a10 .rwhy,.lb-help .lb-rules.a10 .rfoot{font-size:12px;}

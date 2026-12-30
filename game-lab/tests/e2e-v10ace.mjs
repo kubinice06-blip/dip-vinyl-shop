@@ -1,13 +1,14 @@
-// tests/e2e-v10ace.mjs — v10 王牌融進遊戲（店主 2026-12-22；dev/v10/SPEC.md；裁定 dev/v9/build/RULINGS.md 62 起）：六張王牌、B 面、第二張、老闆送的五張、舊存檔、試玩面板
+// tests/e2e-v10ace.mjs — v10 王牌融進遊戲（店主 2026-12-22；dev/v10/SPEC.md；裁定 dev/v9/build/RULINGS.md 62 起）：名盤三十張（2026-12-30）、B 面、傳說藏家送名盤、開局挑名盤、老闆送的五張、舊存檔、試玩面板
 // 跑法：LAB_BASE=http://localhost:8801 node tests/e2e-v10ace.mjs（五個尺寸；LAB_SIZES 換尺寸；V10_ONLY=A1,A4 只跑幾條；V10_P＝一次開幾頁，預設 3）。一律帶 v9，不看 LAB_V9。
 //   做法：先在頁面裡用同一份引擎把這一場打到要的那一刻（prep）、存檔、重開頁面，最後一兩下用真手指點。教學第 6 手與序章在 e2e-v9tut／e2e-prologue；膠帶壓不壓字在 e2e-v9duel O13
 //   A1 六張各播一次：格子寫會做什麼、點開是同一種大封面頁、金鈕「播這張」、「現在播：…」寫的＝真的發生的、他的封套當場變、播完還是同一手、照樣出一張、結果框有「王牌：…」那顆籤
 //   A2 還沒播就看穿過他＝×2、兩面都可以播；Exodus 同一手連播兩次＝兩張不准出   A3 聲望是滿的＝先留著、大鈕灰   A4 播過等看穿＝主畫面那格與打開唱片時底下那格同一句
 //   A5 第一次看穿：老闆那句蓋過名牌、「B 面」不拆行；「簽名」籤翻的＝老闆不說看穿他   A6 播王牌那一手又看穿他：兩顆籤都看得到（Exodus 播了他就說實話、Filth 掀開的不算，這兩張不會）   A7 他什麼都沒說：「現在播」那行說得對
 //   A8 Zodiac：換一個屬性才剋得到的那幾張，標換成那個屬性、描金框、寫「剋他」，張數對；打開就先選那個屬性
-//   A9 第 1 位客人：台上五張＝老闆送的五張、大封面標「老闆送的」；老闆那句等客人那句收掉   A10 第二張：背包裡「換王牌」、只有一張就沒有；老闆拿出來那句＋旁邊的小封面（點了開「帶哪一張？」），不疊、不跟客人搶話
-//   A11 再挑戰一趟：五張飛進底下那排、不被面板蓋住；帶了自己的＝五張自己挑、老闆不再報張數，留的＝挑的   A12 以前帶 '77 Live 的存檔：留著、面板五張、換走換得回來、下一趟還是它
-//   A13 清掉唱片櫃之後重新整理：不會白送第二張   A14 試玩面板「王牌」那一段，每一顆都到得了   A15 打輸那場戲底下的格數、張數＝結算頁的張數   A16 大封面底下那行：放得下的整段寫、放不下的整段不寫
+//   A9 第 1 位客人：台上五張＝老闆送的五張、大封面標「老闆送的」；老闆那句等客人那句收掉   A10 背包裡「換名盤」：只有第 1 位開打前、那一派不只一張才有
+//   A11 再挑戰一趟：五張飛進底下那排、不被面板蓋住；帶了自己的＝五張自己挑、老闆不再報張數，留的＝挑的   A12 以前帶 '77 Live 的存檔：留著、挑名盤那一頁硬蕊流十一張、換走換得回來、下一趟還是它
+//   A13 換規則以前打贏藏家拿過的名盤：搬進唱片櫃一次，清掉就沒了   A14 試玩面板「名盤」那一段，三十五顆都到得了   A15 打輸那場戲底下的格數、張數＝結算頁的張數   A16 大封面底下那行：放得下的整段寫、放不下的整段不寫
+//   B1–B6 十二張舊名盤裡要停一手、挑兩張、改兩張、剋中就爆音、剩 1 星的那幾種   B7 每一趟開局「帶哪一張？」   B8 打贏傳說藏家：他送一張名盤（換這張／先帶原本的／收齊了只有收下）
 import { launch, newPage, SIZES, record, results, sleep, Q, jsClick, waitScreen, duelReady, seedRun, openTitle as openTitle0, tapAt, tapSay, answerBargain } from './e2e-lib.mjs';
 const openTitle = (p, q) => openTitle0(p, q).catch(() => openTitle0(p, q));   // 機器很忙時標題 8 秒還沒好：再開一次
 
@@ -140,17 +141,12 @@ S.A9 = [['A9', async (W, H, ok) => {
   await clearSay(page); await tapAt(page, '.dl .hand .tile[data-i="0"] .cvw'); await sleep(500); const o = await page.evaluate(() => (document.querySelector('.dl .v9o') || {}).innerText || ''); ok('打開的大封面標「老闆送的」', /老闆送的/.test(o), o.replace(/\s+/g, ' ').slice(0, 120)); await ctx.close();
 }]];
 S.A10 = [['A10 背包', async (W, H, ok) => {
-  const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 3 }, patch: 's.seen.ace2={hall:1}' }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(500);
-  const a = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.bag .a10sw'); return e && { t: e.textContent, h: e.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(e).fontSize) }; }); ok('有第二張：背包裡名盤底下有「換名盤」', !!a && a.t === '換名盤' && a.h >= 36 && a.fs >= 12, a);
-  await tapAt(page, '.lb-sheet.bag .a10sw'); await sleep(700); await jsClick(page, '.apx-c[data-cid*="exodus"]'); await sleep(200); await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); const s = await saveOf(page); ok('換過去了', s.run.aceId === ACES.exo[1], s.run.aceId); await ctx.close();
-  const m = await mk(W, H, 'okc', { seed: { pos: 3 } }); await waitScreen(m.page, 'night', 20000); await sleep(1500); await clearSay(m.page); await jsClick(m.page, '.bag[data-a=bag]'); await sleep(500); ok('只有一張：沒有那顆', !!(await m.page.$('.lb-sheet.bag')) && !(await m.page.$('.a10sw'))); await m.ctx.close();
-}], ['A10 老闆給', async (W, H, ok) => {
-  // v143 S-11（一次一件）：老闆那句帶名字、旁邊放那張的小封面，等點；點封面＝直接開「帶哪一張？」（原本另外一顆吐司寫「在背包裡換」＝拿掉）
-  const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 3 }, patch: "s.seen.ace2={hall:1};s.seen.ace2Say='hall'", stop: true }); await openTitle(page, Q(''));
-  await page.evaluate(() => { window.__s = []; const f = () => { const v = e => e && getComputedStyle(e).visibility !== 'hidden', s = document.querySelector('.ds-say.owner'), g = document.querySelector('.ds-say:not(.owner)'), t = document.querySelector('.lb-toast:not(.out)'), o = v(s) && /也拿去聽聽/.test(s.textContent); if (o) { window.__s.push([v(g) ? 1 : 0, t ? 1 : 0, s.querySelector('.say-cv') ? 1 : 0]); window.__t = s.textContent; } requestAnimationFrame(f); }; requestAnimationFrame(f); });
-  await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 20000); await sleep(6500); const x = await page.evaluate(() => ({ s: window.__s, t: window.__t, on: !!document.querySelector('.ds-say.owner.wait .say-cv') })), s = await saveOf(page);
-  ok('老闆說一句、旁邊放小封面，等點；客人不搶話、沒有吐司同時在；說了才拿掉記號', x.s.length > 5 && /《Exodus》也拿去聽聽/.test(x.t || '') && x.on && !x.s.some(k => k[0] || k[1] || !k[2]) && !s.seen.ace2Say, { n: x.s.length, t: x.t, on: x.on, both: x.s.filter(k => k[0]).length, toast: x.s.filter(k => k[1]).length, left: s.seen.ace2Say || null });
-  await tapAt(page, '.ds-say.owner .say-cv'); await sleep(900); const pk = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.apxpick'); return e && { t: e.textContent.slice(0, 40), exo: !!e.querySelector('.apx-c[data-cid*="exodus"]'), say: !!document.querySelector('.ds-say.owner.wait') }; }); ok('點小封面＝開「帶哪一張？」、那句收掉', !!pk && /帶哪一張/.test(pk.t) && pk.exo && !pk.say, pk); await ctx.close();
+  // 名盤只有開局能換（2026-12-30）：第 1 位開打前背包裡名盤底下有「換名盤」；打過就沒有那顆
+  const open = async p => { await waitScreen(p, 'night', 20000); await sleep(1500); await clearSay(p); await jsClick(p, '.bag[data-a=bag]'); await sleep(500); };
+  const two = { ownIds: [ACES.okc[1], ACES.exo[1]] }, { ctx, page } = await mk(W, H, 'okc', { seed: Object.assign({ pos: 1 }, two) }); await open(page);
+  const a = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.bag .a10sw'); return e && { t: e.textContent, h: e.getBoundingClientRect().height, fs: parseFloat(getComputedStyle(e).fontSize) }; }); ok('第 1 位開打前、有第二張：背包裡名盤底下有「換名盤」', !!a && a.t === '換名盤' && a.h >= 36 && a.fs >= 12, a);
+  await tapAt(page, '.lb-sheet.bag .a10sw'); await sleep(900); await jsClick(page, '.apx-c[data-cid*="exodus"]'); await sleep(200); await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); const s = await saveOf(page); ok('換過去了，記得這一派帶的是它', s.run.aceId === ACES.exo[1] && s.lastAceId === ACES.exo[1] && (s.lastAces || {}).hall === ACES.exo[1], { id: s.run.aceId, last: s.lastAceId, all: s.lastAces }); await ctx.close();
+  for (const [t, seed] of [['只有一張', { pos: 1 }], ['打過就不能換', Object.assign({ pos: 3 }, two)]]) { const m = await mk(W, H, 'okc', { seed }); await open(m.page); ok(t + '：沒有那顆', !!(await m.page.$('.lb-sheet.bag')) && !(await m.page.$('.a10sw'))); await m.ctx.close(); }
 }]];
 for (const n of [0, 3]) (S.A11 = S.A11 || []).push(['A11 帶 ' + n + ' 張', async (W, H, ok) => {
   const { ctx, page } = await mk(W, H, 'okc', { seed: { pos: 4 }, stop: true });
@@ -171,25 +167,27 @@ for (const n of [0, 3]) (S.A11 = S.A11 || []).push(['A11 帶 ' + n + ' 張', asy
   ok('飛的時候底下那排看得到、沒被面板蓋住', flew > 0 && hid === 0, { flew, hid }); ok('老闆說的張數＝真的留的張數（自己挑過五張的那一趟不用再說）', left === 5 - n && p5 === n > 0 && (p5 ? !line : left >= 5 ? /那五張/.test(line) : new RegExp('另外' + '零一兩三四'[left] + '張').test(line)), { line, left, p5 }); await ctx.close();
 }]);
 S.A12 = [['A12', async (W, H, ok) => {
-  const { ctx, page, errs } = await mk(W, H, 'fil', { seed: { pos: 4, aceId: undefined, ownIds: [] }, seen: { ace10: false }, patch: "delete s.run.aceId; delete s.seen.ace10; s.lastAce='heresy'; delete s.lastAceId;" }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page);
+  const { ctx, page, errs } = await mk(W, H, 'fil', { seed: { pos: 1, aceId: undefined, ownIds: [] }, seen: { ace10: false }, patch: "delete s.run.aceId; delete s.seen.ace10; s.lastAce='heresy'; delete s.lastAceId;" }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page);
   const s1 = await saveOf(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(500); await jsClick(page, '.lb-sheet.bag .a10sw'); await sleep(700);
   const p = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.apxpick'); return { L: [...document.querySelectorAll('.apx-c')].map(x => [x.dataset.cid, x.classList.contains('sel')]), over: e ? e.scrollHeight - e.clientHeight : null }; });
-  ok("以前帶 '77 Live 的存檔：留著、面板五張、選中的是它、不捲", /77 live/.test(s1.run.aceId || '') && p.L.length === 5 && p.L.filter(x => x[1]).length === 1 && /77 live/.test(p.L.find(x => x[1])[0]) && p.over <= 0, { id: s1.run.aceId, p });
+  ok("以前帶 '77 Live 的存檔：留著、面板多它一張（十一張）、選中的是它、不捲", /77 live/.test(s1.run.aceId || '') && p.L.length === 11 && p.L.filter(x => x[1]).length === 1 && /77 live/.test(p.L.find(x => x[1])[0]) && p.over <= 0, { id: s1.run.aceId, p });
   const pick = async k => { await jsClick(page, `.apx-c[data-cid*="${k}"]`); await sleep(200); await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); return (await saveOf(page)).run.aceId; };
   const id2 = await pick('filth'); await clearSay(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(400); await jsClick(page, '.lb-sheet.bag .a10sw'); await sleep(600); const id3 = await pick('77 live');
   ok('換走了換得回來', id2 === ACES.fil[1] && /77 live/.test(id3 || '') && !errs.length, { id2, id3, errs }); await ctx.close();
 }]];
 S.A13 = [['A13', async (W, H, ok) => {
+  // 舊存檔（seen.ace2＝老闆給過幾張）讀進來就搬進唱片櫃；清掉之後不會再搬一次
   const { ctx, page, errs } = await mk(W, H, 'okc', { seed: { pos: 3, runNo: 3 }, patch: 's.seen.ace2={hall:1}' }); await waitScreen(page, 'night', 20000); await sleep(900); await clearSay(page);
+  const read = () => page.evaluate(() => { const s = localStorage.dipGameLab_v1 ? JSON.parse(localStorage.dipGameLab_v1) : null, k = "bob marley & the wailers|exodus"; return s ? [!!(s.shelf[k] && s.shelf[k].own), s.seen.ace2 ? 1 : 0].join() : 'no'; }), m0 = await read();
   await page.evaluate(() => { const e = [...document.querySelectorAll('button')].find(x => /暫停/.test(x.getAttribute('aria-label') || '')); if (e) e.click(); }); await sleep(600); const w1 = await jsClick(page, '[data-a=reset]'); await sleep(250); const w2 = await jsClick(page, '[data-a=reset]'); await sleep(1800);
-  const read = () => page.evaluate(() => { const s = localStorage.dipGameLab_v1 ? JSON.parse(localStorage.dipGameLab_v1) : null; return !!(s && s.seen && s.seen.ace2 && s.seen.ace2.hall); }), a = await read(); await page.reload(); await sleep(1800); const c = await read(); ok('清掉唱片櫃（含重新整理）：不會白送第二張', w1 && w2 && !a && !c && !errs.length, { w1, w2, a, c, errs }); await ctx.close();
+  const a = await read(); await page.reload(); await sleep(1800); const c = await read(); ok('舊存檔老闆給過的那張搬進唱片櫃；清掉（含重新整理）就真的沒了', m0 === 'true,0' && w1 && w2 && /^false|no/.test(a) && /^false|no/.test(c) && !errs.length, { m0, w1, w2, a, c, errs }); await ctx.close();
 }]];
-const ALL12 = ['okc', 'exo', 'kob', 'chg', 'zod', 'tak', 'bey', 'ny', 'fil', 'kol', 'dis', 'zsl'].map(k => (ACES[k] || SIX[k])[1]);   // 試玩面板的順序＝每派四張
-for (const k of ['tut10', 'gift5'].concat(ALL12.map((x, i) => 'a10' + i), 'ace2')) (S.A14 = S.A14 || []).push(['A14 ' + k, async (W, H, ok) => {
+const ALL30 = await (async () => { const { ctx, page } = await newPage(b, 390, 664, { v9: '1' }); await openTitle(page, Q('')); const L = await page.evaluate(() => { const l = window.DipLabContent.v9.ace.list; return ['hall', 'pearl', 'heresy'].flatMap(t => l[t]); }); await ctx.close(); return L; })();   // 試玩面板的順序＝三派各十張
+for (const k of ['tut10', 'gift5'].concat(ALL30.map((x, i) => 'a10' + i), 's15:give', 'all30', 'tal18')) (S.A14 = S.A14 || []).push(['A14 ' + k, async (W, H, ok) => {
   const { ctx, page } = await newPage(b, W, H, { v9: '1' }), errs = []; page.on('pageerror', e => errs.push(e.message)); await openTitle(page, Q('&try=1')); await jsClick(page, '.lb-try-chip'); await sleep(500);
-  const hit = await page.evaluate(k => { const p = document.querySelector('.lb-try'), e = p && p.querySelector(`[data-t="${k}"]`), secOf = (() => { let s = e; while (s && !s.classList.contains('sec')) s = s.previousElementSibling; return s && s.textContent; })(); if (!e) return null; const t = e.textContent.replace(/\s+/g, ' ').trim(); e.click(); return { t, sec: secOf, want: window.DipLabContent.v9.ace.ui.tryk.sec }; }, k); let x = null; const t0 = Date.now(), good = () => x && (k === 'tut10' ? x.s === 'duel' : k === 'ace2' ? /拿去聽聽/.test(x.say) : k === 'gift5' ? /night|duel/.test(x.s || '') : x.s === 'duel' && x.id === ALL12[+k.slice(3)]);   // a100–a105：直接開打、帶的就是那一張
+  const hit = await page.evaluate(k => { const p = document.querySelector('.lb-try'), e = p && p.querySelector(`[data-t="${k}"]`), secOf = (() => { let s = e && e.closest('.g3') || e; while (s && !s.classList.contains('sec')) s = s.previousElementSibling; return s && s.textContent; })(); if (!e) return null; const t = e.textContent.replace(/\s+/g, ' ').trim(); e.click(); return { t, sec: secOf, want: window.DipLabContent.v9.ace.ui.tryk[e.closest('.g3') ? 'ace' : 'sec'] }; }, k); let x = null; const t0 = Date.now(), good = () => x && (k === 'tut10' ? x.s === 'duel' : k === 's15:give' ? x.gv : k === 'all30' ? x.p9 === 30 : k === 'tal18' ? x.car === 18 : k === 'gift5' ? /night|duel/.test(x.s || '') : x.s === 'duel' && x.id === ALL30[+k.slice(3)]);   // a100–a105：直接開打、帶的就是那一張
   let intro = 0;   // 「重看開場教學」：v143 起先演老闆講相剋那六句（T1–T6），點完才開打
-  while (hit && Date.now() - t0 < 20000) { await sleep(500); if (k === 'tut10') intro += await page.evaluate(() => { const e = document.querySelector('.lb-sheet.tutintro .say'); if (e) e.click(); return e ? 1 : 0; }).catch(() => 0); x = await page.evaluate(() => ({ s: window.__lab ? window.__lab.screen() : null, say: (document.querySelector('.ds-say.owner') || {}).textContent || '', id: ((JSON.parse(localStorage.dipGameLab_v1 || '{}').run) || {}).aceId || null })).catch(() => x); if (good()) break; }   // 按下去會重開頁面：那一瞬間問不到就下一輪再問
+  while (hit && Date.now() - t0 < 20000) { await sleep(500); if (k === 'tut10') intro += await page.evaluate(() => { const e = document.querySelector('.lb-sheet.tutintro .say'); if (e) e.click(); return e ? 1 : 0; }).catch(() => 0); if (k === 'all30') await page.evaluate(() => { const n = document.querySelector('.lb-dq .nx.on'); if (n) document.querySelector('.lb-dq').click(); }).catch(() => 0); x = await page.evaluate(() => ({ s: window.__lab ? window.__lab.screen() : null, gv: !!document.querySelector('.lb-sheet.gv [data-a=swap]'), p9: document.querySelector('.lb-sheet.p9') ? Object.keys(window.__lab.save.shelf).filter(i => (window.DipLabContent.cards[i] || {}).tier && window.__lab.save.shelf[i].own).length : 0, car: document.querySelector('.lb-page.career') ? window.DipLabEngine.careerLevel(window.DipLabContent, window.__lab.save.career.xp).level : 0, say: (document.querySelector('.ds-say.owner') || {}).textContent || '', id: ((JSON.parse(localStorage.dipGameLab_v1 || '{}').run) || {}).aceId || null })).catch(() => x); if (good()) break; }   // 按下去會重開頁面：那一瞬間問不到就下一輪再問
   ok('試玩面板「' + (hit ? hit.t.slice(0, 24) : k) + '」到得了', !!hit && hit.sec === hit.want && good() && (k !== 'tut10' || intro >= 6) && !errs.length, { hit, x, intro, errs }); await ctx.close();
 }]);
 S.A15 = [['A15', async (W, H, ok) => {
@@ -250,7 +248,7 @@ S.B5 = [['B5 剋中就爆音', async (W, H, ok) => {
   const { ctx, page, pl, errs } = await six(W, H, 'dis', `if (E.apexWhy(st)) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); const c = E.resolveTurn(q, { i: a.i, attr: a.attr }).find(e => e.t === 'clash'); return !q.over && c.apex && c.apex.hit && c.kind === 'counter'; }) || false`, { seed: { pos: 12, maxHp: 30, hp: 28 }, tries: 100, seeds: 40 });
   if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
   await openAce(page); const now = (await rd(page)).now; await fire(page); const m = await rd(page); await throwIt(page, pl.act); await sleep(2700); if (process.env.SIX_SHOT) await page.screenshot({ path: `${process.env.SIX_SHOT}/dis-${W}.png` }); const x = await rd(page), l = await page.evaluate(() => window.DipLabDuel.debug().hands.slice(-1)[0].evs.find(e => e.t === 'clash'));
-  ok('剋中他那一手扣兩倍（爆音）、結果框寫得到、帳對得起來', /剋中/.test(now) && /正在播/.test(m.tile) && boxed(x, /名盤/) && l.toE >= 2 * l.pStar && !/其他/.test(x.box.t) && !errs.length, { now, tile: m.tile, box: x.box, toE: l.toE, ps: l.pStar, errs }); await ctx.close();
+  ok('剋中他那一手扣兩倍（爆音）、結果框寫得到、帳對得起來', /剋中/.test(now) && /正在播/.test(m.tile) && boxed(x, /爆音 \+/) && l.toE >= 2 * l.pStar && !/其他/.test(x.box.t) && !errs.length, { now, tile: m.tile, box: x.box, toE: l.toE, ps: l.pStar, errs }); await ctx.close();
 }]];
 S.B6 = [['B6 剩 1 星', async (W, H, ok) => {
   const { ctx, page, pl, errs } = await six(W, H, 'zsl', `if (E.apexWhy(st) || !(E.apexLook(st).n > 0)) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); const c = E.resolveTurn(q, { i: a.i, attr: a.attr }).find(e => e.t === 'clash'); return !q.over && c.kind === 'mirrorWin'; }) || false`, { tries: 100, seeds: 40 });
@@ -259,22 +257,51 @@ S.B6 = [['B6 剩 1 星', async (W, H, ok) => {
   ok('他那張翻開就是 1 星、比星照 1 星算、結果框寫得到', l.eStar === 1 && n === 1 && boxed(x, /1 星/) && !/其他/.test(x.box.t) && !errs.length, { e: l.eStar, n, box: x.box, errs }); await ctx.close();
 }]];
 S.B7 = [['B7 帶哪一張', async (W, H, ok) => {
-  for (const [g, xp, left] of [[1, 5, 3], [3, 15, null]]) {
-    const { ctx, page, errs } = await mk(W, H, 'okc', { seed: { pos: 3 }, patch: `s.seen.ace2={hall:${g}};s.aceXp={'radiohead|ok computer':${xp}}` }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(500); await tapAt(page, '.lb-sheet.bag .a10sw'); await sleep(700);
-    if (g < 3) { await jsClick(page, '.apx-c.unowned[data-cid*="kind of blue"]'); await sleep(200); }
-    if (process.env.SIX_SHOT) await page.screenshot({ path: `${process.env.SIX_SHOT}/pick${g}-${W}.png` }); const x = await page.evaluate(() => { const e = document.querySelector('.lb-sheet.apxpick'); return { n: document.querySelectorAll('.apx-c').length, lock: document.querySelectorAll('.apx-c.unowned').length, sw: (e.querySelector('.apx-sw:not([hidden])') || {}).textContent || '', over: e.scrollHeight - e.clientHeight, cut: [...e.querySelectorAll('.nm')].filter(q => q.scrollWidth > q.clientWidth + 1).map(q => q.textContent) }; });
-    ok('一派四張、給了 ' + g + ' 張：鎖幾張、鎖著的寫還差幾場、不捲、名字不切', x.n === 4 && x.lock === 3 - g && (left == null || x.sw.includes(left + ' 場')) && x.over <= 0 && !x.cut.length && !errs.length, { x, errs }); await ctx.close();
-  }
+  const look = page => page.evaluate(() => { const e = document.querySelector('.lb-sheet.apxpick.p9'); if (!e) return null; const T = q => (e.querySelector(q) || {}).textContent || ''; return { n: e.querySelectorAll('.apx-c').length, lock: e.querySelectorAll('.apx-c.unowned').length, tabs: [...e.querySelectorAll('[data-tab]')].map(b => b.dataset.tab + (b.classList.contains('on') ? '*' : '') + (b.classList.contains('locked') ? '!' : '')).join(), rt: T('.p9-rt'), n10: T('.gv-n'), det: T('.p9-d'), no: e.querySelector('.p9-d').classList.contains('no'), ok: T('[data-a=ok]'), sw: !!e.querySelector('.apx-sw:not([hidden])'), sel: (e.querySelector('.apx-c.sel') || { dataset: {} }).dataset.cid || null, over: e.scrollHeight - e.clientHeight, cut: [...e.querySelectorAll('.nm')].filter(q => q.scrollWidth > q.clientWidth + 1).map(q => q.textContent), fs: Math.min(...[...e.querySelectorAll('*')].filter(x => !x.children.length && x.textContent.trim() && !x.closest('.lb-cv') && x.offsetWidth).map(x => parseFloat(getComputedStyle(x).fontSize))) }; });
+  const fit0 = x => x.over <= 0 && !x.cut.length && x.fs >= 12;
+  // 第 1 位開打前從背包換：兩派開了、冷門還鎖著
+  const { ctx, page, errs } = await mk(W, H, 'okc', { seed: { pos: 1, ownIds: [ACES.okc[1], ACES.exo[1], ACES.fil[1]] } }); await waitScreen(page, 'night', 20000); await sleep(1500); await clearSay(page); await jsClick(page, '.bag[data-a=bag]'); await sleep(500); await tapAt(page, '.lb-sheet.bag .a10sw'); await sleep(1500);
+  const a = await look(page); if (process.env.SIX_SHOT) await page.screenshot({ path: `${process.env.SIX_SHOT}/pick-${W}.png` });
+  await tapAt(page, '.apx-c.unowned[data-cid*="kind of blue"]'); await sleep(300); const c = await look(page); await tapAt(page, '[data-tab="pearl"]'); await sleep(300); const d = await look(page); await tapAt(page, '[data-tab="heresy"]'); await sleep(300); const e = await look(page);
+  ok('每派十張、鎖八張、一派鎖著；不捲、名字不切、字 12 px 以上', !!a && a.n === 10 && a.lock === 8 && a.tabs === 'heresy,hall*,pearl!' && /2／10/.test(a.n10) && fit0(a) && a.sel === ACES.okc[1] && a.ok === '還是帶這張' && !a.sw && /一直有/.test(a.rt), a);
+  ok('點沒拿到的：看得到會做什麼、寫怎麼拿，不會選到；點鎖著的派：說怎麼解鎖、不切過去', c.no && /那又怎樣/.test(c.det) && /還沒拿到。打贏傳說藏家/.test(c.det) && c.sel === ACES.okc[1] && /還是帶《OK Computer》/.test(c.ok) && d.no && /冷門流/.test(d.det) && d.tabs === a.tabs && fit0(c) && fit0(d), { c, d });
+  ok('切到硬蕊流：停在《Filth》、寫「老闆送的唱片也跟著換」', e.tabs === 'heresy*,hall,pearl!' && e.sel === ACES.fil[1] && e.sw && e.ok === '帶這張' && e.lock === 9 && fit0(e), e);
+  await tapAt(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(1200); let s = await saveOf(page); ok('按「帶這張」：流派、名盤、老闆送的五張都換成硬蕊流的', s.run.ace === 'heresy' && (s.run.aceId || ACES.fil[1]) === ACES.fil[1] && s.lastAce === 'heresy' && (await page.evaluate(() => { const r = window.__lab.run, G = window.DipLabContent.gifts.heresy; return r.bag.filter(id => G.includes(id)).length >= 4; })) && !errs.length, { ace: s.run.ace, id: s.run.aceId, bag: s.run.bag, errs }); await ctx.close();
+  // 每趟開局：老闆那句說完先挑名盤，再挑五張
+  const m = await mk(W, H, 'okc', { seed: { pos: 4, ownIds: [ACES.okc[1], ACES.exo[1], ACES.fil[1], ACES.zod[1]] }, patch: "s.run=null;s.runs=[{reached:4,ace:'hall'}];s.prologueDone=true;s.tutorialDone=true;s.career={xp:900,pts:{hall:60}};", stop: true });
+  await openTitle(m.page, m.q); for (let i = 0; i < 6; i++) { const y = await m.page.evaluate(() => { const b = [...document.querySelectorAll('button')].find(x => x.offsetParent && x.textContent.trim() === '繼續'); if (b) b.click(); return !!b; }); if (!y) break; await sleep(500); }
+  await jsClick(m.page, '[data-a=push]'); const T = Date.now(); while (Date.now() - T < 25000 && !(await m.page.$('.lb-sheet.p9'))) { await m.page.evaluate(() => { const n = document.querySelector('.lb-dq .nx.on'); if (n) document.querySelector('.lb-dq').click(); }); await sleep(150); }
+  await sleep(1400); const f = await look(m.page); if (process.env.SIX_SHOT) await m.page.screenshot({ path: `${process.env.SIX_SHOT}/start-${W}.png` });
+  ok('重開一趟：先出這一頁（三派都開、有「天賦」、不寫「老闆送的唱片也跟著換」）', !!f && f.tabs === 'heresy,hall*,pearl' && /天賦/.test(f.rt) && !f.sw && f.ok === '帶這張' && fit0(f), f);
+  await tapAt(m.page, '.lb-sheet.p9 [data-a=tal]'); await sleep(900); const g = await m.page.evaluate(() => (document.querySelector('.lb-page.career [data-t9].on') || {}).dataset || null); await m.page.evaluate(() => { const x = document.querySelector('.lb-page [data-a=close]'); if (x) x.click(); }); await sleep(700);
+  ok('點「天賦」＝開那一派那一格，關掉回到這一頁', !!g && g.t9 === 'hall' && !(await m.page.$('.lb-page.career')) && !!(await m.page.$('.lb-sheet.p9')), g);
+  await tapAt(m.page, '[data-tab="pearl"]'); await sleep(300); await tapAt(m.page, '.lb-sheet.p9 [data-a=ok]'); await sleep(1500); s = await m.page.evaluate(() => ({ last: [window.__lab.save.lastAce, window.__lab.save.lastAceId], sheet: (document.querySelector('#panel > .lb-sheet') || {}).className || '', gifts: [...document.querySelectorAll('.lb-sheet.seeds .p5b [data-cid], .lb-sheet.seeds [data-cid]')].map(x => x.dataset.cid), want: window.DipLabContent.gifts.pearl }));
+  ok('挑了冷門流：接著挑五張，老闆送的是冷門流那一組', s.last[0] === 'pearl' && s.last[1] === ACES.zod[1] && /seeds/.test(s.sheet) && s.want.filter(x => s.gifts.includes(x)).length >= 4, { last: s.last, sheet: s.sheet, n: s.want.filter(x => s.gifts.includes(x)).length });
+  await m.ctx.close();
 }]];
 
-for (const [g, xp, id, more] of [[1, 7, SIX.kob[1], 2], [2, 14, SIX.chg[1], 3], [1, 5, null, 1]]) (S.B8 = S.B8 || []).push(['B8 贏滿就給 ' + (xp + 1), async (W, H, ok) => {
-    const { ctx, page, pl, errs, q } = await six(W, H, 'okc', `if (E.apexWhy(st)) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); E.resolveTurn(q, { i: a.i, attr: a.attr }); const e = q.log[q.log.length - 1]; return e && e.toE > 0; }) || false`, { patch: `s.seen.ace2={hall:${g}};s.aceXp={'radiohead|ok computer':${xp}}`, tries: 60, seeds: 24, stop: true });
-    if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
-    await patch(page, 's.run.duel.e.hp = 1;'); await openTitle(page, q); await jsClick(page, '[data-a=cont]'); await duelReady(page, 30000); await sleep(1300); await clearSay(page);
-    await openAce(page); await fire(page); await throwIt(page, pl.act); let s = null;
-    for (let k = 0; k < 30; k++) { await sleep(500); s = await saveOf(page); if (((s.aceXp || {})['radiohead|ok computer'] | 0) > xp) break; await passHold(page, W, H).catch(() => {}); }
-    await sleep(300); s = await saveOf(page); const x = { xp: (s.aceXp || {})['radiohead|ok computer'], ace2: s.seen.ace2, say: s.seen.ace2Say || null };
-    ok(`第 ${xp + 1} 場：` + (id ? '老闆給下一張' : '還沒到，不給'), x.xp === xp + 1 && x.ace2.hall === more && (id ? x.say === 'hall' : !x.say) && !errs.length, { x, errs }); await ctx.close();
+// 打贏傳說藏家＝他送一張名盤，當場換或先帶原本的（店主 2026-12-30）
+const bossWin = async (W, H, o = {}) => {
+  const { ctx, page, errs, q } = await mk(W, H, o.ace || 'okc', { seed: { pos: o.pos || 5, ownIds: o.own || [ACES.okc[1]] }, patch: (o.patch || '') + 's.run.streak=2;' });
+  await waitScreen(page, 'night', 20000); await sleep(900); await clearSay(page); await jsClick(page, '[data-a=go]'); let pre = '';
+  for (let k = 0; k < 160; k++) {   // 開打前那一頁（LAB_V16=1）→ 傳說藏家進場那幾句 → 對決
+    const x = await page.evaluate(() => { const g = document.querySelector('.p16-one.gv'), f = document.querySelector('[data-a=fight]'), o = document.querySelector('.lb-dqopt'), n = document.querySelector('.lb-dq .nx.on'), r = { s: window.__lab.screen(), pre: g ? g.textContent : '' }; if (r.s !== 'duel') { if (f && !(g && !window.__saw)) f.click(); else if (o) o.click(); else if (n) document.querySelector('.lb-dq').click(); } window.__saw = !!g; return r; });
+    if (x.pre) pre = x.pre; if (x.s === 'duel') break; await sleep(200);
+  }
+  await duelReady(page, 30000); await sleep(600); await page.evaluate(() => window.__lab.forceWin()); return { ctx, page, errs, q, pre };
+};
+const toGive = async page => { const t0 = Date.now(); let past = 0; while (Date.now() - t0 < 25000 && past < 8 && !(await page.$('.lb-sheet.gv'))) { past += await page.evaluate(() => { const t = document.querySelector('.lb-sheet.tally'), b = t && t.querySelector('[data-a=next]'); if (b && !b.disabled) b.click(); return !t && window.__lab.screen() === 'reward' && document.querySelector('#panel > .lb-sheet') ? 1 : 0; }); await sleep(300); } await sleep(1900); return page.evaluate(() => { const e = document.querySelector('.lb-sheet.gv'); if (!e) return null; return { t: e.innerText.replace(/\s+/g, ' '), b: [...e.querySelectorAll('.foot [data-a]')].map(x => x.dataset.a).join(), over: e.scrollHeight - e.clientHeight, own: window.__lab.run.give9 || null, say: [...document.querySelectorAll('.ds-say,.ds-bub')].map(x => x.textContent).join('｜') }; }); };
+for (const act of ['swap', 'keep']) (S.B8 = S.B8 || []).push(['B8 送名盤 ' + act, async (W, H, ok) => {
+  const { ctx, page, errs, q, pre } = await bossWin(W, H); const g = await toGive(page); if (process.env.SIX_SHOT) await page.screenshot({ path: `${process.env.SIX_SHOT}/give-${W}.png` });
+  ok('第一次打贏：送《Thriller》、解鎖一派，兩顆鈕，不捲', !!g && /Thriller/.test(g.t) && /解鎖了硬蕊流/.test(g.t) && g.b === 'keep,swap' && g.over <= 0 && (process.env.LAB_V16 !== '1' || /Thriller/.test(pre)), { g, pre });
+  if (act === 'swap') { await page.reload(); await sleep(1500); await jsClick(page, '[data-a=cont]').catch(() => {}); const h = await toGive(page); ok('還沒選就重新整理：回來還是這一頁', !!h && /Thriller/.test(h.t) && h.b === 'keep,swap', h); }
+  await tapAt(page, '.lb-sheet.gv [data-a=' + act + ']'); await sleep(1500); const s = await saveOf(page), id = s.run.aceId || ACES.okc[1];
+  ok(act === 'swap' ? '按「換這張」：這一趟就帶它' : '按「先帶原本的」：還是帶原本那張，新的在唱片櫃', id === (act === 'swap' ? 'michael jackson|thriller' : ACES.okc[1]) && (s.shelf['michael jackson|thriller'] || {}).own && (s.shelf[ACES.fil[1]] || {}).own && !(await page.$('.lb-sheet.gv')) && !errs.length, { id, errs }); await ctx.close();
+}]);
+S.B8.push(['B8 收齊了', async (W, H, ok) => {
+  const all = ALL30.slice(0, 10), { ctx, page, errs } = await bossWin(W, H, { own: all.concat(ACES.fil[1], ACES.zod[1]) }), g = await toGive(page);
+  ok('這一派收齊：送別派的，只有「收下」一顆、寫下一趟才能帶', !!g && g.b === 'keep' && /下一趟開局選/.test(g.t) && g.over <= 0 && !!g.own && !all.includes(g.own.id) && !errs.length, { g, errs }); await tapAt(page, '.lb-sheet.gv [data-a=keep]'); await sleep(1200); const s = await saveOf(page); ok('收下＝進唱片櫃，這一趟帶的不變', (s.shelf[g.own.id] || {}).own && (s.run.aceId || ACES.okc[1]) === ACES.okc[1], s.run.aceId); await ctx.close();
+  const m = await bossWin(W, H, { own: ALL30 }), h = await toGive(m.page), r = (await saveOf(m.page)).run; ok('三十張都有：不開這一頁', !h && !r.give9 && !m.errs.length, { h, g9: r.give9 || null, errs: m.errs }); await m.ctx.close();
 }]);
 
 for (const [W, H] of sizes) {

@@ -801,7 +801,7 @@ section('v12 老闆說的話是真的：字裡的數字＝引擎真的算出來�
       eq(c6.eStar - c6.pStar >= 2 ? x.s7j : x.s7k, (c6.eStar - c6.pStar >= 2 ? '靠名盤才剋得動，' : '播了名盤，') + `照他的 ${c6.eStar} 顆星扣。`, '本來就剋得動的那張不說「靠名盤才剋得動」');
     }
     if (t === 'heresy') {
-      eq(cid, 'filth-expose', '異端流是 Filth');
+      eq(cid, 'filth-expose', '硬蕊流是 Filth');
       eq([A.hint.attr, A.ev.reveal, A.ev.open && A.ev.open.attr, c6.eAttr, c6.bluff], ['c', 'bluff', 'h', 'h', true], 's7d「說經典，其實要出硬蕊」：掀開的就是他出的那張', A);
       ok(c6.pAttr === 'c' && BEATS.c === 'h', 's7e「硬蕊怕經典」');
       eq(A.ev.open.id, c6.eCard.id, '掀開的那張＝他真的出的那張');

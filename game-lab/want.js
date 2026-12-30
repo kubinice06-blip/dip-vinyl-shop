@@ -58,8 +58,8 @@
     var w = of(r); if (!w) return '';
     o = o || {}; var P = picked(w), one, ti = '', s2 = '', pc = '', bs = '';
     if (w.boss) {                                                                                // 傳說藏家：木箱就是獎勵，沒得選
-      bs = U('bossSub', { n: num(w.n || 3) }).replace(/\s+/g, '') + (o.ace && card(o.ace).album ? '・' + U('bossAce', { album: card(o.ace).album }) : '');
-      ti = o.again ? '' : U('boss'); s2 = bs; pc = o.ace ? pic({ k: 'his', id: o.ace }).replace('wt-p ', 'wt-p ace ') : pic({ k: 'crate' });   // 他那張王牌已經有了（ui.js 不給 ace）＝木箱
+      bs = U('bossSub', { n: num(w.n || 3) }).replace(/\s+/g, '') + (o.ace && card(o.ace).album ? '・' + U('bossAce', { album: card(o.ace).album }) : o.give ? '・' + o.give.tx : '');
+      ti = o.again ? '' : U('boss'); s2 = bs; pc = o.ace || o.give ? pic({ k: 'his', id: o.ace || o.give.id }).replace('wt-p ', 'wt-p ace ') : pic({ k: 'crate' });   // 他那張王牌已經有了（ui.js 不給 ace）＝木箱；give { id, tx }＝打贏他會送的那張名盤
     }
     if (o.again && P) { s2 = U('keep', { t: kept(P) }); pc = pic(P); }                            // 說情後先回店裡：講好的還在，不能改
     one = w.boss || o.again || w.one || !w.l || !w.r;

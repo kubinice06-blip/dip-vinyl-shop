@@ -1509,10 +1509,12 @@
   function assistCfg(content) {
     const S = assistBase(content), A = S ? ace9(content) : null; if (!A) return S;
     const m = ACE9.get(content); if (m && m.S === S && m.A === A && m.L === A.list && m.B === A.abil) return m.out;
-    const out = Object.assign({}, S, { list: A.list || S.list, abil: Object.assign({}, S.abil || {}, A.abil || {}), grow: A.grow !== undefined ? A.grow : S.grow, flip: A.flip || null, keep: A.keep || [], notes: Object.assign({}, S.notes || {}, A.notes || {}), openAt: A.openAt, v10: true });
+    const out = Object.assign({}, S, { list: A.list || S.list, abil: Object.assign({}, S.abil || {}, A.abil || {}), grow: A.grow !== undefined ? A.grow : S.grow, flip: A.flip || null, keep: A.keep || [], notes: Object.assign({}, S.notes || {}, A.notes || {}), openAt: A.openAt, give: A.give === true, v10: true });
     ACE9.set(content, { S, A, L: A.list, B: A.abil, out });
     return out;
   }
+  // 給片（C.v9.ace.give；店主 2026-12-30「每打贏一次傳說藏家就給一張專輯 當下可以選擇換卡」）：有沒有開。沒開＝名單上的一開始都算擁有、藏家照舊只送他自己那張
+  const aceGiveOn = content => { const S = assistCfg(content); return !!(S && S.give && !S.trial); };
   // 這一派可以挑的頂點卡（content.apexTrial[tier]；第 1 張＝content.aces[tier]）；assist 開著＝出貨名單（trial＝全部）＋abil 蓋過
   function apexList(content, tier) {
     const A = apexCfg(content), L = A && TIERS.includes(tier) && Array.isArray(A[tier]) ? A[tier] : [];
@@ -3165,7 +3167,7 @@
       steps: (T.steps || []).filter(x => !drop.has(x.id)).concat(U.steps || []), learned: Object.assign({}, T.learned, U.learned || {}) });
   }
   // 教學中按「跳過教學」（2026-12-23；試玩報告 S30「兩個跳過教學不一樣」）：這一場就地變成「選單直接跳過」的那一場——他的聲望照那一場的上限（本來就比較低的照現在的）、
-  //   劇本拿掉：下一手起他自己挑（換著出＝跟直接跳過同一份 mix）、你出掉的照一般的規則補牌。這一手他已經決定好的照出，但要唬人的那一手（異端流第 6 手：說經典、出硬蕊）改成照他說的那一張出——
+  //   劇本拿掉：下一手起他自己挑（換著出＝跟直接跳過同一份 mix）、你出掉的照一般的規則補牌。這一手他已經決定好的照出，但要唬人的那一手（硬蕊流第 6 手：說經典、出硬蕊）改成照他說的那一張出——
   //   直接跳過的那一場他從頭到尾不唬人，老闆又剛說「挑寫『剋他』的出」（v143 審查 duel-3）；桌上掛的字一個都不動。回 {hp, maxHp}｜null（沒有劇本、打完了）
   function tutRelease(st, content) {
     const E0 = st && st.script && !st.over && content && content.enemies && content.enemies[st.e.id]; if (!E0) return null;
@@ -3614,7 +3616,7 @@
     if ('ban' in E) { delete E.ban; delete E.ban0; }                 // v10：封住的那張只管一手
     const h0 = E.hand.length, sp0 = st.script && st.script.plays[st.n - 1];
     if (sp0 && sp0.pull && !E.hand.some(c => c && c.id === sp0.id)) { const k = E.pile.findIndex(c => c && c.id === sp0.id); if (k > 0) E.pile.unshift(E.pile.splice(k, 1)[0]); }   // v10 教學：這一手要出的那張還在牌堆裡＝先抽上來
-    // 教學（異端流第 6 手）：他嘴巴說的那張指定是哪一張——還在牌堆裡就跟手上同一色、星最少的那張對調。上一手剛教「差 2 星剋不動」，這一手他說的還是那張大名盤，台上同一張唱片照樣寫「難剋」；
+    // 教學（硬蕊流第 6 手）：他嘴巴說的那張指定是哪一張——還在牌堆裡就跟手上同一色、星最少的那張對調。上一手剛教「差 2 星剋不動」，這一手他說的還是那張大名盤，台上同一張唱片照樣寫「難剋」；
     //   原本他說的換成 2 星的，45% 的特價挑法會看到同一張從「難剋」變「剋他」、老闆一個字都沒說（v143 試玩 teach-1；店主自己也問過同一種：「前一回合冷門3剋不動經典5 為何這一場就可以？」）
     if (sp0 && sp0.lead && !E.hand.some(c => c && c.id === sp0.lead)) {
       const k = E.pile.findIndex(c => c && c.id === sp0.lead), a = sp0.say || sp0.attr; let j = -1;
@@ -4109,7 +4111,7 @@
       const e = PB.rest ? { attr: 'c', star: 0, ace: false } : { attr: PB.open.attr, star: PB.open.star, ace: PB.open.ace }, r = preview(st, act, e), h = r ? r.toE | 0 : 0;
       eOut = { hit: h, to: Math.max(0, E.hp - h) }; take(run([e]));
     } else if (PB.raise != null) {
-      // 開場教學的劇本：他照實出的那幾手，預告照他真的那張算（試玩報告 T-09：冷門流第 6 手預告只扣 2，結果扣 5；老闆剛說「照他的 5 顆星扣」）。他沒照實的那一手（異端流第 6 手）照舊，不透露
+      // 開場教學的劇本：他照實出的那幾手，預告照他真的那張算（試玩報告 T-09：冷門流第 6 手預告只扣 2，結果扣 5；老闆剛說「照他的 5 顆星扣」）。他沒照實的那一手（硬蕊流第 6 手）照舊，不透露
       const sp = st.script && st.script.plays[st.n - 1], real = sp && (!sp.say || sp.say === sp.attr) && Number.isInteger(st.plan.idx) ? ePlayOf(st, { i: st.plan.idx, attr: st.plan.attr }) : null;
       const s0 = v9Slot(PB, 'raise'), C = real ? [real] : s0 && s0.hid ? v9HidCands(st, PB, true) : v9Cands(st, s0); let mn = null;
       for (const e of C) { const r = preview(st, act, e); if (r && (mn == null || (r.toE | 0) < mn)) mn = r.toE | 0; }
@@ -5052,6 +5054,7 @@
   function ownedApex(content, owned, o) {
     const has = ownedFn(owned), tiers = o && Array.isArray(o.tiers) ? o.tiers : unlockedTiers(content, owned, o);
     const S = assistCfg(content), all = !!S && !S.trial;   // v6 第 3 段出貨：解鎖的派，出貨名單那幾張（預設＋debuff）一開始就都能挑（不用打藏家收）
+    if (aceGiveOn(content)) return TIERS.flatMap(t => apexList(content, t).map(e => e && e.card).filter((id, k) => id && tierOfApex(content, id) === t && (has(id) || (k === 0 && tiers.includes(t)))));   // 給片：真的拿到的＋解鎖那幾派的第 1 張
     const def = TIERS.filter(t => tiers.includes(t)).flatMap(t => all ? apexList(content, t).map(e => e && e.card) : [(content.aces || {})[t]]).filter(Boolean);
     return apexCards(content).filter(id => all ? def.includes(id) : has(id) || def.includes(id));   // 出貨：只有名單裡的（打倒藏家收到的 Filth 之類＝不在名單、挑不了，不列）
   }
@@ -5101,6 +5104,32 @@
     const first = ids => ids.map(id => [hash01(tag + '|' + id), id]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)).map(x => x[1])[0];
     return first(free.filter(id => tierOfApex(content, id) !== run.ace)) || first(free) || legacy;
   }
+  // 給片：這一輪打贏傳說藏家，他送哪一張名盤（run.bossGive；開打前那一頁先看得到）。跟 run.bossCard 同一個時候重算。
+  //   先給這一趟這一派還沒有的（流派只有開局能換，給別派的當場用不上）；這一派都有了＝別的已解鎖的派；都有了＝null。
+  //   那一派只有第 1 張的人先拿 content.v9.ace.first[派]（第一次拿到的那張固定，好懂的先來）；之後雜湊 seedKey#runNo#aceGive#輪|id，不碰 run.rng
+  function bossGiveFor(run, content) {
+    if (!aceGiveOn(content) || !run || !run.unlock) return null;
+    const have = new Set(ownedApexOf(run, content)), un = unlockTiersOf(run, content), all = t => apexList(content, t).map(e => e && e.card).filter(id => id && tierOfApex(content, id) === t);
+    const left = t => all(t).filter(id => !have.has(id)), tag = String(run.seedKey || 'lab') + '#' + (run.runNo || 1) + '#aceGive#' + (run.round || 1);
+    const mine = left(run.ace), F = (ace9(content) || {}).first, f = isPlain(F) ? F[run.ace] : null;
+    if (f && mine.includes(f) && mine.length === all(run.ace).length - 1) return f;
+    const L = mine.length ? mine : un.filter(t => t !== run.ace).flatMap(left);
+    return L.map(id => [hash01(tag + '|' + id), id]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1)).map(x => x[1])[0] || null;
+  }
+  // 藏家帶哪張、送哪張一起重算（開局、換輪、換派、跳位數、讀檔）。沒開給片＝不多 run.bossGive 這個欄位
+  function bossSet(run, content) {
+    if (!run.unlock) return;
+    run.bossCard = bossCardFor(run, content);
+    const g = bossGiveFor(run, content); if (g) run.bossGive = g; else delete run.bossGive;
+  }
+  // 他送的那張（run.give9＝{id, was 那時候帶的那張, un? 這一場解鎖的派}）：領獎之前先選。on＝換這張（同一派才換得了）；不換＝照舊帶原本的。選完拿掉 run.give9
+  function takeGive(run, content, on) {
+    const g = run && run.give9; if (!isPlain(g) || run.duel) return { ok: false, error: 'none', effects: [] };
+    delete run.give9;
+    const t = tierOfApex(content, g.id); if (!on || t !== run.ace || !apexList(content, t).some(e => e && e.card === g.id)) return { ok: true, effects: [] };
+    const from = apexAceId(run, content); run.aceId = g.id;
+    return { ok: true, effects: [{ ace: t, from: t, aceId: g.id, fromId: from }] };
+  }
   // 藏家這一場真的帶的那張（他牌單裡的頂點卡）；沒有就照這一輪的設定
   function bossWonCard(run, content, duel) {
     const ids = (duel && duel.e && duel.e.deckIds) || [];
@@ -5113,7 +5142,7 @@
   //   或輸給他、說情重打還沒按（pending retry；重打＝同一位、同一副牌）→ 不動（舊 run＝他真的帶的那張：打到一半看牌單、其他＝content.aces[run.bossAce]）。回 true＝有改
   function fixUnlock(run, content, o) {
     if (!run || !o || !Array.isArray(o.unlocked) || !TIERS.includes(run.ace)) return false;
-    const before = JSON.stringify([run.unlock, run.acesWon, run.bossCard, run.aceId]);
+    const snap = () => JSON.stringify([run.unlock, run.acesWon, run.bossCard, run.aceId, run.bossGive || null]), before = snap();
     const aces = content.aces || {}, old = !run.unlock;
     if (old) run.acesWon = run.aceWon && aces[run.bossAce] && cardOf(content, aces[run.bossAce]) ? [aces[run.bossAce]] : [];
     if (!Array.isArray(run.acesWon)) run.acesWon = [];
@@ -5122,9 +5151,14 @@
     run.unlock = { tiers, start: !old && TIERS.includes(run.unlock.start) ? run.unlock.start : TIERS.includes(o.start) ? o.start : run.ace, apex };
     if (run.aceId != null && apex && canSwitchAce(run, content) && !ownedApexOf(run, content).includes(run.aceId) && !keptAce(content, run.ace, run.aceId)) delete run.aceId;
     const p = run.pending, bossNow = !!(run.duel && run.duel.e && run.duel.e.boss) || !!(p && !p.prologue && run.prologue !== 'pending' && classAt(p.pos || run.pos) === 'boss');
-    if (!bossNow) run.bossCard = bossCardFor(run, content);
-    else if (old || !run.bossCard) run.bossCard = run.duel ? bossWonCard(run, content, run.duel) : (p.aceWon || aces[run.bossAce] || null);
-    return JSON.stringify([run.unlock, run.acesWon, run.bossCard, run.aceId]) !== before;
+    if (!bossNow) bossSet(run, content);
+    else {
+      if (old || !run.bossCard) run.bossCard = run.duel ? bossWonCard(run, content, run.duel) : (p.aceWon || aces[run.bossAce] || null);
+      // 給片：說好要送的那張打到一半不換；沒有這個欄位的舊存檔補上，關掉的拿掉。已經有了的那張＝finishFight 當場重挑
+      if (!aceGiveOn(content)) delete run.bossGive; else if (!run.bossGive && !run.give9) { const g = bossGiveFor(run, content); if (g) run.bossGive = g; }
+    }
+    if (run.give9 && !(isPlain(run.give9) && aceGiveOn(content) && tierOfApex(content, run.give9.id))) delete run.give9;
+    return snap() !== before;
   }
   // 序章猜唱片猜中給多少（content.guessBonus.money；沒設、不是正整數＝0＝不給）。newRun 的 o.guessRight 用它；畫面的吐司也讀這裡
   function guessBonusOf(content) { const g = content && content.guessBonus, n = g && typeof g === 'object' ? g.money : 0; return Number.isInteger(n) && n > 0 ? n : 0; }
@@ -5253,7 +5287,7 @@
     if (prologue && o.guessRight === true) { const g = guessBonusOf(content); if (g > 0) { run.money += g; run.guess = g; } }
     const others = TIERS.filter(t => t !== ace);
     run.bossAce = others.includes(o.bossAce) ? o.bossAce : pickOne(others, run);   // ＝bossAceFor(seedKey, runNo, ace)（run.rng 的第一個亂數；解鎖制照樣抽，run.rng 序列不變）
-    if (run.unlock) run.bossCard = bossCardFor(run, content);    // 這一輪藏家帶的頂點卡（被剋鏈／試做卡／照舊）
+    bossSet(run, content);                                       // 這一輪藏家帶的頂點卡（被剋鏈／試做卡／照舊）、打贏他送哪張
     run.want = wantOf(o.want);                                   // 想要清單快照（一檔貨加權；SPEC-B §5.2）：畫面傳 save.want，沒給＝[]
     restock(run, content);
     if (run.pending && run.pending.type === 'draft' && run.pending.k <= 0 && run.pending.m <= 0) draftDone(run, content);   // 選秀 0 題（content 設 k、m 都 0）：直接跳到第 N 位
@@ -5691,20 +5725,21 @@
   //   跑一次 guestDef，把選出的牌單（catalogId）釘在 run.retryDeck {pos, id, ids}；guestDef 同一位、同一人就照它（加星、王牌照舊算）；advance／jumpTo 換位就拿掉
   //   legacyView(content, L)：L＝{舊 slug: catalogId}（C.legacyIds()）。oldDeckIds(run, content, L, id, pos) -> [catalogId] | null（舊碼的 guestDef 會選出的牌）
   function legacyView(content, L) {
-    const rev = {}; for (const k of Object.keys(L)) if (typeof L[k] === 'string') rev[L[k]] = k;
+    const M = content.movedIds || {}, at = k => (typeof L[k] === 'string' && Object.prototype.hasOwnProperty.call(M, L[k]) ? M[L[k]] : L[k]);   // 一般唱片改當名盤的那幾張（C.movedIds，2026-12-30）：舊牌單裡那一格＝現在頂替的那一張（星數一樣）
+    const rev = {}; for (const k of Object.keys(L)) if (typeof L[k] === 'string') rev[at(k)] = k;
     const back = id => (typeof id === 'string' && Object.prototype.hasOwnProperty.call(rev, id)) ? rev[id] : id;
     const cards = {}, enemies = {}, aces = {};
-    for (const k of Object.keys(L)) { const c = content.cards && content.cards[L[k]]; if (c) cards[k] = Object.assign({}, c, { id: k }); }
+    for (const k of Object.keys(L)) { const c = content.cards && content.cards[at(k)]; if (c) cards[k] = Object.assign({}, c, { id: k }); }
     for (const k of Object.keys(content.enemies || {})) { const E = content.enemies[k]; enemies[k] = Object.assign({}, E, { deck: (E.deck || []).map(back) }); }
     for (const t of Object.keys(content.aces || {})) aces[t] = back(content.aces[t]);
-    return { V: Object.assign({}, content, { cards, enemies, aces }), back };
+    return { V: Object.assign({}, content, { cards, enemies, aces }), back, at };
   }
   function oldDeckIds(run, content, L, id, pos) {
     if (!run || !L || typeof L !== 'object' || !content || !content.enemies || !content.enemies[id]) return null;
     try {
-      const { V, back } = legacyView(content, L);
+      const { V, back, at } = legacyView(content, L);
       const r = Object.assign({}, run, { bossCard: back(run.bossCard), retryDeck: null });
-      const ids = guestDef(r, V, id, pos).deck.map(c => (Object.prototype.hasOwnProperty.call(L, c.id) ? L[c.id] : c.id));
+      const ids = guestDef(r, V, id, pos).deck.map(c => (Object.prototype.hasOwnProperty.call(L, c.id) ? at(c.id) : c.id));
       return ids.length && ids.every(x => content.cards[x] && !content.cards[x].tier) ? ids : null;
     } catch (_) { return null; }
   }
@@ -5847,7 +5882,7 @@
       const green = d => { const w = view(d).words; return !!(w && w.some(x => x && x.raise === 'win')); };
       for (let k = 1; k <= 12 && !green(r.duel); k++) r = startDuel(F.pDef, F.eDef, Object.assign({}, F.opts, { seed: fnv1a32('first' + k + '@' + seed) || 1 }));
     }
-    run.duel = r.duel; run.duelEnemy = enemyId; if (!prologue) delete run.trc;   // 天賦樹：上一位帶過來的用掉了
+    run.duel = r.duel; run.duelEnemy = enemyId; if (!prologue) { delete run.trc; delete run.give9; }   // 天賦樹：上一位帶過來的用掉了；給片：沒選就開打＝帶原本的
     return { duel: r.duel, events: r.events, enemyId };
   }
   // 升級：經驗滿「目前等級＋3」升一級；每升一級聲望上限 +1、現有聲望也 +1，再三選一（levelUps 記還沒選的次數）
@@ -5945,12 +5980,16 @@
         if (cls === 'boss' && run.unlock) {                   // 解鎖制：他這場真的帶的那張（每輪可以不同）；這一趟每張新卡各算一次「收了」
           const won = bossWonCard(run, content, duel);
           if (won) {
-            const tiers0 = unlockTiersOf(run, content), had = ownedApexOf(run, content).includes(won), t = tierOfApex(content, won);
+            const tiers0 = unlockTiersOf(run, content), had = ownedApexOf(run, content).includes(won), t = tierOfApex(content, won), GV = aceGiveOn(content);
             if (!Array.isArray(run.acesWon)) run.acesWon = [];
-            aceWon = won; aceFirst = !run.acesWon.includes(won); aceNew = aceFirst && !had;
+            aceWon = GV && had ? null : won; aceFirst = !!aceWon && !run.acesWon.includes(won); aceNew = aceFirst && !had;   // 給片：他自己那張只有解鎖新的一派那次給得到（已經有的就不算又送一次）
             aceUnlock = aceFirst && t && !tiers0.includes(t) ? t : null;
             if (aceFirst) { run.acesWon.push(won); run.taken++; }
             run.aceWon = true;
+            if (GV) {                                           // 給片：另外送這一輪說好的那張；當場選換不換（takeGive）
+              const give = run.bossGive && !ownedApexOf(run, content).includes(run.bossGive) ? run.bossGive : bossGiveFor(run, content); delete run.bossGive;
+              if (give) { run.acesWon.push(give); run.taken++; run.give9 = Object.assign({ id: give, was: apexAceId(run, content) }, aceUnlock ? { un: aceUnlock } : {}); }
+            }
           }
         } else if (cls === 'boss' && content.aces && content.aces[run.bossAce]) {
           aceWon = content.aces[run.bossAce];                 // 藏家的王牌收進唱片櫃（畫面做；同一張每輪都送，只算一次「收了」）
@@ -6040,6 +6079,7 @@
       else { if (all.length && pd && pd.type === 'reward' && !pd.prologue) pd.worn = all; delete run.wornLate; }
     }
     const out = { win, by: duel.over.by, enemyId, met, offer: run.pending, over: run.over, earn, pos, cls, heal, levelUps: ups, aceWon, aceFirst, aceNew, aceUnlock };
+    if (win && isPlain(run.give9)) out.aceGive = run.give9.id;   // 給片：他送的那張名盤（還沒選換不換＝run.give9）
     if (growCfg(content) && duel.apexMode && !prologue) out.aceXp = win && duel.stats && duel.stats.apexAt > 0 ? 1 : 0;   // v6 第 3 段王牌養成：這張王牌有發動、這場打贏＝1 點（畫面記進存檔；序章、切磋不算）
     if (worn) out.effects = worn.map(x => ({ t: 'worn', id: x.id, n: x.n }));
     if (cnd) out.cond = cnd;
@@ -6099,7 +6139,7 @@
       run.round = roundOf(run.pos);
       run.order = roundOrder(content, run.seedKey, run.runNo, run.round, prev);
       const TR = trialCfg(content, run.tier); if (!TR.retryRun) run.retryLeft = TR.retry;   // v171（店主 2026-12-28「一趟限一次」）：trial.retryRun＝整趟就那幾次，換輪不補
-      if (run.unlock) run.bossCard = bossCardFor(run, content);   // 解鎖制：新一輪的藏家帶哪張（上一輪收到的已經算進 run.acesWon）
+      bossSet(run, content);                                      // 解鎖制：新一輪的藏家帶哪張、送哪張（上一輪收到的已經算進 run.acesWon）
       if (condOn(run)) condRound(run, content);                  // 片況：老闆這一輪有沒有找到一張播壞的（補貨之前：要擺進特價區）
       restock(run, content);
       // 第 C 波（SPEC-C §3.4）：上一輪的踢館帖、算命作廢；攤位在換輪（補貨、一檔貨換檔）之後、這一輪第 1 位之前
@@ -6127,7 +6167,7 @@
     run.order = roundOrder(content, run.seedKey, run.runNo, run.round, null);
     run.retryLeft = trialCfg(content, run.tier).retry;
     if (!Number.isInteger(run.hp) || run.hp < 1) run.hp = run.maxHp;
-    if (run.unlock) run.bossCard = bossCardFor(run, content);
+    bossSet(run, content);
     if (condOn(run)) condRound(run, content);
     restock(run, content);
     if (run.shop && run.shop.lot) for (let i = 0; i < run.idx; i++) shelve(run, content);   // 一檔貨：沒買東西時＝正常走到這一位的架子
@@ -7675,7 +7715,8 @@
   }
   // v10（content.v9.ace 開著才有）：同一派的另一張王牌，兩位客人之間都能換——只換 run.aceId，老闆送的、背包、亂數都不動。換派照舊走 switchAce（只有第 1 位開打前）。
   //   有沒有那張（用過王牌贏幾場才給）是存檔的事，畫面擋；引擎只認「這一派名單裡的（或 keep 那張）」
-  function canSwapAce(run, content) { const S = assistCfg(content); return !!(S && S.v10) && !!run && !run.over && !run.pending && !run.duel && run.prologue !== 'pending'; }
+  //   給片（C.v9.ace.give）開著：只有兩個時候換得了——開局（這一趟第 1 位開打前）、打贏傳說藏家拿到新的那一下（takeGive）
+  function canSwapAce(run, content) { const S = assistCfg(content); if (aceGiveOn(content)) return canSwitchAce(run, content); return !!(S && S.v10) && !!run && !run.over && !run.pending && !run.duel && run.prologue !== 'pending'; }
   function swapAce(run, content, id) {
     const fail = error => ({ ok: false, error, effects: [] });
     if (!canSwapAce(run, content)) return fail('notNow');
@@ -7734,7 +7775,7 @@
     if (want != null) run.aceId = want; else if (run.aceId != null) delete run.aceId;
     run.taken = Math.max(0, (run.taken | 0) + next.length - lost.length);
     if (run.bossAce === tier || !TIERS.includes(run.bossAce)) run.bossAce = bossAceFor(run.seedKey, run.runNo, tier);
-    if (run.unlock) run.bossCard = bossCardFor(run, content);   // 解鎖制：試做卡先挑別派的，換派可能換掉這一輪藏家帶的那張
+    bossSet(run, content);                                     // 解鎖制：試做卡先挑別派的，換派可能換掉這一輪藏家帶的那張；給片＝換成送新的這一派的
     const SH = run.shop;
     if (SH) {
       if (SH.bins) for (const k of Object.keys(SH.bins)) if (Array.isArray(SH.bins[k])) SH.bins[k] = SH.bins[k].filter(id => !bag.includes(id));
@@ -9362,7 +9403,7 @@
     run.pos = N; run.round = roundOf(N); run.idx = (N - 1) % PER_ROUND;
     run.order = roundOrder(content, run.seedKey, run.runNo, run.round, null);
     run.retryLeft = trialCfg(content, run.tier).retry;
-    if (run.unlock) run.bossCard = bossCardFor(run, content);
+    bossSet(run, content);
     restock(run, content);
     if (run.shop && run.shop.lot) for (let i = 0; i < run.idx; i++) shelve(run, content);
     if (lineupOn(run) || wearOn(run) || deckOn(run)) luNewRound(run, content);   // 第 I 波 I-2：中繼點開局選秀完挑一次上場（lineupDue）
@@ -12556,6 +12597,7 @@
     canSeed, isSeed, seedPolicy, bossAceFor, keepCandidates, keepOne, canSwitchAce, switchAce,
     canSwapAce, swapAce,   // v10 同一派換另一張王牌
     TIER_BEATS, unlockChain, tierOfApex, apexCards, unlockedTiers, ownedApex, nextUnlock, unlockMigrate, unlockTiersOf, ownedApexOf, aceChoices, bossCardFor, fixUnlock,
+    aceGiveOn, bossGiveFor, takeGive,   // 給片：打贏傳說藏家送一張名盤
     APEX_OPS, APEX_TIMINGS, APEX_TAU, apexList, apexAceId, abilityOf, canApex, apexWhy, apexLook, healOf, activateApex, ace9, tutOf, flipOf, DEBUFF_OPS, assistCfg, giftsOf, aceLvOf, growAt, aceGrowView, fixAceXp, aceLvsOf, aceGain, setAceLv,
     WAVEC, wcCfg, floorAt, wcTh, wcPool, lootRow, chestRow, stallSession, stallResume, stallUnlocked, stallLadder, cPolicy, gigPrice, gigKeepN, stallFrom, slipAce, draftPlan, expLevel,
     deadWeight, isCheckpoint, sellCore, setCtx, lexpBase, fixWaveC, wcFound,

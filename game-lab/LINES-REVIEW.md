@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3880（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3887（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -548,7 +548,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | （畫面字）・經典流 | 大家都聽過的專輯 | 本規格新寫 | `aceGloss.hall` |
 | （畫面字）・冷門流 | 沒幾個人聽過 | 本規格新寫 | `aceGloss.pearl` |
-| （畫面字）・異端流 | 難入耳，越前衛越高 | 本規格新寫 | `aceGloss.heresy` |
+| （畫面字）・硬蕊流 | 難入耳，越前衛越高 | 本規格新寫 | `aceGloss.heresy` |
 
 ## 對決盤面的字（{x} 由畫面代入）
 
@@ -817,19 +817,19 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 老闆・s7a・說 | 虛線這張要小心：他可能偷換成它。 | 本規格新寫 | `tutorial.v12.s7a` |
 | 老闆・s7b・做・經典流 | 剛剛扣的聲望，播名盤補回來。點它。 | 本規格新寫 | `tutorial.v12.s7b.hall` |
 | 老闆・s7b・做・冷門流 | 又是百大專輯。這次先播名盤，點它。 | 本規格新寫 | `tutorial.v12.s7b.pearl` |
-| 老闆・s7b・做・異端流 | 播名盤，掀開來看。點它。 | 本規格新寫 | `tutorial.v12.s7b.heresy` |
+| 老闆・s7b・做・硬蕊流 | 播名盤，掀開來看。點它。 | 本規格新寫 | `tutorial.v12.s7b.heresy` |
 | 老闆・s7c・做 | 名盤不用出，一場幫你一次。 | 本規格新寫 | `tutorial.v12.s7c` |
 | 老闆・s7d・說・經典流 | 補回來了。播完，照樣出一張。 | 本規格新寫 | `tutorial.v12.s7d.hall` |
 | 老闆・s7d・說・冷門流 | 看，整排都變『剋』：差幾星都剋得動。 | 本規格新寫 | `tutorial.v12.s7d.pearl` |
-| 老闆・s7d・說・異端流 | 看，說經典，其實要出硬蕊。 | 本規格新寫 | `tutorial.v12.s7d.heresy` |
+| 老闆・s7d・說・硬蕊流 | 看，說經典，其實要出硬蕊。 | 本規格新寫 | `tutorial.v12.s7d.heresy` |
 | 老闆・s7e・做・經典流 | 這次他只有 {e} 顆星，剋得動。扣 {p} 就歸零。 | 本規格新寫 | `tutorial.v12.s7e.hall` |
-| 老闆・s7e・做・異端流 | 硬蕊怕經典，挑星數最多的。 | 本規格新寫 | `tutorial.v12.s7e.heresy` |
+| 老闆・s7e・做・硬蕊流 | 硬蕊怕經典，挑星數最多的。 | 本規格新寫 | `tutorial.v12.s7e.heresy` |
 | 老闆・s7f・做・經典流 | 出冷門。 | 本規格新寫 | `tutorial.v12.s7f.hall` |
-| 老闆・s7f・做・異端流 | 出經典。 | 本規格新寫 | `tutorial.v12.s7f.heresy` |
+| 老闆・s7f・做・硬蕊流 | 出經典。 | 本規格新寫 | `tutorial.v12.s7f.heresy` |
 | 老闆・s7g・做 | 每張都改出冷門。照樣出一張，隨你挑。 | 本規格新寫 | `tutorial.v12.s7g` |
 | 老闆・s7h・做 | 出冷門。 | 本規格新寫 | `tutorial.v12.s7h` |
 | 老闆・s7i・說・經典流 | 他歸零了。下一位客人，名盤又能播。 | 本規格新寫 | `tutorial.v12.s7i.hall` |
-| 老闆・s7i・說・異端流 | 說一套、出一套，被名盤掀開了。 | 本規格新寫 | `tutorial.v12.s7i.heresy` |
+| 老闆・s7i・說・硬蕊流 | 說一套、出一套，被名盤掀開了。 | 本規格新寫 | `tutorial.v12.s7i.heresy` |
 | 老闆・s7j・說 | 靠名盤才剋得動，照他的 {e} 顆星扣。 | 本規格新寫 | `tutorial.v12.s7j` |
 | 老闆・s7k・說 | 播了名盤，照他的 {e} 顆星扣。 | 本規格新寫 | `tutorial.v12.s7k` |
 
@@ -1101,7 +1101,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・firstPickNote | 挑了就是初始流派。其他兩派，打贏傳說藏家解鎖。 | 本規格新寫 | `trial.ui.firstPickNote` |
 | （畫面字）・lockHint | 其他流派還鎖著：打贏傳說藏家，解鎖{title}。 | 本規格新寫 | `trial.ui.lockHint` |
 | （畫面字）・unlocked | 解鎖了{title} | 本規格新寫 | `trial.ui.unlocked` |
-| （畫面字）・unlockedSub | 下一趟開局，點老闆就能換。 | 本規格新寫 | `trial.ui.unlockedSub` |
+| （畫面字）・unlockedSub | 下一趟開局就能選。 | 本規格新寫 | `trial.ui.unlockedSub` |
 | （畫面字）・newOwn | 新收藏 | 本規格新寫 | `trial.ui.newOwn` |
 | （畫面字）・unlockProg | 流派 {n}／3 | 本規格新寫 | `trial.ui.unlockProg` |
 | （畫面字）・unlockNext | 下一派：{title} | 本規格新寫 | `trial.ui.unlockNext` |
@@ -1227,7 +1227,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・p5Full | 五張滿了，先拿掉一張再換。 | 本規格新寫 | `seeds.ui.p5Full` |
 | （畫面字）・p5OwnFull | 自己的最多帶 {max} 張，先拿掉一張再換。 | 本規格新寫 | `seeds.ui.p5OwnFull` |
 | （畫面字）・shelfOwn | 我的收藏 {n} 張 | 本規格新寫 | `seeds.ui.shelfOwn` |
-| （畫面字）・shelfOwnSub | 可以帶來開局；名盤只展示。 | 本規格新寫 | `seeds.ui.shelfOwnSub` |
+| （畫面字）・shelfOwnSub | 可以帶來開局；名盤跟著流派挑。 | 本規格新寫 | `seeds.ui.shelfOwnSub` |
 | （畫面字）・shelfOwnEmpty | 還沒有收藏。挑過的名盤那組、每一趟帶走的，都會收進來。 | 本規格新寫 | `seeds.ui.shelfOwnEmpty` |
 | （畫面字）・shelfKnown | 認識過 {n}／{total} | 本規格新寫 | `seeds.ui.shelfKnown` |
 | （畫面字）・shelfKnownSub | 客人丟的、你收的、老闆送的都算。 | 本規格新寫 | `seeds.ui.shelfKnownSub` |
@@ -1544,10 +1544,6 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・retryUsed | 這一趟的用掉了。 | 本規格新寫 | `flow.ui.retryUsed` |
 | （畫面字）・cpToast | 中繼點：第 {n} 位。下一趟可以從這裡開始。 | 本規格新寫 | `flow.ui.cpToast` |
 | 老闆・bossSay | 他是藏家，手上有 {n} 星。贏了，木箱給你挑。 | 本規格新寫 | `flow.ui.bossSay` |
-| 老闆・ace2Say | 你老播同一張。《{album}》也拿去聽聽。 | 本規格新寫 | `flow.ui.ace2Say` |
-| （畫面字）・ace2Sub | 點封面，挑要帶哪一張 | 本規格新寫 | `flow.ui.ace2Sub` |
-| 老闆・tierSay | {name}開了，想換就點我。 | 本規格新寫 | `flow.ui.tierSay` |
-| 老闆・swapSay | 想換名盤，點我。 | 本規格新寫 | `flow.ui.swapSay` |
 | 老闆・sellSay | 背包越塞越滿？拿來櫃檯賣給我，半價。 | 本規格新寫 | `flow.ui.sellSay` |
 | 老闆・profSay | {name}的章，我先幫你蓋兩個。樂歷頁看得到。 | 本規格新寫 | `flow.ui.profSay` |
 | （畫面字）・tal.what | 玩越多趟，樂歷越高，下一趟開局多一點東西。 | 本規格新寫 | `flow.ui.tal.what` |
@@ -1928,7 +1924,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | 高柳昌行《Eclipse/侵蝕》・text | 侵蝕・這手：一點一點蝕掉：他最大的一張沒了。 | 本規格新寫 | `assist.abil.高柳昌行|eclipse-侵蝕.text` |
 
-## 輔助牌出貨・異端流的 debuff 名盤（能力名・時機：說明；挑名盤面板、能力框、唱片資訊）
+## 輔助牌出貨・硬蕊流的 debuff 名盤（能力名・時機：說明；挑名盤面板、能力框、唱片資訊）
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
@@ -3050,14 +3046,21 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・swapTitle | 「帶哪一張？」 | 本規格新寫 | `v9.ace.ui.swapTitle` |
 | （畫面字）・swapGo | 帶這張 | 本規格新寫 | `v9.ace.ui.swapGo` |
 | （畫面字）・swapSame | 還是帶這張 | 本規格新寫 | `v9.ace.ui.swapSame` |
-| （畫面字）・two.say | 「你老播同一張。這張也拿去聽聽。」 | 本規格新寫 | `v9.ace.ui.two.say` |
-| （畫面字）・two.got | 多了一張名盤：《{album}》，在背包裡換。 | 本規格新寫 | `v9.ace.ui.two.got` |
-| （畫面字）・two.left | 播了名盤又打贏，再 {n} 場，老闆就再給你一張。 | 本規格新寫 | `v9.ace.ui.two.left` |
-| （畫面字）・two.leftOf | 播了名盤又打贏，再 {n} 場就給你這張。 | 本規格新寫 | `v9.ace.ui.two.leftOf` |
 | （畫面字）・two.bag | 換名盤 | 本規格新寫 | `v9.ace.ui.two.bag` |
 | （畫面字）・two.swap | 換一張名盤 | 本規格新寫 | `v9.ace.ui.two.swap` |
 | （畫面字）・two.swapSub | 帶《{album}》 | 本規格新寫 | `v9.ace.ui.two.swapSub` |
-| （畫面字）・two.later | 想換別派？下一趟開門前再說。 | 本規格新寫 | `v9.ace.ui.two.later` |
+| （畫面字）・give.pre | 還送你名盤《{album}》 | 本規格新寫 | `v9.ace.ui.give.pre` |
+| （畫面字）・give.go | 收下他的名盤 ▸ | 本規格新寫 | `v9.ace.ui.give.go` |
+| （畫面字）・give.title | 他送你一張名盤 | 本規格新寫 | `v9.ace.ui.give.title` |
+| （畫面字）・give.n | {fac} {n}／{all} | 本規格新寫 | `v9.ace.ui.give.n` |
+| （畫面字）・give.now | 現在帶的 | 本規格新寫 | `v9.ace.ui.give.now` |
+| （畫面字）・give.swap | 換這張 | 本規格新寫 | `v9.ace.ui.give.swap` |
+| （畫面字）・give.keep | 先帶原本的 | 本規格新寫 | `v9.ace.ui.give.keep` |
+| （畫面字）・give.un | 解鎖了{fac}，《{album}》也給你。 | 本規格新寫 | `v9.ace.ui.give.un` |
+| （畫面字）・give.other | 下一趟開局選{fac}，就能帶這張。 | 本規格新寫 | `v9.ace.ui.give.other` |
+| （畫面字）・give.take | 收下 | 本規格新寫 | `v9.ace.ui.give.take` |
+| （畫面字）・give.lock | 還沒拿到。打贏傳說藏家，他會送一張。 | 本規格新寫 | `v9.ace.ui.give.lock` |
+| （畫面字）・give.always | 一直有 | 本規格新寫 | `v9.ace.ui.give.always` |
 | （畫面字）・swapTier | 換別派，老闆送的唱片也跟著換。 | 本規格新寫 | `v9.ace.ui.swapTier` |
 | （畫面字）・rule | 名盤不用出，一場播一次；看穿他，翻到 B 面再播一次。 | 本規格新寫 | `v9.ace.ui.rule` |
 | （畫面字）・ruleSpar | 名盤不用出，一場播一次。 | 本規格新寫 | `v9.ace.ui.ruleSpar` |
@@ -3071,10 +3074,14 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・tryk.tutSub | 從老闆那六句開始；第 4 手換你自己挑 | 本規格新寫 | `v9.ace.ui.tryk.tutSub` |
 | （畫面字）・tryk.one | 從第 1 位重來 | 本規格新寫 | `v9.ace.ui.tryk.one` |
 | （畫面字）・tryk.oneSub | 放棄這一趟；第 1 位，台上就是老闆送的五張 | 本規格新寫 | `v9.ace.ui.tryk.oneSub` |
-| （畫面字）・tryk.ace | 名盤《{album}》 | 本規格新寫 | `v9.ace.ui.tryk.ace` |
+| （畫面字）・tryk.ace | 這一場換一張名盤打打看 | 本規格新寫 | `v9.ace.ui.tryk.ace` |
 | （畫面字）・tryk.aceGo | 名盤換成《{album}》，在最右邊那一格。 | 本規格新寫 | `v9.ace.ui.tryk.aceGo` |
-| （畫面字）・tryk.two | 老闆再給一張名盤 | 本規格新寫 | `v9.ace.ui.tryk.two` |
-| （畫面字）・tryk.twoSub | 直接給：看老闆怎麼說，再到背包裡換 | 本規格新寫 | `v9.ace.ui.tryk.twoSub` |
+| （畫面字）・tryk.give | 傳說藏家送名盤 | 本規格新寫 | `v9.ace.ui.tryk.give` |
+| （畫面字）・tryk.giveSub | 直接開他送的那一頁 | 本規格新寫 | `v9.ace.ui.tryk.giveSub` |
+| （畫面字）・tryk.all | 三十張都給我 | 本規格新寫 | `v9.ace.ui.tryk.all` |
+| （畫面字）・tryk.allSub | 放棄這一趟，重開一趟自己挑 | 本規格新寫 | `v9.ace.ui.tryk.allSub` |
+| （畫面字）・tryk.tal | 天賦樹全開 | 本規格新寫 | `v9.ace.ui.tryk.tal` |
+| （畫面字）・tryk.talSub | 樂歷拉到 Lv 18，三派各 16 點，自己點 | 本規格新寫 | `v9.ace.ui.tryk.talSub` |
 | （畫面字）・box.slot | 名盤 | 本規格新寫 | `v9.ace.ui.box.slot` |
 | （畫面字）・box.use | 播這張 | 本規格新寫 | `v9.ace.ui.box.use` |
 | （畫面字）・box.eAceNote | 他這張是 7 星。 | 本規格新寫 | `v9.ace.ui.box.eAceNote` |
@@ -3816,7 +3823,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | 周姐・zhoujie-trip-01・連贏 ≥3 | 今天打得不錯，看得出來有在聽。 | 本規格新寫 | `chat.zhoujie-trip-01` |
-| 周姐・zhoujie-trip-02・名盤走異端流 | 走{title}的啊？我年輕時也愛跟人唱反調。 | 本規格新寫 | `chat.zhoujie-trip-02` |
+| 周姐・zhoujie-trip-02・名盤走硬蕊流 | 走{title}的啊？我年輕時也愛跟人唱反調。 | 本規格新寫 | `chat.zhoujie-trip-02` |
 | 周姐・zhoujie-trip-03・說情重打過 | 輸一場不算什麼，我顧店時也常被客人考倒。 | 本規格新寫 | `chat.zhoujie-trip-03` |
 
 ## 活店・周姐・熟了以後
@@ -4739,7 +4746,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・text | 尋寶眼光（之後開放）：藏家的木箱更常翻到本派的頂點唱片。 | 本規格新寫 | `factions.pearl.tree.c2.text` |
 | （畫面字）・text | 雙唱盤（之後開放）：可以帶兩張頂點唱片上場。 | 本規格新寫 | `factions.pearl.tree.c3.text` |
 
-## 流派試做・異端流的派系卡與本派說明（定位、被動、代價、讀法；first＝第一次觸發那手結果行補的一句）
+## 流派試做・硬蕊流的派系卡與本派說明（定位、被動、代價、讀法；first＝第一次觸發那手結果行補的一句）
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
@@ -4747,9 +4754,9 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・passive | 他唬你、你剛好剋中（拆穿）：多扣 1，回 2 聲望。 | 本規格新寫 | `factions.heresy.passive` |
 | （畫面字）・cost | 比星輸：多扣 1。 | 本規格新寫 | `factions.heresy.cost` |
 | （畫面字）・read | 賭他在唬；他少唬的時候就信。 | 本規格新寫 | `factions.heresy.read` |
-| （畫面字）・first | 異端流：拆穿多扣 1、回 2 聲望；比星輸多扣 1。 | 本規格新寫 | `factions.heresy.first` |
+| （畫面字）・first | 硬蕊流：拆穿多扣 1、回 2 聲望；比星輸多扣 1。 | 本規格新寫 | `factions.heresy.first` |
 
-## 流派試做・異端流的本派選項（升級第 4 格；名字：說明）
+## 流派試做・硬蕊流的本派選項（升級第 4 格；名字：說明）
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
@@ -4759,7 +4766,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・text | 失真：你的硬蕊 +1 星（名盤不加）。 | 本規格新寫 | `factions.heresy.picks[3].text` |
 | （畫面字）・text | 爆音（第二招）：拆穿再多扣 1，比星輸不再多扣。 | 本規格新寫 | `factions.heresy.picks[4].text` |
 
-## 流派試做・異端流的派樹（樂歷頁派樹分頁；名字：說明；soon＝之後開放）
+## 流派試做・硬蕊流的派樹（樂歷頁派樹分頁；名字：說明；soon＝之後開放）
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|

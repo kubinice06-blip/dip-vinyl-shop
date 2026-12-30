@@ -11,7 +11,7 @@
 //    聲望條上的斜線預告也一樣：每一條走法、每一手，畫多少就真的扣多少（他的、你的）
 // 5. 跳過教學：每一手跳過，他的聲望縮到 10 以下、標籤全開、什麼都能點；自己打得完
 // 7. 跳過之後那一場：名盤掀開過的那張不換、招牌那張一定出場、不連三手同一種、他講的句子配得上那張唱片
-// 8. 第 6→7 手：同一張唱片從「難剋」變「剋他」，老闆一定有講為什麼（異端流第 7 手他說的還是第 6 手那張百大專輯，不會變）
+// 8. 第 6→7 手：同一張唱片從「難剋」變「剋他」，老闆一定有講為什麼（硬蕊流第 7 手他說的還是第 6 手那張百大專輯，不會變）
 import path from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
@@ -26,7 +26,7 @@ const eq = (a, b, name, info) => ok(JSON.stringify(a) === JSON.stringify(b), nam
 const T0 = Date.now();
 const section = (name, fn) => { const f0 = fail, t = Date.now(); let note = ''; try { note = fn() || ''; } catch (e) { fail++; fails.set(name + ' threw', [String(e && e.stack || e)]); } console.log((fail === f0 ? 'ok  ' : 'FAIL') + ' ' + name + (note ? '：' + note : '') + ' (' + (Date.now() - t) + ' ms)'); };
 
-const TIERS = ['hall', 'pearl', 'heresy'], ATTRS = ['c', 'o', 'h'], ZH = { hall: '經典流', pearl: '冷門流', heresy: '異端流' };
+const TIERS = ['hall', 'pearl', 'heresy'], ATTRS = ['c', 'o', 'h'], ZH = { hall: '經典流', pearl: '冷門流', heresy: '硬蕊流' };
 const HP = { hall: 22, pearl: 23, heresy: 23 };
 const U = C.v9.ace.tut, SAY = U.say, WORD = { win: '剋', hard: '難剋', tie: '平手', lose: '被剋' };
 const POOL = C.bargain.pool, lane = id => E.bargainLane(C.cards[id]);
@@ -127,7 +127,7 @@ section('1–4 三派 × 特價箱抽得到的每一種挑法 × 自己挑的每
         ok(!d4.over && d4.n === 7 && d4.e.hp > 0 && d4.p.hp > 0, '打到第 7 手還沒分勝負', [at, x.id, d4.e.hp, d4.p.hp]);
         // ---- 第 7 手：先播名盤，照樣出一張
         const v6 = view(d4), hp0 = d4.p.hp, g6 = toDo(R4);
-        if (t === 'heresy') { ok(v6.may != null && v6.may !== v6.raise, '異端流第 7 手他真的掛著虛線那張', [at, v6.raise, v6.may]); eq(g6.said.map(y => y.id), ['s7a'], '異端流先講虛線那張', at); }
+        if (t === 'heresy') { ok(v6.may != null && v6.may !== v6.raise, '硬蕊流第 7 手他真的掛著虛線那張', [at, v6.raise, v6.may]); eq(g6.said.map(y => y.id), ['s7a'], '硬蕊流先講虛線那張', at); }
         eq(R4.words(), null, '第 7 手標籤全部看得到', at);
         eq(g6.s && g6.s.id, 's7b', '第 7 手先點名盤', at);
         wrongs(R4, g6.s, d4, at);
@@ -137,7 +137,7 @@ section('1–4 三派 × 特價箱抽得到的每一種挑法 × 自己挑的每
         const g7 = toDo(R4), r6 = row(d4); eq(g7.said.map(y => y.id), ['s7d'], '播完講一句真的變了的東西', at);
         if (t === 'hall') ok(d4.p.hp > hp0 && z5.cl.toP > 0, '經典流「補回來了」：第 6 手扣的聲望真的補回來', [at, hp0, d4.p.hp]);
         if (t === 'pearl') ok(r6.length === 5 && r6.every(y => y.tag === 'win'), '冷門流「整排都變『剋』」：五張都寫', [at, r6]);
-        if (t === 'heresy') { const v = view(d4); ok(v.hint && v.hint.attr === 'c', '異端流「說經典」', [at, v.hint]); }
+        if (t === 'heresy') { const v = view(d4); ok(v.hint && v.hint.attr === 'c', '硬蕊流「說經典」', [at, v.hint]); }
         const c6 = []; let TXT6 = null;
         if (t === 'pearl') { for (const y of r6) for (const a of ATTRS) if (TUT.matches(g7.s, card(d4, y.i), R4.ctx) && E.isLegal(d4, { i: y.i, attr: a }) && tagOf(d4, y.i, a) === 'win') c6.push([y.i, a]); eq([...new Set(c6.map(q => q[0]))].length, 5, '冷門流第 7 手五張都收', at); }
         else { const q = R4.want(g7.s); ok(r6[q.i].tag === 'win' && r6[q.i].attr === q.attr && q.star === Math.max(...d4.p.hand.map(c => c[q.attr])), '第 7 手要點的那張寫「剋他」、是台上那一種星數最多的', [at, q, r6[q.i]]); c6.push([q.i, q.attr]);
@@ -221,7 +221,7 @@ section('5 跳過教學：任何一手跳過，他的聲望縮到 10 以下、�
   return n + ' 場、照那一句打贏 ' + win + '／' + tot + '；' + JSON.stringify(solo);
 });
 // 店主 2026-12-23：「前一回合冷門3剋不動經典5 為何這一場就可以？」——第 6 手剛教「差 2 星剋不動」，第 7 手同一張唱片（同一種屬性）從「難剋」變「剋他」，老闆一定要講
-section('8 第 6→7 手：同一張唱片從「難剋」變「剋他」一定有講為什麼（經典流：他這次只有幾顆星；冷門流：名盤播完、整排改出冷門；異端流：不會發生）', () => {
+section('8 第 6→7 手：同一張唱片從「難剋」變「剋他」一定有講為什麼（經典流：他這次只有幾顆星；冷門流：名盤播完、整排改出冷門；硬蕊流：不會發生）', () => {
   const Z = { hall: 0, pearl: 0, heresy: 0 }, S = U.steps, tx = (id, t) => { const x = S.find(s => s.id === id).text; return typeof x === 'string' ? x : x[t]; };
   const T = t => E.tutOf(C, t), at = (d, p) => p === 'last:o' ? { i: TUT.lastIdx(d), attr: 'o' } : p === 'blocked:o' ? E.blockedChoice(d, 'o') : { i: d.p.hand.findIndex(c => c && c.id === p.id), attr: p.attr };
   for (const t of TIERS) for (const p of PICKS) {
@@ -229,12 +229,12 @@ section('8 第 6→7 手：同一張唱片從「難剋」變「剋他」一定�
     for (let h = 0; h < 7; h++) {
       const now = new Map(row(d).map(r => [r.id + r.attr, r.tag]));
       if (h === 5) five = now;
-      if (h === 6) { const flip = [...now].filter(([k, v]) => v === 'win' && five.get(k) === 'hard'); if (flip.length) { Z[t]++; if (t === 'heresy') ok(false, '異端流第 7 手：同一張從「難剋」變「剋他」', [p, flip]); if (t === 'hall') ok(/只有 \{e\} 顆星，剋得動/.test(tx('s7e', 'hall')), '經典流：老闆講他這次星數少'); if (t === 'pearl') ok(false, '冷門流還沒播名盤就變「剋他」', [p, flip]); } break; }
+      if (h === 6) { const flip = [...now].filter(([k, v]) => v === 'win' && five.get(k) === 'hard'); if (flip.length) { Z[t]++; if (t === 'heresy') ok(false, '硬蕊流第 7 手：同一張從「難剋」變「剋他」', [p, flip]); if (t === 'hall') ok(/只有 \{e\} 顆星，剋得動/.test(tx('s7e', 'hall')), '經典流：老闆講他這次星數少'); if (t === 'pearl') ok(false, '冷門流還沒播名盤就變「剋他」', [p, flip]); } break; }
       const w = at(d, T(t).script[t].pick[h]); E.resolveTurn(d, { i: w.i, attr: w.attr }, {});
     }
   }
   ok(/差幾星都剋得動/.test(tx('s7d', 'pearl')) && /改出冷門/.test(tx('s7g', 'pearl')), '冷門流：播完整排變「剋他」、換成冷門，兩句都有講');
-  return '每派 ' + PICKS.length + ' 種挑法；會變的：經典流 ' + Z.hall + '（有講）、冷門流 ' + Z.pearl + '、異端流 ' + Z.heresy;
+  return '每派 ' + PICKS.length + ' 種挑法；會變的：經典流 ' + Z.hall + '（有講）、冷門流 ' + Z.pearl + '、硬蕊流 ' + Z.heresy;
 });
 section('6 重看教學：牌跟序章一樣、聲望一樣（不動這一趟的東西）', () => {
   for (const t of TIERS) for (const last of [null, PICKS[0], PICKS[PICKS.length - 1]]) {
