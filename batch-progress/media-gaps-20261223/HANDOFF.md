@@ -3,7 +3,13 @@
 店主 12-23：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」。
 裁定與踩坑細節在 `rulings.md`；這份只寫「現在在哪、怎麼接著做」。
 
-## 12-30 更新（先看這段）
+## 12-30 第二次更新（先看這段）
+- 沒有試聽的卡 2,075 → **1,625**（Apple 434、YouTube 16）。細節見 `rulings.md`「補試聽：同一段錄音」。
+- 重跑順序：`pv-song-tracks.mjs` → `MBX=<匯出檔目錄> pv-song-mb.mjs` → `pv-song-artists.mjs`、`pv-song-mbids.mjs` → `pv-song.mjs`（可續跑，再跑 `--titles`）→ `pv-song-review.mjs` 審稿、退件寫 `pv-song-reject.json` → `pv-song-apply.mjs` → `scripts/fetch-apple-album-urls.mjs` → `scripts/build-apple-audio-runtime-map.mjs` → `yt-build.mjs`。
+- `previewOnly` 的卡：試聽借自別張，沒有 Apple 專輯連結；`popular-preview`、`fetch-apple-album-urls`、`apple-official` 都會跳過。
+- MusicBrainz 匯出檔（約 7.9 GB）用完已刪，要重跑得重新下載。
+
+## 12-30 更新
 
 - w89 寫完，下一波 **w90**，審稿批次下一號 **sp-211**。卡池 23,286 張，缺口 **3,580**（06:42 UTC）。
 - **Apple 正式盤名的文字搜尋做完了**，只剩條碼 130 張，排在 12-31 做（w90）。剩下的分類用 `node sp-gapstat.mjs` 看，`--list=類別` 列卡。

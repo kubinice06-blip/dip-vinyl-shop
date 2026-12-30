@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-30｜dip-vinyl-shop｜補試聽：450 張沒有聲音的卡可以播了
+
+- **摘要**：沒有試聽的卡 2,075 → **1,625**。專輯不在 Apple 上，但同一段錄音收在精選輯、套裝或別的版本裡，就播那一首（434 張）；另外 16 張接 YouTube。
+- **借來的試聽沒有 Apple 專輯連結**：340 張在 `apple-audio-map-v1.json` 標 `previewOnly`，因為 Apple 那張不是卡片這張。別的腳本不要替它們重挑歌或補網址。
+- **剩下的**：1,127 張在 Apple 找不到同一段錄音，324 張查不到曲目，其他 174 張。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`pv-song*.mjs`、`pv-song.jsonl`、`pv-song-reject.json`、`yt-manual.json`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`scripts/build-apple-audio-runtime-map.mjs`、`scripts/fetch-apple-album-urls.mjs`、`scripts/popular-preview.mjs`。
+- **驗證**：434 個新試聽檔全部可連；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
 ### 2026-12-30｜dip-vinyl-shop＋KV｜補 Spotify 連結 w89：新增 122 張，改正 2 個試聽
 
 - **摘要**：用 Apple 正式盤名搜 Spotify，文字搜尋做完，條碼還有 130 張。缺口 3,702 → **3,580**（卡池 23,286）。剩下的多半是 Apple 沒配到、也沒有候選的卡（2,273 張）。
