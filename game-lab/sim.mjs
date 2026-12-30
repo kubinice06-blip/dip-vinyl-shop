@@ -57,6 +57,11 @@
 //              這一格的數字＝第二趟的。跑的趟數加倍；report.returning＝{prev:k}
 //   --dbase <json>  現況對照（同 n、同旗標、--wc off 跑出來的 --json 檔）：D1（新帳號）／D3（--returning）照它判；沒給就只列參考
 //   深度＝run.pos（備份盤不上，沒有 run.far）
+//   天賦樹（2026-12-30；dev/v10/TREE.md）：
+//   --tree full[:<派>=<第三層>+<第五層>,…]｜<幾點>[:…]｜'{"hall":{"tie":3,…},…}'   每一趟開局帶這一派點好的格子（newRun 的 o.tree）。沒給＝一格都沒點（「一直有」照樣有）。
+//                              full＝整棵點滿；數字＝照格子的順序點幾點（第幾層開了沒不看）。二選一沒指定＝兩格裡的第一格。例 --tree full:hall=long+mix、--tree 8
+//   --tree off                 天賦樹整套關掉（＝加這一套以前的規則；同一支引擎的對照組）
+//   --give swap                傳說藏家送的名盤一律當場換上（沒給＝先帶原本的）
 //   --v16 off｜up,ev,wall,ap  v16（dev/v16/SPEC.md；＝網址 ?v16=0）：新的一趟不要這一套｜只要這幾塊。沒給＝照 content C.v16
 //   --x21 on   v21（dev/v21/SPEC.md）模擬玩家每位客人前：錢夠（留 $1,000）就買一張單曲（主打歌＞開場曲＞暖場曲＞慢歌＞熱門曲）；沒給＝不碰（對照）
 //   --v18 off  v18（dev/v18/SPEC.md；＝網址 ?v18=0）：不要新標籤、新配件、店長私藏
@@ -384,6 +389,7 @@ const COND_OFF = arg('cond', null) === 'off', KXF = arg('kx', null), KX = KXF ? 
 if (KX) process.on('exit', () => fs.writeFileSync(KXF, JSON.stringify(KX)));
 const V9_NAMES = (EN.V9_NS || []).flatMap(ns => [ns].concat(Object.keys((C.v9 && C.v9[ns] && C.v9[ns].rules) || {}).map(k => (ns + '.' + k).toLowerCase())));
 if (V9_ARG != null && !(['off', 'all'].includes(V9_ARG) || (V9_ARG.split(',').filter(Boolean).length && V9_ARG.split(',').every(k => V9_NAMES.concat('ace').includes(k.trim().toLowerCase()))))) { console.error('--v9 off|all|ace,' + V9_NAMES.join(',') + '（清單用逗號；只寫塊名＝那一整塊）'); process.exit(2); }
+if (arg('tree', null) === 'off' && C.v9 && C.v9.tal && C.v9.tal.rules) C.v9.tal.rules.fac = false;   // --tree off：天賦樹整套關掉
 const V9_WANT = V9_ARG == null ? undefined : EN.v9Parse(V9_ARG);        // undefined＝照 content、false＝全關、'all'、[名字…]
 // v10 王牌那一層（C.v9.ace）不進快照、看 content 的開關：--v9 off、或清單裡沒寫 ace＝關（跟畫面 ?v9=0 一樣，王牌回到 C.assist 那一套）；沒給、all＝照 content
 if (V9_ARG != null && V9_ARG !== 'all' && !V9_ARG.split(',').some(k => k.trim().toLowerCase() === 'ace') && C.v9 && C.v9.ace) C.v9.ace.on = false;
@@ -412,6 +418,21 @@ const BOARD = (() => {
   return b;
 })();
 if (FAVBOT && !(BOARD && BOARD.fav)) { console.error('--favbot 要跟 --board fav=<箱>,… 一起用'); process.exit(2); }
+// 天賦樹（見檔頭）：--tree、--give。TREE_FOR(派)＝newRun 的 o.tree（沒有＝null）
+const TREE_ARG = arg('tree', null), GIVE_SWAP = arg('give', null) === 'swap';
+const TREE_FOR = (() => {
+  if (TREE_ARG == null || TREE_ARG === 'off') return () => null;
+  const F = V9_EFF && V9_EFF.tal ? V9_EFF.tal.fac : null, die = m => { console.error('--tree ' + TREE_ARG + '：' + m); process.exit(2); };
+  if (!F || !V9_EFF.tal.rules.fac) die('這次模擬沒有天賦樹（C.v9.tal.rules.fac 沒開）');
+  if (TREE_ARG[0] === '{') { const J = JSON.parse(TREE_ARG); return t => (J[t] ? { [t]: J[t] } : null); }
+  const [n0, picks = ''] = TREE_ARG.split(':'), P = {}; if (n0 !== 'full' && !/^\d+$/.test(n0)) die('要 full、幾點，或一段 JSON');
+  for (const kv of picks.split(',').filter(Boolean)) { const [t, v = ''] = kv.split('='); if (!F.rows[t]) die('沒有這一派 ' + t); P[t] = v.split('+'); for (const id of P[t]) if (!F.nodes[t][id]) die(t + ' 沒有這一格 ' + id); }
+  return t => {
+    let left = n0 === 'full' ? 1e9 : +n0; const out = {};
+    for (const R of F.rows[t]) for (const id of R.one ? [R.nodes.find(x => (P[t] || []).includes(x)) || R.nodes[0]] : R.nodes) { const k = Math.min(left, F.nodes[t][id].max || 1); if (k > 0) { out[id] = k; left -= k; } }
+    return Object.keys(out).length ? { [t]: out } : null;
+  };
+})();
 const FAV_GOAL = 5;                                                     // 會湊的機器人湊到幾張就照原本的策略（N1 的第二個門檻）
 const BOARD_SWAP = !!BOARD && Object.values(BOARD).includes('swap');
 const V7_T7POL = arg('v7t7', 'v7reader');
@@ -1438,6 +1459,7 @@ function runOnce(pol, flow, i, A, X) {
   if (V9_WANT !== undefined) o0.v9 = V9_WANT;                           // v9（--v9；沒給＝不加這欄＝照 content C.v9）
   if (V9_DEMO) o0.v9demo = true;                                        // v9 對決線 --v9demo（engine：demo 那一條沒生效＝不寫）
   if (BOARD) o0.board = Object.assign({}, BOARD);                       // v9 天賦（--board；沒給＝不加這欄＝板子是空的）
+  { const T = TREE_FOR(o0.ace); if (T) o0.tree = T; }                  // 天賦樹：--tree
   if (COND_OFF) o0.cond = false;                                        // 片況：--cond off
   if (V15_OFF) o0.v15 = false;                                          // v15：--v15 off
   if (V16_ARG != null) o0.v16 = V16_ARG === 'off' ? false : V16_ARG;    // v16：--v16
@@ -1647,6 +1669,7 @@ function runOnce(pol, flow, i, A, X) {
     else if (CDX && !prologue && duel.p.plays) for (const id of Object.keys(duel.p.plays)) { CDX.plays += duel.p.plays[id]; const q = run.bag.includes(id) ? EN.condOf(run, id) : null; if (q && q.star) CDX.pen += duel.p.plays[id]; }
     if (CDX && !prologue) for (const l of duel.log || []) { if (l.fx) CDX.fx++; if (l.fxKey) CDX.fxKey++; }   // v15 剛洗好：多 1 星的手數、其中剛好靠那 1 星的
     const res = EN.finishFight(run, C);
+    if (GIVE_SWAP && res.aceGive) EN.takeGive(run, C, true);             // --give swap：他送的那張名盤當場換上
     if (X16.live && !prologue) { const o = X16.k[X16.live] || (X16.k[X16.live] = [0, 0]); o[0]++; if (res.win) { o[1]++; X16.won++; } }
     if (WX && res.want) { const k = res.want.ok ? wantKey(res.want) : 'miss'; WX.G[k] = (WX.G[k] || 0) + 1; if (res.wantCash > 0) WX.cash += res.wantCash; if (k === 'washAll') W1.tk = res.pos; }   // v15：講好的那一樣到手了沒
     if (hb >= 0) { const B = HX.b[hb];
@@ -2322,6 +2345,7 @@ if (RET_PREV) console.log('\n老玩家（--returning prev）：每一趟先照�
 if (V7_EFF) report.v7 = { arg: V7_ARG, rules: Object.keys(V7_EFF.rules), impl: EN.V7_IMPL.filter(k => V7_EFF.rules[k]), cfg: V7_EFF };   // v7：有規則生效才多這個鍵（--v7 off＝JSON 跟沒有 v7 之前逐位元相同）
 if (V8_EFF) report.v8 = { arg: V8_ARG, rules: Object.keys(V8_EFF.rules), impl: EN.V8_IMPL.filter(k => V8_EFF.rules[k]), cfg: V8_EFF };   // v8：有規則生效才多這個鍵（--v8 off＝JSON 跟沒有 v8 之前逐位元相同）
 if (V9_EFF) report.v9 = { arg: V9_ARG, rules: V9_RULES_ON, cfg: V9_EFF };   // v9：有規則生效才多這個鍵（--v9 off＝JSON 跟沒有 v9 之前逐位元相同；T9）
+if (TREE_ARG != null) report.tree = { arg: TREE_ARG, of: Object.fromEntries(['hall', 'pearl', 'heresy'].map(t => [t, (TREE_FOR(t) || {})[t] || null])) };   // 天賦樹：--tree 才多這個鍵
 if (BOARD) report.board = Object.assign({ board: BOARD }, FAVBOT ? { favbot: FAV_GOAL } : {});   // v9 天賦：--board 才多這個鍵（每格多 talx）
 if (V7_STATS) report.v7stats = Object.assign({ bands: V7_BKEY, probes: V7_PROBES, t7: V7_T7POL, src: V7_SRC }, V7_LITE ? { lite: true } : {});
 if (V8_STATS) report.v8stats = { bands: V7_BKEY, pol: Object.assign({}, EN._v8Pol) };   // v8 量尺統計（每格 v8x）；pol＝策略的三個數（--v8pol）

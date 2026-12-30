@@ -1586,7 +1586,7 @@ body.lb-tune-open{overflow:hidden;}
 .lb-menu .row.snd3 .lb-btn,.lb-menu .row.tog2 .lb-btn{min-width:0;padding-left:8px;padding-right:8px;gap:4px;font-size:13px;letter-spacing:.04em;white-space:nowrap;}
 .lb-menu .row.snd3 .sw,.lb-menu .row.tog2 .sw{min-width:26px;padding:0 4px;}
 .lb-bgmnote{margin:-2px 0 0;font-size:11px;line-height:1.4;color:var(--gray);} html.v9c .lb-bgmnote{font-size:12px;}
-@media (max-height:600px){ .lb-pause .lb-menu,.lb-pause .lb-menu .row{gap:6px;} .lb-pause .lb-menu .lb-btn.big{min-height:44px;} }
+@media (max-height:600px){ .lb-modal:has(.lb-pause){padding-top:8px;} .lb-modal .pane.lb-pause{padding-bottom:8px;} .lb-pause h2{margin-bottom:6px;} .lb-pause .lb-np,.lb-pause .tl-run{margin-bottom:6px;} .lb-pause .lb-menu,.lb-pause .lb-menu .row{gap:6px;} .lb-pause .lb-menu .lb-btn.big{min-height:44px;} }
 /* ============================================================== 第 D 波棒三：試煉階級（SPEC-D §5.4）＋派樹（§3.7；?fac=1）
    推門那列（標題）：‹ 第 k 階 ›（‹ › 44×44、中間那顆 ≥44 高＝點開「試煉階級」面板）＋>600px 多一行「這一階：…・另外 n 條 ›」。
    ≤600px（375×548 標題區零餘裕，棒一 FINAL §3-3）：跟樂歷第二行併成同一列（樂歷在左、試煉在右），那一行不出；標題區不加高 */

@@ -274,7 +274,10 @@ node game-lab/tests/e2e-v12-m.mjs                        # 市集、櫃檯、規
 node game-lab/tests/e2e-v12-x.mjs                        # 試玩與審查抓到的每一條（連點、輸了的選單、藏家木箱、破紀錄、吐司、斷行…）：V12X_ONLY=1…51，每一條在做什麼見檔頭
 # 片況（v144；店主 2026-12-23、12-24；dev/v13/SPEC-cond.md）：引擎＝engine.test 第 76 節（ENGINE_ONLY=76,）
 node game-lab/tests/e2e-cond.mjs                         # 片況畫面：真手指、五個尺寸，COND_ONLY=1…40，每一條在做什麼見檔頭
-node game-lab/tests/e2e-talent.mjs                       # v9 天賦畫面（四個尺寸）：樂歷頁兩個分頁、退點那一句、每一排每一格、說明卡（買／改用／點數不夠）、挑本命、全部重配、真的開一趟的快照與錢、暫停「這一趟我帶了什麼」、「本」字四個地方、換一批、本命履歷、開關關著＝跟底座頁面 DOM 一樣（TAL_BASE＝底座 git ref；TAL_SHOTS＝截圖）
+# 天賦樹與三十張名盤（店主 2026-12-30；dev/v10/TREE.md、LIST-30.md）：引擎＝engine.test 第 88（天賦樹）、89（18 張新能力）、90（給片）節
+node game-lab/tests/e2e-ace30.mjs                        # 對決畫面：18 張新名盤各播一次、三派一直有的小牌子、點過的清單、打贏的小結算、名盤不列屬性；A30_ONLY=smash,T1…、LAB_SIZES
+node game-lab/tests/e2e-v10ace.mjs                       # 名盤（A1–A16、B1–B8）：給片、開局挑一張、開打前看得到要送哪張、舊存檔；V10_ONLY=A10,B7…
+LAB_V9=1 node game-lab/tests/e2e-talent.mjs              # 樂歷頁一排五格、三棵樹一格一格點與收回、二選一換著用、共用那一頁、真的開一趟的快照、暫停「這一趟我帶了什麼」、「本」字四個地方、換一批、本命履歷、開關關著＝跟底座頁面 DOM 一樣（TAL_BASE）；TAL_ONLY=1…9
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-fac.mjs    # 第 D 波三流派（?fac=1）F1–F8：開局派系卡（新手標、鎖住的派、375 一次一張可滑）、換派、序章那場沒有被動、結果行小字＋第一次那句、頂欄一字圖示、第二招上限（吸血 2／反傷 2 次）、Lv5 本派格、?fac=1&apex=1 章與換一格、沒旗標的頁面續玩、中繼點選秀沒有本派格；FAC_ONLY=2,4 只跑幾項
 ```
 

@@ -537,8 +537,8 @@
         if (c.lay > 0) ct.lay17 = fillU(U.lay, { n: c.lay, x: [(c.n | 0) === 1 && T17().lamp > 0 ? (((U17().decor || {}).lamp || [])[0]) : '', (c.n | 0) === 1 && T17().sg > 0 ? ((((C.v21 || {}).ui || {}).rack || {}).fx || { intro: [''] }).intro[0] : '', K && K.used === (c.n | 0) ? pkTx(K.k)[0] : ''].filter(Boolean).join('、') });
         if (c.slv && !ct.wr15 && !ct.fx15) ct.slv17 = U.slv; if (c.cat > 0) ct.cat17 = U.cat;
       }
-      if (ct && c && (T18 || TR)) {   // v18：標籤、配件讓這一張多（少）幾星＝一行；回聲望、標價貼紙、拆封、自動回臂＝一行
-        const l8 = l18Tx(c.l18), gs = c.tags || (c.tag ? [c.tag] : []), e8 = [];
+      if (ct && c && (T18 || TR)) {   // v18：標籤、配件讓這一張多（少）幾星＝一行；回聲望、標價貼紙、拆封、自動回臂＝一行。復仇、越老越硬加的星（g 2）不在這裡寫：「名盤：多 n 星」那句已經講了（再見理想那 2 星要寫，它那句只說換一張上台）
+        const l8 = l18Tx((c.l18 || []).filter(x => x.g !== 2 || !(c.apex && /^(revenge|aged)$/.test(c.apex.op)))), gs = c.tags || (c.tag ? [c.tag] : []), e8 = [];
         gs.forEach(g => { if (g.heal) e8.push(fillU(U18.heal, { n: g.heal })); if (g.cash) e8.push(fillU(U18.cash, { n: g.cash })); });
         if (c.un) e8.push(U18.unseal); if (c.arm) e8.push(U18.arm);
         if (l8) ct.l18 = l8; if (e8.length) ct.e18 = e8.join('・');

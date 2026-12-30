@@ -789,7 +789,7 @@
   function careerArgs(v9) { if (!careerOk()) return {}; try { return E.talentArgs(C, save.career, { v9: v9 }) || {}; } catch (e) { console.error(e); return {}; } }
   function seedMaxNow() { return careerArgs().seedMax || E.CFG.seedMax; }
   function ladderHow(k) { var t = ((C.career && C.career.ui && C.career.ui.ladderHow) || {})[k]; return t ? '<p class="cx-open tr">' + esc(t) + '</p>' : ''; }   // 升級過場卡：怎麼用
-  function ladderName(k) { return ((C.career && C.career.ui && C.career.ui.ladder) || {})[k] || ''; }
+  function ladderName(k) { if (k === 'talents' && trUI()) k = 'tree1'; return ((C.career && C.career.ui && C.career.ui.ladder) || {})[k] || ''; }
   // 細進度條（這一級 into／need）
   function careerBar(lv, cls) {
     var p = lv && lv.need > 0 ? Math.max(0, Math.min(100, Math.round(lv.into * 100 / lv.need))) : 100;
@@ -1383,11 +1383,12 @@
   function favTagHTML() { return '<span class="lb-fav" aria-hidden="true">' + esc(TL('mark')) + '</span>'; }
   // 暫停頁「這一趟我帶了什麼」：照這一趟開局的快照（E.boardRun）寫「下一趟」摘要那幾句；這一趟有天賦的快照、但什麼都沒帶＝「這一趟沒帶天賦。」
   //   （樂歷還沒到第一排開的等級、或現在開關關著＝那一句也不寫，序章、新帳號不出）。沒有快照（開關關著時開的、舊存檔那一趟）＝整段不出。
+  //   只寫帶了的：沒挑的那幾排不出（「本命：還沒挑」只在樂歷頁寫）。
   //   快照有板子＝照快照寫（之後關掉開關也一樣：這一趟照開局那一刻的規則，跟「本」字同一條）
   function talRunHTML() {
     var r = save.run; if (!r || UI.screen === 'title' || !r.v9 || !r.v9.tal || !E.boardRun) return '';
     var b = null; try { b = E.boardRun(r, C); } catch (e) { console.error(e); }
-    var lines = t9RunLines(r).concat(b ? b.lines : []); if (!lines.length) lines = null;
+    var lines = t9RunLines(r).concat(b ? b.lines.filter(function (_, i) { return !(b.sum[i] && b.sum[i].why); }) : []); if (!lines.length) lines = null;
     if (!lines) { var BV = talView(); if (!BV) return ''; var lo = BV.rows.reduce(function (m, R) { return Math.min(m, R.lv | 0); }, 99); if (careerLv().level < lo) return ''; lines = [TL('runNone')]; }
     return '<section class="tl-run" aria-label="' + esc(TL('runTitle')) + '"><b class="tt">' + esc(TL('runTitle')) + '</b>' + lines.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</section>';
   }

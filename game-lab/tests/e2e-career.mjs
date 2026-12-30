@@ -242,6 +242,7 @@ async function driveToNight(page, onSeeds, ms = 45000) {
   while (Date.now() - t0 < ms) {
     if (await C(page, () => window.__lab.screen() === 'night' && !!document.querySelector('.lb-night [data-a=go]'))) { await sleep(500); return { ok: true, seeds, cards }; }
     if (await page.$('.lb-sheet.cxcard')) { cards++; await jsClick(page, '.lb-sheet.cxcard .lb-btn[data-a=next]'); await sleep(350); continue; }
+    if (await page.$('.lb-sheet.apxpick.p9 [data-a=ok]')) { await sleep(450); await jsClick(page, '.lb-sheet.apxpick.p9 [data-a=ok]'); await sleep(400); continue; }   // 12-30 起每趟開局先挑流派與名盤（不只一種可以選才出現）：照預設的帶
     if (!seeds && await page.$('.lb-sheet.seeds .lb-ct')) { await sleep(450); seeds = onSeeds ? await onSeeds(page) : true; if (await page.$('.lb-sheet.seeds [data-a=none]')) { /* onSeeds 沒關＝先不挑 */ if (!onSeeds) await jsClick(page, '.lb-sheet.seeds [data-a=none]'); } await sleep(300); continue; }
     if (await answerBargain(page)) { await sleep(300); continue; }
     if (await page.$('.lb-dq .nx.on.choice')) await jsClick(page, '.lb-dq');
