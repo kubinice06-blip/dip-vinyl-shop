@@ -2341,7 +2341,7 @@
   //   這一趟＝run.v9.tal.tree {派:{格: 次數}, sub?, rows?}（newRun 的 o.tree＝tr9Args：已照樂歷等級與二選一過濾；什麼都沒點＝沒有這個鍵，「一直有」照樣有）。run.trc＝帶到下一位的 {over, ramp, s}、run.tr9g＝典藏 {pay, n}。
   //   對決＝duel.p.tr { f 主修, sub? 副修, h?／c?／o? 那一派的數字（tr9Pack；沒修＝沒有那一包）, z 這一場的狀態, start? 開場先扣的 }。
   //     接點照順序：台上多幾星（star18，寫在台上那張的拷貝上，最多 7）→ 唱反調（clash 之後）→ 乘倍與多扣（他的底氣之前）→ 殘響、不算、少扣、和聲（全部算完、店貓之前）→ 片況不降／留在台上（resolveTurn）→ 他下一手不敢唬（beginHand）。
-  //     預告（preview）與結算走同一個 outcome；r.tr＝這一手樹做了什麼 {flip, boom, more, less, dig, paid, echo, dodge, by, back, cut, heal, save, keep, stay}。不取任何亂數。
+  //     預告（preview）與結算走同一個 outcome；r.tr＝這一手樹做了什麼 {flip, boom, more, less, dig, paid, x:{格:加減幾點}, echo, dodge, by, back, cut, heal, save, keep, stay}。不取任何亂數。
   // ============================================================================================================================
   const TR9_IDS = {                                                    // 引擎有掛法的格（check-content：content 的 nodes 只准這幾格）
     hall: ['tie', 'again', 'last', 'owe', 'bass', 'long', 'keep', 'fresh', 'mix', 'grow'],
@@ -2503,20 +2503,23 @@
   function tr9Hit(st, r, p, all) {
     if (r.kind !== 'counter' || !(r.toE > 0)) return;
     const T = st.p.tr; if (!T) { if (all) r.toE *= 2; return; }
-    const z = T.z, H = T.h, C = T.c, O = T.o, R = r.tr, a = p.ace ? '' : p.attr, b = r.toE, boom = all || (!!H && a === 'h'); let v = b, less = 0;
-    if (boom) { v = Math.ceil(v * (H ? H.mul : 2)) + (z.ramp | 0) + (H && H.pent ? Math.min(H.pentTop | 0, z.pent * H.pent) : 0); R.boom = v - b; }
-    else if (H && a) less += H.weak | 0;
+    const z = T.z, H = T.h, C = T.c, O = T.o, R = r.tr, a = p.ace ? '' : p.attr, b = r.toE, boom = all || (!!H && a === 'h'), X = {}, L = []; let v = b;
+    const up = (k, n) => { if (n > 0) { v += n; X[k] = n; } };                 // X＝哪一格加減了幾點（結果框的帳照這個一顆一顆寫）
+    if (boom) { v = Math.ceil(v * (H ? H.mul : 2)); up('ramp', z.ramp | 0); up('pent', H && H.pent ? Math.min(H.pentTop | 0, z.pent * H.pent) : 0); R.boom = v - b; }
+    else if (H && a) L.push(['full', H.weak | 0]);
     if (C && a === 'c') {
       const v0 = v;
-      if (C.mix && z.saw.includes('o') && z.saw.includes('h')) v *= C.mix;
-      if (z.owe > 0) { v += z.owe; R.paid = z.owe; }
-      if (C.bass) v += (st.p.def | 0) * C.bass;
-      if (C.keep && st.p.hp * 2 >= st.p.max) v += C.keep;
+      if (C.mix && z.saw.includes('o') && z.saw.includes('h')) up('mix', v * (C.mix - 1));
+      if (z.owe > 0) { up('owe', z.owe); R.paid = z.owe; }
+      if (C.bass) up('bass', (st.p.def | 0) * C.bass);
+      if (C.keep && st.p.hp * 2 >= st.p.max) up('keep', C.keep);
       if (v > v0) R.more = v - v0;
-    } else if (C && a) less += C.weak | 0;
-    if (C && C.mixLess && a && !['c', 'o', 'h'].every(x => x === a || z.saw.includes(x))) less += C.mixLess;
-    if (O && a === 'o') { if (z.dig && O.dig) { R.dig = v * (O.dig - 1); v *= O.dig; } } else if (O && a) less += O.weak | 0;
-    if (less) { const w = Math.max(1, v - less); if (w < v) R.less = v - w; v = w; }
+    } else if (C && a) L.push(['long', C.weak | 0]);
+    if (C && C.mixLess && a && !['c', 'o', 'h'].every(x => x === a || z.saw.includes(x))) L.push(['mix', C.mixLess]);
+    if (O && a === 'o') { if (z.dig && O.dig) { R.dig = v * (O.dig - 1); up('dig', R.dig); } } else if (O && a) L.push(['two', O.weak | 0]);
+    const v1 = v; for (const [k, n] of L) { const w = Math.max(1, v - n); if (w < v) { X[k] = w - v; v = w; } }
+    if (v < v1) R.less = v1 - v;
+    if (Object.keys(X).length) R.x = X;
     r.toE = v;
   }
   // 全部算完之後：殘響 → 不算（撲空換他扣）→ 少扣 → 和聲；commit＝把這一場的狀態往前推一手
@@ -5681,7 +5684,7 @@
         }
         const SF17 = decor17(run, 'sofa'); if (SF17 > 0) { winHeal += SF17; if (x17) x17.sofa = SF17; }   // v17 沙發：打贏多回
         const SW21 = sgOf(run, 'slow'); if (SW21 > 0) { winHeal += SW21; if (x17) x17.slow = SW21; }   // v21 慢歌
-        { const w9 = tr9Win(duel); if (w9.n > 0) { winHeal += w9.n; tw9 = w9; } if (grow9) tw9 = Object.assign({ n: 0 }, tw9, { grow: grow9 }); }   // 天賦樹：再版、全身而退（tw9 給畫面寫是哪一格補的）、典藏加了幾點上限
+        { const w9 = tr9Win(duel); if (w9.n > 0) { winHeal += w9.n; tw9 = w9; } if (grow9) tw9 = Object.assign({ n: 0 }, tw9, { grow: grow9 }); if (run.trc) for (const k of ['over', 's']) if (run.trc[k] > 0) tw9 = Object.assign({ n: 0 }, tw9, { [k]: run.trc[k] }); }   // 天賦樹：再版、全身而退（tw9 給畫面寫是哪一格補的）、典藏加了幾點上限、帶到下一位的（over＝餘音先扣幾、s＝沒聽過留幾次）
         run.hp = Math.min(run.maxHp, Math.max(1, duel.p.hp) + winHeal);   // 打贏回 3（不超過上限）
         heal = run.hp - Math.max(1, duel.p.hp);
         ups = gainXp(run, T, T.xp[cls] | 0);

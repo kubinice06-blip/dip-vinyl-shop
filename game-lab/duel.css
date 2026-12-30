@@ -1197,3 +1197,19 @@ html.v9c .dl.v9b.v9open .v9s .nm{font-size:max(12px,calc(var(--v9bw,76px) * .22)
 .dl.v9b .v9bag .pk.pg{cursor:pointer;background:#f4efe4;color:#111;border-style:solid}
 .dl.v9b .tile.v9out .cvw{outline:3px solid var(--v9org,#c25700);outline-offset:-1px}
 .dl.v9b .tile.v9out .cvw .cv{filter:brightness(.6)}
+/* ---- 天賦樹（2026-12-30；duel.js trChips／trStamp／ledgerOf）：你那一列的小牌子（那一派的顏色；還沒亮＝虛線）、封面上的章、算式裡那幾顆、點開的說明小框 ---- */
+.dl.v9b .nmrow .st>span.s9{border:1.5px solid var(--h,#c11628);background:var(--h,#c11628);color:#fff;letter-spacing:.02em;font-size:12px;white-space:nowrap;cursor:pointer}
+.dl.v9b .nmrow .st>span.s9.c{border-color:var(--c,#1f5fae);background:var(--c,#1f5fae)}
+.dl.v9b .nmrow .st>span.s9.o{border-color:var(--o,#6a3fa0);background:var(--o,#6a3fa0)}
+.dl.v9b .nmrow .st>span.s9.off{background:#fff;color:var(--c,#1f5fae);border-style:dashed}
+.dl.v9b .nmrow .st>span.s9.o.off{color:var(--o,#6a3fa0)}
+.dl.v9b .slot .v9stamp.tr9{color:var(--h,#c11628);border-color:var(--h,#c11628);background:#fff}
+.dl.v9b .slot .v9stamp.tr9.o{color:var(--o,#6a3fa0);border-color:var(--o,#6a3fa0)}
+.dl.v9b .slot.v9hurt .v9stamp.tr9{-webkit-filter:none;filter:none}
+.dl.v9b .callout .ns.tr9{border-color:var(--h,#c11628);color:var(--h,#c11628)}
+.dl.v9b .callout .ns.tr9.c{border-color:var(--c,#1f5fae);color:var(--c,#1f5fae)}
+.dl.v9b .callout .ns.tr9.o{border-color:var(--o,#6a3fa0);color:var(--o,#6a3fa0)}
+.dl .dl-pop.tr9p{white-space:normal;max-width:none;width:min(320px,calc(100% - 16px));box-sizing:border-box;padding:8px 10px;line-height:1.5}
+.dl .dl-pop.tr9p b{display:block;font-size:14px;margin:0 0 2px}
+.dl .dl-pop.tr9p p{margin:2px 0 0;font-size:13px;display:flex;gap:6px}
+.dl .dl-pop.tr9p p i{font-style:normal;font-weight:700;flex:none;min-width:3.2em}

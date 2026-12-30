@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3775（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3795（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -3147,6 +3147,26 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・gotHits | 剋中 {n} 次 | 本規格新寫 | `v9.tal.ui.fac.gotHits` |
 | （畫面字）・runMain | {t}：{list} | 本規格新寫 | `v9.tal.ui.fac.runMain` |
 | （畫面字）・runSub | 副修：{t} | 本規格新寫 | `v9.tal.ui.fac.runSub` |
+| （畫面字）・boom | 爆音 | 本規格新寫 | `v9.tal.ui.fac.hit.boom` |
+| （畫面字）・dodge | 不算 | 本規格新寫 | `v9.tal.ui.fac.hit.dodge` |
+| （畫面字）・cut | 少扣 | 本規格新寫 | `v9.tal.ui.fac.hit.cut` |
+| （畫面字）・boom | 爆音！ | 本規格新寫 | `v9.tal.ui.fac.hit.big.boom` |
+| （畫面字）・dodge | 不算！ | 本規格新寫 | `v9.tal.ui.fac.hit.big.dodge` |
+| （畫面字）・flip | 唱反調！ | 本規格新寫 | `v9.tal.ui.fac.hit.big.flip` |
+| （畫面字）・boom | 爆音 ×{n} | 本規格新寫 | `v9.tal.ui.fac.hit.chip.boom` |
+| （畫面字）・boomUp | 爆音 ×{n} +{m} | 本規格新寫 | `v9.tal.ui.fac.hit.chip.boomUp` |
+| （畫面字）・cut | 少扣 {n} | 本規格新寫 | `v9.tal.ui.fac.hit.chip.cut` |
+| （畫面字）・save | 不算 {n} 次 | 本規格新寫 | `v9.tal.ui.fac.hit.chip.save` |
+| （畫面字）・save0 | 不算 | 本規格新寫 | `v9.tal.ui.fac.hit.chip.save0` |
+| （畫面字）・flipRule | {b}剋{a}，反過來算！ | 本規格新寫 | `v9.tal.ui.fac.hit.flipRule` |
+| （畫面字）・zero | 這一下不算。 | 本規格新寫 | `v9.tal.ui.fac.hit.zero` |
+| （畫面字）・sure | 他一定出 | 本規格新寫 | `v9.tal.ui.fac.hit.sure` |
+| （畫面字）・start | 餘音：他先扣 {n} | 本規格新寫 | `v9.tal.ui.fac.hit.start` |
+| （畫面字）・heal | {t}：補 {n} 聲望 | 本規格新寫 | `v9.tal.ui.fac.hit.heal` |
+| （畫面字）・heal | {t} +{n} | 本規格新寫 | `v9.tal.ui.fac.win.heal` |
+| （畫面字）・grow | {t}：聲望上限 +{n} | 本規格新寫 | `v9.tal.ui.fac.win.grow` |
+| （畫面字）・over | {t}：下一位先扣 {n} | 本規格新寫 | `v9.tal.ui.fac.win.over` |
+| （畫面字）・save | {t}：留 {n} 次給下一位 | 本規格新寫 | `v9.tal.ui.fac.win.save` |
 | （畫面字）・chain | 連播 | 本規格新寫 | `v9.tal.ui.fac.node.chain` |
 | （畫面字）・raw | 破音 | 本規格新寫 | `v9.tal.ui.fac.node.raw` |
 | （畫面字）・over | 餘音 | 本規格新寫 | `v9.tal.ui.fac.node.over` |

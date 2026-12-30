@@ -5004,7 +5004,13 @@
         root: { heresy: ['出硬蕊剋中就爆音', '那一手扣{mul}倍'], hall: ['出過一次經典', '這場每次被扣，少扣 {cut}'], pearl: ['出冷門剋中，存一次', '下次他扣你，不算'] },   // 一直有的（不用點）
         tier: '第{k}層・樂歷 Lv {n}', one: '二選一', kth: ['一', '二', '三', '四', '五'],
         left: '剩 {n} 點', full: '點滿了', how: '出{t}剋中就存，存滿拿 1 點', reset: '全部收回', resetAsk: '再按一次，{t}全部收回', resetDone: '點數退回來了，重新點。', nextRun: '下一趟開局才算',
-        auto: '每趟一次', plea: '輸了可以多回店裡準備一次', gotPts: '拿到 {n} 點', gotHits: '剋中 {n} 次', runMain: '{t}：{list}', runSub: '副修：{t}',   // 共用頁的備用說情；一趟結束那三條
+        auto: '每趟一次', plea: '輸了可以多回店裡準備一次', gotPts: '拿到 {n} 點', gotHits: '剋中 {n} 次', runMain: '{t}：{list}', runSub: '副修：{t}',
+          // 對決畫面（duel.js；2026-12-30）：結果框小籤 boom／dodge／cut（其他的用那一格的名字）、big＝蓋在封面上的章、chip＝「你」那一列的小牌子（{n}＝幾倍、幾點、幾次；{m}＝再多扣幾）、
+          //   flipRule＝唱反調那一手的規則句、zero＝整個不算那一手的大字、sure＝嚇住之後他舉的那張（接「這張」）、start＝餘音（上一位扣過頭的，開場先扣）、heal＝回聲望那一行
+          hit: { boom: '爆音', dodge: '不算', cut: '少扣', big: { boom: '爆音！', dodge: '不算！', flip: '唱反調！' },
+            chip: { boom: '爆音 ×{n}', boomUp: '爆音 ×{n} +{m}', cut: '少扣 {n}', save: '不算 {n} 次', save0: '不算' },
+            flipRule: '{b}剋{a}，反過來算！', zero: '這一下不算。', sure: '他一定出', start: '餘音：他先扣 {n}', heal: '{t}：補 {n} 聲望' },
+          win: { heal: '{t} +{n}', grow: '{t}：聲望上限 +{n}', over: '{t}：下一位先扣 {n}', save: '{t}：留 {n} 次給下一位' },   // 打贏的小結算那一行（settle.js trNote；{t}＝那一格的名字）   // 共用頁的備用說情；一趟結束那三條
         node: {
           chain: '連播', raw: '破音', over: '餘音', scare: '嚇住', full: '全開', ramp: '漸強', echo: '殘響', stay: '回放', pent: '爆點', open: '開場曲',
           tie: '和聲', again: '耐聽', last: '再版', owe: '回授', bass: '重低音', long: '長銷', keep: '保值', fresh: '常青', mix: '合輯', grow: '典藏',

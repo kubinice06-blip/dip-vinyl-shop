@@ -321,6 +321,9 @@
     // 跳針（片況 2026-12-24；播壞了那張小卡）：同一小段音樂卡住重播——「喀」一聲接 60 ms 的兩個音，每 0.18 秒原樣再來，一共四次。四次一模一樣才聽得出是跳針，不是在演奏；主體都在 250 Hz 以上（手機喇叭）
     skip(c) { [0, 1, 2, 3].forEach(i => { const t = i * 0.18; noise(c, { t, d: 0.018, g: 0.34, a: 0.001, filter: { type: 'highpass', f: 2600 } }); [392, 587.33].forEach(f => tone(c, { type: 'sawtooth', f, t: t + 0.014, d: 0.06, g: 0.15, a: 0.003, lin: true, filter: { type: 'lowpass', f: 2200 } })); }); },
     mirror(c) { tone(c, { f: 720, d: 0.06, g: 0.5, a: 0.001 }); },
+    // 天賦樹（2026-12-30）：爆音＝音箱開到破掉的一下強力和弦；不算＝從旁邊掃過去、沒打到
+    boom(c) { [110, 164.81, 220, 329.63].forEach((f, i) => tone(c, { type: 'sawtooth', f, f2: f * 0.97, d: 0.3, g: 0.17 - i * 0.02, a: 0.002, filter: { type: 'lowpass', f: 2600, f2: 700 } })); noise(c, { d: 0.09, g: 0.3, a: 0.001, filter: { type: 'bandpass', f: 1500, q: 0.6 } }); },
+    whiff(c) { noise(c, { d: 0.2, g: 0.3, a: 0.04, filter: { type: 'bandpass', f: 700, f2: 3200, q: 1.4 } }); tone(c, { type: 'triangle', f: 520, f2: 980, t: 0.04, d: 0.12, g: 0.16, a: 0.01 }); },
     faceChange(c) { SFX.feintHit(c); tone(c, { type: 'square', f: 220, t: 0.06, d: 0.07, g: 0.15 }); tone(c, { type: 'square', f: 220, t: 0.2, d: 0.07, g: 0.15 }); },
     ko(c) { tone(c, { f: 300, f2: 80, d: 0.5, g: 0.6, a: 0.005, lin: true }); },
     win(c) { [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6].forEach((f, i) => tone(c, { type: 'square', f, t: i * 0.09, d: 0.09, g: 0.14, a: 0.002 })); },

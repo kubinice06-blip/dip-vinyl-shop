@@ -1502,6 +1502,13 @@
     if (V && T.sub && T.sub !== r.ace) out.push(TT('runSub', { t: TTg('name', T.sub) }));
     return out;
   }
+  // 對決裡點「爆音 ×2」那顆：這一趟這一派一直有的＋點了哪幾格（數字照這一趟開局時的；副修只到它用得到的那幾層）
+  function trInfoHTML(r, t) {
+    var X = r && r.v9 && r.v9.tal, T = (X && X.tree) || {}, K = T[t] || {}, V = X && X.fac && t9View(t), root = ((talUi().fac || {}).root || {})[t] || []; if (!V) return '';
+    var h = '<b>' + esc(TTg('name', t)) + '</b><p>' + esc(root.map(function (x) { return fill(x, t9X(V.base)); }).join('，')) + '</p>';
+    V.rows.forEach(function (R) { if (t !== r.ace && R.k > (T.rows | 0)) return; R.nodes.forEach(function (N) { var k = K[N.id] | 0; if (k > 0) h += '<p><i>' + esc(TTg('node', N.id)) + '</i><span>' + esc(TTg('fx', N.id, Object.assign(t9X(N.x), { n: N.vals[k - 1] }))) + '</span></p>'; }); });
+    return h;
+  }
   // 一趟結束的三派點數：這一趟剋中幾次、那條跑到哪、多了幾點（careerRecord 記進 lastGain.tr；沒剋中過的派不列）
   function trGainOf(per) { var L = T9S.filter(function (t) { return per[t] && per[t].add > 0; }).map(function (t) { var x = per[t]; return { t: t, hits: x.hits, add: x.add, up: x.up, into: x.b.into, need: x.b.need, n: x.b.n }; }); return L.length ? L : null; }
   function trBarsHTML(L, brief) {
@@ -5435,6 +5442,7 @@
     if (p.tutorial && canTutorial()) { try { tut = T.duelHooks({ duel: p.res && p.res.duel, tier: (p.fakeRun || save.run || {}).ace }); } catch (e) { console.error(e); tut = null; } }   // v12：給這一場與哪一派＝盤面剛掛上去就知道這一手看得到哪幾種標籤
     return {
       stage: UI.stage,
+      trInfo: function (f) { return trInfoHTML(save.run, f); },   // 天賦樹：點「你」那一列的小牌子
       quickEnd: function (result) { return quick15(p, result); },   // v15：打贏＝不蓋大章，直接到小結算
       cardInfo: function (c, o) { return info(c, o); },
       hint: function (id, targets) { if (UI.tutReplay || !T || !T.hintHook) return; if (id === 'tip_rest') v7TipRest(p); if (V7_TIPS[id] && !v7TipWalk(p, id)) return; if (V8_TIPS[id] && !v8TipWalk(p, id)) return; try { T.hintHook(id, targets); } catch (e) { console.error(e); } },

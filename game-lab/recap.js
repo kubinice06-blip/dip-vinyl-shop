@@ -70,6 +70,7 @@
     if (L.enc && typeof L.enc === 'object') c.enc = { give: L.enc.give, mode: L.enc.mode || (L.apex !== undefined ? 'apex' : 'ace'), src: L.enc.src, heal: L.enc.heal, carry: !!L.enc.carry, any: !!L.enc.any };   // 第 I 波翻面：成立那手（clashText 多一行「翻面！…」）
     if (L.tieHit) c.tieHit = 1; if (L.guard > 0) c.guard = L.guard; if (L.mate && typeof L.mate === 'object') c.mate = L.mate;   // v188 六張新名盤：平手也算剋中、擋掉幾點、一起出的第二張
     if (L.tag && typeof L.tag === 'object' && L.tag.k) c.tag = Object.assign({ k: L.tag.k, to: L.tag.to, n: L.tag.n | 0 }, L.tag.flip === true ? { flip: true } : {});
+    if (L.tr && typeof L.tr === 'object') c.tr = L.tr;     // 天賦樹：這一手做了什麼（算式、章用的同一份）
     if (Array.isArray(L.tags)) c.tags = L.tags; if (L.l18) c.l18 = L.l18; if (L.arm) c.arm = 1; if (L.un) c.un = 1;   // v18   // v8 唱片籤這手生效了（log.tag；v8.1 R8 這場紀錄接小籤；v8.2 S6 簽名那手真的翻面＝flip）
     return c;
   }

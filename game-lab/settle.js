@@ -86,6 +86,7 @@
     if (out.tag18 > 0) t.tag18 = out.tag18;              // v18 標價貼紙多賺的（已經算在上面的錢裡）
     if (out.look20 > 0) t.look20 = out.look20;           // v20 他喜歡你這一身，多給的（已經算在上面的錢裡）
     if (o.got20) t.got20 = o.got20;                    // v20 第一次打贏他：他的東西 {slot, id}
+    if (out.tr9) t.tr9 = out.tr9;                      // 天賦樹：再版、全身而退補回的（已經算在上面的聲望裡）、典藏加的上限、帶到下一位的
     if (out.x17) t.x17 = out.x17;                      // v17 霓虹燈多給的、海報扣的、沙發多回的、拿回來的唱片
     if (o.again) t.again = 1;
     if (o.line) t.say = o.line;
@@ -254,7 +255,12 @@
     var a = [c18, x.neon > 0 ? fill(V.neon, { n: mt(x.neon) }) : '', x.off > 0 ? fill(V.off, { n: mt(x.off) }) : '', x.sofa > 0 ? fill(V.sofa, { n: x.sofa }) : '', x.hit > 0 ? fill((((C().v21 || {}).ui) || {}).settle.hit, { n: mt(x.hit) }) : '', x.slow > 0 ? fill((((C().v21 || {}).ui) || {}).settle.slow, { n: x.slow }) : ''].filter(Boolean).join('・'), b = (x.back || []).filter(card).map(function (id) { return '《' + alb(id) + '》'; }).join('、');
     return [a && { t: a }, b && { t: fill(V.back, { album: b }), bk: 1 }].filter(Boolean);
   }
-  function notesOf(t) { return [t.aceUp, t.rack, t.deep].filter(Boolean); }
+  // 天賦樹打贏那一刻做的（一行）：「再版 +4・典藏：聲望上限 +1・餘音：下一位先扣 5」
+  function trNote(t) {
+    var x = t.tr9, F = ((((C().v9 || {}).tal || {}).ui) || {}).fac, W = F && F.win, N = (F && F.node) || {}; if (!x || !W) return '';
+    return [['last', 'heal', 'last'], ['left', 'heal', 'left'], ['grow', 'grow', 'grow'], ['over', 'over', 'over'], ['s', 'save', 'carry']].map(function (k) { return x[k[0]] > 0 ? fill(W[k[1]], { t: N[k[2]], n: x[k[0]] }) : ''; }).filter(Boolean).join('・');
+  }
+  function notesOf(t) { return [t.aceUp, t.rack, t.deep, trNote(t)].filter(Boolean); }
   function dealHTML(t) {
     var q = dealOf(t), N = notesOf(t);
     return (q ? '<p class="tl-deal' + (q.no ? ' no' : '') + '">' + cutHTML(q.t) + (q.ok ? ' <i class="ok">✓</i>' : '') + '</p>' : '') + N.map(function (x) { return '<p class="tl-note">' + esc(x) + '</p>'; }).join('') + x17Notes(t).map(function (x) { return '<p class="tl-note x17' + (x.bk ? ' bk' : '') + '">' + esc(x.t) + '</p>'; }).join('');
