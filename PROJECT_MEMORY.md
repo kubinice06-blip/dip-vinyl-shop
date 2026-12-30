@@ -1,14 +1,14 @@
 # dip vinyl 專案備忘錄
 
-## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v190：天賦樹與三十張名盤調平衡、整套回歸、上預覽
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v191：天賦樹與三十張名盤調平衡、整套回歸、上預覽
 
 - 天賦樹開著時客人每位多 1 點聲望、第 6 位起再多 6：第一趟跟改版前一樣難（平均走到第 10 位上下），三派差不到 1 位。
 - 跟店主看過的表不同的數字：經典流少扣 3→2、長銷少扣 4、重低音多扣三倍底氣、留兩張出別的剋中少扣 1、安全氣囊補 3–5；沒有拍子、關門、正負號改成播之前先付聲望；斷頭台賭對扣到剩 1。數字以 `content.js` 為準，試算結果在 `game-lab/dev/v10/TREE.md`。
 - 生涯模擬會存天賦樹點數（`career.mjs`）：只練一派半數帳號第 25 趟點滿，三派輪流第 50 趟 48 點全滿。
-- 修兩個小地方：375×548「他沒說，自己猜」最後一個字被切；「安靜地重新推門」按第二下的字太長，把樂歷那行推出畫面。
+- 修三個小地方：375×548「他沒說，自己猜」最後一個字被切；「安靜地重新推門」按第二下的字太長，把樂歷那行推出畫面；試玩小鈕蓋住樂歷頁第一個分頁的字（開著整頁時收起來，v191）。
 - 裁定 605–638 在 `game-lab/dev/v9/build/RULINGS.md`。
-- 主要檔案：`game-lab/content.js`、`game-lab/engine.js`、`game-lab/duel.js`、`game-lab/ui.js`、`game-lab/career.mjs`、`game-lab/dev/v10/TREE.md`、`game-lab/dev/v10/LIST-30.md`、`game-lab/index.html`（`?v=190`）與測試。
-- 驗證：引擎 90 節與十支單元測試 0 失敗，結果框對帳另跑 2 萬手；畫面測試新規則那一組 29 支全過（舊規則那一組 49 支跑完再補）；三十張名盤各一隻機器人亂點 80 秒沒有錯；五種尺寸的對決畫面各量十種組合；v189 玩到一半的存檔換成新版接著打完。
+- 主要檔案：`game-lab/content.js`、`game-lab/engine.js`、`game-lab/duel.js`、`game-lab/ui.js`、`game-lab/career.mjs`、`game-lab/dev/v10/TREE.md`、`game-lab/dev/v10/LIST-30.md`、`game-lab/index.html`（`?v=191`）與測試。
+- 驗證：引擎 90 節與十支單元測試 0 失敗，結果框對帳另跑 2 萬手；畫面測試新規則 29 支、舊規則 36 支全過（`e2e-p5`、`e2e-end15`、`e2e-v12-p`、`e2e-v11swap`、`e2e-v9duel`、`e2e-settle`、`e2e-apex` 改成照新畫面量；`e2e-crowd` 的 LC22 不能帶 `LAB_ROOM=new`）；天賦頁、樂歷、結算頁、三十張名盤五種尺寸全過；線上走過贏與輸兩條流程，點數算對、沒有錯誤；三十張名盤各一隻機器人亂點 80 秒沒有錯；五種尺寸的對決畫面各量十種組合；v189 玩到一半的存檔換成新版接著打完。
 
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜每打贏一次傳說藏家給一張名盤、開局挑一張帶；名盤不列屬性
 
