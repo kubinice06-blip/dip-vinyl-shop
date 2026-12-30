@@ -1983,6 +1983,7 @@ html.v9c .lb-night .nc .hd .st-cupm b,html.v9c .lb-night .nc .hd .st-mk.om,html.
 body[data-screen="duel"] .lb-try-chip{left:auto;right:140px;top:5px;}   /* 對決中：左上角是客人的泡泡，搬到頂欄「紀錄」左邊 */
 body[data-screen="duel"]:has(#tut .tut-skip.intop:not([hidden])) .lb-try-chip{right:172px;}   /* 教學裡「跳過教學」也在頂欄：再往左讓，不疊在一起 */
 body[data-screen="duel"]:has(.lb-top .wt-chip) .lb-try-chip{right:auto;left:2px;top:36px;}   /* 頂欄寫著「打贏拿什麼」的時候：退回店裡那個位置，不壓在字上（v17） */
+body:has(.lb-page) .lb-try-chip:not([aria-expanded="true"]){display:none;}   /* 開著整頁（樂歷、唱片櫃、台北…）：收起來，不蓋住第一個分頁的字 */
 .lb-try{position:fixed;left:8px;top:62px;z-index:2147482001;width:min(300px,calc(100vw - 16px));max-height:calc(100% - 72px);overflow:auto;-webkit-overflow-scrolling:touch;
   background:#fff;border:2px solid var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.25);padding:6px 8px 8px;font-family:var(--zh);color:var(--ink);}
 .lb-try .hd{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px;}
