@@ -1303,8 +1303,8 @@ async function runSize(browser, w, h) {
       await sleep(250); await shot(page, 'k7-try');
       const tapped = await tapReady(page, '.lb-try [data-t=v7_deck]'), dOk = await duelReady(page, 40000); await sleep(900);
       const s = await deckNow(page), sc = await noScroll(page);
-      record('K7', size, P.top === 's15:tally,s15:boss,s15:end,cond:grade,cond:wash' && P.first === 'v7_deck' && P.tx && P.sec && P.h >= 44 && P.fs >= 11 && P.ow <= 1 && !P.no.length && P.back && tapped && dOk && s.deck && s.hand.length === 5 && s.pool === 5 && plOk(s) && scrollOk(sc) && !errs(page).length,
-        `由上往下 ${P.top}（v15 結算三顆、片況）；輪流上場那段第一顆 ${P.first}（字對 ${P.tx}、高 ${Math.round(P.h)}）、挑五張與休息那兩顆還在 ${J(P.no)}、「換輪回耐聽」那顆（片況的一趟收掉）對 ${P.back}；按下去 ${dOk}：台上 ${s.hand.length}、卡池 ${s.pool}；捲 ${J(sc)}`);
+      record('K7', size, P.top === 'tut10,gift5,s15:give,all30,tal18' && P.first === 'v7_deck' && P.tx && P.sec && P.h >= 44 && P.fs >= 11 && P.ow <= 1 && !P.no.length && P.back && tapped && dOk && s.deck && s.hand.length === 5 && s.pool === 5 && plOk(s) && scrollOk(sc) && !errs(page).length,
+        `由上往下 ${P.top}（最上面是名盤那一段）；輪流上場那段第一顆 ${P.first}（字對 ${P.tx}、高 ${Math.round(P.h)}）、挑五張與休息那兩顆還在 ${J(P.no)}、「換輪回耐聽」那顆（片況的一趟收掉）對 ${P.back}；按下去 ${dOk}：台上 ${s.hand.length}、卡池 ${s.pool}；捲 ${J(sc)}`);
     } catch (e) { record('K7', size, false, 'exception ' + e.message); }
     await ctx.close();
   }

@@ -95,7 +95,7 @@ S.A = async (W, H, ok) => {
   ok('點封面＝選它（不開唱片資訊）、放的就是那張', see.every((x, i) => x.sel === ['hall', 'heresy', 'pearl'][i] && !x.info && x.mus === x.cid), see.map(x => [x.sel, x.info, x.mus]));
   ok('封面下面：流派名、藝人《專輯》都放得下；「新手推薦」沒蓋到封面；小 i ≥44', names && see.every(x => !x.cut.length && !x.nbOver && x.i[0] >= 44 && x.i[1] >= 44), see.map(x => [x.tx, x.cut, x.nbOver, x.i]));
   const E = createRequire(import.meta.url)('../engine.js'), ab = t => E.abilityOf(C, C.aces[t]), heal = ab('hall');
-  ok('說明第一行講人話、第二行是那張的（聲望的數字照引擎）', see.every(x => x.det.startsWith(C.v9.ace.ui.pick)) && new Set(see.map(x => x.det)).size === 3 && see[0].det.includes(fill(T.aceDoes.heal, { n: heal.n != null && !Array.isArray(heal.n) ? heal.n : fill(T.aceTo, { a: 2, b: 4 }) })) && see[1].det.includes(ab('heresy').text) && see[2].det.includes(ab('pearl').text), { det: see.map(x => x.det), heal });
+  ok('說明第一行講人話、第二行是那張的（聲望的數字照引擎）', see.every(x => x.det.startsWith(C.v9.ace.ui.pick)) && new Set(see.map(x => x.det)).size === 3 && see[0].det.includes(fill(T.aceDoes.heal, { n: heal.n != null && !Array.isArray(heal.n) ? heal.n : fill(T.aceTo, { a: heal.params.n, b: heal.params.cap }) })) && see[1].det.includes(ab('heresy').text) && see[2].det.includes(ab('pearl').text), { det: see.map(x => x.det), heal });
   await tap(page, '.lb-sheet.acepick .lb-ct[data-tier="hall"] .p12i'); const inf = await page.waitForSelector('#cardInfoMask', { timeout: 3000 }).then(() => true, () => false); await jsClick(page, '#ciClose'); await sleep(500);
   ok('小 i 開唱片資訊，選好的那張不變；不捲', inf && await page.evaluate(() => document.querySelector('.lb-sheet.acepick .lb-ct.sel').dataset.tier) === 'pearl' && await fits(page), { inf });
   ty.push(await tiny(page, PAN)); await tap(page, '.lb-sheet.acepick [data-a=ok]');
@@ -212,7 +212,7 @@ S.I = async (W, H, ok) => {
   const { ctx, page, errs } = await open(W, H); await push(page); await walk(page, s => / guess/.test(s.sheet)); await lit(page, '.lb-sheet.guess .lb-ct'); await tap(page, '.lb-sheet.guess .lb-cv', 0); await page.waitForSelector('#cardInfoMask', { timeout: 4000 }); await sleep(400); const g = await audit(page);
   ok('猜歌那一步的唱片資訊：不露名盤（黃框、「名盤不比星。」、徽章、星數都沒有）；字 ≥12、不切字', g && !g.ace && !g.stats && !g.small.length && !g.cut.length && g.x <= 0 && g.close && g.row === 1, g); await jsClick(page, '#ciClose'); await sleep(200);
   await walk(page, s => /acepick/.test(s.sheet)); await lit(page, '.lb-sheet.acepick .lb-ct'); await tap(page, '.lb-sheet.acepick .lb-ct[data-tier="pearl"] .p12i'); await page.waitForSelector('#cardInfoMask', { timeout: 4000 }); await sleep(400); const a = await audit(page);
-  ok('挑名盤的小 i：名盤黃框照出；字 ≥12、不切字', a && a.ace >= 2 && a.stats === 1 && !a.small.length && !a.cut.length && a.x <= 0 && a.close && a.row === 1, a); await jsClick(page, '#ciClose'); await sleep(200);
+  ok('挑名盤的小 i：名盤黃框照出、不列星數；字 ≥12、不切字', a && a.ace >= 1 && a.stats === 0 && !a.small.length && !a.cut.length && a.x <= 0 && a.close && a.row === 1, a); await jsClick(page, '#ciClose'); await sleep(200);
   const id = Object.keys(C.cards).find(k => C.cards[k].pitch && !C.cards[k].tier && C.cards[k].tune && !C.cards[k].painted); await page.evaluate(id => { window.DipLabCardInfo.open(id, { attr: 'c' }); }, id); await sleep(400); const n = await audit(page);
   ok('一般的唱片：字 ≥12、不切字、四顆平台鈕一行', n && n.stats === 1 && !n.small.length && !n.cut.length && n.x <= 0 && n.close && n.row === 1 && !errs.length && !page._errors.length, { id, n, errs }); await ctx.close();
 };

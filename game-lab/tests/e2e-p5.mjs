@@ -21,7 +21,9 @@ async function open(b, w, h, own, o = {}) {
   return { ctx, page, up: null };
 }
 const night = page => page.evaluate(() => window.__lab.screen() === 'night' && !!window.__lab.run && !!document.querySelector('.lb-night [data-a=go]'));
-async function step(page) { if (await answerBargain(page)) return sleep(250); const t = await page.evaluate(() => { const d = document.querySelector('.lb-dq'), t = d ? d.innerText : ''; if (d && d.querySelector('.nx.on')) d.click(); return t; }); if (t) (page._sent = page._sent || []).push(t); await sleep(250); }
+async function step(page) { if (await answerBargain(page)) return sleep(250);
+  if (await page.evaluate(() => { const b = document.querySelector('.lb-sheet.apxpick:not(.gone) [data-a=ok]'); if (b && !b.disabled) b.click(); return !!b; })) return sleep(600);   // 「帶哪一張？」（手上不只一張名盤才有，2026-12-30）
+  const t = await page.evaluate(() => { const d = document.querySelector('.lb-dq'), t = d ? d.innerText : ''; if (d && d.querySelector('.nx.on')) d.click(); return t; }); if (t) (page._sent = page._sent || []).push(t); await sleep(250); }
 const see = page => page.evaluate(S => { const s = document.querySelector(S); if (!s) return null; const U = window.DipLabContent.seeds.ui, f = s.querySelector('.foot').getBoundingClientRect(), R = e => e.getBoundingClientRect(), T = [...s.querySelectorAll('.lb-seeds .lb-ct')], sb = R(s);
   const small = [...s.querySelectorAll('*')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.offsetWidth && !e.closest('.lb-cv') && parseFloat(getComputedStyle(e).fontSize) < 11).map(e => e.className + ':' + getComputedStyle(e).fontSize);
   return { g: [...s.querySelectorAll('.p5g .lb-ct')].map(e => e.dataset.cid), o: [...s.querySelectorAll('.p5o .lb-ct')].map(e => e.dataset.cid), sel: T.filter(e => e.classList.contains('sel')).map(e => e.dataset.cid), no: T.filter(e => e.getAttribute('aria-disabled') === 'true').map(e => e.dataset.cid),
