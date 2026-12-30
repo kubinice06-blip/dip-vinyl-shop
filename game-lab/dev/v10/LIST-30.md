@@ -2,7 +2,7 @@
 
 只定名單，遊戲還沒動工（店主：「現在先名單發想 不用開始做」）。
 1–4 已在遊戲裡（v189），能力照現有設定。5–10 的效果是草案，2026-12-30 照流派特性重對過（見下），店主還沒逐條點頭，數字動工時用模擬調。
-☆＝網站上還不是頂點卡，動工時要一起升。
+☆＝網站上不是頂點卡，**不升級**（店主 2026-12-30，見「名盤不列屬性」）。
 
 ## 流派特性（分配效果的標準）
 
@@ -76,6 +76,27 @@
 | 9 | Death Grips《Exmilitary》☆ | 工業嘻哈 | 免費釋出的混音帶，收〈Guillotine〉 | 斷頭台：賭他這一手在唬。賭對，他的聲望砍半；賭錯，你扣 3 |
 | 10 | Jonathan Nott《Ligeti: Atmosphères / Lontano》☆ | 現代古典 | 沒有旋律也沒有拍子；庫柏力克沒取得完整授權就用進《2001》（電影用的不是這個錄音） | 沒有拍子：他停一手，你照出 |
 
+## 名盤不列屬性（店主 2026-12-30）
+
+> 如果幫這幾張升級 可能本來不符合頂點卡的能力 這樣玩家在其他遊戲抽到會很問號嗎？
+> 或是在品味對決裡這幾張輔助卡就不用特別列出屬性
+
+☆ 7 張不升。網站卡池（`seed_cards.json`）不動，主站、對戰、roguelike 照原本的星數；名盤只在品味對決裡算名盤。
+
+| ☆ | 現在的經典／冷門／硬蕊 | 離頂點差什麼（`ALBUM_ONBOARDING.md`：那一軸要配得上 7 星） |
+|---|---|---|
+| 陳達 | 5／4／3 | 流亡最低要冷門 5；2026-11-02 整理時就判不是 |
+| uKanDanZ | 3／4／3 | 流亡最低要冷門 5 |
+| Fraction | 3／5／3 | 最接近，有 5 星；原版約 200 張，但再發過好幾次（[Phoenix 2010](https://www.forcedexposure.com/Catalog/fraction-moon-blood-cd/ASH.3017CD.html)、[Mexican Summer、Permanent](https://www.permanentrecordsla.com/store/p3474/fractionmoonblood.html)） |
+| Charles Dodge | 4／5／4 | 有 5 星；大廠 Nonesuch 出的，2026-11-02 判不是 |
+| Otha Turner | 4／5／3 | 有 5 星；1998 年一般發行的 CD，[2022 年出過黑膠](https://birdmanrecords.com/products/everybody-hollerin-goat) |
+| Death Grips | 4／2／4 | 異端最低要硬蕊 5 |
+| Ligeti（Nott） | 4／2／4 | 異端最低要硬蕊 5；2026-11-02 判不是 |
+
+硬升的話，對戰與 roguelike 會把它們一律變成 7／1／1（陳達的經典 5 星變 1 星），主站掛上流亡或異端，跟 Merzbow 同一級。
+
+品味對決裡 **30 張都一樣**，不是只有這 7 張：不列三種屬性、不寫殿堂／流亡／異端，只寫哪一派和能力。對決的格子、打開的大封面、挑名盤那一頁本來就沒列，要改的是唱片資訊和封面角上的章。
+
 ## 備選（沒進名單，之後擴充可用）
 
 - 冷門：江文也《台灣舞曲》、T La Rock《Lyrical King》、The Plastic People of the Universe《Egon Bondy's Happy Hearts Club Banned》、Ohama《The Potato Farm Tapes》
@@ -86,3 +107,7 @@
 
 - 每派從 4 張變 10 張：挑名盤面板要重排，check-content 與 engine 測試裡「每派四張」的檢查要改。
 - 效果草案要先過 `APEX_BANNED` 與 `lint-copy`。
+- 唱片資訊（`cardinfo.js`）：名盤拿掉三軸與「名盤不比星。」，`acebadge` 改寫流派名；`ui.js coverHTML` 角上的章同樣（`C.apexTierName` 不再用在名盤）。
+- `tools/bake-cards.mjs`：☆ 7 張在網站上沒有等級，`APEX-TRIAL-NOT-APEX` 要放行，派別照名單寫。這個遊戲的 `cards.js` 裡 `tier` 只當派別用，不回寫網站。
+- 藏家自己出的 7 星唱片：照舊只從本來就是頂點的裡面挑（☆ 7 張不能當 7 星出）。打贏給哪張名盤寫在開打前那一頁，不必是他出的那張；`engine` 的 `run.bossCard` 現在兩件事共用一格，要拆開。
+- Otha Turner《Everybody Hollerin' Goat》現在在這個遊戲的一般唱片裡，要拿掉，不然同一張又買得到又是名盤。其他 6 張本來就不在。
