@@ -12,7 +12,7 @@ const D = { ...sets, heart, ready, dig: D2.dig, no: NO, read: Object.fromEntries
 const stars = fs.readFileSync(path.join(ROOT, 'dip-pixel.css'), 'utf8').match(/--stars: (url\("data:image\/svg\+xml,[\s\S]*?"\));/)[1];
 function page(name, data, out) {
   let h = file(name); const put = (a, b) => { if (h.split(a).length !== 2) throw new Error(`${name} 的佔位 ${a} 有 ${h.split(a).length - 1} 個`); h = h.replace(a, () => b); };
-  put('/*CSS*/', file('game.css').trim()); put('--hot:#ffd166;', '--hot:#ffd166;--stars:' + stars + ';'); put('<!--GAME-->', file('game.html').trimEnd()); put('/*GAME*/', file('game.js').trim());
+  put('/*CSS*/', file('game.css').trim()); put('--hot:#ffd166;', '--hot:#ffd166;--stars:' + stars + ';'); put('<!--GAME-->', file('game.html').trimEnd()); put('/*GAME*/', file('game.js').trim()); put('/*SCORE*/', 'const tally = (() => {\n' + file('../score.mjs').replace(/^export /gm, '').trim() + '\nreturn tally; })();');
   if (data.sets) put('/*MIX*/', file('../mix.mjs').replace(/^export /gm, '')); put('/*DATA*/null', JSON.stringify(data).replace(/</g, '\\u003c'));
   fs.writeFileSync(path.join(out, 'index.html'), h); if (quick) return;
   const chars = path.join(out, 'chars.txt'), cubic = path.join(ROOT, 'tune/cubic11/Cubic_11.woff2'); fs.writeFileSync(chars, [...new Set(h.replace(/data:image[^"]*/g, ''))].join(''));
