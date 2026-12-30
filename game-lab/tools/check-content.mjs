@@ -2226,6 +2226,7 @@ export function v8Problems(C, E) {
 //   天賦線（C.v9.tal；dev/v9/SPEC.md 第 3 節；施工筆記 dev/v9/build/NOTES-TAL.md）＝talProblems：tal 那一塊有 rows／nodes／bins 任何一個＝板子的設定，照下面檢查
 //     （只有 rules 的骨架、engine.test #66 的假規則不檢查；opt.ship＝出貨的 content：有規則就一定要有板子）。
 //     鍵只准 rules／bins／rows／nodes／ui（board 留給引擎開局寫這一趟的板子）；規則名白名單＝fav＋nodes 的每一格（一格一條、不准多不准少）；
+//     天賦樹（tal.fac；店主 2026-12-30）開著＝共用這一頁不用點數，nodes 不寫 cost；fac 自己的檢查在 facTreeProblems；
 //     nodes 的格要是 engine TAL_NODES 裡有掛法的；cost 0–20 的整數；n 的範圍每一格各自定（keep 1–5 而且 add 0–12、peek 1–3 而且 pool 只准 engine TAL_PEEK_POOL 裡的、cash 100–10,000 的整百、swap 1–3、blind 不准有 n）；
 //     rows：id 不重複、open 2–30；fav 那一排要排第一、不准有 nodes；其他排 nodes 不空、每一格只在一排、要本命的排（fav:true）前面要有 fav 那一排；
 //       每一排開的那一級至少買得起最便宜的一格（open−1 ≥ 最小的 cost）；
@@ -2235,8 +2236,61 @@ export function v8Problems(C, E) {
 // ================================================================================================
 const V9_TOP = ['on', 'duel', 'tal', 'plant', 'ace'];
 // 天賦線的板子（見上面檔頭「天賦線」）：回問題清單。T＝C.v9.tal
-const TAL_KEYS = ['rules', 'bins', 'rows', 'nodes', 'ui'];
+const TAL_KEYS = ['rules', 'bins', 'rows', 'nodes', 'fac', 'ui'];
 const TAL_N = { keep: [1, 5], peek: [1, 3], cash: [100, 10000], swap: [1, 3] };   // 每一格 n 的範圍（沒列的格不准有 n）
+// 天賦樹（C.v9.tal.fac；店主 2026-12-30；規格 dev/v10/TREE.md）：三派各五層、每層兩格；第三、五層二選一；一棵 16 點。數字在 fac.nodes、字在 ui.fac（數字一律用 {x} 代，不准寫死）
+const FAC_TAGS = { n: 'n', top: 'top', mul: 'mul', cut: 'cut', weak: 'weak', less: 'less', pay: 'pay' };
+function facTreeProblems(C, E, T, ok) {
+  const F = T.fac, U = (T.ui || {}).fac, obj = x => !!x && typeof x === 'object' && !Array.isArray(x), int = x => Number.isInteger(x), W = 'v9.tal.fac';
+  if (F === undefined) { ok((T.rules || {}).fac === undefined, W + '：rules 有 fac 就要有數字（fac）'); return; }
+  if (!ok(obj(F), W + ' 要是物件')) return;
+  ok(typeof (T.rules || {}).fac === 'boolean', 'v9.tal.rules：有 fac 的數字就要有 fac 這一條');
+  for (const k of Object.keys(F)) ok(['open', 'sub', 'pts', 'foe', 'base', 'rows', 'nodes'].includes(k), W + '：不認得的鍵 ' + k);
+  const TI = (E && E.TIERS) || [], IDS = (E && E.TR9_IDS) || {}, up = a => Array.isArray(a) && a.every(int) && a.every((x, i) => i === 0 || x > a[i - 1]);
+  ok(TI.length === 3 && TI.every(t => Array.isArray(IDS[t])), 'engine 沒有 TIERS／TR9_IDS（天賦樹每一格的掛法清單）');
+  ok(up(F.open) && F.open.length === 5 && F.open[0] >= 2, W + '.open 要是五個越來越大的整數（樂歷幾級開哪一層）');
+  ok(obj(F.sub) && int(F.sub.base) && up(F.sub.open) && F.sub.open.length === 3 && F.sub.open[0] > F.sub.base && F.sub.base > (F.open || [])[4], W + '.sub 要有 base（副修那一級，要在第五層之後）與 open（三級，越來越大）');
+  const P = F.pts || {}; ok(int(P.base) && P.base > 0 && int(P.hit) && P.hit > 0 && int(P.own) && P.own >= P.hit && typeof P.old === 'number' && P.old > 0, W + '.pts 要有 base、hit、own（≥hit）、old');
+  ok(Array.isArray(F.foe) && F.foe.length > 0 && F.foe.every((x, i) => Array.isArray(x) && int(x[0]) && int(x[1]) && x[1] >= 0 && (i === 0 ? x[0] === 1 : x[0] > F.foe[i - 1][0])), W + '.foe 要是 [[第幾位起, 聲望多幾點], …]，第一筆從第 1 位起');
+  // 樂歷階梯：每一層、共用兩排、副修的等級跟這裡一樣
+  const lad = k => ((C.career || {}).ladder || []).find(x => x && x.key === k), lv = (k, n) => ok(lad(k) && lad(k).lv === n, 'career.ladder 的 ' + k + ' 要是 Lv ' + n + '（跟天賦樹同一級）'), rowOpen = id => ((T.rows || []).find(r => r && r.id === id) || {}).open;
+  ['talents', 'tree2', 'tree3', 'tree4', 'tree5'].forEach((k, i) => lv(k, (F.open || [])[i])); lv('pick3', rowOpen('fav')); lv('kit4', rowOpen('kit')); ok(rowOpen('find') === rowOpen('fav'), 'v9.tal.rows：本命跟怎麼找要同一級開'); lv('sub', (F.sub || {}).base); [1, 2, 3].forEach(i => lv('sub' + i, ((F.sub || {}).open || [])[i - 1]));
+  const strs = [];
+  for (const t of TI) {
+    const N = (F.nodes || {})[t] || {}, R = (F.rows || {})[t] || [], ids = R.flatMap(r => (r && r.nodes) || []);
+    ok(obj((F.base || {})[t]) && Object.values(F.base[t]).every(int), W + '.base.' + t + ' 要有數字');
+    ok(R.length === 5 && R.every((r, i) => Array.isArray(r.nodes) && r.nodes.length === 2 && (r.one === true) === (i === 2 || i === 4)), W + '.rows.' + t + '：要五層、每層兩格、第三層和第五層二選一');
+    ok(new Set(ids).size === ids.length && ids.length === Object.keys(N).length && ids.every(id => obj(N[id])) && IDS[t] && ids.every(id => IDS[t].includes(id)) && IDS[t].every(id => ids.includes(id)), W + '：' + t + ' 的格子要跟 engine TR9_IDS 一格不多一格不少');
+    let pts = 0; R.forEach(r => { const mx = ((r && r.nodes) || []).map(id => (N[id] || {}).max || 1); mx.forEach(m => ok(m === 1 || m === 3, W + '：' + t + ' 一格只有點一次或點三次')); if (r && r.one) ok(mx.every(m => m === 1), W + '：' + t + ' 二選一的那一層每格點一次'); pts += mx.reduce((a, b) => a + b, 0); });
+    ok(pts === 16, W + '：' + t + ' 一棵要 16 點（現在 ' + pts + '）');
+    if (!obj(U)) continue;
+    for (const g of ['name', 'axis']) ok(typeof (U[g] || {})[t] === 'string' && !!U[g][t], 'v9.tal.ui.fac.' + g + '.' + t + '：沒有這一句');
+    ok(Array.isArray((U.root || {})[t]) && U.root[t].length === 2, 'v9.tal.ui.fac.root.' + t + ' 要兩行'); ((U.root || {})[t] || []).forEach((x, i) => strs.push([x, F.base[t] || {}, 'root.' + t + '[' + i + ']']));
+    for (const r of R) for (const id of (r && r.nodes) || []) {
+      const D = Object.assign({}, N[id]); if (D.max === undefined) delete D.max;
+      ok(typeof (U.node || {})[id] === 'string' && typeof (U.fx || {})[id] === 'string', 'v9.tal.ui.fac：' + id + ' 要有名字（node）和一句話（fx）');
+      const hasPay = typeof (U.pay || {})[id] === 'string'; ok(hasPay === (r.one === true), 'v9.tal.ui.fac.pay：二選一的格子才寫代價、每一格都要寫（' + id + '）');
+      const all = String((U.fx || {})[id] || '') + String((U.pay || {})[id] || '');
+      for (const k of Object.keys(D)) if (k !== 'max' && FAC_TAGS[k]) ok(all.includes('{' + k + '}') || (id === 'two' && (k === 'gain' || k === 'top')), 'v9.tal.ui.fac：' + id + ' 的 ' + k + '（' + D[k] + '）沒寫在字裡（用 {' + k + '}）');
+      if (D.max === 3) ok(String((U.fx || {})[id] || '').includes('{n}'), 'v9.tal.ui.fac.fx.' + id + '：點三次的要用 {n}');
+      strs.push([(U.fx || {})[id], D, 'fx.' + id]); if (hasPay) strs.push([U.pay[id], D, 'pay.' + id]);
+    }
+  }
+  if (!ok(obj(U), 'v9.tal.ui.fac 要是物件（天賦樹的字）')) return;
+  for (const [x, D, w] of strs) {
+    if (typeof x !== 'string') continue;
+    for (const m of x.match(/\{(\w+)\}/g) || []) ok(FAC_TAGS[m.slice(1, -1)] && int(D[m.slice(1, -1)]), 'v9.tal.ui.fac.' + w + '：' + m + ' 沒有數字可以代：' + x);
+    ok(!/[0-9０-９]/.test(x), 'v9.tal.ui.fac.' + w + '：數字不要寫死，用 {x} 代：' + x);
+  }
+  const known = new Set(TI.flatMap(t => IDS[t] || [])); for (const g of ['node', 'fx', 'pay']) for (const k of Object.keys(U[g] || {})) ok(known.has(k), 'v9.tal.ui.fac.' + g + '：沒有 ' + k + ' 這一格');
+  ok(Array.isArray(U.kth) && U.kth.length === 5, 'v9.tal.ui.fac.kth 要五個（一二三四五）');
+  for (const [k, v] of [['shop'], ['tier', ['{k}', '{n}']], ['one'], ['left', ['{n}']], ['full'], ['how', ['{t}']], ['reset'], ['resetAsk', ['{t}']], ['resetDone'], ['nextRun']]) { ok(typeof U[k] === 'string' && !!U[k], 'v9.tal.ui.fac.' + k + '：沒有這一句'); for (const m of v || []) ok(String(U[k] || '').includes(m), 'v9.tal.ui.fac.' + k + '：要有 ' + m); }
+  for (const [k, v] of [['title'], ['what'], ['none'], ['lock', ['{n}']], ['rows', ['{k}']], ['next', ['{n}']]]) { ok(typeof (U.sub || {})[k] === 'string', 'v9.tal.ui.fac.sub.' + k + '：沒有這一句'); for (const m of v || []) ok(String((U.sub || {})[k] || '').includes(m), 'v9.tal.ui.fac.sub.' + k + '：要有 ' + m); }
+  if (E && typeof E.tr9Cfg === 'function') {
+    const off = Object.assign({}, C, { v9: Object.assign({}, C.v9, { tal: Object.assign({}, T, { rules: Object.assign({}, T.rules, { fac: false }) }) }) });
+    ok(E.tr9Cfg(off) === null, 'engine tr9Cfg：fac 關掉＝null（沒有樹）'); if ((T.rules || {}).fac === true && C.v9.on) { const G = E.tr9Cfg(C); ok(!!G && TI.every(t => E.tr9Size(G, t) === 16), 'engine tr9Cfg：開著＝三棵都是 16 點'); }
+  } else ok(false, 'engine 沒有 tr9Cfg（天賦樹）');
+}
 function talProblems(C, E, T, opt) {
   const bad = [], ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
   const obj = x => !!x && typeof x === 'object' && !Array.isArray(x), int = x => Number.isInteger(x);
@@ -2252,7 +2306,7 @@ function talProblems(C, E, T, opt) {
     ok(/^[a-z][a-z0-9]*$/.test(id) && id !== 'fav', w + '：格的名字只准小寫英數字、字母開頭，而且不能叫 fav');
     if (IMPL) ok(IMPL.includes(id), w + '：engine 沒有這一格的掛法（TAL_NODES：' + IMPL.join(' ') + '）');
     if (!ok(obj(X), w + ' 要是物件')) continue;
-    ok(int(X.cost) && X.cost >= 0 && X.cost <= 20, w + '.cost 要是 0–20 的整數');
+    if (T.fac !== undefined) ok(X.cost === undefined, w + '：天賦樹開著，共用這一頁不用點數（不寫 cost）'); else ok(int(X.cost) && X.cost >= 0 && X.cost <= 20, w + '.cost 要是 0–20 的整數');
     const R = TAL_N[id];
     if (R) ok(int(X.n) && X.n >= R[0] && X.n <= R[1], w + '.n 要是 ' + R[0] + '–' + R[1] + ' 的整數'); else ok(X.n === undefined, w + '：這一格沒有 n（玩家看得到的數字）');
     if (id === 'keep') ok(int(X.add) && X.add >= 0 && X.add <= 12, w + '.add（每輪多留幾張）要是 0–12 的整數');
@@ -2261,7 +2315,7 @@ function talProblems(C, E, T, opt) {
     for (const k of Object.keys(X)) ok(['cost', 'n'].concat(id === 'keep' ? ['add'] : id === 'peek' ? ['pool'] : []).includes(k), w + '：不認得的鍵 ' + k);
   }
   // 規則名白名單：fav＋每一格（一格一條）
-  for (const k of Object.keys(rules)) ok(k === 'fav' || Object.prototype.hasOwnProperty.call(N, k), 'v9.tal.rules：不認得的規則 ' + k + '（只准 fav 與 nodes 的格：' + Object.keys(N).join(' ') + '）');
+  for (const k of Object.keys(rules)) ok(k === 'fav' || k === 'fac' || Object.prototype.hasOwnProperty.call(N, k), 'v9.tal.rules：不認得的規則 ' + k + '（只准 fav、fac 與 nodes 的格：' + Object.keys(N).join(' ') + '）');
   for (const id of Object.keys(N)) ok(typeof rules[id] === 'boolean', 'v9.tal.rules：少了 ' + id + ' 這一條（一格一條）');
   // 排
   const rows = Array.isArray(T.rows) ? T.rows : [];
@@ -2287,7 +2341,7 @@ function talProblems(C, E, T, opt) {
       ok(!seenNode[id], w + '.nodes：' + id + ' 出現在兩排'); seenNode[id] = true;
       if (obj(N[id]) && int(N[id].cost)) cheap = Math.min(cheap, N[id].cost);
     }
-    if (int(R.open) && cheap < Infinity) ok(R.open - 1 >= cheap, w + '：Lv' + R.open + ' 開的時候最多 ' + (R.open - 1) + ' 點，買不起這一排最便宜的格（' + cheap + ' 點）');
+    if (int(R.open) && cheap < Infinity) ok(T.fac !== undefined || R.open - 1 >= cheap, w + '：Lv' + R.open + ' 開的時候最多 ' + (R.open - 1) + ' 點，買不起這一排最便宜的格（' + cheap + ' 點）');
     if (int(R.open)) minOpen = Math.min(minOpen, R.open);
   });
   for (const id of Object.keys(N)) ok(seenNode[id], 'v9.tal.nodes.' + id + '：沒有放在任何一排');
@@ -2330,6 +2384,7 @@ function talProblems(C, E, T, opt) {
     }
     for (const [k, v] of Object.entries(U)) if (typeof v === 'string' && !['rowPick', 'buy', 'cost', 'lack', 'rowLock', 'favOwn', 'favGo', 'sumFav', 'sumOff', 'sumNeedFav', 'best', 'swapLeft'].includes(k)) ok(!/\{\w+\}/.test(v), 'v9.tal.ui.' + k + '：這一句沒有樣板可以代（引擎與畫面不代入）：' + v);
   }
+  facTreeProblems(C, E, T, ok);
   // engine：板子照開關
   if (E && typeof E.talCfg === 'function') {
     const V = C.v9, OFF = Object.assign({}, C, { v9: Object.assign({}, V, { on: false }) }), ON = Object.assign({}, C, { v9: Object.assign({}, V, { on: true }) });

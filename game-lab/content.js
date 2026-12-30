@@ -2401,14 +2401,20 @@
     ],
     ladder: [
       { lv: 2, key: 'talents' },
+      { lv: 3, key: 'pick3', needs: 'tree', ui: true },            // needs tree＝天賦樹開著才列（這種格都是 ui：真正的等級在 C.v9.tal.fac.open／sub 與 rows，check-content 對得上才過）
       { lv: 3, key: 'bench', lineupBonus: 1, needs: 'lineup' },    // 第 I 波 I-2（§5.2-3、§7.3 d）：上場制多帶一張替補（talentArgs lineupBonus）。needs＝上場制開著才算、才畫（ladderList 濾掉）
       { lv: 3, key: 'swap1', tableSwap: 1, needs: 'deck' },        // 店主 2026-12-23「樂歷 Lv 3 就改成開打換一張台上的唱片」：整包輪流（C.v9.duel deck）開著才算、才畫，取代上面那一格（兩格永遠只有一格在）。每場丟出第一張之前可以換掉台上 1 張
+      { lv: 4, key: 'kit4', needs: 'tree', ui: true },
       { lv: 4, key: 'tile6', marketTiles: 6, needs: 'market' },    // 第 I 波 I-3a（§7.3 d）：市集一般輪多一攤（6 攤、時段不變）。needs market＝市集模式才算、才畫
+      { lv: 5, key: 'tree2', needs: 'tree', ui: true },
       { lv: 5, key: 'bgmShelf', ui: true },                       // 第 I 波 §7.3 d（跟 I-4 背景音樂一起上）：⏸ 可選「背景音樂放：包包＋唱片櫃」。ui＝只給畫面、引擎的 CAREER 預設不抄（engine.test 比對時略過）
       { lv: 6, key: 'fortune2', fortuneFree: 1, needs: 'market' }, // 第 I 波 I-3a：算命攤第 2 張免費（＝SPEC-D intel 的雛形）
       { lv: 7, key: 'dig4', digN: 4, needs: 'market' },            // 第 I 波 I-3a：挖寶攤多一張蓋牌（三張 → 四張選一）
+      { lv: 8, key: 'tree3', needs: 'tree', ui: true },
       { lv: 8, key: 'power' }, { lv: 10, key: 'relic3', relicPick: 3 }, { lv: 10, key: 'off' },
-      { lv: 12, key: 'seed4', seedMax: 4 }, { lv: 15, key: 'gold', goldAdd: 0.01 }, { lv: 20, key: 'plea' },
+      { lv: 12, key: 'tree4', needs: 'tree', ui: true },
+      { lv: 12, key: 'seed4', seedMax: 4 }, { lv: 15, key: 'gold', goldAdd: 0.01 }, { lv: 18, key: 'tree5', needs: 'tree', ui: true }, { lv: 20, key: 'plea' },
+      { lv: 25, key: 'sub', needs: 'tree', ui: true }, { lv: 30, key: 'sub1', needs: 'tree', ui: true }, { lv: 40, key: 'sub2', needs: 'tree', ui: true }, { lv: 50, key: 'sub3', needs: 'tree', ui: true },
       { lv: 0, key: 'seed5', soon: true }, { lv: 0, key: 'relicsNew', soon: true }, { lv: 0, key: 'regulars', soon: true }, { lv: 0, key: 'outfit', soon: true }
     ],
     offFrom: 10,                                                  // 樂歷 Lv10 起樂歷頁才有「下一趟的樂歷 照用／關掉」開關（＝ladder 的 off）
@@ -2432,7 +2438,8 @@
       respec: '全部重配（免費）', respecDone: '點數都退回來了。',
       // 解鎖階梯（已開的打勾、下一個亮、之後的灰）
       ladderTitle: '每一級開什麼', ladderRow: 'Lv{n} {name}',
-      ladder: { talents: '天賦頁', power: '對決天賦', relic3: '達人、藏家的配件三選一', off: '可以關掉樂歷', seed4: '開局可帶 4 張',
+      ladder: { talents: '流派天賦第一層', tree2: '流派天賦第二層', tree3: '流派天賦第三層', tree4: '流派天賦第四層', tree5: '流派天賦第五層', pick3: '挑本命', kit4: '隨身二選一',
+        sub: '副修一派', sub1: '副修用到第一層', sub2: '副修用到第二層', sub3: '副修用到第三層', power: '對決天賦', relic3: '達人、藏家的配件三選一', off: '可以關掉樂歷', seed4: '開局可帶 4 張',
         gold: '挑唱片時金邊機率 +1%', plea: '備用說情', bgmShelf: '背景音樂也放唱片櫃的歌', bench: '上場多帶一張替補',
         swap1: '開打換一張台上的唱片',                                       // 整包輪流（店主 2026-12-23）：取代 bench 那一格
         tile6: '市集多一攤', fortune2: '鑑定攤第 2 張免費', dig4: '挖寶攤多蓋一張',   // 第 I 波 I-3a（市集模式才列）
@@ -4915,7 +4922,7 @@
   //   bins：可以當本命的箱（13 個曲風箱；要是 engine V8_ASK_BINS 裡的、C.bins 有中文名字的）。只能挑唱片櫃擁有過的（那一箱擁有至少 1 張；王牌、頂點卡不算）。
   //   rows：由上到下畫的順序。open＝樂歷幾級開；fav:true＝這一排要先挑本命才作用（沒挑＝不能買、開局不套用）；nodes＝這一排的格（每排一趟只開一個）。
   //     id 'fav'＝本命那一排（不花點、沒有 nodes），要排第一個。
-  //   nodes：cost＝幾點（買的是「這個我可以用」：買了直接在用、換哪一個不用錢、全部重配免費、改了下一趟開局才算）；n＝玩家看得到的那個數字（ui 裡的 {n}）。
+  //   nodes：n＝玩家看得到的那個數字（ui 裡的 {n}）。換哪一個不用錢，改了下一趟開局才算。cost＝幾點（2026-12-30 天賦樹上線後不用點數，等級到了就能挑；fac 關著才看 cost）。
   //     keep  老闆幫你留：櫃檯上本命箱每位客人多擺 n 張；每輪進貨時那一箱另外多留 add 張（先補這一輪那一箱缺的顏色；不動每箱的配額）。
   //     peek  多看一張：打贏挑唱片多 n 張本命唱片。pool＝從哪一級挑（'power' 戰利品的底｜'good' 好貨｜'gold' 金邊；那一級沒有本命唱片＝往下一級找）。
   //           起點 'good'（初量：照戰利品的底那一級抽，會讀的機器人收下的比例不到 1%，那一張幾乎都比他那副牌的三張弱；NOTES-TAL「我自己定的事」）。
@@ -4925,19 +4932,41 @@
   //   ui 不進快照（畫面直接讀）；數字不要放在 ui 底下。新字 tag＝C.v9TalTag，登記在 dev/v9/build/NEWTEXT-tal.md。
   // ===================================================================
   C.v9.tal = {
-    rules: { fav: true, keep: true, peek: true, blind: true, cash: true, swap: true },
+    rules: { fav: true, keep: true, peek: true, blind: true, cash: true, swap: true, fac: true },   // fac＝三派的天賦樹（下面 fac 那一塊）；開著的時候這三排不用點數、等級到了就能挑
     bins: ['jazz', 'tw', 'rock', 'elec', 'soul', 'hiphop', 'citypop', 'classical', 'world', 'folk', 'indierock', 'indiepop', 'blues'],
     rows: [
-      { id: 'fav', open: 2 },
-      { id: 'find', open: 2, fav: true, nodes: ['keep', 'peek', 'blind'] },
-      { id: 'kit', open: 3, nodes: ['cash', 'swap'] }
+      { id: 'fav', open: 3 },
+      { id: 'find', open: 3, fav: true, nodes: ['keep', 'peek', 'blind'] },
+      { id: 'kit', open: 4, nodes: ['cash', 'swap'] }
     ],
     nodes: {
-      keep: { cost: 1, n: 2, add: 4 },
-      peek: { cost: 1, n: 1, pool: 'good' },
-      blind: { cost: 1 },
-      cash: { cost: 1, n: 1500 },
-      swap: { cost: 1, n: 1 }
+      keep: { n: 2, add: 4 },
+      peek: { n: 1, pool: 'good' },
+      blind: {},
+      cash: { n: 1500 },
+      swap: { n: 1 }
+    },
+    // ---- 天賦樹（店主 2026-12-30；設計 dev/v10/TREE.md、裁定 dev/v9/build/RULINGS.md；engine tr9 那一段）：三派各一棵，只有出自己那一派的唱片才有用 ----
+    //   hall 經典、pearl 冷門、heresy 硬蕊。走得遠＝樂歷＝開新的一層（open，三棵一起）；出那一派剋中＝存技能點（pts：一次 hit、開局選的那一派 own；第 n 點要存 base＋(n−1)²；old＝舊存檔的熟練度乘多少）。
+    //   rows：one＝二選一（兩格都能點開，一趟只用一格）；nodes：max＝能疊幾次（沒寫＝一次）、n＝疊一次多多少。其他數字：
+    //     mul 倍數、top 最多、cut 少扣幾、min 少扣到剩幾、gain 一次存幾次；weak／less／pay＝代價（剋中少扣、少幾星、開局上限少幾）
+    //   sub：樂歷 base 級起開局多選一派（副修），拿它一直有的；open 那幾級起用到第一、二、三層。foe：客人聲望跟著多幾點 [[第幾位起, 多幾], …累加]
+    fac: {
+      open: [2, 5, 8, 12, 18],
+      sub: { base: 25, open: [30, 40, 50] },
+      pts: { base: 20, hit: 1, own: 3, old: 0.2 },
+      foe: [[1, 5]],
+      base: { hall: { cut: 3, min: 1 }, pearl: { gain: 1, top: 1 }, heresy: { mul: 2 } },
+      rows: {
+        heresy: [{ nodes: ['chain', 'raw'] }, { nodes: ['over', 'scare'] }, { one: true, nodes: ['full', 'ramp'] }, { nodes: ['echo', 'stay'] }, { one: true, nodes: ['pent', 'open'] }],
+        hall: [{ nodes: ['tie', 'again'] }, { nodes: ['last', 'owe'] }, { one: true, nodes: ['bass', 'long'] }, { nodes: ['keep', 'fresh'] }, { one: true, nodes: ['mix', 'grow'] }],
+        pearl: [{ nodes: ['left', 'first'] }, { nodes: ['dodge', 'carry'] }, { one: true, nodes: ['box', 'two'] }, { nodes: ['rare', 'dig'] }, { one: true, nodes: ['cut', 'flip'] }]
+      },
+      nodes: {
+        heresy: { chain: { max: 3, n: 1 }, raw: { n: 1 }, over: { max: 3, n: 3 }, scare: {}, full: { mul: 3, weak: 2 }, ramp: { n: 3, top: 12 }, echo: { max: 3, n: 2 }, stay: {}, pent: { n: 3, top: 9, less: 1 }, open: { n: 2, less: 1 } },
+        hall: { tie: { max: 3, n: 2 }, again: { n: 3 }, last: { max: 3, n: 2 }, owe: {}, bass: { mul: 2, cut: 2 }, long: { cut: 5, weak: 1 }, keep: { max: 3, n: 1 }, fresh: {}, mix: { mul: 2, weak: 1 }, grow: { n: 1, top: 10, pay: 4 } },
+        pearl: { left: { max: 3, n: 1 }, first: {}, dodge: { max: 3, n: 3 }, carry: {}, box: { n: 2 }, two: { gain: 2, top: 2, weak: 1 }, rare: { max: 3, n: 1 }, dig: { mul: 2 }, cut: { n: 2, less: 1 }, flip: {} }
+      }
     },
     ui: {
       tab: '天賦', tabLadder: '階梯與熟練度',                           // 樂歷頁的兩個分頁
@@ -4967,7 +4996,34 @@
       runTitle: '這一趟我帶了什麼', runNone: '這一趟沒帶天賦。',        // 暫停頁那一段（句子照「下一趟」摘要）
       mark: '本', markAria: '本命唱片',                                 // 封面上的「本」字與它的讀屏字
       lootFav: '多看的一張',                                            // 戰利品裡多的那一張
-      swapBtn: '換一批', swapLeft: '這一輪還能換 {n} 次', swapUsed: '這一輪換過了', swapDone: '配件換了一批。', swapEmpty: '沒有別的配件可以換。'   // 櫃檯的配件（relic）那一排
+      swapBtn: '換一批', swapLeft: '這一輪還能換 {n} 次', swapUsed: '這一輪換過了', swapDone: '配件換了一批。', swapEmpty: '沒有別的配件可以換。',   // 櫃檯的配件（relic）那一排
+      // 三派的天賦樹。{n}＝疊起來的數字（頁面寫成 1／2／3，現在是哪一個畫底線）；{mul} 寫國字（兩、三）
+      fac: {
+        name: { heresy: '硬蕊流', hall: '經典流', pearl: '冷門流' }, shop: '共用',      // 四個分頁
+        axis: { heresy: '硬蕊', hall: '經典', pearl: '冷門' },
+        root: { heresy: ['出硬蕊剋中就爆音', '那一手扣{mul}倍'], hall: ['出過一次經典', '這場每次被扣，少扣 {cut}'], pearl: ['出冷門剋中，存一次', '下次他扣你，不算'] },   // 一直有的（不用點）
+        tier: '第{k}層・樂歷 Lv {n}', one: '二選一', kth: ['一', '二', '三', '四', '五'],
+        left: '剩 {n} 點', full: '點滿了', how: '出{t}剋中就存，存滿拿 1 點', reset: '全部收回', resetAsk: '再按一次，{t}全部收回', resetDone: '點數退回來了，重新點。', nextRun: '下一趟開局才算',
+        node: {
+          chain: '連播', raw: '破音', over: '餘音', scare: '嚇住', full: '全開', ramp: '漸強', echo: '殘響', stay: '回放', pent: '爆點', open: '開場曲',
+          tie: '和聲', again: '耐聽', last: '再版', owe: '回授', bass: '重低音', long: '長銷', keep: '保值', fresh: '常青', mix: '合輯', grow: '典藏',
+          left: '全身而退', first: '前奏', dodge: '撲空', carry: '沒聽過', box: '壓箱寶', two: '留兩張', rare: '限量', dig: '出土', cut: '插播', flip: '唱反調'
+        },
+        fx: {
+          chain: '剋中之後，下一手出硬蕊多 {n} 星', raw: '你的硬蕊多 {n} 星', over: '扣過頭的，下一位先扣，最多 {n}', scare: '爆音之後，他下一手不敢唬你', full: '爆音改扣{mul}倍',
+          ramp: '每爆音一次，再多扣 {n}，最多 {top}', echo: '爆音的下一手，不管輸贏再扣他 {n}', stay: '爆音的唱片留在台上，片況也不降', pent: '每出一手別的，下次爆音多扣 {n}，最多 {top}', open: '每場第一手出硬蕊多 {n} 星',
+          tie: '每場第一次出經典平手，補 {n} 聲望', again: '出經典剋中，下一手被扣再少 {n}', last: '最後一手出經典打贏，補回 {n} 聲望', owe: '被扣多少，下次出經典剋中就還他', bass: '出經典剋中，多扣{mul}倍底氣',
+          long: '每次被扣，改成少扣 {cut}', keep: '聲望過半時，出經典剋中多扣 {n}', fresh: '出經典剋中，唱片片況不降', mix: '三種都出過，出經典剋中扣{mul}倍', grow: '最後一手出經典打贏，聲望上限多 {n}，最多 {top}',
+          left: '打贏還沒用掉，補 {n} 聲望', first: '每場第一次出冷門，他扣你不算', dodge: '不算的那一下，換他扣，最多 {n}', carry: '沒用掉的，留到下一位', box: '還沒用掉時，冷門多 {n} 星',
+          two: '一次存兩次', rare: '台上只剩一張冷門時，它多 {n} 星', dig: '用掉之後，下次出冷門剋中扣{mul}倍', cut: '上一手出別的，冷門多 {n} 星', flip: '出冷門被剋，反過來算你剋中，一場一次'
+        },
+        pay: {                                                          // 代價（橘字）
+          full: '出別的，剋中少扣 {weak}', ramp: '被他扣到就重來', pent: '連出硬蕊，第二手少 {less} 星', open: '第一手出別的，少 {less} 星',
+          bass: '每次被扣，只少扣 {cut}', long: '出別的，剋中少扣 {weak}', mix: '還沒出齊，剋中少扣 {weak}', grow: '開局聲望上限少 {pay}',
+          box: '用掉之後，這場不再存', two: '出別的，剋中少扣 {weak}', cut: '連出冷門，第二手少 {less} 星', flip: '用了這場就不再存'
+        },
+        sub: { title: '副修', what: '開局多選一派，拿它一直有的', none: '不選', lock: '樂歷 Lv {n}', rows: '用到第{k}層', next: 'Lv {n} 用到下一層' }
+      }
     }
   };
   C.v9TalTag = '新';
