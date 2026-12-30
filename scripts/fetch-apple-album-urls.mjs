@@ -14,7 +14,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const source = JSON.parse(await fs.readFile(mapPath, 'utf8'));
 const pending = new Map();
 for (const entry of Object.values(source.entries)) {
-  if (entry?.status !== 'matched' || entry.collectionViewUrl || entry.collectionGone) continue;
+  if (entry?.status !== 'matched' || entry.collectionViewUrl || entry.collectionGone || entry.previewOnly) continue;
   const storefront = String(entry.storefront || '').toUpperCase();
   if (!pending.has(storefront)) pending.set(storefront, []);
   pending.get(storefront).push(entry);

@@ -147,6 +147,9 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     built.push({ kvKey: r.kvKey, artist: r.artist, album: r.album, reason: r.reason, cls, src: f.src, url: f.url, title: f.title, highlight: hl?.title || '', ...(cap < 1 ? { cap } : {}), ...(first ? { hl: 'first' } : {}) });
     if (!f.src.startsWith('pinned') && !/youtu\.?be|youtube\.com/i.test(ov[ovKeyOf(r.artist, r.album)]?.url || '')) statusIds.push(cardIdOf(r.artist, r.album));
   }
+  // 12-30：yt-manual.json＝MusicBrainz 掛在該專輯／該錄音上的 YouTube 連結，主線逐條看過標題與頻道 { kvKey: [影片ID, 秒數, 曲名（整張影片留空）, 理由] }；自動流程已收的不蓋
+  const inv = new Map(readJson(D + 'inventory.json').map(c => [c.kvKey, c])), man = fs.existsSync(D + 'yt-manual.json') ? readJson(D + 'yt-manual.json') : {}; stats.manual = 0;
+  for (const [k, [video, sec, title]] of Object.entries(man)) { const c = inv.get(k); if (!c) { stale.push(k); continue; } const key = norm(c.artist) + '\u0000' + norm(c.album); if (apple[key]) { stats.appleWins++; continue; } if (entries[key]) continue; entries[key] = ['', video, sec, title]; stats.manual++; built.push({ kvKey: k, artist: c.artist, album: c.album, reason: 'manual', cls: 'manual', src: 'mb-url', url: `https://music.youtube.com/watch?v=${video}`, title, highlight: title }); statusIds.push(cardIdOf(c.artist, c.album)); }
   const sorted = Object.fromEntries(Object.keys(entries).sort().map(k => [k, entries[k]]));
   const doc = { version: 1, generatedAt: new Date().toISOString(), source: 'batch-progress/media-gaps-20261223 yt-resolve → yt-classify → review', entries: sorted };
   console.log(`entries ${Object.keys(sorted).length}`, stats);

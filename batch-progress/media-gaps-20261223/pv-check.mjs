@@ -22,7 +22,7 @@ out.mediaGapsMatched = mg.length;
 out.held = Object.values(map).filter(e => e.hold === 'media-gaps-20261223').length;
 const kv = e => `cover6:${String(e.artist).trim().toLowerCase()}|${String(e.album).trim().toLowerCase()}`;
 const OVR = new Set(['cover6:krzysztof komeda|knife in the water']);
-out.classicalWithoutV4 = mg.filter(([, e]) => isClassical(e.artist, e.album) && !OVR.has(kv(e)) && !accepted(verdicts, kv(e)) && !accepted(verdicts, 'stale:' + kv(e))).map(([k]) => k);
+out.classicalWithoutV4 = mg.filter(([, e]) => e.note !== 'same-recording' && isClassical(e.artist, e.album) && !OVR.has(kv(e)) && !accepted(verdicts, kv(e)) && !accepted(verdicts, 'stale:' + kv(e))).map(([k]) => k);
 out.reviewedWithoutAccept = mg.filter(([, e]) => e.note === 'review-accepted' && !OVR.has(kv(e)) && !accepted(verdicts, kv(e)) && !accepted(verdicts, 'stale:' + kv(e))).map(([k]) => k);
 const unav = s => new Set(Object.entries(s).filter(([, v]) => v === 'unavailable').map(([k]) => k));
 const U0 = unav(base), U1 = unav(now);

@@ -100,7 +100,7 @@ function targetsFromMap(onlyFile) {
   const only = onlyFile ? new Set(readJson(onlyFile)) : null;
   const list = [];
   for (const [key, e] of Object.entries(map)) {
-    if (e.status !== 'matched' || !e.collectionId || !e.previewUrl) continue;
+    if (e.status !== 'matched' || !e.collectionId || !e.previewUrl || e.previewOnly) continue; // previewOnly：借自精選輯，不能在那張裡重挑
     if (only && !only.has(key)) continue;
     list.push({ key, artist: e.artist, album: e.album, storefront: String(e.storefront || 'US').toUpperCase(), collectionId: String(e.collectionId), previewUrl: e.previewUrl, artistName: e.artistName || '', collectionName: e.collectionName || '' });
   }
