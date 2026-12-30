@@ -111,7 +111,7 @@ const STUB = {
   "demetrio stratos|metrodora": [3, 5, 4], "étron fou leloublan|les trois fou's perdégagnent (au pays des...)": [4, 5, 4],
   "nocturnal emissions|fruiting body": [4, 5, 4], "eivind aarset|électronique noire": [4, 5, 3], "yezda urfa|boris": [4, 5, 3], "roberto goyeneche|cantor de mi barrio": [3, 4, 2],
   "amália rodrigues|gostava de ser quem era": [4, 5, 2], "king sunny adé|aura": [3, 4, 2],
-  "washington phillips|the key to the kingdom": [4, 5, 4], "otha turner & the rising star fife & drum band|everybody hollerin' goat": [4, 5, 3],
+  "washington phillips|the key to the kingdom": [4, 5, 4], "thomas mapfumo & the blacks unlimited|gwindingwi rine shumba": [4, 5, 3],
   "血肉果汁機 flesh juicer|golden太子bro": [3, 3, 4], "血肉果汁機 flesh juicer|深海童話": [3, 3, 4], "閃靈|失竊千年": [3, 3, 4], "血肉果汁機 flesh juicer|血肉宮建宮蓋廟演唱會": [2, 3, 4],
   "閃靈|永劫輪迴": [4, 3, 4], "閃靈|醒靈寺大決戰": [3, 4, 4], "林強|驚蟄": [4, 4, 3], "venetian snares|making orange things": [4, 4, 5],
   "nurse with wound|homotopy to marie": [4, 4, 5], "ryoji ikeda|mort aux vaches": [3, 4, 5], "harry roesli gang|philosophy gang": [5, 5, 3],
@@ -12151,7 +12151,7 @@ section('71 v10 名盤融進牌桌（店主 2026-12-22；content C.v9.ace）：�
   ok([a => { a.list.hall.pop(); }, a => { a.list.pearl[0] = a.list.hall[0]; }, a => { a.nope = 1; }, a => { a.need = [3, 3, 9]; }, a => { a.need = [3, 8]; }, a => { a.openAt = 0; }, a => { a.flip.lvHit = [1]; }, a => { delete a.ui.go; }, a => { delete a.ui.now.usedOpen; }, a => { a.abil[A.list.hall[0]].op = 'plainHint'; },
     a => { a.abil[A.list.pearl[1]].text = '拿走他手上最大的一張，這場不還他。'; }, a => { a.abil[A.list.pearl[1]].params.hit = 9; }, a => { delete a.tut.six.pearl; }, a => { a.tut.six.hall.hp = 25; }].every(f => ace10Problems(withAce(C0V9, f), EN).length > 0), 'ace10Problems 擋：少一張、別派的、不認得的鍵、範圍外、少字、別種能力、字跟數字對不上、教學缺一派、扣不倒');
   ok(EN.ace9(K) === A && EN.ace9(KO) === null && EN.ace9(V9OFF(K)) === null && EN.ace9(withAce(K, a => { delete a.on; })) === null, 'ace9：只有 v9 開著而且 ace.on 是 true 才有');
-  ok(TIERS.every(t => A.list[t].length === 4 && A.list[t][0] === K.aces[t]) && A.keep.every(id => !TIERS.some(t => A.list[t].includes(id))), '每派四張、第一張＝挑派別那張；退出名單的另外列');
+  ok(TIERS.every(t => A.list[t].length === 10 && A.list[t][0] === K.aces[t]) && A.keep.every(id => !TIERS.some(t => A.list[t].includes(id))), '每派十張、第一張＝挑派別那張；退出名單的另外列');
 
   // ---- 老闆送的：第 1 位開場台上就是那五張；王牌一路跟著走 ----
   { const bad = []; let same0 = 0, n0 = 0;
@@ -13653,8 +13653,9 @@ section('86 v21 店面重排多的三樣（店主 2026-12-27「試做後給我�
 // ============================================================================================================================
 section('87 v188 六張新名盤（店主 2026-12-29「再各規劃兩張」「開始動工」）：擋一次、平手也算、自己挑、兩張一起、看穿兩倍、他剩 1 星；亂打、存檔往返、預告＝結算、牆上不賣名盤', () => {
   EN.setCtx(null);
-  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x)), K = Object.assign({}, C0V9, { cards: CARDS, bins: BINS }), A = K.v9.ace, ids = a => a.filter(Boolean).map(c => c.id);
-  const NEW = TIERS.flatMap(t => A.list[t].slice(2).map(id => [t, id])), by = op => NEW.find(x => A.abil[x[1]].op === op);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x)), K = Object.assign({}, C0V9, { cards: CARDS, bins: BINS, v9: cl(C0V9.v9) }), A = K.v9.ace, ids = a => a.filter(Boolean).map(c => c.id);
+  { const x = Object.values(A.abil).find(y => y.op === 'boom'); Object.assign(x, { op: 'crit', params: { mult: 2, stay: true } }); }   // 《Hear Nothing…》2026-12-30 改成爆音（第 89 節）；「看穿扣兩倍」還在引擎裡：改版前打到一半的那一場照舊打完
+  const NEW = TIERS.flatMap(t => A.list[t].slice(2, 4).map(id => [t, id])), by = op => NEW.find(x => A.abil[x[1]].op === op);
   const ready = r => { for (let g = 0; g < 40 && (r.pending || EN.canBargainPick(r)); g++) { const ch = r.pending ? EN.cPolicy(r, K, {}) || EN.runPolicy(r, K) : EN.bargainPolicy(r, K); if (!ch || !EN.choose(r, K, ch).ok) break; } return r; };
   const fight = (sk, pos, [t, id]) => { const r = ready(EN.newRun(K, { seedKey: sk, runNo: 2, ace: t, prologue: false, aceId: id })); if (pos > 1) { EN.jumpTo(r, K, pos); ready(r); } return { r, d: EN.startFight(r, K, {}).duel }; };
   const clash = ev => ev.find(e => e.t === 'clash');
@@ -13697,9 +13698,9 @@ section('87 v188 六張新名盤（店主 2026-12-29「再各規劃兩張」「�
   // ---- 現在播沒用的原因 ----
   { const { d } = fight('why', 6, by('fetch')); d.p.draw = []; eq(EN.apexWhy(d), 'bag', '背包沒有別張＝先留著'); const e = fight('why2', 6, by('duo')).d, keep = e.p.hand[0]; e.p.hand = [keep]; eq(EN.apexWhy(e), 'pair', '湊不到兩張＝先留著'); }
 
-  // ---- 牆上「店長私藏釋出」不賣名盤（十二張都不賣） ----
+  // ---- 牆上「店長私藏釋出」不賣名盤（三十張都不賣） ----
   { const L = new Set(TIERS.flatMap(t => A.list[t])), P = EN.wallPool(K), flat = J(P);
-    ok(P.length === 32 && ![...L].some(id => flat.includes(J(id))), '牆上抽得到的裡面沒有名盤', [P.length, [...L].filter(id => flat.includes(J(id)))]); }
+    ok(P.length === 25 && ![...L].some(id => flat.includes(J(id))) && P.every(id => !(CARDS[id.id || id] || {}).aux), '牆上抽得到的裡面沒有名盤（三十張都不賣）', [P.length, [...L].filter(id => flat.includes(J(id)))]); }
 });
 // @87-end
 
@@ -13815,6 +13816,89 @@ section('88 天賦樹（店主 2026-12-30「硬蕊偏爆擊 經典偏防禦力�
   { const r = open('w88o', 'heresy', { heresy: { raw: 1 } }), q = cl(r); delete q.v9.tal.fac; delete q.v9.tal.rules.fac; const a = EN.startFight(r, K, {}).duel, b = EN.startFight(q, K, {}).duel; ok(a.p.tr && !b.p.tr && !('hits' in EN.runSummary(q)), '改版前開的那一趟照舊規則'); }
 });
 // @88-end
+
+// ============================================================================================================================
+// #89 三十張名盤的另外 18 張＋《Hear Nothing…》（店主 2026-12-30「這10張定案」「然後這裡可以開工了」；名單 dev/v10/LIST-30.md、裁定 dev/v9/build/RULINGS.md 605 起）
+// ============================================================================================================================
+section('89 三十張名盤：18 張新能力＋爆音；一張一張照說明對數字、按不下去的原因、B 面、要先挑一樣的四張、亂打（預告＝結算、台上寫的＝真的、存檔讀回來一樣、借來的有還、不取亂數）、舊存檔換卡', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x)), K = Object.assign({}, C0V9, { cards: CARDS, bins: BINS }), KT = Object.assign({}, C0TR, { cards: CARDS, bins: BINS }), A = K.v9.ace, ids = a => a.filter(Boolean).map(c => c.id);
+  const ALL = TIERS.flatMap(t => A.list[t].map(id => [t, id])), by = op => ALL.find(x => A.abil[x[1]].op === op), NEW = TIERS.flatMap(t => A.list[t].slice(4).map(id => [t, id])).concat([by('boom')]);
+  eq(TIERS.map(t => A.list[t].length), [10, 10, 10], '每派十張'); eq(NEW.map(x => A.abil[x[1]].op).sort(), ['aged', 'bet', 'boom', 'capIn', 'ghost', 'guest', 'improv', 'loan', 'mark', 'regen', 'rest', 'rev', 'revenge', 'shut', 'smash', 'stand', 'steal', 'streak', 'sweep'], '18 張新的、18 種不同的能力，加上爆音');
+  ok(ALL.every(x => CARDS[x[1]] && CARDS[x[1]].tier === x[0] && A.story[x[1]]) && TIERS.flatMap(t => A.list[t]).filter(id => CARDS[id].aux).length === 7, '三十張都在卡池裡、派別對、都有一句故事；主站不是頂點的七張有記號');
+
+  // ---- 自己擺盤面：台上每一張三種屬性都是 4 星（沒有配件、品味、底氣、天賦樹）；他出哪一種、幾星、有沒有唬、掛不掛「也可能」由這裡定 ----
+  const cd = (id, c, o, h) => ({ id: 't89-' + id, album: 't89 ' + id, artist: 'x', year: 2000, c, o, h }), BE = { c: 'h', h: 'o', o: 'c' }, BY = { h: 'c', o: 'h', c: 'o' };   // BE＝我剋誰、BY＝誰剋我
+  const mk = (op, o) => { o = o || {}; const [t, id] = by(op), bag = o.bag || Array.from({ length: 8 }, (_, i) => cd('p' + i, 4, 4, 4));
+    const p = EN.playerDef(K, { bag: ids(TIERS.flatMap(x => EN.giftsOf(K, x)).slice(0, 5).map(x => ({ id: x }))), ace: t, aceId: id, relics: [], hp: o.hp || 40, maxHp: o.max || 40, atk: 0, def: 0 }, { apex: true, encore: true }); p.bag = bag;
+    const d = EN.startDuel(p, { id: 'x', name: 'x', hp: o.ehp || 200, deck: Array.from({ length: 9 }, (_, i) => cd('e' + i, 3, 3, 3)) }, Object.assign({ seed: 5, deck: true, noCap: true, apex: true, encore: true, v9show: true }, o.opts || {})).duel; if (o.now != null) d.p.hp = o.now; return d; };
+  const set = (d, ea, es, say, may) => { d.e.hand[0] = Object.assign(cd('q' + d.n, 1, 1, 1), { [ea]: es }); const other = say || may; if (other) d.e.hand[1] = Object.assign(cd('w' + d.n, 1, 1, 1), { [other]: 4 }); else d.e.hand[1] = Object.assign(cd('w' + d.n, 1, 1, 1), { [ea]: es });
+    d.plan = Object.assign({ hint: { attr: say || ea, line: '', kind: 'one', not: null }, attr: ea, idx: 0, bluff: !!say, why: say ? 'bluff' : 'honest', mercy: false, rel: null, ri: say ? 1 : 0 }, other ? { mi: say ? 0 : 1 } : {}); };
+  const go = (d, a, i) => { const act = { i: i | 0, attr: a }, h0 = d.p.hp, pl = d.plan, es = EN.star(d.e.hand[pl.idx], pl.attr), p = EN.preview(d, act, { attr: pl.attr, star: es }), ev = EN.resolveTurn(d, act), c = ev.find(e => e.t === 'clash');
+    if (p.toE !== c.toE || p.toP !== c.toP || (!d.over && d.p.hp !== Math.min(d.p.max, h0 - c.toP + (p.heal | 0)))) ok(false, '預告＝結算', [d.p.ability.op, a, p.toE, p.toP, p.heal, c.toE, c.toP, h0, d.p.hp]); return Object.assign(c, { ev }); };
+  const hit = (d, a) => { set(d, BE[a], 4); return go(d, a); }, lose = (d, a, s) => { set(d, BY[a], s || 4); return go(d, a); }, play = (d, pick) => EN.activateApex(d, pick)[0], S = (d, a, i) => EN.star(d.p.hand[i | 0], a), n = x => [x.toE, x.toP], why = d => EN.apexWhy(d);
+  { const d = mk('boom'); eq([n(hit(d, 'c')), n(lose(d, 'c'))], [[4, 0], [0, 4]], '還沒播：剋中扣 4、被剋扣 4');
+    set(d, 'h', 4); play(d); const a = n(lose(d, 'o')), on = why(d), b = n(hit(d, 'c')), c = n(hit(d, 'c')); eq([a, on, b, c], [[0, 4], 'used', [8, 0], [4, 0]], '什麼都不聽：播到下一次剋中為止，出哪一種都扣兩倍，只有一次'); }
+  // 經典
+  { const d = mk('streak', { now: 20 }); set(d, 'h', 4); play(d); hit(d, 'c'); const a = d.p.hp; set(d, 'c', 3); go(d, 'c'); const b = d.p.hp; set(d, 'c', 4); go(d, 'c'); const c = d.p.hp, on = !!EN.view(d).apex.ax; const l = lose(d, 'c'); hit(d, 'c'); eq([a, b, c, on, l.ax.end, d.p.hp, !!EN.view(d).apex.ax], [22, 24, 24, true, 1, 20, false], '蟬聯冠軍：剋中、比星贏各補 2，平手繼續，輸一手就停'); }
+  { const d = mk('streak'); play(d); const c = hit(d, 'c'); ok(d.p.hp === 40 && /滿/.test(c.notes.find(x => x.apex).text), '蟬聯冠軍：聲望滿的不超過上限，那一句照實寫', c.notes); }
+  { const d = mk('stand', { opts: { cond: true, cond15: true } }); set(d, 'o', 7); play(d); const w0 = why(d), c = go(d, 'c'); eq([w0, n(c), n(lose(d, 'c', 5))], ['used', [0, 0], [0, 5]], '真人進棚：只有這一手不扣你'); }
+  { const d = mk('revenge', { now: 39 }); eq(why(d), 'calm', '復仇：聲望少不到 2 點＝先留著'); d.p.hp = 33; eq([why(d), EN.apexLook(d).star], [null, 3], '復仇：少 7 點＝多 3 星'); play(d); const s1 = S(d, 'c', 3); hit(d, 'c'); const e = mk('revenge', { now: 5 }); play(e); eq([s1, S(d, 'c'), S(e, 'c')], [7, 4, 7], '復仇：台上每一張都多，只有這一手；最多 4 星、最多到 7 星'); }
+  { const d = mk('loan', { now: 30, ehp: 4 }); const L = EN.apexLook(d), x = play(d); eq([L.from, L.to, L.back, x.heal, d.p.hp, d.p.loan], [30, 36, 3, 6, 36, 3], '十字路口：先拿 6，記著要還 3'); const e = mk('loan', { now: 38 }); play(e); eq([e.p.hp, e.p.loan], [40, 3], '十字路口：不超過上限，一樣要還'); eq(why(mk('loan')), 'full', '十字路口：聲望是滿的＝先留著'); }
+  { const d = mk('capIn'); play(d); const L = [['c', 5], ['c', 6], ['h', 5], ['c', 7]].map(([a, s]) => { set(d, a, s); return go(d, 'h').toP; }); eq(L, [2, 2, 1, 7], '火車起步：接下來三手（含這一手），每次最多扣 2'); }
+  { const d = mk('regen', { now: 20 }); play(d); lose(d, 'c'); hit(d, 'c'); set(d, 'c', 4); go(d, 'c'); eq(d.p.hp, 20 - 4 + 3, '老將回鍋：每一手補 1，補到打完'); const e = mk('regen', { now: 3 }); play(e); lose(e, 'c'); ok(e.over && !e.over.win && e.p.hp <= 0, '老將回鍋：歸零了就不補', e.p.hp); }
+  // 冷門
+  { const d = mk('steal'); eq(why(d), 'early', '沒簽約：他還沒出過＝先留著'); hit(d, 'c'); const L = EN.view(d).apex.list, back = d.p.hand[EN.view(d).apex.out].id; eq([why(d), L.length, L[0].id], [null, 1, 't89-q1'], '沒簽約：他出過的那張可以挑'); const x = play(d, L[0].id), i = x.lend.i; eq([d.p.hand[i].id, d.p.hand[i].lent, x.lend.out], ['t89-q1', 1, back], '沒簽約：換上台、換下去的是最沒用的那格');
+    set(d, BE.h, 4); const c = go(d, 'h', i); eq([c.kind, c.lent, d.p.hand[i].id === back || ids(d.p.draw).includes(back), ids(d.p.hand.concat(d.p.draw)).includes('t89-q1')], ['counter', 1, true, false], '沒簽約：打完還回去，你的那張也回來'); ok(d.p.hand.concat(d.p.draw).filter(Boolean).length === 8, '沒簽約：一張不多一張不少'); }
+  { const d = mk('improv'); set(d, 'c', 4); play(d); const c = go(d, 'c'); eq([c.kind, c.pAttr, c.ax.was, n(c)], ['counter', 'o', 'c', [4, 0]], '即興：本來平手，翻開之後換成冷門剋他'); const e = mk('improv', { bag: Array.from({ length: 8 }, (_, i) => cd('u' + i, 4, 1, 1)) }); set(e, 'o', 5); play(e); const f = go(e, 'c'); ok(f.toP < 5, '即興：換哪一種都輸＝挑扣最少的', n(f)); }
+  { const d = mk('ghost'); play(d); eq([lose(d, 'c', 7).toP, lose(d, 'c', 7).toP, lose(d, 'c', 7).toP], [0, 0, 7], '兩百張：接下來兩手他都扣不到你'); }
+  { const g = [cd('g1', 5, 1, 1), cd('g2', 1, 5, 1), cd('g3', 1, 1, 5)], d = mk('guest', { opts: { guest: { A: g, B: g.slice(0, 2) } } }), L = EN.view(d).apex.list; eq([L.length, EN.apexLook(d).n], [3, 3], '外援：抽好三張讓你挑'); set(d, 'c', 5); const x = play(d, 't89-g2'), c = go(d, 'o', x.lend.i); eq([c.kind, c.toE, c.lent, ids(d.p.hand.concat(d.p.draw)).includes('t89-g2')], ['counter', 5, 1, false], '外援：借來的剋中，打完還回去'); }
+  { const d = mk('rev'); set(d, 'o', 4); play(d); const v = EN.view(d); ok(v.rev === true && EN.v9Tag(d, { i: 0, attr: 'c' }) === 'win', '磁極對調：台上寫的跟著反過來'); const c = go(d, 'c'); eq([c.kind, n(c)], ['counter', [4, 0]], '磁極對調：本來被剋＝剋中'); const e = mk('rev'); set(e, 'h', 4); play(e); eq(n(go(e, 'c')), [0, 4], '磁極對調：本來剋中＝被剋'); set(e, 'h', 4); eq(n(go(e, 'c')), [4, 0], '磁極對調：只有這一手'); }
+  { const d = mk('aged'); eq(why(d), 'fresh', '越老越硬：台上全是新的＝先留著'); d.p.hand.forEach((c, i) => { if (i) c.cnd = { i, g: 'x' }; }); eq(why(d), null, '越老越硬：有舊的就能播'); play(d); eq([S(d, 'c', 0), S(d, 'c', 1), S(d, 'c', 2), S(d, 'c', 4)], [4, 5, 6, 7], '越老越硬：掉幾級多幾星，最多到 7 星'); }
+  // 硬蕊
+  { const d = mk('smash', { ehp: 60 }), id = d.p.hand[2].id; eq(EN.apexLook(d).n, 8, '砸場：4 星的兩倍'); const x = play(d, id); eq([x.hit, d.e.hp, x.smash.i, x.smash.id, ids(d.p.hand.concat(d.p.draw)).includes(id), d.p.hand.length], [8, 52, 2, id, false, 5], '砸場：照星數兩倍扣他、那張沒了、從背包補一張'); const e = mk('smash', { ehp: 5 }); play(e); eq(e.e.hp, 1, '砸場：他最少留 1'); }
+  { const d = mk('smash'), id = d.p.hand[0].id; set(d, 'h', 4); const ev = EN.resolveTurn(d, { i: 0, attr: 'c', apex: true, pick: id }), c = ev.find(e => e.t === 'clash'); ok(c.pCard.id === id && ev.find(e => e.t === 'apex').smash.id !== id, '砸場：不會砸到這一步要出的那張', c.pCard.id); }
+  { const d = mk('sweep', { ehp: 60 }); set(d, 'h', 4); d.p.hand[3] = cd('v3', 1, 1, 4); d.p.hand[4] = cd('v4', 1, 4, 1); play(d); const c = go(d, 'c'); eq([c.toE, c.ax.hits], [4 + 2 * 2, [1, 2]], '掃射：台上其他剋得到他的，每張再扣 2'); set(d, 'h', 4); eq(go(d, 'c').toE, 4, '掃射：只有這一手'); }
+  { const d = mk('mark'); set(d, 'c', 4, 'h'); play(d); const a = EN.view(d).apexReveal; go(d, 'o'); set(d, 'c', 4, null, 'h'); const b = EN.view(d).apexReveal; go(d, 'o'); eq([a, b, d.p.enc.lit], ['bluff', 'honest', null], '正負號：接下來三手標出真假；標出來的不算你自己看穿'); hit(d, 'c'); ok(!EN.view(d).apex.ax, '正負號：三手就沒有了', EN.view(d).apex.ax); }
+  { const d = mk('shut'); d.e.hand = [cd('s0', 5, 1, 1), cd('s1', 1, 5, 1), cd('s2', 1, 1, 5)]; d.e.pile = Array.from({ length: 6 }, (_, i) => cd('z' + i, i % 3 ? 1 : 4, i % 3 === 1 ? 4 : 1, i % 3 === 2 ? 4 : 1)); d.plan = { hint: { attr: 'c', line: '', kind: 'one', not: null }, attr: 'c', idx: 0, ri: 0, bluff: false, why: 'honest', mercy: false, rel: null };
+    eq(EN.view(d).apex.shut, ['c', 'o', 'h'], '關門：三種都能挑'); const x = play(d, 'c'); ok(x.seal === 'c' && x.resay && d.plan.attr !== 'c', '關門：他說的那種不准出＝換一張重說', x); const L = []; for (let i = 0; i < 3 && !d.over; i++) { L.push(go(d, d.p.hand[0] && 'c').eAttr); } ok(L.length === 3 && !L.includes('c'), '關門：接下來三手都沒出那一種', L); }
+  { const d = mk('bet', { ehp: 21 }); set(d, 'c', 4, 'h'); eq([why(d), EN.apexLook(d).n], [null, 10], '斷頭台：賭對砍一半'); play(d); const c = go(d, 'o'); eq([c.toE, c.ax.ok, d.e.hp], [4 + 10, 1, 7], '斷頭台：他真的在唬＝先砍一半（無條件捨去）再扣這一手的'); const e = mk('bet', { ehp: 21 }); set(e, 'c', 4, null, 'h'); play(e); const f = go(e, 'o'); eq([n(f), f.ax.ok], [[4, 3], 0], '斷頭台：賭錯＝多扣你 3'); const g = mk('bet'); set(g, 'c', 4); eq(why(g), 'sure', '斷頭台：他沒掛「也可能」＝沒在唬，先留著'); }
+  { const d = mk('rest'), h = ids(d.e.hand); set(d, 'o', 7); const h1 = ids(d.e.hand); play(d); ok(EN.view(d).rest9 === true && d.p.hand.every((c, i) => EN.v9Tag(d, { i, attr: 'c' }) === 'win'), '沒有拍子：台上每一張都寫剋'); const c = go(d, 'c'); eq([c.kind, n(c), c.eAttr, !!c.eCard, ids(d.e.hand)], ['counter', [4, 0], null, false, h1], '沒有拍子：他停一手、你照出、什麼都剋中，他手上三張不動'); ok(h.length === 3, '（他手上三張）', h); }
+
+  // ---- B 面：好幾手的接著往後加；同一手接著播＝疊起來 ----
+  { const lit = d => { d.p.enc.state = 'hit'; d.p.enc.lit = d.n; d.p.aceUsed = false; }; const a = mk('capIn'); play(a); lit(a); play(a); const b = mk('regen', { now: 20 }); play(b); lit(b); play(b); lose(b, 'c'); const c = mk('streak'); play(c); lit(c); eq([a.p.ax.to - a.p.ax.from + 1, b.p.hp, why(c)], [6, 20 - 4 + 2, 'dup'], 'B 面：火車起步再三手、老將回鍋每手補 2、蟬聯冠軍還在就不用再播'); }
+
+  // ---- 打贏還聲望（十字路口）、砸壞的真的離開背包、外援抽的三張跟背包和他的牌都不重複 ----
+  const ready = (r, KK) => { for (let g = 0; g < 40 && (r.pending || EN.canBargainPick(r)); g++) { const ch = r.pending ? EN.cPolicy(r, KK, {}) || EN.runPolicy(r, KK) : EN.bargainPolicy(r, KK); if (!ch || !EN.choose(r, KK, ch).ok) break; } return r; };
+  const open = (sk, pos, [t, id], KK, o) => { const r = ready(EN.newRun(KK, Object.assign({ seedKey: sk, runNo: 2, ace: t, prologue: false, aceId: id }, o || {})), KK); if (pos > 1) { EN.jumpTo(r, KK, pos); ready(r, KK); } return r; };
+  { const L = [9, 2].map(left => { const r = open('loan89', 4, by('loan'), K); const d = EN.startFight(r, K, {}).duel; d.p.hp = 5; EN.activateApex(d); d.p.hp = left; d.over = { win: true, by: 'hp' }; d.e.hp = 0; const o = EN.finishFight(r, K); return [r.hp, o && o.loan]; }); const M = [9, 2].map(left => { const r = open('loan89', 4, by('loan'), K), d = EN.startFight(r, K, {}).duel; d.p.hp = left; d.over = { win: true, by: 'hp' }; d.e.hp = 0; EN.finishFight(r, K); return r.hp; }); ok(L.every((x, i) => x[1] === Math.min(3, M[i] - 1) && x[0] === M[i] - x[1] && x[0] >= 1), '十字路口：打贏後還 3，最少留 1（跟沒播比）', [L, M]); }
+  { const r = open('smash89', 6, by('smash'), K), d = EN.startFight(r, K, {}).duel, id = d.p.hand[1].id; EN.activateApex(d, id); ok(r.bag.includes(id), '（打完才離開）'); d.over = { win: true, by: 'hp' }; d.e.hp = 0; EN.finishFight(r, K); ok(!r.bag.includes(id), '砸場：打完那張離開背包', id); }
+  { const bad = []; for (let s = 0; s < 12; s++) { const r = open('guest89' + s, 1 + s * 3, by('guest'), K), d = EN.startFight(r, K, {}).duel, G = d.p.guest, his = new Set(ids(d.e.hand.concat(d.e.pile))); for (const k of ['A', 'B']) { if (G[k].length !== 3 || G[k].map(EN.topAttr).join('') !== 'coh') bad.push([s, k, ids(G[k])]); for (const c of G[k]) if (c.tier || r.bag.includes(c.id) || his.has(c.id) || EN.peak(c) < 4 || EN.peak(c) > 5) bad.push([s, k, c.id]); } } ok(bad.length === 0, '外援：三種各一張、4 到 5 星、不是名盤、跟你的背包和他的牌單都不重複', bad.slice(0, 4)); }
+
+  // ---- 亂打：三十張（有樹、沒樹）——預告＝結算、寫剋他＝真的剋他、存檔讀回來一樣、不取亂數、借來的有還、背包張數對得上、一場最多兩次 ----
+  { const bad = {}, X = {}, chk = (c, k, x) => { if (!c) (bad[k] = bad[k] || []).push(x); }, F = EN.tr9Cfg(KT), trees = t => { const T = {}; for (const R of F.rows[t]) for (const [q, id] of R.nodes.entries()) if (!R.one || q === 0) T[id] = F.nodes[t][id].max || 1; return { [t]: T }; };
+    for (const [t, id] of ALL) { const op = A.abil[id].op, Z = X[op] = { uses: 0, b: 0, did: 0 }; for (let s = 0; s < (QUICK ? 6 : 26); s++) {
+      const RG = lcg(EN.fnv1a32('n89' + id + s)), rnd = () => RG(), TR = s % 2 === 1, KK = TR ? KT : K, r = open('n89' + s, 1 + ((rnd() * 40) | 0), [t, id], KK, TR ? { tree: trees(t) } : {}); let d = EN.startFight(r, KK, {}).duel, uses = 0, g = 0, gone = 0; d.p.max = d.p.hp = 60; d.e.max = d.e.hp = 70; const n0 = ids(d.p.hand).length + d.p.draw.length;
+      while (!d.over && g++ < 70) {
+        if (rnd() < .3) d.p.hp = Math.max(8, d.p.hp - 5); const v = EN.view(d), w = why(d); chk((w === null) === EN.canApex(d) && v.apex.why === w, '按得下去＝沒有原因', [op, w]);
+        if (w === null && rnd() < .55) { const L = v.apex.list || v.apex.shut || (op === 'smash' ? d.p.hand.filter(Boolean) : null), one = L && L.length ? L[(rnd() * L.length) | 0] : undefined, pick = one && one.id ? one.id : one, c2 = cl(d), r0 = d.rng, e0 = d.e.hp, look = EN.apexLook(d);
+          const e2 = EN.activateApex(c2, pick), ev = EN.activateApex(d, pick)[0]; chk(!!look && J(e2[0]) === J(ev) && J(c2) === J(d), '存檔讀回來播一樣', op); chk(d.rng === r0, '不取亂數', op); chk(d.e.hp >= 1 && (op === 'smash' || op === 'deckCut' || d.e.hp === e0), '播下去他最少留 1', [op, e0, d.e.hp]); uses++; Z.uses++; if (ev.side === 'B') Z.b++; if (op === 'smash') gone++; if (pick && (op === 'steal' || op === 'guest')) chk(ev.lend.in === pick, '挑哪張就借哪張', [pick, ev.lend]); if (op === 'shut' && pick) chk(ev.seal === pick, '挑哪種就封哪種', [pick, ev.seal]); }
+        const v1 = EN.view(d), L = EN.legalActions(d).filter(a => !a.ace), win = L.filter(a => EN.v9Tag(d, a) === 'win'), a0 = win.length && rnd() < .5 ? win[(rnd() * win.length) | 0] : L[(rnd() * L.length) | 0], act = { i: a0.i, attr: a0.attr }, pl = d.plan, tg = EN.v9Tag(d, act, 'raise'), sure = (pl.ri === pl.idx || v1.rest9) && v1.raise != null, pr = EN.preview(d, act, { i: pl.idx, attr: pl.attr }), pk = EN.v9Peek(d, act), h0 = d.p.hp, d2 = cl(d), seal = v1.apex.ax && v1.apex.ax.op === 'shut' ? v1.apex.ax.a : null;
+        const ev = EN.resolveTurn(d, act), ev2 = EN.resolveTurn(d2, act), c = ev.find(x => x.t === 'clash'); chk(J(ev) === J(ev2) && J(d) === J(d2), '存檔讀回來打一樣', op); chk(pr.toE === c.toE && pr.toP === c.toP, '預告＝結算', [op, pr.toE, pr.toP, c.toE, c.toP]); if (c.apex && c.apex.hit) Z.did++;
+        if (sure && ['win', 'lose', 'tie'].includes(tg)) chk((tg === 'win') === (c.kind === 'counter' && !c.blocked), '台上寫剋他＝真的剋他', [op, tg, c.kind, c.blocked, c.ax]);
+        if (pk && pk.e && pl.ri === pl.idx) chk(c.toE >= pk.e.hit, '保底扣他', [op, pk.e.hit, c.toE]); if (pk && !d.over && [pl.ri, pl.mi].includes(pl.idx)) chk(d.p.hp >= pk.p.to, '比最慘還慘', [op, pk.p.to, d.p.hp]);
+        if (seal) chk(c.eAttr !== seal, '不准出的那種真的沒出', [seal, c.eAttr]); chk(d.p.hp <= d.p.max && c.toE >= 0 && c.toP >= 0, '數字的範圍', [op, d.p.hp, h0]);
+        gone += ev.filter(x => x.t === 'wear' && x.broke).length; const now = d.p.hand.concat(d.p.draw).filter(Boolean); chk(!now.some(x => x.lent) && now.length === n0 - gone, '借來的有還、張數對得上', [op, now.length, n0, gone]); if (rnd() < .2) d = cl(d);
+      }
+      chk(uses <= 2 && g < 70, '打得完、一場最多兩次', [op, uses, g]);
+    } }
+    for (const k of Object.keys(bad)) ok(false, '亂打：' + k, bad[k].slice(0, 3)); ok(Object.keys(bad).length === 0 && Object.keys(X).length >= 28 && Object.values(X).every(z => z.uses > 0) && Object.values(X).filter(z => z.b > 0).length >= (QUICK ? 10 : 26), '三十張亂打：每一張都播過，B 面幾乎每一張都走到', X); }
+
+  // ---- 牆上不賣名盤；關著 C.v9.ace＝舊的那幾張、舊能力 ----
+  { const KO = V10OFF(K); ok(TIERS.every(t => !EN.apexList(KO, t).some(e => e && NEW.slice(0, 18).some(x => x[1] === e.card) && !(K.apexTrial[t] || []).some(y => y.card === e.card))), '關掉這一層＝新的 18 張不在名單裡'); }
+  { const M = K.movedIds; ok(M && Object.keys(M).length === 1 && Object.entries(M).every(([a, b]) => CARDS[a].tier && !CARDS[b].tier && J(ATTRS.map(x => CARDS[b][x])) === '[4,5,3]' && K.enemies.skip.deck.includes(b) && !K.enemies.skip.deck.includes(a)), '舊存檔換卡：一般唱片改當名盤的那張，換成同樣星數的一般唱片', M); }
+});
+// @89-end
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }

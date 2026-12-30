@@ -288,7 +288,8 @@
       //   seen＝路人共用環與老闆按類、enc＝一輩子切磋戰績（第二階段；只給台詞條件用）
       //   aceXp：v6 第 3 段王牌養成（SAVE_V 不升：只多一個頂層鍵；舊存檔沒有＝每張 Lv1）：{頂點卡 id: 立功次數}
       regulars: { v: 1, n: 0, met: {}, seen: { passer: [], owner: {} }, enc: { offered: 0, fought: 0, won: 0, lost: 0 } },
-      aceXp: {} };   // want：想要清單（你家的控制台在星圖上挑到、還沒擁有的；v5 第六項第三期，先只記、不影響進貨；不用升存檔版本：舊存檔缺這個鍵就補空的）
+      aceXp: {},
+      moved9: true };   // moved9：一般唱片改當名盤的那幾張換過了沒（C.movedIds；舊存檔沒有這個鍵＝讀檔時換一次）。want：想要清單（你家的控制台在星圖上挑到、還沒擁有的；v5 第六項第三期，先只記、不影響進貨；不用升存檔版本：舊存檔缺這個鍵就補空的）
   }
   var posInt = function (x) { return typeof x === 'number' && Math.floor(x) === x && x >= 1; };
   function validRun(r) {
@@ -432,6 +433,22 @@
     });
     return o;
   }
+  // 一般唱片改當名盤（C.movedIds；2026-12-30 三十張名盤）：這次改版前的存檔（沒有 moved9）裡，唱片櫃、背包、打到一半那場的那一張一律換成同樣星數的那一張。只換一次：之後同一個編號就是名盤
+  function moveIds(s) {
+    var M = C.movedIds || {}, has = function (k) { return Object.prototype.hasOwnProperty.call(M, k); }, KEYS = ['artist', 'album', 'year', 'genres', 'region', 'coverUrl', 'localCover', 'previewUrl', 'tags', 'pitch', 'tune', 'bin'];
+    var walk = function (x, shelf) {
+      if (typeof x === 'string') return has(x) ? M[x] : x;
+      if (Array.isArray(x)) return x.map(function (v) { return walk(v); });
+      if (!x || typeof x !== 'object') return x;
+      var o = {};
+      Object.keys(x).forEach(function (k) { var v = walk(x[k]), k2 = has(k) ? M[k] : k; o[k2] = shelf && o[k2] !== undefined ? mergeShelf(o[k2], v) : v; });
+      if (typeof x.id === 'string' && has(x.id) && C.cards[o.id]) KEYS.forEach(function (k) { if (k in o && C.cards[o.id][k] !== undefined) o[k] = E.clone(C.cards[o.id][k]); });   // 整張抄下來的（台上、他手上）：名字、封面、試聽跟著換；星數一樣
+      return o;
+    };
+    Object.keys(s).forEach(function (k) { if (k !== 'player' && k !== 'settings') s[k] = walk(s[k], k === 'shelf'); });
+    s.moved9 = true;
+    return s;
+  }
   // seedKey#runNo 比早晚（趟數照數字）；空的不算
   function tagCmp(x, y) { var a = String(x).split('#'), b = String(y).split('#'); if (a[0] !== b[0]) return a[0] < b[0] ? -1 : 1; return (parseInt(a[1], 10) || 0) - (parseInt(b[1], 10) || 0); }
   function earlierTag(x, y) { x = typeof x === 'string' ? x : ''; y = typeof y === 'string' ? y : ''; if (!x) return y; if (!y) return x; return tagCmp(y, x) < 0 ? y : x; }
@@ -490,6 +507,7 @@
     }
     // 第 D 波（SPEC-D §2.5）：C 波的 v8 存檔第一次建 career（沒有這個鍵）：原字串留 .bak8（只是備份，程式不讀；v7 以前遷上來的原字串已經在 .bak6／.bak7）
     if (!oldV && !UI.migrated8 && raw && !(s.career && typeof s.career === 'object' && !Array.isArray(s.career))) backupOnce(raw, 'bak8');
+    if (s.moved9 !== true) { try { s = moveIds(s); UI.moved9 = true; } catch (e) { console.error(e); } }   // 要在補預設值之前
     // 型別不對就換回預設；預設是 null 的欄位（player、run、lastAce、lastBargain）可以存 null 以外的值（審查 #1：lastAce 'hall' 不再被洗成 null），下面各自驗
     for (var k in d) {
       if (s[k] === undefined) { s[k] = d[k]; continue; }

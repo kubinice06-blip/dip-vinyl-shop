@@ -64,7 +64,14 @@
   };
   C.apexRetired = ['陳綺貞 cheer chen|讓我想一想', '周杰倫|范特西', 'kendrick lamar|to pimp a butterfly', '羅大佑|之乎者也', '夾子電動大樂隊|地下人', 'blue notes|blue notes for mongezi'];
   C.legacyNone = { 'guru|jazzmatazz, vol. 1': 1, 'slum village|fan-tas-tic, volume 1': 1, "art blakey and the jazz messengers|moanin'": 1,
-    '濁水溪公社|台客的復仇': 1, '生活向上委員会|生活向上委員会ニューヨーク支部': 1, 'モア|モア': 1 };
+    '濁水溪公社|台客的復仇': 1, '生活向上委員会|生活向上委員会ニューヨーク支部': 1, 'モア|モア': 1,
+    // 三十張名盤（2026-12-30）新進來的十張，加上頂替 Otha Turner 的一般唱片
+    'robert johnson|king of the delta blues singers': 1, 'kraftwerk|trans-europe express': 1, 'buena vista social club|buena vista social club': 1,
+    '陳達|民族樂手陳達和他的歌': 1, 'fraction|moon blood': 1, 'ukandanz|yetchalal': 1, "charles dodge|earth's magnetic field": 1,
+    'pierre henry|variations pour une porte et un soupir': 1, 'death grips|exmilitary': 1, 'jonathan nott|ligeti: atmosphères - lontano': 1,
+    'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba': 1 };
+  // 一般唱片改當名盤的（Otha Turner 從二手店老闆的牌單改成冷門流的名盤）：舊存檔裡的一律換成同樣星數的那一張，只換一次（ui.js moveIds、存檔的 moved9）
+  C.movedIds = { "otha turner & the rising star fife & drum band|everybody hollerin' goat": 'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba' };
   var legacyMap = null;
   C.legacyIds = function () {
     if (legacyMap) return legacyMap;
@@ -803,7 +810,7 @@
       id: 'skip', name: '二手店老闆', spr: 'e4', avatar: null,
       honesty: 'sometimes', hp: 20, taste: 'coh', tune: 'calm',
       deck: ["roberto goyeneche|cantor de mi barrio", "amália rodrigues|gostava de ser quem era", "king sunny adé|aura",
-        "washington phillips|the key to the kingdom", "otha turner & the rising star fife & drum band|everybody hollerin' goat",
+        "washington phillips|the key to the kingdom", "thomas mapfumo & the blacks unlimited|gwindingwi rine shumba",
         "tony scott & the indonesian all stars|djanger bali", "barney wilen|moshi"],
       voice: { freq: 330, wave: 'square', jitter: 20 }
     },
@@ -4687,9 +4694,12 @@
   C.v9.ace = {
     on: true,
     list: {
-      hall: ["radiohead|ok computer", "bob marley & the wailers|exodus", "miles davis|kind of blue", "張雨生|口是心非"],
-      pearl: ["barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "beyond|再見理想", "生活向上委員会|生活向上委員会ニューヨーク支部"],
-      heresy: ["swans|filth", "einstürzende neubauten|kollaps", "discharge|hear nothing see nothing say nothing", "零與聲音解放組織|z.s.l.o."]
+      hall: ["radiohead|ok computer", "bob marley & the wailers|exodus", "miles davis|kind of blue", "張雨生|口是心非",
+        "michael jackson|thriller", "guru|jazzmatazz, vol. 1", "濁水溪公社|台客的復仇", "robert johnson|king of the delta blues singers", "kraftwerk|trans-europe express", "buena vista social club|buena vista social club"],
+      pearl: ["barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "beyond|再見理想", "生活向上委員会|生活向上委員会ニューヨーク支部",
+        "black renaissance|body, mind and spirit", "陳達|民族樂手陳達和他的歌", "fraction|moon blood", "ukandanz|yetchalal", "charles dodge|earth's magnetic field", "otha turner & the rising star fife & drum band|everybody hollerin' goat"],
+      heresy: ["swans|filth", "einstürzende neubauten|kollaps", "discharge|hear nothing see nothing say nothing", "零與聲音解放組織|z.s.l.o.",
+        "非常階段|蔵六の奇病", "peter brötzmann|machine gun", "ryoji ikeda|+--", "pierre henry|variations pour une porte et un soupir", "death grips|exmilitary", "jonathan nott|ligeti: atmosphères - lontano"]
     },
     keep: ["les rallizes dénudés|'77 live"],
     need: [3, 8, 15], // 同一派的第二、三、四張：播了名盤又打贏，累積幾場老闆就給一張（那一派每一張加起來；畫面照 save.aceXp 算，引擎沒有這條規則；店主 2026-12-29「再各規劃兩張」「開始動工」）
@@ -4705,15 +4715,71 @@
       "張雨生|口是心非": { id: 'chang-two-faced', name: '口是心非', text: '這一手平手也算你剋中，你的星數全扣他。', short: '平手也算', timing: 'hand', op: 'tieHit', params: {}, hold: null, fact: '同名曲〈口是心非〉：他嘴上說的跟實際出的不一樣，你也有兩種屬性能贏他。' },
       "beyond|再見理想": { id: 'beyond-selffund', name: '自掏腰包', text: '從背包自己挑一張換上台，這一手多 2 星。', short: '自己挑', timing: 'hand', op: 'fetch', params: { star: 2 }, hold: null, fact: '出道前自己出錢錄、以卡帶發行。' },
       "生活向上委員会|生活向上委員会ニューヨーク支部": { id: 'seikatsu-ny', name: '紐約支部', text: '同屬性的兩張一起出，星數相加，最多 7 星。', short: '兩張一起', timing: 'hand', op: 'duo', params: { cap: 7 }, hold: null, fact: '梅津和時、原田依幸 1975 年在紐約跟當地樂手一起錄下的一張。' },
-      "discharge|hear nothing see nothing say nothing": { id: 'hnsnsn-hear-nothing', name: '什麼都不聽', text: '下一次你看穿他，扣兩倍。播到你看穿為止。', short: '看穿兩倍', timing: 'hand', op: 'crit', params: { mult: 2, stay: true }, hold: null, fact: '專輯名：什麼都沒聽見、沒看見、不說。' },
+      "discharge|hear nothing see nothing say nothing": { id: 'hnsnsn-hear-nothing', name: '什麼都不聽', text: '下一次剋中，不管出哪一種，都爆音，扣兩倍。', short: '剋中兩倍', timing: 'hand', op: 'boom', params: { stay: true }, hold: null, fact: '專輯名：什麼都沒聽見、沒看見、不說。' },
       "零與聲音解放組織|z.s.l.o.": { id: 'zslo-zero', name: '往零推', text: '他這一手的唱片，只剩 1 星。', short: '他剩 1 星', timing: 'hand', op: 'eOne', params: {}, hold: null, fact: '團名的「零」。1990 年代初台灣噪音先驅。' },
+      // 三十張名盤的另外 18 張（店主 2026-12-30「這10張定案」；名單與故事 dev/v10/LIST-30.md、規則 RULINGS 605 起）。經典＝撐得久、冷門＝讓他落空或借別人的、硬蕊＝拆他的、豁出去
+      "michael jackson|thriller": { id: 'thriller-no1', name: '蟬聯冠軍', text: '每贏一手，補回 2 聲望。輸一手就停。', short: '贏就補回', timing: 'hand', op: 'streak', params: { n: 2 }, hold: null },
+      "guru|jazzmatazz, vol. 1": { id: 'jazzmatazz-live', name: '真人進棚', text: '這一手不扣你，改由台上另一張掉一級片況。', short: '不扣你', timing: 'hand', op: 'stand', params: {}, hold: null },
+      "濁水溪公社|台客的復仇": { id: 'taike-revenge', name: '復仇', text: '聲望每少 2，這一手就多 1 星，最多 4 星。', short: '越慘越強', timing: 'hand', op: 'revenge', params: { per: 2, cap: 4 }, hold: null },
+      "robert johnson|king of the delta blues singers": { id: 'delta-crossroads', name: '十字路口', text: '先拿 6 聲望，打贏後還 3。', short: '先拿 6', timing: 'hand', op: 'loan', params: { n: 6, back: 3 }, hold: null },
+      "kraftwerk|trans-europe express": { id: 'tee-depart', name: '火車起步', text: '接下來三手，他每次最多扣你 2。', short: '最多扣 2', timing: 'hand', op: 'capIn', params: { n: 2, k: 3 }, hold: null },
+      "buena vista social club|buena vista social club": { id: 'bvsc-comeback', name: '老將回鍋', text: '接下來每一手補回 1 聲望，補到這場打完。', short: '每手補 1', timing: 'hand', op: 'regen', params: { n: 1 }, hold: null },
+      "black renaissance|body, mind and spirit": { id: 'blackren-unsigned', name: '沒簽約', text: '從他出過的唱片挑一張，拿來出這一手。', short: '拿他一張', timing: 'hand', op: 'steal', params: {}, hold: null },
+      "陳達|民族樂手陳達和他的歌": { id: 'chenda-improvise', name: '即興', text: '等他翻開，再換成對你最好的屬性。', short: '翻開再選', timing: 'hand', op: 'improv', params: {}, hold: null },
+      "fraction|moon blood": { id: 'fraction-200', name: '兩百張', text: '接下來兩手，他都扣不到你。', short: '扣不到你', timing: 'hand', op: 'ghost', params: { k: 2 }, hold: null },
+      "ukandanz|yetchalal": { id: 'ukandanz-guest', name: '外援', text: '店裡抽三張，挑一張借來出這一手。', short: '借一張', timing: 'hand', op: 'guest', params: { n: 3 }, hold: null },
+      "charles dodge|earth's magnetic field": { id: 'dodge-flip', name: '磁極對調', text: '這一手相剋反過來：被剋變剋中。', short: '相剋反轉', timing: 'hand', op: 'rev', params: {}, hold: null },
+      "otha turner & the rising star fife & drum band|everybody hollerin' goat": { id: 'otha-tough', name: '越老越硬', text: '這一手，唱片的片況每掉一級，就多 1 星。', short: '越舊越強', timing: 'hand', op: 'aged', params: {}, hold: null },
+      "非常階段|蔵六の奇病": { id: 'hijokaidan-smash', name: '砸場', text: '砸壞台上一張，照它星數的兩倍扣他。', short: '砸壞一張', timing: 'hand', op: 'smash', params: { mult: 2 }, hold: null },
+      "peter brötzmann|machine gun": { id: 'brotzmann-spray', name: '掃射', text: '台上一起播，剋得到的每張扣他 2。都掉一級片況。', short: '一起播', timing: 'hand', op: 'sweep', params: { n: 2, all: true }, hold: null },
+      "ryoji ikeda|+--": { id: 'ikeda-sign', name: '正負號', text: '接下來三手，他說完就標出是真是假。', short: '標出真假', timing: 'hand', op: 'mark', params: { k: 3 }, hold: null },
+      "pierre henry|variations pour une porte et un soupir": { id: 'henry-shut', name: '關門', text: '挑一種屬性，他接下來三手不准出。', short: '封一種', timing: 'hand', op: 'shut', params: { k: 3 }, hold: null },
+      "death grips|exmilitary": { id: 'deathgrips-guillotine', name: '斷頭台', text: '賭他在唬你。賭對，他聲望砍半；賭錯，扣你 3。', short: '賭他在唬', timing: 'hand', op: 'bet', params: { cost: 3 }, hold: null },
+      "jonathan nott|ligeti: atmosphères - lontano": { id: 'ligeti-no-beat', name: '沒有拍子', text: '他停一手，你照出，出什麼都剋中。', short: '他停一手', timing: 'hand', op: 'rest', params: {}, hold: null },
       "les rallizes dénudés|'77 live": { id: 'rallizes-denuded', name: '赤裸裸', text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
       "einstürzende neubauten|kollaps": { id: 'neubauten-collapse', name: '一拆就塌', text: '拿走他手上最大的兩張，這場不還他。', short: '拿走 2 張', timing: 'hand', op: 'deckCut', params: { n: 2 }, hold: null }
     },
     flip: { lvHit: [0, 0, 0], read: true, open: false },
-    grow: { need: [10, 40], max: 3, cards: (() => { const o = {}; for (const id of ["radiohead|ok computer", "bob marley & the wailers|exodus", "barney wilen|zodiac", "高柳昌行|eclipse-侵蝕", "swans|filth", "les rallizes dénudés|'77 live", "einstürzende neubauten|kollaps", "miles davis|kind of blue", "張雨生|口是心非", "beyond|再見理想", "生活向上委員会|生活向上委員会ニューヨーク支部", "discharge|hear nothing see nothing say nothing", "零與聲音解放組織|z.s.l.o."]) o[id] = [{ encore: true }, { encore: true, encN: 2 }]; return o; })() },
+    grow: { need: [10, 40], max: 3, cards: {} },   // 哪幾張記得「用過幾次」＝名單＋keep，每張同一份（下面填）
+    // 每張一句故事（挑名盤那一頁、唱片資訊；店主「用心點吧」「故事蠻適合當輔助卡」）：都跟主站那張的簡介對過（2026-12-30），傳說就寫傳說
+    story: {
+      "radiohead|ok computer": '開場曲〈Airbag〉，寫的是車禍裡救命的安全氣囊。',
+      "bob marley & the wailers|exodus": '在家遇上槍擊受了傷，他離開牙買加，隔年出了這張。',
+      "miles davis|kind of blue": '樂手進錄音室只拿到幾張草稿，幾乎一次就錄完。',
+      "張雨生|口是心非": '生前最後一張國語專輯，拿下一生唯一一座金曲獎。',
+      "michael jackson|thriller": '在美國的專輯榜，累計 37 週冠軍。',
+      "guru|jazzmatazz, vol. 1": '把爵士樂手本人請進錄音室，不只拿唱片取樣。',
+      "濁水溪公社|台客的復仇": '三更半夜撿錄音室的空檔錄，自己掏了約四十萬。',
+      "robert johnson|king of the delta blues singers": '傳說他在十字路口跟魔鬼換來琴藝。在世時唱片賣不到五千張。',
+      "kraftwerk|trans-europe express": '到鐵路橋邊錄火車聲，做成可以跳舞的節奏。',
+      "buena vista social club|buena vista social club": '馬利樂手的簽證沒下來，改找古巴老樂手，六天錄成。',
+      "barney wilen|zodiac": '十二首曲子，一首一個星座。',
+      "高柳昌行|eclipse-侵蝕": '1975 年的原版，只壓了 100 張。',
+      "beyond|再見理想": '出道前自己出錢錄的卡帶，拿到唱片行寄賣。',
+      "生活向上委員会|生活向上委員会ニューヨーク支部": '兩個日本樂手 1975 年在紐約錄的，自己出錢壓片。',
+      "black renaissance|body, mind and spirit": '母帶寄到日本，還沒簽約就被壓成唱片賣。',
+      "陳達|民族樂手陳達和他的歌": '不識字也不識譜，看到什麼就唱什麼，唱完常常就忘了。',
+      "fraction|moon blood": '只租得起三小時錄音室，一次錄完，約壓了兩百張。',
+      "ukandanz|yetchalal": '里昂的樂團，請來在警察樂團唱歌出身的衣索比亞歌手。',
+      "charles dodge|earth's magnetic field": '地球磁場一整年的變化，一個數字換成一個音。',
+      "otha turner & the rising star fife & drum band|everybody hollerin' goat": '九十歲才出第一張專輯，多半錄在自己的農場。',
+      "swans|filth": '兩個貝斯手、兩個鼓手，還拿金屬帶敲桌子。',
+      "einstürzende neubauten|kollaps": '團名是「倒塌中的新建築」，打擊樂器是金屬板。',
+      "discharge|hear nothing see nothing say nothing": '十四首歌，沒有一首慢下來。',
+      "零與聲音解放組織|z.s.l.o.": '台灣第一個噪音團體，在藝術祭上潑過一桶廚餘。',
+      "非常階段|蔵六の奇病": '現場砸燈、噴滅火器、撒生魚，把場地弄壞。',
+      "peter brötzmann|machine gun": '八個人同時演奏。「機關槍」是 Don Cherry 幫他取的外號。',
+      "ryoji ikeda|+--": '專輯名就是正號和負號，用正弦波和測試音做的。',
+      "pierre henry|variations pour une porte et un soupir": '只用門的嘎吱聲、人的嘆息，和一件 flexatone。',
+      "death grips|exmilitary": '放在網站上免費下載的混音帶，〈Guillotine〉就在裡面。',
+      "jonathan nott|ligeti: atmosphères - lontano": '沒有旋律，也沒有拍子。《2001 太空漫遊》用過他的曲子。',
+      "les rallizes dénudés|'77 live": '轟音大到連他在唱什麼都聽不清楚。'
+    },
     notes: { heal: '名盤：聲望 +{d}', reveal: '名盤：掀開他的唱片', resay: '名盤：他換了一張', deckCut: '名盤：拿走他 {d} 張', deckCutHit: '名盤：拿走 {d} 張、他 −{q}', theirStar: '名盤：一定剋得動', theirStarOn: '名盤：還在播',
-      guard: '名盤：擋下 {d} 點', tieHit: '名盤：平手也算剋中', fetch: '名盤：換一張上台', duo: '名盤：兩張一起出', crit: '名盤：看穿，扣兩倍', eOne: '名盤：他只剩 1 星' },
+      guard: '名盤：擋下 {d} 點', tieHit: '名盤：平手也算剋中', fetch: '名盤：換一張上台', duo: '名盤：兩張一起出', crit: '名盤：看穿，扣兩倍', eOne: '名盤：他只剩 1 星',
+      boom: '名盤：爆音，扣兩倍', boomOn: '名盤：還在播', streak: '名盤：贏一手，聲望 +{d}', streak0: '名盤：贏一手，聲望是滿的', streakEnd: '名盤：輸一手，停了', stand: '名盤：另一張替你擋下', revenge: '名盤：多 {d} 星', loan: '名盤：先拿 {d} 聲望', capIn: '名盤：擋下 {d} 點',
+      regen: '名盤：聲望 +{d}', regen0: '名盤：聲望是滿的', lend: '名盤：借來的，用完就還', lend0: '名盤：借來的沒出，還回去了', improv: '名盤：翻開才決定出{x}', ghost: '名盤：他扣不到你', rev: '名盤：相剋反過來', rev0: '名盤：同一種，反過來也一樣', aged: '名盤：多 {d} 星', aged0: '名盤：這張還是新的，沒加到',
+      smash: '名盤：砸掉一張，他 −{d}', sweep: '名盤：一起播，多扣 {d}', sweep0: '名盤：台上其他的沒剋到', shut: '名盤：他不准出{x}', bet: '名盤：賭對，他聲望砍半', betNo: '名盤：賭錯，多扣你 {d}', rest: '名盤：他停一手' },
     // 教學七手的新劇本（v12，2026-12-23：老闆教的每一句跟畫面上的標籤、手指、數字一致；第 4 手自己挑）。engine tutOf 把這一份疊在 C.tutorial 上：
     //   drop＝舊的每一步全部拿掉（C.tutorial.steps 不動：?v9=0、?apex=0 照舊）；他每手出什麼、你手上那四張照 C.tutorial.script，聲望與最後一手換掉、第 4 手後面插一手換屬性（店主 2026-12-29「三個相剋後 才教玩家換屬性 這樣才清楚」）
     //   七手：1 比星數 → 2 冷門剋經典 → 3 經典剋硬蕊 → 4 自己挑一張剋得到他的 → 5 經典那張寫「被剋」，改出硬蕊就變「剋他」 → 6 差 2 星以上剋不動 → 7 先播王牌、照樣出一張（三派各一套，沒有王牌就難、播了就通）
@@ -4800,9 +4866,16 @@
       go: '播這張', goB: '播 B 面', sideA: 'A 面', sideB: 'B 面', hold: '按住看唱片資訊',
       st: { can: '可以播', hold: '先留著', next: '接著播', live: '正在播', done: '播過了', lock: '要看穿他' },   // hold＝這一面有得播、但現在播沒用（聲望是滿的、這一手已經在播同一張…）；next＝還沒播 A 面就看穿他了：B 面排在 A 面後面
       tile: { heal: '補回 {n}', cut: '拿走 {n} 張', live: '♪ 正在播', used: '看穿他／再播一次', usedOpen: '自己看穿／再播一次', done: '播過了', twice: '×2' },   // twice＝還沒播 A 面就看穿過他了：這一場可以播兩次
-      why: { full: '聲望是滿的', none: '先留著', mute: '他沒說', dup: '♪ 正在播', bag: '背包沒了', pair: '湊不到' },
-      off: { live: '正在播', used: '看穿他／再播', usedOpen: '自己看穿／再播', usedOpenTab: '自己／看穿', done: '播過了', full: '聲望／是滿的', none: '先留著', mute: '先留著', dup: '正在播', bag: '先留著', pair: '先留著' },
+      why: { full: '聲望是滿的', none: '先留著', mute: '他沒說', dup: '♪ 正在播', bag: '背包沒了', pair: '湊不到', early: '他還沒出過', fresh: '都還是新的', sure: '他沒在唬', calm: '還不夠慘' },
+      off: { live: '正在播', used: '看穿他／再播', usedOpen: '自己看穿／再播', usedOpenTab: '自己／看穿', done: '播過了', full: '聲望／是滿的', none: '先留著', mute: '先留著', dup: '正在播', bag: '先留著', pair: '先留著', early: '先留著', fresh: '先留著', sure: '先留著', calm: '先留著' },
       now: {
+        // 三十張名盤的另外 18 張。{n}{k}{star}{hits}{cost}{back}＝引擎算好的數
+        early: '他還沒出過唱片，先留著。', fresh: '台上的唱片都還是新的，先留著。', sure: '他這一手沒在唬你，先留著。', calm: '聲望少 2 點以上，播了才有用。',
+        boom: '會播到你剋中他為止。', streak: '現在播：之後每贏一手 +{n}', stand: '現在播：這一手他扣不到你', revenge: '現在播：台上每張多 {star} 星', revengeN: '現在播：每張多 {star} 星，多 {n} 張剋他', loan: '現在播：聲望 {from} → {to}，打贏還 {back}',
+        capIn: '現在播：這 {k} 手，每次最多扣你 {n}', regen: '現在播：每一手 +{n}，補到打完', steal: '現在播：他出過的有 {n} 張可以挑', guest: '現在播：抽好 {n} 張了，挑一張', improv: '等他翻開，再換成對你最好的屬性。', improvN: '現在播：台上多 {n} 張剋他', ghost: '現在播：這 {k} 手他都扣不到你',
+        rev: '現在播：台上多 {n} 張剋他', revLess: '現在播：多 {n} 張剋他，{less} 張不剋了', rev0: '這一手播了反而不好，先留著。', revAny: '剋他的變被剋，被剋的變剋他。', aged: '舊的唱片會多幾顆星。', agedN: '現在播：台上多 {n} 張剋他',
+        smash: '挑一張砸掉，最多扣他 {n}', sweep: '現在播：台上有 {hits} 張剋得到他', sweep0: '這一手台上沒有剋得到他的。', sweepAny: '剋得到他的，每張多扣 {n}。', mark: '現在播：這 {k} 手，他說完就標真假', shut: '挑一種，他這 {k} 手都不准出', bet: '賭對：他聲望 −{n}。賭錯：扣你 {cost}。', rest: '現在播：他停一手，你出什麼都剋中',
+        liveBoom: '播到你剋中他為止。照樣出一張唱片。', liveRest: '他停一手。挑一張出，什麼都剋中。', liveImprov: '照樣出一張，屬性等他翻開再換。', liveLend: '借來的在台上，這一手打完就還。',
         // v188 六張新的
         bag: '背包裡沒有別張了，先留著。', pair: '台上沒有兩張同屬性的，先留著。',
         guard: '會播到擋下一次為止。', tieHit: '現在播：台上多 {n} 張剋他', tieHitNone: '台上沒有平手的，先留著比較好。', tieHitAny: '平手也算你剋中。', eOne: '現在播：台上多 {n} 張剋他', eOneNone: '他這一手的唱片，只剩 1 星。',
@@ -4812,7 +4885,14 @@
         heal: '現在播：聲望 {from} → {to}', deckCut: '現在播：他手上剩 {to} 張', deckCutHit: '現在播：他手上剩 {to} 張，聲望 −{hit}', resay: '現在播：他說的{a}不准出', resayTo: '現在播：{a}不准出，他得換{b}', or: '或', resay0: '現在播：他得換一張',
         reveal2: '現在播：兩張裡，他真的要出哪張', reveal3: '現在播：三張裡，他真的要出哪張', revealAny: '現在播：他真的要出哪張', reveal1: '他只掛一張，就是出這張。', theirStar: '現在播：台上多 {n} 張剋得動', theirUp: '現在播：剋中他，扣更多', theirMay: '現在播：他改出{a}，多 {n} 張剋得動', theirNone: '這一手播了也沒差。', theirAny: '現在播：下一次剋他，一定剋得動', theirStay: '這一手剋不到他，會播到你剋中他為止。'
       },
-      big: { heal: '聲望 +{n}', resay: '這張不准出！', theirStar: '一定剋得動！', deckCut: '拿走他 {n} 張！', reveal: '他真的要出這張！', guard: '下一次，少扣 3 點！', tieHit: '平手也算剋中！', fetch: '換這張上台！', duo: '兩張一起出！', crit: '看穿他，扣兩倍！', eOne: '只剩 1 星！' },
+      big: { heal: '聲望 +{n}', resay: '這張不准出！', theirStar: '一定剋得動！', deckCut: '拿走他 {n} 張！', reveal: '他真的要出這張！', guard: '下一次，少扣 3 點！', tieHit: '平手也算剋中！', fetch: '換這張上台！', duo: '兩張一起出！', crit: '看穿他，扣兩倍！', eOne: '只剩 1 星！',
+        boom: '下一次剋中，爆音！', streak: '每贏一手，+{n}！', stand: '這一手，扣不到你！', revenge: '台上每張，多 {n} 星！', loan: '先拿 {n} 聲望！', capIn: '最多只扣你 {n}！', regen: '每一手，+{n}！', steal: '借他的來出！', improv: '等他翻開再說！', ghost: '他扣不到你！', guest: '外援上台！',
+        rev: '相剋，反過來！', aged: '越舊，星越多！', smash: '砸掉！他 −{n}！', sweep: '台上一起播！', mark: '是真是假，標出來！', shut: '{x}，不准出！', bet: '賭他在唬你！', rest: '他，停一手！' },
+      // 要先挑一樣才播的四張：背包那一塊的標題與收起來那顆字（沒簽約、外援、砸場、關門）
+      choose: { steal: '從他出過的，挑一張來出', guest: '店裡抽了這幾張，借一張', smash: '挑一張砸掉', shut: '不准他出哪一種？', close: '先不播', lend: '換下《{album}》，打完就換回來', smashOut: '砸了就壞掉，打完離開背包', aria: '{t}，{a} {n} 星', smashN: '他 −{n}' },
+      // 接下來好幾手都有效的：「你」那一列的小牌子（{n} 幾點、{k} 還有幾手、{x} 哪一種）
+      ax: { streak: '蟬聯 +{n}', capIn: '最多扣 {n}・{k} 手', regen: '每手 +{n}', ghost: '扣不到你・{k} 手', mark: '標真假・{k} 手', shut: '不准{x}・{k} 手', loan: '打贏還 {n}' },
+      restWord: '停一手', restAria: '他這一手停一次，不出唱片', lentWord: '借來的', markOk: '真話', markNo: '在唬你', loanPaid: '還《{album}》借的 {n} 聲望',
       tieRule: '{a}對{b}，平手也算剋中，',
       // v188 自己挑一張上台：背包那一塊的標題、會換下去的是哪張；兩張一起出：打開一張時封面上那一條、換一張
       fetch: { say: '挑一張換上台', out: '換下《{album}》', aria: '換上{t}，{a} {n} 星', close: '先不換', next: '下一頁' },
@@ -4837,6 +4917,7 @@
       box: { slot: '名盤', use: '播這張', eAceNote: '他這張是 7 星。', healToast: '聲望 +{n}' }   // 舊的小框（切磋、舊存檔的牌桌）蓋過 C.apexTrial.ui 同名的字
     }
   };
+  (function (A) { var g = [{ encore: true }, { encore: true, encN: 2 }]; [].concat(A.list.hall, A.list.pearl, A.list.heresy, A.keep).forEach(function (id) { A.grow.cards[id] = g; }); })(C.v9.ace);
   // v12 P 線（序章與面板；P-1～P-8）：只有新牌桌那一邊才讀的字（ui.js P12U；?v9=0 不讀、一個字都不變）。登記：dev/v9/build/NEWTEXT-shop.md
   C.v9.ace.ui.p = {
     tag: '新',

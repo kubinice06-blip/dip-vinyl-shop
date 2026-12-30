@@ -386,7 +386,8 @@
     const head = t => String(t || '').split(/[：:！!]/)[0].replace(/\s*[+−-]?\d+\s*$/, '');           // 「原版側標：多扣 2」→「原版側標」
     const rel = id => (P.relics || []).find(x => x && x.id === id) || null, fx = (id, key) => { const g = rel(id); return g && g.fx ? g.fx[key] | 0 : 0; };
     const N = (c.notes || []).filter(n => n && typeof n === 'object'), stat = k => N.find(n => n.stat === k) || null, facN = k => N.find(n => n.fac && n.kind === k) || null;
-    const aceIn = !!A && !!A.hit && !['theirStar', 'tieHit', 'eOne', 'duo'].includes(A.op) && !!((A.dE | 0) || (A.dP | 0));
+    // aceIn＝名盤那句已經算在帳裡（差的那一份寫「名盤 ±n」）；改的是星數、相剋、他出不出的那幾種不算（底數本來就寫了），那句另外列在下面。斷頭台賭錯＝多扣你，也要寫
+    const aceIn = !!A && (!!A.hit || A.op === 'bet') && !['theirStar', 'tieHit', 'eOne', 'duo', 'revenge', 'aged', 'rev', 'improv', 'rest'].includes(A.op) && !!((A.dE | 0) || (A.dP | 0));
     // 底數
     const ps = A && A.pStar != null ? A.pStar | 0 : c.pStar | 0, es = A && A.eStar != null ? A.eStar | 0 : c.eStar | 0, plus = [];
     let more = ps - (c.pBase == null ? ps : c.pBase | 0);

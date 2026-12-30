@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3795（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3879（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -2874,6 +2874,10 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・why.dup | ♪ 正在播 | 本規格新寫 | `v9.ace.ui.why.dup` |
 | （畫面字）・why.bag | 背包沒了 | 本規格新寫 | `v9.ace.ui.why.bag` |
 | （畫面字）・why.pair | 湊不到 | 本規格新寫 | `v9.ace.ui.why.pair` |
+| （畫面字）・why.early | 他還沒出過 | 本規格新寫 | `v9.ace.ui.why.early` |
+| （畫面字）・why.fresh | 都還是新的 | 本規格新寫 | `v9.ace.ui.why.fresh` |
+| （畫面字）・why.sure | 他沒在唬 | 本規格新寫 | `v9.ace.ui.why.sure` |
+| （畫面字）・why.calm | 還不夠慘 | 本規格新寫 | `v9.ace.ui.why.calm` |
 | （畫面字）・off.live | 正在播 | 本規格新寫 | `v9.ace.ui.off.live` |
 | （畫面字）・off.used | 看穿他／再播 | 本規格新寫 | `v9.ace.ui.off.used` |
 | （畫面字）・off.usedOpen | 自己看穿／再播 | 本規格新寫 | `v9.ace.ui.off.usedOpen` |
@@ -2885,6 +2889,45 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・off.dup | 正在播 | 本規格新寫 | `v9.ace.ui.off.dup` |
 | （畫面字）・off.bag | 先留著 | 本規格新寫 | `v9.ace.ui.off.bag` |
 | （畫面字）・off.pair | 先留著 | 本規格新寫 | `v9.ace.ui.off.pair` |
+| （畫面字）・off.early | 先留著 | 本規格新寫 | `v9.ace.ui.off.early` |
+| （畫面字）・off.fresh | 先留著 | 本規格新寫 | `v9.ace.ui.off.fresh` |
+| （畫面字）・off.sure | 先留著 | 本規格新寫 | `v9.ace.ui.off.sure` |
+| （畫面字）・off.calm | 先留著 | 本規格新寫 | `v9.ace.ui.off.calm` |
+| （畫面字）・now.early | 他還沒出過唱片，先留著。 | 本規格新寫 | `v9.ace.ui.now.early` |
+| （畫面字）・now.fresh | 台上的唱片都還是新的，先留著。 | 本規格新寫 | `v9.ace.ui.now.fresh` |
+| （畫面字）・now.sure | 他這一手沒在唬你，先留著。 | 本規格新寫 | `v9.ace.ui.now.sure` |
+| （畫面字）・now.calm | 聲望少 2 點以上，播了才有用。 | 本規格新寫 | `v9.ace.ui.now.calm` |
+| （畫面字）・now.boom | 會播到你剋中他為止。 | 本規格新寫 | `v9.ace.ui.now.boom` |
+| （畫面字）・now.streak | 現在播：之後每贏一手 +{n} | 本規格新寫 | `v9.ace.ui.now.streak` |
+| （畫面字）・now.stand | 現在播：這一手他扣不到你 | 本規格新寫 | `v9.ace.ui.now.stand` |
+| （畫面字）・now.revenge | 現在播：台上每張多 {star} 星 | 本規格新寫 | `v9.ace.ui.now.revenge` |
+| （畫面字）・now.revengeN | 現在播：每張多 {star} 星，多 {n} 張剋他 | 本規格新寫 | `v9.ace.ui.now.revengeN` |
+| （畫面字）・now.loan | 現在播：聲望 {from} → {to}，打贏還 {back} | 本規格新寫 | `v9.ace.ui.now.loan` |
+| （畫面字）・now.capIn | 現在播：這 {k} 手，每次最多扣你 {n} | 本規格新寫 | `v9.ace.ui.now.capIn` |
+| （畫面字）・now.regen | 現在播：每一手 +{n}，補到打完 | 本規格新寫 | `v9.ace.ui.now.regen` |
+| （畫面字）・now.steal | 現在播：他出過的有 {n} 張可以挑 | 本規格新寫 | `v9.ace.ui.now.steal` |
+| （畫面字）・now.guest | 現在播：抽好 {n} 張了，挑一張 | 本規格新寫 | `v9.ace.ui.now.guest` |
+| （畫面字）・now.improv | 等他翻開，再換成對你最好的屬性。 | 本規格新寫 | `v9.ace.ui.now.improv` |
+| （畫面字）・now.improvN | 現在播：台上多 {n} 張剋他 | 本規格新寫 | `v9.ace.ui.now.improvN` |
+| （畫面字）・now.ghost | 現在播：這 {k} 手他都扣不到你 | 本規格新寫 | `v9.ace.ui.now.ghost` |
+| （畫面字）・now.rev | 現在播：台上多 {n} 張剋他 | 本規格新寫 | `v9.ace.ui.now.rev` |
+| （畫面字）・now.revLess | 現在播：多 {n} 張剋他，{less} 張不剋了 | 本規格新寫 | `v9.ace.ui.now.revLess` |
+| （畫面字）・now.rev0 | 這一手播了反而不好，先留著。 | 本規格新寫 | `v9.ace.ui.now.rev0` |
+| （畫面字）・now.revAny | 剋他的變被剋，被剋的變剋他。 | 本規格新寫 | `v9.ace.ui.now.revAny` |
+| （畫面字）・now.aged | 舊的唱片會多幾顆星。 | 本規格新寫 | `v9.ace.ui.now.aged` |
+| （畫面字）・now.agedN | 現在播：台上多 {n} 張剋他 | 本規格新寫 | `v9.ace.ui.now.agedN` |
+| （畫面字）・now.smash | 挑一張砸掉，最多扣他 {n} | 本規格新寫 | `v9.ace.ui.now.smash` |
+| （畫面字）・now.sweep | 現在播：台上有 {hits} 張剋得到他 | 本規格新寫 | `v9.ace.ui.now.sweep` |
+| （畫面字）・now.sweep0 | 這一手台上沒有剋得到他的。 | 本規格新寫 | `v9.ace.ui.now.sweep0` |
+| （畫面字）・now.sweepAny | 剋得到他的，每張多扣 {n}。 | 本規格新寫 | `v9.ace.ui.now.sweepAny` |
+| （畫面字）・now.mark | 現在播：這 {k} 手，他說完就標真假 | 本規格新寫 | `v9.ace.ui.now.mark` |
+| （畫面字）・now.shut | 挑一種，他這 {k} 手都不准出 | 本規格新寫 | `v9.ace.ui.now.shut` |
+| （畫面字）・now.bet | 賭對：他聲望 −{n}。賭錯：扣你 {cost}。 | 本規格新寫 | `v9.ace.ui.now.bet` |
+| （畫面字）・now.rest | 現在播：他停一手，你出什麼都剋中 | 本規格新寫 | `v9.ace.ui.now.rest` |
+| （畫面字）・now.liveBoom | 播到你剋中他為止。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.liveBoom` |
+| （畫面字）・now.liveRest | 他停一手。挑一張出，什麼都剋中。 | 本規格新寫 | `v9.ace.ui.now.liveRest` |
+| （畫面字）・now.liveImprov | 照樣出一張，屬性等他翻開再換。 | 本規格新寫 | `v9.ace.ui.now.liveImprov` |
+| （畫面字）・now.liveLend | 借來的在台上，這一手打完就還。 | 本規格新寫 | `v9.ace.ui.now.liveLend` |
 | （畫面字）・now.bag | 背包裡沒有別張了，先留著。 | 本規格新寫 | `v9.ace.ui.now.bag` |
 | （畫面字）・now.pair | 台上沒有兩張同屬性的，先留著。 | 本規格新寫 | `v9.ace.ui.now.pair` |
 | （畫面字）・now.guard | 會播到擋下一次為止。 | 本規格新寫 | `v9.ace.ui.now.guard` |
@@ -2936,6 +2979,47 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・big.duo | 兩張一起出！ | 本規格新寫 | `v9.ace.ui.big.duo` |
 | （畫面字）・big.crit | 看穿他，扣兩倍！ | 本規格新寫 | `v9.ace.ui.big.crit` |
 | （畫面字）・big.eOne | 只剩 1 星！ | 本規格新寫 | `v9.ace.ui.big.eOne` |
+| （畫面字）・big.boom | 下一次剋中，爆音！ | 本規格新寫 | `v9.ace.ui.big.boom` |
+| （畫面字）・big.streak | 每贏一手，+{n}！ | 本規格新寫 | `v9.ace.ui.big.streak` |
+| （畫面字）・big.stand | 這一手，扣不到你！ | 本規格新寫 | `v9.ace.ui.big.stand` |
+| （畫面字）・big.revenge | 台上每張，多 {n} 星！ | 本規格新寫 | `v9.ace.ui.big.revenge` |
+| （畫面字）・big.loan | 先拿 {n} 聲望！ | 本規格新寫 | `v9.ace.ui.big.loan` |
+| （畫面字）・big.capIn | 最多只扣你 {n}！ | 本規格新寫 | `v9.ace.ui.big.capIn` |
+| （畫面字）・big.regen | 每一手，+{n}！ | 本規格新寫 | `v9.ace.ui.big.regen` |
+| （畫面字）・big.steal | 借他的來出！ | 本規格新寫 | `v9.ace.ui.big.steal` |
+| （畫面字）・big.improv | 等他翻開再說！ | 本規格新寫 | `v9.ace.ui.big.improv` |
+| （畫面字）・big.ghost | 他扣不到你！ | 本規格新寫 | `v9.ace.ui.big.ghost` |
+| （畫面字）・big.guest | 外援上台！ | 本規格新寫 | `v9.ace.ui.big.guest` |
+| （畫面字）・big.rev | 相剋，反過來！ | 本規格新寫 | `v9.ace.ui.big.rev` |
+| （畫面字）・big.aged | 越舊，星越多！ | 本規格新寫 | `v9.ace.ui.big.aged` |
+| （畫面字）・big.smash | 砸掉！他 −{n}！ | 本規格新寫 | `v9.ace.ui.big.smash` |
+| （畫面字）・big.sweep | 台上一起播！ | 本規格新寫 | `v9.ace.ui.big.sweep` |
+| （畫面字）・big.mark | 是真是假，標出來！ | 本規格新寫 | `v9.ace.ui.big.mark` |
+| （畫面字）・big.shut | {x}，不准出！ | 本規格新寫 | `v9.ace.ui.big.shut` |
+| （畫面字）・big.bet | 賭他在唬你！ | 本規格新寫 | `v9.ace.ui.big.bet` |
+| （畫面字）・big.rest | 他，停一手！ | 本規格新寫 | `v9.ace.ui.big.rest` |
+| （畫面字）・choose.steal | 從他出過的，挑一張來出 | 本規格新寫 | `v9.ace.ui.choose.steal` |
+| （畫面字）・choose.guest | 店裡抽了這幾張，借一張 | 本規格新寫 | `v9.ace.ui.choose.guest` |
+| （畫面字）・choose.smash | 挑一張砸掉 | 本規格新寫 | `v9.ace.ui.choose.smash` |
+| （畫面字）・choose.shut | 不准他出哪一種？ | 本規格新寫 | `v9.ace.ui.choose.shut` |
+| （畫面字）・choose.close | 先不播 | 本規格新寫 | `v9.ace.ui.choose.close` |
+| （畫面字）・choose.lend | 換下《{album}》，打完就換回來 | 本規格新寫 | `v9.ace.ui.choose.lend` |
+| （畫面字）・choose.smashOut | 砸了就壞掉，打完離開背包 | 本規格新寫 | `v9.ace.ui.choose.smashOut` |
+| （畫面字）・choose.aria | {t}，{a} {n} 星 | 本規格新寫 | `v9.ace.ui.choose.aria` |
+| （畫面字）・choose.smashN | 他 −{n} | 本規格新寫 | `v9.ace.ui.choose.smashN` |
+| （畫面字）・ax.streak | 蟬聯 +{n} | 本規格新寫 | `v9.ace.ui.ax.streak` |
+| （畫面字）・ax.capIn | 最多扣 {n}・{k} 手 | 本規格新寫 | `v9.ace.ui.ax.capIn` |
+| （畫面字）・ax.regen | 每手 +{n} | 本規格新寫 | `v9.ace.ui.ax.regen` |
+| （畫面字）・ax.ghost | 扣不到你・{k} 手 | 本規格新寫 | `v9.ace.ui.ax.ghost` |
+| （畫面字）・ax.mark | 標真假・{k} 手 | 本規格新寫 | `v9.ace.ui.ax.mark` |
+| （畫面字）・ax.shut | 不准{x}・{k} 手 | 本規格新寫 | `v9.ace.ui.ax.shut` |
+| （畫面字）・ax.loan | 打贏還 {n} | 本規格新寫 | `v9.ace.ui.ax.loan` |
+| （畫面字）・restWord | 停一手 | 本規格新寫 | `v9.ace.ui.restWord` |
+| （畫面字）・restAria | 他這一手停一次，不出唱片 | 本規格新寫 | `v9.ace.ui.restAria` |
+| （畫面字）・lentWord | 借來的 | 本規格新寫 | `v9.ace.ui.lentWord` |
+| （畫面字）・markOk | 真話 | 本規格新寫 | `v9.ace.ui.markOk` |
+| （畫面字）・markNo | 在唬你 | 本規格新寫 | `v9.ace.ui.markNo` |
+| （畫面字）・loanPaid | 還《{album}》借的 {n} 聲望 | 本規格新寫 | `v9.ace.ui.loanPaid` |
 | （畫面字）・tieRule | {a}對{b}，平手也算剋中， | 本規格新寫 | `v9.ace.ui.tieRule` |
 | （畫面字）・fetch.say | 挑一張換上台 | 本規格新寫 | `v9.ace.ui.fetch.say` |
 | （畫面字）・fetch.out | 換下《{album}》 | 本規格新寫 | `v9.ace.ui.fetch.out` |
