@@ -1,7 +1,7 @@
 // 天賦樹試算 3／4：同一批開打局面，沒有天賦打一次、有天賦打一次，比打完多留幾點聲望（輸＝0）。
 //   GL=<引擎複本> REC=<局面資料夾> node play.cjs <派 h|c|o> <打法> <點法,點法…> ['<數字 JSON，蓋掉 TRK>']
 //   打法：nov＝照他說的挑剋他的、hum＝會讀的、tru＝信他也看預覽數字、own＝不管他說什麼一直只出自己那一派（抓無腦打法）
-//   點法＝三個字母，每層挑左 L 或右 R，- ＝還沒開。例：LLL,RRR,L--
+//   點法＝八個字，寫法見 rules.py 的 trParse。整棵點滿：3131L31L；什麼都沒點：0000-00-。EHP=8 客人聲望加 8
 const E=require(process.env.GL+'/engine.js'),C=require(process.env.GL+'/content.js'),fs=require('fs');
 const [,,F,WHO,LIST,KJ]=process.argv,k=KJ?JSON.parse(KJ):{};
 const ACE={c:'hall',o:'pearl',h:'heresy'}[F],pol={nov:'novice',hum:'humanRead',tru:'信他也看數字',own:'一直出本派'}[WHO],REC=WHO==='hum'?'hum':'nov';
@@ -14,14 +14,13 @@ function ownOnly(d,_,mem){const base=E.policies.novice(d,null,mem,C);if(base&&ba
 const fn=WHO==='tru'?trust:WHO==='own'?ownOnly:E.policies[pol];
 const src=(process.env.ALLACE?['hall','pearl','heresy']:[ACE]).flatMap(a=>JSON.parse(fs.readFileSync(process.env.REC+'/'+REC+'-'+a+'.json')).map(x=>Object.assign(x,{k:a+x.k})));
 const LIM=+(process.env.LIM||1e9);const recs=src.slice(0,LIM);
-function play(json,carry){const d=JSON.parse(json);if(globalThis.TRCFG)E.trInit(d,carry);const mem={};let g=0;
+function play(json,carry){const d=JSON.parse(json);if(process.env.EHP){d.e.hp+=+process.env.EHP;d.e.max=(d.e.max|0)+ +process.env.EHP}if(globalThis.TRCFG)E.trInit(d,carry);const mem={};let g=0;
  while(!d.over){if(++g>400)throw new Error('太長');let a=fn(d,null,mem,C);for(let u=0;a&&a.use&&u<2;u++){E.activateApex(d);a=fn(d,null,mem,C)}
   if(d.p.t17&&E.pocketPolicy&&E.pocketPolicy(d,a))a=fn(d,null,mem,C);E.resolveTurn(d,a)}return d}
 const B=[[1,5],[6,10],[11,25]],out={};
 function run(cfg){globalThis.TRCFG=cfg;const R=B.map(()=>({n:0,hp:0,w:0,h:0,on:0,use:0,save:0,deal:0,own:0,full:0}));let prev='',c=null;
  for(const r of recs){if(r.k!==prev)c=null;prev=r.k;const d=play(r.d,c),b=B.findIndex(([x,y])=>r.p>=x&&r.p<=y);c=cfg?E.trCarry(d):null;if(b<0)continue;const T=R[b];T.n++;T.w+=d.over.win?1:0;T.hp+=d.over.win?Math.min(d.p.max||99,Math.max(0,d.p.hp)+(cfg?E.trWinHeal(d):0)):0;T.h+=d.log.length;
   if(d.p.tr){const q=d.p.tr.cnt;T.on+=q.on;T.use+=q.use;T.save+=q.save;T.deal+=q.deal;T.own+=q.own}else T.own+=d.log.filter(l=>l.pAttr===F).length}return R}
-const base=run(null);
-console.log(`【${{c:'經典',o:'冷門',h:'硬蕊'}[F]}流・${pol}】沒有天賦：`+base.map((T,i)=>`第${B[i].join('-')}位 ${T.n}場 贏${(T.w/T.n*100).toFixed(0)}% 剩${(T.hp/T.n).toFixed(1)} ${(T.h/T.n).toFixed(1)}手 出本派${(T.own/T.n).toFixed(2)}`).join('｜'));
-for(const s of LIST.split(',')){const [a,b,c]=s.split('').map(x=>x==='-'?'':x);const R=run({f:F,a,b,c,k});
- console.log(s.padEnd(4)+R.map((T,i)=>`多留${((T.hp/T.n)-(base[i].hp/base[i].n)).toFixed(2).padStart(5)} 贏${((T.w/T.n-base[i].w/base[i].n)*100).toFixed(0).padStart(3)}點 發動${(T.on/T.n).toFixed(2)} 用到${(T.use/T.n).toFixed(2)} 擋${(T.save/T.n).toFixed(1)} 多扣${(T.deal/T.n).toFixed(1)} 出本派${(T.own/T.n).toFixed(2)}`).join('｜'))}
+const base=run(null),out1=(n,R)=>console.log(n.padEnd(10)+R.map((T,i)=>`${(T.w/T.n*100).toFixed(0).padStart(3)}%/${(T.hp/T.n).toFixed(1).padStart(4)} ${(T.hp/T.n-base[i].hp/base[i].n>=0?'+':'')+(T.hp/T.n-base[i].hp/base[i].n).toFixed(2)} ${(T.h/T.n).toFixed(1)}手`).join('｜'));
+out1(F+' '+WHO+' 無',base);
+for(const s of LIST.split(','))out1(s,run(Object.assign(E.trParse(F+':'+s),{k})));
