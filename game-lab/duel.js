@@ -3233,7 +3233,7 @@
       if (V9B && U9.noSay) {
         const q = tiles[hasAce ? n - 2 : n - 1], say = !!q && !open && !tutOn() && S.v && Array.isArray(S.v.eBacks) && S.v.eBacks.length > 0 && S.v.raise == null && !S.v.rest9 && !S.busy && !isOver();
         if (say && !els.noSay) { els.noSay = document.createElement('div'); els.noSay.className = 'v9nosay'; els.noSay.textContent = U9.noSay; els.hand.appendChild(els.noSay); }
-        if (els.noSay) { els.noSay.hidden = !say; if (say) { const p = pos[tiles.indexOf(q)]; els.noSay.style.left = p.x + 34 + 'px'; els.noSay.style.width = Math.max(0, (p.s || g.F) - 38) + 'px'; els.noSay.style.top = p.y + 4 + 'px'; } }
+        if (els.noSay) { els.noSay.hidden = !say; if (say) { const p = pos[tiles.indexOf(q)]; const w = Math.max(0, (p.s || g.F) - 38); els.noSay.style.left = p.x + 34 + 'px'; els.noSay.style.width = w + 'px'; els.noSay.style.fontSize = w < 92 ? '12px' : ''; els.noSay.style.top = p.y + 4 + 'px'; } }
       }
       // 屬性鈕：打開那張正上方（往上蓋到「你」那一列——.dl.hopen 讓你那一塊疊在牌桌上面；讓開或藏起那一列的東西見 placeChips）
       if (open && !els.abpop.hidden) placeChips(pos[openIdx], W);

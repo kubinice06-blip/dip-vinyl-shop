@@ -1,7 +1,8 @@
 // game-lab/test/v12-d.test.mjs — v12 D 線（對決畫面的字與帳）的純邏輯檢查（店主 2026-12-23；規格 D-1、D-3、D-4；畫面那一半在 tests/e2e-v12-d.mjs）
 //   node game-lab/test/v12-d.test.mjs            # 有失敗 exit 1；約 10 秒
 //   V12D_HANDS=20000 V12D_SEED=7 node …          # 多跑幾手、換種子
-// 用真引擎隨機打（六張王牌、三種唱片籤、二十件配件、品味底氣、高粱、聽膩、三派的被動與派樹、樂歷的天賦板），每一手：
+// 用真引擎隨機打（三十張名盤、三種唱片籤、二十件配件、品味底氣、高粱、聽膩、三派的天賦樹亂點、副修、樂歷的天賦板），每一手：
+//   四場有一場打舊的流派規則（?fac=1；天賦樹開著就收掉，兩套不會同時出現，那幾場用拿掉天賦樹的內容）
 //   一、結果框的帳（duel.js ledgerOf）：把畫面上每一顆小框「寫的字」裡的數字加起來＝大字（扣他的一排、扣你的一排各自對）；一顆「其他」都不能有；
 //       每一種會動到扣分的東西至少出現過一次（沒出現過＝這支測試沒有真的驗到它，也算沒過）
 //   二、結果那句話（clashText＋C.v9.duel.ui）：猜對了可是剋不動、說一種出一種、他唬你就不再寫「他讀到你了」；沒給 v9＝照舊那幾句
@@ -15,6 +16,7 @@ import { fileURLToPath } from 'url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), LAB = path.resolve(HERE, '..'), require = createRequire(import.meta.url);
 const E = require(path.join(LAB, 'engine.js')), C0 = require(path.join(LAB, 'content.js')), CARDS = require(path.join(LAB, 'cards.js')), BINS = require(path.join(LAB, 'bins.js'));
 const C = Object.assign({}, C0, { cards: CARDS.cards || CARDS, bins: BINS.bins || BINS });
+const CF = Object.assign({}, C, { v9: Object.assign({}, C.v9, { tal: Object.assign({}, C.v9.tal, { rules: Object.assign({}, C.v9.tal.rules, { fac: false }) }) }) }), FT = C.v9.tal.fac;   // CF＝拿掉天賦樹
 const HANDS = Math.max(200, +process.env.V12D_HANDS || 6000), SEED = +process.env.V12D_SEED || 20261223;
 
 let pass = 0, fail = 0; const fails = [];
@@ -39,29 +41,34 @@ const rnd = E.makeRng(SEED), pick = (a, n) => { const b = a.slice(), o = []; whi
 const RELS = Object.keys(C.relics), LOG = [];
 let fights = 0;
 (function play() {
+  // 天賦樹亂點：每一格點幾次、二選一挑哪格、有沒有副修
+  const some = t => Object.fromEntries(FT.rows[t].flatMap(R => (R.one ? [R.nodes[Math.floor(rnd() * 2)]] : R.nodes).map(id => [id, Math.floor(rnd() * ((FT.nodes[t][id].max || 1) + 1))]).filter(x => x[1])));
   for (let k = 0; LOG.length < HANDS && k < HANDS; k++) {
     const fac = k % 4 === 0, ace = E.TIERS[(k >> 2) % 3], relics = pick(RELS, 1 + Math.floor(rnd() * 3));   // 四場有一場開著流派（?fac=1 才有）；其餘是現在線上的樣子
     const favs = Object.keys(C.bins), board = !fac && rnd() < .5 ? { fav: favs[Math.floor(rnd() * favs.length)], find: ['keep', 'peek', 'blind'][k % 3], kit: ['cash', 'swap'][k % 2] } : undefined;   // 樂歷的天賦板：不動扣分，帶著打也不能多出一顆對不上的
-    const r = E.newRun(C, { seedKey: `v12d-${SEED}-${k}`, runNo: 2, ace, prologue: false, relics, fac: fac || undefined, board, cond: k % 3 === 2 ? false : undefined });   // 三場有一場打舊規則的一趟（聽膩；洗碟機的「剋中多扣 3」只剩那裡有）
-    const bp = E.bargainPolicy(r, C); if (bp) E.choose(r, C, bp);
-    const pos = 1 + Math.floor(rnd() * 26); if (pos > 1) E.jumpTo(r, C, pos);
+    const K = fac ? CF : C, sub = pick(E.TIERS.filter(t => t !== ace), 1)[0], tree = fac ? undefined : Object.assign({ [ace]: some(ace) }, rnd() < .4 ? { [sub]: some(sub), sub, rows: Math.floor(rnd() * 4) } : {});
+    const r = E.newRun(K, { seedKey: `v12d-${SEED}-${k}`, runNo: 2, ace, prologue: false, relics, fac: fac || undefined, board, tree, cond: k % 3 === 2 ? false : undefined }), L30 = C.v9.ace.list[ace];   // 三場有一場打舊規則的一趟（聽膩；洗碟機的「剋中多扣 3」只剩那裡有）
+    if (!fac) r.aceId = L30[Math.floor(rnd() * L30.length)];
+    const bp = E.bargainPolicy(r, K); if (bp) E.choose(r, K, bp);
+    const pos = 1 + Math.floor(rnd() * 26); if (pos > 1) E.jumpTo(r, K, pos);
     r.relics = relics; r.atk = Math.floor(rnd() * 5); r.def = Math.floor(rnd() * 4); r.hp = r.maxHp = 40;
     if (rnd() < .3) r.drink = { kind: 'sorghum', left: 3, n: 3, k: 3 };
     if (r.fac) { const X = C.factions[ace]; r.fac.picks = {}; pick(X.picks.map(x => x.id), 1 + Math.floor(rnd() * 4)).forEach(id => { r.fac.picks[id] = 1; }); r.fac.tal = {}; E.treeNodes(C, ace).forEach(n => { if (n.op && n.op !== 'undefined' && rnd() < .5) r.fac.tal[n.id] = 1; }); }
     r.tag = r.tag || {}; r.bag.forEach(id => { if (rnd() < .5) r.tag[id] = ['first', 'mint', 'sign'][Math.floor(rnd() * 3)]; });
     if (r.wear) r.bag.forEach(id => { if (rnd() < .4) r.wear[id] = { g: Math.floor(rnd() * 5), n: Math.floor(rnd() * 3) }; });
     if (r.cond) r.bag.forEach(id => { if (rnd() < .4) r.cond.c[id] = { h: 1 + Math.floor(rnd() * 9), w: Math.floor(rnd() * 3) }; });   // 片況：六級都會遇到（有雜音少 1 星、洗碟機吃得到）
-    for (const ch of E.lineupPrep(r, C)) E.choose(r, C, ch);
-    if (r.lineupDue && E.runPolicy(r, C)) E.choose(r, C, E.runPolicy(r, C));
-    const f = E.startFight(r, C, {}); if (!f) continue;
+    for (const ch of E.lineupPrep(r, K)) E.choose(r, K, ch);
+    if (r.lineupDue && E.runPolicy(r, K)) E.choose(r, K, E.runPolicy(r, K));
+    const f = E.startFight(r, K, {}); if (!f) continue;
     const d = f.duel; fights++; d.e.hp = d.e.max = 60;
     for (let t = 0; t < 14 && !d.over; t++) {
       if (E.canApex(d) && rnd() < .5) { const v = E.view(d); E.activateApex(d, rnd() < .5 ? { i: Math.floor(rnd() * v.hand.length), attr: E.ATTRS[Math.floor(rnd() * 3)] } : {}); }
       const a = E.legalActions(d); if (!a.length) break;
-      const act = rnd() < .7 ? (E.policies.thoughtful(d, E.makeRng(Math.floor(rnd() * 1e9)), {}, C) || a[0]) : a[Math.floor(rnd() * a.length)];
-      const v = E.view(d), said = d.plan && d.plan.ri === d.plan.idx && v.raise != null, tag = v.raise != null && act.i != null ? E.v9Tag(d, act, 'raise') : null, open = !!(d.p.apexOn && d.p.apexOn.open);
+      const act = rnd() < .7 ? (E.policies.thoughtful(d, E.makeRng(Math.floor(rnd() * 1e9)), {}, K) || a[0]) : a[Math.floor(rnd() * a.length)];
+      const v = E.view(d), said = d.plan && d.plan.ri === d.plan.idx && v.raise != null, tag = v.raise != null && act.i != null && !act.apex ? E.v9Tag(d, act, 'raise') : null,   // act.apex＝這一手才播名盤（一拆就塌、侵蝕、關門會讓他重說），播之前的標籤不算
+        open = !!(d.p.apexOn && d.p.apexOn.open);
       const res = E.resolveTurn(d, act), cl = (res.events || res).find(x => x.t === 'clash'); if (!cl) continue;
-      LOG.push({ cl, L: F.ledgerOf(cl, d, W, x => TAG[x]), ct: F.clashText(cl, null, C.hints, null, CTO), old: F.clashText(cl, null, C.hints, null, OLD), said, tag, open, fac, ace, rel: d.p.relics.map(x => x.id), pos, cond: !!r.cond });
+      LOG.push({ cl, L: F.ledgerOf(cl, d, W, x => TAG[x]), ct: F.clashText(cl, null, C.hints, null, CTO), old: F.clashText(cl, null, C.hints, null, OLD), said, tag, open, fac, ace, id: r.aceId || C.aces[ace], tr: cl.tr || null, rel: d.p.relics.map(x => x.id), pos, cond: !!r.cond });
     }
   }
 })();
@@ -70,7 +77,7 @@ section('〇、片況的一趟：洗碟機只管免費洗片，對決裡不多�
 section(`一、結果框的帳：${LOG.length} 手（${fights} 場），小框寫的數字加起來＝大字，一顆「其他」都沒有`, () => {
   ok(LOG.length >= 200, '至少 200 手', LOG.length);
   LOG.forEach((x, n) => {
-    const { cl, L } = x, ctx = () => ({ n, kind: cl.kind, blocked: cl.blocked, e: L.e.map(q => q.t), p: L.p.map(q => q.t), toE: cl.toE, toP: cl.toP, notes: cl.notes, rel: x.rel, fac: x.fac && x.ace, star: [cl.pStar, cl.eStar, cl.pBase] });
+    const { cl, L } = x, ctx = () => ({ n, kind: cl.kind, blocked: cl.blocked, e: L.e.map(q => q.t), p: L.p.map(q => q.t), toE: cl.toE, toP: cl.toP, notes: cl.notes, rel: x.rel, fac: x.fac && x.ace, id: x.id, tr: x.tr, star: [cl.pStar, cl.eStar, cl.pBase] });
     for (const [s, tot] of [['e', cl.toE | 0], ['p', cl.toP | 0]]) {
       ok(L[s].reduce((a, q) => a + readN(q.t), 0) === (L[s].length ? tot : 0) && (tot === 0 || L[s].length > 0), s === 'e' ? '扣他的那一排加起來＝大字' : '扣你的那一排加起來＝大字', ctx());
       ok(!L[s].some(q => q.k === 'more'), '沒有對不起來、用「其他」補的', ctx());
@@ -111,10 +118,13 @@ section('一之三、玩家貼過的那一種：他 −11，框裡只看得到�
   ok(JSON.stringify(L2.p.map(x => x.t)) === JSON.stringify(['他 7 星', '防塵套 −1', '他的品味 +1', '底氣 −1', '近全新 −2']), '近全新、防塵套、底氣、他的品味都寫', L2.p.map(x => x.t));
 });
 
+// 名盤改過的那一手：磁極對調＝相剋倒過來；正負號標出來的、口是心非、磁極對調、即興翻開之後換的＝不是你自己看穿的（duel.js clashText 的 made／opened）
+const beat = (cl, a, b) => (cl.rev ? BEATS[b] === a : BEATS[a] === b), byAce = cl => !!cl.mark || (cl.kind === 'counter' && !!(cl.tieHit || cl.rev || (cl.ax && cl.ax.op === 'improv' && cl.ax.was && cl.ax.was !== cl.ax.attr)));
+
 section('二、結果那句話：猜對了可是剋不動、說一種出一種、他唬你就不寫「讀到你了」', () => {
   const C3 = { gap: 0, said: 0, sw: 0, saw: 0, read: 0, readLie: 0 };
-  LOG.forEach(({ cl, L, ct, old }, n) => {
-    const h = cl.hint, hk = h ? h.kind || 'one' : null, opened = (cl.notes || []).some(q => q && q.apex && q.op === 'reveal' && q.hit), lie = !!h && !opened && (hk === 'one' ? !!cl.bluff : hk === 'half' ? cl.eAttr === h.not : false), right = BEATS[cl.pAttr] === cl.eAttr, ctx = { n, l1: ct.l1, l3: ct.l3, rule: ct.rule, kind: cl.kind, gap: cl.blocked, hint: h, e: cl.eAttr, why: cl.why, trick: cl.trick };
+  LOG.forEach(({ cl, L, ct, old, id }, n) => {
+    const h = cl.hint, hk = h ? h.kind || 'one' : null, opened = byAce(cl) || (cl.notes || []).some(q => q && q.apex && q.op === 'reveal' && q.hit), lie = !!h && !opened && (hk === 'one' ? !!cl.bluff : hk === 'half' ? cl.eAttr === h.not : false), right = beat(cl, cl.pAttr, cl.eAttr), ctx = { n, id, tr: cl.tr, l1: ct.l1, l3: ct.l3, rule: ct.rule, kind: cl.kind, gap: cl.blocked, hint: h, e: cl.eAttr, why: cl.why, trick: cl.trick };
     ok(!/\{|\}|undefined|還是出/.test([ct.l1, ct.l2, ct.l3, ct.rule].join('')), '字都代好了、沒有「還是出」', ctx);
     if (lie && right && cl.blocked === 'gap') {   // 猜對他要唬你、可是他高你 2 星以上
       const g = Math.abs(cl.eStar - cl.pStar); C3.gap++;
@@ -142,12 +152,12 @@ section('二、結果那句話：猜對了可是剋不動、說一種出一種�
 
 section('三、標籤說的是真的：剋他一定剋中、難剋一定比星數、被剋一定剋不到他', () => {
   const n = {};
-  LOG.forEach(({ cl, said, tag, open }) => {
-    if (!said || !tag || tag === 'unk' || open) return; n[tag] = (n[tag] || 0) + 1; const ctx = { tag, kind: cl.kind, gap: cl.blocked, p: [cl.pAttr, cl.pStar], e: [cl.eAttr, cl.eStar], notes: (cl.notes || []).map(q => q.text || q) };
+  LOG.forEach(({ cl, said, tag, open, id }) => {
+    if (!said || !tag || tag === 'unk' || open) return; n[tag] = (n[tag] || 0) + 1; const ctx = { tag, id, tr: cl.tr, ax: cl.ax, kind: cl.kind, gap: cl.blocked, p: [cl.pAttr, cl.pStar], e: [cl.eAttr, cl.eStar], notes: (cl.notes || []).map(q => q.text || q) };
     if (tag === 'win') ok(cl.kind === 'counter', '「剋他」、他照說的出＝剋中', ctx);
-    else if (tag === 'hard') ok(BEATS[cl.pAttr] === cl.eAttr, '「難剋」＝顏色真的剋得到（只是可能剋不動）', ctx);
-    else if (tag === 'tie') ok(cl.kind !== 'counter' && cl.kind !== 'countered', '「比星」＝比星數，誰也沒剋到誰', ctx);
-    else ok(cl.kind !== 'counter' && BEATS[cl.eAttr] === cl.pAttr, '「被剋」＝他那種剋你這種', ctx);
+    else if (tag === 'hard') ok(beat(cl, cl.pAttr, cl.eAttr), '「難剋」＝顏色真的剋得到（只是可能剋不動）', ctx);
+    else if (tag === 'tie') ok((cl.kind !== 'counter' || !!(cl.tr && cl.tr.flip)) && cl.kind !== 'countered', '「比星」＝比星數，誰也沒剋到誰（唱反調：他那一種有的剋得動你、有的剋不動，先說比較差的那個）', ctx);
+    else ok(cl.kind !== 'counter' && beat(cl, cl.eAttr, cl.pAttr), '「被剋」＝他那種剋你這種', ctx);
   });
   for (const k of ['win', 'hard', 'tie', 'lose']) ok(n[k] > 0, '每一種標籤都出過：' + k, n);
   console.log('      ' + JSON.stringify(n));

@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), require = createRequire(import.meta.url);
-const EN = require(path.join(HERE, '../engine.js')), C0 = require(path.join(HERE, '../content.js')), C = Object.assign({}, C0, { v18: Object.assign({}, C0.v18, { on: false }) });   // 這支量的是原本那 20 件：v18（新六件、真空管換效果）關掉；v18 的在 engine #84、e2e-v18 #9
+const EN = require(path.join(HERE, '../engine.js')), C0 = require(path.join(HERE, '../content.js')), C = Object.assign({}, C0, { v18: Object.assign({}, C0.v18, { on: false }), v9: Object.assign({}, C0.v9, { tal: Object.assign({}, C0.v9.tal, { rules: Object.assign({}, C0.v9.tal.rules, { fac: false }) }) }) });   // 這支量的是原本那 20 件：v18（新六件、真空管換效果）關掉；v18 的在 engine #84、e2e-v18 #9；天賦樹也關掉（經典流「出過一次經典，之後少扣」會跟配件的少扣疊在一起，量不出配件自己的數字）
 const A = ['c', 'o', 'h'], cl = x => JSON.parse(JSON.stringify(x)), G = Object.fromEntries(Object.entries(C.shop12.gear).filter(([id]) => !(C.relics[id] || {}).v18)), T8 = 'hall';
 let pass = 0; const fails = [];
 const ok = (c, name, info) => { if (c) { pass++; return true; } fails.push(name + (info !== undefined ? '  ' + JSON.stringify(info).slice(0, 500) : '')); return false; };

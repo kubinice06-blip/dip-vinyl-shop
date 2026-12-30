@@ -186,7 +186,7 @@ for (const [W, H] of SIZES) {
 
   // ---------------------------------------------------------------- 7 S-17
   if (want(7)) try {
-    const { ctx, page } = await newPage(b, W, H, { v9: '1' }), q = Q(''); page.setDefaultTimeout(20000); await openTitle(page, q); const F = await FL(page);
+    const { ctx, page } = await newPage(b, W, H, { v9: '1', tree: '0' }), q = Q(''); page.setDefaultTimeout(20000); await openTitle(page, q); const F = await FL(page);   // 7a 看的是沒有天賦樹時的天賦板子（點數那行、本命為什麼）；有樹的那一頁在 e2e-talent
     const set = (lv, own) => C(page, ([lv, own]) => { const E = window.DipLabEngine, Cn = window.DipLabContent; let xp = 0; while (E.careerLevel(Cn, xp).level < lv) xp += 10; const s = JSON.parse(JSON.stringify(window.__lab.save)); s.career = Object.assign({}, s.career, { xp: xp + 10, spent: {}, board: undefined, curve: (window.__lab.save.career || {}).curve }); s.runs = [{ reached: 3 }, { reached: 4 }]; s.prologueDone = true; s.tutorialDone = true; s.seen = Object.assign({}, s.seen, { talMoved: true });
       s.shelf = {}; if (own) Object.keys(Cn.cards).filter(x => !Cn.cards[x].tier).slice(0, 3).forEach(x => { s.shelf[x] = { at: 'x#1', seen: true, own: true, src: 'gift' }; }); localStorage.dipGameLab_v1 = JSON.stringify(s); }, [lv, own]);
     const rd = () => C(page, () => { const p = document.querySelector('.lb-page'), E = window.DipLabEngine, Cn = window.DipLabContent, sh = window.__lab.save.shelf, V = E.boardView(Cn, window.__lab.save.career, id => !!(sh[id] && sh[id].own)); if (!p) return null; const f = V.rows.find(R => R.id === 'fav'), buy = [].concat(...V.rows.map(R => (R.nodes || []).filter(N => N.can === 'buy').map(N => N.id)));

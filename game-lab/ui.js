@@ -4702,7 +4702,7 @@
         if (hasRun && armed !== act) {
           armed = act; armedAt = now(); unarm(b);
           qsa('[data-a=push],[data-a=quiet]', box).forEach(function (x) { x.classList.toggle('armed', x === b); });
-          b.textContent = act === 'push' ? '再按一次：重新推門' : '再按一次：安靜地重新推門';
+          b.textContent = act === 'push' ? '再按一次：重新推門' : '再按一次：安靜推門';
           box.classList.add('warned');
           sfx('tick');
           return;
