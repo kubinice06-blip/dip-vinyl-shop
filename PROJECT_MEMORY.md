@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-30｜dip-vinyl-shop（分支 claude/v7-fun）｜名盤名單定案：三派各 10 張
+
+- 店主定案三派各 10 張名盤（共 30 張，其中 12 張已在遊戲）；只存名單、故事與效果草案，遊戲程式沒有改。
+- 冷門 7 由江文也換成 Fraction《Moon Blood》；硬蕊 8 由裸のラリーズ換成 Pierre Henry；硬蕊停在 10 張。
+- 主要檔案：`game-lab/dev/v10/LIST-30.md`。
+- 驗證：純文件，未跑遊戲測試；故事依站上查證資料與網路來源核對。
+
 ## 2026-12-29｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v189：六張新名盤，每派四張
 
 - 店主：「店長私藏釋出就可以不用上架這幾張卡了／再各規劃兩張」「開始動工」。經典流加《Kind of Blue》《口是心非》，冷門流加《再見理想》《生活向上委員会ニューヨーク支部》，異端流加《Hear Nothing See Nothing Say Nothing》《Z.S.L.O.》。能力與數字見 `game-lab/dev/v10/SPEC-six.md`。
