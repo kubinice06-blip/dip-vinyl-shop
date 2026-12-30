@@ -41,9 +41,9 @@ const show = id => { for (const k of ['open', 'ask1', 'skip', 'res2']) $(k).hidd
 $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tap(b); });
 
 /* ── 這一頁存不了他們按的，所以把結果做成一段字，讓他自己貼回去給叫他來玩的人。玩好幾次會一起列出來 ── */
-const LOG = [], more = () => ({ log: LOG }), vote = ok => { if (ok || S.g === 2) LOG.push({ e: S.b.end[S.e], ok, no: S.g === 2 ? S.b.end[S.no] : null, ln: three() }); };
+const LOG = [], more = () => ({ log: LOG }), vote = ok => { if (ok || S.g === 2) LOG.push({ e: cur(), ok, no: S.g === 2 ? cur(1) : null, also: sum().slice(S.g).map(x => DG.b[x.k].end[x.i].mood) }); };
 const says = x => x.ok ? x.no ? `有中（第一次猜「${x.no.mood}」，不像我）` : '有中' : `不像我（猜了兩次，「${x.no.mood}」也不像）`;
-const text = () => (LOG.length > 1 ? `心情選歌，我玩了${CN(LOG.length)}次\n\n` : '心情選歌\n') + LOG.map((x, i) => `${LOG.length > 1 ? `第${NUM9[i] || CN(i + 1)}次\n` : ''}${(x.ln || []).map(l => l.join('：') + '\n').join('')}你現在的心情：${x.e.mood}\n${x.e.say}\n${x.e.a}《${x.e.b}》\n${says(x)}`).join('\n\n');
+const text = () => (LOG.length > 1 ? `心情選歌，我玩了${CN(LOG.length)}次\n\n` : '心情選歌\n') + LOG.map((x, i) => `${LOG.length > 1 ? `第${NUM9[i] || CN(i + 1)}次\n` : ''}你現在的心情：${x.e.mood}，也有一點${x.also.join('、')}\n${x.e.say}\n${x.e.a}《${x.e.b}》\n${says(x)}`).join('\n\n');
 const over = () => `<div id="said"><p role="status">${S.said === 'yes' ? '抓到了。' : '好，你藏得很好。'}</p><p>叫你來玩的人想知道準不準。</p><button type="button" class="go" data-do="copy">複製結果，傳給他</button></div>`;
 const tail = at => `<div class="go2"${at}><button type="button" data-do="more">再玩一次，換三題</button></div>`;
 async function act(b) {
