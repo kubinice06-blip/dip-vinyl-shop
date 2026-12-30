@@ -246,11 +246,11 @@ S.B4 = [['B4 兩張一起', async (W, H, ok) => {
   await passHold(page, W, H); await sleep(1500); const n5 = await page.evaluate(() => window.DipLabDuel.api().view().hand.filter(Boolean).length);
   ok('出手兩張都在牌桌上、算的是加起來的、帳對得起來；下一手台上又滿', mt.on && !!mt.mate && mt.star === c.sum && !/其他/.test((x.box || {}).t || '其他') && flat0(L2) && n5 === 5 && !errs.length, { mt, box: x.box, n5, errs }); await ctx.close();
 }]];
-S.B5 = [['B5 看穿兩倍', async (W, H, ok) => {
-  const { ctx, page, pl, errs } = await six(W, H, 'dis', `if (E.apexWhy(st) || !st.plan.bluff) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); const c = E.resolveTurn(q, { i: a.i, attr: a.attr }).find(e => e.t === 'clash'); return !q.over && c.apex && c.apex.hit && c.kind === 'counter'; }) || false`, { seed: { pos: 12, maxHp: 30, hp: 28 }, tries: 100, seeds: 40 });
+S.B5 = [['B5 剋中就爆音', async (W, H, ok) => {
+  const { ctx, page, pl, errs } = await six(W, H, 'dis', `if (E.apexWhy(st)) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); const c = E.resolveTurn(q, { i: a.i, attr: a.attr }).find(e => e.t === 'clash'); return !q.over && c.apex && c.apex.hit && c.kind === 'counter'; }) || false`, { seed: { pos: 12, maxHp: 30, hp: 28 }, tries: 100, seeds: 40 });
   if (!pl || pl.err) { ok('找局面', false, pl); await ctx.close(); return; }
   await openAce(page); const now = (await rd(page)).now; await fire(page); const m = await rd(page); await throwIt(page, pl.act); await sleep(2700); if (process.env.SIX_SHOT) await page.screenshot({ path: `${process.env.SIX_SHOT}/dis-${W}.png` }); const x = await rd(page), l = await page.evaluate(() => window.DipLabDuel.debug().hands.slice(-1)[0].evs.find(e => e.t === 'clash'));
-  ok('看穿他那一手扣兩倍、結果框寫得到、帳對得起來', /看穿/.test(now) && /正在播/.test(m.tile) && boxed(x, /名盤/) && l.toE >= 2 * l.pStar && !/其他/.test(x.box.t) && !errs.length, { now, tile: m.tile, box: x.box, toE: l.toE, ps: l.pStar, errs }); await ctx.close();
+  ok('剋中他那一手扣兩倍（爆音）、結果框寫得到、帳對得起來', /剋中/.test(now) && /正在播/.test(m.tile) && boxed(x, /名盤/) && l.toE >= 2 * l.pStar && !/其他/.test(x.box.t) && !errs.length, { now, tile: m.tile, box: x.box, toE: l.toE, ps: l.pStar, errs }); await ctx.close();
 }]];
 S.B6 = [['B6 剩 1 星', async (W, H, ok) => {
   const { ctx, page, pl, errs } = await six(W, H, 'zsl', `if (E.apexWhy(st) || !(E.apexLook(st).n > 0)) return false; ${CP} return E.legalActions(st).find(a => { const q = cp(); E.activateApex(q); const c = E.resolveTurn(q, { i: a.i, attr: a.attr }).find(e => e.t === 'clash'); return !q.over && c.kind === 'mirrorWin'; }) || false`, { tries: 100, seeds: 40 });

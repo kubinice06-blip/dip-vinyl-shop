@@ -1925,7 +1925,7 @@
     if (on.hyp) return;
     if (op === 'loan') ax9Put(st, r, AX, 'loan', { d: on.heal | 0 });
     if (op === 'smash') ax9Put(st, r, AX, 'smash', { d: on.hit | 0 });
-    if (op === 'shut') ax9Put(st, r, AX, 'shut', { x: on.seal });
+    if (op === 'shut') ax9Put(st, r, AX, 'shut', { x: on.a || on.seal });
     if (op === 'steal' || op === 'guest') { const y = !!(pPlay.card && pPlay.card.lent); ax9Put(st, r, AX, y ? 'lend' : 'lend0', { hit: y }); }
   }
   // 台上第 j 格（沒出的）掉一級片況（真人進棚、掃射）：跟出一次同一個算法（condWear）；壞了＝從背包補一張
@@ -4186,7 +4186,7 @@
     if (bluff && plan.trick) sum.trick = plan.trick;                // v9 換花樣：'switch'＝說跟上一手一樣、其實換了；'again'＝說換了、其實還是上一手那一種（結果句 clashText）
     // v9 對決線：揭曉用的公開盤面 {raise, may（這一手舉的、掛也可能的是 eBacks 的第幾格；沒有＝null）, slot（他真的出的那一格）, demo（示範偷換的那一手才有）}。只進 clash 事件與 last，不進 log。
     //   格子編號一律是這一手開始時 view().eBacks 的編號（發動抽牌拿走他的牌也不挪；被拿走的那一格照樣是 raise／may）
-    if (PB9) { sum.v9 = { raise: PB9.raise, may: PB9.may, slot: ePlay.rest ? null : v9SlotOf(PB9, H9.indexOf(E.hand[eSide.i])) }; if (plan.demo) sum.v9.demo = true; }
+    if (PB9) { sum.v9 = { raise: PB9.raise, may: PB9.may, slot: ePlay.rest ? null : v9SlotOf(PB9, H9.indexOf(E.hand[eSide.i])) }; if (plan.demo) sum.v9.demo = true; if (PB9.real != null) sum.mark = 1; }   // mark＝名盤「正負號」已經標出真假的那一手（結果句不寫「你看穿了」，也不翻 B 面）
     if (st.apexMode) { sum.apex = r.apex || null; if (r.apex && r.apex.hit) S.apexHits = (S.apexHits | 0) + 1; }
     if (P.fac) { sum.fac = Object.assign({}, r.fac || {}); sum.heal = r.heal | 0; }   // 第 D 波棒二：這手觸發了哪些派別效果（{full:1…}；結果行小字在 notes）、回了幾聲望
     if (r.tag) {                                                    // v8 唱片籤這手生效了：{k, to（'e' 扣他的／'p' 扣你的）, n（實際加減；近全新是負的；簽名 0）}；統計 stats.tag
@@ -4204,7 +4204,7 @@
         notes: r.notes.map(x => Object.assign({}, x)) },
       act.ace ? { ace: true } : {}, ePlay.ace ? { eAce: true } : {}, st.script ? { script: true } : {},
       st.apexMode ? { apex: r.apex ? Object.assign({}, r.apex) : null } : {}, P.fac ? { fac: Object.assign({}, r.fac || {}) } : {},
-      r.tag ? { tag: Object.assign({}, r.tag) } : {}, r.tags ? { tags: r.tags.map(t => Object.assign({}, t)) } : {}, sum.l18 ? { l18: clone(sum.l18) } : {}, sum.arm ? { arm: 1 } : {}, sum.un ? { un: 1 } : {}, sum.trick ? { trick: sum.trick } : {}, sum.fx ? { fx: 1 } : {}, sum.fxKey ? { fxKey: 1 } : {}, sum.wear ? { wear: Object.assign({}, sum.wear) } : {}, sum.lay ? { lay: sum.lay } : {}, sum.cat ? { cat: sum.cat } : {}, sum.slv ? { slv: 1 } : {}, sum.mate ? { mate: Object.assign({}, sum.mate) } : {}, sum.tieHit ? { tieHit: 1 } : {}, sum.guard ? { guard: sum.guard } : {}, sum.rest ? { rest: 1 } : {}, sum.rev ? { rev: 1 } : {}, sum.lent ? { lent: 1 } : {}, sum.ax ? { ax: clone(sum.ax) } : {}, sum.tr ? { tr: Object.assign({}, sum.tr) } : {}));
+      r.tag ? { tag: Object.assign({}, r.tag) } : {}, r.tags ? { tags: r.tags.map(t => Object.assign({}, t)) } : {}, sum.l18 ? { l18: clone(sum.l18) } : {}, sum.arm ? { arm: 1 } : {}, sum.un ? { un: 1 } : {}, sum.trick ? { trick: sum.trick } : {}, sum.fx ? { fx: 1 } : {}, sum.fxKey ? { fxKey: 1 } : {}, sum.wear ? { wear: Object.assign({}, sum.wear) } : {}, sum.lay ? { lay: sum.lay } : {}, sum.cat ? { cat: sum.cat } : {}, sum.slv ? { slv: 1 } : {}, sum.mate ? { mate: Object.assign({}, sum.mate) } : {}, sum.tieHit ? { tieHit: 1 } : {}, sum.guard ? { guard: sum.guard } : {}, sum.rest ? { rest: 1 } : {}, sum.mark ? { mark: 1 } : {}, sum.rev ? { rev: 1 } : {}, sum.lent ? { lent: 1 } : {}, sum.ax ? { ax: clone(sum.ax) } : {}, sum.tr ? { tr: Object.assign({}, sum.tr) } : {}));
     events.push(Object.assign({ t: 'clash' }, sum, { pHp: P.hp, eHp: E.hp }));
     // v8 唱片籤事件（dev/v8/SPEC.md §2.1）：緊接在 clash 後面。{t:'tag', k, n（實際加減）, to, id（你那張）, hand（第幾手）}
     for (const t of rTags(r)) events.push(Object.assign({ t: 'tag', k: t.k, n: t.n | 0, to: t.to, id: pPlay.card ? pPlay.card.id : null, hand: st.n }, t.cash ? { cash: t.cash } : {}, t.heal ? { heal: t.heal } : {}));

@@ -537,8 +537,10 @@
         if (sx != null && sx < 1) h.sx = Math.max(0, sx);
         return h;
       }
-      function hand(side, arm, what) { var id = sid(side); shop.arm(id, what ? arm : null); shop.hold(id, what || null); }
+      function hand(side, arm, what) { if (pl[side].rest) { arm = what = null; }   // 他停一手（名盤「沒有拍子」）：手上不舉封套、頭上不冒方塊
+         var id = sid(side); shop.arm(id, what ? arm : null); shop.hold(id, what || null); }
       function resolve() { if (it.res) { var r = it.res; it.res = null; r(); } }
+      function badgeOn(s, v, fx) { setBadge(s, pl[s].rest ? null : v, fx); }
       function badgeFx(side, t) {   // 這一格方塊要加的 class（判定 480–560、受擊 560–760、贏家發亮）
         var c = [];
         if (mode === 'tie') { if (t >= RT.judge) c.push('ring'); return c.join(' '); }
@@ -565,7 +567,7 @@
               else sfx('chime', { attr: null });
               resolve();
             });
-            ['e', 'p'].forEach(function (s) { if (t < RT.done) setBadge(s, bv[s], badgeFx(s, RT.done - 1)); else setBadge(s, null); });
+            ['e', 'p'].forEach(function (s) { if (t < RT.done) badgeOn(s, bv[s], badgeFx(s, RT.done - 1)); else setBadge(s, null); });
             if (Wn && t < RT.hit + 900) flagOn(fx, Wn); else flagOff();
           }
           return t < RT.done;
@@ -581,7 +583,7 @@
         });
         if (t >= RT.flip) once('flip', function () { sfx('flip'); });
         // ---- 頭頂方塊：280 出現、1460 收起
-        ['e', 'p'].forEach(function (s) { if (t >= RT.badge && t < RT.done) setBadge(s, bv[s], badgeFx(s, t)); else setBadge(s, null); });
+        ['e', 'p'].forEach(function (s) { if (t >= RT.badge && t < RT.done) badgeOn(s, bv[s], badgeFx(s, t)); else setBadge(s, null); });
         // ---- 判定：剋中＝火花從贏家方塊射到輸家方塊（480–560），560 打中
         if (mode === 'beat' && Wn && t >= RT.judge && t < RT.hit + 60) {
           var bw = badgeAt(Wn), bl = badgeAt(Lo), ex = [bl[0] + dir[Lo] * Math.round(bl[2]), bl[1]];   // 輸家方塊朝唱盤那一邊（dir＝往唱盤的方向）

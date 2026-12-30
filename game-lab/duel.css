@@ -1197,6 +1197,34 @@ html.v9c .dl.v9b.v9open .v9s .nm{font-size:max(12px,calc(var(--v9bw,76px) * .22)
 .dl.v9b .v9bag .pk.pg{cursor:pointer;background:#f4efe4;color:#111;border-style:solid}
 .dl.v9b .tile.v9out .cvw{outline:3px solid var(--v9org,#c25700);outline-offset:-1px}
 .dl.v9b .tile.v9out .cvw .cv{filter:brightness(.6)}
+/* ---- 三十張名盤的另外 18 張（2026-12-31；duel.js chooseOpen／axChips／renderSlot／sideWear） ---- */
+/* 先挑一樣才播：砸場那幾格底下多一條「他 −n」；關門＝三顆屬性鈕 */
+.dl.v9b .v9bag.ch p{padding-right:78px}
+.dl.v9b .v9bag.k3 p{line-height:34px}
+.dl.v9b .v9bag.ch small{max-width:300px;white-space:normal;overflow:visible;text-overflow:clip}
+.dl.v9b .v9bag.sm .pk{height:calc(var(--pw,60px) + 34px)}
+.dl.v9b .v9bag.sm .pk .cv{height:calc(100% - 34px)}
+.dl.v9b .v9bag.sm .pk .cnd{bottom:18px}
+.dl.v9b .v9bag .pk .dm{position:absolute;left:0;right:0;bottom:0;height:18px;background:var(--win,#2e7d52);color:#fff;font:900 13px/18px var(--dl-mono);text-align:center;white-space:nowrap}
+.dl.v9b .v9bag .pk.at{height:52px;background:var(--bc,#111);color:#fff;border-color:var(--bc,#111);font:900 19px/50px var(--dl-zh);text-align:center;letter-spacing:.08em}
+.dl.v9b .v9bag .pk.at[aria-disabled]{background:#e4e4e4;border-color:#c4c4c4;color:#8a8a8a}
+/* 接下來好幾手都有效的那顆小牌子（金色＝名盤） */
+.dl.v9b .nmrow .st>span.s9.g{border-color:var(--gold,#b8860b);background:#fffbe9;color:#5a4a10}
+/* 他停一手（沒有拍子）：封套三張都暗、一條金膠帶橫過去；揭曉時左格是空框；上一手小列那一格寫字 */
+.dl.v9b .v9s .tape.rst{left:3%;right:3%;top:52%;transform:translateY(-50%) rotate(-3deg);font-size:17px;line-height:27px;letter-spacing:.16em}
+.dl.v9b.v9open .v9s .tape.rst{font-size:13px;line-height:19px;top:50%}
+.dl .hint.rest9 .tx{text-decoration:line-through;color:#a0a0a0}
+.dl.v9b .slot.v9rst .cvw .cv{display:block;width:100%;height:100%;box-sizing:border-box;background:none;border:2px dashed #b4b4b4}
+.dl.v9b .slot.v9rst .tape{position:absolute;left:-3%;right:-3%;top:50%;transform:translateY(-50%) rotate(-5deg);background:#f0c75e;color:#111;font:900 17px/28px var(--dl-zh);text-align:center;letter-spacing:.14em}
+.dl .lastplay .lp.rst{cursor:default}
+.dl .lastplay .lp.rst:active{background:#f3f2ef}
+.dl .lastplay .lp.rst .lpc{box-sizing:border-box;border:1px dashed #b4b4b4}
+.dl-rc .rc-row .sd.rst{font-weight:700;color:#666;white-space:nowrap}
+/* 借來的那張：左下那個位置寫「借來的」（它沒有片況，不跟貼紙搶） */
+.dl .tile .lnt{position:absolute;left:0;bottom:0;z-index:5;background:#f0c75e;color:#111;font:700 12px/16px var(--dl-zh);padding:0 4px;white-space:nowrap;pointer-events:none}
+/* 名盤那一下讓台上別張播壞了：裂開的封面蓋在那一格上（換手就換掉） */
+.dl.v9b .tile.v9bk .cv{filter:brightness(.5) grayscale(1)}
+.dl.v9b .tile .v9brk{position:absolute;left:0;top:0;width:100%;height:100%;z-index:2}
 /* ---- 天賦樹（2026-12-30；duel.js trChips／trStamp／ledgerOf）：你那一列的小牌子（那一派的顏色；還沒亮＝虛線）、封面上的章、算式裡那幾顆、點開的說明小框 ---- */
 .dl.v9b .nmrow .st>span.s9{border:1.5px solid var(--h,#c11628);background:var(--h,#c11628);color:#fff;letter-spacing:.02em;font-size:12px;white-space:nowrap;cursor:pointer}
 .dl.v9b .nmrow .st>span.s9.c{border-color:var(--c,#1f5fae);background:var(--c,#1f5fae)}
