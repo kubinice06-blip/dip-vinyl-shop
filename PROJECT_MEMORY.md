@@ -8,6 +8,21 @@
 - **主要檔案**：`batch-progress/media-gaps-20261223/`（`pv-song*.mjs`、`pv-song.jsonl`、`pv-song-reject.json`、`yt-manual.json`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`scripts/build-apple-audio-runtime-map.mjs`、`scripts/fetch-apple-album-urls.mjs`、`scripts/popular-preview.mjs`。
 - **驗證**：434 個新試聽檔全部可連；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
 
+### 2026-12-30｜dip-vinyl-shop｜心情選歌改成五題綜合評分，換掉 68 份不準的解答
+
+- 店主玩過「每一題變成解答裡的一句」那版：**「不太準 上一輪還準一點 我覺得用綜合評分是不是比較好 這樣前幾個回答也不會浪費？」**
+- **新規則**：
+  - 前三題各帶出一個心情，五題一起替這三個加分，最高分的就是解答。按「不像我」換第二高的。
+  - 停特別久或改過答案的那題，分數算兩倍。最後一題直接問心裡在想什麼，給最重。
+  - 解答最上面多一塊計分板，從第一題到最後一題一題一題加上去。「怎麼看出來的」列出五題各加了幾分。
+  - 上一版的三句（別人眼中的你、你自己知道、順便看出來的）拿掉：一句只靠一個答案在猜，多猜就多錯。
+- **不準的主因是解答**：找 36 個假的玩家盲評，最差的 49 份只有 13% 覺得有中，毛病都是猜太細的習慣、猜他有某個人；改寫成大家都有過的心情以後是 47%。再挑 36 份弱的改一次，輸給舊版的 7 份換回來。前後換掉 68 份，題目、選項、唱片都沒動。
+- **同一批人比**（第一次有中／兩次內有中／完全不像）：他說還準一點的那版 58%／73%／20%，現在 73%／89%／9%。店主之前真的按「有中」的兩局，新算法給的還是同一個心情。
+- 每個選項跟解答都標了「底」（十六種心事），算法在 `score.mjs`，寫法跟對照表在 `MOOD_QUIZ_PLAN.md` §0。
+- **只在試玩頁跟給朋友的那一頁，網站沒有動。**
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`score.mjs` 新增、`dig.txt`、`dig.mjs`、`page/game.js`、`page/game.css`、`page/template.html`、`page/friend.html`、`page/build.mjs`）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：36 條、144 份解答的規則檢查通過，心情、標題、唱片都不重複；抽四萬局，分數加起來都對、第一名沒有打平過、144 份都當過第一名；五題換掉任何一題，計分板都會變（追問 96%，其他 99% 以上）。走法、抓題、輪題、存票、複製結果、改字、舊玩法、聲音、四種寬度、手機一頁看得完，兩頁全部重跑都過。
+
 ### 2026-12-30｜dip-vinyl-shop＋KV｜補 Spotify 連結 w89：新增 122 張，改正 2 個試聽
 
 - **摘要**：用 Apple 正式盤名搜 Spotify，文字搜尋做完，條碼還有 130 張。缺口 3,702 → **3,580**（卡池 23,286）。剩下的多半是 Apple 沒配到、也沒有候選的卡（2,273 張）。

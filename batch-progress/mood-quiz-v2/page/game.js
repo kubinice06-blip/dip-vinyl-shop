@@ -1,10 +1,11 @@
-/* ── 跳針版。三題 → 看他卡在哪一題 → 往那裡再問兩題 → 解答。五題都要用到：沒被挑到的兩題，選得快的給「別人眼中的你」，慢的給「你自己知道」；第四題給「順便看出來的」；第五題決定心情跟唱片 ──
+/* ── 跳針版。三題 → 看他卡在哪一題 → 往那裡再問兩題 → 五題加起來算分數 → 解答。怎麼算分數在 ../score.mjs，前三題各帶出一個心情，五題一起加分，最高分的就是解答，不像我就換第二高分的 ──
    試玩頁跟給朋友的那一頁共用這一份，build.mjs 會塞進去。外面要先有：$ esc store shuf、D.q（題目）、DG（追問跟解答）、SEEN（玩過的題目，排後面）、tab（現在在哪一頁）、show（換畫面）、
    tail（解答最下面的按鈕）、over（按完有中或不像我以後放什麼）、vote（把那一票記下來）、act（按到自己加的按鈕）、more（換新版的時候還要一起留著的東西） */
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
-const NTH = ['第一題', '第二題', '第三題'], RING = ['#ff7fb0', '#7bc96f', '#7fa7c9'], calm = matchMedia('(prefers-reduced-motion:reduce)');
+/*SCORE*/
+const NTH = ['第一題', '第二題', '第三題', '追問', '最後一題'], RING = ['#ff7fb0', '#7bc96f', '#7fa7c9'], calm = matchMedia('(prefers-reduced-motion:reduce)');
 const CN = n => n === 2 ? '兩' : (n > 19 ? '二' : '') + (n > 9 ? '十' : '') + (n % 10 ? NUM9[n % 10 - 1] : ''), NUM9 = '一二三四五六七八九';
-let S = null, wait = 0, off = 0;      // S 這一局：qs 三題、pick 選了什麼、ms 想多久、chg 本來選什麼、k 卡在第幾題、why 怎麼看出來的、two 另外兩題（快的在前）
+let S = null, wait = 0, off = 0;      // S 這一局：qs 三題、pick 選了什麼、ms 想多久、chg 本來選什麼、k 卡在第幾題、why 怎麼看出來的、sum 五題加起來的分數、g 第幾次猜
 let DQ = store.get('mt-dq', []).filter(id => DG.ids.includes(id)), LAST = store.get('mt-last', SEEN);      // 還沒出過的題目、上一局出的三題
 function dealQ() {      // 一局抽三題，全部輪完才會再看到一樣的
   if (DQ.length < 3) { const L = shuf(DG.ids); DQ = [...L.filter(x => !LAST.includes(x)), ...L.filter(x => LAST.includes(x))]; }
@@ -76,41 +77,44 @@ function tap(b) {      // 選完先回他一句，這時候還可以改；同一
 }
 function next() { clearTimeout(wait); if (S?.at !== 'ask') return; S.n++; S.n === 3 ? skip() : S.n === 5 ? fin() : digAsk(); }
 const FAR = 9e4;
-/* 另外兩題也有話講。選得快的，是他不用想就給別人看的；慢的，是他想過的 */
-const pair = () => S.two ??= [0, 1, 2].filter(i => i !== S.k).sort((a, b) => (S.ms[a] > FAR ? 1e9 : S.ms[a]) - (S.ms[b] > FAR ? 1e9 : S.ms[b]));
-const three = () => { const [a, b] = pair().map(i => DG.b[S.qs[i].id + '-' + S.pick[i]]); return [['別人眼中的你', a.f], ['你自己知道', b.p], ['順便看出來的', S.b.r[S.pick[3]]]]; };
+/* 五題加起來：三個心情，分數高的在前面。p 是每一題各加了幾分 */
+const sum = () => S.sum ??= tally(DG.b, S.qs.map((q, i) => q.id + '-' + S.pick[i]), S.k, S.pick[3], S.pick[4], S.jump), cur = (g = S.g) => { const x = sum()[g - 1]; return DG.b[x.k].end[x.i]; };
 function judge() {      // 改過答案的先算；不然看誰想得特別久（第一題要暖身、字多的要讀比較久，先扣掉；停超過一分半當作去忙別的了）
   const c = [2, 1, 0].find(i => S.chg[i] !== undefined), W = S.ms.map((t, i) => (t > FAR ? 0 : t) - (S.qs[i].q + S.qs[i].o.join('')).length * 55 - (i ? 0 : 1200)), L = [0, 1, 2].sort((a, b) => W[b] - W[a]), m = S.ms[L[0]], gone = Math.max(...S.ms) > FAR, top = [1, 2].every(i => m >= S.ms[i] || S.ms[i] > FAR);      // 講他停很久，就要真的比後面兩題都久
   return c !== undefined ? [c, 'chg'] : [L[0], top && m >= 2500 && W[L[0]] - W[L[1]] >= 900 ? 'slow' : gone ? 'gone' : Math.max(...S.ms) < 4000 ? 'fast' : 'even'];
 }
 function skip() {
-  [S.k, S.why] = judge(); S.two = null; pair(); S.key = S.qs[S.k].id + '-' + S.pick[S.k]; S.b = DG.b[S.key]; S.at = 'skip'; S.jump = S.why === 'chg' || S.why === 'slow'; S.s0 = performance.now(); DK.hop = 0; new Image().src = `c/x-${S.key}.jpg`;
+  [S.k, S.why] = judge(); S.sum = null; S.key = S.qs[S.k].id + '-' + S.pick[S.k]; S.b = DG.b[S.key]; S.at = 'skip'; S.jump = S.why === 'chg' || S.why === 'slow'; S.s0 = performance.now(); DK.hop = 0; S.qs.forEach((q, i) => new Image().src = `c/x-${q.id}-${S.pick[i]}.jpg`);
   const N = NTH[S.k], o = S.qs[S.k].o, s = S.ms[S.k] / 1000, t = Math.floor(s / 1.8), a = S.chg[S.k], b = S.pick[S.k];
-  const L = S.why === 'chg' ? ['跳針了。', ...a === b ? [`${N}，你換過一次，又換回來。`] : [`${N}，你改過答案。`, `本來選「${o[a]}」，後來換成「${o[b]}」。`]] : S.why === 'slow' ? ['跳針了。', s < 20 ? `${N}，你想了 ${Math.round(s)} 秒。` : `${N}，你停了很久。`, ...t > 1 ? [`唱片都轉了${CN(t)}圈。`] : []] : S.why === 'fast' ? ['三題都選得很快。', '快成這樣，有一點可疑。', `那就挑${N}來問。`] : S.why === 'gone' ? ['中間好像去忙別的了。', `那就從${N}問起。`] : ['沒有跳針。', '你藏得很好。', `那就從${N}問起。`]; L.push('其他的我先記著。');
+  const L = S.why === 'chg' ? ['跳針了。', ...a === b ? [`${N}，你換過一次，又換回來。`] : [`${N}，你改過答案。`, `本來選「${o[a]}」，後來換成「${o[b]}」。`]] : S.why === 'slow' ? ['跳針了。', s < 20 ? `${N}，你想了 ${Math.round(s)} 秒。` : `${N}，你停了很久。`, ...t > 1 ? [`唱片都轉了${CN(t)}圈。`] : []] : S.why === 'fast' ? ['三題都選得很快。', '快成這樣，有一點可疑。', `那就挑${N}來問。`] : S.why === 'gone' ? ['中間好像去忙別的了。', `那就從${N}問起。`] : ['沒有跳針。', '你藏得很好。', `那就從${N}問起。`]; L.push(S.jump ? '這題分數算兩倍，其他兩題也會算進去。' : '其他兩題也會算進去。');
   $('step').textContent = ''; $('skip').className = 'seq'; $('skip').innerHTML = L.map((x, i) => `<p${i ? '' : ' class="big"'} style="--i:${i ? .5 + i * .8 : .25}">${cut(x)}</p>`).join('') + `<button type="button" class="go" id="dig" style="--i:${.5 + L.length * .8}">再問你兩題</button>`; show('skip'); $('skip').classList.remove('in');
   $('deck').classList.remove('jolt'); if (S.jump) { void $('deck').offsetWidth; $('deck').classList.add('jolt'); stuck(); }
 }
 async function fin() {      // 最後一題選完先不說話，唱片慢慢停下來
-  const me = S, m = new Image(); S.at = 'end'; slow(); S.e = S.pick[4]; S.g = 1; $('step').textContent = ''; $('hear').textContent = ''; show(''); m.src = `c/x-${S.key}.jpg`;
+  const me = S, m = new Image(); S.at = 'end'; slow(); S.g = 1; $('step').textContent = ''; $('hear').textContent = ''; show(''); m.src = `c/x-${cur().k}.jpg`;
   await Promise.all([rest(1700), Promise.race([m.decode().catch(() => 0), new Promise(r => setTimeout(r, 3000))])]); if (S === me) digPut(1);
 }
 const cut = t => esc(t).replace(/[^，。、？]+[，。、？]*」?/g, m => `<span class="cl">${m}</span>`);
 const im2 = e => `<span class="im" role="img" aria-label="${esc(e.a)}《${esc(e.b)}》封面" style="background-image:url(c/x-${e.k}.jpg);background-size:200% 200%;background-position:${e.n % 2 * 100}% ${(e.n >> 1) * 100}%"></span>`;
+const board = still => {      // 計分板：三個心情照題目的順序排，一題一題加上去
+  const L = sum(), top = L[0].s, w = (x, n) => (x.p.slice(0, n).reduce((a, b) => a + b, 0) / top * 100).toFixed(1) + '%';
+  return `<p class="lead" id="sumt"${still ? '' : ' style="--i:0"'}>${still ? '' : NTH.map((t, i) => `<span aria-hidden="true" style="--i:${i * .5}">${t}</span>`).join('')}<b>五題加起來</b></p><ol id="sum"${still ? ' class="still"' : ''}>${[...L].sort((a, b) => a.q - b.q).map(x => { const n = L.indexOf(x) + 1; return `<li class="${n === S.g ? 'win' : n < S.g ? 'no' : ''}"><span>${esc(DG.b[x.k].end[x.i].mood)}</span><i style="--a:${w(x, 1)};--b:${w(x, 2)};--c:${w(x, 3)};--d:${w(x, 4)};--w:${w(x, 5)}"></i><b>${x.s}<small>分</small></b></li>`; }).join('')}</ol>`;
+};
 const how = d => {
-  const N = NTH[S.k], ms = S.ms.slice(0, 3).map(t => t > FAR ? 0 : t), top = Math.max(...ms), long = S.why === 'slow' && S.ms[S.k] < top, [quick] = pair();
-  return `<details id="how"${d}><summary>怎麼看出來的</summary><div>${S.qs.map((q, i) => `<div class="bar${i === S.k ? ' hit' : ''}"><b>${i === S.k ? '從這裡問下去' : i === quick ? '別人眼中的你' : '你自己知道'}</b><span>${esc(q.o[S.pick[i]])}</span><span>${S.ms[i] > FAR ? '去忙別的了' : (S.ms[i] / 1000).toFixed(1) + ' 秒'}</span><i style="--w:${Math.max(2, ms[i] / top * 100).toFixed(1)}%"></i></div>`).join('')}${[3, 4].map(n => `<div class="bar"><b>${n > 3 ? '你現在的心情' : '順便看出來的' + (S.g > 1 ? '，第二次也是照這題猜的' : '')}</b><span>${esc(S.b.o[n - 3][S.pick[n]])}</span></div>`).join('')}
-<p>${S.why === 'chg' ? `${N}換過答案，所以往那裡問。` : S.why === 'slow' ? `${N}停得特別久，所以往那裡問。${long ? '第一題大家都會比較慢，字多的也要讀比較久，這些有先扣掉。' : ''}` : S.why === 'gone' ? `有一題放太久，沒有算，${N}是從剩下的挑的。` : `沒有哪一題停得特別久，${N}是從裡面挑的。`}剩下兩題，選得快的，是你平常給別人看的，選得慢的，是你想過的。</p><p>一百多年前榮格做過一個測驗，念一個字，請人說第一個想到的。停得特別久的，還有第二次說得不一樣的，他就往那裡問下去。這裡學的就是那一招。</p></div></details>`;
+  const L = sum(), O = [...S.qs.map((q, i) => q.o[S.pick[i]]), ...[0, 1].map(n => S.b.o[n][S.pick[n + 3]])], sec = i => S.ms[i] > FAR ? '去忙別的了' : (S.ms[i] / 1000).toFixed(1) + ' 秒', N = NTH[S.k];
+  return `<details id="how"${d}><summary>怎麼看出來的</summary><div>${O.map((o, i) => `<div class="bar${i === S.k ? ' hit' : ''}"><b>${NTH[i]}${i > 2 ? '' : '，' + sec(i)}${i === S.k && S.jump ? '，算兩倍' : ''}</b><span>${esc(o)}</span><em>${L.filter(x => x.p[i]).sort((a, b) => b.p[i] - a.p[i]).map(x => `<span class="cl">${esc(DG.b[x.k].end[x.i].mood)} +${x.p[i]}</span>`).join('　')}</em></div>`).join('')}
+<p>前三題每一題帶出一個心情，五題再一起替這三個加分，最高分的就是你的。${S.why === 'chg' ? `${N}換過答案，所以往那裡問，分數也算兩倍。` : S.why === 'slow' ? `${N}停得特別久，所以往那裡問，分數也算兩倍。` : S.why === 'gone' ? `有一題放太久，時間沒有算，${N}是從剩下的挑來問的。` : `沒有哪一題停得特別久，${N}是從裡面挑來問的。`}</p><p>一百多年前榮格做過一個測驗，念一個字，請人說第一個想到的。停得特別久的，還有第二次說得不一樣的，他就往那裡問下去。這裡學的就是那一招。</p></div></details>`;
 };
 function digPut(go) {
-  const e = S.b.end[S.e], el = $('res2'), again = S.g > 1, z = again ? 0 : 5; S.at = 'done'; const on = i => go ? ` style="--i:${i}"` : '', at = i => on(i + z); el.className = go ? 'seq' : ''; el.style.setProperty('--z', z);
-  el.innerHTML = `<dl id="three"${on(-9)}>${three().map(([t, x], i) => `<div${on(again ? -9 : .2 + i * 1.6)}><dt>${t}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>${again ? `<p id="oh"${at(0)}>那我再猜一次。</p>` : ''}<p class="lead"${at(.2)}>你現在的心情</p><h2 id="mood"${at(.35)}>${esc(e.mood)}</h2><p id="say2"${at(1)}>${cut(e.say)}</p><p id="txt2"${at(1.6)}>${esc(e.now)}</p>
+  const e = cur(), el = $('res2'), again = S.g > 1, z = again ? 0 : 3; S.at = 'done'; const on = i => go ? ` style="--i:${i}"` : '', at = i => on(i + z); el.className = go ? 'seq' : ''; el.style.setProperty('--z', z);
+  el.innerHTML = `${board(again || !go)}${again ? `<p id="oh"${at(0)}>那我再猜一次。</p>` : ''}<p class="lead"${at(.2)}>你現在的心情</p><h2 id="mood"${at(.35)}>${esc(e.mood)}</h2><p id="say2"${at(1)}>${cut(e.say)}</p><p id="txt2"${at(1.6)}>${esc(e.now)}</p>
 <div id="rec2"${at(2.3)}><div class="slip"><canvas class="disc" width="96" height="96"></canvas>${im2(e)}</div><div><p id="who">${esc(e.a)}《${esc(e.b)}》 <small>${esc(e.y)}</small></p><p id="al2">${esc(e.al)}</p></div></div>
 ${S.said ? over() : `<div id="vote"${at(3)}><button type="button" data-v="1">有中</button><button type="button" data-v="0">${S.g > 1 ? '還是不像' : '不像我'}</button></div>`}${how(at(3.3))}${tail(at(3.3))}`;
   const g = el.querySelector('.disc').getContext('2d'), m = g.createImageData(96, 96); vinyl(m.data, 96, 96, 48, 47, -.6, DK.on, -1); g.putImageData(m, 0, 0); if (go) { show('res2'); el.classList.remove('in'); again ? $('oh').scrollIntoView() : scrollTo({ top: 0 }); }
 }
 $('res2').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) { if (!e.target.closest('details')) $('res2').className = ''; return; } if (b.dataset.do) return b.dataset.do === 'more' ? digStart() : act(b); const ok = b.dataset.v === '1'; vote(ok);
-  if (!ok && S.g === 1) { const a = S.b.lean[S.pick[3]]; S.no = S.e; S.e = a === S.e ? (a + 1) % 4 : a; S.g = 2; return digPut(1); }      // 第二次照追問那題猜
+  if (!ok && S.g === 1) { S.g = 2; return digPut(1); }      // 第二次猜分數第二高的
   S.said = ok ? 'yes' : 'no'; $('vote').outerHTML = over(); const p = $('said').querySelector('[role=status]'), t = p.textContent; p.textContent = ''; p.textContent = t; $('said').querySelector('button')?.focus({ preventScroll: true });
 });
 $('drop').onclick = () => digStart(1); $('skip').addEventListener('click', e => { if (e.target.id === 'dig' && S?.at === 'skip') digAsk(); });
@@ -120,6 +124,6 @@ document.addEventListener('visibilitychange', () => document.hidden ? pause() : 
 try { window.claude?.hot?.snapshot?.(() => ({ ...more(), s: S && S.at !== 'end' ? { ...S, qs: S.qs.map(q => q.id), b: 0 } : null })); } catch (e) {}
 function backIn(d) {
   const s = d?.s, qs = s?.qs?.map(id => D.q.find(q => q.id === id)); if (!qs || !qs.every(Boolean) || s.n > 2 && !DG.b[s.key]) return false;
-  S = { ...s, qs, b: DG.b[s.key], ms: [...s.ms], pick: [...s.pick].map(x => x ?? undefined), chg: [...s.chg].map(x => x ?? undefined) }; DK.spin = 1; DK.on = RING.map((c, i) => S.pick[i] === undefined ? 0 : c);
+  S = { ...s, qs, b: DG.b[s.key], sum: null, ms: [...s.ms], pick: [...s.pick].map(x => x ?? undefined), chg: [...s.chg].map(x => x ?? undefined) }; DK.spin = 1; DK.on = RING.map((c, i) => S.pick[i] === undefined ? 0 : c);
   if (S.at === 'done') { digPut(0); show('res2'); } else if (S.at === 'skip') skip(); else { S.pick.length = S.n; S.ms.length = S.n; digAsk(); } return true;
 }
