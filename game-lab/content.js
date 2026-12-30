@@ -4708,7 +4708,7 @@
     first: { hall: "michael jackson|thriller", pearl: "fraction|moon blood", heresy: "discharge|hear nothing see nothing say nothing" },   // 那一派只有第一張的人，第一次拿到的固定這一張（一句話就懂的先來）；之後不照順序
     openAt: 1,        // 第幾位客人開場，台上就是開局那五張（老闆送的；店主「教學送的後來也沒有出現在遊戲裡」）。拿掉＝照舊洗
     abil: {
-      "radiohead|ok computer": { id: 'okc-airbag', name: '安全氣囊', text: '補回這場最痛的那一下，2 到 4 聲望。', short: '補回聲望', timing: 'hand', op: 'heal', params: { n: 2, back: true, cap: 4 }, hold: null },
+      "radiohead|ok computer": { id: 'okc-airbag', name: '安全氣囊', text: '補回這場最痛的那一下，3 到 5 聲望。', short: '補回聲望', timing: 'hand', op: 'heal', params: { n: 3, back: true, cap: 5 }, hold: null },
       "bob marley & the wailers|exodus": { id: 'exodus-lights-out', name: '調暗燈光', text: '他說要出的不准出，換一張說實話。', short: '他得換一張', timing: 'hand', op: 'resay', params: { honest: true }, hold: null, fact: '專輯裡的〈Turn Your Lights Down Low〉：把他亮出來的那一張燈關掉。' },
       "barney wilen|zodiac": { id: 'zodiac-borrow', name: '黃道借星', text: '下一次你剋他，一定剋得動，照兩張裡比較多的星數扣。', short: '一定剋得動', timing: 'hand', op: 'theirStar', params: { stay: true }, hold: null },
       "高柳昌行|eclipse-侵蝕": { id: 'takayanagi-erode', name: '侵蝕', text: '拿走他手上最大的一張，這場不還他，再扣 3 聲望。', short: '拿走 1 張', timing: 'hand', op: 'deckCut', params: { n: 1, hit: 3 }, hold: null },

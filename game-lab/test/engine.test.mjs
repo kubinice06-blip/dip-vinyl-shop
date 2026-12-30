@@ -12186,7 +12186,7 @@ section('71 v10 名盤融進牌桌（店主 2026-12-22；content C.v9.ace）：�
           const hp0 = d.p.hp, e0 = d.e.hp, h0 = d.e.hand.length, r0 = d.rng, tot0 = rec(d), side = v0.apex.side, banId = L.op === 'resay' ? d.e.hand[v0.raise != null ? d.plan.ri : EN.view(d).raise] : null;
           const c2 = cl(d), a2 = EN.activateApex(c2), ev = EN.activateApex(d)[0], v1 = EN.view(d); chk(J(a2[0]) === J(ev) && J(c2) === J(d), '存檔再讀回來用＝一樣', id); chk(d.rng === r0, '用名盤不取亂數', id);
           uses++; used++; Z.uses++; if (side === 'B') Z.b++; if (used === 2) Z.two++;
-          if (ev.op === 'heal') { const w = Math.max(...d.log.map(l => l.toP | 0), 0), want = Math.max(2, Math.min(4, w)); chk(L.from === hp0 && L.to === d.p.hp && d.p.hp === Math.min(d.p.max, hp0 + want) && ev.heal === d.p.hp - hp0, '回聲望：補回這場最痛的那一下，2 到 4；寫的跟真的一樣', [id, hp0, d.p.hp, w, L]); }
+          if (ev.op === 'heal') { const w = Math.max(...d.log.map(l => l.toP | 0), 0), want = Math.max(3, Math.min(5, w)); chk(L.from === hp0 && L.to === d.p.hp && d.p.hp === Math.min(d.p.max, hp0 + want) && ev.heal === d.p.hp - hp0, '回聲望：補回這場最痛的那一下，2 到 4；寫的跟真的一樣', [id, hp0, d.p.hp, w, L]); }
           if (ev.op === 'resay') {      // v143：手上有別種就一定換成別種；「他得換…」寫的就是他會換的那幾種
             const B = [d.e.ban, d.e.ban0].filter(Number.isInteger), ty = d.e.hand.map(c => c && (c.tier ? v1.eBacks.find(b => b && b.ace).a : EN.backOf(c))), T = B.map(k => ty[k]), M = ty.filter((a, k) => a && !B.includes(k) && !T.includes(a));
             Z.oth = (Z.oth | 0) + (M.length ? 1 : 0); Z.to = (Z.to | 0) + (L.to.length ? 1 : 0); chk(!M.length || !T.includes(d.plan.attr), '那張不准出＝手上有別種就換成別種', [id, ty, B, d.plan.attr]);

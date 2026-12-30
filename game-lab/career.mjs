@@ -30,6 +30,9 @@
 //     花點改成買板子：--board fav=<箱|auto>,find=<格>,kit=<格>（預設 fav=auto,find=keep,kit=cash；auto＝唱片櫃擁有最多張的那一箱，每趟結束重挑一次；
 //     只寫 --board none＝板子留空＝只剩階梯與抽盤）。每趟結束：等級到了就挑本命、照 find → kit 的順序買得起就買（買了直接在用）、Lv20 起點數夠再點備用說情；
 //     開局 talentArgs(C, cr, {owned: 唱片櫃})（多回 board）；結算 boardRecord（本命履歷）。JSON 每趟多 board（有本命／開了 find／開了 kit 的帳號比例）。
+//   天賦樹（dev/v10/TREE.md；C.v9.tal.rules.fac 開著＝出貨）：每趟結束照 tr9Gain 存三派的點數、樂歷開到哪就點到哪（一格點滿再點下一格；第三、五層照 --pick 挑）；
+//     --pick hall=long+mix,pearl=two+flip,heresy=ramp+pent（預設）；--rotate＝每一趟換一派（三棵輪流練）；--notree＝點數照存、格子不點（對照）。
+//     多印：開這一派那一棵有幾點、三棵合計幾點、第幾趟拿到第 1／4／8／12／16 點（JSON 每趟多 pt、ptAll）
 //     --v9 off＝這支模擬把 C.v9.on 關掉＝改版前的舊七條天賦（G2／G3 的舊基準就是這樣跑）。沒有 --v9 清單（career 本來就沒有 --v7／--v8）
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -85,6 +88,10 @@ const BOARD_WANT = (() => {
   }
   return b;
 })();
+// 天賦樹：花點的順序（見檔頭）
+const T9 = EN.tr9View && EN.tr9View(C, { xp: 0 }, 'hall') ? C.v9.tal.fac : null, NOTREE = argv.includes('--notree'), ROTATE = argv.includes('--rotate');
+const T9PICK = Object.fromEntries(arg('pick', 'hall=long+mix,pearl=two+flip,heresy=ramp+pent').split(',').map(x => { const [t, v] = x.split('='); return [t, (v || '').split('+')]; }));
+if (T9) for (const t of Object.keys(T9PICK)) if (!TIERS.includes(t) || T9PICK[t].some(id => !T9.nodes[t][id])) { console.error('--pick：' + t + ' 沒有這一格'); process.exit(2); }
 if (GATE != null) {                                                   // 試算：戰力類改成 Lv GATE 開（talents 陣列整個換）
   const K = EN.careerCfg(C);
   C.career.talents = K.talents.map(T => ['atk', 'def', 'hp', 'xp', 'rare'].includes(T.id) ? Object.assign({}, T, { open: GATE }) : T);
@@ -130,6 +137,17 @@ function spend(cr) {
   }
 }
 
+// 天賦樹：這一趟剋中的存進三派（ui careerRecord 同一支 tr9Gain），開著的層一格一格點滿；二選一那兩層只點 --pick 挑的
+function spend9(cr, ace, sum, xp) {
+  if (!T9 || CONTROL) return; const g = EN.tr9Gain(C, cr, ace, sum.hits, xp); if (g) cr.pts = g.pts;
+  if (NOTREE) return;
+  for (const t of TIERS) for (const R of EN.tr9View(C, cr, t).rows) if (R.open) for (const N of R.nodes) {
+    if (R.one && !(T9PICK[t] || []).includes(N.id)) continue;
+    for (let n = N.k; n < N.max; n++) { const r = EN.tr9Buy(C, cr, t, N.id); if (!r.ok) break; cr.board = r.career.board; }
+  }
+}
+const pt9 = (cr, t) => (T9 ? EN.tr9View(C, cr, t).pts.n : 0);
+
 // 派樹（棒三）：照 TREE_ORDER 點；點不起（points）就存著，前置／熟練不到（need／prof）跳過
 function spendTree(cr, ace) {
   if (!TREE || CONTROL) return;
@@ -170,8 +188,9 @@ function radioSmart(run) {
   if (run.money + earn < price) return;
   ok(EN.choose(run, C, ch), 'radio buy', ch);
 }
+const aceOf = (c, r) => ACE || TIERS[(ROTATE ? c + r : c) % 3];
 function oneRun(pol, c, r, cr) {
-  const ace = ACE || TIERS[c % 3], prologue = r === 1;
+  const ace = aceOf(c, r), prologue = r === 1;
   const tier = TIERPOL ? EN.trialPick(C, cr.trial) : TIER;
   const o = { seedKey: 'car-' + c, runNo: r, ace, prologue, tier, relics: prologue ? [] : cr.relics.slice(0, 3),
     bestFar: cr.best, chestDry: cr.chestDry, safety: r === 1 || cr.prevEnd < 10 };
@@ -217,7 +236,7 @@ function oneRun(pol, c, r, cr) {
   }
   return { end, g, tier, passed: end >= EN.TRIAL_PASS, opened: tr ? tr.opened : 0, open: TIERPOL ? cr.trial.open : 0, tal: o.facTal || null,
     relics: run.relics.slice(0, 3), chestDry: run.chestDry | 0, seeds: (run.seeds || []).length, relicPick: run.relicPick | 0, talent: run.talent || null, hp0: o.prologue ? null : run.maxHp,
-    board: EN.talBoard(run) };
+    board: EN.talBoard(run), sum };
 }
 
 // ---------------- 多趟 ----------------
@@ -230,7 +249,7 @@ const report = { ...(TALK ? { board: BOARD_WANT } : {}), args: argv, NC, NR, CAP
 const pf = arg('progress', null);                                       // 進度：每個策略跑完寫一行（容器重啟時看跑到哪）
 for (const pol of POLS) {
   const W = Array.from({ length: NR }, () => ({ end: [], gain: [], base: [], route: [], raw: [], low: [], lv: [], lvEnd: [], first: [], spent: [], power: [], t: {}, smax: [], rp: [], seeds: [], drawn: [], owned: [], lv8: [],
-    tier: [], open: [], pass: [], tpts: [], tnodes: [], ace: [], bd: [] }));
+    tier: [], open: [], pass: [], tpts: [], tnodes: [], ace: [], bd: [], pt: [], ptAll: [] }));
   const tal = ['atk', 'def', 'hp', 'plea', 'xp', 'rare', 'money', 'pay'];
   for (let c = C0I; c < C0I + NC; c++) {
     const cr = { key: 'car-' + c, xp: 0, spent: {}, off: false, drawn: [], owned: new Set(), relics: [], best: 0, prevEnd: 99, chestDry: 0, respecced: false,
@@ -244,7 +263,7 @@ for (const pol of POLS) {
       for (const k of tal) (w.t[k] = w.t[k] || []).push(t[k] | 0);
       w.power.push(POWER.some(k => t[k] > 0) ? 1 : 0); w.lv8.push(lv0 >= 8 ? 1 : 0);
       w.smax.push(args.seedMax || CFG.seedMax); w.rp.push(args.relicPick > 1 ? 1 : 0); w.seeds.push(x.seeds); w.owned.push(cr.owned.size);
-      const ace = ACE || TIERS[c % 3]; w.ace.push(ace); w.tier.push(x.tier); w.open.push(x.open); w.pass.push(x.passed ? 1 : 0);
+      const ace = aceOf(c, r); w.ace.push(ace); w.pt.push(pt9(cr, ace)); w.ptAll.push(TIERS.reduce((s, t) => s + pt9(cr, t), 0)); w.tier.push(x.tier); w.open.push(x.open); w.pass.push(x.passed ? 1 : 0);
       w.tnodes.push(x.tal ? Object.values(x.tal).reduce((a, b) => a + b, 0) : 0); w.tpts.push(TREE ? EN.treePoints(C, cr, ace).spent : 0);
       w.bd.push(x.board || {});
       cr.relics = x.relics; cr.chestDry = x.chestDry; cr.prevEnd = x.end; cr.best = Math.max(cr.best, x.end);
@@ -256,7 +275,7 @@ for (const pol of POLS) {
         cr.drawn.push(n);
       }
       w.drawn.push(cr.drawn.length);
-      spend(cr);
+      spend9(cr, ace, x.sum, x.g.total); spend(cr);
       if (FAC) { cr.prof = EN.profGain(C, cr.prof, ace, x.g.total).prof; spendTree(cr, ace); }   // 棒三：熟練度（ui careerRecord 照記）＋派點
     }
   }
@@ -270,6 +289,7 @@ for (const pol of POLS) {
       gain: Math.round(mean(w.gain)), base: Math.round(mean(w.base)), route: Math.round(mean(w.route)), raw: Math.round(mean(w.raw)), low: mean(w.low), ends: w.end,
       lvEnd: +mean(w.lvEnd).toFixed(2), lvEnd2: share(w.lvEnd, l => l >= 2), lvEnd3: share(w.lvEnd, l => l >= 3), first: mean(w.first), gains: w.gain,
       tier: +mean(w.tier).toFixed(2), open: +mean(w.open).toFixed(2), pass: mean(w.pass), tnodes: +mean(w.tnodes).toFixed(2), tpts: +mean(w.tpts).toFixed(2), aces: w.ace,
+      ...(T9 ? { pt: +mean(w.pt).toFixed(2), ptAll: +mean(w.ptAll).toFixed(2), pts: w.pt } : {}),
       ...(TALK ? { board: Object.fromEntries(TALK.rows.map(R => [R.id, +mean(w.bd.map(b => (b[R.id] ? 1 : 0))).toFixed(3)])) } : {}),
       byAce: Object.fromEntries(TIERS.map(t => { const e = w.end.filter((v, k) => w.ace[k] === t); return [t, e.length ? +mean(e).toFixed(2) : null]; })) };
   });
@@ -289,6 +309,8 @@ for (const pol of POLS) {
       console.log(`| ${x.run} | ${TREE ? x.tnodes.toFixed(1) + '／' + x.tpts.toFixed(1) + ' | ' : ''}${TIERPOL ? x.tier.toFixed(2) + '／' + x.open.toFixed(2) + '／' + (100 * x.pass).toFixed(1) + '% | ' : ''}${TIERS.map(t => x.byAce[t] == null ? '—' : x.byAce[t].toFixed(1)).join('／')} |`);
   }
   if (TALK && !CONTROL) console.log(`\n${pol} v9 天賦（板子 ${JSON.stringify(BOARD_WANT)}）：開局帶著的帳號比例（${TALK.rows.map(R => R.id).join('／')}）` + out.filter(x => [2, 3, 5, 10, 20, 30].includes(x.run)).map(x => `　第 ${x.run} 趟 ${TALK.rows.map(R => (100 * x.board[R.id]).toFixed(0) + '%').join('／')}`).join(''));
+  if (T9 && !CONTROL) { const first = n => { const i = out.findIndex(x => q(x.pts, 0.5) >= n); return i < 0 ? '—' : i + 1; };
+    console.log(`\n${pol} 天賦樹${NOTREE ? '（不點）' : ''}${ROTATE ? '（三派輪流）' : ''}：開局那一派有幾點（三棵合計）・樂歷・走到第幾位` + out.filter(x => SHOW.includes(x.run) || x.run === NR).map(x => `\n  第 ${x.run} 趟 ${x.pt.toFixed(1)}（${x.ptAll.toFixed(1)}）・Lv ${x.lv.toFixed(1)}・${x.median}／${x.mean.toFixed(1)}`).join('') + `\n  半數帳號拿到第 1／4／8／12／16 點，開局是第 ${[1, 4, 8, 12, 16].map(first).join('／')} 趟`); }
   if (NR >= 2) console.log(`\nGI（第 I 波 I-0）${pol}：第 1 趟結束 Lv≥2 ${(100 * out[0].lvEnd2).toFixed(1)}%（平均 Lv${out[0].lvEnd.toFixed(2)}；樂歷中位 ${q(out[0].gains, 0.5)}；保底補的趟 ${(100 * out[0].first).toFixed(1)}%）・第 2 趟結束 Lv≥3 ${(100 * out[1].lvEnd3).toFixed(1)}%（平均 Lv${out[1].lvEnd.toFixed(2)}；兩趟累計中位 ${q(out[0].gains.map((g, i) => g + out[1].gains[i]), 0.5)}）`);
   if (pf) fs.appendFileSync(pf, `${pol} ${((Date.now() - t0) / 1000).toFixed(0)}s\n`);
 }
