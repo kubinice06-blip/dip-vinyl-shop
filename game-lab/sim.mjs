@@ -424,7 +424,7 @@ const TREE_FOR = (() => {
   if (TREE_ARG == null || TREE_ARG === 'off') return () => null;
   const F = V9_EFF && V9_EFF.tal ? V9_EFF.tal.fac : null, die = m => { console.error('--tree ' + TREE_ARG + '：' + m); process.exit(2); };
   if (!F || !V9_EFF.tal.rules.fac) die('這次模擬沒有天賦樹（C.v9.tal.rules.fac 沒開）');
-  if (TREE_ARG[0] === '{') { const J = JSON.parse(TREE_ARG); return t => (J[t] ? { [t]: J[t] } : null); }
+  if (TREE_ARG[0] === '{') { const J = JSON.parse(TREE_ARG); return t => (J.sub ? J : J[t] ? { [t]: J[t] } : null); }   // 有副修＝整段照給（sub、rows 一起）
   const [n0, picks = ''] = TREE_ARG.split(':'), P = {}; if (n0 !== 'full' && !/^\d+$/.test(n0)) die('要 full、幾點，或一段 JSON');
   for (const kv of picks.split(',').filter(Boolean)) { const [t, v = ''] = kv.split('='); if (!F.rows[t]) die('沒有這一派 ' + t); P[t] = v.split('+'); for (const id of P[t]) if (!F.nodes[t][id]) die(t + ' 沒有這一格 ' + id); }
   return t => {

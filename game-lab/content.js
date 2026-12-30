@@ -4721,7 +4721,7 @@
       "discharge|hear nothing see nothing say nothing": { id: 'hnsnsn-hear-nothing', name: '什麼都不聽', text: '下一次剋中，不管出哪一種，都爆音，扣兩倍。', short: '剋中兩倍', timing: 'hand', op: 'boom', params: { stay: true }, hold: null, fact: '專輯名：什麼都沒聽見、沒看見、不說。' },
       "零與聲音解放組織|z.s.l.o.": { id: 'zslo-zero', name: '往零推', text: '他這一手的唱片，只剩 1 星。', short: '他剩 1 星', timing: 'hand', op: 'eOne', params: {}, hold: null, fact: '團名的「零」。1990 年代初台灣噪音先驅。' },
       // 三十張名盤的另外 18 張（店主 2026-12-30「這10張定案」；名單與故事 dev/v10/LIST-30.md、規則 RULINGS 605 起）。經典＝撐得久、冷門＝讓他落空或借別人的、硬蕊＝拆他的、豁出去
-      "michael jackson|thriller": { id: 'thriller-no1', name: '蟬聯冠軍', text: '每贏一手，補回 2 聲望。輸一手就停。', short: '贏就補回', timing: 'hand', op: 'streak', params: { n: 2 }, hold: null },
+      "michael jackson|thriller": { id: 'thriller-no1', name: '蟬聯冠軍', text: '每贏一手，補回 3 聲望。輸一手就停。', short: '贏就補回', timing: 'hand', op: 'streak', params: { n: 3 }, hold: null },
       "guru|jazzmatazz, vol. 1": { id: 'jazzmatazz-live', name: '真人進棚', text: '這一手不扣你，改由台上另一張掉一級片況。', short: '不扣你', timing: 'hand', op: 'stand', params: {}, hold: null },
       "濁水溪公社|台客的復仇": { id: 'taike-revenge', name: '復仇', text: '聲望每少 2，這一手就多 1 星，最多 4 星。', short: '越慘越強', timing: 'hand', op: 'revenge', params: { per: 2, cap: 4 }, hold: null },
       "robert johnson|king of the delta blues singers": { id: 'delta-crossroads', name: '十字路口', text: '先拿 6 聲望，打贏後還 3。', short: '先拿 6', timing: 'hand', op: 'loan', params: { n: 6, back: 3 }, hold: null },
@@ -4730,17 +4730,17 @@
       "black renaissance|body, mind and spirit": { id: 'blackren-unsigned', name: '沒簽約', text: '從他出過的唱片挑一張，拿來出這一手。', short: '拿他一張', timing: 'hand', op: 'steal', params: {}, hold: null },
       "陳達|民族樂手陳達和他的歌": { id: 'chenda-improvise', name: '即興', text: '等他翻開，再換成對你最好的屬性。', short: '翻開再選', timing: 'hand', op: 'improv', params: {}, hold: null },
       "fraction|moon blood": { id: 'fraction-200', name: '兩百張', text: '接下來兩手，他都扣不到你。', short: '扣不到你', timing: 'hand', op: 'ghost', params: { k: 2 }, hold: null },
-      "ukandanz|yetchalal": { id: 'ukandanz-guest', name: '外援', text: '店裡抽三張，挑一張借來出這一手。', short: '借一張', timing: 'hand', op: 'guest', params: { n: 3 }, hold: null },
+      "ukandanz|yetchalal": { id: 'ukandanz-guest', name: '外援', text: '店裡抽三張，借一張出這一手，多 2 星。', short: '借一張', timing: 'hand', op: 'guest', params: { n: 3, star: 2 }, hold: null },
       "charles dodge|earth's magnetic field": { id: 'dodge-flip', name: '磁極對調', text: '這一手相剋反過來：被剋變剋中。', short: '相剋反轉', timing: 'hand', op: 'rev', params: {}, hold: null },
       "otha turner & the rising star fife & drum band|everybody hollerin' goat": { id: 'otha-tough', name: '越老越硬', text: '這一手，唱片的片況每掉一級，就多 1 星。', short: '越舊越強', timing: 'hand', op: 'aged', params: {}, hold: null },
       "非常階段|蔵六の奇病": { id: 'hijokaidan-smash', name: '砸場', text: '砸壞台上一張，照它星數的兩倍扣他。', short: '砸壞一張', timing: 'hand', op: 'smash', params: { mult: 2 }, hold: null },
-      "peter brötzmann|machine gun": { id: 'brotzmann-spray', name: '掃射', text: '台上一起播，剋得到的每張扣他 2。都掉一級片況。', short: '一起播', timing: 'hand', op: 'sweep', params: { n: 2, all: true }, hold: null },
-      "ryoji ikeda|+--": { id: 'ikeda-sign', name: '正負號', text: '接下來三手，他說完就標出是真是假。', short: '標出真假', timing: 'hand', op: 'mark', params: { k: 3 }, hold: null },
-      "pierre henry|variations pour une porte et un soupir": { id: 'henry-shut', name: '關門', text: '挑一種屬性，他接下來三手不准出。', short: '封一種', timing: 'hand', op: 'shut', params: { k: 3 }, hold: null },
-      "death grips|exmilitary": { id: 'deathgrips-guillotine', name: '斷頭台', text: '賭他在唬你。賭對，他聲望砍半；賭錯，扣你 3。', short: '賭他在唬', timing: 'hand', op: 'bet', params: { cost: 3 }, hold: null },
-      "jonathan nott|ligeti: atmosphères - lontano": { id: 'ligeti-no-beat', name: '沒有拍子', text: '他停一手，你照出，出什麼都剋中。', short: '他停一手', timing: 'hand', op: 'rest', params: {}, hold: null },
+      "peter brötzmann|machine gun": { id: 'brotzmann-spray', name: '掃射', text: '台上一起播，剋得到的每張扣他 4。都掉一級片況。', short: '一起播', timing: 'hand', op: 'sweep', params: { n: 4, all: true }, hold: null },
+      "ryoji ikeda|+--": { id: 'ikeda-sign', name: '正負號', text: '先付 2 聲望，接下來兩手，他說完就標出真假。', short: '標出真假', timing: 'hand', op: 'mark', params: { k: 2, pay: 2 }, hold: null },
+      "pierre henry|variations pour une porte et un soupir": { id: 'henry-shut', name: '關門', text: '先付 1 聲望，挑一種屬性，他接下來兩手不准出。', short: '封一種', timing: 'hand', op: 'shut', params: { k: 2, pay: 1 }, hold: null },
+      "death grips|exmilitary": { id: 'deathgrips-guillotine', name: '斷頭台', text: '賭他在唬你。賭對，他聲望只剩 1；賭錯，扣你 1。', short: '賭他在唬', timing: 'hand', op: 'bet', params: { cost: 1, left: 1 }, hold: null },
+      "jonathan nott|ligeti: atmosphères - lontano": { id: 'ligeti-no-beat', name: '沒有拍子', text: '先付 3 聲望，他停一手，你照出，出什麼都剋中。', short: '他停一手', timing: 'hand', op: 'rest', params: { pay: 3 }, hold: null },
       "les rallizes dénudés|'77 live": { id: 'rallizes-denuded', name: '赤裸裸', text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
-      "einstürzende neubauten|kollaps": { id: 'neubauten-collapse', name: '一拆就塌', text: '拿走他手上最大的兩張，這場不還他。', short: '拿走 2 張', timing: 'hand', op: 'deckCut', params: { n: 2 }, hold: null }
+      "einstürzende neubauten|kollaps": { id: 'neubauten-collapse', name: '一拆就塌', text: '拿走他手上最大的兩張，每張再扣他 2 聲望。', short: '拿走 2 張', timing: 'hand', op: 'deckCut', params: { n: 2, each: 2 }, hold: null }
     },
     flip: { lvHit: [0, 0, 0], read: true, open: false },
     grow: { need: [10, 40], max: 3, cards: {} },   // 哪幾張記得「用過幾次」＝名單＋keep，每張同一份（下面填）
@@ -4782,7 +4782,7 @@
       guard: '名盤：擋下 {d} 點', tieHit: '名盤：平手也算剋中', fetch: '名盤：換一張上台', duo: '名盤：兩張一起出', crit: '名盤：看穿，扣兩倍', eOne: '名盤：他只剩 1 星',
       boom: '名盤：爆音，扣兩倍', boomOn: '名盤：還在播', streak: '名盤：贏一手，聲望 +{d}', streak0: '名盤：贏一手，聲望是滿的', streakEnd: '名盤：輸一手，停了', stand: '名盤：另一張替你擋下', revenge: '名盤：多 {d} 星', loan: '名盤：先拿 {d} 聲望', capIn: '名盤：擋下 {d} 點',
       regen: '名盤：聲望 +{d}', regen0: '名盤：聲望是滿的', lend: '名盤：借來的，用完就還', lend0: '名盤：借來的沒出，還回去了', improv: '名盤：翻開才決定出{x}', ghost: '名盤：他扣不到你', rev: '名盤：相剋反過來', rev0: '名盤：同一種，反過來也一樣', aged: '名盤：多 {d} 星', aged0: '名盤：這張還是新的，沒加到',
-      smash: '名盤：砸掉一張，他 −{d}', sweep: '名盤：一起播，多扣 {d}', sweep0: '名盤：台上其他的沒剋到', shut: '名盤：他不准出{x}', bet: '名盤：賭對，他聲望砍半', betNo: '名盤：賭錯了', rest: '名盤：他停一手' },
+      smash: '名盤：砸掉一張，他 −{d}', sweep: '名盤：一起播，多扣 {d}', sweep0: '名盤：台上其他的沒剋到', shut: '名盤：他不准出{x}', bet: '名盤：賭對，他聲望剩 1', betNo: '名盤：賭錯了', rest: '名盤：他停一手' },
     // 教學七手的新劇本（v12，2026-12-23：老闆教的每一句跟畫面上的標籤、手指、數字一致；第 4 手自己挑）。engine tutOf 把這一份疊在 C.tutorial 上：
     //   drop＝舊的每一步全部拿掉（C.tutorial.steps 不動：?v9=0、?apex=0 照舊）；他每手出什麼、你手上那四張照 C.tutorial.script，聲望與最後一手換掉、第 4 手後面插一手換屬性（店主 2026-12-29「三個相剋後 才教玩家換屬性 這樣才清楚」）
     //   七手：1 比星數 → 2 冷門剋經典 → 3 經典剋硬蕊 → 4 自己挑一張剋得到他的 → 5 經典那張寫「被剋」，改出硬蕊就變「剋他」 → 6 差 2 星以上剋不動 → 7 先播王牌、照樣出一張（三派各一套，沒有王牌就難、播了就通）
@@ -4869,15 +4869,15 @@
       go: '播這張', goB: '播 B 面', sideA: 'A 面', sideB: 'B 面', hold: '按住看唱片資訊',
       st: { can: '可以播', hold: '先留著', next: '接著播', live: '正在播', done: '播過了', lock: '要看穿他' },   // hold＝這一面有得播、但現在播沒用（聲望是滿的、這一手已經在播同一張…）；next＝還沒播 A 面就看穿他了：B 面排在 A 面後面
       tile: { heal: '補回 {n}', cut: '拿走 {n} 張', live: '♪ 正在播', used: '看穿他／再播一次', usedOpen: '自己看穿／再播一次', done: '播過了', twice: '×2' },   // twice＝還沒播 A 面就看穿過他了：這一場可以播兩次
-      why: { full: '聲望是滿的', none: '先留著', mute: '他沒說', dup: '♪ 正在播', bag: '背包沒了', pair: '湊不到', early: '他還沒出過', fresh: '都還是新的', sure: '他沒在唬', calm: '還不夠慘' },
-      off: { live: '正在播', used: '看穿他／再播', usedOpen: '自己看穿／再播', usedOpenTab: '自己／看穿', done: '播過了', full: '聲望／是滿的', none: '先留著', mute: '先留著', dup: '正在播', bag: '先留著', pair: '先留著', early: '先留著', fresh: '先留著', sure: '先留著', calm: '先留著' },
+      why: { full: '聲望是滿的', none: '先留著', mute: '他沒說', dup: '♪ 正在播', bag: '背包沒了', pair: '湊不到', early: '他還沒出過', fresh: '都還是新的', sure: '他沒在唬', calm: '還不夠慘', poor: '聲望不夠' },
+      off: { live: '正在播', used: '看穿他／再播', usedOpen: '自己看穿／再播', usedOpenTab: '自己／看穿', done: '播過了', full: '聲望／是滿的', none: '先留著', mute: '先留著', dup: '正在播', bag: '先留著', pair: '先留著', early: '先留著', fresh: '先留著', sure: '先留著', calm: '先留著', poor: '聲望／不夠' },
       now: {
         // 三十張名盤的另外 18 張。{n}{k}{star}{hits}{cost}{back}＝引擎算好的數
-        early: '他還沒出過唱片，先留著。', fresh: '台上的唱片都還是新的，先留著。', sure: '他這一手沒在唬你，先留著。', calm: '聲望少 2 點以上，播了才有用。',
+        early: '他還沒出過唱片，先留著。', fresh: '台上的唱片都還是新的，先留著。', sure: '他這一手沒在唬你，先留著。', calm: '聲望少 2 點以上，播了才有用。', poor: '聲望不夠付，先留著。',
         boom: '會播到你剋中他為止。', streak: '現在播：之後每贏一手 +{n}', stand: '現在播：這一手他扣不到你', revenge: '現在播：台上每張多 {star} 星', revengeN: '現在播：每張多 {star} 星，多 {n} 張剋他', loan: '現在播：聲望 {from} → {to}，打贏還 {back}',
         capIn: '現在播：這 {k} 手，每次最多扣你 {n}', regen: '現在播：每一手 +{n}，補到打完', steal: '現在播：他出過的有 {n} 張可以挑', guest: '現在播：抽好 {n} 張了，挑一張', improv: '等他翻開，再換成對你最好的屬性。', improvN: '現在播：台上多 {n} 張剋他', ghost: '現在播：這 {k} 手他都扣不到你',
         rev: '現在播：台上多 {n} 張剋他', revLess: '現在播：多 {n} 張剋他，{less} 張不剋了', rev0: '這一手播了反而不好，先留著。', revAny: '剋他的變被剋，被剋的變剋他。', aged: '舊的唱片會多幾顆星。', agedN: '現在播：台上多 {n} 張剋他',
-        smash: '挑一張砸掉，最多扣他 {n}', sweep: '現在播：台上有 {hits} 張剋得到他', sweep0: '這一手台上沒有剋得到他的。', sweepAny: '剋得到他的，每張多扣 {n}。', mark: '現在播：這 {k} 手，他說完就標真假', shut: '挑一種，他這 {k} 手都不准出', bet: '賭對：他聲望 −{n}。賭錯：扣你 {cost}。', rest: '現在播：他停一手，你出什麼都剋中',
+        smash: '挑一張砸掉，最多扣他 {n}', sweep: '現在播：台上有 {hits} 張剋得到他', sweep0: '這一手台上沒有剋得到他的。', sweepAny: '剋得到他的，每張多扣 {n}。', mark: '現在播：付 {pay} 聲望，這 {k} 手標出真假', shut: '付 {pay} 聲望挑一種，他這 {k} 手不准出', bet: '賭對：他聲望 −{n}。賭錯：扣你 {cost}。', rest: '現在播：付 {pay} 聲望，你出什麼都剋中',
         liveBoom: '播到你剋中他為止。照樣出一張唱片。', liveRest: '他停一手。挑一張出，什麼都剋中。', liveImprov: '照樣出一張，屬性等他翻開再換。', liveLend: '借來的在台上，這一手打完就還。',
         // v188 六張新的
         bag: '背包裡沒有別張了，先留著。', pair: '台上沒有兩張同屬性的，先留著。',
@@ -5042,8 +5042,8 @@
       open: [2, 5, 8, 12, 18],
       sub: { base: 25, open: [30, 40, 50] },
       pts: { base: 20, hit: 1, own: 3, old: 0.2 },
-      foe: [[1, 5]],
-      base: { hall: { cut: 3, min: 1 }, pearl: { gain: 1, top: 1 }, heresy: { mul: 2 } },
+      foe: [[1, 6], [6, 1]],
+      base: { hall: { cut: 2, min: 1 }, pearl: { gain: 1, top: 1 }, heresy: { mul: 2 } },
       rows: {
         heresy: [{ nodes: ['chain', 'raw'] }, { nodes: ['over', 'scare'] }, { one: true, nodes: ['full', 'ramp'] }, { nodes: ['echo', 'stay'] }, { one: true, nodes: ['pent', 'open'] }],
         hall: [{ nodes: ['tie', 'again'] }, { nodes: ['last', 'owe'] }, { one: true, nodes: ['bass', 'long'] }, { nodes: ['keep', 'fresh'] }, { one: true, nodes: ['mix', 'grow'] }],
@@ -5051,8 +5051,8 @@
       },
       nodes: {
         heresy: { chain: { max: 3, n: 1 }, raw: { n: 1 }, over: { max: 3, n: 3 }, scare: {}, full: { mul: 3, weak: 2 }, ramp: { n: 3, top: 12 }, echo: { max: 3, n: 2 }, stay: {}, pent: { n: 3, top: 9, less: 1 }, open: { n: 2, less: 1 } },
-        hall: { tie: { max: 3, n: 2 }, again: { n: 3 }, last: { max: 3, n: 2 }, owe: {}, bass: { mul: 2, cut: 2 }, long: { cut: 5, weak: 1 }, keep: { max: 3, n: 1 }, fresh: {}, mix: { mul: 2, weak: 1 }, grow: { n: 1, top: 10, pay: 4 } },
-        pearl: { left: { max: 3, n: 1 }, first: {}, dodge: { max: 3, n: 3 }, carry: {}, box: { n: 2 }, two: { gain: 2, top: 2, weak: 1 }, rare: { max: 3, n: 1 }, dig: { mul: 2 }, cut: { n: 2, less: 1 }, flip: {} }
+        hall: { tie: { max: 3, n: 2 }, again: { n: 3 }, last: { max: 3, n: 2 }, owe: {}, bass: { mul: 3, cut: 1 }, long: { cut: 4, less: 1 }, keep: { max: 3, n: 1 }, fresh: {}, mix: { mul: 2, weak: 1 }, grow: { n: 1, top: 10, pay: 4 } },
+        pearl: { left: { max: 3, n: 1 }, first: {}, dodge: { max: 3, n: 3 }, carry: {}, box: { n: 2 }, two: { top: 2, weak: 1 }, rare: { max: 3, n: 1 }, dig: { mul: 2 }, cut: { n: 2, less: 1 }, flip: {} }
       }
     },
     ui: {
@@ -5109,11 +5109,11 @@
           tie: '每場第一次出經典平手，補 {n} 聲望', again: '出經典剋中，下一手被扣再少 {n}', last: '最後一手出經典打贏，補回 {n} 聲望', owe: '被扣多少，下次出經典剋中就還他', bass: '出經典剋中，多扣{mul}倍底氣',
           long: '每次被扣，改成少扣 {cut}', keep: '聲望過半時，出經典剋中多扣 {n}', fresh: '出經典剋中，唱片片況不降', mix: '三種都出過，出經典剋中扣{mul}倍', grow: '最後一手出經典打贏，聲望上限多 {n}，最多 {top}',
           left: '打贏還沒用掉，補 {n} 聲望', first: '每場第一次出冷門，他扣你不算', dodge: '不算的那一下，換他扣，最多 {n}', carry: '沒用掉的，留到下一位', box: '還沒用掉時，冷門多 {n} 星',
-          two: '一次存兩次', rare: '台上只剩一張冷門時，它多 {n} 星', dig: '用掉之後，下次出冷門剋中扣{mul}倍', cut: '上一手出別的，冷門多 {n} 星', flip: '出冷門被剋，反過來算你剋中，一場一次'
+          two: '最多存兩次', rare: '台上只剩一張冷門時，它多 {n} 星', dig: '用掉之後，下次出冷門剋中扣{mul}倍', cut: '上一手出別的，冷門多 {n} 星', flip: '出冷門被剋，反過來算你剋中，一場一次'
         },
         pay: {                                                          // 代價（橘字）
           full: '出別的，剋中少扣 {weak}', ramp: '被他扣到就重來', pent: '連出硬蕊，第二手少 {less} 星', open: '第一手出別的，少 {less} 星',
-          bass: '每次被扣，只少扣 {cut}', long: '出別的，剋中少扣 {weak}', mix: '還沒出齊，剋中少扣 {weak}', grow: '開局聲望上限少 {pay}',
+          bass: '每次被扣，只少扣 {cut}', long: '連出經典，第二手少 {less} 星', mix: '還沒出齊，剋中少扣 {weak}', grow: '開局聲望上限少 {pay}',
           box: '用掉之後，這場不再存', two: '出別的，剋中少扣 {weak}', cut: '連出冷門，第二手少 {less} 星', flip: '用了這場就不再存'
         },
         sub: { title: '副修', what: '開局多選一派，拿它一直有的', none: '不選', lock: '樂歷 Lv {n}', rows: '用到第{k}層', next: 'Lv {n} 用到下一層' }

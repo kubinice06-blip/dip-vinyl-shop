@@ -3,14 +3,14 @@
 //   名盤（條目名＝能力代號）：格子寫會做什麼（五個字以內）→ 點開寫的＝設定那一句 →（要先挑的）挑選面板在畫面裡、「先不播」真的沒播 → 播完還是同一手 →
 //     接下來好幾手都有效的：「你」那一列多一顆金色小牌子、點它看得到是哪一張 → 照樣出一張、結果框出來、沒有錯誤、沒有小於 12 px 的字
 //   T1 三派一直有的小牌子：硬蕊「爆音 ×2」一開始就亮；經典出過一次才亮；冷門剋中存一次才亮，被扣的那一下真的不算
-//   T2 整棵點滿：點小牌子看得到點了哪些、點別的地方關掉   T3 打贏那一刻：再版、典藏｜餘音｜全身而退、沒聽過，小結算寫得出來、不用捲   T4 天賦樹關掉：一顆都沒有   T5 名盤在唱片資訊沒有三個屬性、藏家手上那張照舊有
+//   T2 整棵點滿：點小牌子看得到點了哪些、點別的地方關掉   T3 打贏那一刻：再版、典藏｜餘音｜全身而退、沒聽過，小結算寫得出來、不用捲   T4 天賦樹關掉：一顆都沒有   T6 要先付聲望的三張，付不起＝灰的   T5 名盤在唱片資訊沒有三個屬性、藏家手上那張照舊有
 import { launch, newPage, record, results, sleep, Q, jsClick, waitScreen, openTitle, tapAt } from './e2e-lib.mjs';
 const ONLY = (process.env.A30_ONLY || '').split(',').filter(Boolean), P = +(process.env.A30_P || 4), sizes = (process.env.LAB_SIZES || '390x664').split(',').map(s => s.split('x').map(Number));
-// chip＝播完「你」那一列要有小牌子；pick＝要先挑；pre＝先打幾手；hp＝播之前剩幾點；want＝打到這個成立才播（v＝view、d＝那一場）
+// chip＝播完「你」那一列要有小牌子；pay＝播之前先付幾點聲望（「現在播」要寫、播完真的少；付不起看 T6）；pick＝要先挑；pre＝先打幾手；hp＝播之前剩幾點；want＝打到這個成立才播（v＝view、d＝那一場）
 const ACE = {
   streak: { chip: 1 }, stand: {}, revenge: { hp: 6 }, loan: { chip: 1, hp: 8 }, capIn: { chip: 1 }, regen: { chip: 1, hp: 8 },
   steal: { pick: 1, pre: 2, want: 'd.e.thrown.length > 1' }, improv: {}, ghost: { chip: 1 }, guest: { pick: 1 }, rev: {}, aged: { pre: 3, want: 'v.hand.some(c => c && c.cnd && c.cnd.i < 4)' },
-  smash: { pick: 1 }, sweep: {}, mark: { chip: 1, pos: 12 }, shut: { pick: 1, chip: 1 }, bet: { pos: 12, want: 'v.may != null && v.raise != null' }, rest: {}, boom: {} };
+  smash: { pick: 1 }, sweep: {}, mark: { chip: 1, pos: 12, pay: 2 }, shut: { pick: 1, chip: 1, pay: 1 }, bet: { pos: 12, want: 'v.may != null && v.raise != null' }, rest: { pay: 3 }, boom: {} };
 const b = await launch(), J = JSON.stringify, sz = s => s.join('x');
 const want = k => !ONLY.length || ONLY.includes(k);
 
@@ -74,7 +74,7 @@ async function aceCase(op, [w, h]) {
     await open();
     const big = await page.evaluate(() => { const o = document.querySelector('.dl .v9o'), r = o.querySelector('.a10go').getBoundingClientRect(); return { t: o.innerText.replace(/\s+/g, ''), now: (document.querySelector('.a10now') || {}).textContent || '', in: r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 }; });
     if (!big.t.includes(info.text.replace(/\s+/g, ''))) bad.push('打開沒寫那一句：' + big.t.slice(0, 80));
-    if (!big.now) bad.push('沒有「現在播」那一句'); if (!big.in) bad.push('「播這張」超出畫面');
+    if (!big.now) bad.push('沒有「現在播」那一句'); if (o.pay && !big.now.replace(/\s/g, '').includes(`付${o.pay}聲望`)) bad.push('「現在播」沒寫要付幾點：' + big.now); if (!big.in) bad.push('「播這張」超出畫面');
     await tapAt(page, '.dl .v9o .a10go');
     if (o.pick) {
       await page.waitForSelector('.v9bag.ch', { timeout: 4000 }); await sleep(420);
@@ -87,7 +87,7 @@ async function aceCase(op, [w, h]) {
       await tapAt(page, '.v9bag.ch .pk:not([aria-disabled]):not(.pg)');
     }
     await sleep(2100);
-    const s2 = await look(page); if (s2.n !== S.n) bad.push(`播完不是同一手 ${S.n}→${s2.n}`); if (!s2.why) bad.push('播了但沒記');
+    const s2 = await look(page); if (s2.n !== S.n) bad.push(`播完不是同一手 ${S.n}→${s2.n}`); if (!s2.why) bad.push('播了但沒記'); if (o.pay && s2.hp !== S.hp - o.pay) bad.push(`要付 ${o.pay} 聲望，${S.hp}→${s2.hp}`);
     const g = s2.chips.filter(c => /^axx/.test(c.st));
     if (o.chip) {
       if (!g.length) bad.push('沒有小牌子');
@@ -103,9 +103,26 @@ async function aceCase(op, [w, h]) {
 }
 
 const T = {
+  // 要先付聲望的那三張：付了會歸零＝格子寫「聲望不夠」、大鈕灰的、按下去沒有播
+  async T6([w, h]) {
+    const bad = [], got = [];
+    for (const [op, n] of [['rest', 3], ['mark', 2], ['shut', 1]]) {
+      const { ctx, page } = await newPage(b, w, h, { v9: '1', v16: '1', v17: '1', hints: '0' });
+      try {
+        await start(page, { op, hp: n }); const S = await look(page);
+        if (S.why !== 'poor' || S.tile !== '♪名盤聲望不夠' && !S.tile.includes('聲望不夠')) bad.push(`${op} 剩 ${n} 點：${S.why}「${S.tile}」`);
+        await tapAt(page, '.dl .hand .tile[data-i="ace"] .cvw'); await page.waitForSelector('.dl .v9o .a10go', { timeout: 5000 }); await sleep(550);
+        const g = await page.evaluate(() => { const e = document.querySelector('.dl .v9o .a10go'); return { t: e.innerText.replace(/\s+/g, ''), off: e.classList.contains('off'), now: (document.querySelector('.a10now') || {}).textContent || '' }; });
+        if (!g.off || g.t !== '聲望不夠' || !/聲望不夠付/.test(g.now)) bad.push(op + ' 打開 ' + J(g)); got.push(g.now);
+        await tapAt(page, '.dl .v9o .a10go'); await sleep(500); const s1 = await look(page); if (s1.hp !== n || s1.why !== 'poor') bad.push(op + ' 灰的還是播了 ' + J([s1.hp, s1.why]));
+      } catch (e) { bad.push(op + ' 壞掉 ' + e.message.slice(0, 160)); }
+      bad.push(...errsOf(page)); await ctx.close();
+    }
+    record('T6', sz([w, h]), !bad.length, bad.length ? bad.join('；') : got.join('｜'));
+  },
   async T1([w, h]) {
     const bad = [], out = [];
-    for (const [ace, st, tx0, off0] of [['heresy', 'trh', '爆音 ×2', false], ['hall', 'trc', '少扣 3', true], ['pearl', 'tro', '不算', true]]) {
+    for (const [ace, st, tx0, off0] of [['heresy', 'trh', '爆音 ×2', false], ['hall', 'trc', '少扣 2', true], ['pearl', 'tro', '不算', true]]) {
       const { ctx, page } = await newPage(b, w, h, { v9: '1', v16: '1', v17: '1', hints: '0' });
       try {
         await start(page, { ace, pos: 7 }); const pick = st.slice(2);
@@ -187,7 +204,7 @@ const T = {
     bad.push(...errsOf(page)); await ctx.close(); record('T5', sz([w, h]), !bad.length, bad.length ? bad.join('；') : n.length + ' 張都沒有三個屬性');
   }
 };
-const Qx = []; for (const s of sizes) { for (const k of ['T1', 'T3', 'T2', 'T5', 'T4']) if (want(k)) Qx.push(() => T[k](s)); for (const op of Object.keys(ACE)) if (want(op)) Qx.push(() => aceCase(op, s)); }
+const Qx = []; for (const s of sizes) { for (const k of ['T1', 'T3', 'T2', 'T5', 'T4', 'T6']) if (want(k)) Qx.push(() => T[k](s)); for (const op of Object.keys(ACE)) if (want(op)) Qx.push(() => aceCase(op, s)); }
 await Promise.all(Array.from({ length: P }, async () => { while (Qx.length) await Qx.shift()(); }));
 await b.close();
 const no = results.filter(r => !r.ok).length; console.log(`${results.length - no}/${results.length} PASS`); process.exit(no ? 1 : 0);

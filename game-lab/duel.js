@@ -324,7 +324,8 @@
     const h = c.hint && !c.rest && ATTRS.includes(c.hint.attr) ? c.hint : null;
     // 11-17：提示分級（kind one 明指｜half 半指｜none 不露）。看得出來的唬（lie）：明指＝他出的不是提示那色；半指＝他正好出他說不出的那色；不露＝沒說什麼，不算
     const hk = h ? (h.kind || 'one') : null;
-    const opened = !!c.mark || (c.notes || []).some(n => n && n.apex && n.op === 'reveal' && n.hit);   // v10：王牌掀開的那一手＝不是你自己看穿的（不翻面，也不寫「你看穿了」）
+    const made = c.kind === 'counter' && !!(c.tieHit || c.rev || (c.ax && c.ax.op === 'improv' && c.ax.was && c.ax.was !== c.ax.attr));   // 靠名盤才剋中的（口是心非、磁極對調、即興翻開之後換的；引擎 ax9Made）
+    const opened = !!c.mark || made || (c.notes || []).some(n => n && n.apex && n.op === 'reveal' && n.hit);   // v10：王牌掀開的、靠名盤才剋中的那一手＝不是你自己看穿的（不翻面，也不寫「你看穿了」）
     const lie = !opened && !!h && (hk === 'one' ? !!c.bluff : hk === 'half' ? c.eAttr === h.not : false);
     // 讀對了就說出來（第 A 波 4）：剋中他＝結果句前加「讀對了。」；他唬人、你出的是剋他真正那張的顏色＝「你看穿了！」取代「他唬你！」（字沒有就照舊）。
     //   看穿了但他高你 2 星以上、剋不動（blocked gap）也算看穿（審查 A-4；引擎 stats.caught 也算這手抓到）：l3 照舊寫「…剋不動。」
@@ -332,7 +333,7 @@
     // 他讀到你（11-17）：他照你上一手的應付方式出（why read／readHonest）而且剋中你 → l1「他讀到你了！」、l3 講你上一手（rel）
     const gotRead = !!h && (c.why === 'read' || c.why === 'readHonest') && c.kind === 'countered';
     const caught = v7 && read && c.why === 'read';     // v7：他想抓你上一手、唬人、被你剋中
-    if (read && !saw && !c.tieHit && !(c.tr && c.tr.flip) && T('readRight') && (!v7 || (!!h && hk !== 'none' && !caught))) l1 = T('readRight') + l1;
+    if (read && !saw && !made && !(c.tr && c.tr.flip) && T('readRight') && (!v7 || (!!h && hk !== 'none' && !caught))) l1 = T('readRight') + l1;
     if (h && c.script) {                               // 教學那場（有劇本）：照舊念關鍵字「『key』是 X」
       const x = hintOf(hints, h), key = x && x.key ? x.key : null, hz = ZH[h.attr], e = ZH[c.eAttr];
       if (c.bluff) {
@@ -1725,7 +1726,9 @@
     }
     // 等看穿的那兩個字：會掀開他那張的王牌（Filth、’77 Live）掀開的那一手不算你看穿的＝寫「自己看穿」（不然剛掀開他就看到「看穿他，再播一次」，像是已經成立了）
     //   tab＝打開唱片時底下那排的小格（最窄 46 px）：用短的那句，兩行各兩個字
-    function own10(X, L, tab) { return (X && X.op === 'reveal' && !((E.ace9(content) || {}).flip || {}).open && (tab && L.usedOpenTab || L.usedOpen)) || L.used || ''; }
+    //   （2026-12-30）標真假、靠名盤才剋中的那幾張一樣：那一手不算看穿，寫「自己看穿」
+    const OWN9 = ['reveal', 'mark', 'tieHit', 'rev', 'improv'];
+    function own10(X, L, tab) { return (X && OWN9.includes(X.op) && !((E.ace9(content) || {}).flip || {}).open && (tab && L.usedOpenTab || L.usedOpen)) || L.used || ''; }
     const two10 = v => (v.enc && v.enc.state === 'idle' && v.enc.lit != null ? (U10.tile || {}).twice || '' : '');   // 還沒播 A 面就看穿過他了：「王牌×2」＝這一場可以播兩次
     const br10 = t => String(t || '').split('／').map(esc).join('<br>');
     function apexTile10(v, c) {
@@ -1800,7 +1803,7 @@
     function now10(v) {
       const X = v && v.apex; if (!X || (content.quiet && content.quiet.on && (X.why === 'full' || X.why === 'done'))) return '';
       const N = U10.now || {}, st = st10(X, v), L = look10(v);
-      if (X.why != null) return st === 'live' ? N[{ boom: 'liveBoom', rest: 'liveRest', improv: 'liveImprov', steal: 'liveLend', guest: 'liveLend' }[X.op]] || (X.stay && (X.op === 'guard' ? N.liveGuard : X.op === 'crit' ? N.liveCrit : N.liveStay)) || (X.duo && N.liveDuo) || N.live || '' : (X.why === 'used' && X.op === 'reveal' && !((E.ace9(content) || {}).flip || {}).open && N.usedOpen) || N[X.why] || '';   // 會掀開他那張的王牌：掀開的那一手不算看穿，要自己看穿一次
+      if (X.why != null) return st === 'live' ? N[{ boom: 'liveBoom', rest: 'liveRest', improv: 'liveImprov', steal: 'liveLend', guest: 'liveLend' }[X.op]] || (X.stay && (X.op === 'guard' ? N.liveGuard : X.op === 'crit' ? N.liveCrit : N.liveStay)) || (X.duo && N.liveDuo) || N.live || '' : (X.why === 'used' && OWN9.includes(X.op) && !((E.ace9(content) || {}).flip || {}).open && N.usedOpen) || N[X.why] || '';   // 會掀開他那張的王牌：掀開的那一手不算看穿，要自己看穿一次
       if (!L) return '';
       const nb = Array.isArray(v.eBacks) ? v.eBacks.length : 0;   // 他沒說要出哪張（或切磋沒有封套）＝照張數寫，不寫「他只掛一張」；剋不剋得動說不準＝寫它做什麼
       const k = L.op === 'theirStar' ? (L.any ? 'theirAny' : L.n > 0 ? 'theirStar' : L.up > 0 ? 'theirUp' : L.may > 0 && N.theirMay ? 'theirMay' : X.stay && N.theirStay ? (L.can && N.theirAny ? 'theirAny' : 'theirStay') : 'theirNone')
@@ -2003,6 +2006,7 @@
     function land10(v0, v1, ev, quick) {
       const op = ev.op;
       if (op === 'heal' || op === 'loan') { setHp(els.php, els.phpn, v1.pHp, v1.pMax, true); if (ev.heal > 0) floatAt(els.phpn, '+' + (ev.heal | 0), 'g'); sfx('readHit'); }
+      if (ev.pay > 0) { setHp(els.php, els.phpn, v1.pHp, v1.pMax, true); floatAt(els.phpn, '−' + (ev.pay | 0), 'r'); }   // 播之前先付的聲望（關門、正負號、沒有拍子）
       if (ev.hit > 0) { setHp(els.ehp, els.ehpn, v1.eHp, v1.eMax, true); floatAt(els.ehpn, '−' + (ev.hit | 0), 'g'); }   // 拿走一張、他再少幾點聲望（侵蝕）
       // 拿走：原本那幾格先往上飛走，再畫剩下的
       const ghosts = [];
@@ -2307,7 +2311,8 @@
     const fetchList = out => rankOn(packList(), out);
     function rankOn(L, out) {
       let D = null; try { D = JSON.parse(JSON.stringify(duel)); } catch (_) { return L; }
-      L.forEach(x => { D.p.hand[out] = x.c; let w = null; try { w = E.v9Tag(D, { i: out, attr: x.a }, 'raise'); } catch (_) {} x.w = w; });
+      const q = ((duel.p.ability || {}).params || {}).star | 0, up = c => (q ? Object.assign({}, c, ...ATTRS.map(a => ({ [a]: Math.min(7, starOf(c, a) + q) }))) : c);   // 換上台那一手多幾星（再見理想、外援）：標籤照加完的算
+      L.forEach(x => { D.p.hand[out] = up(x.c); let w = null; try { w = E.v9Tag(D, { i: out, attr: x.a }, 'raise'); } catch (_) {} x.w = w; });
       const R = { win: 3, hard: 2, tie: 1 };
       return L.map((x, k) => ({ x, k })).sort((p, q) => (R[q.x.w] | 0) - (R[p.x.w] | 0) || p.k - q.k).map(o => o.x);
     }

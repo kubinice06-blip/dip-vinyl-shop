@@ -2893,12 +2893,13 @@ export function ace10Problems(C, E) {
     const num = '一兩三四五'.split('');
     if (x.op === 'heal') ok(P.back ? x.text.includes(P.n + ' 到 ' + P.cap + ' 聲望') && P.cap > P.n : x.text.includes(P.n + ' 聲望'), w + '：text 的數字要＝params（' + JSON.stringify(P) + '）');
     if (x.op === 'deckCut') ok(x.text.includes(num[P.n - 1] + '張') && x.short === '拿走 ' + P.n + ' 張', w + '：text／short 的張數要＝params.n（' + P.n + '）');
-    if (x.op === 'deckCut') ok(P.hit ? x.text.includes('扣 ' + P.hit + ' 聲望') : !/聲望/.test(x.text), w + '：text 寫的扣幾聲望要＝params.hit（' + (P.hit | 0) + '）');
+    if (x.op === 'deckCut') ok(P.each ? x.text.includes('每張再扣他 ' + P.each + ' 聲望') : P.hit ? x.text.includes('扣 ' + P.hit + ' 聲望') : !/聲望/.test(x.text), w + '：text 寫的扣幾聲望要＝params.hit／each（' + (P.hit | 0) + '／' + (P.each | 0) + '）');
+    ok(P.pay ? x.text.startsWith('先付 ' + P.pay + ' 聲望，') : !/付/.test(x.text), w + '：text 開頭要寫「先付幾聲望」（跟 params.pay ' + (P.pay | 0) + ' 一樣）');
     if (x.op === 'crit') ok(P.mult === 2 && x.text.includes('兩倍'), w + '：text 的倍數要＝params.mult');
     if (x.op === 'duo' && P.cap) ok(x.text.includes('最多 ' + P.cap + ' 星'), w + '：text 要寫最多幾星（' + P.cap + '）');
     const say9 = { boom: () => ['爆音', '兩倍'], streak: () => ['補回 ' + P.n + ' 聲望'], revenge: () => ['每少 ' + P.per, '最多 ' + P.cap + ' 星'], loan: () => ['先拿 ' + P.n + ' 聲望', '還 ' + P.back], capIn: () => ['接下來' + num[P.k - 1] + '手', '最多扣你 ' + P.n],
-      regen: () => ['補回 ' + P.n + ' 聲望'], ghost: () => ['接下來' + num[P.k - 1] + '手'], mark: () => ['接下來' + num[P.k - 1] + '手'], shut: () => ['接下來' + num[P.k - 1] + '手'], guest: () => ['抽' + num[P.n - 1] + '張'],
-      smash: () => ['兩倍'], sweep: () => ['每張扣他 ' + P.n].concat(P.all ? ['都掉一級'] : []), bet: () => ['砍半', '扣你 ' + P.cost] }[x.op];
+      regen: () => ['補回 ' + P.n + ' 聲望'], ghost: () => ['接下來' + num[P.k - 1] + '手'], mark: () => ['接下來' + num[P.k - 1] + '手'], shut: () => ['接下來' + num[P.k - 1] + '手'], guest: () => ['抽' + num[P.n - 1] + '張'].concat(P.star ? ['多 ' + P.star + ' 星'] : []),
+      smash: () => ['兩倍'], sweep: () => ['每張扣他 ' + P.n].concat(P.all ? ['都掉一級'] : []), bet: () => [P.left ? '只剩 ' + P.left : '砍半', '扣你 ' + P.cost] }[x.op];
     if (say9) for (const q of say9()) ok(x.text.includes(q), w + '：text 要寫「' + q + '」（跟 params ' + JSON.stringify(P) + ' 一樣）');
     if (x.op === 'smash') ok(P.mult === 2, w + '：text 寫兩倍，params.mult 要是 2');
     if (x.op === 'loan') ok(P.back < P.n, w + '：還的要比拿的少'); if (x.op === 'capIn') ok(x.short === '最多扣 ' + P.n, w + '：short 的數字要＝params.n');
@@ -2959,8 +2960,8 @@ export function ace10Problems(C, E) {
   // 畫面字
   const Y = A.ui || {};
   for (const k of ['tag', 'go', 'goB', 'sideA', 'sideB', 'hold', 'st', 'tile', 'why', 'off', 'now', 'big', 'lit', 'litPre', 'first', 'real', 'realTail', 'realAria', 'ban', 'banAria', 'cut', 'backAce', 'pick', 'pickAb', 'flip', 'flipOpen', 'swapTitle', 'swapGo', 'swapSame', 'two', 'give', 'swapTier', 'rule', 'ruleSpar', 'gift', 'giftFirst', 'giftKeep', 'giftKeepN', 'miss', 'tryk', 'box', 'fetch', 'duo']) ok(Y[k] != null && Y[k] !== '', '.ui.' + k);
-  for (const k of ['full', 'none', 'mute', 'dup', 'bag', 'pair', 'early', 'fresh', 'sure', 'calm']) ok((Y.why || {})[k] && clen(Y.why[k]) <= 6, '.ui.why.' + k + ' ≤6 字（名盤格下緣）');
-  for (const k of ['live', 'used', 'done', 'full', 'none', 'mute', 'dup', 'bag', 'pair', 'early', 'fresh', 'sure', 'calm']) { ok((Y.off || {})[k], '.ui.off.' + k); ok((Y.now || {})[k], '.ui.now.' + k); }
+  for (const k of ['full', 'none', 'mute', 'dup', 'bag', 'pair', 'early', 'fresh', 'sure', 'calm', 'poor']) ok((Y.why || {})[k] && clen(Y.why[k]) <= 6, '.ui.why.' + k + ' ≤6 字（名盤格下緣）');
+  for (const k of ['live', 'used', 'done', 'full', 'none', 'mute', 'dup', 'bag', 'pair', 'early', 'fresh', 'sure', 'calm', 'poor']) { ok((Y.off || {})[k], '.ui.off.' + k); ok((Y.now || {})[k], '.ui.now.' + k); }
   for (const op of used) ok((Y.big || {})[op], '.ui.big.' + op + '（播出來那一下的大字）');
   for (const k of ['heal', 'deckCut', 'resay', 'resayTo', 'or', 'resay0', 'reveal1', 'reveal2', 'theirStar', 'theirUp', 'theirNone', 'theirStay', 'liveStay', 'reveal3', 'revealAny', 'theirAny', 'usedOpen', 'deckCutHit', 'theirMay', 'guard', 'tieHit', 'tieHitNone', 'tieHitAny', 'eOne', 'eOneNone', 'fetch', 'duo', 'crit', 'liveGuard', 'liveCrit', 'liveDuo',
     'boom', 'streak', 'stand', 'revenge', 'revengeN', 'loan', 'capIn', 'regen', 'steal', 'guest', 'improv', 'improvN', 'ghost', 'rev', 'revLess', 'rev0', 'revAny', 'aged', 'agedN', 'smash', 'sweep', 'sweep0', 'sweepAny', 'mark', 'shut', 'bet', 'rest', 'liveBoom', 'liveRest', 'liveImprov', 'liveLend']) ok((Y.now || {})[k], '.ui.now.' + k);
@@ -2973,7 +2974,7 @@ export function ace10Problems(C, E) {
   for (const k of ['usedOpen', 'usedOpenTab']) ok((Y.off || {})[k], '.ui.off.' + k);
   ok(String((Y.off || {}).usedOpenTab || '').split('／').length === 2 && String(Y.off.usedOpenTab).split('／').every(t => clen(t) <= 2), '.ui.off.usedOpenTab 兩行、每行 ≤2 字（底下那排小格最窄 46 px）');
   for (const [k, ks] of Object.entries({ 'now.heal': ['from', 'to'], 'now.deckCut': ['to'], 'now.deckCutHit': ['to', 'hit'], 'now.resay': ['a'], 'now.resayTo': ['a', 'b'], 'now.theirStar': ['n'], 'now.tieHit': ['n'], 'now.eOne': ['n'], 'now.fetch': ['n'], 'now.duo': ['n'], tieRule: ['a', 'b'], 'fetch.out': ['album'], 'fetch.aria': ['t', 'a', 'n'], 'duo.plus': ['n'], 'duo.aria': ['t', 'n'], 'now.theirMay': ['a', 'n'], 'tile.heal': ['n'], 'big.heal': ['n'], 'big.deckCut': ['n'], pickAb: ['text'], giftKeepN: ['n'], 'tile.cut': ['n'], 'tryk.aceGo': ['album'], banAria: ['a'], 'two.swapSub': ['album'], 'give.pre': ['album'], 'give.n': ['fac', 'n', 'all'], 'give.un': ['fac', 'album'], 'give.other': ['fac'],
-    'now.streak': ['n'], 'now.revenge': ['star'], 'now.revengeN': ['star', 'n'], 'now.loan': ['from', 'to', 'back'], 'now.capIn': ['k', 'n'], 'now.regen': ['n'], 'now.steal': ['n'], 'now.guest': ['n'], 'now.improvN': ['n'], 'now.ghost': ['k'], 'now.rev': ['n'], 'now.revLess': ['n', 'less'], 'now.agedN': ['n'], 'now.smash': ['n'], 'now.sweep': ['hits'], 'now.sweepAny': ['n'], 'now.mark': ['k'], 'now.shut': ['k'], 'now.bet': ['n', 'cost'],
+    'now.streak': ['n'], 'now.revenge': ['star'], 'now.revengeN': ['star', 'n'], 'now.loan': ['from', 'to', 'back'], 'now.capIn': ['k', 'n'], 'now.regen': ['n'], 'now.steal': ['n'], 'now.guest': ['n'], 'now.improvN': ['n'], 'now.ghost': ['k'], 'now.rev': ['n'], 'now.revLess': ['n', 'less'], 'now.agedN': ['n'], 'now.smash': ['n'], 'now.sweep': ['hits'], 'now.sweepAny': ['n'], 'now.mark': ['pay', 'k'], 'now.shut': ['pay', 'k'], 'now.rest': ['pay'], 'now.bet': ['n', 'cost'],
     'choose.lend': ['album'], 'choose.aria': ['t', 'a', 'n'], 'choose.smashN': ['n'], 'ax.streak': ['n'], 'ax.capIn': ['n', 'k'], 'ax.regen': ['n'], 'ax.ghost': ['k'], 'ax.mark': ['k'], 'ax.shut': ['x', 'k'], 'ax.loan': ['n'], 'big.streak': ['n'], 'big.revenge': ['n'], 'big.loan': ['n'], 'big.capIn': ['n'], 'big.regen': ['n'], 'big.smash': ['n'], 'big.shut': ['x'], loanPaid: ['album', 'n'] })) { const v = k.split('.').reduce((o, q) => (o || {})[q], Y); ok(typeof v === 'string' && ks.every(q => v.includes('{' + q + '}')), '.ui.' + k + ' 要有 ' + ks.map(q => '{' + q + '}').join('、')); }
   return bad;
 }

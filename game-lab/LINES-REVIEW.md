@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3888（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3891（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -2875,6 +2875,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・why.fresh | 都還是新的 | 本規格新寫 | `v9.ace.ui.why.fresh` |
 | （畫面字）・why.sure | 他沒在唬 | 本規格新寫 | `v9.ace.ui.why.sure` |
 | （畫面字）・why.calm | 還不夠慘 | 本規格新寫 | `v9.ace.ui.why.calm` |
+| （畫面字）・why.poor | 聲望不夠 | 本規格新寫 | `v9.ace.ui.why.poor` |
 | （畫面字）・off.live | 正在播 | 本規格新寫 | `v9.ace.ui.off.live` |
 | （畫面字）・off.used | 看穿他／再播 | 本規格新寫 | `v9.ace.ui.off.used` |
 | （畫面字）・off.usedOpen | 自己看穿／再播 | 本規格新寫 | `v9.ace.ui.off.usedOpen` |
@@ -2890,10 +2891,12 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・off.fresh | 先留著 | 本規格新寫 | `v9.ace.ui.off.fresh` |
 | （畫面字）・off.sure | 先留著 | 本規格新寫 | `v9.ace.ui.off.sure` |
 | （畫面字）・off.calm | 先留著 | 本規格新寫 | `v9.ace.ui.off.calm` |
+| （畫面字）・off.poor | 聲望／不夠 | 本規格新寫 | `v9.ace.ui.off.poor` |
 | （畫面字）・now.early | 他還沒出過唱片，先留著。 | 本規格新寫 | `v9.ace.ui.now.early` |
 | （畫面字）・now.fresh | 台上的唱片都還是新的，先留著。 | 本規格新寫 | `v9.ace.ui.now.fresh` |
 | （畫面字）・now.sure | 他這一手沒在唬你，先留著。 | 本規格新寫 | `v9.ace.ui.now.sure` |
 | （畫面字）・now.calm | 聲望少 2 點以上，播了才有用。 | 本規格新寫 | `v9.ace.ui.now.calm` |
+| （畫面字）・now.poor | 聲望不夠付，先留著。 | 本規格新寫 | `v9.ace.ui.now.poor` |
 | （畫面字）・now.boom | 會播到你剋中他為止。 | 本規格新寫 | `v9.ace.ui.now.boom` |
 | （畫面字）・now.streak | 現在播：之後每贏一手 +{n} | 本規格新寫 | `v9.ace.ui.now.streak` |
 | （畫面字）・now.stand | 現在播：這一手他扣不到你 | 本規格新寫 | `v9.ace.ui.now.stand` |
@@ -2917,10 +2920,10 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・now.sweep | 現在播：台上有 {hits} 張剋得到他 | 本規格新寫 | `v9.ace.ui.now.sweep` |
 | （畫面字）・now.sweep0 | 這一手台上沒有剋得到他的。 | 本規格新寫 | `v9.ace.ui.now.sweep0` |
 | （畫面字）・now.sweepAny | 剋得到他的，每張多扣 {n}。 | 本規格新寫 | `v9.ace.ui.now.sweepAny` |
-| （畫面字）・now.mark | 現在播：這 {k} 手，他說完就標真假 | 本規格新寫 | `v9.ace.ui.now.mark` |
-| （畫面字）・now.shut | 挑一種，他這 {k} 手都不准出 | 本規格新寫 | `v9.ace.ui.now.shut` |
+| （畫面字）・now.mark | 現在播：付 {pay} 聲望，這 {k} 手標出真假 | 本規格新寫 | `v9.ace.ui.now.mark` |
+| （畫面字）・now.shut | 付 {pay} 聲望挑一種，他這 {k} 手不准出 | 本規格新寫 | `v9.ace.ui.now.shut` |
 | （畫面字）・now.bet | 賭對：他聲望 −{n}。賭錯：扣你 {cost}。 | 本規格新寫 | `v9.ace.ui.now.bet` |
-| （畫面字）・now.rest | 現在播：他停一手，你出什麼都剋中 | 本規格新寫 | `v9.ace.ui.now.rest` |
+| （畫面字）・now.rest | 現在播：付 {pay} 聲望，你出什麼都剋中 | 本規格新寫 | `v9.ace.ui.now.rest` |
 | （畫面字）・now.liveBoom | 播到你剋中他為止。照樣出一張唱片。 | 本規格新寫 | `v9.ace.ui.now.liveBoom` |
 | （畫面字）・now.liveRest | 他停一手。挑一張出，什麼都剋中。 | 本規格新寫 | `v9.ace.ui.now.liveRest` |
 | （畫面字）・now.liveImprov | 照樣出一張，屬性等他翻開再換。 | 本規格新寫 | `v9.ace.ui.now.liveImprov` |
@@ -3315,7 +3318,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・dodge | 不算的那一下，換他扣，最多 {n} | 本規格新寫 | `v9.tal.ui.fac.fx.dodge` |
 | （畫面字）・carry | 沒用掉的，留到下一位 | 本規格新寫 | `v9.tal.ui.fac.fx.carry` |
 | （畫面字）・box | 還沒用掉時，冷門多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.box` |
-| （畫面字）・two | 一次存兩次 | 本規格新寫 | `v9.tal.ui.fac.fx.two` |
+| （畫面字）・two | 最多存兩次 | 本規格新寫 | `v9.tal.ui.fac.fx.two` |
 | （畫面字）・rare | 台上只剩一張冷門時，它多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.rare` |
 | （畫面字）・dig | 用掉之後，下次出冷門剋中扣{mul}倍 | 本規格新寫 | `v9.tal.ui.fac.fx.dig` |
 | （畫面字）・cut | 上一手出別的，冷門多 {n} 星 | 本規格新寫 | `v9.tal.ui.fac.fx.cut` |
@@ -3325,7 +3328,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・pent | 連出硬蕊，第二手少 {less} 星 | 本規格新寫 | `v9.tal.ui.fac.pay.pent` |
 | （畫面字）・open | 第一手出別的，少 {less} 星 | 本規格新寫 | `v9.tal.ui.fac.pay.open` |
 | （畫面字）・bass | 每次被扣，只少扣 {cut} | 本規格新寫 | `v9.tal.ui.fac.pay.bass` |
-| （畫面字）・long | 出別的，剋中少扣 {weak} | 本規格新寫 | `v9.tal.ui.fac.pay.long` |
+| （畫面字）・long | 連出經典，第二手少 {less} 星 | 本規格新寫 | `v9.tal.ui.fac.pay.long` |
 | （畫面字）・mix | 還沒出齊，剋中少扣 {weak} | 本規格新寫 | `v9.tal.ui.fac.pay.mix` |
 | （畫面字）・grow | 開局聲望上限少 {pay} | 本規格新寫 | `v9.tal.ui.fac.pay.grow` |
 | （畫面字）・box | 用掉之後，這場不再存 | 本規格新寫 | `v9.tal.ui.fac.pay.box` |
