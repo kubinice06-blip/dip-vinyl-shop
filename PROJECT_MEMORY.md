@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-31｜dip-vinyl-shop＋KV｜補 Spotify 連結 w90、w91：新增 50 張，撤下 3 個配錯的試聽
+
+- **摘要**：用條碼和昨天新配到的 Apple 專輯找 Spotify，補 50 張。缺口 3,580 → **3,530**（卡池 23,283）。正式盤名和條碼幾乎都查過了，沒有再排自動接續。
+- **試聽**：昨天補的有 3 張配錯或無法確認，撤下（Warzone、Ghostdance、Jazz Orkestar Radio-Televizije Beograd）；《Silent Hill 2》（2024）改播〈Theme Of Laura II〉。沒有試聽 **1,628** 張。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-dec-211.json`、`sp-dec-212.json`、`pv-song-desccheck.mjs`、`pv-withdraw-1231*.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- **驗證**：KV 讀回 50/50；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
 ### 2026-12-31｜dip-vinyl-shop＋KV＋Firestore｜卡片資料修正：年份 237 張、標籤 78 張、重複卡 3 組、改名 4 張
 
 - 店主：「你提到的問題解決 然後 500 張有名的我看看有哪幾張 內容是什麼」。

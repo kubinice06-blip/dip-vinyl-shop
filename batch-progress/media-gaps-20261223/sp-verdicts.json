@@ -1015,7 +1015,9 @@
  },
  "cover6:akira yamaoka|silent hill": {
   "verdict": "reject",
-  "reason": "reject：Spotify 這張是 2024 年《Silent Hill: The Short Message》的原聲，屬另一款遊戲作品，不是 1999 年初代《Silent Hill》原聲。"
+  "reason": "主線審（12-31）：2024 年《The Short Message》，不是 1999 年原作",
+  "rules": "main-1231",
+  "id": "0a1JBUSmKoQvCJdu2ETjwP"
  },
  "cover6:sam rivers|the quest": {
   "verdict": "accept",
@@ -1619,8 +1621,8 @@
  },
  "cover6:milt jackson|wizard of the vibes": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：2001 年重編版缺原盤的 Criss Cross、Eronel、Willow Weep For Me",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：2001 年重編版缺原盤的 Criss Cross、Eronel、Willow Weep For Me",
+  "rules": "main-1231",
   "id": "3DfX2LdvDIcrF4rdE3gxd0"
  },
  "cover6:horace silver|the stylings of silver": {
@@ -5077,9 +5079,10 @@
   "rules": "sp3"
  },
  "cover6:don carlos|spread out": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 只有 1 軌的同名單曲〈Spread Out〉，卡片是 1983 年的完整專輯。",
-  "rules": "sp3"
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "7gaseFoJVEB1IEwyR3r7lW"
  },
  "cover6:cohol|空洞": {
   "verdict": "reject",
@@ -8851,7 +8854,9 @@
  },
  "cover6:warzone|lower east side crew e.p.": {
   "verdict": "reject",
-  "reason": "reject：1996 年 8 軌版多收了曲目，曲長也和 1987 年 Revelation 7 吋 EP 不同，判定是重錄版，不是原版 EP。"
+  "reason": "主線審（12-31）：1996 年重錄版（MusicBrainz 分成不同錄音），不是 1987 年 EP",
+  "rules": "main-1231",
+  "id": "3Ri754L0sioGyPUkRONKFl"
  },
  "cover6:kem|album ii": {
   "verdict": "accept",
@@ -10107,8 +10112,8 @@
  },
  "cover6:フランク永井|フランク永井全曲集": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：2005 年精選，不是這套全曲集",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：2005 年精選，不是這套全曲集",
+  "rules": "main-1231",
   "id": "2XWXdwakVCxGMTX5vArI7W"
  },
  "cover6:marlene dietrich|marlene dietrich in london": {
@@ -10160,8 +10165,10 @@
   "reason": "reject：Spotify 是 1969 年另錄的《The Glenn Miller Story》，跟 1963 年《Operation Glenn Miller》是兩張專輯。"
  },
  "cover6:稲垣次郎とソウル・メディア|jazz & rock \"out\"": {
-  "verdict": "reject",
-  "reason": "reject：《Jazz Rock Legend》是 2013 年跨時期選曲的合輯，不是 1970 年的《Jazz & Rock \"Out\"》。"
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "3WsiBWYmw2N3dacBereDyj"
  },
  "cover6:sidney bechet|sidney bechet with \"wild bill\" davison": {
   "verdict": "reject",
@@ -10285,8 +10292,8 @@
  },
  "cover6:五木ひろし|五木ひろし全曲集": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：2019 年版，卡片是 2015 年版",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：2019 年版，卡片是 2015 年版",
+  "rules": "main-1231",
   "id": "0splmnq5bF7AfKcQWcBTh0"
  },
  "cover6:grumiaux trio|mozart: complete string quintets": {
@@ -10855,8 +10862,10 @@
   "reason": "reject：1959 年《Mingus Ah Um》是另一張專輯，不是 1974 年《Mingus Moves》。"
  },
  "cover6:art blakey and the jazz messengers|live at sweet basil": {
-  "verdict": "reject",
-  "reason": "reject：1980 年 Bubba's 現場是另一場演出，不是 1985 年 Sweet Basil 現場。"
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "0KBJaIXbp8gleY3MeRZpUJ"
  },
  "cover6:joshua bell|the red violin": {
   "verdict": "reject",
@@ -10888,8 +10897,8 @@
  },
  "cover6:ザ・ピーナッツ|ゴールデン☆ベスト ザ・ピーナッツ": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：2013 年《決定版》，不是 1999 年《ゴールデン☆ベスト》",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：2013 年《決定版》，不是 1999 年《ゴールデン☆ベスト》",
+  "rules": "main-1231",
   "id": "7l0u99oTUxRhJWKGu8ikIb"
  },
  "cover6:queen|queen": {
@@ -14259,7 +14268,9 @@
  },
  "cover6:ghostdance|ghostdance": {
   "verdict": "reject",
-  "reason": "reject：2015 年三軌單曲，含 Aucan 混音，是不同藝人。"
+  "reason": "主線審（12-31）：2013 年同名的別團",
+  "rules": "main-1231",
+  "id": "4aNQpk7uqPwoLd0AvrPSzD"
  },
  "cover6:ulrich schnauss & jonas munk|epic": {
   "verdict": "accept",
@@ -16821,8 +16832,8 @@
  },
  "cover6:koerner, ray & glover|blues, rags & hollers + lots more blues, rags & hollers": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：只有第一張，卡片是兩張合一",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：只有第一張，卡片是兩張合一",
+  "rules": "main-1231",
   "id": "09JqIPTesvufvyRFcMoJuM"
  },
  "cover6:kuba więcek trio|multitasking": {
@@ -20657,9 +20668,10 @@
   "rules": "main-1225"
  },
  "cover6:猪俣猛とサウンド・リミテッド|innocent canon": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "3bsuk7bAVDoDfy5NIfcKJJ"
  },
  "cover6:田中フミヤ|unknown 3": {
   "verdict": "reject",
@@ -21011,9 +21023,10 @@
   "rules": "main-1225"
  },
  "cover6:志人|zymolytic human ~発酵人間~": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "5ZklfyiWbydGNRzGhbHd4N"
  },
  "cover6:村上“ポンタ”秀一|introducing \"ponta\" murakami": {
   "verdict": "reject",
@@ -21047,9 +21060,10 @@
   "id": "6HBGDq7SjGFkPcmIwHhX5r"
  },
  "cover6:鈴木勲・山本剛|samba club": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "2runJcMz9jGCOFPLga8wIC"
  },
  "cover6:鈴木宏昌トリオ|primrose": {
   "verdict": "reject",
@@ -24291,8 +24305,8 @@
  },
  "cover6:little richard|little richard": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：2010 年混合精選，之前同一個 ID 已退過，維持",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：2010 年混合精選，這個 ID 以前退過",
+  "rules": "main-1231",
   "id": "5uYlMIICdP4Z23bMgB3Egc"
  },
  "cover6:daniel barenboim, itzhak perlman & yo-yo ma|beethoven: triple concerto / choral fantasy": {
@@ -28904,8 +28918,8 @@
  },
  "retro:cover6:mao fujita 藤田真央|mozart: the complete piano sonatas": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：別人的錄音",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：2001 年別的鋼琴家的全集",
+  "rules": "main-1231",
   "id": "39E5TLqxXs6QttsbEDPvzZ"
  },
  "prev-unsure:retro:cover6:jiří bělohlávek|dvořák: stabat mater": {
@@ -29196,8 +29210,8 @@
  },
  "retro:cover6:yehudi menuhin|elgar: violin concerto (1932)": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：孟德爾頌協奏曲",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：孟德爾頌協奏曲，別張",
+  "rules": "main-1231",
   "id": "0Oopx6trV1Sq7oYRFJfG7u"
  },
  "retro:cover6:herbert von karajan|sibelius: symphonies 4-7": {
@@ -29232,8 +29246,8 @@
  },
  "retro:cover6:chih-yuan kuo 郭芝苑|樂典06：郭芝苑、徐頌仁 台灣印象": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：不相干的專輯",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：戴佩妮的專輯，條碼撞號",
+  "rules": "main-1231",
   "id": "7Jx7AkjH18dy4gnaqCMNNz"
  },
  "retro:cover6:serge koussevitzky|ravel: pictures at an exhibition": {
@@ -29609,8 +29623,8 @@
  },
  "retro:cover6:leopold wlach|brahms: clarinet quintet / horn trio": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：鋼琴三重奏",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：布拉姆斯鋼琴三重奏，別張",
+  "rules": "main-1231",
   "id": "3a2kTXpoz3B4nBGv0v9tSz"
  },
  "retro:cover6:franz welser-möst|schmidt: symphony no. 4": {
@@ -29891,8 +29905,8 @@
  },
  "retro:cover6:takashi asahina 朝比奈隆|bruckner: symphony no. 8 (osaka philharmonic)": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：另一次錄音，秒數不合",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：同曲別的錄音，各樂章秒數不合",
+  "rules": "main-1231",
   "id": "7nU70nUBYziBt9F9tawvCi"
  },
  "prev-unsure:cover6:小曽根真|after": {
@@ -31515,8 +31529,8 @@
  },
  "cover6:вагиф мустафазаде|джазовые композиции": {
   "verdict": "reject",
-  "reason": "主線審（12-30）：1975 年《Севиль》，沒有簡介點名的〈Чернобровая〉",
-  "rules": "main-1230",
+  "reason": "主線審（12-31）：1975 年《Севиль》，沒有簡介點名的〈Чернобровая〉",
+  "rules": "main-1231",
   "id": "0PtcQWcwl2w6YW776NxNDe"
  },
  "prev-unsure:cover6:metró|metro": {
@@ -31592,5 +31606,315 @@
   "reason": "主線審（12-30）：每軌秒數與 Apple 版相同",
   "rules": "main-1230",
   "id": "4PNU0eQArCNzj0X1xbvVpp"
+ },
+ "cover6:村岡建|soft landing": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "0FLG4k2Cg5ZTyFET4EsJLa"
+ },
+ "prev-unsure:cover6:猪俣猛とサウンド・リミテッド|innocent canon": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "prev-unsure:cover6:稲垣次郎とソウル・メディア|jazz & rock \"out\"": {
+  "verdict": "reject",
+  "reason": "reject：《Jazz Rock Legend》是 2013 年跨時期選曲的合輯，不是 1970 年的《Jazz & Rock \"Out\"》。"
+ },
+ "cover6:ジョージ川口とビッグ4|the original big four": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "4QIKvxitIMyjBFVGW8Rk8z"
+ },
+ "cover6:日野元彦クアルテット|toko: motohiko hino quartet at nemu jazz inn": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "3foCBBIEpugTdK4MkuHni9"
+ },
+ "cover6:八城一夫トリオ|love is here to stay": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "5g2mktoOGNa2WCyTBIeMnM"
+ },
+ "cover6:singers 3|foliole #2 the sound of singers 3": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "47qRu25WJKBWmbbYhnBezu"
+ },
+ "cover6:沢田駿吾とオールスターズ|fool on the hill": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "4LZS8sxcl1wVpKrbiBYrFB"
+ },
+ "cover6:宮間利之とニューハード + 佐藤允彦|canto of libra": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "7eMtM1Wgpm03Tszpmt9ebA"
+ },
+ "cover6:原信夫とシャープス・アンド・フラッツ, elvin jones, frank foster|giant steps": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "5TSzWgbI73bvKEt4e8r8uE"
+ },
+ "cover6:ジョージ川口とビッグ4|jazz at the torys": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "3YTSGmug4C5Ja6gHgaCtZY"
+ },
+ "cover6:steve lacy, 高橋悠治, 小杉武久|distant voices": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "6WwsPHgNmYoVpnwS6WeGoC"
+ },
+ "cover6:清水靖晃|l'automne à pékin": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "11KVfMzlLh5SnGgOgPXvAK"
+ },
+ "prev-unsure:cover6:鈴木勲・山本剛|samba club": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:池田芳夫|風媒花": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "6JNP1sBom1a5o8a4DfIum4"
+ },
+ "cover6:小宅珠実 with great jazz quartet|hot flutes": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "6XlmTb6cljEzQwbOG9GNWK"
+ },
+ "cover6:鈴木良雄|touch of rain": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "3vdd1wVLYkzafJONQMdFXS"
+ },
+ "cover6:鈴木良雄 & matsuri|fairy tale": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "3srga99Nv6Lt2a4JeCGqFp"
+ },
+ "cover6:富樫雅彦|follow the dream": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "0aCbC4pfIuF39PynfYXVif"
+ },
+ "cover6:宮間利之とニューハード|orchestrane new herd plays john coltrane": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "1BC8aU5PBxyF6XFxm8psAD"
+ },
+ "cover6:mal waldron, richard davis, eddie blackwell, donald harrison, terence blanchard|eric dolphy & booker little remembered live at sweet basil": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "3UtorP8QTRhFJ6bOyWQzGq"
+ },
+ "prev-unsure:cover6:art blakey and the jazz messengers|live at sweet basil": {
+  "verdict": "reject",
+  "reason": "reject：1980 年 Bubba's 現場是另一場演出，不是 1985 年 Sweet Basil 現場。"
+ },
+ "cover6:高橋達也と東京ユニオン|keeping count": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "65iMsKLXA6DrTb4kKLGT4d"
+ },
+ "cover6:mal waldron|you and the night and the music (mal '84)": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "6n0DbwNwrnOFmJuIdnsULF"
+ },
+ "cover6:吳書齊|鹿港": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "6atae1gvUwZUIO6tWTSoMx"
+ },
+ "cover6:kid sundance|kid's colors": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "052Y1SIh2u9JE0qhDakBn2"
+ },
+ "cover6:d'eon|lp": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "4v9SPhyikkyAfkTAqlRIWI"
+ },
+ "cover6:joe corfield & slim|ko-op 2": {
+  "verdict": "reject",
+  "reason": "主線審（12-31）：只有 Slim 那一半，卡片是兩人合出",
+  "rules": "main-1231",
+  "id": "4ON50m3jow5s1E7tQdKBbr"
+ },
+ "cover6:bokoya & gianni brezzo|minari": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "73f8FuBhCqQm3MepWbL5gi"
+ },
+ "cover6:タイガー大越|face to face": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "0LjLOrwG8nQSz4aJhGu6k4"
+ },
+ "cover6:neu balance|in my life, i've loved them all": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "6JxdCYDvkiqXA4fCX90Oo7"
+ },
+ "prev-unsure:cover6:akira yamaoka|silent hill": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 這張是 2024 年《Silent Hill: The Short Message》的原聲，屬另一款遊戲作品，不是 1999 年初代《Silent Hill》原聲。"
+ },
+ "cover6:steve lacy|lapis": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "3Szwew2Dx6EkEOHbkPUmdd"
+ },
+ "cover6:brigitte fontaine & areski belkacem|les églantines sont peut-être formidables": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "0vuTUuGbTMbMgPP1mgIeDE"
+ },
+ "cover6:john holt|still in chains": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1231",
+  "id": "4eXDQgeskLvYRzWhWhDNXW"
+ },
+ "cover6:bongwater|double bummer": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1231",
+  "id": "11TuyN3yWRkshFRSoMEDfz"
+ },
+ "prev-unsure:cover6:warzone|lower east side crew e.p.": {
+  "verdict": "reject",
+  "reason": "reject：1996 年 8 軌版多收了曲目，曲長也和 1987 年 Revelation 7 吋 EP 不同，判定是重錄版，不是原版 EP。"
+ },
+ "cover6:madlib|beat konducta, volume 5: dil cosby suite": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1231",
+  "id": "6IvVDWhlF25PhGUQiDyvGd"
+ },
+ "cover6:zs|zs": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1231",
+  "id": "44eEnm27zKPccI6UyrAoT0"
+ },
+ "cover6:albert collins|love can be found anywhere (even in a guitar)": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1231",
+  "id": "7gnrbzqOQa9KX9WFv3ylOt"
+ },
+ "cover6:bulldoze|cleaning shit up!!": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "7mroorW9ao8UD0ifaHrxq5"
+ },
+ "cover6:proxyon|the return of tarah": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：合輯收齊原盤十首，同一張 19 軌",
+  "rules": "main-1231",
+  "id": "52zilkWtJdc2t1pM5Hz70N"
+ },
+ "cover6:crossed out|crossed out": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1231",
+  "id": "2HrptLOwt5FYZfvf3HqcVP"
+ },
+ "retro:cover6:charles mackerras|janáček: glagolitic mass": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "0SpKMrDBZOSqFpIFGGNKID"
+ },
+ "retro:cover6:ensemble recherche|lachenmann: streichtrio / tema / trio fluido": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "27BqlBFUBlzhzY478nKEdt"
+ },
+ "cover6:big dipper|heavens": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1231",
+  "id": "1STykEgvc58T25vAjxVqzn"
+ },
+ "prev-unsure:cover6:志人|zymolytic human ~発酵人間~": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:bugge wesseltoft|new conception of jazz: moving": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "7eTbCADBsRoZZUZVJgmhYH"
+ },
+ "cover6:demdike stare|voices of dust": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "1iL6zxBV3lAxiC2ZdpOY5d"
+ },
+ "retro:cover6:herbert von karajan|verdi: falstaff (1956)": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同（公開頁只給前 30 軌）",
+  "rules": "main-1231",
+  "id": "6hGYuVBubY6dO3ASGavmbS"
+ },
+ "prev-unsure:cover6:don carlos|spread out": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 只有 1 軌的同名單曲〈Spread Out〉，卡片是 1983 年的完整專輯。",
+  "rules": "sp3"
+ },
+ "prev-unsure:cover6:ghostdance|ghostdance": {
+  "verdict": "reject",
+  "reason": "reject：2015 年三軌單曲，含 Aucan 混音，是不同藝人。"
+ },
+ "retro:cover6:pierre-laurent aimard|messiaen: catalogue d'oiseaux": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：每軌秒數與 Apple 版相同",
+  "rules": "main-1231",
+  "id": "7n4PHyXeROTPosWZQVO8OK"
+ },
+ "retro:cover6:jacqueline du pré & daniel barenboim|brahms: cello sonatas nos. 1 & 2": {
+  "verdict": "accept",
+  "reason": "主線審（12-31）：同一張 7 軌，七個樂章秒數都合",
+  "rules": "main-1231",
+  "id": "5EWUBPIbc8WqufMOXdj1FP"
  }
 }
