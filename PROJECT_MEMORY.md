@@ -6,7 +6,7 @@
 - `abil` 新欄位 `cut`＝大字另外寫法（「|」斷行）：Addis Abèba|Bété、Short'nin'|Henduck、Out of|Conscious-Steel-|Displacements；磔磔只寫磔磔（京都與日期留在小字）。
 - 字型子集加重音字母、數字、`+ - / ・`，21 KB。
 - 主要檔案：`game-lab/content.js`、`cutin.js`、`duel.js`、`fonts/dela-names.woff2`、`tools/check-content.mjs`、`tests/e2e-cutin.mjs`。
-- 驗證：`e2e-cutin` 393×671 C1–C5 7/7、改到的冷門硬蕊 16 張各播一次、小手機長歌名 8/8；check-content、lint-copy 通過；其他名盤測試跑完再補。
+- 驗證：`e2e-cutin` 393×671 C1–C5 7/7、改到的冷門硬蕊 16 張各播一次、小手機長歌名 8/8；check-content、lint-copy 通過；`e2e-v10ace` 116/116、`e2e-ace30` 25/25、`e2e-v9duel` 打開那一頁與拿牌 12/12；線上預覽實播 4/4。
 
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v195：對決裡打開名盤那一頁補上歌名
 
