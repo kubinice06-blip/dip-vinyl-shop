@@ -1815,9 +1815,10 @@
     }
     function cover10(v, c) {
       const X = v.apex, sub = [c.artist ? esc(c.artist) : '', c.year ? '・' + esc(String(c.year)) : ''].filter(Boolean).map(x => `<span>${x}</span>`).join('');   // 專輯／藝人／年份各一段：放不下的整段不寫（不切成「Bob Mar…」），全文在「i」
-      return `<button type="button" class="v9cv a10" data-tut="v9-cover" data-card="${esc(c.id)}" aria-label="${esc(T('aceSlot') + '：' + title(c))}（${esc(U10.hold || '')}）">${v9BigImg(c)}`
+      const AB = (((content.v9 || {}).ace || {}).abil || {})[c.id] || {}, nm = AB.name ? `<span class="a10nm">${esc(AB.name)}${AB.src ? `<i>${esc('〈' + AB.src + '〉')}</i>` : ''}</span>` : '';   // 歌名＋原文（店主 2026-12-31「怎麼這一頁沒有寫歌名？」）：跟挑名盤、唱片資訊同一個寫法
+      return `<button type="button" class="v9cv a10" data-tut="v9-cover" data-card="${esc(c.id)}" aria-label="${esc(T('aceSlot') + '：' + title(c))}${AB.name ? '，' + esc(AB.name + (AB.src ? '〈' + AB.src + '〉' : '')) : ''}（${esc(U10.hold || '')}）">${v9BigImg(c)}`
         + `<span class="a10tag" aria-hidden="true">${esc(T('aceWord'))}</span>`
-        + `<span class="a10cap"><b data-t="${esc(X.text || '')}">${esc(X.text || '')}</b><small aria-hidden="true"><span>《${esc(c.album || '')}》</span>${sub}</small></span></button>`
+        + `<span class="a10cap">${nm}<b data-t="${esc(X.text || '')}">${esc(X.text || '')}</b><small aria-hidden="true"><span>《${esc(c.album || '')}》</span>${sub}</small></span></button>`
         + `<button type="button" class="v9i" data-tut="v9-info" aria-label="${esc(T('rcCover', { t: title(c) }))}"><i aria-hidden="true">i</i></button>`;
     }
     // 那句照標點斷成一行或兩行（不從詞中間斷開），17 px 放不下就縮到 14；最後一行右邊讓開「i」那顆。還是放不下＝照瀏覽器自己斷

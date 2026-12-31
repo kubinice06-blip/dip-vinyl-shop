@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v195：對決裡打開名盤那一頁補上歌名
+
+- 店主截圖「怎麼這一頁沒有寫歌名？」：封面下面黑底那塊最上面加一行「業力警察〈Karma Police〉」，跟挑名盤、唱片資訊同一個寫法；原文放不下就整段換到下一行，不切尾巴。
+- 主要檔案：`game-lab/duel.js`（`cover10`）、`duel.css`（`.a10nm`）、`tests/e2e-cutin.mjs`（C6 多驗這一頁）。
+- 驗證：393×671、375×548、360×640 開長短歌名各幾張都寫得完整；check-content 通過。
+
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v194：三十張名盤都演「甩出唱片」，經典寫原文歌名
 
 - 店主「先這個動畫吧」：`C.v9.ace.cutin` 改成開關（`true`），每張名盤發動都演；原本放錯歌的九首試聽一起換成歌名那首（`play`）。

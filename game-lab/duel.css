@@ -1093,6 +1093,8 @@
 .dl.v9b .v9o .v9cv.a10 .cv{border:3px solid var(--gold,#b8860b)}
 .dl.v9b .v9cv.a10 .a10tag{position:absolute;left:0;top:0;z-index:2;background:var(--gold,#b8860b);color:#fff;font:700 15px/24px var(--dl-zh);padding:0 9px;letter-spacing:.08em}
 .dl.v9b .v9cv.a10 .a10cap{position:absolute;left:3px;right:3px;bottom:3px;z-index:2;background:rgba(17,17,17,.9);color:#fff;text-align:left;padding:7px 10px}
+.dl.v9b .v9cv.a10 .a10nm{display:block;margin-bottom:2px;font:900 16px/21px var(--dl-zh);color:#f0c75e}
+.dl.v9b .v9cv.a10 .a10nm i{display:inline-block;max-width:100%;font:400 12px/18px var(--dl-zh);color:#fff;vertical-align:bottom}   /* 原文放不下＝整段換到下一行 */
 .dl.v9b .v9cv.a10 .a10cap b{display:block;font:700 17px/22px var(--dl-zh)}
 .dl.v9b .v9cv.a10 .a10cap b span{display:block;white-space:nowrap}   /* duel.js fitCap10：照標點斷成一兩行 */
 .dl.v9b .v9cv.a10 .a10cap small{display:flex;flex-wrap:wrap;height:16px;margin-right:36px;font:400 12px/16px var(--dl-zh);margin-top:2px;opacity:.86;white-space:nowrap;overflow:hidden}
