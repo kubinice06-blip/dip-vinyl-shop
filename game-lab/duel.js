@@ -1845,6 +1845,8 @@
     }
     function openApex9() {
       const v = S.v, c = v && v.aceCard; if (!c || !gate({ kind: 'apex', op: 'open' })) return false;
+      const f9 = Fx(); if (S.v.apex && S.v.apex.why == null && f9 && f9.music && f9.music.preload) try { f9.music.preload([songCard(c)]); } catch (_) {}   // 打開看的時候先抓，按下去歌名跟歌一起出來
+      if (cut10(c)) window.DipLabCutin.preload();
       ensureApexEls();
       const had = !!S.sel;
       S.apxOpen = true; S.apxAt = performance.now();
@@ -1958,6 +1960,10 @@
     //   老闆把王牌放上店裡那台唱盤（舞台上看得到、那首歌響起來，留到這一手有人贏了換別張）；
     //   他那句話的位置蓋一條金底大字「♪《專輯》／做了什麼」；然後落在它碰到的東西上：回聲望＝你的條長回來、掀開／封住／拿走＝他那一排封套當場換樣子、剋得動＝你台上的詞翻成「剋他」。
     //   那個樣子一直留到揭曉（view() 給的，重新整理也在）。S.apxRun＝這一段；S.busy 開著＝不能出唱片
+    //   v193（店主 2026-12-31 定案）：C.v9.ace.cutin 名單裡的名盤改演「甩出唱片」（cutin.js：你捏的那個人把唱片往對手那邊甩、掃回來就是歌名），演完效果直接落下，不蓋金底那一條；其他名盤照舊
+    //   content 的 abil：src＝歌名原文、play＝那首歌的試聽（專輯平常放的是別首時才寫；名單裡的名盤發動時放這一首）
+    const cut10 = c => { const X9 = ((content.v9 || {}).ace) || {}, X = c && (X9.abil || {})[c.id]; return !FAST && window.DipLabCutin && X && (X9.cutin || []).includes(X.id) ? X : null; };
+    const songCard = c => { const X = cut10(c); return X && X.play ? Object.assign({}, c, { previewUrl: X.play }) : c; };
     function fireApex9(pick) {
       const v0 = S.v, c = v0.aceCard;
       let evs; try { evs = E.activateApex(duel, pick) || []; } catch (e) { console.error(e); return false; }
@@ -1971,11 +1977,12 @@
       root.classList.add('a10run');
       stg('deck', { rec: { attr: aceAx(v0), card: c.id, kind: 'ace' }, state: 'spin', by: 'p' });
       sfx('needle');
-      const f = Fx(); if (f && f.music && typeof f.music.play === 'function') try { const p = f.music.play(c, muLive() ? { fadeMs: 500, tone: muTone(c) } : { fadeMs: 500, maxMs: 9000 }); if (p && p.then) p.then(ok => { if (ok && muLive() && !S.ending) { f.music.tone(muTone(c), 300); muHold(8000); } }, () => {}); } catch (e) { console.error(e); }
-      ban10(v1, ev, c);
+      const f = Fx(); if (f && f.music && typeof f.music.play === 'function') try { const p = f.music.play(songCard(c), muLive() ? { fadeMs: 500, tone: muTone(c) } : { fadeMs: 500, maxMs: 9000 }); if (p && p.then) p.then(ok => { if (ok && muLive() && !S.ending) { f.music.tone(muTone(c), 300); muHold(8000); } }, () => {}); } catch (e) { console.error(e); }
+      const cut = cut10(c); if (!cut) ban10(v1, ev, c);
       const br = () => run.skip || S.destroyed, quick = rm() || FAST;   // 減少動態：不飛、不放大，但那句大字照樣停在畫面上（跟 fx.js 其他大字一樣）；?fast=1（測試）才整段不等
       (async () => {
-        if (!FAST) await wait(520, br);
+        if (cut) await cutIn10(cut, br, quick);
+        else if (!FAST) await wait(520, br);
         if (S.destroyed) return;
         S.v = v1;                                            // 效果落在它碰到的東西上
         land10(v0, v1, ev, quick);
@@ -1994,6 +2001,13 @@
       onEvent(ev);
       emit('apex', ev);
       return true;
+    }
+    // 甩出唱片：蓋在他那一排封套到你台上的唱片（兩條聲望都留著看得到）；br＝點一下就直接看結果
+    function cutIn10(X, br, still) {
+      const q = els.p.querySelector('.hpn'), rr = root.getBoundingClientRect(), k = rr.height && root.offsetHeight ? rr.height / root.offsetHeight : 1, y = e => (e.getBoundingClientRect().top - rr.top) / k;
+      if (!q) return wait(520, br);
+      const SF = { throw: 'pop', sweep: 'scratch', land: 'readHit', out: 'pop' };
+      return window.DipLabCutin.play({ host: root, top: Math.round(y(els.table)), bottom: Math.round(y(q)) - 3, name: X.name, spec: opts.player && opts.player.avatar, still, speed: () => S.speed, paused, stop: br, cue: n => sfx(SF[n]) });
     }
     // 金底那一條：蓋在相剋圖與他那句話上面（提示那一帶）
     function ban10(v, ev, c) {

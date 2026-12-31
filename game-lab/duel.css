@@ -1128,6 +1128,9 @@
 .dl .a10ban b{font:900 24px/28px var(--dl-zh);letter-spacing:.04em;white-space:nowrap}
 .dl.v9b.short .a10ban b{font-size:21px;line-height:25px}
 
+/* 甩出唱片（v193，cutin.js）：一張 canvas 蓋住對決桌面，兩條聲望留著 */
+.dl .a10cut{position:absolute;z-index:30;pointer-events:none;display:block}
+
 /* 留在他那一排封套上的證據（到揭曉）：掀開的那張（封面＋屬性星數、金框、金旗）、不准出（金膠帶）、拿走了（空格裡淡淡那張） */
 .dl.v9b .v9s .bk.real{transform:translateY(-16px);z-index:2}
 .dl.v9b .v9s .bk.real .sq{border:3px solid var(--gold,#b8860b);background:#111;box-shadow:0 0 0 1px #fff,0 0 12px 3px rgba(240,199,94,.85)}

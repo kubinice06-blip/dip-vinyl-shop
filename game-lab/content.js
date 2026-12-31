@@ -4702,6 +4702,7 @@
         "非常階段|蔵六の奇病", "peter brötzmann|machine gun", "ryoji ikeda|+--", "pierre henry|variations pour une porte et un soupir", "death grips|exmilitary", "jonathan nott|ligeti: atmosphères - lontano"]
     },
     keep: ["les rallizes dénudés|'77 live"],
+    cutin: ['okc-airbag', 'thriller-no1', 'delta-crossroads'],   // 發動時演「甩出唱片」的名盤（能力 id；店主 2026-12-31 先做這三張，說可以再加其他的；cutin.js）
     // 給片（店主 2026-12-30「應該是每打贏一次傳說藏家就給一張專輯 當下可以選擇換卡 然後未來玩家開局選流派後可以選不同專輯」）：打贏傳說藏家一定送一張還沒有的名盤——先給這一趟這一派的，收齊了才給別派；
     //   開打前那一頁看得到是哪張、當場選「換這張」或「先帶原本的」；之後只有開局（選流派那一頁）換得了。解鎖別派照舊：他那張 7 星＝那一派的第一張。拿掉＝名單上的一開始都有
     give: true,
@@ -4709,31 +4710,31 @@
     openAt: 1,        // 第幾位客人開場，台上就是開局那五張（老闆送的；店主「教學送的後來也沒有出現在遊戲裡」）。拿掉＝照舊洗
     // 名字＝那張專輯裡的一首歌（店主 2026-12-31 在「名盤取名」那一頁自己挑的；侵蝕、紐約支部＝專輯名）。src＝歌名原文（名字本來就是原文的不寫），畫面寫在名字旁邊〈〉；整排拿掉＝不顯示
     abil: {
-      "radiohead|ok computer": { id: 'okc-airbag', name: '業力警察', src: "Karma Police", text: '補回這場最痛的那一下，3 到 5 聲望。', short: '補回聲望', timing: 'hand', op: 'heal', params: { n: 3, back: true, cap: 5 }, hold: null },
-      "bob marley & the wailers|exodus": { id: 'exodus-lights-out', name: '話真多', src: "So Much Things to Say", text: '他說要出的不准出，換一張說實話。', short: '他得換一張', timing: 'hand', op: 'resay', params: { honest: true }, hold: null },
-      "barney wilen|zodiac": { id: 'zodiac-borrow', name: '天秤座', src: "Balance", text: '下一次你剋他，一定剋得動，照兩張裡比較多的星數扣。', short: '一定剋得動', timing: 'hand', op: 'theirStar', params: { stay: true }, hold: null },
+      "radiohead|ok computer": { id: 'okc-airbag', name: '業力警察', src: "Karma Police", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/46/21/35/46213520-da4a-1806-0c59-5ca6ad008b4e/mzaf_5277404092043261430.plus.aac.p.m4a', text: '補回這場最痛的那一下，3 到 5 聲望。', short: '補回聲望', timing: 'hand', op: 'heal', params: { n: 3, back: true, cap: 5 }, hold: null },
+      "bob marley & the wailers|exodus": { id: 'exodus-lights-out', name: '話真多', src: "So Much Things to Say", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/94/7d/6d/947d6db0-0143-b216-5676-5825462824bb/mzaf_13465981983207583767.plus.aac.p.m4a', text: '他說要出的不准出，換一張說實話。', short: '他得換一張', timing: 'hand', op: 'resay', params: { honest: true }, hold: null },
+      "barney wilen|zodiac": { id: 'zodiac-borrow', name: '天秤座', src: "Balance", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/9b/41/43/9b414393-75d5-bcfa-379c-fe717306375a/mzaf_15780017037515552391.plus.aac.p.m4a', text: '下一次你剋他，一定剋得動，照兩張裡比較多的星數扣。', short: '一定剋得動', timing: 'hand', op: 'theirStar', params: { stay: true }, hold: null },
       "高柳昌行|eclipse-侵蝕": { id: 'takayanagi-erode', name: '侵蝕', text: '拿走他手上最大的一張，這場不還他，再扣 3 聲望。', short: '拿走 1 張', timing: 'hand', op: 'deckCut', params: { n: 1, hit: 3 }, hold: null },
-      "swans|filth": { id: 'filth-expose', name: '對還是錯', src: "Right Wrong", text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
+      "swans|filth": { id: 'filth-expose', name: '對還是錯', src: "Right Wrong", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/27/95/51/2795515f-97b4-cdc3-4f1a-4e90fcd03034/mzaf_5783600331847922704.plus.aac.p.m4a', text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
       // v188 六張新的（規格 dev/v10/SPEC-six.md）
       "miles davis|kind of blue": { id: 'kob-so-what', name: '那又怎樣', src: "So What", text: '下一次他扣你，少扣 3 點。播到擋下那一次為止。', short: '少扣 3 點', timing: 'hand', op: 'guard', params: { stay: true, max: 3 }, hold: null, fact: '開場曲〈So What〉＝那又怎樣。' },
-      "張雨生|口是心非": { id: 'chang-two-faced', name: '口是心非', text: '這一手平手也算你剋中，你的星數全扣他。', short: '平手也算', timing: 'hand', op: 'tieHit', params: {}, hold: null, fact: '同名曲〈口是心非〉：他嘴上說的跟實際出的不一樣，你也有兩種屬性能贏他。' },
-      "beyond|再見理想": { id: 'beyond-selffund', name: '再見理想', text: '從背包自己挑一張換上台，這一手多 2 星。', short: '自己挑', timing: 'hand', op: 'fetch', params: { star: 2 }, hold: null, fact: '出道前自己出錢錄、以卡帶發行。' },
+      "張雨生|口是心非": { id: 'chang-two-faced', name: '口是心非', song: true, text: '這一手平手也算你剋中，你的星數全扣他。', short: '平手也算', timing: 'hand', op: 'tieHit', params: {}, hold: null, fact: '同名曲〈口是心非〉：他嘴上說的跟實際出的不一樣，你也有兩種屬性能贏他。' },
+      "beyond|再見理想": { id: 'beyond-selffund', name: '再見理想', song: true, text: '從背包自己挑一張換上台，這一手多 2 星。', short: '自己挑', timing: 'hand', op: 'fetch', params: { star: 2 }, hold: null, fact: '出道前自己出錢錄、以卡帶發行。' },
       "生活向上委員会|生活向上委員会ニューヨーク支部": { id: 'seikatsu-ny', name: '紐約支部', text: '同屬性的兩張一起出，星數相加，最多 7 星。', short: '兩張一起', timing: 'hand', op: 'duo', params: { cap: 7 }, hold: null, fact: '梅津和時、原田依幸 1975 年在紐約跟當地樂手一起錄下的一張。' },
-      "discharge|hear nothing see nothing say nothing": { id: 'hnsnsn-hear-nothing', name: '人間煉獄', src: "A Hell on Earth", text: '下一次剋中，不管出哪一種，都爆音，扣兩倍。', short: '剋中兩倍', timing: 'hand', op: 'boom', params: { stay: true }, hold: null },
+      "discharge|hear nothing see nothing say nothing": { id: 'hnsnsn-hear-nothing', name: '人間煉獄', src: "A Hell on Earth", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/b8/12/2ab81237-a1bd-7556-40e2-1484cdac9be2/mzaf_16444574885620765581.plus.aac.p.m4a', text: '下一次剋中，不管出哪一種，都爆音，扣兩倍。', short: '剋中兩倍', timing: 'hand', op: 'boom', params: { stay: true }, hold: null },
       "零與聲音解放組織|z.s.l.o.": { id: 'zslo-zero', name: '無意識鋼鐵位移', src: "Out of Conscious-Steel-Displacements", text: '他這一手的唱片，只剩 1 星。', short: '他剩 1 星', timing: 'hand', op: 'eOne', params: {}, hold: null },
       // 三十張名盤的另外 18 張（店主 2026-12-30「這10張定案」；名單與故事 dev/v10/LIST-30.md、規則 RULINGS 605 起）。經典＝撐得久、冷門＝讓他落空或借別人的、硬蕊＝拆他的、豁出去
       "michael jackson|thriller": { id: 'thriller-no1', name: '顫慄', src: "Thriller", text: '每贏一手，補回 3 聲望。輸一手就停。', short: '贏就補回', timing: 'hand', op: 'streak', params: { n: 3 }, hold: null },
-      "guru|jazzmatazz, vol. 1": { id: 'jazzmatazz-live', name: '看看你自己', src: "Take a Look (at Yourself)", text: '這一手不扣你，改由台上另一張掉一級片況。', short: '不扣你', timing: 'hand', op: 'stand', params: {}, hold: null },
-      "濁水溪公社|台客的復仇": { id: 'taike-revenge', name: '農村出事情', text: '聲望每少 2，這一手就多 1 星，最多 4 星。', short: '越慘越強', timing: 'hand', op: 'revenge', params: { per: 2, cap: 4 }, hold: null },
+      "guru|jazzmatazz, vol. 1": { id: 'jazzmatazz-live', name: '看看你自己', src: "Take a Look (at Yourself)", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/3e/70/5a3e705d-875a-211e-8e31-0fb7e3a4d840/mzaf_13632384379495760257.plus.aac.p.m4a', text: '這一手不扣你，改由台上另一張掉一級片況。', short: '不扣你', timing: 'hand', op: 'stand', params: {}, hold: null },
+      "濁水溪公社|台客的復仇": { id: 'taike-revenge', name: '農村出事情', song: true, text: '聲望每少 2，這一手就多 1 星，最多 4 星。', short: '越慘越強', timing: 'hand', op: 'revenge', params: { per: 2, cap: 4 }, hold: null },
       "robert johnson|king of the delta blues singers": { id: 'delta-crossroads', name: '十字路口的藍調', src: "Cross Road Blues", text: '先拿 6 聲望，打贏後還 3。', short: '先拿 6', timing: 'hand', op: 'loan', params: { n: 6, back: 3 }, hold: null },
-      "kraftwerk|trans-europe express": { id: 'tee-depart', name: '櫥窗假人', src: "Showroom Dummies", text: '接下來三手，他每次最多扣你 2。', short: '最多扣 2', timing: 'hand', op: 'capIn', params: { n: 2, k: 3 }, hold: null },
-      "buena vista social club|buena vista social club": { id: 'bvsc-comeback', name: 'Chan Chan', text: '接下來每一手補回 1 聲望，補到這場打完。', short: '每手補 1', timing: 'hand', op: 'regen', params: { n: 1 }, hold: null },
+      "kraftwerk|trans-europe express": { id: 'tee-depart', name: '櫥窗假人', src: "Showroom Dummies", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/46/65/e046657a-a723-9441-a88a-b46842cbdfa3/mzaf_11482944227171836863.plus.aac.p.m4a', text: '接下來三手，他每次最多扣你 2。', short: '最多扣 2', timing: 'hand', op: 'capIn', params: { n: 2, k: 3 }, hold: null },
+      "buena vista social club|buena vista social club": { id: 'bvsc-comeback', name: 'Chan Chan', song: true, text: '接下來每一手補回 1 聲望，補到這場打完。', short: '每手補 1', timing: 'hand', op: 'regen', params: { n: 1 }, hold: null },
       "black renaissance|body, mind and spirit": { id: 'blackren-unsigned', name: '魔法儀式', src: "Magic Ritual", text: '從他出過的唱片挑一張，拿來出這一手。', short: '拿他一張', timing: 'hand', op: 'steal', params: {}, hold: null },
-      "陳達|民族樂手陳達和他的歌": { id: 'chenda-improvise', name: '思想起', text: '等他翻開，再換成對你最好的屬性。', short: '翻開再選', timing: 'hand', op: 'improv', params: {}, hold: null },
-      "fraction|moon blood": { id: 'fraction-200', name: '颱風眼', src: "Eye of the Hurricane", text: '接下來兩手，他都扣不到你。', short: '扣不到你', timing: 'hand', op: 'ghost', params: { k: 2 }, hold: null },
+      "陳達|民族樂手陳達和他的歌": { id: 'chenda-improvise', name: '思想起', song: true, text: '等他翻開，再換成對你最好的屬性。', short: '翻開再選', timing: 'hand', op: 'improv', params: {}, hold: null },
+      "fraction|moon blood": { id: 'fraction-200', name: '颱風眼', src: "Eye of the Hurricane", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/ba/80/af/ba80af79-ce96-61f6-a1be-5f70671686d6/mzaf_15194306678460895055.plus.aac.p.m4a', text: '接下來兩手，他都扣不到你。', short: '扣不到你', timing: 'hand', op: 'ghost', params: { k: 2 }, hold: null },
       "ukandanz|yetchalal": { id: 'ukandanz-guest', name: '阿迪斯是我家', src: "Addis Abèba Bété", text: '店裡抽三張，借一張出這一手，多 2 星。', short: '借一張', timing: 'hand', op: 'guest', params: { n: 3, star: 2 }, hold: null },
       "charles dodge|earth's magnetic field": { id: 'dodge-flip', name: '地球磁場', src: "Earth's Magnetic Field", text: '這一手相剋反過來：被剋變剋中。', short: '相剋反轉', timing: 'hand', op: 'rev', params: {}, hold: null },
-      "otha turner & the rising star fife & drum band|everybody hollerin' goat": { id: 'otha-tough', name: '酥油和母鴨', src: "Short'nin' / Henduck", text: '這一手，唱片的片況每掉一級，就多 1 星。', short: '越舊越強', timing: 'hand', op: 'aged', params: {}, hold: null },
+      "otha turner & the rising star fife & drum band|everybody hollerin' goat": { id: 'otha-tough', name: '酥油和母鴨', src: "Short'nin' / Henduck", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e3/09/f3/e309f375-8979-1efd-1249-28adc9cd3977/mzaf_15853780025037452487.plus.aac.p.m4a', text: '這一手，唱片的片況每掉一級，就多 1 星。', short: '越舊越強', timing: 'hand', op: 'aged', params: {}, hold: null },
       "非常階段|蔵六の奇病": { id: 'hijokaidan-smash', name: '磔磔', src: "磔磔（京都）1981.4.19", text: '砸壞台上一張，照它星數的兩倍扣他。', short: '砸壞一張', timing: 'hand', op: 'smash', params: { mult: 2 }, hold: null },
       "peter brötzmann|machine gun": { id: 'brotzmann-spray', name: '機關槍', src: "Machine Gun", text: '台上一起播，剋得到的每張扣他 4。都掉一級片況。', short: '一起播', timing: 'hand', op: 'sweep', params: { n: 4, all: true }, hold: null },
       "ryoji ikeda|+--": { id: 'ikeda-sign', name: '正負號', src: "+/-", text: '先付 2 聲望，接下來兩手，他說完就標出真假。', short: '標出真假', timing: 'hand', op: 'mark', params: { k: 2, pay: 2 }, hold: null },
@@ -4741,7 +4742,7 @@
       "death grips|exmilitary": { id: 'deathgrips-guillotine', name: '斷頭台', src: "Guillotine", text: '賭他在唬你。賭對，他聲望只剩 1；賭錯，扣你 1。', short: '賭他在唬', timing: 'hand', op: 'bet', params: { cost: 1, left: 1 }, hold: null },
       "jonathan nott|ligeti: atmosphères - lontano": { id: 'ligeti-no-beat', name: '幻影', src: "Apparitions", text: '先付 3 聲望，他停一手，你照出，出什麼都剋中。', short: '他停一手', timing: 'hand', op: 'rest', params: { pay: 3 }, hold: null },
       "les rallizes dénudés|'77 live": { id: 'rallizes-denuded', name: '赤裸裸', text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
-      "einstürzende neubauten|kollaps": { id: 'neubauten-collapse', name: '鋸腦', src: "Hirnsäge", text: '拿走他手上最大的兩張，每張再扣他 2 聲望。', short: '拿走 2 張', timing: 'hand', op: 'deckCut', params: { n: 2, each: 2 }, hold: null }
+      "einstürzende neubauten|kollaps": { id: 'neubauten-collapse', name: '鋸腦', src: "Hirnsäge", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/bc/f2/1ebcf223-1d2c-74cd-1920-5dab20467933/mzaf_8471569884070117421.plus.aac.p.m4a', text: '拿走他手上最大的兩張，每張再扣他 2 聲望。', short: '拿走 2 張', timing: 'hand', op: 'deckCut', params: { n: 2, each: 2 }, hold: null }
     },
     flip: { lvHit: [0, 0, 0], read: true, open: false },
     grow: { need: [10, 40], max: 3, cards: {} },   // 哪幾張記得「用過幾次」＝名單＋keep，每張同一份（下面填）

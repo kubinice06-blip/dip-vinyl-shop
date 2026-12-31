@@ -86,7 +86,7 @@ async function aceCase(op, [w, h]) {
       await tapAt(page, '.dl .v9o .a10go'); await page.waitForSelector('.v9bag.ch', { timeout: 4000 }); await sleep(420);
       await tapAt(page, '.v9bag.ch .pk:not([aria-disabled]):not(.pg)');
     }
-    await sleep(2100);
+    await sleep(300); await page.waitForFunction(() => !window.DipLabDuel.api().busy() && !document.querySelector('.dl').classList.contains('a10run'), null, { timeout: 8000 }); await sleep(700);   // v193：有歌名的多一張字卡，等演完
     const s2 = await look(page); if (s2.n !== S.n) bad.push(`播完不是同一手 ${S.n}→${s2.n}`); if (!s2.why) bad.push('播了但沒記'); if (o.pay && s2.hp !== S.hp - o.pay) bad.push(`要付 ${o.pay} 聲望，${S.hp}→${s2.hp}`);
     const g = s2.chips.filter(c => /^axx/.test(c.st));
     if (o.chip) {

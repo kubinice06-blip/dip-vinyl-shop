@@ -61,7 +61,8 @@ const rd = page => page.evaluate(() => {
     says: [...document.querySelectorAll('.ds-say')].map(e => e.innerText), sc: [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight] };
 });
 const openAce = async p => { await tapAt(p, '.dl .hand .tile.ace .cvw'); await sleep(550); };
-const fire = async p => { await tapAt(p, '.dl .v9o .a10go'); await sleep(2100); };
+const fired = async p => { await sleep(300); await p.waitForFunction(() => !document.querySelector('.a10cut') && !window.DipLabDuel.api().busy(), null, { timeout: 8000 }); await sleep(900); };   // v193：有三張名盤會先演甩唱片，等演完
+const fire = async p => { await tapAt(p, '.dl .v9o .a10go'); await fired(p); };
 const throwIt = async (p, a) => { await tapAt(p, `.dl .hand .tile[data-i="${a.i}"] .cvw`); await sleep(450); const cur = await p.evaluate(() => (document.querySelector('.v9go') || { dataset: {} }).dataset.a); if (cur !== a.attr) { await tapAt(p, `.dl .v9o .v9alt[data-a="${a.attr}"]`); await sleep(350); } await tapAt(p, '.dl .v9o .v9go'); };
 const ownerSay = p => p.evaluate(() => { const s = document.querySelector('.ds-say.owner'); if (!s) return null; const R = s.getBoundingClientRect(), z = +getComputedStyle(s).zIndex, hit = []; document.querySelectorAll('.ds-tag').forEach(t => { const r = t.getBoundingClientRect(); if (r.width && r.left < R.right && r.right > R.left && r.top < R.bottom && r.bottom > R.top) hit.push(+getComputedStyle(t).zIndex); });
   const rg = document.createRange(), tn = s.firstChild, ln = []; if (tn && tn.nodeType === 3) for (let i = 0; i < tn.length; i++) { rg.setStart(tn, i); rg.setEnd(tn, i + 1); const y = Math.round(rg.getBoundingClientRect().top); if (!ln.length || Math.abs(ln[ln.length - 1].y - y) > 4) ln.push({ y, t: '' }); ln[ln.length - 1].t += tn.data[i]; } return { t: s.textContent, z, hit, lines: ln.map(l => l.t) }; });
@@ -84,7 +85,7 @@ for (const ace of Object.keys(ACES)) (S.A1 = S.A1 || []).push(['A1 ' + ace, asyn
 S.A2 = [['A2', async (W, H, ok) => {
   const { ctx, page, pl, errs } = await mk(W, H, 'exo', { seed: { pos: 8, maxHp: 30, hp: 30 }, want: "return st.p.enc && st.p.enc.lit != null && st.p.enc.state === 'idle' && st.e.hand.length === 3 && !E.apexWhy(st)" });
   const a = await rd(page); await openAce(page); const o = await rd(page); ok('還沒播就看穿過他：×2、A 面可以播、B 面接著播', /×2/.test(a.tile) && o.abk.join() === 'can,next' && o.wide.every(z => z <= 0), { pl, tile: a.tile, ab: o.ab, wide: o.wide });
-  await tapAt(page, '.dl .v9o .a10s.can'); await sleep(2100); const c = await rd(page); await openAce(page); await fire(page); const d = await rd(page);
+  await tapAt(page, '.dl .v9o .a10s.can'); await fired(page); const c = await rd(page); await openAce(page); await fire(page); const d = await rd(page);
   ok('點 A 面那一塊就播；Exodus 同一手連播兩次：先一張、再兩張不准出', c.tape.filter(x => /不准出/.test(x)).length === 1 && /B 面/.test(c.tile) && d.tape.filter(x => /不准出/.test(x)).length === 2 && !errs.length, { c: [c.tape, c.tile], d: [d.tape, d.tile, d.flags], errs }); await ctx.close();
 }]];
 S.A3 = [['A3', async (W, H, ok) => {

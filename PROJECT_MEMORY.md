@@ -1,5 +1,11 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v193：名盤發動演「甩出唱片」
+
+- 店主定案「改回原本的5」、方向改成右到左：自己捏的人物從右邊衝進來把唱片往左甩，唱片掃回來露出歌名（Dela Gothic One），再往左收走，約 2.5 秒；點一下跳過、減少動態只停住歌名。先做業力警察、顫慄、十字路口的藍調，其他名盤照舊金底字條。〈業力警察〉發動時改放 Karma Police 的試聽。
+- 主要檔案：`game-lab/cutin.js`（新）、`game-lab/fonts/`（子集字型＋OFL 授權）、`duel.js`、`duel.css`、`content.js`（`C.v9.ace.cutin`、`play`）、`tools/check-content.mjs`、`tests/e2e-cutin.mjs`（新）。裁定 RULINGS 643–646。
+- 驗證：e2e-cutin 五種手機尺寸 35/35；名盤相關既有測試（v10ace、ace30、v9duel N4、v12-x 相關段、duelmusic）393×671 通過；check-content、lint-copy 通過；引擎檔沒改。
+
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v192：三十張名盤改用歌名、旁邊附原文
 
 - 店主在「名盤取名」網頁自己挑（改了 12 張，其他照建議），能力名字換成那張專輯裡的歌；效果、數字、能力 id 都沒動。

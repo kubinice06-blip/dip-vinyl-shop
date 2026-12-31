@@ -2853,7 +2853,7 @@ export function ui12Problems(C) {
 }
 // v10 王牌融進牌桌（C.v9.ace；規格 dev/v10/SPEC.md、三十張 dev/v10/LIST-30.md）：每派十張、第一張＝C.aces 那張；每一張（＋keep）的能力只准名單上那幾種、字數、字裡的數字跟 params 一樣、都有一句故事；
 //   翻面一條規則六張一樣；教學第 6 手三派各一套（老闆送的四張之一、照最高的屬性出、真的剋得中、扣完他剛好倒）；畫面字的鍵齊、格子放得下
-const ACE10_KEYS = ['on', 'list', 'keep', 'give', 'first', 'openAt', 'abil', 'flip', 'grow', 'story', 'notes', 'tut', 'ui'], ACE10_OPS = ['heal', 'resay', 'theirStar', 'deckCut', 'reveal', 'guard', 'tieHit', 'fetch', 'duo', 'crit', 'eOne',
+const ACE10_KEYS = ['on', 'list', 'keep', 'cutin', 'give', 'first', 'openAt', 'abil', 'flip', 'grow', 'story', 'notes', 'tut', 'ui'], ACE10_OPS = ['heal', 'resay', 'theirStar', 'deckCut', 'reveal', 'guard', 'tieHit', 'fetch', 'duo', 'crit', 'eOne',
   'boom', 'streak', 'stand', 'revenge', 'loan', 'capIn', 'regen', 'steal', 'guest', 'improv', 'ghost', 'rev', 'aged', 'smash', 'sweep', 'mark', 'shut', 'bet', 'rest'];
 const ACE10_N = 10;   // 每派幾張（店主 2026-12-30「這10張定案」）
 export function ace10Problems(C, E) {
@@ -2877,12 +2877,17 @@ export function ace10Problems(C, E) {
   TIERS.forEach(t => ((C.assist || {}).list || {})[t].forEach(id => ok(all.includes(id) || KEEP.includes(id), '：' + id + ' 在 C.assist.list、不在這裡的 list／keep（舊存檔會少一張）')));
   const AB = A.abil || {}; ok(JSON.stringify(Object.keys(AB).sort()) === JSON.stringify(all.concat(KEEP).sort()), '.abil 要剛好是 list＋keep 那幾張');
   const ids = new Set(), used = new Set();
+  if (A.cutin !== undefined) {   // 發動時演「甩出唱片」的名盤：能力 id 要對得到，名字每個字都要在 cutin.js 的字型名單裡（少一個字就整句退回粗體）
+    const F = new Set([...((/NAMES = new Set\(\[\.\.\.'([^']+)'/.exec(fs.readFileSync(path.join(LAB, 'cutin.js'), 'utf8')) || [])[1] || '')]);
+    if (ok(Array.isArray(A.cutin), '.cutin：要是能力 id 的陣列')) for (const id of A.cutin) { const y = Object.values(AB).find(z => z.id === id); if (ok(y, '.cutin：沒有這個能力 ' + id)) ok([...y.name].every(c => c === ' ' || F.has(c)), '.cutin：「' + y.name + '」有字不在 fonts/dela-names.woff2，要重做字型子集'); }
+  }
   for (const [card, x] of Object.entries(AB)) {
     const w = '.abil［' + card + '］', e = trialOf(card);
     if (!ok(obj(x), w + '：不是物件')) continue;
     ok(/^[a-z0-9-]+$/.test(x.id || '') && !ids.has(x.id), w + '：能力 id 要英數短橫線、不重複：' + x.id); ids.add(x.id);
     ok(typeof x.name === 'string' && x.name && clen(x.name.replace(/[ -~]{2}/g, '字')) <= 8, w + '：name ≤8 字（英文兩個字母算一個字）：' + x.name); ok(typeof x.text === 'string' && x.text && clen(x.text) <= 25, w + '：text ≤25 字：' + x.text);
     ok(x.src === undefined || (typeof x.src === 'string' && x.src && x.src !== x.name && clen(x.src) <= 40 && !/[〈〉]/.test(x.src)), w + '：src（歌名原文）≤40 字、不能跟名字一樣、不用自己加〈〉：' + x.src);
+    ok(x.song === undefined || (x.song === true && !x.src), w + '：song（名字本身就是歌名）只能寫 true，而且不能跟 src 一起寫'); ok(x.play === undefined || (/^https:\/\/audio-ssl\.itunes\.apple\.com\/.+\.m4a$/.test(x.play) && (x.src || x.song)), w + '：play（那首歌的試聽）要是 Apple 試聽網址、要有歌名');
     ok(!Object.entries(AB).some(([c2, y]) => c2 !== card && y.name === x.name), w + '：名字跟別張一樣：' + x.name);
     ok(typeof x.short === 'string' && x.short && clen(x.short.replace(/ /g, '')) <= 5, w + '：short ≤5 字（名盤格下緣一行；360 寬那格 64 px、12 px 字；空格不算）：' + x.short);
     for (const b of APEX_BANNED) ok(!String(x.text).includes(b) && !String(x.name).includes(b), w + '：禁區字「' + b + '」');
