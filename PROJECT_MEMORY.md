@@ -8,7 +8,7 @@
 - **古典三張**（Satie《Vexations》、Antheil《Ballet mécanique》、Crawford Seeger《Portrait》）主站改掛演奏者；遊戲的 id 不動（舊存檔認這個），`build-pool-index.mjs` 補新舊名對照。
 - **不進正式站的**：移除提案頁（`dev/v17` 的 ideas／supply、`dev/v19` 的 look、`dev/v22/sketch` 的四支舊草圖；街景底圖的產生器留著）；`scripts/pages-build.sh` 排除 `game-lab/{dev,test,tests,tools}`。試玩鈕只在 `*.pages.dev`。
 - 主要檔案：`game-lab/{index.html,cards.js}`、`game-lab/test/engine.test.mjs`、`game-lab/tools/build-pool-index.mjs`、`scripts/pages-build.sh`。
-- 驗證：check-content、lint-copy 通過；其餘測試跑完補數字。
+- 驗證：check-content、lint-copy 通過；引擎 90 節 3,082,777 條、其他單元測試全過；瀏覽器 35 組（開場、教學、對決、三十張名盤、存檔、市集、店裡、結算……）全過，只剩 #P14（舊規則對照模式差 2 個像素，上一版就有）。用 `main` 舊版跑出六份存檔換新版：店裡、對決打到一半都接得上，沒有報錯；進行中的那一趟照開打時的規則打完，下一趟才是新規則。
 
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v196：名盤動畫三派都寫原文歌名
 
