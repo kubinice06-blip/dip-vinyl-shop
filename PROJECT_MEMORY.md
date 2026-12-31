@@ -6,6 +6,7 @@
 - 新舊對照做成網頁給店主看；**KV 沒動**，點頭才上線。
 - 主要檔案：`batch-progress/desc-top500-20261231/`（`prompt.md`、`tools/`、`out/g01.txt`、`out/g02.txt`、`rows/g01-g02.json`、`notes.md`、`page/index.html`）。
 - 驗證：50 張機器檢查沒有硬傷，主線逐張讀過、改 8 張。
+- **店主退兩次後定下的寫法**：每張先定一個重點；**第一句不出現團名、歌手名、專輯名，製造懸念，第二句馬上揭曉**。已寫進 `desc-tools/prompts/general-desc-base.md`。現行版本是第三版 `out/i01.txt`、`out/i02.txt`。
 
 ### 2026-12-31｜dip-vinyl-shop＋KV｜補 Spotify 連結 w90、w91：新增 50 張，撤下 3 個配錯的試聽
 
