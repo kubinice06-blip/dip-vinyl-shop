@@ -60,15 +60,22 @@
    },
    "rarity": "uncommon",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "evidenceUrls": [
-     "https://dip-vinyl-worker.kubinice06.workers.dev/album-rating?artist=Sly%20Boots&album=Notes%20on%20a%20Journey",
-     "https://www.discogs.com/master/656009"
-    ],
-    "reason": "流亡採用：Last.fm listeners 17（有效值、1–299）、研究層核對同藝人同盤非錯配、私壓或獨立小廠且無整張正式串流再發（Apple 多店面查無；考古廠黑膠／CD 重發不算），冷門度 5。研究層判定：合格（listeners 17，證據 https://dip-vinyl-worker.kubinice06.workers.dev/album-rating?artist=Sly%20Boots&album=Notes%20on%20a%20Journey ；Apple 無此盤，同名藝人 Sly Boots 2014 年專輯為另一組；Discogs 無任何數位再發 https://www.discogs.com/master/656009）。Last.fm 專輯頁在雲端環境回 600（Temporarily Unavailable）無法直接開，listeners 取自 worker。moodGuess 存疑：卡單預估輕柔，但有鼓與電貝斯、Acid Rock 標籤，實際可能較躁，聲音來源薄，需主線視聽。找不到樂評，status thin。（三軸 3/5/3、Last.fm listeners 17）",
-    "assessedAt": "2026-11-04T07:22:35Z",
-    "source": "主線 add-20261104-ax3 頂點採用"
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。商業發行的普通專輯，想要和持有的人數差不多；上網查不到故事或收藏地位。",
+    "evidenceUrls": [],
+    "previous": {
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "流亡採用：Last.fm listeners 17（有效值、1–299）、研究層核對同藝人同盤非錯配、私壓或獨立小廠且無整張正式串流再發（Apple 多店面查無；考古廠黑膠／CD 重發不算），冷門度 5。研究層判定：合格（listeners 17，證據 https://dip-vinyl-worker.kubinice06.workers.dev/album-rating?artist=Sly%20Boots&album=Notes%20on%20a%20Journey ；Apple 無此盤，同名藝人 Sly Boots 2014 年專輯為另一組；Discogs 無任何數位再發 https://www.discogs.com/master/656009）。Last.fm 專輯頁在雲端環境回 600（Temporarily Unavailable）無法直接開，listeners 取自 worker。moodGuess 存疑：卡單預估輕柔，但有鼓與電貝斯、Acid Rock 標籤，實際可能較躁，聲音來源薄，需主線視聽。找不到樂評，status thin。（三軸 3/5/3、Last.fm listeners 17）",
+     "evidenceUrls": [
+      "https://dip-vinyl-worker.kubinice06.workers.dev/album-rating?artist=Sly%20Boots&album=Notes%20on%20a%20Journey",
+      "https://www.discogs.com/master/656009"
+     ],
+     "source": "主線 add-20261104-ax3 頂點採用"
+    },
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Notes on a Journey》是 Michael Wendroff 與 David Greenberg 以 Sly Boots 之名，1969 年由紐約的 Faithful Virtue 出版的 LP，只有原版與宣傳版，沒有再版紀錄。兩人都唱歌、彈吉他並包辦詞曲，Tom Caccetta 彈貝斯，Bugs 打鼓，Eric Kihss 彈鍵盤。路數偏民謠搖滾與 acid rock。A 面的〈Notes On A Journey East〉長 4 分 45 秒，B 面的〈Notes On A Journey West〉只有 2 分 18 秒。",
@@ -90,8 +97,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {

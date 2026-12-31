@@ -279,16 +279,25 @@
    },
    "rarity": "legendary",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "heresy",
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原異端降為一般卡。樂評稱讚的是速度快又打得非常緊密，沒有糊成噪音，還有一首慢歌。這是優秀的快速龐克，不是極端難聽。只查到一個出處。",
     "evidenceUrls": [
-     "https://en.wikipedia.org/wiki/Mob_47",
-     "https://punkygibbon.co.uk/bands/m/mob47_karnvapen.html",
-     "https://metalmusicarchives.com/album/mob-47/ep(ep)"
+     "https://punkygibbon.co.uk/bands/m/mob47_karnvapen.html"
     ],
-    "reason": "異端（accessibility 5；ax9 放寬標準，主線 52354）：九首極速 thrash 短曲，MRR 當年評 ultra-fast thrash，被書籍稱為瑞典最快 D-beat 團；邊緣收。（三軸 4/4/5、Last.fm listeners 4479）",
-    "assessedAt": "2026-11-04T13:57:53Z",
-    "source": "主線 add-20261104-ax9 頂點採用"
+    "previous": {
+     "eligible": true,
+     "tier": "heresy",
+     "reason": "異端（accessibility 5；ax9 放寬標準，主線 52354）：九首極速 thrash 短曲，MRR 當年評 ultra-fast thrash，被書籍稱為瑞典最快 D-beat 團；邊緣收。（三軸 4/4/5、Last.fm listeners 4479）",
+     "evidenceUrls": [
+      "https://en.wikipedia.org/wiki/Mob_47",
+      "https://punkygibbon.co.uk/bands/m/mob47_karnvapen.html",
+      "https://metalmusicarchives.com/album/mob-47/ep(ep)"
+     ],
+     "source": "主線 add-20261104-ax9 頂點採用"
+    },
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Kärnvapen Attack》是斯德哥爾摩 Mob 47 1984 年的 7 吋 EP，九首極短的 thrash，速度極快卻打得異常緊密，Mob 47 也被視為瑞典 D-beat 團裡速度最快的一支。當年它被拿來和 Gang Green 相比，列為該年最好的唱片之一。1984 年 4 月，樂團用租來的攜帶式錄音設備錄了 22 首，挑出九首做成這張 EP，由 Röj Records 發行。標題曲大約 1 分 20 秒，其他曲子也都很短；除了較慢的〈Animal Liberation〉，幾乎每首都是又快又重的衝撞，在高速下也不散。",
@@ -315,8 +324,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {
@@ -444,16 +453,25 @@
    },
    "rarity": "legendary",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "heresy",
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原異端降為一般卡。當年樂評反而說它比前作更融合、更聽得清楚，是很棒的快龐克加政治歌詞。沒有噪音或難入耳的描述。只查到一個出處。",
     "evidenceUrls": [
-     "https://maximumrocknroll.com/review/mrr-5/valtion-vankina",
-     "https://en.wikipedia.org/wiki/Riistetyt",
-     "https://razorcake.org/archive-riistetyt-valtion-vankinaskitsofrenia/"
+     "https://maximumrocknroll.com/review/mrr-5/valtion-vankina"
     ],
-    "reason": "異端（accessibility 5；ax9 放寬標準，主線 52354）：MRR 當年形容整張是 uncompromising thrash、1000 mph 的歌；描述偏速度、缺失真噪音，屬邊緣收。（三軸 4/4/5、Last.fm listeners 3442）",
-    "assessedAt": "2026-11-04T13:57:53Z",
-    "source": "主線 add-20261104-ax9 頂點採用"
+    "previous": {
+     "eligible": true,
+     "tier": "heresy",
+     "reason": "異端（accessibility 5；ax9 放寬標準，主線 52354）：MRR 當年形容整張是 uncompromising thrash、1000 mph 的歌；描述偏速度、缺失真噪音，屬邊緣收。（三軸 4/4/5、Last.fm listeners 3442）",
+     "evidenceUrls": [
+      "https://maximumrocknroll.com/review/mrr-5/valtion-vankina",
+      "https://en.wikipedia.org/wiki/Riistetyt",
+      "https://razorcake.org/archive-riistetyt-valtion-vankinaskitsofrenia/"
+     ],
+     "source": "主線 add-20261104-ax9 頂點採用"
+    },
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Valtion vankina》是坦佩雷 hardcore 先驅 Riistetyt 的首張全長專輯，整張是不妥協的高速 thrash，每首歌都以極快的速度衝完，鼓手的工作量極重。它被視為芬蘭 thrash 的頂尖之作，也被稱為無可爭議的經典，重發廠牌把它當成芬蘭 82 hardcore 場景的縮影。這張由 Propaganda Records 在 1982 年底到 1983 年間發行，確切年份各來源說法不一。下一張《Skitsofrenia》延續同樣的高速 thrash，被形容為一陣 thrash 的暴風雪。",
@@ -478,8 +496,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {

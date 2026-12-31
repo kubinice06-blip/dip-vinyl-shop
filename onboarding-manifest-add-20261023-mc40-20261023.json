@@ -1171,22 +1171,23 @@
    },
    "rarity": "uncommon",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L2有效，但壓量無據、無收藏圈聖杯地位依據；屬5星冷門，不到7",
-    "evidenceUrls": [
-     "https://www.last.fm/music/Philipp%20Wachsmann%2C%20Roger%20Turner/Alizarin",
-     "https://musicbrainz.org/release-group/22788762-8f54-4148-8b30-280c25c6d146",
-     "https://www.discogs.com/release/6990420"
-    ],
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。2015 年的新錄音，只知道是 CDr，沒有張數也沒有故事，只能說很少人聽過。",
+    "evidenceUrls": [],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：classic 3、obscurity 5、accessibility 3；obscurity=5 但沒有遺珠級證據（listeners 2），不列 pearl，未觸及殿堂／遺珠／異端任一門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L2有效，但壓量無據、無收藏圈聖杯地位依據；屬5星冷門，不到7",
+     "evidenceUrls": [
+      "https://www.last.fm/music/Philipp%20Wachsmann%2C%20Roger%20Turner/Alizarin",
+      "https://musicbrainz.org/release-group/22788762-8f54-4148-8b30-280c25c6d146",
+      "https://www.discogs.com/release/6990420"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Alizarin》是英國小提琴手 Philipp Wachsmann 與打擊樂手 Roger Turner 的二重奏，2015 年以 CDr 形式由樂手集體廠牌 Bead Records 發行，沒有再版紀錄；Bead 的唱片多由樂手自己出資，Wachsmann 也是廠牌的負責人之一。前九首 2012 年錄於倫敦的錄音室，第十首是 2011 年倫敦 Freedom of the City 音樂節的現場。十首長 2 到 9 分鐘，曲名多取顏色。編制只有小提琴與打擊，Turner 的做法是把任何聲音都當樂器，用散放的鼓、鈸與物件，專注在音色與音高。",
@@ -1207,8 +1208,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {
