@@ -909,7 +909,7 @@ window.DipPreviewStatus = Object.freeze({
   "林強|歡樂電子中國年": "unavailable",
   "林強|電民謠": "unavailable",
   "林強|地球最後的夜晚 電影原聲帶": "unavailable",
-  "陳明章|現場音樂 i": "unavailable",
+  "陳明章|現場作品(1)": "unavailable",
   "陳明章|阮嘸是一個無感情个人": "unavailable",
   "陳明章|勿愛問阮的名": "unavailable",
   "新寶島康樂隊|第3輯": "youtube",

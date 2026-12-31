@@ -1,5 +1,17 @@
 # dip vinyl 專案備忘錄
 
+### 2026-12-31｜dip-vinyl-shop＋KV＋Firestore｜卡片資料修正：年份 237 張、標籤 78 張、重複卡 3 組、改名 4 張
+
+- 店主：「你提到的問題解決 然後 500 張有名的我看看有哪幾張 內容是什麼」。
+- **年份**：以最早的發行年為準，錄音年、再版年、首演年改掉 237 張，16 張簡介裡跟著錯的年份一起改。兩種說法打平的沒動。同時寫進 `data/year-overrides.json`，之後重跑年份腳本不會蓋回去。
+- **重複卡**：Isaac Hayes《Shaft》、Otis Redding《Dictionary of Soul》、王菲《浮躁》各刪一張（23,286 → 23,283）。
+- **改名**：Alone in a Crowd、Eva Olmerová《Jazz Feeling》、Derrick Harriott & The Crystalites《The Undertaker》、陳明章《現場作品(1)》。KV 與 card_catalog 已複製到新名字，舊鍵沒刪。
+- **封面**：宮間利之《New Herd》原本放成《仁王と鳩》，換成對的。
+- **待補聽感 500 張**：從沒寫過聽感的 4,329 張裡挑最多人聽的 470 張，加中日韓 30 張，名單與現行簡介在 `batch-progress/desc-top500-20261231/cards.json`，給店主看的網頁已做好，**還沒開始改**，等店主點頭。
+- **等店主**：OMD 兩張專輯也各有兩張卡；7 張古典卡查不到對應哪張唱片。清單在 README。
+- 主要檔案：`batch-progress/card-fix-20261231/`（README、years.txt、genres.txt、renames.json、腳本）、`seed_cards.json`、`data/{pool-removed,year-overrides,apple-audio-map-v1,apple-audio-runtime-v1,rawgenres-cache}.json`、`data/mood/card-moods-v0.json`、`card-subgenres.json`、`genre-tree.json`、`mood-bank.json`、`game-lab/cards.js`、onboarding manifest。
+- 驗證：卡池逐列比對，只有年份、曲風和 7 列刪改不同；簡介 20 張 KV 與前台一致；改名 4 張前台讀得到。
+
 ### 2026-12-31｜dip-vinyl-shop＋Firestore｜26 張頂點卡降成一般卡（頂點 778 → 752）
 
 - **店主**：看過重看報告後說「開始動工吧」。降的是「建議降」的 26 張：殿堂 302→**300**、流亡 297→**284**、異端 179→**168**。「有疑慮」的 84 張沒有動。
