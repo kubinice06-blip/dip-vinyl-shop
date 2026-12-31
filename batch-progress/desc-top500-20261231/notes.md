@@ -11,3 +11,9 @@
   - #29 「最大膽」改「大膽」；#49 拿掉只有一位樂評說的三處感覺。
 - 年份待核：#23 The Strokes 卡 2005（德國 2005-12-30，英美 2006-01）。
 - 標籤待核：#15 Imagine Dragons 有 electronic、#29 Ariana Grande《Positions》缺 pop、#34 Green Day 有 classical。
+
+## 第二版 h01、h02（店主退第一版以後）
+- 店主：「寫的沒重點，像 Linkin Park 那張的重點上一篇有講到，就是脫離 nu Metal。之前的規則是第一句話是 hook」。g01、g02 作廢。
+- 50 張由主線自己重寫：每張先定一個重點，第一句講出來，後面圍著它寫。規則寫進 `prompt.md`「先定重點，再動筆」。
+- 單曲怎麼唱、怎麼彈，另外查了約 50 首歌的維基條目（Fix You、Fein、Dark Horse、Kristy、Good Riddance 等），專輯條目沒寫的才補得出來。
+- #23 The Strokes 的「少了以前的好玩，多了大錄音室做出來的硬搖滾」依據 SPIN 原頁，另有兩則樂評摘要說更有火氣。
