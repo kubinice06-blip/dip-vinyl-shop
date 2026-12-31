@@ -7,7 +7,7 @@
 - 字型子集加全部英文字母與自己拼的「櫥」（標的木字旁＋廚），20 KB；產生方式 `dev/v9/build/dela-names.py`、字表 `dela-chars.txt`。
 - 演完接一條金底小字寫做了什麼（回聲望的兩張不寫，數字自己會飄）。試玩挑〈再見理想〉時背包補到八張，不然播不了。
 - 主要檔案：`game-lab/cutin.js`、`duel.js`、`content.js`、`ui.js`、`fonts/dela-names.woff2`、`tools/check-content.mjs`、`tests/e2e-cutin.mjs`。
-- 驗證：`e2e-cutin` 三十張各播一次 30/30（393×671）、三種尺寸 C1–C5、`e2e-duelmusic` 11/11、check-content 通過；`e2e-v10ace`、`e2e-ace30`、`e2e-v9duel` N4、`e2e-v12-x` 跑完再補。
+- 驗證：`e2e-cutin` 三十張各播一次 30/30（393×671）、三種尺寸 C1–C5、`e2e-duelmusic` 11/11、check-content 通過；`e2e-v10ace` 116/116、`e2e-ace30` 25/25、`e2e-v9duel` N4 2/2、`e2e-v12-x` 八節 21/21、教學單元測試全過；線上預覽實播六張 6/6。
 
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v193：名盤發動演「甩出唱片」
 
