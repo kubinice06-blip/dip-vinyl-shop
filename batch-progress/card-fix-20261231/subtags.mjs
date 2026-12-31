@@ -1,0 +1,7 @@
+// 曲風改了以後落不到子類的 5 張：補這張碟自己的標籤（KV mapgenre3＋快取）
+import fs from 'node:fs';
+const T={'double x|白痴的謊言':[['rock'],['punk rock','punk','taiwanese','underground','rock']],'modern talking|the 1st album':[['pop','electronic'],['synthpop','euro disco','italo disco','dance-pop','80s','german']],'雷光夏|我是雷光夏':[['folk'],['singer-songwriter','folk','taiwanese','female vocalists']],'zigmars liepiņš & opus|pēc likuma':[['pop'],['pop','disco','schlager','latvian','ballad']],'leo smith|divine love':[['jazz'],['free jazz','avant-garde jazz','ecm','trumpet','jazz']]};
+const B='https://api.cloudflare.com/client/v4/accounts/3a23f905e8f31d91c85050f2ed304321/storage/kv/namespaces/5f65e74b17d644b68a3f542b08a5c105/bulk',H={Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN,'Content-Type':'application/json'};
+const f='data/rawgenres-cache.json',raw=fs.readFileSync(f,'utf8'),c=JSON.parse(raw);for(const[k,[g,r]]of Object.entries(T)){console.log(k,JSON.stringify(c[k]));c[k]={...(c[k]||{}),genres:g,rawGenres:r}}
+const s=[0,1,2].map(i=>[i,JSON.stringify(JSON.parse(raw),null,i)]).find(([,x])=>x===raw.trimEnd());if(!s)throw new Error('排版');fs.writeFileSync(f,JSON.stringify(c,null,s[0])+raw.slice(raw.trimEnd().length));
+const j=await(await fetch(B,{method:'PUT',headers:H,body:JSON.stringify(Object.entries(T).map(([k,[g,r]])=>({key:'mapgenre3:'+k,value:JSON.stringify({genres:g,rawGenres:r})})))})).json();console.log('KV',j.success);

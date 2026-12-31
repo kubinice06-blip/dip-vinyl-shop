@@ -15,6 +15,11 @@
    "at": "2026-12-26",
    "count": 1,
    "why": "店主指示移除"
+  },
+  "card-fix-20261231": {
+   "at": "2026-12-31",
+   "count": 3,
+   "why": "店主同意：同一張專輯兩張卡，留一張；理由見 batch-progress/card-fix-20261231/README.md"
   }
  },
  "entries": [
@@ -6317,6 +6322,24 @@
    "artist": "David Daniels",
    "album": "Handel: Operatic Arias",
    "batch": "owner-20261226"
+  },
+  {
+   "key": "isaachayes|shaft",
+   "artist": "Isaac Hayes",
+   "album": "Shaft",
+   "batch": "card-fix-20261231"
+  },
+  {
+   "key": "otisredding|thedictionaryofsoul",
+   "artist": "Otis Redding",
+   "album": "The Dictionary of Soul",
+   "batch": "card-fix-20261231"
+  },
+  {
+   "key": "王菲fayewong|浮躁",
+   "artist": "王菲 Faye Wong",
+   "album": "浮躁",
+   "batch": "card-fix-20261231"
   }
  ]
 }
