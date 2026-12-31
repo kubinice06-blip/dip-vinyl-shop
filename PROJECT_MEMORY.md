@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜遊戲新版上正式站（v197）
+
+- 店主：「把目前這個版本放上正式站」。PR #657 合進 `main`，dipvinyl.tw/game-lab/ 從 v111 那版換成現在這版（整包輪流、片況、開打前畫面、店內互動、三十張名盤、三棵天賦樹、甩出唱片的動畫……逐版內容見下面各筆）。
+- **合併怎麼解**：遊戲程式用分支的；卡片的試聽 110 首、年份 7 張、封面 2 張、Bandcamp 1 個用 `main` 的（逐欄三方比對，只有《生活向上委員会ニューヨーク支部》封面兩邊都改過，用正式站沒有側標的那張）。
+- **對照碼**：引擎測試 5 個含試聽網址的黃金值重算；把試聽還原成舊網址再跑，5,013＋228 條全過，確認差異只來自網址。
+- **古典三張**（Satie《Vexations》、Antheil《Ballet mécanique》、Crawford Seeger《Portrait》）主站改掛演奏者；遊戲的 id 不動（舊存檔認這個），`build-pool-index.mjs` 補新舊名對照。
+- **不進正式站的**：移除提案頁（`dev/v17` 的 ideas／supply、`dev/v19` 的 look、`dev/v22/sketch` 的四支舊草圖；街景底圖的產生器留著）；`scripts/pages-build.sh` 排除 `game-lab/{dev,test,tests,tools}`。試玩鈕只在 `*.pages.dev`。
+- 主要檔案：`game-lab/{index.html,cards.js}`、`game-lab/test/engine.test.mjs`、`game-lab/tools/build-pool-index.mjs`、`scripts/pages-build.sh`。
+- 驗證：check-content、lint-copy 通過；其餘測試跑完補數字。
+
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v196：名盤動畫三派都寫原文歌名
 
 - 店主看過經典的原文後「好 開始」：`C.v9.ace.cutSrc` 加上冷門、硬蕊。其他畫面照舊中文名字＋〈原文〉。
@@ -663,6 +673,1667 @@
 - 主要檔案：`game-lab/engine.js`（`ace9`、`apexLook`、`activateApex`、翻面）、`content.js`（`C.v9.ace`）、`duel.js`／`duel.css`、`tutorial.js`、`ui.js`、`style.css`、`recap.js`、`cardinfo.js`、`sim.mjs`、`cards.js`；文件 `dev/v10/SPEC.md`（新）、`dev/v9/build/RULINGS.md` 62–86、`HANDOFF.md`、`LINES-REVIEW.md`；測試 engine.test 第 71 節、`tests/e2e-v10ace.mjs`（新）、`tests/e2e-oldsave.mjs`（新）、`e2e-v9tut`、`e2e-prologue`、`e2e-v9duel`、`e2e-v8`、`e2e-bump`、`e2e-talent`、`e2e-duel`。index.html `?v=139→140→141`。沒動 roguelike.html。
 - 驗證：engine.test 71 節 3,079,175 過 0 不過（新的第 71 節：六張王牌逐手對「畫面寫的數＝真的發生的數」、翻面時機、第二張、舊存檔、教學三派）；chars 38,037、crowd 53,564、hit 447、plant 186、shop 3,652、tutorial 738,377 全過；check-content、lint-copy 過；T8、T9、t9-tal 逐位元相同（舊規則沒動）。平衡（每張 375 趟）：新手中位數第 8–10 位、老手第 31–37 位。瀏覽器：390×664 的新牌桌 58 條、教學 12 條、序章兩種規則各 60 條；新的 `e2e-v10ace` 每種尺寸 62 條（真手指，五種尺寸含店主手機的 393×671）。五支代理從引擎、對決畫面、流程、文字、玩家的眼睛各挑一輪錯，另外五支逐條重現；真的問題都修了，沒有擋路的。整套回歸在 `?v=141` 上跑完：189 件（各支測試 × 尺寸）3,138 條全過；`e2e-v10ace` 五種尺寸共 310 條；引擎第 71 節與 tutorial、shop、chars、crowd、hit、plant 在 141 再跑一次也過；線上預覽的檔案跟 repo 逐位元相同。**舊存檔**：新測試 `tests/e2e-oldsave.mjs` 把 `?v=139` 打到一半的 39 份存檔（三派各 13 個時間點：序章、教學中、領獎、對決剛開打、剛播王牌……）接到 141 繼續玩兩位客人，393×671 全部接得起來、沒有錯誤；正在打的那一場照開打時的規則打完，下一場起換新王牌，教學打到一半的從新教學重新開打。回歸途中改的都是測試、不是遊戲：序章 P7（夜裡客人走路本來就比較快）、U13（舊基準裡的「包包 8 張」換成現在的字）、bump（第 6 手多一個碰撞示範）、talent 9（139 改過的十三個詞）、U55（老闆的提示可能在前一位就講過）、e2e-duel 1a／5a（360、430 兩種寬的舊盤面空帶本來就 26／28 px，正式站 `?v=111` 也是；翻面改看先後，不看固定毫秒數）、e2e-v9duel N4（一開場零秒就播王牌，等封面圖到再看；真人玩時每一手開始就先抓好了）。
 - 待店主：王牌播的那幾秒封面借用店裡那台唱盤（店主定過「贏方才放唱片」，揭曉後照舊）；切磋還是舊的對決畫面；樂歷 Lv 3 要不要補別的獎勵；12-15 那筆列的待決定照舊。
+### 2026-12-31｜dip-vinyl-shop＋KV｜補 Spotify 連結 w90、w91：新增 50 張，撤下 3 個配錯的試聽
+
+- **摘要**：用條碼和昨天新配到的 Apple 專輯找 Spotify，補 50 張。缺口 3,580 → **3,530**（卡池 23,283）。正式盤名和條碼幾乎都查過了，沒有再排自動接續。
+- **試聽**：昨天補的有 3 張配錯或無法確認，撤下（Warzone、Ghostdance、Jazz Orkestar Radio-Televizije Beograd）；《Silent Hill 2》（2024）改播〈Theme Of Laura II〉。沒有試聽 **1,628** 張。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-dec-211.json`、`sp-dec-212.json`、`pv-song-desccheck.mjs`、`pv-withdraw-1231*.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- **驗證**：KV 讀回 50/50；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
+### 2026-12-31｜dip-vinyl-shop＋KV＋Firestore｜卡片資料修正：年份 237 張、標籤 78 張、重複卡 3 組、改名 4 張
+
+- 店主：「你提到的問題解決 然後 500 張有名的我看看有哪幾張 內容是什麼」。
+- **年份**：以最早的發行年為準，錄音年、再版年、首演年改掉 237 張，16 張簡介裡跟著錯的年份一起改。兩種說法打平的沒動。同時寫進 `data/year-overrides.json`，之後重跑年份腳本不會蓋回去。
+- **重複卡**：Isaac Hayes《Shaft》、Otis Redding《Dictionary of Soul》、王菲《浮躁》各刪一張（23,286 → 23,283）。
+- **改名**：Alone in a Crowd、Eva Olmerová《Jazz Feeling》、Derrick Harriott & The Crystalites《The Undertaker》、陳明章《現場作品(1)》。KV 與 card_catalog 已複製到新名字，舊鍵沒刪。
+- **封面**：宮間利之《New Herd》原本放成《仁王と鳩》，換成對的。
+- **待補聽感 500 張**：從沒寫過聽感的 4,329 張裡挑最多人聽的 470 張，加中日韓 30 張，名單與現行簡介在 `batch-progress/desc-top500-20261231/cards.json`，給店主看的網頁已做好，**還沒開始改**，等店主點頭。
+- **等店主**：OMD 兩張專輯也各有兩張卡；7 張古典卡查不到對應哪張唱片。清單在 README。
+- 主要檔案：`batch-progress/card-fix-20261231/`（README、years.txt、genres.txt、renames.json、腳本）、`seed_cards.json`、`data/{pool-removed,year-overrides,apple-audio-map-v1,apple-audio-runtime-v1,rawgenres-cache}.json`、`data/mood/card-moods-v0.json`、`card-subgenres.json`、`genre-tree.json`、`mood-bank.json`、`game-lab/cards.js`、onboarding manifest。
+- 驗證：卡池逐列比對，只有年份、曲風和 7 列刪改不同；簡介 20 張 KV 與前台一致；改名 4 張前台讀得到。
+
+### 2026-12-31｜dip-vinyl-shop＋Firestore｜26 張頂點卡降成一般卡（頂點 778 → 752）
+
+- **店主**：看過重看報告後說「開始動工吧」。降的是「建議降」的 26 張：殿堂 302→**300**、流亡 297→**284**、異端 179→**168**。「有疑慮」的 84 張沒有動。
+- 店主點名過的沖至《しらさぎ》、강태환《Live At Café Amores》也在內；事先提醒過，店主沒有說要留。
+- **只拿掉等級**，三軸不動，稀有度照公式（傳奇 9、史詩 3、獨特 6、稀有 7、普通 1）。
+- **寫入**：`seed_cards.json` 26 列、Firestore `card_catalog` 26 筆（全部讀回一致）、上架紀錄 24 檔 33 筆。KV 沒動。
+- **待店主**：後台「頂級牌管理」按「⇄ 依卡池同步頂點旗標」。沒按之前，其中 25 張玩家新收進唱片櫃或拿去對戰還是當頂點卡。
+- **沒做的**：這 26 張的介紹文還是頂點卡寫法，要不要改成一般卡寫法等店主決定。
+- **主要檔案**：`seed_cards.json`、`onboarding-manifest-*.json`（16 份）與 `batch-progress/add-*/onboarding-manifest.json`（8 份）、`batch-progress/apex-demote-20261231/`（`REPORT.md`、`apply.mjs`、`before.json` 可還原）。
+- **驗證**：防呆三道過、重跑 0 變動；published gate 改前改後錯誤完全一樣（5 個舊問題）；線上與卡池 752 張頂點 0 不符；26 張都不在遊戲卡池與門市。
+
+### 2026-12-31｜dip-vinyl-shop｜流亡卡照店主的「我聽過別人沒聽過」重判（只改報告，沒有改卡）
+
+- **店主**：「冷門有個關鍵是 我聽過別人沒聽過 所以像波蘭最紅的爵士團 但現在人沒聽過 所以自認品味很好 這樣懂我邏輯嗎？」
+- **流亡的標準因此改了**：不要求稀有、絕版、壓量小。只問現在很少人知道嗎、講得出一句讓人佩服的話嗎。當年當地很紅、現在沒人記得是加分。以後判流亡照這個，寫在 `DISPATCH.md` 流亡段最上面。
+- **結果**：流亡沒過的 148 張重判，101 張改成留。流亡 250／34／13，全部 778 張是留 668、有疑慮 84、建議降 26（前一筆的 567／128／83 作廢）。
+- **遊戲用卡**：Alton Ellis《A New Day》改成留；剩異端 3 張有疑慮。
+- **主要檔案**：`batch-progress/apex-review-20261230/`（`REPORT.md`、`review.json`、`rulings.json`、`DISPATCH.md`、`report.py`）。
+- **驗證**：778 張 key 不變；一句話只用現有簡介與研究稿的事實，這次沒有另外上網；卡池、網站、`game-lab/` 沒動。
+
+### 2026-12-30｜dip-vinyl-shop｜778 張頂點卡全部重看一遍（只有報告，沒有改卡）
+
+- **店主**：「這樣所有頂點卡都要重新評估一下 有些厲害的是真的讓玩家抽到的時候很開心 但如果失真就失去意義了 另開一個支線檢查」。
+- **結果**：留 567、有疑慮 128、建議降 83。殿堂 290／10／2、流亡 149／78／70、異端 128／40／11（留／有疑慮／建議降）。要不要降等店主看名單決定。
+- **每張都有一句「為什麼是頂點」**，寫給玩家看，在 `review.json` 的 `why`。
+- **遊戲用到的 45 張**：Alton Ellis《A New Day》建議降；Discharge、Ornette Coleman《Free Jazz》、零與聲音解放組織有疑慮。
+- **11 月的稽核有兩輪**：`verdicts/` 是 5 星標準，`apex7/verdicts/` 才是 7 星標準。拿「強度 3」講頂點時要看清楚是哪一輪。
+- **順手發現沒改的**：《A Charlie Brown Christmas》年份 1978 應為 1965；3 張流亡聽眾數無效；Jezzreel 簡介「沒有再版」待查。Discogs API 現在要登入。
+- **主要檔案**：`batch-progress/apex-review-20261230/`（`REPORT.md`、`review.json`、`rulings.json`、`parts/`、`DISPATCH.md`）。
+- **驗證**：778 張 key 與卡池一致、不重複；有疑慮與建議降都有原因；卡池、網站、`game-lab/`、KV、Firestore 都沒動。
+
+### 2026-12-30｜dip-vinyl-shop｜補試聽：450 張沒有聲音的卡可以播了
+
+- **摘要**：沒有試聽的卡 2,075 → **1,625**。專輯不在 Apple 上，但同一段錄音收在精選輯、套裝或別的版本裡，就播那一首（434 張）；另外 16 張接 YouTube。
+- **借來的試聽沒有 Apple 專輯連結**：340 張在 `apple-audio-map-v1.json` 標 `previewOnly`，因為 Apple 那張不是卡片這張。別的腳本不要替它們重挑歌或補網址。
+- **剩下的**：1,127 張在 Apple 找不到同一段錄音，324 張查不到曲目，其他 174 張。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`pv-song*.mjs`、`pv-song.jsonl`、`pv-song-reject.json`、`yt-manual.json`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`scripts/build-apple-audio-runtime-map.mjs`、`scripts/fetch-apple-album-urls.mjs`、`scripts/popular-preview.mjs`。
+- **驗證**：434 個新試聽檔全部可連；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
+### 2026-12-30｜dip-vinyl-shop｜心情選歌改成五題綜合評分，換掉 68 份不準的解答
+
+- 店主玩過「每一題變成解答裡的一句」那版：**「不太準 上一輪還準一點 我覺得用綜合評分是不是比較好 這樣前幾個回答也不會浪費？」**
+- **新規則**：
+  - 前三題各帶出一個心情，五題一起替這三個加分，最高分的就是解答。按「不像我」換第二高的。
+  - 停特別久或改過答案的那題，分數算兩倍。最後一題直接問心裡在想什麼，給最重。
+  - 解答最上面多一塊計分板，從第一題到最後一題一題一題加上去。「怎麼看出來的」列出五題各加了幾分。
+  - 上一版的三句（別人眼中的你、你自己知道、順便看出來的）拿掉：一句只靠一個答案在猜，多猜就多錯。
+- **不準的主因是解答**：找 36 個假的玩家盲評，最差的 49 份只有 13% 覺得有中，毛病都是猜太細的習慣、猜他有某個人；改寫成大家都有過的心情以後是 47%。再挑 36 份弱的改一次，輸給舊版的 7 份換回來。前後換掉 68 份，題目、選項、唱片都沒動。
+- **同一批人比**（第一次有中／兩次內有中／完全不像）：他說還準一點的那版 58%／73%／20%，現在 73%／89%／9%。店主之前真的按「有中」的兩局，新算法給的還是同一個心情。
+- 每個選項跟解答都標了「底」（十六種心事），算法在 `score.mjs`，寫法跟對照表在 `MOOD_QUIZ_PLAN.md` §0。
+- **只在試玩頁跟給朋友的那一頁，網站沒有動。**
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`score.mjs` 新增、`dig.txt`、`dig.mjs`、`page/game.js`、`page/game.css`、`page/template.html`、`page/friend.html`、`page/build.mjs`）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：36 條、144 份解答的規則檢查通過，心情、標題、唱片都不重複；抽四萬局，分數加起來都對、第一名沒有打平過、144 份都當過第一名；五題換掉任何一題，計分板都會變（追問 96%，其他 99% 以上）。走法、抓題、輪題、存票、複製結果、改字、舊玩法、聲音、四種寬度、手機一頁看得完，兩頁全部重跑都過。
+
+### 2026-12-30｜dip-vinyl-shop＋KV｜補 Spotify 連結 w89：新增 122 張，改正 2 個試聽
+
+- **摘要**：用 Apple 正式盤名搜 Spotify，文字搜尋做完，條碼還有 130 張。缺口 3,702 → **3,580**（卡池 23,286）。剩下的多半是 Apple 沒配到、也沒有候選的卡（2,273 張）。
+- **試聽**：Dfalt《Dfalt》、Вагиф Мустафазаде《Джазовые Композиции》原本配到別張，改接正確專輯。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`rv-batches/sp-210.json`、`sp-dec-210.json`、`sp-gapstat.mjs`、`pv-fix-1230.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回 122/122；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
+### 2026-12-30｜dip-vinyl-shop｜心情選歌：五題每一題都會變成解答裡的一句
+
+- 店主聽完規則（沒被挑到的兩題，選了等於沒選）：**「不行啊 不能選了卻沒影響 不好玩」**。
+- **新規則**：
+  - 沒被挑到的兩題，選得快的那題變成「別人眼中的你」，選得慢的那題變成「你自己知道」。
+  - 第四題變成「順便看出來的」。
+  - 停最久那題的選項加第五題，決定「你現在的心情」跟唱片（跟之前一樣）。
+- **寫了 216 句短的**：36 個選項各兩句、144 個追問選項各一句，都不重複。一句二十六個字以內，要讓人笑一下，不提他選的東西，跟後面任何一份解答接起來都要說得通。
+- **解答畫面**：三句先一句一句出來，再來才是心情跟唱片，等不及點一下就全部出來。按「不像我」只換心情那一段。「怎麼看出來的」列出五題各選了什麼、變成哪一句。
+- 店主的試玩頁，改內文每個選項的第一格可以改這三句；朋友那頁複製出來的結果也有這三句。
+- **只在試玩頁，網站沒有動。**
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`dig.txt`、`dig.mjs`、`page/game.js`、`page/game.css`、`page/template.html`、`page/friend.html`）、`MOOD_QUIZ_PLAN.md` §0。
+- 驗證：36 條、216 句、144 份解答的規則檢查通過；請一個沒看過的人讀過一輪，挑出 36 句，再把 36 條的追問跟解答對過一遍，打架的、太直白的、像座右銘的都換掉。五題任何一題換答案，解答都會跟著變（兩頁各測 4,608 種組合，216 句都出現得到）；走法、抓題、輪題、存票、複製結果、改字、舊玩法、聲音、四種寬度全部重跑都過。
+
+### 2026-12-30｜dip-vinyl-shop｜心情選歌「前任送的外套」整條重寫，追問不再繞著同一件東西問
+
+- 店主玩到「前任送的外套」，連按兩次「不像我」：**「前任衣服那題太直白講述前任衣服沒丟這件事 很無趣」**。
+- **毛病**：那條的兩題追問都在問那件外套，解答又講丟不丟，同一件事講了三次。他按「有中」的都是從選擇跳到這個人平常的樣子。36 條全部重讀，一樣毛病的一起改。
+- **新規則**（寫進 `MOOD_QUIZ_PLAN.md` §0）：第四題拿來開玩笑，第五題換一個他沒想到的角度、把人帶離那件東西，解答講他平常的樣子，例子從別的地方拿。
+- **改了什麼**：前任那條的兩題追問跟四份解答全部換掉；牛仔褲、吊牌沒剪、日文初級班三條的最後一題換掉；另外只是把選項再講一遍的解答一起重寫，共 19 份。換 6 張唱片：DJ Shadow《Endtroducing.....》、Simon & Garfunkel《Bookends》、The White Stripes《White Blood Cells》、盧廣仲《100種生活》、Guns N’ Roses《Chinese Democracy》、The Notorious B.I.G.《Ready to Die》。
+- 店主的試玩頁下一局會先出衣櫃那題，只出一次（`page/template.html` 的 `REDO`）。
+- **只在試玩頁，網站沒有動。** 給朋友的那一頁同步更新。
+- 主要檔案：`batch-progress/mood-quiz-v2/dig.txt`、`dig-albums.json`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。
+- 驗證：36 條、144 份解答的規則檢查通過，心情、標題、唱片都不重複；請一個沒看過的人讀過一輪再改；兩頁的走法、輪題、抓題、複製結果、存票、改字、舊玩法、四種寬度重跑都過；6 張唱片的故事都查過出處。
+
+### 2026-12-30｜dip-vinyl-shop｜心情選歌跳針版加到九題，另外做一頁給朋友試玩
+
+- 店主玩了跳針版（第一局按「有中」）：**「這次好像蠻好玩的 多做一點我讓我朋友試玩」**。
+- **加六題，都是他自己的題目**：拖最久的事、中一千萬、朋友訴苦、最近一次請假、搜尋紀錄、最怕被問哪一句。現在九題、36 條追問、144 份解答，144 種心情、144 張唱片，都不重複。一局抽三題，玩三局都是新的題目。
+- **給朋友的那一頁**：只有遊戲，沒有改字跟以前的玩法。外面的人存不了資料，玩完按「複製結果，傳給他」，貼回來就知道心情、唱片、有沒有中。要店主自己在那一頁按分享，朋友才打得開。
+- **新寫的 96 份改過兩輪**：先請一個沒看過的人從頭讀，毛病是 96 份有 42 份最後一句都是「所以／可是」嘆一口氣，好笑的太少，有些追問跟選項接不起來（帶家人看醫生只想到爸媽，沒想到帶小孩）。弱的七十幾份整份重寫，收在會笑或會愣一下的地方。寫法記在 `MOOD_QUIZ_PLAN.md` §0。
+- **只在試玩頁，網站沒有動。** 朋友玩過再決定其他 12 題跟要不要接上網站。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`dig.txt`、`dig.mjs`、`dig-albums.json` 新增、`page/game.css`＋`game.html`＋`game.js` 兩頁共用、`page/template.html`、`page/friend.html` 新增、`page/build.mjs` 兩頁一起組）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：九題四選項的每一條走法（576 條）都接得到對的解答，按有中跟不像我各存一筆共 1,152 筆；抓題規則跑一萬局；九題輪完才重複、兩頁都一樣；朋友那頁複製出來的字、複製不了的時候、頁面更新時玩到一半接得回去；360 到 1100 寬四種大小；改題目、改內文、舊玩法、鍵盤、聲音、存票都測過。唱片故事跟站上的簡介逐條對過，沒有把握的查網路。
+
+### 2026-12-30｜dip-vinyl-shop｜心情選歌改版：跳針版，看他卡在哪一題，再往那裡問
+
+- 店主玩過現場生成的：「好像不準」，看完兩份重寫：**「都不夠好玩 再用心點加強心理測驗體驗 讓解答戳中心坎」**。
+- 之前不準的原因：五題各問各的，最後把五個答案加起來猜，每個選項都往最重的原因想，愈加愈空。
+- **新玩法**：放唱針 → 店主自己的三題，選了以後選項翻過來回他一句，還可以改答案 → 看他在哪一題停最久、有沒有改過答案，唱針跳回那一圈，老實講出看到的事 → 只往那一題再問兩題，最後一題問的就是為什麼，解答直接從那題來 → 心情（大字）、標題、內文、唱片的故事。按「不像我」會再猜一次。收著的「怎麼看出來的」有三題各幾秒。有唱盤的聲音，很小聲，可以關。
+- **寫好的**：12 條追問、48 份解答、48 種心情、48 張唱片，都不重複。先做 21 題裡的三題，他說好玩、有中，再加其他 18 題。
+- 按「有中」「不像我」會存在試玩頁的資料庫 `votes`（哪一份、為什麼抓那題、各幾秒），下次照這個改。
+- **只在試玩頁，網站沒有動。** 以前的玩法收在試玩頁最下面。完整規則在 `MOOD_QUIZ_PLAN.md` §0。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`dig.txt`、`dig.mjs`、`page/template.html`、`page/build.mjs`）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：三題四選項的每一條走法（192 條）都接得到對的解答、按一次有中跟不像我各存一筆，共 384 筆；抓題的規則跑了一萬局，說他停最久的那題真的是最久的；改過又改回來、每題都很快、切走 26 秒、離開 100 秒各玩一遍；360 到 1100 寬四種大小不用左右拉；改題目、改內文、舊玩法、用鍵盤玩、聲音、存票失敗再補送都測過。另外請一個沒看過的人把 48 份從頭讀到尾，照他挑的毛病改了二十幾處（跟前一題對不起來、講得太細、內文跟標題講兩件事的）。
+
+### 2026-12-29｜dip-vinyl-shop＋KV｜補 Spotify 連結 w88：新增 332 張，撤 2 個配錯的試聽
+
+- **摘要**：接續用 Apple 正式盤名搜 Spotify，每軌秒數比對後審稿。缺口 4,034 → **3,702**（卡池 23,286）。古典的正式盤名已搜完，非古典還有 496 張可搜。
+- **試聽**：Peter Brötzmann《Solo》、Shuko & F. of Audiotreats《Cookies & Cream》配到別張，撤下。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`rv-batches/sp-209.json`、`sp-dec-209.json`、`sp-durrev.mjs`、`pv-withdraw-1229.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回 332/332；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
+### 2026-12-29｜dip-vinyl-shop｜唱片櫃優化規劃書（只有規劃，還沒動工）
+
+- 店主：「擬出規劃書優化這項功能 結合現有功能」。新檔 `COLLECTION_PLAN.md`：把「抽過的 → 想要的 → 收進的」接成一條線，分四期（收得進來／找得到、開得快／想要清單接到店裡／櫃子會帶路），§6 有四題等店主決定。
+- 查到的現況問題（假帳號、假資料在本機跑）：抽卡紀錄同一筆可以重複收，張數與音樂地圖一直加；刪卡不扣音樂地圖；收藏沒記來源與心情選歌那段話；從搜尋打開的專輯頁沒有收藏鈕；開櫃時一張唱片問一次 `/album-rating`（500 張＝500 次）、沒有分批畫（500 張 70,187px）。都還沒修，排在規劃書第一、二期。
+- 沿用的裁定：搜尋只能看不能收（07-23）、木紋檢視不要（07-18）、不做「我要這張」（10-07）。
+- 主要檔案：`COLLECTION_PLAN.md`。驗證：只加文件，網站沒有變動（`.md` 不進部署）。沒測到：IG 內建瀏覽器能不能用 Google 登入，要真機。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜聽感逐句對來源第二段：12-24 上網查過的 1,162 張完成
+
+- 接 PR #777，店主「改剩下的簡介」的最後一段。每句聽感對研究稿與維基原文：感覺類的字（溫暖、憂鬱、像在作夢……）要兩個不相干的來源都這樣說這一張才留；樂器、快慢、大小聲、曲風這種查得到的事一個來源就夠。只有唱片公司、賣場、聽眾留言或單一樂評說的拿掉，換成查得到的事。
+- 結果：1,162 張中 1,079 張有改（拿掉沒把握的 904、改成有根據的寫法 168、寫錯改正 6、用字 1），83 張不用動。拿掉就不知道這張聽起來怎樣的，才寫成「有樂評說……」。
+- 做法：24 份各派一位代理對來源 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest。KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤對不上的沒動卡片資料，清單在 `batch-progress/desc-plain-20261224/s3/notes.md`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain-20261224/`（`prompt-sound3.md`、`tools/sound3-*`、`s3/out`、`s3/rows`、`s3/notes.md`、`s3/shipped.txt`、`kv-before-*` 舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還沒做：經典度 3 分以下、從來沒寫聽感的 4,349 張，要重新上網查資料，等店主決定。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 6 批：1,400 張上線，8,500 張全部完成
+
+- 接 PR #769、#770、#772、#774、#775 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p143–p170，共 1,400 張；KV 回讀與前台逐字一致，CURATED 蓋住 0。重寫線＋嚴重線 8,500 張到此全部改完。
+- 年份、標籤、版本、藝人名對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定；資料太薄的補查名單也在 `notes.md`。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 下一段：12-24 上網查過的 1,162 張，聽感逐句對來源（工具 `sound3-prep.mjs`、`sound3-wiki.mjs`，規則 `prompt-sound3.md`，資料 `s3/`）。
+
+### 2026-12-28｜dip-vinyl-shop｜心情選歌改版：先寫心情，小事只當例子（一次 8 份，第一輪）
+
+- 店主玩過 64 份：「怎麼裡面的內容不太行」，標了四份不行。毛病是在猜他會做哪一件事（煮青菜、在家跳舞），沒做過的人整份就沒中。那四份改成先寫每個人都有過的心情，店主：「有比較中」。
+- 做法：改成一次 8 份，玩過覺得對再寫下 8 份。第一輪的 8 組答案是算過的，不管怎麼選都至少有兩個答案跟其中一組一樣，加上店主看過的「大家都以為你很行」共 9 份；玩新寫法只會抽到這些，其他 55 份先收著。
+- 檔案：`batch-progress/mood-quiz-v2/heart1.txt`、`heart.mjs`（`ready` 是改好的編號）、`page/build.mjs`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：64 種選法全部玩過，至少兩個答案對得上（9 種三個全對），360／390／1100 沒有錯誤。線上的測驗沒動。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 5 批：1,350 張上線，累計 7,100
+
+- 接 PR #769、#770、#772、#774 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p116–p142，共 1,350 張；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤、版本對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 1,400 張，接著做。
+- 檢查工具 `batch-progress/desc-plain-20261224/tools/plain.mjs` 修三個誤報：藝人名原文的「国」不算簡體字、專輯名與歌名裡的問號不算設問、半形標點不看專輯名。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 4 批：1,450 張上線，累計 5,750
+
+- 接 PR #769、#770、#772 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p086–p115（p100 先前已上），共 1,450 張；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤、版本對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 2,750 張，接著做。
+
+### 2026-12-28｜dip-vinyl-shop｜心情選歌改版：換一件小事講同樣的心情（第一組 64 份重寫）
+
+- 店主：「不要指著對方說 推薦給你 你應該這樣你會發生那樣的事」「說到很久沒聯絡的朋友 解答就是很久沒聯絡的朋友 太直白了」。前一條 8/11 就定過（不對用戶下斷言、人的部分只給場景），上一輪漏看。試寫六份後店主：「可以 慢慢的仔細的寫下剩下的64份」。
+- 做法：三個答案背後同一個原因，換成生活裡另一件小事來寫，加一句沒說出口的心情；唱片的最後一句扣回標題，不推薦、不勸、不預告。64 份都是不一樣的小事、不一樣的唱片。寫法在 `MOOD_QUIZ_PLAN.md`。
+- 檔案：`batch-progress/mood-quiz-v2/heart1.txt`、`heart.mjs`（多擋指著人說的字、跟選項太近的字）、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：`heart.mjs` 檢查通過，試玩頁 360／390／1100 都玩過，沒有錯誤。線上的測驗沒動。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 3 批：1,500 張上線，累計 4,300
+
+- 接 PR #769、#770 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p056–p085，共 1,500 張（1 張原稿就合格沒動）；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤、版本對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 4,200 張，接著做。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜補 Spotify 連結 w87：淨增 313 張，試聽換 5 張、撤 6 張
+
+- **摘要**：用 Apple 的正式盤名搜 Spotify，每軌秒數與 Apple 版比對後收。寫 317 張、複核撤 8 張（配到同名新專輯、只收全集一集或一軌等），另補 4 張。缺口 4,347 → **4,034**（卡池 23,286）。
+- **古典搜法**：改用「盤名＋演出者」，只搜盤名會拿到同曲別人的錄音。
+- **教訓**：秒數相同只證明 Spotify 和 Apple 是同一張，Apple 配錯會一起錯（Irish Coffee 1971 兩邊都配到 2004 年新專輯）。寫入前先跑 `sp-recheck.mjs`。
+- **待查**：Mississippi John Hurt《Worried Blues》簡介點名的歌，和 MusicBrainz 的 1964 年原盤歌單對不上。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`rv-batches/sp-208.json`、`sp-dur.mjs`、`sp-recheck.mjs`、`pv-withdraw.mjs`、`kv-fix-20261228d.json`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回 w87 317/317、修正 12/12；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 2 批：1,450 張上線，累計 2,800
+
+- 接 PR #769 同一條線、同一套做法（代理重寫 → 機器檢查 → 主線逐張讀完 → KV → 前台核對 → 同步 onboarding manifest）。
+- 這批完成 p027–p055，共 1,450 張；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 年份、標籤、版本對不上的卡沒動卡片資料，清單在 `batch-progress/desc-plain2-20261228/notes.md` 與 `rows/*-notes.txt`，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（out、rows、notes、shipped）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 5,700 張，接著做。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜一般卡簡介白話重寫（剩下 8,500 張）第 1 批：1,350 張上線
+
+- 店主：「改剩下的簡介」。範圍＝11–12 月重寫線＋嚴重線的一般卡 8,500 張（都已有研究稿），改成看得懂的白話，聽起來怎樣要兩個不相干來源都說到才寫；另 1,166 張（12-24 查過資料的）只做聽感逐句核對，排在後面。
+- 做法：50 張一份，代理照 `prompt.md` 重寫 → 機器檢查 → **主線逐張讀完** → 上 KV → 前台核對 → 同步 onboarding manifest。經典度高的先。
+- 這批完成 p001–p026、p100，共 1,350 張（1,348 張改寫、2 張原稿就好不動）；KV 回讀與前台逐字一致，CURATED 蓋住 0。
+- 主線改了哪些、卡池重複的 3 組、資料太薄可補查的名單：`batch-progress/desc-plain2-20261228/notes.md`；年份與標籤對不上的逐張寫在 `rows/*-notes.txt`，未改卡片資料，等店主決定。
+- 主要檔案：`batch-progress/desc-plain2-20261228/`（PLAN、prompt、tools、out、rows）、`batch-progress/desc-plain-20261224/kv-before-pa*.json`（上線前舊稿備份）、onboarding manifest（簡介欄位同步）。
+- 還剩 7,150 張，同一條線接著做；重建工作檔時用 `tools/order.json` 對編號。
+
+### 2026-12-28｜dip-vinyl-shop｜Spotify 錯連結全池稽核：更正 83 張、新接 14 張
+
+- **稽核**：18,958 條已接連結對專輯頁比歌手、盤名、曲數，人工看過約 1,150 條可疑的。換成正確專輯 50 張（單曲、重混、翻唱、同名別張等），33 張拿掉錯連結等補。這個查法抓不到「名稱都對、但其實是別次錄音」的。
+- **新接**：w85 12 張、w86 2 張。卡池 23,286 張，缺口 4,328 → **4,347**（拿掉的比補上的多）。
+- **試聽**：Hank Mobley Quartet、Kertész《新世界》換成正確錄音。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`aud-linked.mjs`、`sp-pool.mjs`、`kv-fix-20261228c.json`、`pv-fix-1228c.json`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- **驗證**：KV 讀回更正 83/83、w85 12/12、w86 2/2；`yt-player-test --quick` 26/26；`pv-check` 試聽抽查 40/40。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜Newtone downtempo 線收尾：第 6–10 批 199 張上架，全線 433 張、藝人介紹 285 位
+
+- **全線**：店主「先上架」的 506 張 → 名單整理剩 472 → 上架 433（第 1–5 批 234 已由 #763 上線）。研究與審稿時再刪 39 張：EP 且 MusicBrainz 查無、單曲、DJ 混音、池裡已有的、查不到資料或沒有可靠封面；逐張理由在 `batch-progress/newtone-20261228/drop.json`。
+- **寫入（已即時生效）**：`card_catalog` 199、KV 簡介與封面、試聽。seed 23,087 → 23,286，PR 合併後才進卡池。
+- **修正**：第 2 批 Paul White《Paul White and the Purple Brain》補上試聽。iTunes 搜尋 API 中途回 403 被記成「查無」，改用 Apple Music 網頁重搜（`05c-apple3.py`）。
+- **子曲風**：369 位查不到標籤的藝人寫進 `genre-artist-map.json`（標籤落空時才用），全池未落位歸零。
+- **待補**：433 張裡 143 張接好 Spotify、4 張確認沒有、286 張因每日額度用完待補；`media-gaps` 線正在掃全池缺口，這條線不重複補。62 張 Apple 沒有上架，沒有試聽。
+- **主要檔案**：`batch-progress/newtone-20261228/`（`rulings.md`、`write/`、`research/`）、`onboarding-manifest-newtone-b*.json`、`desc-tools/batches/artist/*/ar-d-{974..978}*`、`data/artist-intros/`、`seed_cards.json`、`genre-artist-map.json`、`genre-tree.json`、`card-subgenres.json`、`data/mood/`、`draw-covers/`、試聽地圖。
+- **驗證**：十批 `verify-album-onboarding --published` 皆 0 error；`build-card-moods` 錨點 104/104；`qa-artist` 只剩長度差幾個字的提醒。
+
+### 2026-12-28｜dip-vinyl-shop｜Newtone 新卡補 Spotify 連結 11 張（w84）
+
+- Newtone 新卡 109 張沒連結，用 Apple 正式盤名比歌手頁配到 11 張（每軌秒數與 Apple 相同），寫入 KV、讀回 11/11。卡池 23,087 張，缺口 4,147。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-plan-w84.json`）。
+- 驗證：`kv-readback` 11/11；沒有改前端檔案。
+
+### 2026-12-28｜dip-vinyl-shop｜Spotify 連結再補 80 張、修正 11 張接到單曲的
+
+- **連結**：w82 72 張、w83 8 張寫入 KV，讀回 72/72、8/8。缺口 4,124 → **4,049**（11 張修正裡有 5 張拿掉連結）。
+- **修正 11 張**：整張專輯接到同名單曲。6 張換成整張，5 張 Spotify 沒找到整張、先拿掉（張清芳《激情過後》、John Holt 兩張、Gombloh、Bong Peñera）。讀回 11/11。
+- **試聽**：Pollini 蕭邦練習曲、Joshua Bell《The Red Violin》、de Larrocha《Iberia》改到正確錄音；James Moody《With Strings》撤掉錯的，目前沒有試聽。
+- **程式**：`sp-apply.mjs` 以裁定上的 ID 為準、古典卡第一個候選被退後繼續看下一個、退過的不重複出題、3 軌以內單曲先送審；新增 `sp-official-artists.mjs`、`sp-linked-pages.mjs`。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- **驗證**：播放器測試 26/26、`pv-check` exit 0、所有 .mjs `node --check` 通過。
+
+### 2026-12-28｜dip-vinyl-shop｜心情選歌、猜你喜歡換圖示，歌荒救星副標題照店主的版本改
+
+- 店主：「猜你喜歡的icon 占卜球換到心情選歌 然後裡面的愛心換成黑膠唱片」「猜你喜歡的icon再想 提案十個」「副標題都要改」，看過十個提案後選 3 號，並貼回改好的副標題。
+- **圖示**（`dip-nav.js` 的 `HUB_PIX`）：心情選歌＝占卜球裡一張黑膠；猜你喜歡＝三位藝人，中間那位紅色。原本心情選歌「戴耳機的臉」不用了。
+- **副標題**（`index.html`）：首頁改了心情選歌、類型挑片、猜你喜歡；店內挖寶頁改了心情選歌、類型挑片。其他幾句店主保留原文。文字以店主貼回來的為準，不要自行潤飾。
+- 主要檔案：`dip-nav.js`、`index.html`、`404.html`、`pvp.html`、`music-map.html`（後三個只換版號）。
+- 驗證：首頁與店內挖寶頁在手機（390、320）與桌機看過截圖，首頁每句照店主的斷行（心情選歌最後一行較長，用 `<br>` 固定，不然前兩行會併成一行），沒有橫向捲動、沒有錯誤。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜Newtone downtempo 線：第 1–5 批 234 張上架、藝人介紹 144 位
+
+- **店主 12-28**：「先上架」。名單是 newtone-records.com 的 downtempo 分類挑出的 506 張（恍惚 356＋頹靡 150，12-26 店主：「506張全上」），刪掉規則不收的（DJ 混音輯、別人歌曲的選輯、池裡已有的、換顏色重複的）剩 472 張，分 10 批。
+- **寫入（已即時生效）**：`card_catalog` 234、KV 簡介與封面 468 鍵、Spotify 連結（第 1–2 批接好 92，第 3–5 批大多因每日額度用完先標待補）。seed 22,853 → 23,087，要等 PR 合併才進卡池。
+- **做法**：研究時同一趟查藝人，簡介和藝人介紹一起寫；流程、每支腳本、刪掉的卡與理由都在 `batch-progress/newtone-20261228/rulings.md`。MusicBrainz 忙線，身分改查 Lidarr 的 MusicBrainz 鏡像（同一組 MBID）。
+- **待補**：Spotify 額度回來後 `node scripts/spotify-link.mjs --pending` 再 `--write`；約 200 張新卡還沒有子曲風標籤（`warm-album-genres.mjs` 也靠同一個額度）。
+- **主要檔案**：`batch-progress/newtone-20261228/`、`onboarding-manifest-newtone-b0[1-5].json`、`batch-progress/spotify-links/newtone-b*.json`、`batch-progress/mood-axes/score-newtone-b0[1-5]/`、`desc-tools/batches/artist/*/ar-d-{969..973}*`、`data/artist-intros/`、`seed_cards.json`、`data/mood/`、`genre-tree.json`、`card-subgenres.json`、`draw-covers/`、試聽地圖。
+- **驗證**：五批 `verify-album-onboarding --published` 皆 0 error；`build-card-moods` 錨點 104/104；`qa-artist` 五批只剩兩位差幾個字的長度提醒。
+
+### 2026-12-28｜dip-vinyl-shop＋KV｜續補 Spotify 連結 55 張（改用 Apple 正式盤名找），修正配錯的試聽 4 張、連結 2 張
+
+- 店主：「繼續找連結」。很多卡找不到，是因為 Spotify 用唱片公司正式盤名，跟卡片寫的不同；改用已配好的 Apple 專輯正式盤名去比，接上 55 張。缺口 4,178 → 4,124。
+- 試聽播到別張專輯的 4 張改成沒有試聽（The Gap Band 1977、Mandrilland、The Magic of Teresa Carpio、Hirocosmos），Apple 上沒有正確的那張；另有 2 張古典補上 YouTube 試聽。
+- 接錯的 Spotify 2 張：Ultima Thule 1988（連結拿掉、封面換回原盤）、透明なガール（單曲換成整張）。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（`apple-official.*`、`dz-official.*`、`sp-official-*.mjs`、`rulings.md`、`HANDOFF.md`）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：KV 讀回 55／55 與 2／2；播放器測試 26／26；試聽一致性檢查通過。
+
+### 2026-12-28｜dip-vinyl-shop｜新增專輯固定流程加上「接 Spotify 連結」
+
+- 店主：「要 加進新增專輯的固定流程」。manifest 多一個 `spotify` 欄，批名日期 2026-12-28 起的批次沒查過就過不了 prepare gate；之前的批次不受影響。
+- 新增 `scripts/spotify-link.mjs`：找（KV → MusicBrainz → 條碼 → 文字）、列出待審、裁定、寫 KV。古典一律人工審；額度用完標 `deferred`，可先上架再補。
+- `onboard-wave.sh` 會寫回結論、在 seed 之前寫 KV，另加 `PREP_ONLY=1`；published gate 會回讀 KV 連結。
+- 主要檔案：`scripts/spotify-link.mjs`、`scripts/verify-album-onboarding.mjs`、`scripts/onboard-wave.sh`、`scripts/publish-manifest.mjs`、`ALBUM_ONBOARDING.md` §5.8、`dip-card-create`、`REMOTE_RUNBOOK.md`、`CLAUDE.md`。
+- 驗證：假伺服器測過找、審、退、覆蓋衝突、額度用完、重跑；真資料副本自動接上 7 張全對；published gate 拿已上架的 3 張測，連結對的過、錯的擋下、舊批次照過。`onboard-wave.sh` 只過語法檢查，還沒實跑一整波。
+
+### 2026-12-27｜dip-vinyl-shop＋KV｜一般卡簡介：聽感沒把握的拿掉，1,877 張改完上線
+
+店主看過 100 張試做後說「改吧」。先上線之前的 121 張，再把剩下 2,208 張照同一套做法改完：
+改 1,754 張（寫錯 125、改成有根據的寫法 231、拿掉沒把握的 1,398），不用動 454 張，平均 222 → 215 字。
+經典度 5 分的 250 張另外上網讀樂評，盡量每張都有一句有根據的「聽起來怎樣」。
+規則檔 `desc-tools/prompts/general-desc-base.md` 補上「維基先看」「樂器要對樂手名單」，範本《Quique》同步更新。
+主要檔案：`batch-progress/desc-plain-20261224/`（`prompt-sound.md`、`tools/sound-*`、`rows/sound1–10.json`、`sound/log*.json`、`sound/notes.md`、`s2/`）、`onboarding-manifest-*.json`、`.gitignore`。
+待店主看：年份對不上的 62 張、標籤疑似掛錯的幾張（`sound/notes.md`），卡片欄位都沒動。
+驗證：每批 KV 回讀與前台逐張比對全部一致，CURATED 覆蓋 0；改過的稿過機器檢查、主線審過換上的字。
+
+### 2026-12-28｜dip-vinyl-shop｜心情選歌改版：先分析為什麼會選，再講心聲（第一組 64 份重寫）
+
+- 店主：「好像還是差一點點」「是不是跟題目脱離太遠了？不能太白話 又不能太不相關」「所以應該要做的是 分析玩家選擇選項背後的深層原因 用心理學角度解讀 然後綜合分析出來 再配合選項回答與推薦專輯」。
+- 做法：第一組 12 個選項先寫出背後的原因（表在 `MOOD_QUIZ_PLAN.md`），三個合起來講成一件事，再挑故事能回答他的唱片，講完故事接回他身上。64 份全部重寫，唱片也重新挑過。「改內文」每一份多寫他選了什麼，方便對照。
+- 檔案：`batch-progress/mood-quiz-v2/heart1.txt`、`heart.mjs`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：`heart.mjs` 檢查通過（64 份、第一句不重複、不唸他選的），試玩頁 360／390／1100 都玩過，沒有錯誤。線上的測驗沒動。
+
+
+### 2026-12-27｜dip-vinyl-shop｜一般卡簡介：聽感確定才寫，100 張試做（還沒上線）
+
+店主：「做 100 張感覺一下」。從待確認的 2,330 張隨機抽 100 張，照「聽感要兩個來源都這樣說」改一遍。
+動 76 張（寫錯 5、改成有根據的寫法 14、拿掉沒把握的 56、改錯字 1），不用動 24 張；要動的平均 222 → 211 字。
+只存稿，沒有寫 KV，等店主看過再決定。對照頁：https://claude.ai/artifact/7ZAtxSG8RvFUC3YhjVa8Ki
+主要檔案：`batch-progress/desc-plain-20261224/`（`sound/trial100.json`、`sound/pending-rows-100.json`、`tools/sound-wiki.mjs`、`PLAN.md`、`rulings.md`）。
+驗證：100 張現行稿與前台一致；76 張新稿過機器檢查，沒有硬傷。
+
+### 2026-12-27｜dip-vinyl-shop｜心情選歌改版：換新寫法，先講心聲再推唱片（第一組 64 份）
+
+- 店主看了改過的 21 份結尾：「好像都不行」。問題在整個框（說你怎樣 → 介紹專輯 → 編以後的事），不在哪一句。給三種講法挑，店主：「B蠻好的 先講心聲再針對心聲推唱片」。
+- 做法：第一組三題 64 種答法各寫一份新的（心聲｜講開｜推唱片），專輯從原本那三張裡挑最對得上心聲的。試玩頁一進去就是新寫法，結果頁心聲在最上面、唱片放最後；舊的混著抽跟七組都還在。先改的 21 份對照從頁面拿掉。
+- 檔案：`batch-progress/mood-quiz-v2/heart1.txt`、`heart.mjs`、`page/build.mjs`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：`heart.mjs` 檢查通過（64 份、第一句不重複、不唸他選的），試玩頁 360／390／1100 都玩過，沒有錯誤。線上的測驗沒動。
+
+### 2026-12-27｜dip-vinyl-shop｜心情選歌改版：結尾不要硬編劇情，先重寫 21 份
+
+- 店主看到「這次換大家想盡辦法來逗你開心……結果笑到眼淚都出來了」：「這個好怪 我看完會覺得 哪有？」。毛病是把專輯的故事照搬成一場戲。
+- 做法：那一份重寫，先改的 20 份結尾也全部重寫，改成講這個人自己接下來會怎麼變，不安排別人演、不寫台詞跟現場畫面。庫裡約 190 份有一樣的毛病，等店主說可以再改。
+- 檔案：`batch-progress/mood-quiz-v2/set1.txt`～`set7.txt`、`retry20.json`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：`sets.mjs` 檢查通過，試玩頁 360／390／1100 都過，沒有錯誤。線上的測驗沒動。
+
+### 2026-12-27｜dip-vinyl-shop｜心情選歌改版：先把 20 份講感情的解讀改成別的事
+
+- 店主：「好 先改20份給我看」。從 21 題的庫裡挑 20 份講感情的，換成工作、家裡、朋友、夢想、休息；照上一輪的寫法，只講一個點，結尾從專輯的故事接出來。專輯那段沒動。
+- 試玩頁「改內文」最上面放這 20 份，下面附原本的給他比；玩的時候也抽得到。等他看過再決定要不要改其他七百多份。
+- 檔案：`batch-progress/mood-quiz-v2/set1.txt`～`set7.txt`、`retry20.json`（新，原本的文字）、`page/build.mjs`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：`sets.mjs` 檢查通過，試玩頁 360／390／1100 都過，沒有錯誤。線上的測驗沒動。
+
+### 2026-12-27｜dip-vinyl-shop｜心情選歌改版：四題版退掉，試玩頁回到 21 題混著抽
+
+- 店主玩過四題版：「我覺得太直白 而且很爛」「上一輪21題那時候還可以 現在爛掉了」。
+- 原因：為了每題都對到，解讀變成把四個答案逐一交代的個性報告，字變多、話變直，專輯的故事也沒接到結尾。盲測猜得中不等於好看，以後不拿它當標準。
+- 做法：試玩頁的檔案換回四題版之前的樣子；剩下 3,840 份不寫。`four.txt`、`four-albums.json`、`four.mjs` 留著，沒有在用。
+- 檔案：`batch-progress/mood-quiz-v2/page/build.mjs`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：試玩頁 360／390／1100 都過，沒有錯誤。線上的測驗沒動。
+
+### 2026-12-27｜dip-vinyl-shop｜心情選歌改版：四題版，256 種答法各寫一份
+
+- 店主：「可以 先寫256份」。方向是八題分四類、每局每類抽一題，4,096 種答法每一種都單獨寫；先做一類一題的 256 份，他玩過說準再寫剩下 3,840 份。
+- 做法：四題是請假 × 以前最好的朋友 × 看了好幾遍的訊息 × 睡不著想什麼。256 份配 256 張新專輯，跟原本 1,344 份的專輯、斷語都不重複。寫完請沒看過的人挑毛病，改了 92 句。
+- 盲測（四份挑一份，亂猜 25%）：四題版 64／64、混著抽 43／64；選項裡另外三份只差一個答案時 47／48，改完句子重測 47／48。
+- 試玩頁：打開就是四題版，混著抽跟一～七組還在；結果頁加「有中」「沒中」；改內文可以改這 256 份。
+- 檔案：`batch-progress/mood-quiz-v2/four.txt`、`four-albums.json`、`four.mjs`（新）、`page/build.mjs`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。驗證：試玩頁 360／390／1100 都過，沒有錯誤。線上的測驗沒動。
+
+### 2026-12-27｜dip-vinyl-shop＋KV｜Spotify 連結再補 170 張（w79）
+
+- 店主：「繼續把Spotify連結補齊」續跑。改成先用 Deezer／Apple 確認身分、再搜 Spotify；待審卡用條碼搜，主線審 211 張、收 169 張（多為 12-26 新上架的古典卡）。
+- 缺口 4,178 張。剩下的多半要盲搜，命中只有 1～4%。新卡上架流程沒有接 Spotify 連結這一步，是缺口一直回來的原因，待店主決定要不要加。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（HANDOFF、rulings、`sp-search.mjs`、新增 `sp-upc-plausible.mjs`、`sp-dump.mjs`）。
+- 驗證：KV 讀回 170／170 一致；`node --check` 通過。
+
+### 2026-12-27｜dip-vinyl-shop｜心情選歌改版：混著抽不要一直講感情
+
+- 店主：「我覺得現在解說幾乎都是在講感情 另一個人 暗戀的人 有點單調乏味」。算了一下是真的：抽出來一半在講感情，六成結尾靠「會有一個人…」。原因是配法給感情的分數最高，三題沾到一題，整份就被拉過去。
+- 做法：先不重寫，只改配法。`mix.mjs` 把感情的分數降到跟工作、夢想差不多，講感情的扣 1 分、結尾靠另一個人的扣 1.5 分；`page/template.html` 同一局換三張最多先給一張講感情，也不連兩局都先給感情。
+- 結果（隨機 2,520 局）：講感情 50% → 17%，結尾靠另一個人 61% → 5%，三個答案平均對上 2.86 → 2.82 個，講到沒選的事約 1.9%。
+- 還沒做：那些講感情、靠另一個人的解答還在庫裡（約 700 份），只是很少被抽到；選單獨一組玩還是會看到。要不要改寫成別的題材等店主說。
+- 檔案：`batch-progress/mood-quiz-v2/mix.mjs`、`page/template.html`。驗證：試玩頁 360／390／1100 都過，沒有錯誤。線上的測驗沒動。
+
+### 2026-12-27｜dip-vinyl-shop｜心情選歌改版：七組 1,344 份全部寫完，21 題混著抽
+
+- 店主：「不然把原本預計的結果都先準備好 讓題目跟解答都豐富」。補完第六組（上次生悶氣 × 買宵夜最不想遇到誰 × 聚會散了在想什麼）、第七組（統一發票中一千萬 × 朋友訴苦時心裡在想 × 偷偷希望有人發現的），各 192 份、192 張新專輯。
+- 第 21 題是新出的：「統一發票中了一千萬，你第一件事會做什麼？」四個選項：隔天就遞辭呈／幫家裡把房貸還掉／誰都不講／買一張單程機票。
+- 第七組寫完回頭抓到 79 份等於把他選的答案換句話又講一次（例如選「還好不是我」，解答寫「你會想還好沒輪到我」），全部改成講這個人的個性。
+- 檔案：`batch-progress/mood-quiz-v2/set6.txt`、`set6-albums.json`、`set7.txt`、`set7-albums.json`（新）、`sets.mjs`、`mix.mjs`、`page/template.html`（手機上切組的按鈕自己一行，七個數字原本會疊在一起）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：`sets.mjs` 檢查通過（448 種答法、1,344 份，專輯跟斷語全部不重複、沒唸到選項）；隨機 4,000 局用到 1,201 份，第一份就提到沒選的事約 1.4%；專輯段落的數字跟站上簡介比過，拿不準的約 45 張讀了簡介全文，其餘沒有逐張讀全文；試玩頁 360／390／1100 混著抽、換一張、這份不行、切組都過，封面 1,344 張都在，沒有錯誤。線上的測驗沒動。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌改版：試玩頁可以把題目全部混著抽
+
+- 店主：「我本來的意思是 20題4個答案全部混著測欸」「用現有寫好的的結果放在混合型看看效果呢？」。先前做成三題綁一組，是我會錯意。
+- 做法：不重寫。`mix.mjs` 給每個選項標「在講哪些事」，玩家三題答完，從 960 份裡挑最合的三份；唸到他選的一律不給，提到他沒選的事（舊情、另一半、家裡、工作）扣分。15 題洗牌發，15 題發完才會重複；分數差不多的先給還沒看過的。
+- 試玩頁上面多一個「混著抽」，打開預設就是它；原本五組還在，可以切過去比。
+- 抽樣：隨機 4,000 局，960 份用到 875 份，第一份就提到沒選的事的不到 1%；自己讀了 26 局最難的（三題都來自不同組），約 22 局讀起來是合的。這是我自己讀的，準不準要店主玩過才算。
+- 檔案：`batch-progress/mood-quiz-v2/mix.mjs`（新）、`sets.mjs`（把 NO 匯出）、`page/template.html`、`page/build.mjs`、`MOOD_QUIZ_PLAN.md`。
+- 驗證：試玩頁 360／390／1100 混著抽、換一張、這份不行、切組、切頁都過，沒有錯誤；單組的舊測試照樣全過。線上的測驗沒動。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌改版：第五組題目做好
+
+- 店主：「再一組」。第五組＝最近一次差點哭出來是因為什麼 × 有好事第一個想傳給誰 × 最怕別人突然問哪一句，64 種答法、192 份解答、192 張新專輯（五星 111、四星 81，中文、日文、韓文藝人約 98 張；全組同一藝人最多兩張）。剩兩組跟第 21 題（還沒用的題目五題），等他說才做。
+- 檔案：`batch-progress/mood-quiz-v2/set5.txt`、`set5-albums.json`；`sets.mjs` 加第五組（編號 5000 開頭）跟「不能唸到他選的」字詞；`page/template.html` 改份數。
+- 驗證：`sets.mjs` 檢查通過（960 份、專輯跟斷語全部不重複、沒唸到選項）；192 段專輯介紹跟站上簡介並排逐段對過；試玩頁 360／390／1100 試玩、切組、同答案換三張、改字、這份不行、封面對位 960/960 都過，沒有錯誤。
+- 試玩頁更新了；線上的測驗（`index.html`、`mood-quiz.json`、`mood-bank.json`）沒動。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌改版：第四組題目做好
+
+- 店主：「再一組」。第四組＝搜尋紀錄裡最不想被看到哪一筆 × 以前最好的那個朋友現在剩下什麼 × 現在最想聽到哪一句話，64 種答法、192 份解答、192 張新專輯（五星 94、四星 98，中文、日文、韓文藝人 98 張；全組同一藝人最多兩張）。剩三組跟第 21 題（還沒用的題目八題），等他說才做。
+- 檔案：`batch-progress/mood-quiz-v2/set4.txt`、`set4-albums.json`；`sets.mjs` 加第四組（編號 4000 開頭）跟「不能唸到他選的」字詞；`page/template.html` 改份數。
+- 「不能唸到他選的」連換句話說都算：選「羞恥歌單」的人，解答不能寫「偷偷聽歌」，這次改掉九處。
+- Cover Art Archive 的 `/front` 原圖有時大到下載不完，組頁面會卡住；改用 `/front-500` 就好。
+- 驗證：`sets.mjs` 檢查通過（768 份、專輯跟斷語全部不重複、沒唸到選項）；逐份對過「專輯編號＝內文講的那張」，抓到一張配錯改掉；試玩頁 360／390／1100 試玩、切組、同答案換三張、改字、這份不行、封面對位 768/768 都過，沒有錯誤。
+- 試玩頁更新了；線上的測驗（`index.html`、`mood-quiz.json`、`mood-bank.json`）沒動。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌改版：第三組題目做好
+
+- 店主：「再做一組」。第三組＝最近一次請假 × 看了好幾遍的訊息 × 生日那天在等什麼，64 種答法、192 份解答、192 張新專輯（五星 105、四星 87，中文、日文、韓文藝人約 90 張；全組同一藝人最多兩張）。剩四組跟第 21 題，等他說才做。
+- 檔案：`batch-progress/mood-quiz-v2/set3.txt`、`set3-albums.json`；`sets.mjs` 加第三組（編號 3000 開頭）跟「不能唸到他選的」字詞；`page/template.html` 切組的按鈕改短（原本三個「第幾組」在 360 寬會折成兩行）。
+- 驗證：`sets.mjs` 檢查通過（576 份、專輯跟斷語全部不重複、沒唸到選項）；試玩頁 360／390／1100 三種寬度試玩、切組、同答案換三張、改字、這份不行、封面對位 576/576 都過，沒有錯誤。專輯的事實照站上簡介寫，拿不準的回頭對過全文。
+- 試玩頁更新了；線上的測驗（`index.html`、`mood-quiz.json`、`mood-bank.json`）沒動。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第二組：收店主改的衣櫃題，96 份解答跟著換（還沒上線）
+
+- 店主在試玩頁把「衣櫃裡一直沒丟的，是哪一件？」改了兩個選項：「瘦下來要穿的褲子」→「國中穿到現在的牛仔褲」，「學生時期的制服」→「N年前日本買的限量聯名T」。
+- 選項的意思整個不同，對應的 96 份逐份看過，改了 67 份：前者從「等自己變好」換成「認定了就不換的人」，後者從「懷念學生時代」換成「為了喜歡的東西很敢衝的人」。專輯沒換。
+- **以後他改選項，對應的解答要一起看過，不能只換選項的字。**
+- 主要檔案：`batch-progress/mood-quiz-v2/pieces.txt`、`set2.txt`、`sets.mjs`（不能唸到的字）。
+- 驗證：`sets.mjs` 檢查過，三種寬度玩過沒有錯誤；他其他改過的題目也核對過都有收進來。線上的測驗沒動。
+
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 117 位舊寫法重寫上線（ar-d-966～968），作曲家介紹全部完成
+
+柯普蘭、巴爾托克、德布西、巴哈、蕭士塔高維契、許常惠、賴德和等，改成跟音樂家介紹同一種寫法。加上先前新寫的 309 位（ar-d-958～965），古典擴充這條線收尾。艾瑪·馬勒、許常惠、呂克·費拉里在 `ar-u-019／026／015` 另有一份稿、會蓋掉 `ar-d`，已同步。
+
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-966／967／968-out-*.json`、`ar-u-015／019／026-out-1.json`、`facts`、`research`、`progress.json`、`data/artist-intros/*`、`batch-progress/classical-canon-20261226/`。
+- 驗證：`qa-artist.mjs out` 三批 0 處；逐位對過補洞稿；重建分片後 117 位新稿都在分片裡。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第二組：三題、192 份解答、192 張新專輯（還沒上線）
+
+店主看過第一組說「好 應該可以 再做一組」。
+
+- 三題：你最常說的謊是哪一句、誰誇你一句你會高興一整天、衣櫃裡一直沒丟的是哪一件。64 種答法各三份，專輯跟斷語都不跟第一組重複。五星 107 張、四星 85 張；同一種答法的三張不會全是同一種曲風。
+- 寫法照他改過的樣子。這次多抓一種毛病：換句話說也算把他選的唸出來（「平常很兇的那個人」「你常常說改天」），都改掉；檢查一起加嚴。
+- 專輯的事實逐份跟站上簡介對過，寫太滿的改掉（例如張惠妹〈我可以抱你嗎〉是分開前的歌，不是告白）。
+- 試玩頁可以切第一組、第二組，改題目跟改內文也標了是哪一組；他改過的 20 筆都還在。
+- 主要檔案：`batch-progress/mood-quiz-v2/set2.txt`、`set2-albums.json`、`sets.mjs`（原本的 `set1.mjs`）、`page/build.mjs`、`page/template.html`、`MOOD_QUIZ_PLAN.md` §0。
+- 驗證：`sets.mjs` 檢查過（128 種各三份、384 張不重複、沒有唸到選項）；360／390／1100 三種寬度跑過切組、輪流給三張、改字、這份不行、重開，沒有錯誤。
+- 線上的測驗、`mood-quiz.json`、`mood-bank.json` 都沒動。剩五組跟第 21 題。
+
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-965 上線（33 位），缺介紹的 309 位全部補齊
+
+佛斯特、莫利、史提爾、吉松隆、小杉武久、鍾耀光、桑桐、奇拉爾、瓦爾德退費爾、巴達捷芙絲卡等。接下來重寫 `composer-restyle.txt` 的舊寫法。
+
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-965-out-*.json`、`research/ar-d-965-g1/g3.json`（補第二來源）、`progress.json`、`data/artist-intros/*`。
+- 驗證：`qa-artist.mjs out` 0 處，分片重建完成。
+
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-962～964 上線（118 位）
+
+鄧雨賢、賀綠汀、林光、杜飛、舒茲、拉索、畢伯、蘇克、寇特·威爾、維爾納、菲爾德、凱魯碧尼、巴拉基列夫、李煥之等。
+
+- 主線自寫自核；不寫與改寫的裁定在 `batch-progress/classical-canon-20261226/rulings.md`「作曲家介紹」段。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-962～964-out-*.json`、`progress.json`、`data/artist-intros/*`。
+- 驗證：三批 `qa-artist.mjs out` 各 0 處，分片重建完成。
+
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-959～961 上線（118 位）
+
+接 ar-d-958，三批一起上：泰勒曼、盧利、巴伯、武滿徹、羅德利哥、塔雷加、裴高雷西、塔替尼、葛令卡、杜卡、蘇沙、奧福、徹爾尼、C.P.E. 巴哈、傑蘇亞爾多、冼星海、陳鋼、何占豪、陳怡、杜鳴心等。
+
+- 主線自寫自核，不寫與改寫的裁定在 `batch-progress/classical-canon-20261226/rulings.md`「作曲家介紹」段。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-959～961-out-*.json`、`progress.json`、`data/artist-intros/*`。
+- 驗證：三批 `qa-artist.mjs out` 各 0 處，分片重建完成。
+
+### 2026-12-26｜dip-vinyl-shop｜作曲家介紹 ar-d-958 上線（高大宜、羅西尼、比才等 40 位）
+
+店主看過五篇試寫稿、改了一句，又問 Starker《Kodály: Sonata for Solo Cello》為何沒有作曲介紹，就照試寫稿的寫法開始寫缺的 309 位。這批先上高大宜所在的 40 位。
+
+- 寫作與核對都由主線做：讀補洞稿 → 寫 → `qa-artist.mjs out` → 逐位對事實。小約翰·史特勞斯、鮑羅定、帕海貝爾三篇用試寫稿原文。
+- 不寫的事照 `rulings.md`「作曲家介紹」段：來源只有一處的爭議、死因、名次一律不帶。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-958-out-*.json`、`progress.json`、`data/artist-intros/*`、`batch-progress/classical-canon-20261226/rulings.md`。
+- 驗證：機器檢查 0 處；分片重建後線上名冊 11,406 位（含別名）。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第一組：把說一半的話補完整（還沒接進網站）
+
+- 店主把一句「可是忙了一整天，最後還是想了」改成「可是忙了一整天之後，還是想起他了」，說「這樣才對」。照這個標準把 192 份掃過一遍，改了 97 份：想誰、告訴誰、忘記什麼都寫出來，繞著寫的「對方」改成「那個人」跟「他」。寫法補進 `MOOD_QUIZ_PLAN.md` 第 0 節。
+- 主要檔案：`batch-progress/mood-quiz-v2/set1.txt`、`set1.mjs`（檢查「接下來」那段的「他」有沒有先交代是誰）、`MOOD_QUIZ_PLAN.md`。**線上的測驗沒動。**
+- 驗證：64 種各三份、沒有重複、唸到玩家選的 0 處，手機跟電腦三種寬度沒有跑版。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第一組：照店主親手改的三份，重寫另外 189 份（還沒接進網站）
+
+- 店主改了一種答法的三份就累了，說「我只改了一組奇怪的 我改不完怎辦」。他改過的照他的字留著，其他 189 份照他的改法重寫：句子完整、因果講清楚、心情直接講，不用半句話讓人猜。寫法記在 `MOOD_QUIZ_PLAN.md` 第 0 節，剩下六組照用。
+- 試玩頁結果下面多一顆「這份不行」，按一下就記下來、之後不再出現，不用打字。
+- 主要檔案：`batch-progress/mood-quiz-v2/set1.txt`、`page/template.html`、`MOOD_QUIZ_PLAN.md`。**線上的測驗沒動。**
+- 驗證：64 種各三份、專輯跟斷語沒有重複、唸到玩家選的 0 處；專輯那段逐張跟上一版對過，不確定的查站上簡介改正；手機跟電腦三種寬度沒有跑版。
+
+### 2026-12-26｜dip-vinyl-shop｜移除 David Daniels《Handel: Operatic Arias》
+
+- 店主指示移除。照移出卡池的老規矩：seed 拿掉（22,854 → 22,853）、記進 `data/pool-removed.json`（之後不會被加回去），card_catalog 與 KV 不動；演出者介紹也撤下（11,367 → 11,366 位）。
+- 名單頁改成 547 張、這次補上的名家 331 位；頁面原本拿編號當順序找專輯，少一張會錯位，改成照編號查。
+- 作曲家試寫稿：〈少女的祈禱〉那句「有鋼琴的人家都能上手」照店主改成「有鋼琴的人都能上手」。寫法還在等店主看完五篇。
+- 主要檔案：`seed_cards.json`、`data/pool-removed.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`、`data/artist-intros/*`、`batch-progress/classical-canon-20261226/`。
+- 驗證：第 12 批 `--published` 0 error、錨點 104/104、座標 22,853 筆跟卡池一致；名單頁篩選 453＋363、394＋331 對得上，封面沒有錯位。
+
+### 2026-12-26｜dip-vinyl-shop｜古典擴充 548 張收尾：整批複查、名單頁改成「全部上架」版
+
+- 整批複查：14 份 manifest 的 `--published` gate 都是 0 error（548 張）；548 張的演出者在 `data/artist-intros/` 都有介紹；線上 seed 22,854 列、介紹 11,367 位。
+- 名單頁（只有店主看得到）改版：開頭寫明全部上架、專輯名連到站上的卡、年份與盤名改用上架定稿、封面重拼，拿掉「不要」勾選（店主沒有勾過任何一張）。新工具 `tools/page-done.py`。
+- 作曲家介紹：309 位補洞研究全部過機器檢查（4 位取頁次數超上限，記理由放行）；內文與約 113 位舊稿重寫，等店主看過 `composer-samples.md` 五篇試寫稿再做。
+- 主要檔案：`batch-progress/classical-canon-20261226/README.md`、`page/index.html`、`tools/page-done.py`、`rulings.md`、`desc-tools/batches/artist/research/ar-d-958-g1、959-g2、961-g1、965-g2.json`。
+- 驗證：名單頁桌機／手機、淺色／深色都看過，主控台 0 錯誤，篩選數字 453＋363、394＋332 對得上。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 14 批（最後一批 19 張）上架，548 張全部上完；演出者介紹 ar-d-956、957 上線
+
+接第 13 批，同一個工作階段。這批是 Barenboim＋Perlman＋馬友友《三重協奏曲》、Kempff 舒伯特、《戰地琴人》原聲帶、Perahia 蕭邦、Pires 舒曼、Corydon Singers 布魯克納經文歌、Lupu 布拉姆斯、Paray 夏布里耶、鄭京和柴可夫斯基／西貝流士、Stokowski《Francesca da Rimini》、Jessye Norman《最後四首歌》、Janet Baker＋Barbirolli 馬勒、Richter 拉二／柴一、Ashkenazy＋Previn 雙鋼琴組曲、Volodos 蒙波、Fassbaender《冬之旅》、Hendricks 黑人靈歌、Auger 情歌集、《Le maître de musique》原聲帶。
+
+- 稀有度：普通 7／稀有 7／獨特 3／史詩 2；經典 2／3／4／5＝1／4／11／3；頂點 0。封面逐張目視。
+- 演出者介紹：ar-d-956（第 13 批 32 位）、ar-d-957（第 14 批 11 位），主線自寫自核；線上共 11,367 位。
+- 作曲家介紹：缺的 309 位（ar-d-958～965）補洞研究全部跑完，內文等店主看過五篇試寫稿（`composer-samples.md`）才寫；約 113 位舊寫法的重寫清單在 `composer-restyle.txt`。
+- 年份、換軌、不寫的事見 `rulings.md`「第 14 批」。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b14.json`、`seed_cards.json`、`data/artist-intros/*`、`desc-tools/batches/artist/*`、`data/composers.json`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 19 筆與 KV 39 鍵回讀一致、`--published` 0 error、情緒錨點 104/104、`qa-artist.mjs out` 兩批各 0 處。
+- 合併 PR #733 時本檔的衝突標記漏拆就進了 main，隨即補一個 PR 拿掉，兩邊條目都留著。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第八版：一組三題、每種答法預先寫好，第一組 192 份配 192 張專輯（還沒接進網站）
+
+- 店主想回到最早「答完題，AI 看著答案當場寫」的感覺，但改成預先全部寫好；定案：**一組三題、每種答法三份、專輯不重複**，全部做完是 7 組 21 題、1,344 份、1,344 張。他說「先第一組」。
+- **第一組**：睡不著想什麼 × 打了又刪的訊息給誰 × 拖最久的事，64 種答法各三份，每份看著三個答案寫，專輯寫死在裡面。同樣的答案輪流拿到三份。不再用加分數猜心事那一套。
+- **192 張專輯**都是站上的卡，都有封面、簡介、試聽；華語跟日文 60 張左右；同一個藝人最多兩張；同一種答法的三張不會都是同一種曲風。
+- 試玩頁改成三題，多一顆「同樣的答案，換一張」；「改內文」照答案分，每份四格可以直接改。封面十二張拼一張，共 16 張圖。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`set1.txt`、`set1-albums.json`、`set1.mjs`、`page/build.mjs`、`page/template.html`）、`MOOD_QUIZ_PLAN.md` 第 0 節。**線上的測驗沒動。**
+- 驗證：64 種各三份、專輯跟斷語都沒重複、唸到他選的 0 處、一份中位 111 字；192 張封面逐張看過；手機跟電腦三種寬度斷語沒有折行，改字、重開、上一題都正常。準不準沒有找人試，等店主看。
+- 下一步：店主點頭 → 補第 21 題、分好六組、照同樣做法寫完；之後才談接上網站。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 13 批（管樂、吉他、豎琴、打擊樂與指揮家 36 張）上架
+
+接第 12 批，同一個工作階段。管樂有 Stoltzman＋Goode、Marcel Moyse、Gazzelloni、Michala Petri＋Keith Jarrett、Thunemann、Baborák、Maurice André、Alison Balsom、Eugene Rousseau；吉他有 Barrueco、David Russell、山下和仁、Sharon Isbin、楊雪霏；豎琴吉野直子、打擊樂 Evelyn Glennie；指揮有 Schuricht、Golovanov、Steinberg、Konwitschny、Skrowaczewski、Frühbeck de Burgos、Temirkanov、Paavo Järvi、Iván Fischer 兩張、Kirill Petrenko、Harding、Mäkelä、Roth、朝比奈隆、小林研一郎、佐渡裕、水藍、van Zweden；另有 Rolf Lislevand。
+
+- 稀有度：普通 19／稀有 13／獨特 4；經典 2／3／4＝4／19／13；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核；年份、試聽換軌與不寫的事見 `rulings.md`「第 13 批」。
+- `run/qa.mjs`：「德國唱片評論獎」是獎名，不再被「評論」一詞誤抓。
+- 這批的演出者介紹（ar-d-956）還沒寫，接著上；作曲家介紹的補洞研究跑到 ar-d-964，內文等店主看過試寫稿才寫。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b13.json`、`seed_cards.json`、`data/composers.json`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 36 筆與 KV 79 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 12 批（歌手、合唱團與聲樂名盤 43 張）上架
+
+接第 11 批，同一個工作階段。古樂團有 Antonini《海頓 2032》第一集、Emmanuelle Haïm、Raphaël Pichon、L'Arpeggiata 兩張；歌手有 Galli-Curci、Florence Foster Jenkins、Anna Moffo、Agnes Baltsa、von Stade、Battle＋Wynton Marsalis、Quasthoff＋von Otter、DiDonato、Garanča、Kirchschlager、Damrau、和慧、黃英、鮫島有美子、David Daniels、米良美一、Orliński、Schipa、Mario Lanza、Bergonzi、Schreier＋Schiff、Flórez、Villazón、Paul Robeson、Hvorostovsky、Gerhaher、Hampson、René Pape；合唱與重唱有 The King's Singers、Voces8、Tenebrae、木十字兒童合唱團、Libera、The Swingle Singers、台北室內合唱團；另有 Nadia Boulanger、Barenboim《崔斯坦與伊索德》、Karajan《莎樂美》。
+
+- 稀有度：普通 28／稀有 5／獨特 9／傳奇 1（《莎樂美》）；經典 2／3／4／5＝6／19／17／1；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核；年份、試聽換軌與不寫的事見 `rulings.md`「第 12 批」。
+- 這批 43 張的演出者介紹（ar-d-955）已隨第 11 批上線。
+- 第 13、14 批研究齊，作曲家介紹的補洞研究在跑；作曲家內文等店主看過試寫稿才寫。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b12.json`、`seed_cards.json`、`data/composers.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 43 筆與 KV 91 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 11 批（弦樂與室內樂名家 38 張）上架、ar-d-955 演出者介紹 40 位
+
+接第 10 批，同一個工作階段。小提琴有 Elman、Enescu、Schneiderhan、Gitlis、Martzy、Mullova、Kavakos、庄司紗矢香、西崎崇子、姜珠美、Faust、Jansen、Garrett、呂思清，台灣的黃俊文、魏靖儀、林品任；大提琴有 Navarra、Tortelier、Bylsma、Gutman、Heinrich Schiff、Gabetta、Kanneh-Mason、李垂誼、歐陽娜娜；室內樂有 Hollywood、Végh、Janáček、Melos＋Rostropovich、Fitzwilliam、Tokyo、Lindsay、Artemis、Ébène、上海四重奏，再加柏林愛樂十二把大提琴與 Philip Jones 銅管重奏團。
+
+- 稀有度：普通 20／稀有 7／獨特 6／史詩 5；經典 2／3／4／5＝9／13／13／3；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核；年份與不寫的事見 `rulings.md`「第 11 批」。438 名單寫錯曲目（舒伯特其實是荀白克的《佩利亞斯與梅麗桑》），盤名、作曲家、試聽一起改。
+- 演出者介紹 ar-d-955（第 12 批歌手與合唱團 40 位）先上線，站上共 11,324 位；歐陽娜娜篇改一個字。這批 38 張的演出者介紹已隨第 10 批上線。
+- `run/qa.mjs` 修掉中文名作曲家的誤報。`run/02-cards.py` 不要重跑（會蓋回舊的唱片編號）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b11.json`、`seed_cards.json`、`data/composers.json`、`data/apple-audio-*.json`、`data/artist-intros/*`、`desc-tools/batches/artist/*`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 38 筆與 KV 86 鍵回讀一致、`--published` 0 error、情緒錨點 104/104、`qa-artist.mjs out ar-d-955` 0 處。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第七版：補回 20 題、解讀照五月最早那版重寫（還沒接進網站）
+
+- 店主：**「我改了題目 少了幾題 再想出來湊到20題 然後讀取我最早可能半年前有寫過的備忘錄 說最早使用api生成的解說是最有占卜感的 現在已經沒有了」**
+- **題目**：他在試玩頁改的 13 題一字不動放進來；拿掉的 3 題換成「最近一次請假，是為了什麼？」「衣櫃裡一直沒丟的，是哪一件？」「穿拖鞋下樓買宵夜，你最不想遇到誰？」；清掉的 2 個選項補「我沒有生氣」「限動是發給他看的」。
+- **占卜感從哪裡來**：第一版指令在 5/16–5/17 的 `index.html` 裡（「像占卜牌陣的解讀結果」「這是命運的宣判，沒有說話的人」；先點出現在的狀態 → 專輯怎麼對上 → 宿命感收尾）。5/18、5/22 兩次改壞了又改回原版（`25da69201`、`fdc69aa89`），6/22 改成事實簡介才停用（`5f8dc7d27`），8/11 備忘錄再講過一次「測驗是主角、專輯是配角，要塔羅式看穿感」。「最有占卜感」那句原話在三個 repo 跟雲端硬碟都沒找到。當時的產出，`card_catalog` 還留著五張。
+- **解讀整套重寫**：129 份小劇場換成 77 份，每份是「斷語 → 你現在怎樣 → 這張專輯、抽到它是什麼意思 → 接下來會怎樣」，專輯夾在中間，不再接在最後。「嘴巴上說／心裡那句」拿掉。33 張專輯的字也跟著改（事實沒有新增）。預言只講小事，不碰生病、錢、復合。
+- 怎麼寫、從他改的題目學到什麼，都在 `MOOD_QUIZ_PLAN.md` 第 3 節；以前「不預言」那條作廢。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`pieces.txt`、`read.txt`、`cards.txt`、`data.mjs`、`engine.mjs`、`try.mjs`、`page/template.html`）、`MOOD_QUIZ_PLAN.md`。**線上的測驗沒動。**
+- 驗證：模擬 6,000 局，唸到他選的 0 次、77 份都抽得到、一份中位 118 字；試玩頁改字與存檔檢查連跑三次全過，前四局 20 題不重複，手機到電腦六種大小選項都看得到、沒有折行。沒有再找人試讀，等店主看。
+- 補充：這個 clone 原本只抓到 12/3 以後的歷史，查舊版前要先 `git fetch --filter=blob:none --unshallow origin main`；`grep` 這份備忘錄要加 `-a`，不然會被當成二進位檔中途停掉。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 10 批（鋼琴與鍵盤名家 43 張）上架、ar-d-954 演出者介紹 33 位
+
+接第 9 批，同一個工作階段。老一輩的 Paderewski、Marguerite Long、Horszowski、Perlemuter、Nikolayeva，中生代的 Goode、Moravec、Kovacevich、Watts、Bunin、Berezovsky，《Shine》電影原聲，新一代的張昊辰、陳薩、劉曉禹、反田恭平、藤田真央、角野隼斗、小林愛實、孫烈音，台灣的陳瑞斌、嚴俊傑，大鍵琴的 Malcolm、Esfahani、Rondeau，管風琴的史懷哲、Hurford、Latry、Cameron Carpenter，Galliano 的手風琴巴哈，Katsaris 的李斯特改編貝多芬交響曲全集等。
+
+- 稀有度：普通 23／稀有 12／獨特 7／傳奇 1；經典 2／3／4／5＝5／23／13／2；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核；年份與不寫的事見 `rulings.md`「第 10 批」。
+- 演出者介紹 ar-d-954（第 11 批弦樂與室內樂名家 33 位）先上線，站上共 11,284 位。這批 40 位鋼琴家的介紹已隨第 8 批上線。
+- `data/composers.txt`：Paderewski 標 self（這張是他自己彈的演奏卡）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b10.json`、`seed_cards.json`、`data/composers.*`、`data/apple-audio-*.json`、`data/artist-intros/*`、`desc-tools/batches/artist/*`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 43 筆與 KV 99 鍵回讀一致、`--published` 0 error、情緒錨點 104/104、`qa-artist.mjs out ar-d-954` 0 處。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 9 批（二十世紀、吉他與管風琴 36 張）上架
+
+接第 8 批，同一個工作階段。Parkening、Yepes、村治佳織、John Williams 的吉他，Virgil Fox、Chorzempa、Cochereau、Latry 的管風琴，Milhaud 自己指揮、Munch 與 Cluytens 的胡賽爾、Clara Rockmore 的特雷門琴、Rozhdestvensky 的謝德林《卡門組曲》、Previn 的蓋希文與華爾頓、Morton Gould 的葛羅菲、Bernstein 的史特拉汶斯基、Edo de Waart 的約翰·亞當斯等。
+
+- 稀有度：普通 12／稀有 14／獨特 5／史詩 4／傳奇 1；經典 2／3／4＝2／19／15；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核（見 `rulings.md`）。這批 18 位演出者的介紹已隨第 7 批上線。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b09.json`、`seed_cards.json`、`data/composers.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 36 筆與 KV 74 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 8 批（室內樂與管樂協奏曲 43 張）上架
+
+接第 7 批，同一個工作階段。Quartetto Italiano《雲雀》一系的海頓、Végh 的莫札特小夜曲、Galway 與 Laskine／Rampal 的長笛協奏曲、Szell 與布達佩斯四重奏、Wlach 布拉姆斯單簧管五重奏、Beaux Arts 舒伯特、Borodin 四重奏、Suk 三重奏、Argerich／Kremer／Maisky、Melos Ensemble、Pavel Haas 四重奏、Lindberg《The Virtuoso Trombone》、Bolling／Rampal《Suite for Flute and Jazz Piano Trio》等。
+
+- 稀有度：普通 19／稀有 13／獨特 9／史詩 2；經典 2／3／4／5＝2／18／21／2；頂點 0。封面逐張目視。
+- 簡介兩組都是主線自寫自核（見 `rulings.md`）。299、321 的試聽改從 Apple Music 網頁抓（iTunes lookup 不回 BIS 曲目），`04-manifest.mjs` 加備援。
+- 同一個 PR 上線演出者介紹 ar-d-953（第 10 批 40 位鋼琴、大鍵琴、管風琴家），主線自寫，站上共 11,251 位。第 8 批自己的 30 位已隨第 7 批上線。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b08.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`、`desc-tools/batches/artist/*`、`data/artist-intros/*`。
+- 驗證：prepare gate 0 error、card_catalog 43 筆與 KV 86 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 7 批（交響曲與交響詩 38 張）上架
+
+接第 6 批，同一個工作階段。Harnoncourt《巴黎交響曲》、Böhm、Britten、Walter 的莫札特，Szell 全本《艾格蒙》，Beecham 與 Münchinger 的舒伯特，Davis 白遼士序曲，Munch《羅密歐與茱麗葉》，Bernstein 1964 年《浮士德交響曲》，Neumann 德弗札克，Talich《聖母悼歌》與《亞斯列》，Reiner 與 Karajan 的理察·史特勞斯，Sanderling 蕭士塔高維契，Hanson 自己指揮，余隆《Gateways》等。
+
+- 稀有度：普通 2／稀有 16／獨特 11／史詩 8／傳奇 1；經典 3／4／5＝7／23／8；頂點 0。封面逐張目視。
+- 簡介第 1 組主線自寫、第 2 組寫作代理＋主線審稿改 2 處（見 `rulings.md`）。
+- 同一個 PR 上線演出者介紹 ar-d-951（第 8 批 30 位）、ar-d-952（第 9 批 18 位），主線自寫，站上共 11,211 位。第 7 批自己的 11 位已在 PR #723 上線。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b07.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`、`desc-tools/batches/artist/*`、`data/artist-intros/*`。
+- 驗證：prepare gate 0 error、card_catalog 38 筆與 KV 77 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 6 批（歌曲、合唱與跨界 42 張）上架，第 6、7 批演出者介紹 45 位上線
+
+接第 5 批，同一個工作階段。Pavarotti《O Holy Night》、Te Kanawa、Streich、Björling 與 Merrill《採珠人》二重唱、Christoff 穆索斯基歌曲、Janowitz 與 Davidsen 兩張《最後四首歌》、Tauber 雷哈爾、Davrath《奧弗涅之歌》、Britten 自己指揮《聖誕頌歌儀式》、Rutter《安魂曲》、Jenkins《武裝的人》、Whitacre《Light & Gold》、紅軍合唱團、《交響情人夢 巴黎篇》等。
+
+- 稀有度：普通 22／稀有 14／獨特 4／史詩 2；經典 2／3／4／5＝3／14／19／6；頂點 0。封面逐張目視。
+- 簡介兩支寫作＋主線審稿，改 7 處（見 `rulings.md`）。
+- 演出者介紹：ar-d-949（第 6 批 34 位）兩支寫作＋主線逐位審，改 2 處；ar-d-950（第 7 批 11 位）主線自寫自核。全站介紹 11,163 位。
+- 作曲家全名四處改成和站上介紹鍵一致（尹伊桑、陳銀淑、周龍、陳其鋼），作曲家介紹待寫名單剩 309 位。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b06.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`、`data/artist-intros/*`、`desc-tools/batches/artist/*`。
+- 驗證：prepare gate 0 error、card_catalog 42 筆與 KV 85 鍵回讀一致、`--published` 0 error、情緒錨點 104/104、`qa-artist.mjs out ar-d-949／950` 0 處。
+
+### 2026-12-26｜dip-vinyl-shop｜第 5 批演出者介紹 25 位上線（ar-d-948）
+
+接第 5 批（歌劇 41 張）。還沒有介紹的演出者 25 位補上（含十一筆合掛名）。
+
+- 主線逐位對研究稿審，改 1 處（《三聯劇》裡的一齣改用全店統一譯名《強尼．史基基》）。
+- 順手更正舊的 Renata Tebaldi 單人篇（`ar-d-112`）：Toscanini 稱她「天使之聲」是誤傳（義大利百科 Treccani），照查到的寫。
+- 作曲家介紹：缺的 313 位切成 8 批（`ar-d-958`～`965`），名冊、切批、萃取先做好；新腳本 `run/09-composer-roster.py`。內文等店主看過試寫稿再寫。
+- 第 14 批演出者的補洞派工檔也備好了（`ar-d-957`，11 位），還沒寫。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-948-out-*.json`、`desc-tools/batches/artist/progress.json`、`data/artist-intros/*`、`batch-progress/artist-intro/roster-composers-ar-d-958～965.json`。
+- 驗證：`qa-artist.mjs out ar-d-948` 0 處；`build-artist-intros.mjs` 11,118 位、64 個分片。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 5 批（歌劇 41 張）上架
+
+接第 4 批，同一個工作階段。Kleiber《魔彈射手》《蝙蝠》、Chailly 與 Bartoli《灰姑娘》、Sutherland 與 Pavarotti《聯隊之花》、Kempe 與 Keilberth 兩張《羅恩格林》、Sawallisch《唐懷瑟》、Abbado《馬克白》《西蒙．波卡涅拉》、Dessay《拉克美》、Solti《糖果屋》、Böhm《沒有影子的女人》、Cerquetti《喬宮達》、Lenya《三便士歌劇》等。
+
+- 稀有度：傳奇 1（195）、史詩 10、獨特 16、稀有 10、普通 4；經典 2／3／4／5＝2／6／20／13；頂點 0。封面逐張目視。
+- 簡介兩支寫作＋主線審稿，改 3 處（見 `rulings.md`）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b05.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 41 筆與 KV 82 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜第 4 批演出者介紹 29 位上線（ar-d-947），補修卡 164 簡介
+
+接第 4 批（小提琴與大提琴 41 張）。還沒有介紹的演出者 29 位補上（含八筆合掛名）。
+
+- 主線逐位對研究稿審，改 16 處：多半是「據載」改成「據說」或直接寫事實、合掛名兩邊各交代清楚、重複的軼事拿掉；Piatigorsky 的華爾頓協奏曲查過維基曲目條目，改成肯定句。
+- 卡 164 上一批漏套的簡介修改補上（`b4-w2.json`、manifest、KV 都改了，回讀一致）。
+- 第 8～10 批演出者的名冊、切批、萃取已先做（`ar-d-951`～`953`，共 88 位），還沒寫。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-947-out-*.json`、`desc-tools/batches/artist/progress.json`、`data/artist-intros/*`、`onboarding-manifest-classical-canon-b04.json`。
+- 驗證：`qa-artist.mjs out ar-d-947` 0 處；`build-artist-intros.mjs` 11,093 位、64 個分片。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌：33 張牌改成解專輯，不解封面
+
+- 店主：「解讀不是解讀封面 是解讀專輯耶」。33 張牌全部重寫：先用一兩句講這張專輯（怎麼來的、在唱什麼、聽起來怎樣），再接到玩的人身上。**以後加牌都照這樣，不寫封面上有什麼。**
+- 事實照站上現在的簡介（KV `desc2:`）跟 `desc-tools/batches/research/`；《葉惠美》《My Life Will...》在 KV 沒有 `desc2`，前者只寫專輯名字是他媽媽的名字，後者照研究稿。
+- 主要檔案：`batch-progress/mood-quiz-v2/cards.txt`、`pieces.txt`（便利商店那個選項的擋字改窄，不然提到「歌」的牌都不會出）、`page/template.html`、`MOOD_QUIZ_PLAN.md`。
+- 驗證：模擬 6,000 局唸到玩家選的字 0 次；改字頁、連玩 12 局、手機斷行都過。線上的測驗沒有動。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 4 批（小提琴與大提琴 41 張）上架
+
+接第 3 批，同一個工作階段。Perlman 與 Zukerman 雙小提琴、Grumiaux 與 Haskil、Szeryng、Rostropovich 與 Argerich、Rabin、Milstein、林昭亮、鄭京和、Midori、寧峰、金本索里、張漢娜、秦立巍、楊文信、胡乃元等。
+
+- 稀有度：史詩 2、獨特 8、稀有 15、普通 16；經典 2／3／4／5＝2／20／13／6；頂點 0。封面逐張目視。
+- 簡介兩支寫作＋主線審稿，改 4 處（見 `rulings.md`）。新增作曲家達維多夫；第 7、10 批要用的陳其鋼、羅耶先加進表。
+- 第 1 批的 28、32 補修：拿掉評論網站的滿分／參考錄音，KV 與 manifest 同步。
+- 第 4–14 批自動比對到、已核對過的 118 個 release-group 寫進 `run/ident-pick.json`；第 5 批研究與評分大致完成，第 6 批研究進行中。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b04.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 41 筆與 KV 92 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜第 3 批演出者介紹 30 位上線（ar-d-946）
+
+接第 3 批（鋼琴名曲 43 張）。還沒有介紹的演出者 30 位補上，全部是鋼琴家（含 Gavrilov 與 Richter、Gilels 父女、Perahia 與 Lupu 三筆合掛名）。
+
+- 主線逐位對研究稿審，改 4 處：Fleisher 補「美國鋼琴家」、Yves Nat 補生年、Hess 的巴哈聖歌改成全站統一的〈耶穌，吾民仰望的喜悅〉、句子收短。
+- 單源的敏感內容沒寫（Pletnev 泰國案有兩源但與主線無關，也沒寫；殷承宗的四人幫指控只有維基，不寫）。
+- 主要檔案：`desc-tools/batches/artist/output/ar-d-946-out-*.json`、`desc-tools/batches/artist/progress.json`、`data/artist-intros/*`。
+- 驗證：`qa-artist.mjs out ar-d-946` 0 處；`build-artist-intros.mjs` 11,064 位、64 個分片。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 3 批（鋼琴名曲 43 張）上架
+
+接第 2 批，同一個工作階段。韓德爾鍵盤組曲、巴哈法國組曲與創意曲、莫札特兩架鋼琴、徹爾尼與布格彌勒練習曲、胡麥爾、菲爾德夜曲、舒曼《少年曲集》、李斯特協奏曲、聖桑、佛瑞、薩提〈吉諾佩第〉、史考特·喬普林、《黃河》協奏曲、〈少女的祈禱〉等。
+
+- 稀有度：史詩 1、獨特 11、稀有 13、普通 18；經典 3／4／5＝16／18／9；頂點 0。封面逐張目視。
+- 簡介兩支寫作＋主線審稿，改 5 處（見 `rulings.md`）。新增作曲家鄧雨賢（〈望春風〉，郎朗《Dragon Songs》）。
+- 同時定好第 4、8–12 批的身分、換碟與改名；第 4 批研究完成、第 5 批研究進行中。
+- 容器中途重啟一次，四支代理接續跑完，沒有掉資料。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b03.json`、`seed_cards.json`、`data/composers.*`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 43 筆與 KV 94 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜第 1、2 批演出者介紹 41 位上線（ar-d-945）＋藝人介紹的作曲家譯名統一
+
+接第 2 批。古典名曲名家補齊第 1、2 批 85 張裡，還沒有介紹的演出者 41 位全部補上（指揮、豎琴、雙簧管、魯特琴、假聲男高音、古樂團、合掛名卡）。
+
+- 主線逐位對研究稿審，改 3 處：Peter Maag 整篇改寫（隱修地點兩源不同，只寫「一間佛寺」；補上他改行指揮的由來）、Todorov「好幾次」改「不只一次」、曹鵬篇的上海愛樂寫法。其餘沒有查到錯。
+- 順手把已上線介紹裡的作曲家譯名統一成作曲家表的寫法：巴赫→巴哈（地名門興格拉德巴赫不動）、理查·史特勞斯→理察·史特勞斯、蕭斯塔科維奇→蕭士塔高維契、浦賽爾→普賽爾、拉赫瑪尼諾夫→拉赫曼尼諾夫、布列頓→布瑞頓，共 81 處、31 個成品檔。之後寫古典相關介紹一律照 `data/composers.txt` 第三欄。
+- 主要檔案：`desc-tools/batches/artist/output/`、`desc-tools/batches/artist/progress.json`、`data/artist-intros/*`、`audits/ARTIST-PUB-ISSUES.md`。
+- 驗證：`qa-artist.mjs out ar-d-945` 0 處；`build-artist-intros.mjs` 11,034 位、64 個分片；第 1、2 批的演出者全部查得到介紹。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 2 批（巴洛克與古樂 41 張）上架
+
+接第 1 批，同一個工作階段。帕海貝爾〈卡農〉成名版（Paillard 1968）、阿雷格里《求主垂憐》、普賽爾、韋瓦第、泰勒曼、韓德爾、巴哈各種編制、佩爾戈萊西《聖母悼歌》、塔替尼〈魔鬼的顫音〉、波凱里尼小步舞曲、海頓《臨終七言》、莫札特《狄托的仁慈》等。
+
+- 稀有度：獨特 13、稀有 15、普通 13；經典 3／4／5＝9／28／4；頂點 0。封面逐張目視；換碟 2 張（52、70）、改名 1 張（81），理由見 `rulings.md`。
+- 簡介兩支寫作＋主線審稿，改 2 處（〈皇家煙火〉編制說法不寫死、「首選」改成不寫死年份）。
+- 同時先定好第 3–9 批的盤名、身分、封面；換掉的碟與改名都記在 `rulings.md`。教訓：自動身分對照會對到同曲目的別的樂團，標 auto 的也要逐筆核對演出者。
+- 新工具：`run/names.py`（卡片盤名對 Apple 盤名）、`run/alb.py`（Apple 逐軌與版權）、`run/swap.py`（換碟改名，順手清舊封面快取）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`、`onboarding-manifest-classical-canon-b02.json`、`seed_cards.json`、`data/composers.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 41 筆與 KV 82 鍵回讀一致、`--published` 0 error、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜古典名曲名家補齊第 1 批（管弦樂名曲 44 張）上架，獨奏會卡補作曲家欄 78 張
+
+店主：「全補上 用補充卡池skill」＋「線上目前好像還沒把演奏者 作曲家 分開介紹」。548 張分 14 批，在同一個工作階段接著跑。
+
+- **第 1 批 44 張**：卡農、藍色多瑙河、1812、天方夜譚以外的管弦樂小品名曲、皮爾金、芬蘭頌、藍色狂想曲、春節組曲等。封面逐張目視、三軸照 §0.7 人工評、簡介兩支寫作＋主線審稿、試聽換成最多人聽的那首。人工身分 2 張（Paray《安塔爾》、李煥之《春節組曲》），其餘釘 release-group。
+- **獨奏會／選輯卡作曲家欄**：108 張空的補了 78 張，新加 35 位作曲家（`data/composers.txt`）。連帶 61 張卡從「現代」移到正確時期（例：Gould《10 Intermezzi》巴洛克→浪漫、Ólafsson《郭德堡》現代→巴洛克）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`（`run/` 工具、`rulings.md`、`recital/`）、`onboarding-manifest-classical-canon-b01.json`、`seed_cards.json`、`data/composers.*`、`data/classical-works.json`、`data/apple-audio-*.json`、`card-subgenres.json`、`genre-tree.json`、`data/mood/*`、`draw-covers/*`。
+- 驗證：prepare gate 0 error、card_catalog 44 筆與 KV 89 鍵回讀一致、`--published` 0 error、作曲家表檢查 0 問題、情緒錨點 104/104。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌試玩頁改成可以直接改字
+
+- 店主：「讓我能直接改題目 然後開另一個分頁讓我能改內文 我內文改一部分後 比照我改的方式重寫 現在ai味很重」。試玩頁分成「玩／改題目／改內文」三頁，打字就存，玩的那頁跟著換。
+- 他改的存在試玩頁自己的資料庫，集合 `edits`，一塊一筆：編號 `q-`題目、`r-`解題、`c-`牌；內容 `was` 原本、`now` 改成、`no` 不要。空的格子是要重想。用 `db_list` 讀（頁面 slug `98929cdb-df0c-41ea-af1b-3d730b8d487e`）。
+- **接下來**：等他改完幾份、說一聲，讀 `edits`，對照原本跟他改的，照他的改法重寫其餘解題跟牌，他改過的一個字不動。改了選項意思的，`pieces.txt` 的心事、心情標記要跟著重標。改寫前先把 `edits` 存一份；`was` 跟頁面上的原文不一樣時，頁面就不套那一筆。
+- 主要檔案：`batch-progress/mood-quiz-v2/page/template.html`、`page/build.mjs`（像素字改放整套，他打新的字才不會缺）。
+- 驗證：用假資料庫測存檔、改回、斷線補存、別台同步、重開，連同遊戲都過；真的資料庫只確認讀得到，寫入要等店主改第一筆。線上的測驗沒有動。
+
+### 2026-12-26｜dip-vinyl-shop｜古典卡把演出者、作曲家分開標示
+
+- **店主**：「線上目前好像還沒把演奏者 作曲家 分開介紹」。功能 12-25 就上線了，但看不出來：演奏者那行沒標示、作曲家縮在年份底下的小字，點開的小視窗標題都寫「藝人介紹」。
+- **改法**：專輯頁、抽卡與推薦結果、專輯介紹小視窗，古典卡都改成相鄰兩行「演出：Carlos Kleiber」「作曲：貝多芬 Beethoven」；小視窗標題寫「演出者介紹」或「作曲家介紹」，作曲家的名字帶中文。作曲家本人掛名的（Steve Reich、Philip Glass、Copland…）標「作曲：」；其他類型照舊不加字。四位以上的作曲家只寫中文名，手機上不會折五六行。
+- **對照表**：`build-composers.mjs` 把本人掛名的作曲家也寫進 `data/composers.json`（多 8 位）。
+- **檔案**：`index.html`（`creditHtml`、`composerHtml`）、`dip-artist-intro.js?v=6`、`site.css?v=9`、`dip-pixel.css?v=7`、`scripts/build-composers.mjs`、`data/composers.json`、`ALBUM_ONBOARDING.md` §0.6。
+- **驗證**：手機 390 與桌機 1280 各測 4 張（單一作曲家、八位作曲家、作曲家本人、非古典），專輯頁、抽卡結果、專輯介紹小視窗都對，兩行可按範圍各 32px 不重疊，沒有程式錯誤。
+- **接著做**：用到的 308 位作曲家還有 142 位沒寫介紹、一批獨奏會卡沒填作曲家，都跟著古典擴充補。
+
+### 2026-12-26｜dip-vinyl-shop｜簡介新規則：聽感確定才寫，不確定不寫；51 張前後對照給店主看（還沒上線）
+
+- 店主問「要怎麼確定你寫的聽感是對的？」，接著定案：「所以只有確定聽感才寫，不確定不寫。告訴我你會微調的專輯，給我範例，還有前後差異。」
+- **規則**（`desc-tools/prompts/general-desc-base.md` 第零節第 9 條、第二節「聽感要確定」，**所有寫簡介的線都適用**）：陰暗、溫暖、有衝勁這種感覺，要兩個互不相干的來源講得一樣才寫；樂器、有沒有人唱、快慢、怎麼錄的，一個可靠來源就可以；說法相反就都不寫。要打開原頁看，不能只看搜尋摘要。
+- **前後對照頁**：https://claude.ai/artifact/A1CK5EPysUec5E4TFJ8mAk （只有店主看得到）。51 張，45 張要改、6 張不用動，每張附理由和來源連結；頁尾有 2,330 張待確認清單可以搜尋。
+- **查出來的問題**：從 12-24 上線的卡隨機抽 20 張逐句對原文，14 張要動，其中 6 張是翻錯、拿錯專輯或寫過頭。原因是只靠一個來源、改白話時加重語氣。
+- 主要檔案：`desc-tools/prompts/general-desc-base.md`、`batch-progress/desc-plain-20261224/`（`sound/` 改好的稿與來源、`tools/sound.mjs`、PLAN、rulings）。
+- 驗證：45 張改稿過機器檢查（字數、禁詞、間距）；現行稿已跟前台逐張比對一致。**KV、seed 都沒動**。
+- 待店主：45 張可不可以上線；2,330 張是不是先把沒有第二個來源的聽感拿掉，經典度 5 分的 264 張再上網補。
+
+### 2026-12-26｜dip-vinyl-shop｜古典擴充名單：816 首名曲、726 位名家全部列出來（還沒上架）
+
+- 店主：「古典擴充再多一點 每個名家 名曲 都列出來」。做成一頁可以搜尋、篩選、按「不要」的名單：https://claude.ai/artifact/UgJ4rthvvUtfBtVrAoQLaf （只有店主看得到）。
+- 名曲 816 首，卡池已有 453、要補 363；名家 726 位，已有 394、要補 332。要補的挑了 548 張專輯，分 14 批，第 14 批 19 張是加收的名版。
+- 548 張都在台灣 Apple Music 查到專輯、封面與試聽，並逐軌核對曲名、作曲家、演出者；跟卡池、`data/pool-removed.json`、名單自己都沒有重複。
+- 選片教訓：條碼或盤名對上不代表內容對，逐軌核對又抓到二十幾張不符，都換掉或改正了。
+- **開工前先讀店主在頁上按的「不要」**（讀法、重算步驟、選片規則都在 `batch-progress/classical-canon-20261226/README.md`）。
+- 主要檔案：`batch-progress/classical-canon-20261226/`。
+- 驗證：從頭重算一次，產出跟頁面上的資料一字不差；頁面的搜尋、篩選、按不要／放回都測過，手機到桌機五種寬度沒有跑版。卡池、KV、Firestore 都沒有動。
+- 待店主：看名單，決定要不要開工、從哪幾批開始。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第六版：題目全部重出，剩 20 題（還沒接進網站）
+
+- 店主自己寫了一題當標準（「睡不著的時候，你都在想什麼？」今天說錯的一句話／明天早上的會議內容／這陣子最開心的事／期待已久的網購商品），說：「應該要這樣命題 懂嗎？ 題目精簡到20題 力求針針見血」。**以後出題都照這一題**，好在哪裡寫在 `MOOD_QUIZ_PLAN.md` 第 3 節。
+- 20 題全部照這個重出，第一題就是他寫的，一個字沒動。沒有固定的第五題了；分五類，一局一類一題，玩四次才會重複。
+- 選項不再是「第五題按什麼就給哪一種」：每個選項標了心事跟心情，五題加起來再挑解題。解題加寫 54 份，共 129 份。
+- 出題的教訓：不要用「看起來厲不厲害」挑題，要看作答的人有沒有想到自己的事。
+- 成績（AI 扮的 18 個人，不是真人）：平均 20 題裡有將近 10 題想到自己的事，最少 7 題；給他的那份解題說中 6.2 分（滿分 10），故意給錯的 4.6 分，18 個人有 16 個覺得最中的是自己那份。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`pieces.txt`、`read.txt`、`cards.txt`、`engine.mjs`、`data.mjs`、`try.mjs`、`page/`；用不到的 `votes.json`、`sim.mjs`、`sim-votes.json`、`page/vs.json` 刪掉）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：`node try.mjs` 五組亂數共 3 萬局，唸到玩家選的字 0 次；前四局 20 題剛好輪一次；試玩頁每個按鈕、六種螢幕大小、手機跟電腦斷行都測過。線上的測驗沒有動。
+- 待店主：看過試玩頁，決定要不要接上網站。
+
+### 2026-12-26｜dip-vinyl-shop＋dip-vinyl-worker｜上架工具拿 Spotify 權杖改走共用的一支
+
+- 六支工具改用新的 `scripts/spotify-token.mjs`（先向後端拿，拿不到再直接向 Spotify 要）；新工具也請用這支，不要自己打後端。用法與工具金鑰見 `REMOTE_RUNBOOK.md`「工具金鑰」。
+- 後端的相應修改在私人 repo 的 PR，**要店主部署才生效**。
+- 主要檔案：`scripts/spotify-token.mjs`（新）、`scripts/kv-spotify-link-repair.mjs`、`scripts/cover-audit/` 的 3／8／9、`batch-progress/spotify-fill-20261106/spotify.mjs`、`batch-progress/spotify-replaced-20261105/sp.mjs`、`REMOTE_RUNBOOK.md`。
+- 驗證：兩條路都實際拿到權杖，帶金鑰時標頭有送出；七支語法檢查通過。六支工具沒有整支重跑。網站本身沒動。
+
+### 2026-12-26｜dip-vinyl-shop＋KV＋Firestore｜蕭泰然等台灣音樂家：新增 11 張、改名 1 張、補試聽 3 張、介紹 13 位
+
+- 店主：「增加蕭泰然等等左獨音樂家的曲目 給我看規劃名單」→「可破例」（《1947 序曲》那張只有 Spotify、沒有 Apple Music）。
+- **新增**：蕭泰然 4 張（含《1947 序曲》）、金希文 2 張、石青如 2 張、五位台灣作曲家三重奏《雋永 福爾摩沙》、鄭智仁詞曲《天頂的星》、高一生《鄒之春神》。
+- **改名**：《Piano Concerto in C minor》→《樂典05：蕭泰然》（簡文彬），年份 1992 → 2011；樂典 03／06／08 補上 Apple 試聽，樂典08 補作曲家。
+- 兩張沒有 Apple Music 的，試聽走 YouTube Music（做法在 `batch-progress/taiwan-classical-20261226/yt-add.mjs`）。
+- `data/composers.txt` 加 9 位；非古典卡也可以填作曲家欄（鄭智仁、高一生），卡片上會出現可以點的「作曲」。
+- YouTube 索引來源檔有 3 張還是舊名、一重建就會掉，已改成新名。**以後改卡名，`batch-progress/media-gaps-20261223/` 的 `yt-resolve.jsonl`、`yt-verdicts.json` 也要改。**
+- 待店主：古典擴充六批（約 240 張）還沒開工。
+- **主要檔案**：`seed_cards.json`、`data/composers.*`、`data/apple-audio-*.json`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`data/artist-intros/`、`data/mood/`、`genre-tree.json`、`card-subgenres.json`、`onboarding-manifest-taiwan-classical-20261226.json`、`batch-progress/taiwan-classical-20261226/`。
+- **驗證**：published gate 12 張 0 error；card_catalog 12 筆、KV 35 筆寫入後讀回一致；介紹檢查 0 處；情緒座標錨點 104／104 同格；手機版搜尋「蕭泰然」「高一生」「金希文」、點作曲家介紹都正常。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第五版：第五題換掉、抽牌拿掉（還沒接進網站）
+
+- 店主看了試玩頁：**「這什麼爛題目？ 然後不要讓人抽三張 直接給他一張 選完測驗還要抽牌很多此一舉」**
+- 第五題從「最近一直在想的一件事，先想好。現在怎樣了？」換成「睡不著的時候，你都在想什麼？」，五個選項：有件事不知道怎麼辦／還在等的那件事／沒跟別人講的事／開心的事／以前的事。解題的五種分法沒有變。
+- 答完第五題直接給一張牌，抽三張、「另外兩張是什麼」都刪掉。
+- 四段提到「剛剛叫你想一件事」的解題改寫（`restless2`、`still1`、`balance6`、`balance7`）；前四題拿掉「睡覺前，想起以前講錯的一句話」，跟第五題太像，剩 43 題。
+- 檔案：`batch-progress/mood-quiz-v2/`（`data.mjs`、`engine.mjs`、`pieces.txt`、`read.txt`、`page/template.html`）、`MOOD_QUIZ_PLAN.md`。線上的測驗沒有動。
+- 驗證：試玩頁按鈕全部過；連玩 12 局沒有唸到玩家選的答案、沒有錯誤；七種螢幕大小選項都看得到。換題目以後沒有再做盲測。
+
+### 2026-12-26｜dip-vinyl-shop＋KV｜Spotify 連結再補 145 張，並查清剩下的為什麼接不上
+
+- 店主：「繼續把Spotify連結補齊」。w75～w78 寫入 KV 145 張。
+- 新增不花額度的來源：藝人頁「熱門歌所屬專輯」（`sp-toptracks.mjs`）；`inventory-refresh.mjs` 依現行卡池重盤（古典改名後舊鍵失效）；`gap-why.mjs`／`gap-class.mjs` 說明缺口原因。
+- 剩 3,890 張：台灣沒授權 98、舊編號失效 389、審過不是同一張 491、藝人清單完整但沒有這張 808，其餘約 2,100 張靠每天的 API 額度慢慢搜。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（HANDOFF、rulings、上述腳本、`sp-search.mjs` 排序、`sp-page.mjs`、`sp-crawl.mjs`）。
+- 驗證：KV 讀回 145／145 一致；`node --check` 通過。
+
+
+### 2026-12-26｜dip-vinyl-shop｜星圖畫面那句介紹改回像素字，點進專輯後才用思源黑體
+
+- 店主（附 iPhone 截圖）：「星圖時可以用像素字 進去後才換成清楚字體」。同日稍早「全站內文換成思源黑體」那筆，把頻率光譜與星圖下方那句介紹也換了，這裡改回來。
+- **現在的分法**：星圖上看得到的字（頻率光譜、心情選歌、類型挑片、猜你喜歡）全部像素字；點進去的專輯頁、藝人介紹、最近抽到的那段用思源黑體。
+- 主要檔案：`dip-tune-fly.js`（`.fly-plate p`）、`index.html`（版號）。
+- 驗證：正式站模式組站，查瀏覽器實際用的字型：頻率光譜與類型挑片那句是俐方體，點進去的介紹是思源黑體；類型挑片整套測試過。
+
+### 2026-12-26｜dip-vinyl-shop｜心情選歌第四版：解題整套重寫，不再出現玩家選的答案（還沒接進網站）
+
+- 店主：**「解題內容很爛怎辦 沒有說到心坎裡 要讓閱讀的人感覺到被說中 參考塔羅牌解題或是星座專家唐琦陽的星座解說 先分析再試做 然後玩家選的答案出現在最後解題會很尷尬」**
+- 分析：舊的 122 句拆開來數，講到心裡的只有 14%，三分之一在唸他剛選的答案；一段講四五件不相干的事；牌講完封面就停；沒有一句替他講話。真的塔羅解牌 89 段，75 段完全沒提客人選了什麼，而且抽牌前會請客人先想一件事。星座老師是前兩句點破一個念頭，馬上講你為什麼會這樣，那個為什麼是在幫你講話。
+- 改了：前四題的題目跟選項沒動。**第五題換成固定一題**：「最近一直在想的一件事，先想好。現在怎樣了？」（還在想怎麼辦／還在等／沒跟別人講／很好，滿開心的／沒有要怎樣，就是會想到）。解題換成 75 份，照「心情 × 第五題」挑，整份只講他剛剛想的那件事：「嘴巴上說……心裡那句是……」加兩段話，再加牌的一段。33 張牌每張兩句，平常的事一句、好事一句，都對過封面。**他選的答案只拿來挑是哪一份，內文不會出現。**
+- **第五題是店主沒有要求過的改動，他不要就退回 `c4304d5ff`**（五題都問心情，解題只照心情挑，分數比較低）。
+- **以後寫解題照 `MOOD_QUIZ_PLAN.md` 第 3 節。** 最要緊的四條：寫他腦袋怎麼轉，不要寫他做過什麼；沒跟別人講的，不要猜他為什麼不講；「嘴巴上說」那行，到處講過的人跟還沒講過的人都要講得出來；最後那句理由從那件事本身推出來，站在他那邊。
+- 成績（AI 扮的讀者，**不是真人**，只能比高低）：30 個新編的人從頭玩一遍、90 次盲讀，說中新的 5.8、舊的 4.5，最後想留下來的新的 59 次、舊的 24 次；第五題故意拿錯就掉到 2.7，所以中不中主要靠第五題。更早的第三稿輸過舊版（4.9 對 5.7），才改成現在這樣。盲測以後又照讀者說的改了一批、多寫五份，最後三十幾處小修沒有再測。
+- 解題的字照 PR #699 的規矩換成思源黑體 16px，標題、按鈕、選項還是像素字。
+- 試玩頁更新好（同一個私人頁）：最上面是遊戲，下面是「同一個人玩，以前跟現在」兩組、75 份解題、33 張牌、44 題的選項，哪個要換就點哪個。
+- **線上完全沒動**，也沒有寫 KV 或資料庫。要不要接進網站，店主還沒說。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（新的 `read.txt`，重寫 `cards.txt`，`pieces.txt` 只留題目跟選項，拿掉 `say.txt`、`claim.txt`、`spare.txt`、`page/changed.json`；`data.mjs`、`engine.mjs`、`try.mjs`、`page/`，新增 `page/read-font.py`）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：`try.mjs` 模擬 3000 局，75 份都抽得到，沒有缺格；試玩頁連玩 12 局，12 份都不一樣，沒有一份出現玩家選的字；手機 360／390、電腦 1100 三種寬度沒有跑版，沒有錯誤；第五題五個選項在手機上不用滑就看得到（牌縮小了）；內文字型沒有缺字。
+
+### 2026-12-25｜dip-vinyl-shop｜試聽改播主打／最紅那首：全卡池重選，換 7,027 張
+
+- 店主：《Left Alone》試聽放成別首，修正並檢查全卡池，最好播主打歌、播放次數最高的那首。
+- 《Left Alone》改播標題曲〈I'm Left Alone〉。全池 20,091 張重選，換 7,027 張；規則改成 Spotify 目前熱門前 5 首的播放次數優先，沒有才用 Deezer＋Apple 星號＋標題曲＋介紹提到的歌合併評分。
+- 主要檔案：`scripts/popular-preview.mjs`、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、344 份 manifest 的 preview、`batch-progress/tune-lab/fly-songs.json`（刪 244 筆舊歌名）、
+  `game-lab/`（核心卡 110、精選新卡 1,438 張試聽）、`ALBUM_ONBOARDING.md` §6；紀錄 `batch-progress/preview-lead-20261225/`。
+- 驗證：換上的網址逐一 HEAD 全 200 音檔（5 張檔案類型標錯，保留原曲）；manifest 與索引不一致 62 列（改前 63）；試聽切片、光譜小表建置通過；遊戲六套測試通過（引擎測試 5 個含試聽網址的黃金值重算，拿掉網址後改前改後指紋相同）。
+- 待店主：後台匯入 `album_overrides-repaste-preview-lead-20261225.json`（61 張後台釘死的試聽會蓋過新選曲）。
+- 既有問題（沒處理）：遊戲清單有兩張古典還是舊名，`bake-cards.mjs --pool-only` 會被擋。
+
+
+### 2026-12-26｜dip-vinyl-shop＋KV＋Firestore｜古典整理：作曲家、演奏家、唱片各有自己的欄位和故事
+
+- 店主：「我現在資料庫中的古典音樂類型 有點混亂 因為古典樂有再分作曲家跟演奏家 也有不同的故事 幫我分析該怎麼做才好」→「一次做完」。
+- **定案**：古典不拆類型。藝人欄放演奏者，作曲家放 seed 第 8 欄，專輯簡介只講這次錄音。**以後上架照 `ALBUM_ONBOARDING.md` §0.6，作曲家欄必填。**
+- 卡片上「作曲：貝多芬 Beethoven」可以點，跳出作曲家介紹；搜尋認得作曲家中文名；同一首曲子的不同錄音在卡片上互相連結（118 首、277 張）。
+- 作曲家掛名的卡：59 張查到是誰演的，改成演奏者掛名，封面、試聽、簡介、評分身分全部換成那張錄音；7 張是同一個人兩種名字，合併；7 張下架（清單與原因在 rulings.md，可復原）。
+- 新增介紹：作曲家 58 位、演奏家 43 位。
+- 曲風樹：古典的時期只看作曲家對照表，歌劇與聲樂 43 → 218 張；非古典沒有任何變動。
+- 新檔：`data/composers.txt`（作曲家對照表，人手維護）→ `scripts/build-composers.mjs`（順便檢查漏填與寫法）；`data/classical-works.txt` → `scripts/build-classical-works.mjs`。
+- 改名後連帶要搬的地方（下次改名照做）：card_catalog、KV、靜態試聽、情緒座標、心情選歌、曲風代表作、星圖紀錄；做法在 `batch-progress/classical-20261225/`（`kv-move.mjs`、`publish-live.mjs`、`mood-rename.py`）。
+- 已知：舊名的 `album_overrides` 26 筆還在後台資料庫，沒有程式會讀到，不影響網站。
+- **主要檔案**：`seed_cards.json`、`index.html`、`data/composers.*`、`data/classical-works.*`、`scripts/build-composers.mjs`、`scripts/build-classical-works.mjs`、`scripts/build-genre-tree.mjs`、`genre-tree.json`、`card-subgenres.json`、`data/artist-intros/`、`batch-progress/classical-20261225/`、`onboarding-manifest-classical-20261225.json`、`ALBUM_ONBOARDING.md`、`desc-tools/prompts/general-desc-base.md`。
+- **驗證**：published gate 59 張 0 error；card_catalog 59 筆、KV 119 筆寫入後讀回一致；介紹與簡介檢查 0 處；情緒座標錨點 104／104 同格；桌機與手機的點擊、互連、中文搜尋測過，沒有錯誤。
+
+### 2026-12-26｜dip-vinyl-shop｜全站內文換成思源黑體（像素風頁面看不清楚）
+
+- 店主：「我覺得現在像素內文會有一點看不清楚」，看過五款對照後選「1 套用到所有內文包含品味對決」（1＝思源黑體）。
+- **原因**：俐方體一個字只有 11×11 格，筆畫多的字會糊；而且一格要剛好等於整數個螢幕點才銳利，16px 在一倍螢幕是 1.33 點，筆畫忽粗忽細。預覽圖用三倍螢幕拍，剛好對得齊，所以圖上清楚、實際糊。**以後給像素字的預覽圖，一倍螢幕也要拍。**
+- **換的**：專輯介紹、藝人介紹、最近抽到的那段、推薦的那句話、頻率光譜與星圖下方那句介紹、首頁推薦那句、購物車說明；單場對決的規則、簡介、紀錄；品味試煉的對話、說明、規則；品味生死鬥與音樂地圖的說明。像素風頁面的內文固定 16px、行高 1.85、顏色 `#f1ebd6`。
+- **沒換的**：標題、按鈕、星星、選項、小標籤照舊（像素風頁面仍是俐方體）。`game-lab/`（品味對決試做版）本來就用思源黑體，沒動。
+- **做法**：字型放自己站上 `fonts/read/`（108 塊，共 2.2 MB，畫面用到哪一塊才下載哪一塊），`fonts/read.css` 由 `scripts/build-read-font.mjs` 產生。站上叫 `Dip Sans`，不叫 `Noto Sans TC`，免得其他寫著 Noto Sans TC 的按鈕、標題跟著下載。變數是 `--read`；新增一段一段讀的文字，用 `font-family: var(--read)`。希臘文、韓文、泰文這份字型沒有，會用裝置內建的字。
+- 頻率光譜那句介紹斷行時量字寬，改用畫面上實際的字型量（`dip-tune-fly.js` 的 `wid`）。
+- 主要檔案：`site.css`、`dip-pixel.css`、`dip-artist-intro.js`、`dip-tune-fly.js`、`index.html`、`battle.html`、`roguelike.html`、`pvp.html`、`music-map.html`、`scripts/pages-build.sh`。
+- 驗證：正式站模式組站，逐頁查瀏覽器實際用哪個字型畫：內文是思源黑體、標題仍是俐方體；沒有橫向捲動、沒有錯誤；首頁、專輯頁與購物車、類型挑片、手機完整流程測試都過。真 iPhone 沒測。
+
+### 2026-12-25｜dip-vinyl-shop｜心情選歌第三版：選項全部重寫（上一版改錯地方，還沒接進網站）
+
+- 店主：**「咦 我是說那個選項看起來很尷尬欸 怎麼不是改掉選項」**。他標「很鳥」的是**選項尷尬**，不是解讀；上一版把解讀重寫了，選項有 7 個一字沒動。
+- 改了：選項全部重寫成「真的會做、真的會講的第一個反應」（放回去、拿手機拍牠、晚點再聽），八個字上下，不補後半句的梗；題目也換成天天遇得到的。現在 44 題、176 個選項，21 題沿用題目、23 題新的，拿掉 19 題（夢裡會飛、湖邊小船、時鐘停在幾點、背後被貼紙條、請勿敲門等）。
+- **以後寫選項照這個做**（`MOOD_QUIZ_PLAN.md` 第 3 節）：先問人「真的遇到會怎麼做」再從回答裡挑，寫完找三個人只看選項打尷尬分數，3 分以上不要用。這個分數猜得到他會不會嫌（0.73，0.5 是瞎猜）：他標的平均 6.4、現在的 0.8。
+- 試玩頁更新好（同一個私人頁）：遊戲下面列出每一題的選項，**哪個尷尬直接點那個選項就標起來**，原本的劃掉放在下面；解讀另外標，不會再混在一起。
+- **線上完全沒動**，也沒有寫 KV 或資料庫。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`pieces.txt`、`votes.json`、`sim-votes.json`、`data.mjs`、`engine.mjs`、`claim.txt`、`cards.txt`、`spare.txt`、`page/`）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：五輪、每輪三個人只看選項打尷尬分數（176 個選項裡 175 個打過，沒有一個到 3 分以上；「把水甩一甩」是最後才換的，沒打過）；兩個人把整份從頭唸一遍，兩個人各唸 40 段組好的結果，順 4.5、說中 4.6（1–5，AI 扮的，不是真人），挑出來的都改了。試玩頁每個按鈕、連玩 10 局、手機 360／390 跟電腦 1100 寬都檢查過，沒有錯誤也沒有跑版。`sim.mjs` 猜對 45.0%（上一版 54.2%，線上現在 41.6%）：選項平常就比較分不出心情，這是代價。
+
+### 2026-12-25｜dip-vinyl-shop｜心情選歌第二版：店主標「很鳥」的 36 個全部換掉（還沒接進網站）
+
+- 店主玩過試玩頁：**「我覺得這些很鳥」**，貼回 36 個：7 題整題不要、29 句「不像我」。
+- 改了：29 句重寫（連選項一起換），7 題拿掉（恐怖箱、影子走比較快、天黑沒開燈、寒流八度、拍團體照、有人讓位、下下籤），補 8 題新的（門上寫請勿敲門、背後被貼紙條、一張泡泡紙、訊息傳錯群組、捷運有人靠過來、販賣機吃了你的二十塊、樓上半夜拖椅子、公車睡過站）。現在 40 題、160 個選項。沒標的只順了會讀錯的 22 處。
+- （這一版以為他嫌的是解讀，改錯地方，見上一筆。原本寫的「他的口味」跟「AI 猜不到他喜歡哪句」作廢。）
+- 試玩頁更新好（同一個私人頁）：遊戲正下方就是「你標的 36 個，都換了」，原本的跟新的排在一起，還是可以標。
+- **線上完全沒動**，也沒有寫 KV 或資料庫。
+- 主要檔案：`batch-progress/mood-quiz-v2/`（`pieces.txt`、`votes.json`、`sim-votes.json`、`data.mjs`、`engine.mjs`、`claim.txt`、`cards.txt`、`spare.txt`、`page/`）、`MOOD_QUIZ_PLAN.md`。
+- 驗證：沒標的句子逐條比對過，除了那 22 處都沒動；61 句新解讀用程式查過禁詞、太長、跟舊句重複，再組成結果念過兩輪；試玩頁所有按鈕、手機與電腦寬度都測過，沒有跑版、沒有錯誤；第一次打開前三局 15 題有 14–15 題是改過的。AI 模擬猜心情 54.2%（第一版 60.2%、線上 41.6%），低的原因寫在規劃第 5 節。
+
+### 2026-12-25｜dip-vinyl-shop＋KV｜清掉 167 個 Spotify 舊編號；「張璐」確認不改名
+
+- 店主同意清理舊編號。KV：96 張換成台灣能播的現行版、2 張還原、7 張刪掉重建、61 張不動、1 張先前已換好。
+- 7 張重建的：2 張找到新版（Jill Scott、Ana Moura），5 張沒有連結、保留封面（Lunatic、竹内まりや《Beginning》、Godspeed You! Black Emperor 三張）。
+- 跑之前先修了腳本：舊版一次讀超過 100 個鍵會讀成空值，照跑會把封面洗掉。
+- **「張璐」《繁星點點》名字是對的，不改成「張露」**：1977 年台灣環球 LP 封面就印「張璐」，掛錯的是串流平台（2026-11-17 已查清）。前兩筆寫的「疑似誤字」作廢。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`sp-fix-dead.mjs`、`sp-fix-dead-before-20261225.json`、`kv-fix-20261225-deadcovers.json`、`rulings.md`、`HANDOFF.md`）。網站程式沒有改動。
+- **驗證**：KV 讀回 167／167 正確；補回封面的 4 張讀回一致。
+
+### 2026-12-25｜dip-vinyl-shop＋KV｜下午再補 1,229 張 Spotify 連結（缺口剩 4,063 張）
+
+- 店主：「繼續把連結補齊」。
+- KV `cover6:*` 淨增 1,229 張（w66～w74）。缺口卡都用網路搜尋逐張找過專輯頁一輪，再開 Spotify 公開頁核盤名與藝人。
+- 撤回 6 張掛錯的（同一位藝人的另一張同名專輯或合輯）：Kenny Rogers《Greatest Hits》、The Three Sounds《The 3 Sounds》、Kenny Burrell《K.B. Blues》（已改接對的）、Peter Brötzmann《Solo》、Giorgio Moroder《E=MC²》、Mississippi John Hurt《Worried Blues》。
+- 近似、高風險、古典的由主線看專輯頁判定，沒有另派反方代理；自動命中的只看了年份差 3 年以上的 599 張。
+- 待店主定：「張璐」《繁星點點》是不是「張露」；167 個舊 Spotify ID 要不要清。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-applied-w66～w74.json`、`kv-fix-20261225-*.json`）。網站程式沒有改動。
+- **驗證**：KV 每波讀回全數一致，7 筆修正讀回一致。
+
+### 2026-12-25｜dip-vinyl-shop｜心情選歌改版：規劃＋試玩頁（還沒接進網站，等店主玩過點頭）
+
+- 店主：「健檢我網站的心情選歌這個遊戲的遊戲規則 他是心理測驗選歌 現在的選項很爛 答案也不盡理想 讓選項更好（文筆也要避免ai感 最好更像我）規劃一下」→「我之前是要心理測驗像是塔羅牌解讀 你現在弄的我看不懂在幹嘛」→ **「不用正位逆位 我原本設計是先心理測驗五題 然後按照心情抽牌 抽完後依照選擇幫玩家解讀 期望能說中他們的心聲」**（以最後這句為準）。
+- **健檢最大的毛病**：線上那段結果是照「心情 × 專輯」先寫好的，完全沒有在看玩家五題選了什麼。其他：109 題裡 10 題佔掉一半、46 個選項不算分、28 題可以逃、325 張唱片沒有中文的。
+- **新玩法**：五題 → 依心情抽一張唱片 → 封面、一句「你心裡那句」、一段照他選的答案寫的解讀（約 120 字）。規則、寫法、數字、接進網站的步驟都在 `MOOD_QUIZ_PLAN.md`。
+- 試玩版內容：39 題、156 個選項各有解讀、103 句心裡話、33 張牌（12 張中文），在 `batch-progress/mood-quiz-v2/`（不進網站）。試玩頁是只有店主看得到的私人頁，用 `page/build.mjs` 可以重組。
+- **走過的彎路，不要再走**：把題目寫成老闆的搞笑故事（店主看不懂在幹嘛）；做成正位逆位的牌義（店主說不用）；聊天回報講太多做法跟術語。
+- **線上完全沒動**：`index.html`、`mood-quiz.json`、`mood-bank.json`、`questions.json` 都沒改，也沒有寫 KV 或資料庫。算命攤還在讀舊檔，換新版時要留著。
+- 驗證：AI 扮的玩家（不是真人）第一輪 18 種處境，說中 4.1 分對線上 2.5 分；第二輪換 12 種處境只測新版，3.6 分；之後又換掉弱的句子，最後這版沒有從頭再玩過。試玩頁在 390／375／1100 三種寬度每個按鈕都按過、連玩 12 局沒有錯誤；用 repo 裡這份重組出來的頁面跟試玩頁一模一樣。
+
+### 2026-12-25｜dip-vinyl-shop＋KV｜Bandcamp 按鈕：拿掉 11 個連錯的、名字對不上就不顯示；Tamia《Tamia》年份改 1998
+
+- 店主：「Bandcamp 按鈕拿掉，Tamia 年份也改」（回覆「拿掉 11 個連錯的 Bandcamp 按鈕，並加上藝人名字對不上就不顯示按鈕」與「Tamia 的年份從 1978 改成 1998」）。
+- **已經即時生效的**：後端快取（KV）11 個 `bc2:` 鍵寫成 `{}`（不刪鍵，刪了後端又會搜出同一個錯的）：Alanis Morissette《Jagged Little Pill》、Parliament《Mothership Connection》、Pat Metheny Group 同名、Raekwon《Only Built 4 Cuban Linx...》、Television 同名、The Crusaders《Street Life》、Yeah Yeah Yeahs《Fever to Tell》、The Who《Who Are You》、Ultima Thule 同名、Locust《Spectral+》、Paul McCartney《McCartney》。舊值在 `batch-progress/genre-reps/bandcamp-links.json` 的 `later.new_wrong`（網址）與 `later.new_before`（備用封面）。
+- **名字比對**（`dip-bandcamp.js`，首頁、`battle.html`、`roguelike.html` 共用）：後端只回網址、不回頁面掛名，所以分兩道——網址就是藝人本人的頁面才顯示；放在廠牌或別人頁面上的，要在逐頁查過的名單 `data/bandcamp-ok.json` 裡。都不符就變灰，那張備用封面也不用。只比網址裡有沒有藝人名行不通：查過是對的 1,616 個裡有 657 個放在廠牌頁，會被誤藏。
+- 查完 2,163 個之後後端又長出 175 個新連結，名字對不上的逐頁打開看過：確定是本人那張的 37 個進名單，其餘（網友降速版、致敬翻唱、同名不同團、同一位的別張）不再顯示。以後新長出來的，廠牌頁上的預設不顯示。
+- **新專輯要讓廠牌頁上的 Bandcamp 顯示**：把那筆加進 `bandcamp-links.json` 的 `later.new_ok`，用 KV 的 bulk/get 讀下 `bc2:` 全部，跑 `node scripts/build-bandcamp-ok.mjs 那個檔.json`。
+- **Tamia**：`seed_cards.json` 1978 → 1998，`data/year-overrides.json` 加一筆（MusicBrainz 的 1978 是同名法國歌手，不寫下來年份腳本會再改回去）。
+- 主要檔案：上面那些，加 `scripts/build-bandcamp-ok.mjs`、`scripts/pages-build.sh`（必要檔案清單）。
+- 驗證：規則在後端現有的 1,892 個連結上全部跑過，查過是對的 0 個被藏、連錯的 11 個 0 漏網；KV 寫完讀回 11／11；正式站模式組站後開專輯頁看按鈕亮不亮、年份對不對。
+
+### 2026-12-25｜dip-vinyl-shop｜整站改版上正式站（PR #670）
+
+- 店主看過測試網站後：「直接上線 換成新的」。這份草稿從 12/23 做起，內容見 PR #670 說明與下面標「PR #670」的各筆（那些寫「還沒上正式站」的，從這一筆起都上了）。
+- **舊版退回點**：合併前的 `main` 是 `57ee36c3e64d9d16f87dc76d75f43326fa2d15a2`。要退回舊版：在 Cloudflare Pages 的部署清單把這個 commit 的那次部署設回正式，或把 PR #670 的合併反轉（反轉要先問店主）。
+- 上線的重點：首頁「歌荒救星」五個玩法當主角、販售專輯在下面；店內挖寶併成一頁（114 張，標明可線上訂或只在書店）；心情選歌、類型挑片、猜你喜歡是星圖版，不自動輪播，點了才放；玩法打開的畫面都是黑底像素風；575 張頻率光譜縮圖改回站上那張封面；內部文件不再能從網站下載。
+- 合併前併進 `main` 最新的頻率光譜修正（#691 換輪子不會被拉走），引擎版本號 `?v=11`。`admin.html` 橫幅那句說明改成「新版首頁沒有橫幅了」。
+- 沒有一起做、還等店主回的：拿掉 11 個連錯的 Bandcamp 按鈕並加名字比對；Tamia《Tamia》年份 1978 → 1998。
+- 驗證：用正式站模式組一份，掛在 `https://dipvinyl.tw` 名下（只在測試瀏覽器裡）連真的後端與資料庫：首頁、專輯頁、購物車到結帳頁（沒有送單）、舊網址、對戰與地圖、三個玩法、頻率光譜、手機與桌機整套流程都過；game-lab 四支過。真 iPhone 沒有測過。
+
+### 2026-12-25｜dip-vinyl-shop（草稿分支 PR #670，還沒上正式站）｜手機首頁：頻率光譜改成最上面最大一格
+
+- 店主：「手機上的頻率光譜的比例不對 他應該是主角 上面最大格」。原本那格雖然占一整列，高度卻最矮（82px，其他四格 176px），圖示也一樣大。
+- 改成高約 170px、圖示 112px、名字 28px；其餘四格圖示跟名字同一行、縮成約 143px，五格仍在手機第一屏。桌機五格一排沒動。
+- 檔案：`site.css`（`?v=6`）、`index.html`（版號）。
+
+### 2026-12-25｜dip-vinyl-shop（草稿分支 PR #670，還沒上正式站）｜首頁對調：歌荒救星當主角、販售專輯當配角
+
+- 店主：「我想要調換一下 歌荒救星放在上面當主角 販售專輯當配角」。
+- 首頁順序改成：歌荒救星大標題＋五個玩法（圖示放大到 56px，寬螢幕 84px；手機頻率光譜一整列、其餘兩兩一排，第一屏就放得完）→ 搜尋列 → 「店內挖寶」（原本最上面那張大封面縮小移到這裡，試聽／換一張／點進去都在，下面照舊一排在售的）。
+- 拿掉的：「歌荒了？沾記先挖這張給你。」、「架上幾張、幾張可線上訂」那一行（張數改寫在「看全部 114 張」，能不能線上訂看每張底下的字）、縮字級塞一行的 `fitHome`（片名改成最多兩行）。
+- 檔案：`index.html`、`site.css`（`?v=5`）。
+- 驗證：320–1920 共 22 種寬度沒有字跑出格子、字級放大 1.5 倍也看過；換 25 張按鈕位置都沒動；試聽、點封面、上一頁、搜尋、看全部、五個玩法進出、舊網址 `/#find` 都試過；手機與桌機整套流程測試通過。真 iPhone 沒測。
+
+### 2026-12-25｜dip-vinyl-shop｜頻率光譜：換另一顆輪子時，畫面不會被拉進專輯
+
+- 店主：「我覺得現在我在轉 想要換另一個輪子 但畫面會往專輯飛 體驗不佳 該怎麼辦？」
+- **原因**：放手 0.34 秒沒動就往裡飛；手指按上另一顆、還沒轉動時照樣繼續飛；手指轉得慢（每秒約 50 px 以下）也會先飛進去。實測隔 0.7–1 秒換手，幾乎整段被拉進專輯。
+- **新規則（`OUT.stay`＝1200 毫秒，`outKeep()`）**
+  - 在外面時，手指還在輪子上就不飛進去，轉多慢、停多久都一樣（訊號漏掉的保險是 20 秒）。
+  - 放開後等 1.2 秒沒再碰輪子才飛。這段時間封面、盤名、位置都看得到；瞄準框慢慢收小，最後 0.26 秒變白、響一聲鎖定，才走。
+  - 已經起飛、還沒飛到一半又按上輪子：退回外面。過了一半就讓它飛完。
+  - 點輪子旁的字、方向鍵：人在外面就在外面走一張，不會因此飛進去（`FLY.trip.stay`）。
+  - 不想等：在外面點一下星空就馬上飛進去。
+- 代價：只轉一顆時，放手到看清從 1.4 秒變 2.2 秒；歌的出聲時間沒有變慢。覺得太久或太短就改 `OUT.stay` 一個數字。
+- 拿掉的：連撥間隔（`OUT.again`、`OUT.gap`）、慢慢挑先飛進來（`OUT.hv`）——新規則已經涵蓋。慢慢轉不飛出去照舊。
+- 改版草稿 PR #670：試合併引擎零衝突、試玩頁 8 個掛鉤都對得上；`index.html` 版本號那行會衝突（這次 `?v=5`，草稿是 v=10），留草稿的再加一號。
+- 主要檔案：`dip-tune-fly.js`、`index.html`（版本號）。
+- 驗證：換手 0.25–1.7 秒 × 三種轉法 18 組：1 秒內按上另一顆完全不動，1.3 秒最多晃 5% 就退回（原本 0.7 秒起幾乎整段被拉進去）；輪流轉三顆 7 秒沒被拉走；不規則連撥 10 組都只進出一次；隨機轉法 18 趟鎖定與飛入次數全對、錯誤 0。回歸：功能與尺寸 25 項、假 iPhone 14 支、亂按與長按 17 支、WebKit 8 支全過。
+
+### 2026-12-25｜dip-vinyl-shop＋KV｜再補 213 張 Spotify 連結（缺口剩 5,312 張）
+
+- 店主：「繼續把連結補齊」。
+- KV `cover6:*` 寫入 213 張（w64 164、w65 49），只補沒有連結的卡。
+- 主要靠網路搜尋查出 545 位藝人的 Spotify 藝人頁（多半是中日韓俄等在地名），再爬公開頁比對盤名；另有跨語言盤名配對與當日 API 搜尋。
+- 近似、高風險、古典的由主線讀專輯頁判定，這次沒有另派反方代理。
+- 剩下 1,082 位拉丁字名的藝人用網路搜尋命中太低（80 位只中 7 張），留給每天的 API 額度。
+- 待店主定：卡片「張璐」《繁星點點》疑似是「張露」的誤字，連結已接、名字沒動。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（`rulings.md`、`HANDOFF.md`、`sp-applied-w64.json`、`sp-applied-w65.json`、`sp-web-artists-4～10.jsonl`、`unv.py`）。網站程式沒有改動。
+- **驗證**：KV 讀回 164／164、49／49 一致；正式站 `/spotify-search` 抽查 3 張都回新連結。
+
+### 2026-12-25｜dip-vinyl-shop｜The Mystery Kindaichi Band《金田一耕助の冒険》補上 YouTube 試聽；Spotify／Apple Music 查無這張
+
+- 店主點名：「這張我很確定 Spotify Apple Music 有」。
+- 兩個平台上同名的是 1979 年電影原聲帶（センチメンタル・シティ・ロマンス），不是這張 1977 年的專輯，沒有接。
+- 1977 這張在台、日、美、英、法都沒查到。Spotify 上兩份同名播放清單裡全是使用者自己的本機檔案，別人不能播。
+- 改掛 YouTube 整張上傳當試聽（`F8HgoZboml4`，1977 原盤長度），索引 881 張。
+- **主要檔案**：`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/`（新增 `sp-q.mjs`：單張卡手動查 Spotify）。
+- **驗證**：索引與狀態檔只動到這一張；`yt-player-test.mjs --quick` 26/26 通過。`verify-playback.mjs`（`window.addEventListener is not a function`）與 `scripts/verify-apple-audio-map.mjs`（`passed: false`）沒過，但在沒改過的 main 上跑也是同樣結果，與這次無關，還沒修。
+
+### 2026-12-25｜dip-vinyl-shop＋Firestore＋KV｜正式站 298 張封面換成對的（掛成別人或別張、單曲、豪華版、再版、側標實拍）
+
+- 店主看過左右對照頁（草稿站 `/play-lab/covers-next/`）後說：「全換上」。清單怎麼查出來的記在改版草稿 PR #670。
+- **清單 `batch-progress/genre-reps/cover-next.json`**：`from`→`to`，加上後端快取的舊值（要還原照它寫回去）。店主親選過的 43 筆不在裡面。
+- **寫了哪些**
+  - Firestore `card_catalog.coverUrl` 298 筆：現值跟 `from` 一模一樣才寫，寫後回讀，其他欄位沒動。
+  - KV 226 鍵：`cover6` 215、`bc2` 11，只換 `imageUrl`（與 `coverSource`），連結欄位原封不動，沒有的鍵不新增。
+  - 頻率光譜小表 294 張（4 張本來就是新的）、保護名單 `fly-site-cover.json` 加 129、抽卡動畫封面池 16 張、遊戲精選池 50 張＋核心卡 1 張（生活向上委員会，寫進 `cover-overrides`），`cards.js`／`cards-pool.js` `?v=115`。
+- **27 張放自己站上：`art/card-covers/<docId 的雜湊>.jpg`**（最長邊 1000、每張 200 KB 以內，網址寫 `https://dipvinyl.tw/art/card-covers/…`）。原圖在 archive.org 的 1–2 MB 封套掃描或唱片行、資料站，隨時可能不見；原本從哪裡抓的記在清單的 `src`。Landowska《Goldberg Variations》裁掉左邊書背。**這個資料夾不要改名、不要清**，資料庫直接指過來。
+- 遊戲烘焙的 `POOL-COVER-HOST` 名單加兩個主機：`cdn-images.dzcdn.net`、`dipvinyl.tw`（兩邊都准跨站讀圖）。Discogs 登記簿加 7 筆，當時不登入查不到發行欄位，標題與廠牌留空。
+- **還沒處理**：Melvin Sparks《Sparks!》、Ricardo Villalobos《Alcachofa》確定掛錯、找不到對的圖；另外 226 張（側標、內頁、實物照）找不到乾淨的正面，先留著。有幾張只找得到小圖（James Brown《Bring It On!》220 點，其他 300–400 點），片名、版本都對。
+- **驗證**：game-lab 四支檢查、`engine`、`shop` 測試過，精選池重烤一字不差；正式站逐張回讀見 PR。
+- 改版草稿（PR #670）併進這一批：星圖縮圖 298 張跟著換、對照頁 `/play-lab/covers-next/` 改寫成「已經換上」（`scripts/build-play-demo.mjs`）；三個星圖玩法與進出五個玩法的檢查重跑全過。正式站還是原本那版介面。
+### 2026-12-25｜dip-vinyl-shop｜心情選歌、類型挑片、猜你喜歡：不再自動輪播，點了才放歌（PR #670，未上線）
+
+店主：「心情選歌 類型挑片 猜你喜歡 不要自動輪播歌曲好了 玩家點擊時再播放就好」。**這一筆取代 2026-12-24 那幾筆寫的「每一格輪流亮、輪流唱」。**
+
+- **現在的樣子**：進選單是安靜的，不亮格子、不跳封面、不抓歌。點一格：停在那格、亮那一片、出封面、放歌；**放完就停**，不自己接下一張。再點一下進去（或選這個），點封面飛去那張，這兩個照舊。同一格每次點都換一張專輯。
+- 滑鼠停上去、鍵盤走到都不放，要按下去才放。點星圖空白的地方：歌停、封面收掉，回到剛進來的樣子。
+- 往下一層時，剛剛點的那首會接著唱完，不換歌；退回上一層就停。抽到落地後照舊自動放那一張（那是點了才抽的）。
+- 前奏好幾秒沒聲音的歌：原本輪播時跳過，現在改成從聽得到的地方開始放。歌載不到會寫「聲音載不到」。
+- 慢網路：先抓要放的那首，再備這一格的下一張（1 Mbps 實測約 3.5–4 秒出聲）。
+- **檔案**：`dip-sky.js`（`scanRun`、`dwell`、`after` 那一套輪播拿掉，換成 `cue`／`cueRun`／`stay`）、`dip-sky-play.js`（`rest`、`at`、`unheard` 拿掉）、`index.html` 版本號 `dip-sky.js?v=7`、`dip-sky-play.js?v=4`；說明文字跟著改：`play-demo/reps/index.html`、`scripts/build-genre-reps.mjs`、`scripts/build-play-demo.mjs`、`scripts/genre-reps-picks.json`。頻率光譜、原本的翻牌版（`?sky=0`）沒動。
+- **驗證**：三個玩法、手機與桌機，進場、點、放完、換格、點回來、點空白、關開喇叭、進下一層、上一頁、點封面、切走再回來、連點、鍵盤、歌載不到，全過；原有的關鍵檢查與 game-lab 四支全過。只有 Chromium，真 iPhone 沒測到。
+
+### 2026-12-24｜dip-vinyl-shop｜首頁「歌荒救星」那一塊改回跟頁面同一套：白底、一個黑框、五張小圖示（PR #670，未上線）
+
+店主：「現在歌荒救星看起來很突兀欸」。同一天稍早那筆把它收成黑底像素風，夾在白頁中間很突兀，**這一筆取代那個樣子**；名稱、五個是一組、順序、文字、網址都沒變。**黑底像素風只留在點進去的畫面，首頁與店內挖寶頁一律跟頁面走白底。**
+
+- **怎麼定的**：做了四種（純文字黑框、黑框加小圖示、五張像素唱片封面、上半頁整片接頂欄走黑），三位沒參與的人看圖打分數（0 融入～10 突兀）：黑底那版 9／9／9，黑框加小圖示 2／2／2，三位都選它。做好之後再找一位沒看過的，打 1 分。
+- **樣子**：標題跟「店內挖寶」同一種寫法；五個玩法收在同一個 1px 黑框裡（跟搜尋列、按鈕同一種線），格子之間只用淺灰細線。手機一列一個（圖示、粗體名字、說明、右邊箭頭，跟正式站原本首頁那份清單同一種排法）；平板、桌機五格一排；店內挖寶頁四格一排。桌機搜尋列的底邊切齊左邊封面的底邊（片名折兩行也一樣）；900–1255px 右欄放不下，整塊排到封面下面。
+- **圖示**：五張放在 `dip-nav.js` 的 `HUB_PIX`（`tune`、`quiz`、`genre`、`artist`、`random`），28×28 格、一格 1px，跟導覽列同粗細、同一組顏色。16 張讓三位沒看過的人盲猜，挑認得出來的再定稿。**不是店主給的原圖，店主不喜歡就把 `index.html` 裡的 `.way-ico` 拿掉**，版面照樣成立。導覽列原本五張畫面沒變（逐點比過），只是畫法從一格一個方塊改成同色併成一條，節點 2,425 個減到 19 個。`dip-nav.js` 載完就先畫，不等 Firebase（原本網路慢時圖示的位置會空著）。
+- **排法看這一塊自己多寬**（`@container`，用 rem 量）：客人把瀏覽器字級調大會自己退回一列一個；首頁桌機的最大寬度也跟著字級放大。不認得 `@container` 的舊瀏覽器一律一列一個，店內挖寶頁只放圖示與名字。
+- **檔案**：`index.html`、`site.css`、`dip-nav.js`、`dip-pixel.css`（`.rescue` 整段拿掉）；只給黑底塊用的小字型 `dip-px-hub.woff2` 與切它的程式一起收掉（`scripts/build-px-font.py`、`scripts/build-tune-page.mjs`、`scripts/pages-build.sh`、`tune/cubic11/OFL.txt`）。**稍早那筆寫的 `--hub` 已經沒有了**，打了會停下來，不會誤重做別的字型。版本號 `site.css?v=4`、`dip-pixel.css?v=5`、`dip-nav.js?v=2`（四頁一起加）。
+- 順手：直接從店內挖寶頁進來的人，捲到那一塊也會先抓像素字型（原本只盯首頁那一塊）。
+
+驗證：320–1920 px 十五種寬度、瀏覽器字級 16／18／20／24 都量過，字沒有跑出格子、頁面沒有橫向捲動；換 40 張推薦唱片，搜尋列與封面底邊都切齊；外部檔案全斷時圖示照樣在；鍵盤、滑鼠、按住、1–3 倍螢幕、舊瀏覽器的退回樣子都看過圖；從首頁與店裡進出五個玩法、上一頁、星圖三個玩法等 10 支關鍵檢查全過，`game-lab/tools/` 四支也過。真的 iPhone 與 Safari 沒辦法測。
+
+### 2026-12-24｜dip-vinyl-shop｜全站封面用眼睛看過一遍：300 張掛錯或不是正常版，做成左右對照等店主決定（PR #670，正式站沒動）
+
+接著店主換 404 張封面時說的「有些封面用成了 CD 版或其他特別版…我只要正常版就好」往下查。**只查、沒換**：這一批不在店主 12-24 說「好」的範圍（4 張封面、446 個 Bandcamp 按鈕、14 首試聽）裡。
+
+- **怎麼查的**：站上封面先跟音樂平台上同名那張專輯的封面比相似度，像的不看；不像的 1,930 對、沒有同名專輯可比的 2,935 張，由代理一張一張用眼睛看，挑出 559 張可疑。再請另一批代理逐張反駁（預設是誤報，要自己找到正常版的圖），主線把留下來的左右對照全部看過。
+- **結果**（`batch-progress/genre-reps/cover-next.json`，`from`＝現在、`to`＝要換成的、`is`＝現在那張其實是什麼）：掛成別人的 20、掛成同一位的別張 35、單曲或 EP 的封面 20、豪華版、特別版 66、後來的再版 39、側標、卡帶內頁、實拍 118、還沒找到對的圖 2。298 張有圖可以換，每張都實際抓下來確認過；Melvin Sparks《Sparks!》、Ricardo Villalobos《Alcachofa》確定掛錯、還沒找到對的圖。
+- **先留著的 226 張**（同一個檔的 `still`）：連側標一起拍、卡帶內頁攤開、實物照，或再版設計，網路上找不到乾淨的正面。Discogs 現在不登入一律 401，要再找得有 Discogs 金鑰。
+- **給店主看的頁**：`/play-lab/covers-next/`（只有分支預覽有），跟 `/play-lab/covers/` 同一份版面，點一下標「不要換」、複製清單。`play-demo/covers/index.html`、`scripts/build-play-demo.mjs`。
+- **換的時候要注意**：archive.org 的整張封套是 1–2 MB 的 PNG，唱片行與資料站的圖（diskunion、bookoff、jpc、fnac、shopify、wirz.de 等十來張）隨時可能不見，這些要縮成 JPEG 放自己站上；有 6 張只找得到 300–400 點的小圖，但片名、版本都對；i.discogs.com 的要登記 `data/discogs-cover-registry.json`。店主親選過的封面（登記簿裡 43 筆）一律沒列。
+- 一併查到、也沒動：Tamia《Tamia》的卡是 1998 年那位加拿大 R&B 歌手，年份卻寫 1978（跟著封面一起掛到同名的法國歌手）。清單查完之後 Bandcamp 又長出 11 個連錯的（`bandcamp-links.json` 的 `later` 記了 7 個，另外 4 個是 The Who《Who Are You》、Ultima Thule《Ultima Thule》、Locust《Spectral+》、Paul McCartney《McCartney》；The Who、Ultima Thule 那兩個是我實測時打開專輯頁觸發的）。
+- 草稿分支併進 main（#687 串流連結補齊），沒有衝突。
+
+驗證：對照頁手機 390、桌機 1280 都看過，圖全部載得出來、標「不要換」與複製清單正常、`/play-lab/covers/` 沒壞；併進 main 之後三個星圖玩法、專輯頁、上一頁、機率等 9 支關鍵檢查全過；`check-content`、`check-shops`、`check-covers`、`lint-copy` 都過。
+
+### 2026-12-24｜dip-vinyl-shop＋KV｜Spotify 連結再補 764 張：改用 MusicBrainz 整包資料庫離線比對
+
+- 店主：「繼續把連結補齊」。當天 Spotify API 額度已用完，這輪全程只用 Spotify 公開頁、離線資料與 KV，沒有打 API。
+- **結果**：KV `cover6:` 寫入 764 張（w57–w63）。以 12-23 盤點的 22,302 張計，還沒有 Spotify 連結的剩 5,525 張。
+- **做法**（細節在 `rulings.md` 最後一節）：
+  - MusicBrainz 完整資料庫下載後在本機比對，取代每秒只能問 1 次的線上查詢：457 張帶出 Spotify 專輯連結，另補到 273 位藝人的 Spotify ID，再順著藝人頁爬其他卡。
+  - 從已快取的 Spotify 頁面挖藝人 ID；團長、團員個人頁的命中一律送審。
+  - 跨語言盤名配對擴到全部有藝人 ID 的缺口卡。
+- **審核**：寫法不同、年份差大、古典等有疑慮的都經兩道審核（判斷＋反方），主線再看過收下的配對。
+- **還沒做**：剩下的要靠 Spotify API（12-25 01:13 UTC 之後，每天上限 600 次）與新的網路搜尋額度，名單與指令在 `HANDOFF.md`「12-24 下午」那段。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`（新增 `sp-mbdump.mjs`、`sp-artists-local.mjs`、`sp-xlang-items.mjs`、`sp-xlang-apply.mjs`、`kv-readback.mjs`；改 `sp-apply.mjs`、`sp-crawl.mjs`、`sp-lb.mjs`、`resume.sh`）。網站程式沒有改。
+- **驗證**：每一波寫入 90 秒後讀回 KV 比對，全部一致。
+
+### 2026-12-24｜dip-vinyl-shop＋KV＋Firestore｜正式站：446 個連錯或打不開的 Bandcamp 按鈕拿掉、13 首放錯的試聽改掉、4 張掛錯的封面換成對的
+
+店主看過數字後說「好」。清單與理由在 `batch-progress/genre-reps/`，三份都標了 `applied`，要還原照裡面的 `from`／`before` 寫回去。
+
+- **Bandcamp 按鈕（KV `bc2:`，446 個鍵）**：後端找不到藝人時只比片名，連到翻唱、網友混音、同名不同團。寫之前四位各自重看一遍，沒有一個翻案。
+  - 369 個寫成 `{}`；77 個的備用封面跟站上同一張，留著 `imageUrl`、只把 `bandcampUrl` 清空。**不刪鍵**：刪了下次有人打開那張，後端又會搜出同一個錯的（實測：`{}` 與空網址都照存的回，不會重搜）。
+  - 寫完讀回 446／446 一致。清單 `bandcamp-links.json`。
+  - **根源還在**：`dip-vinyl-worker` 的 `/bandcamp-search` 沒改，新的卡第一次被打開還是可能長出錯的（這兩天又長了 7 個，記在清單的 `later`，還沒動）。
+- **試聽（`data/apple-audio-map-v1.json` → runtime）**：13 首。12 首換成對的；愛沙尼亞的 Ultima Thule 在 Apple 上沒有，改成沒有試聽，並登記在 `card-preview-status.js`（不登記的話播放器會自己去 Apple 搜，又搜到同一團錯的）。原本列了 14 首，換之前再查一次：《The Lord of the Rings Trilogy》那張卡本來就是布拉格愛樂的演奏版，沒放錯，留著不動；Radulescu《Piano Sonatas》改用同一張專輯裡的鋼琴奏鳴曲；The Skatalites 改用他們自己掛名的那張。
+- **封面（`card_catalog.coverUrl` 4 筆）**：Christian Scott aTunde Adjuah《Diaspora》、The Staple Singers《Unlock Your Mind》《Pass It On》、諏訪内晶子《Tchaikovsky: Violin Concerto》，原本掛的是別人的唱片。寫前比對舊值、寫後讀回，其他欄位沒動。頻率光譜縮圖（`fly-record.json`）四張、遊戲精選池一張跟著換。清單 `cover-fix-archive.json`。
+  - 覆核時另外發現 MIKE《Tears of Joy》的封面也掛成 Mike Frost 的，不在這次同意的範圍，還沒動。
+- **遊戲**：精選池的試聽 6 首、封面 1 張跟著換、Orbital《Blue Album》寫死的錯 Bandcamp 連結拿掉（`LINK_OVERRIDES` 也登記，重烤不會長回來）；`cards.js`／`cards-pool.js` `?v=114`。
+- 沒動：分類掛錯／漏掛那批（沒逐筆查證）、只差版本的 24 首試聽、101 個「本人但不是這一張」的 Bandcamp 連結。
+
+驗證：`check-content`、`check-shops`、`check-covers`、`lint-copy` 與遊戲的 `engine`、`shop` 測試都過；試聽小表跟原本比，只動到這 13 筆；12 首新試聽的曲目編號與試聽檔都向 Apple 問過一致、實際下載放得出來。上線後的實測寫在 PR 說明。
+
+### 2026-12-24｜dip-vinyl-shop＋KV｜Spotify 額度用完後改用網路搜尋補藝人 ID：再接上 119 張；比對規則補上泰／緬／波斯等文字
+
+- 店主：「你不是有方法可以靠外部方法搜尋嗎」。
+- **做法**：查藝人 ID，不逐張查專輯。2,449 位藝人（2,948 張缺口卡）沒有任何 Spotify 藝人 ID，藝人頁爬取和 API 目錄都碰不到他們。
+  - 缺口卡最多的 150 位，由兩支代理用網路搜尋找，用了 176 次。
+  - Spotify 公開頁驗證通過 143 位：名字相符 93、作品相符 23、人工判定 27（例：浅川マキ＝Maki Asakawa）。
+  - 藝人頁爬取寫進 w55 98 張；代理提出跨語言盤名配對（Boomerang↔ブーメラン、失語的鱷魚社會↔The Crocodile Society of Aphasia），主線核對後寫進 w56 21 張。
+- **系統漏洞（已修）**：`match.mjs` 的 normalize 會把泰、緬甸、波斯、高棉、亞美尼亞文整串刪成空字串，這些語言的 49 張卡一張都沒接上過。已加入這些字元範圍，修好後泰國 Carabao、Caravan、Micro 等陸續對上。
+- **事故**：w56 寫入後未滿 90 秒就抽查正式站。舊版 Worker 遇到新鍵 MISS，當場搜尋後把 `{}` 寫回 KV，蓋掉 1 張（本多俊之《Boomerang》）。
+  - 已用 `kv-fix` 重寫，讀回相符。
+  - 規則：正式站抽查一律等 KV 讀回相符後才打。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`
+  - 新腳本：`sp-web-artists.mjs`
+  - 修改：`sp-crawl.mjs`、`sp-apply.mjs`（新來源 xlang-manual）、`batch-progress/spotify-fill-20261106/match.mjs`
+  - 資料：`sp-web-*`、`sp-artists-web.json`、`sp-xlang*`、`sp-*-w55/w56.json`、`rv-batches/sp-122～125.json`、`sp-verdicts.json`、`sp-artist-ids-trunc.json`、`kv-fix-20261224-boomerang*.json`
+  - 紀錄：`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - w55 98/98（11:21:03 UTC）、w56 21/21（11:27:37 UTC）讀回相符；正式站抽查 Boomerang、ネーネーズ《あしび》皆為 KV-HIT。
+  - normalize 測試：同名相符、不同名不相符；`node --check` 都通過。
+- **下個工作階段**：第三份名單 27 位泰、緬等藝人；其餘約 2,300 位沒有 ID 的藝人，每次 150 位（見 HANDOFF）。
+
+### 2026-12-24｜dip-vinyl-shop｜這一組選片玩法總稱「歌荒救星」：首頁與店內挖寶頁收成同一塊（PR #670，未上線）
+
+店主：「我這組抽專輯遊戲集 總體叫做歌荒救星 是一組的」。**歌荒救星＝頻率光譜、心情選歌、類型挑片、猜你喜歡、直接來一張這五個的總稱**，以後文件與畫面都用這個名字；各玩法自己的名字與網址不變。
+
+- **首頁**：五個玩法收在同一塊黑底像素風裡（`.rescue`），標題「歌荒救星」，「找一張來聽吧」放在旁邊。**店內挖寶頁**那四個（只從架上抽）也是同一塊、同一個名字。點進去的畫面本來就是這個樣子，現在從入口就接得上。
+- **左上角的返回鍵**：原本寫「← 找一張來聽」，全部改「← 歌荒救星」（星圖三個玩法、結果頁、頻率光譜那顆的報讀文字）。從店裡進去的照舊「← 店內挖寶」。
+- **分頁標題與分享標題**：「類型挑片｜歌荒救星」這樣寫，五個都是；`/find` 的分享標題、404 頁的連結、首頁的分享說明一起改。
+- 樣式寫在 `dip-pixel.css`（跟選片玩法同一組顏色、字型、框），首頁其他部分照舊白底。
+- 像素字型整套 400 KB，首頁只切那一塊用到的 86 個字（`tune/cubic11/dip-px-hub.woff2`，5.5 KB）跟著頁面先載，不會先閃一下一般字體。**改了那一塊的字要重切**：`python3 scripts/build-px-font.py --hub`，再把 `dip-pixel.css` 與 `index.html` 裡的 `?v=` 一起加一；忘了重切也不會壞，缺的字會自己退回整套字型。頻率光譜獨立頁一開始用不到，不先載。
+- 版本號：`site.css?v=3`、`dip-pixel.css?v=4`、`dip-sky.js?v=6`、`dip-tune-fly.js?v=10`。
+
+驗證：整套 79 支瀏覽器檢查跑完，79 支都過（第一輪有 3 支沒過：兩支是檢查程式自己寫錯、一支是機器忙，修好後單獨重跑都過）；另外專門走一遍「從那一塊點進五個玩法、看標題與返回鍵、再退回首頁」，手機與桌機全過，頁面錯誤 0。320～1280 各種寬度都沒有斷字、超出、橫向捲動，字級放大到 200% 也看得完；慢網路（每秒 1.6 Mbps）第一次來，標題一出現就是像素字。真 iPhone、Safari 測不到。
+
+### 2026-12-24｜dip-vinyl-shop｜三個星圖玩法：玩久了不再越抽越偏；封面、Bandcamp 連結、試聽全查完（PR #670，未上線）
+
+接下面「審查後補修」那筆，請審查員在推上去的版本再實玩一輪，成立的都改了；另外把正式站三件資料查到底（**只查，正式站沒動**）。
+
+**抽卡：玩久了會越抽越偏（我上一輪自己造成的）**
+- 三個玩法都是「先抽沒聽過的」，可是「聽過」記的是這台裝置從以前到現在聽過的每一首，沒試聽的永遠算沒聽過 → 玩久了只剩它們可抽。
+- 改成**先照常抽，抽到聽過的才換一張放得出來的**（`DipSky.kit.late()`＝最近聽的 60 首）。沒試聽的占多少，改前→改後：
+
+| | 本來該有的 | 改前 | 改後 |
+|---|---|---|---|
+| 類型挑片（312 類，有試聽的都聽過以後） | 12% | 100% | 12% |
+| 猜你喜歡（一類聽過七成／全聽過） | 14% | 28%／90% | 13%／13% |
+| 心情選歌（第 7～10 輪／第 11～15 輪，含純噪音的） | 16% | 51%／58% | 8%／18% |
+
+- 以後寫「先不抽某某」都要想到：**沒試聽的不會被標成聽過**，不能寫成「只從沒聽過的抽」。
+
+**輪播**
+- **猜你喜歡：有一首前奏太小聲的藝人，會一直重放同一張**（Toscanini 14 格裡出現 6 次、都是同一張，Ray Chen、李泰祥各只輪到 1 次）：被換掉的那首還算在「還有沒放過的」，所以永遠輪不到先跳過。改成不算（`DipSky.kit.soft`），同樣四位變成 3／3／2 次；整位都是小聲的照放，而且每次換一張。停在那一格也一樣，兩張輪流（改前同一張連放四次）。
+- **「前奏太小聲」原本只聽左聲道**：Miriam Makeba《Pata Pata》左聲道 -48 dB、右聲道 -22 dB，明明聽得到，卻每次輪到都被換掉。改成左右都小聲才換；量過的 2,978 首裡，差這麼多的只有它。
+- **桌機把滑鼠停在只有一首歌的那格，放完會空兩秒多才接**：輪到下一輪時同一首還剩零點幾秒，被當成「已經在唱」。剩不到 1.5 秒的改成從頭再唱一次（`old`／`left`）。
+- **點過（或滑鼠停過）只有一首歌的藝人再放開，過三格又重放同一張**：停著的時候背後會先排好下一張，排到的還是同一張，就被當成「要從頭再唱」。改成只有真的要重唱時（剛按開喇叭、剛從別的 App 回來）才記一個旗標 `x.redo`。
+- **手機上停在一格、點星圖左上角的空白放開，有一半機會直接飛進一張沒選的唱片**：手指放開的瞬間下一張封面就冒出來（還沒排好位置，先在左上角），隨後那個 click 落在它上面。手指是在空白處放開的，半秒內的 click 不算按到封面（`scan.air`）。
+
+**猜你喜歡**
+- 剛剛發過沒選的人、按「換一批」換掉的人，特別機會（「挑一張大家都愛的」）也照同一條規則先不抽。連按「換一批」之後抽到被換掉的人 18%→1%；沒選的人 1.5%→0.6%（用「七成選最有名那位」量）。**上一筆寫的「降到 0.3%」是照隨便選量的，換個選法是 1.3～1.5%，以這筆為準。**
+- 古典寫「女低音」的兩位（Kathleen Ferrier、Marian Anderson）沒算進「唱的」，抽到的多半是鋼琴、弦樂；補上以後抽到唱的 11%→60%、29%→85%。
+
+**抽到以後的畫面**
+- 「店裡剛好有這張，跟你選的同一類（這張沒有試聽）」這句在手機上變三行，壓到上面那排唱片的名字（民謠一趟抽五張，有三分之二的機會碰到）；手機橫放還會把下面的按鍵擠出畫面。超過兩行就縮成小字，橫放再不夠連介紹一起縮（`snug()`）。11 種直放、7 種橫放的大小都量過，沒有一個字被蓋到、按鍵都在畫面裡。
+
+**心情選歌**
+- 那段話最後四個字中間夾的 U+2060，客人自己選字複製時會一起帶走 → `index.html` 加一個 `copy` 事件濾掉（分享、紀錄裡本來就沒有）。
+
+**封面來自 archive.org 的 5,322 張：用發行編號全部對過，錯 4 張**
+- Christian Scott aTunde Adjuah《Diaspora》（掛到 Natacha Atlas）、The Staple Singers《Unlock Your Mind》（2Hot4U）與《Pass It On》（Douwe Bob）、諏訪內晶子《Tchaikovsky: Violin Concerto》（Boris Berezovsky）。對的圖都找好了，在 `batch-progress/genre-reps/cover-fix-archive.json`（`applied: null`，**等店主同意才換**）。
+- 來自 Discogs 的 830 張裡，MusicBrainz 有登記網址的 346 張全部是對的。沒對過的：Discogs 剩 484、Spotify 1,496、Apple 約四千張。
+
+**Bandcamp 連結 2,163 個：全部開過頁面，404 個連到別人的、42 個頁面已經不在**
+- 結果在 `batch-progress/genre-reps/bandcamp-links.json`：`wrong` 別人的（翻唱、網友混音或降速、同名不同團、不相干）404、`gone` 打不開 42、`same` 本人但不是這張（現場、混音、續集）101、`ok` 對的 1,616。
+- 怎麼查的：先比藝人與片名，再拿 Apple 上我們那張的曲名對 Bandcamp 頁面的曲名（同名不同團就是靠這個抓的，例如 The Specials、Slave、Total、Prism），剩下的逐一看過，最後另請四位只看資料、獨立重判一次（判法不同的 23 筆再看一次，改了 17 筆）。
+- **根源**：後端 `/bandcamp-search` 找不到「藝人＋片名」時退而求其次只比片名，還把結果永久存進 KV。要修得改 `dip-vinyl-worker` 並部署（雲端沒有部署身分）；沒修之前，新上架的卡還是會照樣連錯。
+- **要拿掉的話**：把 KV `bc2:…` 那些鍵寫成 `{}`（不能刪鍵，刪了下次打開又會去搜出同一個錯的），等店主同意。
+
+**試聽放的是不是那位藝人：19,219 首逐一問過 Apple，14 首放錯**
+- 放到別人的：The Who《Who Are You》（登坂廣臣）、Future《Future》（三代目 J SOUL BROTHERS）、KISS《KISS》（Kiss Kiss）、MIKE《Tears of Joy》（Mike Frost）、America《America》、Prism《Prism》、Ultima Thule《Ultima Thule》（都是同名別團）、Joe Tex《I Gotcha》、Howard Shore《The Lord of the Rings Trilogy》（翻奏版）；放到別的曲子：Jennifer Higdon、George Szell、Rostropovich、Radulescu、The Skatalites 各一張。
+- 對的都找好了，在 `batch-progress/genre-reps/preview-fix.json`（`wrong` 14 筆，`applied: null`，**等店主同意才換**；Ultima Thule 在 Apple 上沒有，改成沒有試聽）。另外 24 張是同一位、但放的是別張、精選或重錄，只記在 `other`。
+- 怎麼查的：用曲目編號查掛名與專輯名，中文、日文譯名改用藝人代號到美國區查原名；再抓「同名但 Apple 上是兩個人」「類型差很多」「年份差很多」「掛名只是包含」四種。只看名字一不一樣抓不到 America、Prism、AKA 這種。
+
+**版本號**：`dip-sky.js?v=5`、`dip-sky-play.js?v=3`。
+
+**驗證**：本機整套 79 支（三個玩法各五種尺寸一路玩到底、換頁、斷線、慢網路、聲音規則、鍵盤、店內模式、像素風、頻率光譜）全過；慢網路那支要在機器空的時候跑，忙的時候第一聲會超過它的上限。抽卡照上表各抽幾千次量；理由那行直放 11 種、橫放 7 種大小逐一量；誤觸那條改前 6 次飛走 3 次、改後 7 次 0 次。頻率光譜跟改之前同時各跑一次，12 步一樣（開場那首偶爾隨機不同，改之前自己跟自己比也會）。三位審查員在上一版實玩，另外兩位逐條重現、想推翻，5 條全部成立；最後三條小的（只聽左聲道、只有一首歌的重放、誤觸）是審查員找到、主線自己重現跟重測。真 iPhone 沒有測過。
+
+### 2026-12-24｜dip-vinyl-shop｜三個星圖玩法：審查後補修（PR #670，未上線）
+
+接下面「猜你喜歡、心情選歌也搬進星圖」那筆。推上草稿站以後又請審查員實玩、模擬，成立的都改了；**正式站沒動**。
+
+**三個玩法都有的**
+- **選單的歌唱不滿一格**：一格亮 5.3 秒，可是抓試聽檔時固定只要前 208 KB（那是照頻率光譜的 4 秒算的），抽 160 首有 28% 不到 5.3 秒就沒聲音、最短 2.1 秒。要得長的改成要 340 KB（抽 400 首：99% 裝得下檔頭＋6.4 秒；讀到夠了照樣收線），改後 160 首全部唱滿；**頻率光譜自己還是 208 KB，沒變**。真的比較短的歌，那一格跟著歌的長度走。
+- **前奏太小聲的**（開頭四秒低於 -40 dB，例如 Pink Floyd《Wish You Were Here》，看著封面安靜五秒、像壞掉）：輪播時換一張放。抽還是抽得到，點下去停在那一格的照放。
+- 左上角那行折成兩行時不把一個詞從中間拆開（398 條路徑、四種寬度都是 0）。
+
+**猜你喜歡**
+- **抽到剛剛沒選的人**：同一趟選單上發過、沒選的那幾位，原本 25% 會被抽到，看起來像沒在聽人說話。改成先不抽（附近真的不夠才放寬），降到 0.3%，十類都抽得出來。
+- **古典照「彈的、拉的、唱的、指揮的」算像不像**：站上的分類只寫時期，選三位鋼琴家、六成抽到交響曲或歌劇。改成看名字底下那行小字（`PLAYS`），不同種的分數 ×0.1、看不出來的 ×0.3：抽到同一種的 鍵盤 35%→89%、弦樂 27%→78%、唱的 18%→57%、指揮 40%→84%、配樂 63%→88%、作曲 27%→69%，唱片還是散的。
+- **後兩輪每次都是那幾個人**：少人知道、又是同一個地方的只有幾位時（民謠的華語只有七位），選華語歌手 70% 看到野孩子。改成人越少、發得越少次，位子讓給像的、認得的。
+- **為什麼抽到這張，每一張都看得到**：原本四次有一次看不到（沒試聽的、店裡在售的把理由蓋掉，殿堂／流亡／異端根本沒寫）。現在寫「依你所選 ○○ 挑出的（這張沒有試聽）」「難得出現的「殿堂」，跟你選的同一類」，店裡在售的跟價錢並排。「也對上你選的」只在落在亮起來那一片時才寫（原本 947 次只有 402 次屬實）；只選一、兩位就點封面落地的，不再寫「你所選的三位」。
+- 特別機會也不抽合輯；「你選的：」那一行一個名字不拆成兩行；正在放的那位只有一首歌能放時，關喇叭再開、切出去再回來，接著放他，不跳到別位；抽到旁邊逛到的 IG 介紹過的那張，抽到紀錄也有 IG 連結。
+
+**心情選歌**
+- **同一輪問兩題像的**：「放假怎麼過」有五題、選項也幾乎一樣，第一次來的人一半以上會碰到兩題。`index.html` 的 `nextQuestion` 加 `TWIN`（十二組意思重複的），一輪只問其中一題，原本那一版也一起受惠。判中率新客人 87.2%→85.7%、回頭客 76.2%→74.8%，換到同輪重複 52～61%→0。**以後加新題目，意思跟舊題重複的要補進 `TWIN`。**
+- **「同一張最多一成二」沒真的守住**（最高 18.7%）：超過的分給別張以後，別張可能也超過；改成分到沒有人超過為止。原本那一版也用同一支。
+- **答題時才聽過的那張，最後又抽到**（5%，連抽三張 22%）→ 先不抽，降到 0。
+- **那段話最後一行只剩一個字**（約一成的段落）：最後四個字綁在一起（不斷行字元 U+2060，只在畫面上加，紀錄裡存的是原字串），星圖、橫放、專輯頁都降到 0。
+
+**沒改、等店主決定的**：Keith Jarrett《El Juicio》在 `seed_cards.json` 掛了「爵士＋古典」，是店裡在售、唯一沾到古典的，所以選古典大約每十次有一次抽到這張爵士（同時期的《Belonging》《The Survivors' Suite》都只掛爵士）。跟分類建議那一批一起處理。
+
+**版本號**：`dip-pixel.css?v=3`、`dip-tune-fly.js?v=9`、`dip-sky.js?v=4`、`dip-sky-play.js?v=2`。
+
+### 2026-12-24｜dip-vinyl-shop｜猜你喜歡、心情選歌也搬進星圖，三個玩法同一套點法（PR #670，未上線）
+
+店主：「我覺得類型挑片等等選歌系統 除了讓音樂類型輪播之外 點一下也可以播放該類型音樂 輪播的時候同類型每次播出來都會換一張專輯」。類型挑片先做好（見下面那筆），這一筆把另外兩個也做成同一套，接在草稿站的 `/#artist`、`/#quiz`；**正式站沒動**。取代下面星圖那筆的「下一步：店主看過以後再決定猜你喜歡、心情選歌要不要也搬進星圖」，與 12-23 試玩頁那筆的「先不要動」。
+
+**檔案**：`dip-sky-play.js`（新，兩個玩法的規則都在裡面，接在 `dip-sky.js` 的 `PLAY` 上）；畫面、聲音、輪播、上一頁共用 `dip-sky.js`。開不了 3D、減少動態、省流量、店內模式、`?sky=0`、星圖載不到，照舊走原本那一版；哪一個要整個換回去，從 `index.html` 的 `SKY_TABS` 拿掉（取代原本的 `GENRE_SKY`）。
+
+**猜你喜歡**（規則變了：原本「選三名藝人但結果與選擇無關」）
+- 選類型 → 連選三位 → 抽一張。第一輪四位只從人挑的名單發（每類 76～137 位，照台灣聽眾認得的程度排），四個不同的細分類；第二、三輪從剛選的那位旁邊長出來，兩位認得的、兩位比較少人知道的，**越像越容易抽到，但不是固定那幾位**（原本照像的程度取前幾名，選江蕙每次都是同樣四個人，發不出黃乙玲、洪榮宏）。都不認得按「換一批」，換掉的不會馬上又發到。
+- **「像不像」四樣相乘**：細分類重疊多少（越少見的類別越算數）× 在星圖上近不近 × 同一個地方的 × 年代差不多的（古典寫的是錄音年份，不看年代）。站上分類看不出風格的人（五月天、Queen、Adele…）改照 `like` 寫的那幾位去找，寫了的那幾位一定排得到前面。少人知道的：不是歐美的人只發同一個地方的，太不像就不硬塞，多發認得的。
+- 抽的時候三位輪流當主角，不抽選的那三位自己的，也不抽合輯；專輯頁寫「依你所選 ○○ 挑出的」。原本的特別機會照舊（店裡在售 10%、IG 介紹過 10%、殿堂／流亡／異端各 3%、大家都愛的 5%），**店裡在售、IG 介紹過的先給跟選的三位有關的**，寫「也對上你選的」；都沒有關係也照樣給，但寫「跟你選的同一類」（只給有關的話，搖滾的店裡在售會從一成掉到 1.3%）。主類型是那一類的一張都沒有（藍調、古典的店裡；靈魂放克的 IG），才給副類型沾到的，寫「也帶一點藍調」。
+- 名單：`scripts/guess-names-picks.json` 是人挑的（1,017 位）→ `node scripts/build-guess-names.mjs` → `data/guess-names.json`（每類補到 300 位，藍調 182），組站時照當天的卡池重做，一首都不能試聽的先拿掉（所以站上的藍調是 170 位）。欄位：`top`、`drop`（不屬於這一類：不發，抽唱片時也跳過）、`same`（同一人兩種寫法）、`like`（改照誰去找像的）、`line`（名字底下那行小字，沒寫的頁面照卡池算「年代・細分類」）、`at`（哪裡的人，判錯的寫在這裡，`west`＝歐美和其他地方）；`role` 是跑的時候從藝人介紹第一句讀的（古典那 500 位是「鋼琴」「指揮」「弦樂四重奏」，不然只寫得出「浪漫時期」）。**要換人：改 picks、跑一次、兩個檔一起提交**；build 會提醒看起來是同一個人的兩種寫法。一覽頁 `/play-lab/names/`（只有分支預覽有）可以點著聽、把不要的挑出來複製。
+- 哪裡人是從藝人介紹（`data/artist-intros`）讀的，卡名看不出來的才寫（日本 749、韓國 68、東南亞 202、華語 44；名字是漢字、還沒有介紹的，唱片名有假名就算日本人）；唱台語歌的另外算一種（`tai`，人寫的 13 位），不然選周杰倫五次會有一次抽到江蕙。
+
+**心情選歌**（題目、判定、那段話、抽卡都照原本：`DipMood`、`mood-quiz.json`、`mood-bank.json`）
+- 五題，每個答案都配一首「選了它會往那邊走」的歌：停在那個答案上就聽得到，同一個答案每次輪到都換一張。心情的名字不寫出來，抽到之後才有那段話。
+- **抽法改了一點（原本那版也一起）**：同一種答法抽到同一張最多一成二，原本有的答法四成多都是同一張。輪播跳過硬蕊度 5 的（第一題就轟一段純噪音會嚇跑人，抽還是抽得到）。最近問過的題目避開（前兩題避開最近 24 題、後三題 10 題，再多會讓同一個人連玩時判不準），記在瀏覽器裡，隔天再來也不會又先問同一題；抽過的記在原本那個地方，重新整理也不會重抽。
+- 改了文字：`mood-bank.json` 裡，站上介紹寫「她」的歌手，那段話裡的「他」改成「她」，206 段；`mood-quiz.json` 與 `questions.json` 一題換說法（「理想的打開方式」→「最想怎麼過」）。遊戲的算命攤讀同一份，內容檢查跑過。
+
+**三個玩法共同改的**
+- 題目與選項只在標點、詞跟詞中間斷行（`Intl.Segmenter`，沒有這個功能的瀏覽器退回只在標點後面斷）；藝人的名字也是，一個詞比一行長就換小字，不拆成「チ／ャンプルーズ」。
+- 落地後按左上角回去，正在唱的那首慢慢收掉（1.5 秒）再接下一首，原本會一刀切斷、空白快兩秒。左上角那行最多兩行，三位都看得到；連點左上角不會多退一步（換畫面後頭 0.34 秒不收，專輯頁的「回到星圖」也是）。
+- 只剩聽過的唱片的那一格先跳過，也不會連著停在同一格。
+- 停在某一格時點歌名不會把歌切斷；手機橫放時飛行的光線不再在畫面正中間被切齊。
+- 韓文也是像素字：`tune/cubic11/dip-px-kr.woff2`（取自 Galmuri11，SIL OFL 1.1，42 KB，畫面上出現韓文才下載；`build-px-font.py --kr`）；補字檔另外加了 11 個漢字。還是一般字型的剩泰文、緬文、阿拉伯文、希伯來文等（卡名 60 多張），取代下面像素風那筆寫的 473 筆。
+
+**順便看到的卡片問題**（年份、同一張兩張卡、分類標錯）列在 `batch-progress/guess-names/notes.md`，憑印象抓的，**都還沒改**，改之前要逐筆查證；最後一段是「換人也救不了、要補卡才會好的」（民謠與嘻哈的華語、藍調、古典的華人）。
+
+**Bandcamp 鈕連錯的重數過**（更正 404 張封面那筆寫的「67 張」）：那批卡裡有連結的 92 張，57 張連到別人的東西（混音、致敬、同名、不相干，有一頁已經下架）、13 張是本人的別張或單曲、22 張是對的，清單 `batch-progress/genre-reps/bandcamp-links.json`。正式站還沒動，要不要拿掉等店主決定；其他卡的 Bandcamp 連結沒查過。
+
+**驗證**（本機，Chromium 模擬手機／平板／桌機）：整套回歸 79 支、補跑 15 支、名單最後一次改完再跑 6 支，全過，頁面錯誤 0。含三個玩法從頭走到尾（390×844、375×667、320×568、375×553、橫放 844×390、平板、桌機）、連點、上一頁與下一頁、重新整理、斷線、慢網路、靜音、別的分頁在放歌、會員登入後收進唱片櫃。猜你喜歡十類各抽 360 次：說不出為什麼抽到的 0、抽不到的 0；選華語歌手當主角時抽到華語的：流行 99%、搖滾 98%、嘻哈 97%、民謠 83%。頻率光譜用同一組亂數、同樣的動作跑新舊兩版，十二步狀態全同。用正式站的組法試組一次：新檔都在、沒有 `/play-lab/`。**沒測到**：真 iPhone、Safari、IG 內建瀏覽器。
+
+### 2026-12-24｜dip-vinyl-shop｜類型挑片：點一下先聽、再點才進去；選片玩法打開的每一頁都改成像素風（PR #670，未上線）
+
+店主：「我覺得類型挑片等等選歌系統 除了讓音樂類型輪播之外 點一下也可以播放該類型音樂 輪播的時候同類型每次播出來都會換一張專輯」「現在點開後是一張白色的底，能否讓全部一致性做成像素風？專輯封面除外」。
+
+**點法（`dip-sky.js`）**
+- 第一下停在那一類、馬上放（先放手上那幾秒，整首 30 秒抓到了從同一個位置接下去），放完換同一類的下一張；再點同一格才往下一層，最細的一格就抽一張。點別格＝換成停在那一類；點星圖空白＝接著輪。「隨便一張」與封面一下就走。
+- 同一類每次輪到都換一張沒放過的（星圖上逛到、聽到的也算），記在瀏覽器的 `dipSkyHeard`；代表唱片先放，都放過了換同一類的其他唱片，整類都放過才從最久沒放的重來。分類有疑問的不拿來放（`data/genre-reps.json` 的 `skip`，`build-genre-reps.mjs` 產；細類全被標錯的，上一層也跳過）。
+- 請人「點一下開聲音」的那一下最多算第一下，不會直接進去；聲音一直起不來的手機，再點就照算。聲音關著一樣停得住，封面每 5 秒換一張。
+- 慢網路：前幾秒到手才去抓整首（同時抓會互搶，要多等好幾秒才出聲）；唱完整首還沒到就把前幾秒再唱一次，不空著。
+
+**像素風（`dip-pixel.css`，新）**
+- 範圍是 `body.game-page`：心情選歌、類型挑片、猜你喜歡、直接來一張、頻率光譜的每一頁，和從那裡打開的專輯詳情、購物車、藝人介紹、提示。**首頁、店內挖寶、唱片櫃、抽卡紀錄不在裡面，照舊白底**（要一起改等店主說）。封面與唱片照片一律照原圖。
+- 做法：先把 `site.css` 的顏色、字型變數換掉，再補寫死的；框線用 `box-shadow` 拼、四角各缺一格，不吃版面。原本那版（翻牌動畫）的時間參數一個都沒動，只把白幕換成黑底、牌背換成像素牌背（後台設定的白色牌背在這幾頁不生效）。
+- 字型是俐方體 11 號，一個字 12 格：字級只用 12／16／20／24（三倍螢幕剛好整格），兩倍螢幕改 12／18／24；只有一種粗細，要 `font-synthesis:none`、`font-weight:400`，不然會糊。它沒有的符號與重音字母補在 `tune/cubic11/dip-px.woff2`（`scripts/build-px-font.py` 產，361 字、6 KB）；韓文、泰文、阿拉伯文、希伯來文補不了，仍走一般字型（卡名 473 筆）。
+- `dip-draw-anim.js` 沒動；`dip-tune-fly.js` 只動揭曉那段的字型與框線，和 `airLag`（多吃雙聲道、借給選單接歌用）。
+
+**驗證**：手機 390／375／320、橫放、桌機、三倍螢幕、鍵盤、店內模式、減少動態、載不到、購物車與結帳欄位、限速 1 Mbps 都走過，頁面錯誤 0；三位沒參與的人分頭讀點法那筆，提了 27 條，成立的都修掉並重測；頻率光譜新舊引擎逐步比對，算出來的位置與選取都一樣；前一版留下的 166 支測試重跑，結果相同。真的 iPhone、Safari 沒測到。
+
+### 2026-12-24｜dip-vinyl-shop｜類型挑片改成星圖版，放在草稿站（PR #670，未上線）
+
+店主看過試玩頁與評估後：「我喜歡星圖的版本」。這一筆把類型挑片做成真的能用的星圖版，接在草稿站的 `/#genre`；**正式站沒動，店主說可以之前不合併**。
+
+- **玩法**：選單就在星圖上，每一格輪流亮、輪流唱那一類的代表唱片（每首開頭約 6 秒），點封面就聽那一張，點格子往下一層；最後飛到抽到的那張，旁邊圍一圈同一類的（同一位藝人最多一張），點哪張飛哪張，也可以用手拖；「翻開這張」進專輯頁，店裡有賣的直接標價、點了開店裡那張。抽法照原本：整類平均抽、頂點牌不抽、這次看過的不重複、不管冷不冷門，沒試聽的也抽得到並寫明。
+- **檔案**：`dip-sky.js`（新，介面、流程、樣式都在裡面）；`dip-tune-fly.js` 多一個 `DipTune.sky`（把同一片星圖借出去、用完原樣還給頻率光譜；`SKY` 是 null 時每一處都跟原本一樣）；`dip-player.js` 多一個 `setGuest`（選單上那些短片段不走 `playAlbum`，登記以後切去別的 App、關掉自動試聽、被別的試聽搶走都會閉嘴）；`index.html` 接線（找 `DipSky`）；`site.css` 一條。
+- **兩版並存**：開不了 3D、開了「減少動態」、省流量模式、店內模式、`?sky=0`、星圖載不到，都走原本翻牌那一版（一行沒改）；只是斷網的，下次從別頁進來會再試一次星圖。整個換回去：`index.html` 的 `GENRE_SKY` 改成 `false`。
+- **代表唱片**：`scripts/genre-reps-picks.json` 是人挑的（397 格，藝人｜專輯，排越前面越常放到）；`node scripts/build-genre-reps.mjs` 轉成前台讀的 `data/genre-reps.json`，組站時會照當天的卡池重做一次，下架或沒試聽的自動略過。**要換哪一張：改 picks、跑一次、兩個檔一起提交。** 一覽頁 `/play-lab/reps/`（只有分支預覽有）可以點封面聽、把不要的挑出來複製。
+- 代表唱片挑了兩輪：九個人分類重挑一遍，另外九個人逐格查「是不是真的這一類、公認的有沒有漏」，397 格都有、4,687 張次，每張都有試聽跟封面，封面逐張看過、配錯的不放（見下一條）。只有孟加拉、尼泊爾搖滾兩格各 2 張（卡池就這些）。挑的時候順手列了分類建議：掛錯格 1,028 筆、該補掛 1,058 筆，存在 `batch-progress/genre-reps/proposals.json`，**還沒逐筆查證、沒套用**，要不要修等店主決定（改的是 `card-subgenres.json`，會影響兩版類型挑片、game-lab、心情選歌）。
+- **正式站的封面有問題的（2026-12-24 店主說可以，已經用 #679 全部換好，見下面那筆）**：代表唱片 3,575 張、其餘 Bandcamp 來源 531 張逐張看圖；另外拿小表的 Apple 圖跟站上比了 10,076 張，長得不一樣的 2,837 組都看過，拿不定主意的 202 組再跟 MusicBrainz 上最早那年的發行版、維基百科比。**要換的 404 張，對的圖都備好在 `batch-progress/genre-reps/cover-fix.json`：掛成別張唱片 83、再版或特別版 82、側標貼紙或 CD 盒實拍 239**（`from`＝查的時候 Firestore 的值，`to`＝換上去的，每一張都實際載過）。對照頁 `/play-lab/covers/`（只有分支預覽有）可以把不要換的點掉、複製清單。配錯的多半是當初用名字去 Bandcamp 搜來的（Metallica 黑色專輯、The Meters 同名、Four Tops 同名…）；11-14 那次清查列了 Bandcamp 648 張，但沒做到那一組。11-14 查證換過的 1,141 張這次一張都沒動。
+- `batch-progress/genre-reps/cover-mismatch.json`＝逐張看圖那一批的 142 張與各自的下場（`result`；`cells`＝原本掛在類型挑片哪一格、第幾個，代表唱片因此先拿掉 31 張）。確定是別張、但找不到對的圖的：石原裕次郎《石原裕次郎のすべて》、宮間利之《New Herd》、Pierre Schaeffer《Musique concrète》；フランク永井《全曲集》多半是片名寫錯（圖是《傑作集》）。**全站還有將近一萬張沒看過。**
+- 換好以後把當初拿掉的代表唱片放回去、重跑過 `build-genre-reps.mjs`；找不到對的圖的那 3 張在每一格都不放（`data/genre-reps.json` 的 `skip['*']`）。
+- **小表（星圖與頻率光譜的縮圖）**：12-22 為了載得快，把站上封面換成 Apple 的，門檻太鬆，掛到豪華版、週年版、再版設計。575 張改回站上那張，記在 `batch-progress/tune-lab/fly-site-cover.json`（`fly-record.mjs` 會讀，下次重產不會又跑回去）；上面那 404 張正式站也已經是對的；**這 575 張正式站的頻率光譜還是舊縮圖，要等這個分支合併才會跟著好**。
+- **斷線**：封面載到一半斷線，原本會一直黑著；現在網路回來十幾秒內自己補上（`dip-tune-fly.js`，頻率光譜也受惠）。
+- **順手修**：專輯頁年份顯示錯的 186 張（韓文、泰文、俄文的唱片，`yearKeyOf` 把整個字濾掉、全撞成同一個鍵）→ 0；從別頁退回專輯頁時停在原本捲到的地方（頻率光譜的專輯頁也有）；頻率光譜載入失敗的那句英文改中文。
+- **聲音的備援**：選單那些片段是把試聽檔剪短再解，解不開（舊的 iPhone 可能會）就改抓整個檔，連兩首都這樣就整趟都抓整個；網路慢時抽卡紀錄先記、縮圖晚點補。
+- **做的時候踩到的**：引擎把 `createBufferSource` 換過，自己放聲音要用 `E.src(ctx)` 接 `E.out(ctx)`；瀏覽器一共只記 50 筆瀏覽記錄，逛太多張要把最舊的讓出來（`cfg.slide`），不然退不回選單；`index.html` 一行常放很多句，`//` 註解只能放在整行最後面，放中間後面整段程式就沒了。
+- **驗證**：手機 390／320、橫放、桌機、鍵盤、聲音五種情況、上一頁下一頁、IG 識別字串、慢網路、斷網都走過，頁面錯誤 0；五位沒參與的人分頭看（程式、引擎、手機、桌機、故意弄壞），報了 59 條，要改的都改掉、用他們自己寫的測試重跑過；換五位沒看過的人再挑一輪，26 條、沒有嚴重的，也都修了（電腦上在封面按住拖開後就不再輪播、按剛唱過的那格封面空白幾秒、網路閃一下會停在黑底、連按上一張會多退、剛點旁邊就按翻開會翻到舊的那張…），兩輪留下的 166 支測試在最終版重跑過；頻率光譜新舊引擎同一張開場逐步比對，12 步算出來的位置與選取都一樣；battle／roguelike／game-lab、心情選歌、猜你喜歡、店內挖寶的試聽都沒被影響。
+- **沒測到**：真的 iPhone、Safari、IG 內建瀏覽器（只用 IG 的識別字串模擬過）；這台沒有顯示卡，順不順只能看手機。
+- **知道但沒改**：頻率光譜與類型挑片共用同一個畫面，在兩個玩法之間跳來跳去再一路退回去會少一步；卡片介紹那句有少數大陸用語（硬核 42、說唱 8、搖滾樂隊 4、錄音棚 3），來源是 `batch-progress/tune-lab/fly-record.json`，由簡介產生，要從簡介改起。
+- **下一步**：店主看過以後再決定猜你喜歡、心情選歌要不要也搬進星圖。
+
+### 2026-12-23｜dip-vinyl-shop｜試玩頁 `/play-lab/`：類型挑片、猜你喜歡、心情選歌改成邊選邊聽，再接進頻率光譜（PR #670，只有分支預覽有）
+
+店主：「優化我的 心情選歌 類型挑片 猜你喜歡 這三個遊玩體驗 目前太單調 或是有可能整合到頻率選歌嗎？先評估給我看」。這一筆只有試玩頁，**三個玩法本身一行沒改、正式站沒有這一頁**。店主 2026-12-23 看完選了星圖那一種（「我喜歡星圖的版本」），類型挑片先照那樣做成真的，見上面 2026-12-24 那筆。
+
+- 網址：分支預覽的 `/play-lab/`（白底，店主沒選）、`/play-lab/?star`（整段在星圖裡，店主選這種）。站上沒有入口連過去、`noindex`。網址不用 `/tune` 開頭：`sw.js` 把 `/tune` 開頭的都當成頻率光譜那一頁存。
+- 白底那一種：選的時候每一格都有封面、輪流唱，按了封面和歌一起換；抽到以後下面多「旁邊八張」（`near.js`，照頻率光譜的位置挑，心情選歌只挑同一種心情而且有寫好那段話的），點了就換過去、返回一次退一張；封面下面一顆鍵飛進頻率光譜，落在同一張、歌接著唱（手機有網址列也看得到，所以排在八張上面），左上 `↩` 回到原本那張。飛進去的是站上原本的頻率光譜，面板、轉輪都在。
+- 翻牌閃的封面只拿抽到那張的同一大類、離它最近的（店主 2026-10-20：不要抽搖滾閃出 2Pac）。旁邊八張同一位最多一張，也不放回客人自己選的那三位。猜你喜歡從結果頁退一步，回到第三輪那四位。
+- 怎麼組：`scripts/pages-build.sh` 只在分支預覽才叫 `scripts/build-play-demo.mjs`，拿組好的 `/tune/` 換上「加了掛鉤的引擎副本」（正式的 `dip-tune-fly.js` 沒動），再疊上 `play-demo/`。引擎改版對不上時只印一行警告、那一頁不出現，不擋部署。`play-demo/` 已排除，不會進正式站。
+- `play-demo/data/`：每一格輪流唱的代表唱片、每類最多 300 位藝人名單都是程式挑的，明顯掛錯格的（No Wave、西非、City Pop、Motown…約 40 格）手動換掉。正式做要逐格看過，而且要在組站時跟著卡池重算。
+- 還沒接：店內在售、IG 貼文、頂點牌各自的機率，抽卡紀錄，店內模式（在售 111 張，星圖幾乎全黑，店內照舊白底）。
+- 正式做的時候：白底要直接寫在現在的玩法頁裡，不靠星圖引擎；一個玩法一個開關，關掉就是現在的樣子。要「飛進去歌不斷」才需要在 `dip-tune-fly.js` 開一個小口，先確認沒有別的工作階段正在改那支。
+- 不要了：刪 `play-demo/`、`scripts/build-play-demo.mjs`，和 `pages-build.sh` 裡提到它們的兩處。
+- 同一次把 `main`（PR #675、#673、#676、#678）併進這個分支，版本號接在後面：`dip-player.js?v=59`、`dip-tune-fly.js?v=5`（#678 的頻率光譜新版是 `?v=4`，照那邊交代的接 5）。之後再合新版引擎也一樣：組站要看到「✓ 試玩版 /play-lab/」才算合好；沒看到就是引擎副本對不上，改 `scripts/build-play-demo.mjs` 的替換清單。
+- 建議的順序（等店主決定）：一、先修準不準；二、三個玩法的結果頁接上旁邊八張和那顆鍵；三、猜你喜歡邊選邊聽；四、類型挑片同一套（前兩層 115 個類型的代表唱片先給店主看過）；五、心情選歌同一套，加上補題；六、飛進去歌不斷。「問過的不再問」要跟補題一起上：109 題硬要連五場不重複，猜對心情的比例會從 62% 掉到 53%，補六十題是 58%（模擬）。
+- 評估頁 2026-12-23 已交給店主（私人頁，連結在聊天裡），店主回了第一題（走星圖版）；還沒回：整站改版草稿要不要先上、一進玩法就放歌可不可以。**猜你喜歡、心情選歌先不要動，等他看過類型挑片。**
+- 評估時發現、**還沒修**：選世界音樂約兩成跳出 Guru（`gpFindArtistCards` 名字包含就算，`Guru` 對到 `Loop Guru`）；心情選歌抽得到已下架的 Bob Dylan《Dylan》；「想聽結構紮實的」四成多都抽到《Pet Sounds》。
+- 同上、**還沒修**：`index.html` 的 `yearKeyOf` 遇到韓文、泰文、俄文會把整個字濾掉，全部撞成同一個鍵，22,302 張裡有 186 張在專輯頁顯示錯的年份（例：Кино《Группа крови》1988 顯示 1980）。
+
+### 2026-12-23｜dip-vinyl-shop｜草稿首頁：選片玩法的標題改成「找一張來聽吧」（PR #670，未上線）
+
+店主指定的字。原本的「找一張來聽，從 22,302 張裡挑」連同開頁後補數字的那一行一起拿掉。主要檔案：`index.html`。驗證：建置通過，手機與桌機寬度實際打開看過。
+
+### 2026-12-24｜dip-vinyl-shop＋KV｜伍佰《順流逆流》接上（整張收在《伍佰電影歌曲典藏》第 17～26 首）；曲名借錯的卡改用 MB 原盤曲目重查，再接上 22 張
+
+- 店主：「Spotify 搜不到通常是因為搜尋關鍵字寫錯，再試一次」。
+- **《順流逆流》找不到的原因**：曲名反查借的是辨識候選《愛你伍佰年: 3》的歌名，全是別張的歌。
+  - 改用 MusicBrainz 原盤曲名（〈殺手驪歌〉〈Cockroach City Drive〉）搜 Spotify，只出現在《伍佰電影歌曲典藏》（2000-09-28 魔岩，26 軌）。
+  - 第 17～26 首＝原聲帶 10 首，曲序、秒數逐首相符；Spotify 沒有單出的原聲帶。
+  - KV 連結用 `?highlight=spotify:track:…` 停在第 17 首；封面維持 CAA 原盤。**伍佰 18 張全部接上**。
+  - 裁定與理由（和「二合一不收」的區分）寫在 rulings 12-24 末段。
+- **全面重查**：未接上的約 6,440 張裡，1,575 張的曲名是從未確認的候選借的。
+  - 新 `sp-mbrel.mjs`：有 MB 發行的 1,159 張抓原盤曲目。
+  - `sp-lb.mjs --mbrel`：用原盤曲名問 ListenBrainz，再用公開頁驗證（免 Spotify 額度）。
+  - 新增「整張收在別張裡」比對（`title-contains`），交審核。
+  - `sp-page.mjs` 另存完整曲目（`tracksAll`）。
+  - 背景串接 `sp-mbrel-chain.sh`，已加進 `resume.sh`。
+- **重查結果**（08:15 UTC 跑完）：1,159 張全拿到原盤曲目；ListenBrainz 對到 277 張，盤名對上 13 張、整張收在別張裡 44 張。
+  - 主線逐首比對曲名、秒數後審核：收 21 張、退 9 張；加上盤名完全相符自動收的 1 張，寫進 KV 22 張。連同《順流逆流》，本次共接上 23 張。
+    - 例：Lamp《恋人へ》→ Spotify 英文名《For Lovers》；The Originals《Green Grow the Lilacs》→《Baby, I'm For Real》；《Rocky Horror》1975 原聲。
+  - 修兩個漏洞：
+    - 只靠 MB 發行名對上的改成交審核（Bola Sete《Ocean》的 CAA 封面和曲目都取自 1999 合輯，退件）。
+    - 從第 1 首起逐首相符、只是盤名不同的（英文名、再版名、加收曲版），改標「找到、交審核」，不再混在「收在別張裡」。
+  - 剩 28 張真的收在套裝或精選裡：排進 `sp-search-priority.json`，額度日先找單出版。
+  - Luc Ferrari《Music Promenade》古典補審未裁定。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`
+  - 腳本：`sp-mbrel.mjs`、`sp-mbrel-chain.sh`、`sp-lb.mjs`、`sp-page.mjs`、`resume.sh`
+  - 資料：`kv-fix-20261224-shunliu*.json`、`sp-manual-3.json`、`sp-mbrel.json`、`sp-lb.jsonl`、`sp-verdicts.json`、
+    `sp-*-w53/w54.json`、`rv-batches/sp-118～121.json`、`sp-contains-pending.json`、`sp-search-priority.json`
+  - 也改了 `sp-apply.mjs`（兩種新旗標交審核）
+  - 紀錄：`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - KV 寫入 106 秒後讀回相符，正式站 Worker `/spotify-search` 回新連結（X-Cache: KV-HIT）。
+  - 包含比對用《順流逆流》測：10 首中 8 首依序對上（第 18～26 首）；沒對上的 2 首是異體字（甚／什）與 MB 拼字錯誤（Cockcroach）。
+  - `--mbrel` 試跑 10 張可正常寫列；`node --check`／`bash -n` 都通過。
+  - w53 6 張、w54 16 張寫入 KV 後讀回 22/22 相符（w54 寫完 14 秒那次 0/16 是還沒同步，等 104 秒重讀全中）；正式站 Worker 抽查 Lamp、Talulah Gosh 皆 KV-HIT。
+- Spotify API：這次加打 4 次（含 2 次參數錯誤回 400），12-24 UTC 合計約 611 次。
+
+### 2026-12-24｜dip-vinyl-shop＋KV｜輕修線收尾：要上網查的 1,548 張全部查資料、重寫、上線
+
+- 店主：「直接開始做」。先做經典度 4、5 分 927 張，接著把其餘 621 張做完；輕修過的 3,530 張到此全部處理完。
+- **做法**：每張先抓維基、再上網查，事實逐條附出處（共 14,266 條）；寫作只准用查到的事；另一支代理當客人讀、對出處；主線逐張讀過才上線。流程與工具寫在 `batch-progress/desc-plain-20261224/PLAN.md`。
+- **查不到聽起來怎樣的卡**：再搜一次，還是沒有就只寫有出處的部分，不編。聽感資料齊的 1,419 張、偏少 128 張、完全沒有 1 張。
+- **用詞**：「盤名」改成專輯名／名字（線上 170 張一起換，寫進 `general-desc-base.md` 第零節）；「班鳩琴／班卓琴」統一成「斑鳩琴」。
+- **等店主決定**：
+  - 查資料時發現 21 張卡年份、2 張曲風對不上，另有幾組疑似重複的卡，清單在該線 `rulings.md`，卡片欄位沒動。
+  - 重寫線、嚴重線共 8,539 張要不要也照白話標準重查（各抽 50 張，合格 4 張與 5 張）。
+- 主要檔案：`batch-progress/desc-plain-20261224/`（`r/` 研究稿、成稿與把關紀錄，`rows/`，舊值 `kv-before-*.json`）、`desc-tools/prompts/general-desc-base.md`、onboarding manifest 的簡介欄。
+- 驗證：KV 逐字回讀 1,548/1,548、前台 1,548/1,548，CURATED 覆蓋 0；manifest 只動到簡介文字欄。
+- 還原：把 `kv-before-*.json` 的值寫回 KV。
+
+### 2026-12-24｜dip-vinyl-shop＋KV｜Spotify 當日 API 額度：伍佰接上 17／18，三波寫入 154 張（累計 5,472）
+
+- 排程 01:10 UTC 觸發，照 HANDOFF 跑當天的 Spotify API 額度（自訂上限 600 次；與正式站共用同一個 app）。
+- **伍佰（店主舉例）**：先花 6 次，用 API 列出 Wu Bai 完整目錄。
+  - 《愛上別人是快樂的事》《夢的河流》exact 接上。
+  - 《伍佰的Live》＝《伍佰的LIVE-枉費青春 (Live)》，走近似盤名，兩關審核收。
+  - **18 張接上 17 張**。剩《順流逆流》：完整目錄沒有，已排進新增的 `sp-search-priority.json`，下次搜尋第一張。
+- **`/v1/artists/{id}/albums` 每天只能用約 90～100 次**：今天約第 99 次（截斷名單約第 93 次）回 429、retry-after 86,212 秒，腳本自停。
+  - 12-23 約 90 次就鎖。HANDOFF 原本排的 400 次用不到，截斷名單 1,806 位要分好幾週。
+  - `sp-albums` 加了 `--gap=<毫秒>`，下次可試慢速，分辨是每日上限還是打太密；停下時會印 `calls N`。
+  - 正式站 Worker 只用搜尋端點，不受這個鎖影響。
+- **今天用量**：目錄約 99 次、搜尋 508 次（272 張、命中 56），合計約 607 次，**比自訂上限 600 多約 7 次**。
+  - 原因：搜尋預算拿目錄那段中途的進度列印（86）算。已改 `sp-albums` 停下時印出呼叫數。
+- **免額度**：`sp-crawl8`、`sp-crawl9` 命中 11＋10；API 目錄進來後重跑近似盤名。
+- **審核**：sp-112～117 共 138 題，判定＋反方兩關，主線複核，收 85。
+  - 反方推翻的 3 張維持退：二合一 2 張（照「二合一不收」先例）、Артемьев 1 張。
+  - 宮川泰《ヤマト》連到 2024mix：依規則「同曲目的週年重混算同一張」收。
+- **寫入 KV**：w50 67、w51 76、w52 11，共 154 張，讀回全數相符。
+  - 累計 5,472 張；盤點缺口 11,934 張中還沒接上 6,440 張。
+  - w51、w52 第一次讀回都太早（寫入後 14／22 秒），讀到舊值；等 90 秒以上再讀才相符，已記進 rulings。
+- **主要檔案**：`batch-progress/media-gaps-20261223/`
+  - 腳本：`sp-albums.mjs`（`--gap`）、`sp-search.mjs`（優先清單）
+  - 資料：`sp-search-priority.json`、`sp-verdicts.json`、`sp-applied/before/plan/skipped-w50～52.json`
+  - 審核題：`rv-batches/sp-112～117.json`
+  - 紀錄：`rulings.md`、`HANDOFF.md`
+- **驗證**：每波 sp-apply 先試跑，逐張看計畫；KV 寫入後讀回 67/67、76/76、11/11；`node --check` 兩支腳本通過。
+- **背景**：`sp-mb-artists` 02:17 UTC 由主線停在 340/813（命中 64；MusicBrainz 回 503 約八成四），快取已提交；下個工作階段跑 `resume.sh` 接續。
+
+### 2026-12-24｜dip-vinyl-shop＋KV｜三盲鼠 YouTube 試聽店主確認要、再補 6 張；仍靜音的卡換寫法再問一輪（＋28 張）；修一張配錯的 Spotify 連結（KV 後備封面一併改對）
+
+- 店主 12-24：「三盲鼠要」（回覆三盲鼠播 YouTube 要不要留）。PR #677 已合併（6e9663409），正式站部署成功。
+- **三盲鼠 27 張播 YouTube**（12-23 是 19 張；另有 2 張改成日文名的卡早已在索引，當時沒算進去）。
+  - 這次新收 6 張：
+    - 峰厚介《2nd Album》（主線改判）。
+    - 改名卡補羅馬字後查到 2 張：和田直カルテット、宮本直介セクステット。
+    - 換寫法查到 3 張：Mangelsdorff《Diggin'》、金井英人《Aranjuez》、山本剛《Live at the Misty》。
+  - 仍靜音 13 張。戸谷重子那張影片標題是另一首歌名，證據不足照退。
+- **換寫法再問 YouTube Music**：
+  - 新選項 `yt-resolve --alt=<檔>`，手動指定查詢寫法；換寫法找到的一律送審。
+  - 三盲鼠 15 張：試領隊名、日文盤名改羅馬字。
+  - 藝人名帶編制字樣的 103 張改查領隊名，對照表手挑，團名本身的不拆。
+- **分類規則兩處誤退修正**：
+  - 「X plays X」不算翻唱。
+  - 自題盤、盤名含藝人名的整張影片，不再被當成「標題沒有盤名」。
+  - 救回 13 張送審，收 8；只會多送審，不會多自動收。
+- **審核**：yt-024～027 共 36 題，兩關審核加主線複核，收 30。
+  - 擴充版影片標 `cap`，隨機 30 秒只在原盤段取：Cohran 0.55、生活向上委員会 0.9。
+- **索引 880 張**；狀態行 youtube 776。
+  - 沒有 Apple 試聽的 2,976 張（不含三盲鼠現行鍵）中 YouTube 補上 857 張，**仍靜音 2,119 張**（12-23 是 2,146）。
+- **配錯修正（KV）**：秋吉敏子トリオ《Time Stream》KV 裡的 Spotify 連結與後備封面是 1997 年另一張《Toshiko Plays Toshiko -Time Stream》。
+  - 卡面封面讀 Firestore，本來就是對的 CAA 圖，不用改；錯的是 Spotify 按鈕連到別張。
+  - 正式站 Worker 模糊命中寫的；MB 覆核拿日文藝人名查 MB，沒查到，所以沒擋下。
+  - 用新工具 `kv-fix.mjs` 改成 c131 研究釘的 CAA 封面、清空 Spotify 連結（先備份），讀回相符。
+  - `sp-verdicts` 加 prev reject，之後不會再配回這個 ID。
+- `data/artist-romanization.json` 補 5 位三盲鼠藝人改名前的羅馬字（工具用，前台不讀）。
+- **還沒做完**：
+  - 01:10 UTC 排程跑 Spotify API（伍佰剩的 4 張等）。
+  - `sp-mb-artists` 容器重啟後已用 resume.sh 接回。
+- **主要檔案**：
+  - `data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`data/artist-romanization.json`
+  - `batch-progress/media-gaps-20261223/{yt-resolve,yt-classify,kv-fix}.mjs`、`yt-verdicts.json`、`sp-verdicts.json`、`yt-alt-*.json`、`rv-batches/yt-024～027.json`、`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - `pv-check.mjs` 不變量全 0、previewHead 40/40。
+  - `node --check card-preview-status.js` 通過。
+  - 無頭測試完整 28/28。
+  - 分類規則修改前後逐張比對：只有 13 張由退改送審。
+  - KV 寫入後隔 98 秒讀回相符。
+
+### 2026-12-24｜dip-vinyl-shop＋KV｜簡介改成一般人看得懂的寫法：《Quique》重寫，輕修過的 3,530 張全部重查，1,950 張改寫上線
+
+- 店主看到 Seefeel《Quique》：「主事者是什麼意思？」→「避免這種看不懂的 AI 寫法，重寫這張，並且再檢查所有輕修的專輯」。
+- **規則**：`desc-tools/prompts/general-desc-base.md` 新增**第零節「先看得懂」**，檢查、寫作、審稿都先過：用平常講話的詞、術語當場講明白（一篇最多兩個）、一定要說這是什麼音樂聽起來怎樣、主詞講清楚、一件事只講一次、不要 AI 腔、不寫誰說的。《Quique》新稿放進去當範本。
+- **《Quique》**：上網查過再寫。舊稿「沒有一首適合上電台」是廠牌老闆講簽約前的試聽帶，不是這張專輯，已拿掉。
+- **重查**：3,530 張只有 32 張合格；1,967 張改字句就行、1,531 張要上網補資料（沒講是什麼音樂、聽起來怎樣，或大半在講廠牌、人事、單曲）。輕修線當初不准上網、只准刪改舊句，所以補不回來。
+- **改寫**：用原稿既有的事實重講，寫好 1,950 張、資料不夠退回 17 張。寫作一支、讀者把關一支（先不看原稿、當客人讀），主線再逐張審過才上線。順手更正 blink-182《Blink-182》一處張冠李戴，「主事者」另外換掉 8 張。
+- **還沒做，等店主決定**：
+  - 要上網查的 **1,548 張**，清單 `batch-progress/desc-plain-20261224/research-list.json`（經典度 5 分 125、4 分 802、3 分 580、2 分 41）。
+  - 重寫線、嚴重線共 8,539 張各抽 50 張，合格 4 張與 5 張，多半是用詞問題，還沒全面查。
+- 主要檔案：`desc-tools/prompts/general-desc-base.md`、`batch-progress/desc-plain-20261224/`（PLAN、rulings、工具、舊值 `kv-before-*.json`）、onboarding manifest 的簡介欄。
+- 驗證：KV 逐字回讀與前台逐張比對全部一致，CURATED 覆蓋 0。
+- 還原：把 `kv-before-*.json` 的值寫回 KV。
+
+### 2026-12-24｜dip-vinyl-shop＋Firestore＋KV｜正式站 404 張封面換成對的（掛成別張唱片 83、再版或特別版 82、側標貼紙實拍 239）
+
+- 店主：「可以，把那 404 張封面換成對的」。清單怎麼挑出來的：代表唱片 3,575 張＋Bandcamp 來源 531 張逐張看圖，另外拿 Apple 的圖跟站上比了 10,076 張；對的圖每一張都看過、載過（過程記在改版草稿 PR #670）。
+- **清單 `batch-progress/genre-reps/cover-fix.json`**：404 筆 `from`→`to`，加上後端快取 370 鍵的舊圖（要還原就照它寫回去）。
+- **寫了哪些**
+  - Firestore `card_catalog.coverUrl` 404 筆：現值跟 `from` 一模一樣才寫（用 `updateTime` 當條件），寫後回讀 404／404，其他欄位沒動。
+  - KV 370 鍵：`cover6` 278、`bc2` 92，只換 `imageUrl`（與 `coverSource`），連結欄位原封不動；KV 本來沒有鍵的不新增。**這一步不能省**：抽卡時資料庫那一次沒讀到，前台會退回 KV 的圖，`recordDrawnCard` 再把它寫回資料庫，錯的就回來了。`bc2` 是用名字去 Bandcamp 搜來的，這次配錯的 83 張有 67 張就是它給的（混音、致敬、同名別團）。
+  - 頻率光譜小表 121 張、抽卡動畫封面池 13 張、遊戲精選池 81 張＋核心卡 1 張（Slum Village）；遊戲 `cards.js`／`cards-pool.js` 版本號 113（瀏覽器會存 4 小時，兩個檔的內容代碼對不上時封面和試聽會整批不套，一定要一起換號）。
+- **頻率光譜小表的保護**：`fly-record.mjs pack` 會把走慢的來源換成 Apple 縮圖，門檻鬆，會掛到特別版。新圖用 Cover Art Archive 的 85 張寫進 `batch-progress/tune-lab/fly-site-cover.json`，重產時留站上那張。
+- **還沒處理**：3 張確定掛錯、找不到對的圖（石原裕次郎《石原裕次郎のすべて》、宮間利之《New Herd》、Pierre Schaeffer《Musique concrète》）；フランク永井《全曲集》多半是片名寫錯；全站還有將近一萬張封面沒看過；那 67 張的 Bandcamp 鈕也連到同一個搜錯的頁面（混音、致敬、同名別團；少數是正主的再版頁），連結這次沒動，要不要拿掉等店主決定。
+- **驗證**：遊戲 `engine`／`shop` 測試與 `check-covers` 過；精選池工具沒改清單時重產一字不差，改了才套；正式站逐張回讀見 PR。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：沒有 Apple 試聽的卡改播覆核過的 YouTube Music；Spotify 第二十七～四十九波；試聽到 pv-143）
+
+- 店主：「然後確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」
+- **YouTube 試聽（新）**：Apple 沒有試聽的卡，改播覆核過的 YouTube Music。
+  - 索引 `data/youtube-preview-runtime-v1.json` **849 張**，每張 `[清單ID, 最紅那首ID, 秒數, 曲名]`。
+    - 來源照 Worker `/yt-music-link`：官方 OLAK 專輯清單優先，其次整張專輯影片。
+    - 不收現場、翻唱、重混、重錄。
+  - 播法：最紅那首隨機 30 秒，避開頭尾各 10 秒；整張影片在影片內隨機取 30 秒。
+    - 擴充版影片標 `cap`，只在前段取，避開排在最後的加收曲。
+    - 擴充版清單的最紅那首若是加收曲，標 `hl:'first'`，改從第 1 首播。
+  - 審核：自動收 77 張；其餘逐張「判定＋反方」兩關，再由主線複核。
+    - 二合一用本機 `identify.jsonl` 的 Apple 曲序，證明最紅那首在卡片那半張。
+  - `card-preview-status.js`：745 行標 `"youtube"`，視同固定來源，不做即時 Apple 搜尋；原值存在 `yt-status-prev.json`。
+  - 播放器順序：Apple 固定檔 → Apple 索引 → YouTube 索引。
+    - 對戰、Roguelike 照舊不播 YouTube（`itunes-only`），因為 iOS 的 iframe 控不了音量。
+    - 頻率光譜的飛行（`dip-tune-fly`）靠小表裡的 Apple 直連出聲，YouTube 卡照舊當沒有試聽；星圖電台（`dip-tune`）會播 YouTube。
+    - iPhone 每次造訪的第一張 YouTube 卡，可能要點兩下（Y2）。
+  - **三盲鼠 19 張也播 YouTube**。店主 07-22 說過「維持不處理試聽」，這次以「所有專輯」優先、一律送審；要撤，做法見 rulings 的「三盲鼠」條。
+  - 22,302 張卡裡，Apple 沒有試聽的 2,976 張中 YouTube 補上 830 張，**仍靜音 2,146 張**，大多是 YouTube Music 也找不到。
+- **Apple 試聽**：地圖 matched＝runtime 由 20,236 增到 **20,284**。
+  - 來源：第四、五輪重找、近似盤名兩輪（`identify-dice.mjs`）、蘇芮《蘇芮專輯》主線改判。
+  - 「沒試聽」狀態行由 2,659 降到 1,992；減少的部分是改標 youtube 或配上了 Apple。
+- **Spotify（KV）**：第二十七～四十九波，累計由 4,904 增到 **5,318**。每波隔 60 秒以上讀回，全對。
+- **還沒做完**：
+  - 12-24 01:10 UTC 排程（`trig_01JkCHkqerkEYRahQ3MUznET`）跑 Spotify API：伍佰剩的 4 張、截斷的藝人目錄、搜尋。
+  - `sp-mb-artists` 還在背景跑（20:45 UTC 時 1,930/2,706 位）。
+- **店主待辦**（雲端做不到）：
+  - 5 張固定 YouTube 連結複核是錯的，播放器已不播：Arrau、George Lewis、Vannier、Steve Lacy《Dreams》、Zoot Sims《in Paris》。`album_overrides` 要店主改。
+  - Worker PR #4～#6 待部署。
+  - sp-fix-dead 正式執行待核准。
+- **上線**：PR #677。
+- **主要檔案**：
+  - `dip-player.js`、`card-preview-status.js`、`index.html`、`battle.html`、`roguelike.html`
+  - `data/youtube-preview-runtime-v1.json`、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`
+  - `batch-progress/media-gaps-20261223/{yt-resolve,yt-classify,yt-rv,yt-build,yt-player-test,identify-dice,sp-apply,sp-crawl}.mjs`、`rulings.md`、`HANDOFF.md`
+- **驗證**：
+  - `pv-check.mjs` 不變量全 0（held、classicalWithoutV4、reviewedWithoutAccept、newlyUnavailable、droppedWithoutMatch、youtubeWithApple），previewHead 40/40。
+  - 播放器無頭測試 `yt-player-test.mjs` 完整 28/28；最後一次建索引後快速版 26/26。
+  - `node --check card-preview-status.js` 通過；YouTube 與 Apple 索引零重疊。
+  - Spotify 每波 KV 讀回逐筆相符。
+
+### 2026-12-23｜dip-vinyl-shop｜頻率光譜：輪子轉得細了、飛出去也有星軌、進出更順
+
+- 店主：「為何現在轉旋鈕（這東西到底叫啥）不像以前可以轉到很細的地方 變成跳過很多格？ 飛出來的時候也要有星軌跡 然後讓飛進飛出更順暢 讓人不會煩躁」
+- **這東西叫「撥輪」**（thumbwheel；口語「滾輪」也通）。旋鈕（knob）是整顆凸出來、兩指捏著轉的那種。
+- **變粗的原因**：放手後的慣性太大。每秒 250 px 轉 30 px，改版前走 6 格、上一版走 22 格，其中手指只推 4.8 格、其餘 17.5 格是放手後自己滑的，而且吸到別張時另外兩軸也跟著偏。
+- **撥輪（`DIAL`）**：沿著那條線把附近的唱片排成一排，每 12 px 一張；中間隔太開的地方補進夾在中間的唱片。每秒 200 px 以內一張都不跳過（250 px 連推 120 px 會略過 1–2 張還沒載好封面的），往回轉同樣距離回到同一張（每秒 250 px 以內；推到底再推回來也是）；放手不滑，0.3 秒看清楚（原 2.0–2.4 秒）。慢轉時另外兩軸不動、不亮別軸的字。滑鼠滾輪一格一張。
+- **進出**：改成定時的緩入緩出，隨時可以中途改方向。每秒約 118 px 以上才飛出去，**慢慢轉就留在裡面**；先快轉再慢慢挑，會自己飛進來。連撥時不再一進一出。飛出去也有星軌（方向相反、稍暗）。放手到看清 1.3–1.5 秒（原 2.0–2.5）。
+- **掉格**：格子搜尋、封面分批建、四周排法先算好、子類別檔與客服視窗等停穩才載（`DipTune.restful()`）；CPU 降 4 倍時每格耗時中位：轉的時候 4.9→2.9 毫秒、飛進去 3.8→1.1 毫秒。手機跑不動時，開場與骰子遠飛不再被拖長。
+- 審查四個角度、各自反向查證，抓到 23 條（含重複），22 條修掉；「中等速度一直轉也飛出去」查證是設計本意不動（改了會把慢慢挑的人帶出去）。
+- **跟改版草稿（PR #670）的關係**：試合併零衝突，試玩頁 32 個掛鉤都對得上。引擎版本號這次用 `?v=4`（草稿用的是 v=3）；**#670 合進 main 時 `index.html` 那行會衝突，請改成 `?v=5`**，不然訪客快取會拿到舊檔。
+- 主要檔案：`dip-tune-fly.js`、`scripts/build-tune-page.mjs`、`index.html`（版本號）。
+- 驗證：本機組站 `/tune/`：功能與尺寸 25 項、假 iPhone 14 支、亂按與長按 17 支、WebKit 8 支全過（w12、w14 要用另一個埠 4456 單獨跑，4455 會失敗，舊問題）；慢轉 6 個起點 36 次換張側偏 0、別軸亮字 0；放手 168 次沒有閃別張；快去慢回 60 餘次沒有自己跳到隔壁；隨機轉法 42 趟（直放、橫放）星軌與框都收乾淨、錯誤 0。跟 #670 合成一份網站實測過（第二批修正前那版），修正後重驗掛鉤與試合併。
+- 還原：`dip-tune-fly.js` 換回 `e31d750af` 那版並再加一號版本號。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：Spotify 第十三～二十六波、中日韓英文名藝人、試聽 pv-114～129）
+
+- **Spotify（KV）**：第十三～二十六波，累計由 4,407 增到 **4,904**。每波寫入後隔約 90 秒讀回，全對。
+  - 店主舉例的伍佰：18 張中 14 張已接上，《單程車票》在內。
+    - 剩《愛上別人是快樂的事》《伍佰的 Live》《順流逆流》《夢的河流》4 張。
+    - 公開藝人頁只列 8 張專輯，要等 12-24 01:10 UTC 用 API 拉完整目錄（已排程）。
+  - 新來源：
+    - `sp-mb-artists.mjs`：MusicBrainz 藝人的 Spotify 連結，3,423 位沒 ID 的藝人，約四成命中。
+    - `sp-lb.mjs --deep`：ListenBrainz 改問第 3～6 首。
+  - **中日韓藝人在 Spotify 用英文名**（渡辺貞夫＝Sadao Watanabe、方大同＝Khalil Fong），名字比對會擋掉。
+    - `sp-crawl.mjs`、`sp-trunc-ids.mjs` 改為：專輯頁只有一位藝人時不比名字，因為那張已對過卡片。
+    - 這條把 164 位藝人、303 張缺口卡放回比對範圍；名字只差語言的，再交審核。
+  - **二合一防線**：`sp-apply.mjs` 的盤名尾段檢查（`extraTail`）。
+    - 起因：Esplendor Geométrico 三合一、Farmers Manual《Fsck | Less》。
+    - 規則：盤名＝卡片盤名＋「: ／ / ／ | 其他字」、而且那段不是版本字樣，就一律交審核。
+- **試聽**：地圖 matched 由 20,112 增到 **20,236**；「沒試聽」狀態行由 2,701 降到 **2,659**（起點 3,865）。
+  - 大宗是第二輪藝人目錄 v4 的古典同錄音比對，審核逐軌對時長，例如 Landowska、Reiner、Furtwängler、Richter。
+  - 擴充版的選曲，主線都對過 Apple 曲序，確認在原盤範圍內。
+  - 拉丁字缺口抽 30 張，0 張是比對漏掉（`audit-nearmiss.mjs`），剩下的多半 Apple 真的沒有。
+  - Deezer 對 3,064 張缺口 0 張命中，不做。
+- **還沒做完**：
+  - Spotify 約 7,000 張，其中約 4,100 張藝人沒有 Spotify ID。
+  - 12-24 01:10 UTC 排程會依序跑：sp-crawl → 重建截斷名單 → 伍佰優先 → API 列截斷名單上的藝人目錄 → 搜尋（其餘額度）。
+    - 列目錄每天 400 次，缺口多的藝人先列。名單有 1,507 位，要分好幾天。
+  - 試聽 49 題、Spotify 21 題審核中。交接見 `batch-progress/media-gaps-20261223/HANDOFF.md`。
+- **上線**：#673 已合併；本段之後的進度在 #676。
+- **主要檔案**：
+  - `batch-progress/media-gaps-20261223/{sp-apply,sp-crawl,sp-mb-artists,sp-trunc-ids,sp-lb,audit-nearmiss}.mjs`、`rulings.md`、`HANDOFF.md`
+  - `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`
+- **驗證**：
+  - 每次試聽套用後 `pv-check.mjs` 全過：held 0、古典皆 v4、無新增沒試聽行、拿掉的狀態行皆有 matched、HEAD 40/40。
+  - 地圖檔與 Node 格式逐位元相同，`node --check card-preview-status.js` 過。
+
+### 2026-12-23｜dip-vinyl-shop｜頻率光譜：轉頻道時的訂位亮點、飛進去時的光速跳躍星軌
+
+店主：「目前轉頻道時的小專輯縮圖還不錯但我想要轉頻道的時候可以有個亮點座標移動 很像是飛船要訂位目標 然後飛進去的時候增加周圍星軌跡（很像星際大戰做時空跳躍的樣子）」。
+
+- **訂位**（`AIM`、`aimPaint`、`aimScene`）：在外面時，小封面浮到上方，底下露出發亮的座標點，跟著輪子在星雲裡移動、後面拖一串光點；正在轉的那條軸線會亮。外圈是四個角的瞄準框：找的時候一呼一吸 → 目的地決定就跳過去 → 真的要飛進去那一刻鎖定（閃兩下、兩聲短嗶）→ 展開包住封面。
+  - **順序一定是「找 → 鎖定 → 衝」**。手指還按著、一下一下找的時候不鎖，不然每停一下就嗶一次。
+  - 遠飛（骰子、搜尋）要拉遠到看得見整片，框才跳到目的地；太早的話那顆星還在鏡頭後面，框會甩出畫面。
+- **星軌**（`WARP`、`warpTick`、`warpTint`）：460 根方頭光軌從目的地往外放射。鎖定後先拉長一點點 → 衝的時候拉滿、星點壓暗 → 抵達時縮回成點。藍白為主，帶一點那一帶星雲的顏色（全用星雲色會像煙火）。飛得越遠越猛，輕輕撥一下就短短一下。
+- **聲音**：鎖定兩聲（`sfxLock`，很輕）；轉完飛進去多一聲較輕的呼嘯（`airWhoosh(1.15, .55)`），又去轉、或打開專輯頁就收掉。
+- **順手修**：全圖上點自己那張或亮點，會收起全圖飛回去（以前會飛去旁邊那張）。
+- 篩到 0 張時不衝也不響；「減少動態」沒有星軌、沒有呼嘯。放手到出聲的時間跟原本一樣。
+- 主要檔案：`dip-tune-fly.js`、`index.html`（`dip-tune-fly.js?v=2`；JS 快取 4 小時，改引擎一定要一起改版本號）。
+- 驗證：四個角度審查（畫面、程式、聲音效能、店主視角）各再反向驗證一輪，成立的都修了；隨機操作 78 趟（直放、橫放、桌機）沒有一次「鎖得比衝晚」、框沒有跑出畫面、停穩後全部收乾淨；基本功能 25 項、轉法 44 次、假 iPhone 14 支、亂按與返回 17 支、WebKit 8 支、首頁進入流程都過；CPU 降 4 倍下每格運算量跟舊版差不多，停穩後的耗電跟舊版一樣。沒有真的 iPhone 可量順不順。
+- 還原：把上面兩個檔退回 `bde0611de` 的版本、版本號再加一。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：第十～十二波、藝人目錄第二輪、羅馬拼音橋接、Apple Music 網頁搜尋）
+
+- **試聽**：「沒試聽」由 2,807 降到 **2,701**（起點 3,865），地圖 matched 由 19,975 增至 20,112。
+  - pv-105～113 共審 238 題、通過 104，每題都經 judge＋反方。試聽曲逐張對過都在原專輯上：音樂劇取原卡司曲、不取 alternate take，古典不取加收曲。
+  - 否決的大宗是：同名公版合輯、音樂劇電影版或新卡司版、同一位演奏家的別次錄音、二合一套裝。
+- **iTunes API 的羅馬拼音洞**：日韓藝人的藝人名和盤名，API 一律回羅馬拼音，日本店也一樣。
+  - 例：井上陽水《氷の世界》＝「Koorino Sekai」、安全地帯《安全地帯II》＝「Anzenchitai 2」。所以藝人找到了，盤名卻永遠對不上。
+  - 補了三條路：
+    - `identify-artist2.mjs` v3：用中日韓原名搜藝人。
+    - `identify-romaji.mjs`：抓 Apple 專輯頁取在地盤名再比對，命中 11，其中候選段 19 張有 18 張是同名不同藝人，已加藝人檢查。
+    - `identify-amsearch.mjs`：Apple Music 網頁版搜尋，帶在地盤名和在地藝人名，例如山口百恵《曼珠沙華》→《二十才の記念碑 曼珠沙華》。
+  - 安全地帯、井上陽水、松任谷由実、中島みゆき、沢田研二、羅文等已上線。
+- **裁定只按卡片鍵存的漏洞**：舊題否決的是另一張，新候選就被整張擋掉。
+  - 試聽端：`merge-rows.mjs` 換 collectionId 時把舊裁定移到 `prev:`。
+  - Spotify 端：`rv-items.mjs` 換 ID 時封存舊裁定；`sp-apply.mjs` 讓封存的否決照樣有效，審過的 ID 被別的來源先提過時，升級成 reviewed。例：Iron Maiden 2015 Remaster。
+- **Spotify（KV）**：第十～十二波寫入 9 張，每波讀回全對，累計 4,407。
+  - 來源有 `sp-mb.jsonl`（MusicBrainz 的 Spotify 連結，KV 沒記錄的拉丁字卡先跑），以及審過的 Rammstein、Iron Maiden、Galliano、Dropdead、Cicada 等。
+  - 還缺 7,527 張：KV 有記錄沒連結 1,477、沒記錄 6,050。這些只有 47 張試過 API 搜尋；API 額度 12-24 01:00 UTC 後再用，先跑那 1,477 張。
+- **試過不做**（數據在 `rulings.md`）：
+  - 中國店面 0/12；MusicBrainz 的 Apple 連結 0/30；MusicBrainz 條碼查 iTunes 1/25，淨增 0。
+  - album.link 公開頁兩個方向各 0/12（song.link API 已停公開存取）。
+  - 拉丁盤名的網頁搜尋 0/30；KV「spotify-cover」標記的 146 張，值是空的。
+- **背景還在跑**：`identify-artist2` v3（第二輪，約 425/1,480 位藝人）、`identify-amsearch` 非拉丁字（約 70/584）、`sp-mb`（MusicBrainz 一直回 503，很慢）。
+  - 續跑用 `batch-progress/media-gaps-20261223/resume.sh`。
+- **主要檔案**：
+  - `batch-progress/media-gaps-20261223/{identify-artist2,identify-romaji,identify-amsearch,merge-rows,rv-items,sp-apply,sp-mb}.mjs`、`rulings.md`
+  - `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`
+- **驗證**：
+  - 每次套用後 `pv-check.mjs` 全過：held 0、古典皆 v4 accept、無新增沒試聽行、拿掉的狀態行皆有 matched、HEAD 40/40。
+  - 地圖檔與 Node 格式逐位元相同。
+  - Spotify 每波寫入後隔 70～95 秒讀回全對。
+- **待店主**：
+  - 合併 PR #673：分支上的試聽修正要進 main 才會上線，KV 的 Spotify 連結已經是即時生效。
+  - 同意 sp-fix-dead 實跑。
+  - Worker PR #4～#6 要 `npx wrangler deploy`。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：試聽曲稽核結果、全面身分稽核、套裝口徑、斜線卡鍵錯位、第九波）
+
+- **試聽曲稽核**：本分支放行的 1,881 張出題 354 張（judge＋反方）→ 換曲 26 張（Siouxsie→〈Jigsaw Feeling〉、ABBA→〈Chiquitita〉、Blondie→〈The Tide Is High〉等加收曲／錄音室外版本）；
+  主線逐張查 8 張爭議：Dexter Gordon《Cry Me a River》原是同名 1945–55 公版合輯 → 換 1962 Montmartre 正確專輯、Louis Armstrong Hot Five Vol. 1 原配到 Vol. 3 → 換 Vol. 1、
+  另 3 張改原盤曲、2 張保留、Earl Hooker《Sweet Black Angel》（℗2017 同名早期單曲合輯、Apple 無原盤）撤下。
+- **全面身分稽核（收齊）**：沒人審過身分就上線的試聽 1,087 張全部出題（Earl Hooker 證明「辨識也選到同一張」不等於對）。
+  盤名完全相同捷徑放行 110 張錯 8（7%）、自動條目 977 張錯 26（2.7%）。合計撤 26（同名廉價合輯、重錄／改編版、別場演出、先例已判不是這張）、
+  改指單張原版 5、改原盤曲 3（T. Rex〈Jewel〉、Auto-Mod〈Requiem〉、Murple 組曲 Pt. 1）、主線保留 4。
+- **套裝口徑（修正自己 06:10 的判準）**：翻到既有第 129 條「二合一套裝一律不釘」與 EXPANSION-PLAN「套裝身分不釘、封面不用、試聽不採，三層一致」
+  → 收回「試聽曲是原版錄音就保留」，改為：Apple 那張必須是同一張專輯的某個版本；二合一／多張套裝、合輯、重錄一律不採，找得到單張原版就改指
+  （Bootsy《Player of the Year》、Miles Davis《A Tribute to Jack Johnson》、Asylum《Crystal Days》、Toots《Funky Kingston》1973 原版、Ammons & Stitt《Boss Tenors》），找不到才撤。
+- **斜線卡鍵錯位**：前台／狀態檔／album_overrides 用 cardIdOf（斜線換連字號），inventory 用原樣 → 320 張含斜線的卡讀不到自己的狀態行與固定試聽。
+  修正後 AC/DC《Dirty Deeds Done Dirt Cheap》、Tony Bennett & Bill Evans 等 4 張接上，7 張覆核通過（`inv-slash-fix.mjs`，inventory.mjs 已改）。
+- **流程漏洞**：主線修正被收回迴圈當成古典自動條目收回、再被舊條目覆核放回加收曲（John Zorn）→ 收回迴圈不收 audit-fix／track-audit。
+- **新路徑**：`identify-artist.mjs`（Apple 藝人完整目錄比對盤名，含括號副標放寬）跑 2,327 張沒試聽＋309 張新播放器下仍靜音的 YT 固定卡；找到的一律送審。
+  `wd-fetch.py`：Wikidata 整批抓帶 Spotify（42,079）／Apple Music（13,776）專輯 ID 的條目，免 API 額度。
+- **Spotify（KV）**：第九波寫 17 張（另 14 張正式站已補同一張），90 秒後讀回 17/17，累計 4,398。
+- 「沒試聽」2,902 → **2,807**（起點 3,865）；地圖 matched 19,975（稽核撤下的比新補的多，數字因此略升，換來的是錯配下架）。
+- 主要檔案：`batch-progress/media-gaps-20261223/{pv-apply,pv-audit-fix,identify,identify-artist,inventory,inv-slash-fix,rv-items}.mjs`、`pv-retract.py`、`rv-audit-*.py`、`rulings.md`、
+  `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：每次套用後 `pv-check.mjs` 全過（runtime＝map matched、古典皆 v4 accept、拿掉的狀態行皆有 matched、無新增沒試聽行、HEAD 40/40）；地圖檔與 Node 格式逐位元相同。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜媒體缺口補齊（續：第八波、已上線抽查、試聽套用流程修正、試聽曲稽核）
+
+- **Spotify（KV）**：第八波寫 19 張（另 14 張正式站已自己補上同一張），累計 4,381 張。已上線連結抽查 200 張（sp3 judge＋反方）錯 2 張（Orhan Gencebay
+  同名不同選曲、Big Bill Broonzy 連到另一張）→ 撤連結、保留鍵；Orhan 的封面改回封面登記冊的 1976 原版 Discogs 圖。ListenBrainz 第四輪（MB 曲名）命中 0：對到的都是精選，原盤不在 Spotify。
+- **試聽**：已上線抽查 120 張錯 3 張（Roja 配到馬拉雅拉姆語配音版、Aftermath 配到美版、The Damned 播到加收曲）→ `pv-audit-fix.mjs` 改正。
+  套用流程修三個漏洞（重跑誤降級本輪條目、舊錯條目擋住正確候選、古典審核通過仍被閘門擋＋套裝盒不挑歌）→ 補上 66＋10 張、還原誤降 3 張。
+  「沒試聽」狀態行 3,045 → **2,902**（起點 3,865）；地圖 matched 19,746 → 19,887。
+- **試聽曲稽核（進行中）**：擴充版的加收曲常在熱度排名勝出（Siouxsie《The Scream》播成 John Peel Session）。本分支放行的 1,881 張逐張比對原盤範圍
+  （`pv-trackcheck.mjs`：Deezer 最短版本＋逐首同名），判不出的送 `media-gaps-track-audit` 審核。
+- 主要檔案：`batch-progress/media-gaps-20261223/{pv-apply,pv-plan,pv-audit-fix,pv-trackcheck,sp-classical-fix}.mjs`、`rv-trackitems.py`、`rulings.md`、
+  `data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`。
+- 驗證：`pv-check.mjs` 全過（runtime＝map matched 19,887、古典皆 v4 accept、review-accepted 皆有 accept、拿掉的 963 行皆有 matched、無新增沒試聽行、HEAD 40/40）；
+  KV 寫入（w8 19、撤連結 2）≥90 秒後讀回全數到位。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜Spotify 連結與試聽缺口補齊（續：第六～七波、v4 審核收回）
+
+- **Spotify（KV）**：再寫 434 張（w6 183、w7 251，皆 ≥60 秒後整批讀回全數到位），累計 **4,362 張**。新來源：已上線連結反推藝人 ID 的第四輪藝人頁（命中 142）、
+  ListenBrainz 借辨識 review 級曲名（命中 31）；MusicBrainz 錄音搜尋補曲名（`sp-mbtracks.mjs`，2,535 張背景跑中）。
+- **古典連結補審**：已上線的古典 Spotify 連結用 sp3 規則（演奏者卡要是那一次錄音）補審 90 張、通過 83；被退的 7 張主線逐張比對上架時 UPC-first 釘選的 Apple 版
+  （發行日／曲目數／曲名順序）：4 張換成正確錄音（Celibidache《Bruckner 8》、del Monaco《Otello》Karajan 1961、Stockhausen《Stimmung》Singcircle、Tudor《Rainforest》），
+  3 張拿掉連結但保留鍵與封面（不刪鍵，免得正式站現場搜尋又配回錯的）。另手動收 4 張（F.U.S.E. 30 週年版、U2《War》、CCR、Wink 的現行重製版，皆核對曲目後讀回確認）。
+- **發現**：Spotify 公開藝人頁只帶最新 8 張專輯，剩下的缺口卡有 2,420 張屬於被截斷的 1,362 位藝人，只能用 API 列目錄；已備好 12-24 起的清單與呼叫上限（`sp-albums.mjs --budget`）。
+- **試聽**：v4 審核 401＋古典重審 205 收回後，「沒試聽」3,153 → **3,045**（起點 3,866）；地圖 matched 19,493 → 19,746；暫扣 94 → 0。
+- 驗證：`pv-check.mjs` 全過（runtime＝map matched 19,746、古典都有 v4 accept、review-accepted 都有 accept、拿掉的 820 張都有 matched、無新增沒試聽行、試聽網址 HEAD 40/40）；
+  w6／w7 各抽 40／45 筆全對。主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/`。
+
+### 2026-12-23｜dip-vinyl-shop＋KV｜Spotify 連結與試聽缺口補齊（第一次上線，後續還在跑）
+
+店主：「Spotify還是有遺漏 比如伍佰的單程車票 有些試聽還是沒掛到 顯示沒試聽 盡你所能把所有缺失補齊」
+
+- **Spotify（寫 KV，即時生效）**：全卡池 11,934 張沒有 Spotify 直連，伍佰《單程車票》是根本沒被查過的那一類。改用不吃 Spotify 配額的來源（ListenBrainz 曲名對照、Wikidata 專輯／藝人 ID、Spotify 公開藝人頁與專輯頁、MusicBrainz），高風險的交兩位代理審核（判定＋反方），分五波寫入 **3,928 張**（伍佰兩張在第二波），每波讀回全數到位。
+- **寫入前最後一道關**：專輯公開頁還在、台灣可播；「可播市場空白」的舊 ID 改找同名、台灣可播的現行版（第一波已寫的 167 條舊 ID 修正腳本備好，含刪 KV 鍵，等店主核可）。
+- **試聽**：「沒試聽」3,866 → **3,153 張**（拿掉的 712 張逐張確認有 Apple 試聽）；YouTube 固定卡 **263 張改播覆核過的 Apple 試聽**（原本一律靜音；播放器 YT 固定卡先查靜態索引，沒有才照舊停）。
+- **古典錄音**：古典卡盤名都是「作曲家: 曲名」，同一位演奏家常錄好幾次，自動比對會配到別次錄音（Gilels《Brahms 2》→ 拿坡里現場版）。古典卡一律審核、要核對樂團／指揮／年份；舊審核的古典 accept 重審，已上的 Spotify 古典連結補審。
+- **還沒做完**：Spotify 剩 8,006 張（2,028 張等辨識跑完；1,901 張有 UPC 要靠每日 Spotify 搜尋，每天 ≤600 次、與正式站共用配額）；試聽辨識還在跑、兩批審核還在跑。交接見 `batch-progress/media-gaps-20261223/HANDOFF.md`。
+- **要店主做**：核可 `sp-fix-dead`（舊 ID 修正）；本機部署 worker（PR #4～#6）。
+- 主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`card-preview-status.js`、`dip-player.js`、`battle.html`、`roguelike.html`（版本號同步）、`batch-progress/media-gaps-20261223/`（腳本、`rulings.md`、`HANDOFF.md`）、`batch-progress/spotify-fill-20261106/match.mjs`。
+- 驗證：KV 五波讀回 3,928/3,928；試聽拆行的 712 張都有 matched 條目、古典卡沒有 v4 審核 accept 的條目 0 條、審核通過但裁定已翻的 0 條；新試聽網址隨機 40 條 HEAD 全 200；播放器無頭測試 6/6（YT 固定卡放行的播 Apple、暫扣與沒配到的停在 YT-MUTED）；`node --check` 通過。
+
+### 2026-12-23｜dip-vinyl-shop｜封面網址與會員資料：讀進畫面前先檢查格式（單獨上線，不等改版草稿）
+
+健檢報告裡最急的兩件，店主要我直接做（「就不能幫我弄嗎？」）。畫面沒有變動；改版草稿仍在 PR #670，等店主看完。
+
+- **封面**：只認完整的 https 圖片網址，或站內自己畫的 `data:image`（單場對決的盜版盤）。格式不對就當作沒有封面，照舊改問後端，再沒有才放佔位圖。
+  - `index.html`、`battle.html`、`roguelike.html` 各有一支 `safeCover()`（`roguelike.html` 的模組那段叫 `cleanCover`）。**以後新增讀封面的地方，先過這一支**；放進 `url('…')` 用 `coverCss()`。
+  - 抽到的卡查不到封面時，不再把目錄裡原本那張洗成空白。
+- **後台「會員管理」**：會員自己填的欄位一律以純文字顯示，文件編號以資料庫的為準；欄位型別不對也不會整頁「載入失敗」。`esc()` 先轉成字串。
+- **後台商品清單**改成登入之後才讀（原本一開頁就讀）。
+- 主要檔案：`index.html`、`admin.html`、`battle.html`、`roguelike.html`。
+- 驗證：11 個入口（五種玩法、唱片櫃、音樂地圖、單場對決、試煉、後台會員、後台卡牌）用格式不對的假資料與正常資料各跑一遍，新舊兩版畫面一致；現有 23,616 張封面全部通過新檢查；16 個網址沒有程式錯誤。
+- **已合回改版草稿**（PR #670）：四個檔的衝突留草稿的寫法；另外把檢查收進共用檔 `dip-cover.js`（`DipCover.clean`，`?v=2`），兩款對戰放進 `url('…')` 之前、音樂地圖、唱片櫃都用這一支。
+
+### 2026-12-23｜dip-vinyl-shop｜網站健檢與改版草稿（PR #670，**草稿，店主看過說可以之前不要合併**；正式站沒動）
+
+店主：「幫我的dipvinyl.tw網站做健檢 整合功能 優化介面 先做草稿讓我預覽」。八個面向共 152 條問題（逐條由另一位反駁過），完整清單、新舊對照與要店主決定的事在店主的私人報告頁；需要保密的項目只寫在那裡，這裡與 PR 都不寫。
+
+**預覽站**：`https://claude-relaxed-ptolemy-cidgh.dip-vinyl-shop.pages.dev`（分支 `claude/relaxed-ptolemy-cidgh1`）。預覽站能用 Google 登入，收的卡會存進真的唱片櫃；抽到的卡不寫進全站目錄；訂單會真的送到收單服務。12/23 下午 14:14（預覽站）、14:18（正式站）那兩筆「測試訂單 請忽略」是測試，不用處理：收單服務都回成功，但通知信到 14:26 還沒進信箱，等店主登入收單後台看是不是進了 Spam 資料夾。
+
+- **五個分頁每頁都有**（`dip-nav.js`／`dip-nav.css`）：歌荒救星、店內挖寶、品味生死鬥、搜尋專輯、你的收藏。手機在底部，桌機在頂欄；遊戲進行中不顯示。舊的 `#分頁` 名與所有對外網址都還開得起來。
+- **兩個賣場併成一頁「店內挖寶」`/records/`**：網路商品（Firestore `items`）與書店清單（`settings/shopInventory`，沒有就讀 `data/shop/inventory.json`）由 `dip-shop.js` 的 `merge` 併成 114 張，每張標「可線上訂」或「只在書店」。兩邊名字寫法不同的 8 張用 `SAME` 對照表（item id → Notion 頁面 id）。店主按「移至下架區」而書店清單還沒更新的，先從架上拿掉。
+- **第一個畫面的資料不等資料庫**：`data/shop/cards.json`（`scripts/build-shop-cards.mjs`，約 27 KB）＋建置時把分享資料寫進 HTML（`scripts/build-home-meta.mjs`）。誰都能讀的資料改用 `readPublic`／`readMany`／`listPublic`（一般網路請求）；會員自己的才用 Firestore 套件。`items` 只能用 `status == '庫存'` 查，不要拿掉這個條件。
+- **每張唱片有網址** `/?album=<短代號>`（`DipShop.albumCode`＝`cardIdOf` 的雜湊，22,302 張沒有重複；`cardIdOf`、`norm`、`keyOf` 不能改，改了舊連結全部失效）。
+- **上一頁一次退一層**：唱片頁、購物車、搜尋各算一層；玩法裡的每一步也算（`index.html` 的 `deep`／`stepIn`／`stepOut`，類型挑片走 `DipGenreTree` 的 `onDeeper`）。進下一步時呼叫 `stepIn(退回時要做的事)`，頁內的返回鈕呼叫 `stepOut()`，兩邊才會對得上；左上角的返回鍵一次離開整個玩法。心情選歌、猜你喜歡一題一層，出結果時用 `dropSteps` 收掉中間那幾層；往回退一律走 `goBack`（還沒退完又按一次不算，才不會一路退出網站）。頻率光譜「翻開專輯」那一步也由這裡記：`DipTune.configure({ hostSteps: true })` 之後，引擎（`dip-tune-fly.js`）就不再自己多記一頁；兩邊都記，上一頁會空按一次。藝人介紹小視窗（`DipArtistIntro.onOpen`／`onClose`）也記一步；`battle.html` 看畫面上開著什麼決定該有幾步，新增視窗時把 id 加進那一段的清單就好。長按上一頁一次退好幾步、小視窗開著時也算得對。
+- **重新整理之後回得去**：開機那段（`bootstrapView`）照瀏覽記錄存的 `view` 把唱片頁底下那一頁擺回來，捲動位置記在 `y`；底下是玩法的不擺（會再抽一張、還會出聲）。搜尋字記在 `q`、店內挖寶的篩選記在 `pick`，畫面跟那一格不一樣時由 `settle` 補回來。唱片頁連看幾張時，前一張捲到哪裡記在 `at`；開的是哪個視窗記在 `top`（按「下一頁」回到已經關掉的購物車那一步時會自動退回來，不會多一下空按；這種自動退回用 `_bounced` 標記，畫面不會被捲走）。`popstate` 裡「玩法裡退一層」要排在「只是關面板」前面，長按一次退兩步以上才會落在對的地方。
+- **可線上訂的有排序**（新上架在前／價格）；七天內上架或後台強制開的寫「新到」。整面一起看仍是亂數（店主裁定）。已經不在架上的連結寫「這張已經不在架上了」，只在書店的寫出清單日期。
+- **程式沒載到時有說明**：`#bootMsg`＋`bootFail()`（模組載入失敗、15 秒沒起來都會出現）；選片玩法斷線給「再試一次」，心情選歌不必重答。
+- **搜尋同一套規則**（`DipShop.hayOf`／`match`）：藝人與片名可以一起打、新舊字體互通、不計重音，店裡有的排前面。首頁、搜尋頁、店內挖寶三處共用；頻率光譜的比對規則照舊，只接上同一份新舊字體表（`configure({ fold: DipShop.foldKanji })`）。
+- **封面一律經過 `dip-cover.js`**：`DipCover.safe` 檢查網址、`thumb` 換成剛好夠大的那一檔。新寫的頁面要顯示封面也請走這支；對戰兩頁用 `coverCss()`（同一張牌各處同一檔，才不會閃）。
+- **店裡最慢的 36 張封面存一份在站上**（`data/shop/covers/`，`scripts/build-shop-covers.py` 產生並把名單寫進 `dip-cover.js` 的 `OWN`）：放在 coverartarchive 的要轉兩次網址、1–6 秒才來。**店裡新進貨之後跑一次**；忘了跑也不會壞，只是那幾張照舊慢。
+- **試聽索引切成 64 片**（`scripts/build-audio-shards.mjs`；演算法與 `dip-player.js` 要一致），按下試聽只抓 22–28 KB，不再抓整份 1.3 MB。
+- **購物車與結帳併成一頁**，存在裝置上、同時開兩個分頁會同步；送出前再核對一次庫存與價錢；收單服務 15 秒沒回音就停下來，請客人先別重送，再按一次仍是同一個訂單編號。
+- **清單沒讀到會自己再要**（`askAgain`：5／15／40 秒、網路回來、切回這一頁、換頁時；書店清單與封面檔也一樣），期間寫「現在查不到能不能線上訂」並給一顆「再查一次」。店內玩法的「再試一次」也是真的再要一次。
+- **送單途中的狀況**：核對庫存時剛賣掉、剛改價兩件都會講並更新整面牆；結果出來時購物車已經關掉的，會重新打開（`openCart(true)`）；清空的購物車送不出去；信箱的全形字、看不見的空白與尾端符號自動清掉，格式不對會標出來（欄位刻意用 `type="text"` 加 `inputmode="email"`：用 `type="email"` 的話瀏覽器會先把網域轉碼，就清不掉了）。
+- **IG 貼文抽到的唱片**（`realName`）：顯示、封面、收藏、抽卡紀錄的串流鈕一律用卡池的正式名字；卡池沒有的（`bare`）不查封面、不放試聽與串流，只放「看 Instagram 貼文」，才不會掛到同名的別張。IG 清單最多等 1.2 秒；卡池檔斷線時是「還不知道」（`undefined`），不能當成「卡池沒有」（`null`）記下來。名字對不上卡池的寫在 `REEL_CARD_ALIAS`。
+- **哪些結果有試聽**由 `previewable(r)` 決定，心情選歌、類型挑片、直接來一張共用；上面蓋著面板（購物車等）時不自動放。
+- **介紹回得慢時不會配錯張**：`showGpResult`／`showQuizResult` 回傳自己那筆結果，後續寫紀錄、分享、收藏都用它，不要再用全域的 `lastGpResult`。
+- **抽卡紀錄的串流鈕**改用 `streamingBtnsHtml`（四顆、查不到就灰），展開那一筆才去查。
+- **內部文件與工具腳本不再進網站**（`scripts/pages-build.sh`；dist 1,147 檔 100 MB → 946 檔 58 MB，其中 72 檔是上面說的店裡封面）。
+- **品味試煉的頂點牌改以卡池為準**（依 2026-11-04 裁定）：原本有 1,175 張一般卡被當成頂點，上線後平衡會變。
+- **抽卡紀錄先存名字、縮圖好了再補**（`saveToHistory`／`editHistory`），連著抽才不會互相蓋掉。結果頁的封面框（`resultCoverHtml`）底下墊一張印了藝人與片名的黑卡。
+- **已合進同一天早上上線的新版頻率光譜**（PR #672，見下一筆）：引擎只加了上面兩個設定（`hostSteps`、`fold`），玩法一行沒動。正式版的 `fitCover` 那一步在草稿拿掉了，封面一律由 `DipCover` 挑檔，存進唱片櫃與目錄的維持原網址；`build-tune-page.mjs` 的晚載名單拿掉橫幅與店名大圖，草稿已經沒有這兩樣。
+- 沒有動：五種選片的名稱、網址與規則；抽卡、收藏、特殊券記帳；單場對決與無止盡品味試煉的版面與字級（只加深灰字、開放兩指放大、手牌可用鍵盤選、跟著「減少動態」停）；頻率光譜的玩法；`/game-lab/`、`dip-tune.js`。
+- **建置腳本認得的字**：`build-tune-page.mjs`、`build-home-meta.mjs` 用字串替換 `index.html`，改到那幾行會讓部署停下來（腳本會說是哪一句）。改完 `index.html` 先跑一次 `bash scripts/pages-build.sh`。
+- **首頁不寫 `og:url`**（`build-home-meta.mjs`）：每張唱片的分享連結打開的都是首頁那份檔，寫死會讓臉書把每張都當成首頁；正本網址由網頁自己照網址填。
+- **登入失敗的提示**：對戰幾頁共用 `DipChar.loginFail(e)`（自己關掉視窗的不提示），新頁面也請走這支。
+- `functions/w/`：只給這個草稿分支的預覽站代轉後端用，而且只轉八條查詢；後端部署到 `ca5b351` 之後的版本就可以刪。
+- `dip-character.js` 開頭那段只在預覽站生效：每開一個新分頁第一次進遊戲會重置成新玩家（留著給店主測序章），重置時會保留購物車與抽卡紀錄。
+- **`/battle` 大廳的「規則」視窗**以前開在大廳底下看不到（正式站也是），層級改高了。`starmap-lab.html` 的兩支 three.js 程式都改用 `vendor/` 自己的檔。
+- **測正式站前先擋掉資料庫寫入**：12/22 早上到 12/23 凌晨（台北時間）正式目錄多了 625 筆寫入，時間與封面網址格式都對得上 `/tune-lab/` 的自動測試；有舊資料可比的 109 筆封面都還是同一張圖。這份草稿上線後，自動化瀏覽器、本機與預覽站都不再寫目錄；在那之前，測試請先擋掉 `firestore.googleapis.com` 的 `Write/channel`。
+- `functions/cover.js`：分享圖用，替兩個不給跨站取圖的圖床代取封面，只收白名單網域。
+- **驗證**（每一輪修正都在本機與預覽站各跑一次）：主要流程、玩法裡每一步的上一頁、不同尺寸 320–1440 px、字級 200%、只用鍵盤、減少動態、慢網路、程式載不到、資料庫全斷、同時兩個分頁、分享連結 47 條、店內 118 筆標價單原字搜尋全部找得到。最後再由一位沒參與修改的審查員把「已修」的 73 條逐條重測，挑出的 6 條與另外 7 個新問題也都處理了（對戰頁與頻率光譜的字級除外，留給店主決定）。交件前再由五位各看一塊（上一頁與重新整理、買東西與斷線、第一眼、報告裡每一句話），找到的也都處理了；最後兩位沒看過這批修改的審查員讀完整份差異，再找到 18 條，全部修掉並照原步驟重測。真機（iPhone／Android）、真的登入、訂單信寄達都還沒有人測過。測試時有幾次載到真的客服元件，客服後台可能多幾筆沒有訊息的訪客紀錄。
+- **上線前後要店主做的**：後端 `dip-vinyl-worker` 有三個修正（`ca5b351`、`568280c`、`8e8baed`）從 10 月起沒部署；其餘見報告頁。
+- 主要檔案：`index.html`、`site.css`、`dip-nav.js`／`.css`、`dip-shop.js`、`dip-cover.js`、`dip-player.js`、`dip-artist-intro.js`、`functions/`、`scripts/build-*.mjs`、`scripts/pages-build.sh`、`sw.js`、`_headers`、`_redirects`、`pvp.html`、`music-map.html`、`music-map-widget.js`、`dip-genre-tree.js`、`battle.html`、`roguelike.html`、`admin.html`、`dip-character.js`、`starmap-lab.html`、`vendor/three-r128-TrackballControls.js`（新檔）。
+
+### 2026-12-23｜dip-vinyl-shop｜頻率光譜換成「在星圖裡飛」：試用版正式上線到 /tune/，原本的備份好
+
+店主看過試用版第七批：「好 上線」；問清楚是「試用版換成正式版」。
+
+- **換了什麼**：主站（首頁點進去、`/tune/`、`/#tune`、店內模式）改載 **`dip-tune-fly.js`**（原 `dip-tune-lab.js` 改名，玩法照試用版第七批，一行邏輯都沒改）。**之後改頻率光譜改這支**，改完把 `index.html` 裡它的 `?v=` 加一。
+- **原本的那版**（面板第二版，v77）：完整備份在分支 **`backup/tune-panel-v2`**；檔案 `dip-tune.js` 也留在原處不動——遊戲「你家」的控制台（`game-lab/ui.js`）還在載它，不要改、不要刪（`TUNE_V` 不用再跟主站的號碼）。
+  **要換回去**：把 `index.html` 的 `<script src="dip-tune-fly.js?v=…">` 改回 `<script src="dip-tune.js?v=78">` 就好（演練過：開場、出聲、就這張、再抽、回星圖都正常）。
+- **正式版那五個毛病一起解決**：篩選滾筒轉向後字跑掉、翻開動畫中按 ↩ 跳到「找一張來聽」、喇叭關著撥 RADIO 沒反應、專輯頁封面抓十幾 MB 原始檔、資料庫沒回應時一直等。
+- **原本在產生器裡臨時改寫的，搬進 `index.html`**：先問星圖要試聽網址（`previewOf`）、翻開不預抓、最多等資料庫 6 秒（`hurry`）、等小表 3 秒＋封面改抓 1200 點版（`rowReady`、`fitCover`）、揭曉到一半按回去就作廢、`_continuePreview` 一律 true、`<audio>` 正在播就不重新武裝（只在頻率光譜）、一進來就在頻率光譜的不預載 60 張抽卡封面。
+- **`scripts/build-tune-page.mjs`**：只有直接開 `/tune/` 的才把橫幅、店名大圖、客服、試聽總表延到第一首出聲後（`__tuneWait`／`__tuneOpen`）；對不上、改壞都只印一行，不擋部署；換回舊引擎時自動不延後（舊引擎不會放行，會 45 秒沒聲音）。小表也在這裡切到 `dist/tune/t/`（`scripts/build-tune-table.mjs`，原 `build-tune-lab-table.mjs`）。
+- **`/tune-lab/`** 變成轉址頁，轉到 `/tune/`（`?q=` 照帶）；`build-tune-lab-page.mjs` 刪掉。`sw.js` 不存五百個小表。「只看我的唱片櫃」的開關沿用正式版的記憶鍵 `dipTuneMine`。
+- **小表要記得更新**：試聽與座標部署時直接讀正式資料；封面縮圖、那句介紹、歌名是紀錄檔（`batch-progress/tune-lab/fly-record.json`、`fly-songs.json`），上架或改封面、改介紹後要重跑，步驟寫進 `ALBUM_ONBOARDING.md` §10.5。
+- **彩蛋**：洋流號與投票拉霸 11/27 已自動下架，新版沒有搬（程式在備份裡）。
+- **驗證**：新頁面與試用版那頁、新引擎與舊檔逐行比對，只差名稱、標題、路徑。回歸 25 項、假 iPhone 環境 14 支、11 種轉法、WebKit 7 支、資料庫不回、亂按機器人 4 個種子 25 串 0 問題。新測的路：從首頁點進去（手機、桌機）、店內模式、`/#tune`、`/tune-lab/?q=`、離線；開過頻率光譜後「直接來一張」連抽三次試聽音量正常；遊戲「你家」控制台 e2e 11/11；換回舊引擎的演練。（本機測專輯頁的介紹會顯示「暫無介紹」，是 Worker 不收 127.0.0.1，舊站也一樣。）
+- 主要檔案：`dip-tune-fly.js`、`index.html`、`scripts/build-tune-page.mjs`、`scripts/build-tune-table.mjs`、`scripts/pages-build.sh`、`sw.js`、`tune-lab/index.html`。
 
 ### 2026-12-22｜dip-vinyl-shop｜試用版「在星圖裡飛」第七批：轉的時候飛出星雲、轉到再飛進去，調頻聲接回來（只動 /tune-lab/）
 

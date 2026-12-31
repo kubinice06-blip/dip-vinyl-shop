@@ -1,0 +1,92 @@
+/* 全站共用的頂欄與導覽（2026-12-23）。index.html 直接寫在 HTML 裡；品味生死鬥大廳與音樂地圖由 dip-nav.js 插入。
+   手機：黑色頂欄＋固定在畫面底部的五格；900px 以上：五格併進頂欄。
+   注意：.site-top 不可加 transform／filter／backdrop-filter，裡面那條 position:fixed 的導覽會改以它為準、跑回上面。 */
+:root {
+  --cream: #eadccb;                                  /* 招牌字的米色，取自 logo-tc.png */
+  --top-h: 56px;
+  --tab-h: 60px;
+  --nav-font: 'Space Mono', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', monospace;
+}
+.site-top, .site-top * { box-sizing: border-box; }
+.site-top {
+  position: sticky; top: 0; z-index: 90;
+  display: flex; align-items: center; gap: 12px;
+  min-height: calc(var(--top-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(8px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  background: #111; color: var(--cream);
+  font-family: var(--nav-font); font-size: 13px; line-height: 1.4; letter-spacing: 0;
+}
+.site-top a { color: inherit; text-decoration: none; }
+.site-logo { flex: none; display: flex; align-items: center; min-height: 44px; }
+.site-logo img { display: block; width: 134px; height: 36px; }
+
+.site-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background: #fff; color: #111; border-top: 1px solid #111;
+}
+.nav-item {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-height: var(--tab-h); padding: 6px 0 4px;
+  font-size: 12px; line-height: 1.34; text-align: center; overflow-wrap: anywhere; -webkit-tap-highlight-color: transparent;
+}
+.nav-item.on { font-weight: 700; }
+.nav-item.on::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 4px; background: currentColor; }
+.nav-ico { display: flex; align-items: center; justify-content: center; height: 32px; }
+.nav-ico svg { display: block; }
+body.has-nav { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom)); }
+
+.topbar-right { margin-left: auto; display: flex; align-items: center; min-width: 0; }
+.cart-btn { flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0 8px; font: inherit; color: inherit; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.cart-count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; background: var(--cream); color: #111; font-size: .75rem; font-weight: 700; }
+@media (hover: hover) { .cart-btn:hover { text-decoration: underline; text-underline-offset: 4px; } }
+
+@media (max-width: 340px) { .nav-item { font-size: 11px; } }
+@media (hover: hover) { .nav-item:hover .nav-name { text-decoration: underline; text-underline-offset: 5px; } }
+
+@media (min-width: 900px) {
+  :root { --top-h: 72px; }
+  .site-top { gap: 32px; padding-left: max(24px, calc((100vw - 1200px) / 2)); padding-right: max(16px, calc((100vw - 1200px) / 2 - 8px)); }
+  .site-logo img { width: 164px; height: 44px; }
+  .site-nav { position: static; display: flex; gap: 4px; padding: 0; background: none; color: var(--cream); border: 0; }
+  .nav-item { flex-direction: row; gap: 10px; min-height: var(--top-h); padding: 0 10px; font-size: 15px; line-height: 20px; white-space: nowrap; }
+  /* 圖示是店主畫的黑線稿，墊米色底才不會在黑底上變成反白 */
+  .nav-ico { width: 36px; height: 36px; background: var(--cream); color: #111; }
+  .nav-ico svg { max-width: 30px; max-height: 30px; }
+  .nav-item.on::before { top: auto; bottom: 0; left: 8px; right: 8px; }
+  body.has-nav { padding-bottom: 0; }
+}
+@media (min-width: 900px) and (max-width: 1079px) {   /* 放不下圖示時只留文字 */
+  .site-top { gap: 16px; }
+  .nav-ico { display: none; }
+}
+/* 手機橫放：上下兩條都壓扁，不然只剩一條縫看內容；太窄的（分割畫面）底下維持圖上字下，並排會疊字 */
+@media (max-height: 480px) and (max-width: 899px) {
+  :root { --top-h: 44px; }
+  .site-logo img { width: 104px; height: 28px; }
+}
+@media (max-height: 480px) and (min-width: 560px) and (max-width: 739px) {
+  :root { --tab-h: 44px; }
+  .nav-item { flex-direction: row; gap: 6px; padding: 0; }
+  .nav-ico { height: 24px; }
+  .nav-ico svg { height: 24px; width: auto; }
+}
+/* 橫放而且夠寬：五個分頁併進頂欄（只留文字），底下那條收掉 */
+@media (max-height: 480px) and (min-width: 740px) and (max-width: 899px) {
+  :root { --tab-h: 0px; }
+  .site-top { gap: 8px; }
+  .site-nav { position: static; display: flex; padding: 0; background: none; color: var(--cream); border: 0; }
+  .nav-item { min-height: var(--top-h); padding: 0 8px; font-size: 13px; white-space: nowrap; }
+  .nav-ico { display: none; }
+  .nav-item.on::before { top: auto; bottom: 0; left: 8px; right: 8px; }
+}
+/* 你的收藏的三個子分頁：唱片櫃與抽卡紀錄在 index.html，音樂地圖是另一份文件，三邊共用這一段 */
+.mine-head, .mine-head * { box-sizing: border-box; }
+.mine-head { max-width: 1248px; margin: 0 auto; padding-top: 20px; color: #111; font-family: var(--nav-font); line-height: 1.6; letter-spacing: 0; }
+.mine-head .view-title { margin: 0; padding: 0 var(--pad, 16px); font-size: 20px; line-height: 1.4; font-weight: 700; }
+.mine-tabs { display: grid; grid-template-columns: repeat(3, 1fr); margin: 8px var(--pad, 16px) 0; border-bottom: 1px solid #ddd; }
+.mine-tabs a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: #111; font-size: 14px; text-decoration: none; }
+.mine-tabs a.on { border-bottom-color: #111; font-weight: 700; }
+@media (min-width: 900px) { .mine-head { padding-top: 32px; } .mine-head .view-title { font-size: 26px; } .mine-tabs { grid-template-columns: repeat(3, 180px); } }
+@media print { .site-top { display: none; } }

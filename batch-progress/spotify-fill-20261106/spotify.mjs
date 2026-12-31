@@ -15,6 +15,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { normalize, titleMatch, nameVariants, langOf, stripEdition } from './match.mjs';
+import { spotifyToken } from '../../scripts/spotify-token.mjs';
 const D = path.dirname(fileURLToPath(import.meta.url)) + '/';
 const ROOT = path.resolve(D, '..', '..');
 const [budgetArg, mode] = process.argv.slice(2);
@@ -30,14 +31,14 @@ const todo = JSON.parse(fs.readFileSync(D + 'missing.json', 'utf8')).filter(m =>
 console.log(`todo ${todo.length}, budget ${BUDGET}, mode ${mode || 'worker-app'}`);
 
 let token = '';
-function getToken() {
+async function getToken() {
   if (mode === 'own') {
     const out = execFileSync('curl', ['-s', '-X', 'POST', '-H', 'Content-Type: application/x-www-form-urlencoded', '-d', 'grant_type=client_credentials', 'https://accounts.spotify.com/api/token']).toString();
     token = JSON.parse(out).access_token || '';
-  } else token = JSON.parse(execFileSync('curl', ['-s', 'https://dip-vinyl-worker.kubinice06.workers.dev/spotify-token']).toString()).access_token || '';
+  } else token = await spotifyToken();
   if (!token) throw new Error('no token');
 }
-getToken();
+await getToken();
 
 const clean = s => String(s || '').replace(/[《》「」『』〈〉"“”]/g, ' ').replace(/\s+/g, ' ').trim();
 let used = 0, linked = 0, stop = '', consecutiveErr = 0;
@@ -46,7 +47,7 @@ async function search(q, lang) {
   for (let i = 0; i < 2; i++) {
     used++;
     const r = await fetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(q)}&type=album&limit=10&market=TW`, { headers: { Authorization: 'Bearer ' + token, 'Accept-Language': lang } });
-    if (r.status === 401) { getToken(); continue; }
+    if (r.status === 401) { await getToken(); continue; }
     if (r.status === 429) {
       // 短暫限流（retry-after ≤ 120 秒，11-16 遇過 23 秒）就等一下再查；長的（日配額鎖）才停
       const ra = +(r.headers.get('retry-after') || 0);

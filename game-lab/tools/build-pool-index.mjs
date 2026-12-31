@@ -63,7 +63,9 @@ export function poolIndexProblems(cards) {
   try {
     const seed = JSON.parse(fs.readFileSync(path.join(ROOT, 'seed_cards.json'), 'utf8'));
     const have = new Set(seed.map(r => catalogId(r[0], r[1])));
-    const lost = ids.filter(id => !have.has(id));
+    // 主站 2026-12-25 把這三張古典卡改掛演奏者；遊戲的 id 不跟著改（舊存檔認這個），新名字還在卡池就算找得到
+    const RENAMED = { 'erik satie|vexations': 'stéphane ginsburgh|satie: 42 vexations (1893)', 'george antheil|ballet mécanique': 'gil rose|antheil: ballet mécanique', 'ruth crawford seeger|portrait': 'oliver knussen|crawford seeger: portrait' };
+    const lost = ids.filter(id => !have.has(id) && !have.has(RENAMED[id]));
     if (lost.length) probs.push(`${lost.length} 張主站卡池（seed_cards.json）找不到，主站不會出「帶去店裡對決」：${lost.slice(0, 5).join('、')}`);
   } catch (e) { probs.push('seed_cards.json 讀不到：' + e.message); }
   return probs;

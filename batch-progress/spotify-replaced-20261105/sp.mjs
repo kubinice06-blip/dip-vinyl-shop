@@ -1,11 +1,12 @@
 import fs from 'node:fs';
+import { spotifyToken } from '../../scripts/spotify-token.mjs';
 const F = 'batch-progress/spotify-replaced-20261105/replaced.json';
 const rows = JSON.parse(fs.readFileSync(F, 'utf8'));
 // 主線逐張判定為「同一張、只差寫法或版本後綴」者（理由見 rulings.md）
 const ACCEPT = ['Duke Ellington|Masterpieces by Ellington', 'Ella Fitzgerald|Mack the Knife: Ella in Berlin', 'James Brown|Sex Machine',
   'Mikey Dread|African Anthem: The Mikey Dread Show Dubwise', 'Ohbliv|Rugged Tranquility', 'Robert Glasper|Covered', 'S.E.S.|S.E.S.',
   'Stephen Sondheim|Sweeney Todd: The Demon Barber of Fleet Street', 'Triana|El patio', '大滝詠一|NIAGARA MOON', 'Hang Raiji|Hang Raiji'];
-const tok = (await (await fetch('https://dip-vinyl-worker.kubinice06.workers.dev/spotify-token')).json()).access_token;
+const tok = await spotifyToken();
 const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9぀-ヿ㐀-鿿]/g, '');
 for (const r of rows) {
   if (!ACCEPT.includes(`${r.artist}|${r.album}`) || r.sp) continue;

@@ -1,0 +1,6 @@
+import fs from 'node:fs';const f='batches/artist/cache/ar-d-942-wiki.json';const a=JSON.parse(fs.readFileSync(f));
+const KEEP=/early|life|background|biograph|career|style|music|legacy|influence|death|personal|reception|crisis|relig/i,DROP=/discograph|see also|reference|external|note|bibliograph|further/i;
+for(const[k,t]of[['pyotr ilyich tchaikovsky','Pyotr Ilyich Tchaikovsky'],['anton bruckner','Anton Bruckner']]){const j=await(await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({format:'json',formatversion:2,action:'query',prop:'extracts|pageprops',explaintext:1,redirects:1,titles:t,ppprop:'wikibase_item'}),{headers:{'User-Agent':'dip-vinyl-shop/1.0 ( https://github.com/kubinice06-blip/dip-vinyl-shop )'}})).json();const p=j.query.pages[0];const parts=p.extract.split(/\n(?===+ )/);let o=parts[0].trim();for(const x of parts.slice(1)){const h=(x.match(/^=+\s*(.+?)\s*=+/)||[])[1]||'';if(DROP.test(h)||!KEEP.test(h))continue;o+='\n'+x.trim();if(o.length>9000)break}
+const r=a.find(x=>x.key===k);r.en={title:p.title,url:'https://en.wikipedia.org/wiki/'+encodeURIComponent(p.title.replace(/ /g,'_')),match:'exact',albumHits:0,text:o.slice(0,9000)};console.log(k,r.en.text.length,p.pageprops.wikibase_item,JSON.stringify(r.wikidata))
+r.wikidata=null}
+fs.writeFileSync(f,JSON.stringify(a,null,1)+'\n');

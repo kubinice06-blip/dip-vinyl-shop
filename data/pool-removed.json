@@ -5,6 +5,21 @@
    "at": "2026-11-05",
    "count": 1042,
    "why": "店主：雀躍／放鬆太多，移出不重要的唱片；名單與保留見 batch-progress/prune-20261105/"
+  },
+  "classical-20261225": {
+   "at": "2026-12-26",
+   "count": 7,
+   "why": "古典整理：作曲家掛名、又跟池裡既有錄音重複或查不到演奏者的卡；理由見 batch-progress/classical-20261225/removed-seed-rows.json"
+  },
+  "owner-20261226": {
+   "at": "2026-12-26",
+   "count": 1,
+   "why": "店主指示移除"
+  },
+  "card-fix-20261231": {
+   "at": "2026-12-31",
+   "count": 3,
+   "why": "店主同意：同一張專輯兩張卡，留一張；理由見 batch-progress/card-fix-20261231/README.md"
   }
  },
  "entries": [
@@ -6259,6 +6274,72 @@
    "artist": "Seahawks",
    "album": "Eyes of the Moon",
    "batch": "prune-20261105"
+  },
+  {
+   "key": "ludwigvanbeethoven|pianoconcertono3incminor",
+   "artist": "Ludwig van Beethoven",
+   "album": "Piano Concerto no. 3 in C minor",
+   "batch": "classical-20261225"
+  },
+  {
+   "key": "mauriceravel|bolero",
+   "artist": "Maurice Ravel",
+   "album": "Bolero",
+   "batch": "classical-20261225"
+  },
+  {
+   "key": "claudedebussy|francksonatainamajordebussysonatano3",
+   "artist": "Claude Debussy",
+   "album": "Franck: Sonata in A major / Debussy: Sonata no. 3",
+   "batch": "classical-20261225"
+  },
+  {
+   "key": "ludwigvanbeethoven|fidelio",
+   "artist": "Ludwig van Beethoven",
+   "album": "Fidelio",
+   "batch": "classical-20261225"
+  },
+  {
+   "key": "ludwigvanbeethoven|symphonyno7",
+   "artist": "Ludwig van Beethoven",
+   "album": "Symphony no. 7",
+   "batch": "classical-20261225"
+  },
+  {
+   "key": "pérotin|perotin",
+   "artist": "Pérotin",
+   "album": "Perotin",
+   "batch": "classical-20261225"
+  },
+  {
+   "key": "annaþorvaldsdóttir|aerial",
+   "artist": "Anna Þorvaldsdóttir",
+   "album": "AERIAL",
+   "batch": "classical-20261225"
+  },
+  {
+   "key": "daviddaniels|handeloperaticarias",
+   "artist": "David Daniels",
+   "album": "Handel: Operatic Arias",
+   "batch": "owner-20261226"
+  },
+  {
+   "key": "isaachayes|shaft",
+   "artist": "Isaac Hayes",
+   "album": "Shaft",
+   "batch": "card-fix-20261231"
+  },
+  {
+   "key": "otisredding|thedictionaryofsoul",
+   "artist": "Otis Redding",
+   "album": "The Dictionary of Soul",
+   "batch": "card-fix-20261231"
+  },
+  {
+   "key": "王菲fayewong|浮躁",
+   "artist": "王菲 Faye Wong",
+   "album": "浮躁",
+   "batch": "card-fix-20261231"
   }
  ]
 }

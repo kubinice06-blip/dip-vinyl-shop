@@ -1,0 +1,409 @@
+{
+ "manifest": "onboarding-manifest-newtone-b06.json",
+ "albums": {
+  "cover6:sasha renkas|safe place": {
+   "n": 1,
+   "artist": "Sasha Renkas",
+   "album": "Safe Place",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:43.347Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:benoit b|kismet": {
+   "n": 2,
+   "artist": "Benoit B",
+   "album": "Kismet",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:38.708Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:ogawa & tokoro|mutual mutation": {
+   "n": 3,
+   "artist": "Ogawa & Tokoro",
+   "album": "Mutual Mutation",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:37.847Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:brian ellis|lifetime supply": {
+   "n": 4,
+   "artist": "Brian Ellis",
+   "album": "Lifetime Supply",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:39.071Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:dfalt|dfalt": {
+   "n": 5,
+   "artist": "Dfalt",
+   "album": "Dfalt",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:53.401Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:gifted & blessed|heard and unheard": {
+   "n": 6,
+   "artist": "Gifted & Blessed",
+   "album": "Heard and Unheard",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:39.230Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:werkha|unsung irregular": {
+   "n": 7,
+   "artist": "Werkha",
+   "album": "Unsung Irregular",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:21:15.590Z",
+   "id": "2V3muxL57SZH8l8znB00ID",
+   "name": "Unsung Irregular",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Unsung Irregular，2025）",
+   "writtenAt": "2026-12-28T01:38:16.413Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1669220337_10.jpg",
+    "rgMbid": "de96d4e3-fb5e-43c3-9223-1156761d189f",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:lambent|smoothness extract (deep night at ishigaki)": {
+   "n": 8,
+   "artist": "Lambent",
+   "album": "Smoothness Extract (Deep Night At Ishigaki)",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:40.695Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:uji|timebeing": {
+   "n": 9,
+   "artist": "UJI",
+   "album": "Timebeing",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:39.736Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:pyramid vritra|the story of marsha lotus": {
+   "n": 10,
+   "artist": "Pyramid Vritra",
+   "album": "The Story Of Marsha Lotus",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:22:22.714Z",
+   "note": "主線看過：盤名、歌手、年份與曲目對得上",
+   "id": "1Kta9MvuWTtCTXiNOANlWX",
+   "name": "The Story Of Marsha Lotus",
+   "reviewed": true,
+   "via": "musicbrainz",
+   "writtenAt": "2026-12-28T01:38:16.413Z",
+   "before": {
+    "imageUrl": "https://coverartarchive.org/release-group/8da02dbf-d044-44bc-82e8-65380f05373d/front-500",
+    "rgMbid": "8da02dbf-d044-44bc-82e8-65380f05373d",
+    "coverSource": "coverartarchive"
+   }
+  },
+  "cover6:misha sultan|roots": {
+   "n": 11,
+   "artist": "Misha Sultan",
+   "album": "Roots",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:49.107Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:radart|blips & bleeps": {
+   "n": 12,
+   "artist": "Radart",
+   "album": "Blips & Bleeps",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:43.997Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:teebs|estara": {
+   "n": 13,
+   "artist": "Teebs",
+   "album": "Estara",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:46.432Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:subliminal calm|subliminal calm": {
+   "n": 14,
+   "artist": "Subliminal Calm",
+   "album": "Subliminal Calm",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:58.568Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:alek lee|cold feet": {
+   "n": 15,
+   "artist": "Alek Lee",
+   "album": "Cold Feet",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:12.747Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:alek lee|blue bird": {
+   "n": 16,
+   "artist": "Alek Lee",
+   "album": "Blue Bird",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:49.740Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:torn hawk|time is a scam": {
+   "n": 17,
+   "artist": "Torn Hawk",
+   "album": "TIME IS A SCAM",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:50.818Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:chimp beams|slowly": {
+   "n": 18,
+   "artist": "Chimp Beams",
+   "album": "Slowly",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:51.337Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:lost weekend|down the road": {
+   "n": 19,
+   "artist": "Lost Weekend",
+   "album": "Down The Road",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:52.043Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:the purge of tomorrow|the other side of devastation": {
+   "n": 20,
+   "artist": "The Purge Of Tomorrow",
+   "album": "The Other Side of Devastation",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:55.288Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:material things|2015-2020": {
+   "n": 21,
+   "artist": "Material Things",
+   "album": "2015-2020",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:56.585Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:michal turtle|same songs, different room": {
+   "n": 22,
+   "artist": "Michal Turtle",
+   "album": "Same Songs, Different Room",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:02.981Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:haramia tapes|daydreaming": {
+   "n": 23,
+   "artist": "Haramia Tapes",
+   "album": "Daydreaming",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:34:57.421Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:downstairs people|underground pop": {
+   "n": 24,
+   "artist": "Downstairs People",
+   "album": "Underground Pop",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:05.099Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:mahbie|space brothers": {
+   "n": 25,
+   "artist": "Mahbie",
+   "album": "Space Brothers",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:00.612Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:f.s. blumm|kiss dance kiss": {
+   "n": 26,
+   "artist": "F.S. Blumm",
+   "album": "Kiss Dance Kiss",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:21:39.259Z",
+   "id": "3D741th2iXdYLjR5z0hpzo",
+   "name": "Kiss Dance Kiss",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Kiss Dance Kiss，2022）",
+   "writtenAt": "2026-12-28T01:38:16.413Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1959240727_10.jpg",
+    "rgMbid": "83fb3d82-1882-422f-a21c-ff5fac742cd6",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:whizz vienna|the souloist": {
+   "n": 27,
+   "artist": "Whizz Vienna",
+   "album": "The Souloist",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:01.453Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:冥丁|古風 ⅱ": {
+   "n": 28,
+   "artist": "冥丁",
+   "album": "古風 Ⅱ",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:08.439Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:yogtze|yogtze": {
+   "n": 29,
+   "artist": "Yogtze",
+   "album": "Yogtze",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:06.739Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:samuel rohrer|continual decentering": {
+   "n": 30,
+   "artist": "Samuel Rohrer",
+   "album": "Continual Decentering",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:28.631Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:gianni brezzo|tak €2": {
+   "n": 31,
+   "artist": "Gianni Brezzo",
+   "album": "Tak €2",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:07.239Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:mr. käfer & phlocalyst|now / again": {
+   "n": 32,
+   "artist": "Mr. Käfer & Phlocalyst",
+   "album": "Now / Again",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:15.408Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:baleine 3000|the nap": {
+   "n": 33,
+   "artist": "Baleine 3000",
+   "album": "The Nap",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:10.928Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:inventing masks|2nd": {
+   "n": 34,
+   "artist": "Inventing Masks",
+   "album": "2nd",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:18.394Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:mika vainio|reat": {
+   "n": 35,
+   "artist": "Mika Vainio",
+   "album": "Reat",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:22.714Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:tarotplane|the ektachrome dawn": {
+   "n": 36,
+   "artist": "Tarotplane",
+   "album": "The Ektachrome Dawn",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:17.246Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:rando arand|child of the internet": {
+   "n": 37,
+   "artist": "Rando Arand",
+   "album": "Child of the Internet",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:21:55.766Z",
+   "id": "10BKbBbefoJfb4RHlC89Yc",
+   "name": "Child of the Internet",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Child of the Internet，2025）",
+   "writtenAt": "2026-12-28T01:38:16.413Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a1130782450_10.jpg",
+    "rgMbid": "21284c52-eb17-496c-a435-a0a4e5507b31",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:guohan|lost sound book": {
+   "n": 38,
+   "artist": "Guohan",
+   "album": "Lost Sound Book",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:20.441Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:doctor bionic|sacrifice": {
+   "n": 39,
+   "artist": "Doctor Bionic",
+   "album": "Sacrifice",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:22:00.120Z",
+   "id": "3lFuGv4PUoyxsRtdti8UMm",
+   "name": "Sacrifice",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Sacrifice，2023）",
+   "writtenAt": "2026-12-28T01:38:16.413Z",
+   "before": {
+    "imageUrl": "https://f4.bcbits.com/img/a0741554067_10.jpg",
+    "rgMbid": "ac4dcd76-2afd-4aef-ac21-a283039047e8",
+    "coverSource": "bandcamp"
+   }
+  },
+  "cover6:alien d|for the early hours of a world in bloom": {
+   "n": 40,
+   "artist": "Alien D",
+   "album": "For the Early Hours of a World in Bloom",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:25.014Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:len leise|ing": {
+   "n": 41,
+   "artist": "Len Leise",
+   "album": "ING",
+   "status": "linked",
+   "checkedAt": "2026-12-28T01:22:03.311Z",
+   "id": "7DRgSNp7dUDIvTY5nwcTyd",
+   "name": "Ing",
+   "via": "musicbrainz",
+   "reviewed": false,
+   "note": "自動：盤名與歌手完全相同（Ing，2016）",
+   "writtenAt": "2026-12-28T01:38:16.413Z",
+   "before": {
+    "imageUrl": "https://coverartarchive.org/release-group/75331629-6b73-486e-8412-1653aca7da5d/front-500",
+    "rgMbid": "75331629-6b73-486e-8412-1653aca7da5d",
+    "coverSource": "coverartarchive"
+   }
+  },
+  "cover6:kixnare|asteria": {
+   "n": 42,
+   "artist": "Kixnare",
+   "album": "Asteria",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:20.948Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  },
+  "cover6:five green moons|moon 2": {
+   "n": 43,
+   "artist": "Five Green Moons",
+   "album": "Moon 2",
+   "status": "deferred",
+   "checkedAt": "2026-12-28T01:35:27.164Z",
+   "note": "Spotify 額度不夠，還沒搜"
+  }
+ }
+}

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心情選歌新版試玩</title>
+<meta name="claude:search" content="測心情的心理測驗小遊戲。唱盤一邊轉一邊問三題，看玩的人在哪一題停最久、有沒有改答案，唱針就跳在那一題，再往下問兩題，最後說出現在的心情，配一張唱片。旁邊兩個分頁可以直接改題目跟內文，打字就存。黑底星空、像素字。">
+<style>
+/*CSS*/
+
+/* ── 下面只有試玩頁有 ── */
+#pick{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center;white-space:nowrap;font:400 15px/1.4 var(--px);color:var(--dim)}
+#pick button{min-height:44px;min-width:27px;padding:0;font:400 15px/1.4 var(--px);color:var(--dim)}
+#pick [aria-pressed=true]{color:var(--hot);text-decoration:underline;text-underline-offset:6px}
+#pick .mx{flex:none;padding:0 6px}
+.nav{display:flex;justify-content:space-between;gap:18px;margin-top:-16px;max-width:540px;font:400 15px/1.4 var(--px);color:var(--dim)}
+.nav button{min-height:44px}
+#fixq{color:var(--hot);margin-left:auto}
+#old{margin:26px auto 0;width:100%;max-width:540px}
+#old summary{min-height:44px;font-size:15px;color:var(--dim)}
+
+/* 牌 */
+.back{display:block;width:100%;aspect-ratio:72/100;image-rendering:pixelated}
+#one{width:min(16svh,180px);justify-self:center;margin-inline:auto}
+.card{position:relative;width:var(--w);margin-inline:auto;background:#e9e2c8;color:var(--dark);padding:calc(var(--w)*.045);font-family:var(--px);text-align:center;box-shadow:0 0 0 2px #0b0a08,0 0 0 4px #b99a4e,0 18px 40px #000a}
+.card::before{content:'';position:absolute;inset:calc(var(--w)*.02);border:1px solid #b99a4e;pointer-events:none}
+.card small,.card b{display:grid;place-items:center;font-weight:400;line-height:1.2}
+.card small{height:calc(var(--w)*.115);font-size:max(11px,calc(var(--w)*.064));letter-spacing:.12em}
+.card b{min-height:calc(var(--w)*.17);font-size:max(12px,calc(var(--w)*.078));text-wrap:balance;overflow-wrap:anywhere}
+.card .im{width:100%;outline:2px solid #17130a}
+
+/* 解牌 */
+#res{display:grid;gap:18px}
+#big{--w:min(58vw,236px,32svh)}
+.by{font:400 15px/1.5 var(--px);color:var(--dim);text-align:center}
+#mean{margin-top:14px;font:400 clamp(30px,8vw,40px)/1.25 var(--px);color:#fff3c8;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
+@supports(width:1cqw){#tell{container-type:inline-size}#mean{font-size:min(clamp(30px,8vw,40px),calc(100cqw/var(--n,9)/1.09))}} /* 像素字一格是 1.083 個字寬；最長那段放得進一行，句號才不會掉到下一行 */
+#say{margin-top:20px;display:grid;gap:14px;font:400 16px/1.85 var(--sans);color:#f1ebd6;text-wrap:pretty}
+.go2{display:grid;gap:10px;margin-top:18px}
+.go2 button{min-height:52px;font:400 18px/1 var(--px);border:2px solid var(--line)}
+.go2 button:first-child{background:#fff3c8;color:var(--dark);border-color:#fff3c8}
+.two{display:flex;gap:28px}
+.flag{display:block;min-height:44px;margin-top:4px;font:400 16px/1.4 var(--px);color:var(--hot)}
+
+/* 分頁 */
+#tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);background:var(--low);border-bottom:2px solid var(--line);padding-inline:max(0px,calc((100vw - 980px)/2))}
+#tabs a{min-height:50px;display:grid;place-items:center;font:400 18px/1.2 var(--px);color:var(--dim);text-decoration:none}
+#tabs a[aria-current]{background:#fff3c8;color:var(--dark)}
+#tabs a:focus-visible{outline:3px solid var(--hot);outline-offset:-3px}
+
+/* 改字 */
+.edit{padding:28px max(16px,calc((100vw - 760px)/2)) 72px}
+.edit h2{font:400 clamp(26px,6.6vw,34px)/1.25 var(--px);color:#fff3c8;text-wrap:balance}
+.edit h2+p{margin-top:8px;max-width:36em}
+.edit h2.more{margin-top:52px}
+.item{padding:24px 0;border-bottom:2px solid var(--line);scroll-margin-top:60px}
+.was{margin-top:14px;color:var(--dim);font:400 15px/1.7 var(--sans)}.was b{display:block;font-weight:400;color:var(--hot)}
+.item.no .f,.item.no .im{opacity:.35}
+.item h3{font:400 17px/1.4 var(--px);color:var(--dim);margin-bottom:8px}
+.lab{display:block;margin:10px 0 4px;font-size:14px;line-height:1.5;color:var(--dim)}
+.f{display:block;width:100%;margin:0;padding:10px 12px;resize:none;overflow:hidden;font:400 17px/1.75 'PingFang TC','Noto Sans TC','Microsoft JhengHei',system-ui,sans-serif;color:#f1ebd6;background:#0d0c11;border:2px solid var(--line);border-radius:0;-webkit-appearance:none;appearance:none}
+.f::placeholder{color:#8d8466}
+.f:focus{outline:0;border-color:var(--hot)}
+.f.ed{color:var(--hot)}
+.f+.f{margin-top:8px}
+.f.big{font:400 21px/1.45 var(--px)}
+.f.opt{font:400 18px/1.4 var(--px)}
+.four{display:grid;gap:8px;margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.four .f+.f{margin-top:0}
+.acts{display:flex;justify-content:space-between;gap:16px;margin-top:6px}
+.acts button{min-height:44px;font:400 15px/1.4 var(--px);color:var(--dim)}
+.acts [data-act=no][aria-pressed=true]{color:var(--hot)}
+.cd{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:center}
+.cd .im{width:76px}
+.cd h3{margin:0;color:#fff3c8}
+.edit details{border-bottom:2px solid var(--line)}
+.edit details .item:last-child{border-bottom:0}
+summary em{margin-left:auto;font-style:normal;font-size:15px;color:var(--hot)}
+#bar{position:sticky;bottom:0;display:flex;gap:14px;align-items:center;justify-content:space-between;min-height:48px;padding:8px max(16px,calc((100vw - 760px)/2));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));background:var(--low);border-top:2px solid var(--line);font-size:15px;line-height:1.4}
+#bar button{flex:none;min-height:44px;padding:0 16px;background:var(--hot);color:var(--dark);font:400 17px/1 var(--px)}
+#paste{position:fixed;inset:66px 16px 90px;z-index:9;width:auto;padding:12px;font:16px/1.5 var(--sans);color:var(--ink);background:#0d0c11;border:2px solid var(--hot)}
+#res.hb{grid-template-columns:minmax(0,1fr);max-width:640px;margin-inline:auto}
+.hb #big,#tell>.by:is(.hb *){display:none}
+.rec{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:8px;padding-top:22px;border-top:2px solid var(--line)}
+.rec .card{--w:min(36vw,190px);margin:4px}
+.hb .go2{margin-top:34px}
+@media(min-width:900px){
+ .nav{margin-inline:auto}
+ #res{grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center;max-width:860px;margin-inline:auto}
+ #res.hb{grid-template-columns:minmax(0,1fr);max-width:640px}
+ #big{--w:300px}
+ .by,#mean{text-align:left}
+}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .34s ease-out}@keyframes pop{from{transform:rotateY(90deg)}}}
+</style>
+</head>
+<body>
+<nav id="tabs" aria-label="分頁"><a href="#play">玩</a><a href="#questions">改題目</a><a href="#readings">改內文</a></nav>
+<section id="game">
+  <div class="top"><h1>心情選歌</h1><button type="button" id="snd" aria-pressed="true">聲音：開</button><span id="step"></span></div>
+  <div class="play" id="stage">
+<!--GAME-->
+    <div class="nav" id="nav" hidden><button type="button" id="back" hidden>← 上一題</button><button type="button" id="fixq">改這題</button></div>
+    <div id="one" hidden><canvas class="back" width="72" height="100" role="img" aria-label="一張蓋著的牌，每答一題亮一顆星"></canvas></div>
+    <div id="res" hidden>
+      <div id="big"></div>
+      <div id="tell">
+        <p class="by" id="by"></p>
+        <h2 id="mean"></h2>
+        <div id="say" aria-live="polite"></div>
+        <div class="go2"><button type="button" id="again">再算一次</button><button type="button" id="same">同樣的答案，換一張</button></div>
+        <div class="two"><button type="button" class="flag" id="bad" aria-pressed="false">這份不行</button><button type="button" class="flag" id="flag">改這一份</button></div>
+      </div>
+    </div>
+  </div>
+  <details id="old"><summary>以前的玩法</summary><div id="pick" role="group" aria-label="換玩法"></div></details>
+</section>
+
+<main class="edit" id="editq" hidden>
+  <h2>改題目</h2>
+  <p>最上面九題是現在玩的，一局抽三題。每個選項下面，是卡在那裡的時候會追問的兩題。點下去直接打字，打完自動存。</p>
+  <div id="lq"></div>
+</main>
+<main class="edit" id="editr" hidden>
+  <h2>改內文</h2>
+  <p>最上面 144 份是現在玩的，照他選了哪個選項排。不用一份一份改，玩的時候按「不像我」，我這邊就看得到是哪一份。</p>
+  <div id="ls"></div>
+</main>
+<div id="bar" hidden><span id="stat" role="status"></span><button type="button" id="copy" hidden>複製我改的</button></div>
+
+<script>
+{
+const D = /*DATA*/null;
+/*MIX*/
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const shuf = L => L.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+
+const COL = ['#ff8a3d', '#ff7fb0', '#7bc96f', '#7fa7c9'], SET = D.sets.map(L => L.map(id => D.q.find(q => q.id === id))), KEYS = Object.keys(D.read), NUM = '一二三四五六七', ORD = SET.map((_, i) => i).reverse();      // 新的一組排前面
+let G = ORD[0], Q3 = SET[G]; const pre = g => g ? String(g + 1) : '', gi = k => k.length > 3 ? k[0] - 1 : 0;      // 答法編號：第一組 000，第二組 2000
+
+/* ── 每一塊字：q-題目、n-解答（答法-專輯編號）。原本的字留一份，改過的蓋上去 ── */
+const T = {}; const reg = (id, base, put) => { T[id] = { base, put }; };
+for (const q of D.q) reg('q-' + q.id, [q.q, ...q.o], v => { q.q = v[0]; q.o = v.slice(1); });
+for (const k of KEYS) for (const x of D.read[k]) reg(`n-${k}-${x.i}`, [x.say, x.now, x.al, x.next], v => { [x.say, x.now, x.al, x.next] = v; });
+for (const k in D.heart) { const x = D.heart[k]; x.k = k; x.id = `h-${k}-${x.i}`; reg(x.id, [x.say, x.now, x.al], v => { [x.say, x.now, x.al] = v; }); }      // 新寫法：心聲、講開、推唱片
+const DG = D.dig;
+for (const k in DG.b) {
+  const b = DG.b[k]; reg('b-' + k, [b.s, b.q[0], ...b.o[0].flatMap((o, i) => [o, b.a[i]]), b.q[1], ...b.o[1]], v => { b.s = v[0]; b.q = [v[1], v[10]]; b.o = [[2, 4, 6, 8].map(i => v[i]), v.slice(11)]; b.a = [3, 5, 7, 9].map(i => v[i]); });
+  b.end.forEach((e, i) => { e.k = k; e.n = i; e.id = `e-${k}-${i}`; reg(e.id, [e.mood, e.say, e.now, e.al], v => { [e.mood, e.say, e.now, e.al] = v; }); });
+}
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+let ED = store.get('mt-edits1', {}), stale = true;      // 編號 → { was 原本, now 改成, no 不要, at 時間, dirty 還沒上傳, gone 改回原本了 }
+const live = id => { const e = ED[id]; return e && T[id] && !e.gone && same(e.was, T[id].base) ? e : null; };
+const apply = () => { for (const id in T) { const e = live(id), b = T[id].base; T[id].put(e ? b.map((x, i) => e.now[i].replace(/\s*\n\s*/g, '').trim() || x) : b); } stale = false; };
+let turn = store.get('mt-turn1', {});      // 每一種答法輪到第幾張
+
+/* ── 牌背：一張唱片，上面三顆星，答一題亮一顆 ── */
+const STAR = [[18, 24], [36, 14], [54, 24]];
+function back(cv, lit) {
+  const g = cv.getContext('2d'), W = 72, HH = 100, im = g.createImageData(W, HH), d = im.data, px = (x, y, c) => { if (x < 0 || y < 0 || x >= W || y >= HH) return; const i = (y * W + x) * 4; d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255; };
+  const gold = [185, 154, 78], cream = [233, 226, 200];
+  for (let y = 0; y < HH; y++) for (let x = 0; x < W; x++) {
+    const e = Math.min(x, y, W - 1 - x, HH - 1 - y); let c = [24, 20, 42]; if (e < 2) c = cream; else if (e === 4) c = gold; else if (e < 5) c = [14, 12, 26];
+    const dx = x - 35.5, dy = y - 57.5, r = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+    if (r < 1.2) c = [6, 6, 9]; else if (r < 6) c = [255, 138, 61]; else if (r < 7) c = [6, 6, 9]; else if (r < 19.5) c = Math.pow(Math.abs(Math.cos(a + .7)), 16) > .5 ? [74, 68, 88] : Math.round(r) % 3 ? [30, 28, 36] : [12, 11, 16];
+    else if (r > 22 && r < 29 && e > 5) { const k = a / Math.PI * 8, f = Math.abs(k - Math.round(k)); if (f * r * Math.PI / 8 < .75 && r < (Math.round(k) % 2 ? 26 : 29)) c = gold; }
+    px(x, y, c);
+  }
+  STAR.forEach(([x, y], i) => { const c = lit[i] ? hex(lit[i]) : [70, 62, 88], n = lit[i] ? 4 : 1; px(x, y, lit[i] ? [255, 255, 255] : c); for (let k = 1; k <= n; k++) for (const [a, b] of [[k, 0], [-k, 0], [0, k], [0, -k]]) px(x + a, y + b, c); if (lit[i]) for (const [a, b] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) px(x + a, y + b, c); });
+  g.putImageData(im, 0, 0);
+}
+const lit = () => A.map(o => COL[o]);
+const im = (k, x) => { const n = +k.at(-1) * 3 + D.read[k].findIndex(y => y.i === x.i); return `<span class="im" role="img" aria-label="${esc(x.a)}《${esc(x.b)}》封面" style="background-image:url(c/${k.slice(0, -1)}.jpg);background-position:${n % 4 / 3 * 100}% ${(n >> 2) * 50}%"></span>`; };      // 前兩題一樣的十二張拼在同一張圖
+const face = c => `<div class="card"><small>${esc(c.y)}</small>${im(c.k, c)}<b>${esc(c.b)}</b></div>`;
+
+const SEEN = [];
+/* 他說無聊、已經重寫的那一題，下一局先出一次。改了別題就換掉 REDO，換了才會再出一次 */
+const REDO = 'closet 1230'; if (store.get('mt-redo', '') !== REDO) { const id = REDO.split(' ')[0], L = store.get('mt-dq', []).filter(x => x !== id && DG.ids.includes(x)); store.set('mt-dq', [id, ...(L.length > 1 ? L : shuf(DG.ids.filter(x => x !== id)))]); store.set('mt-redo', REDO); }
+/*GAME*/
+const tail = at => `<div class="two"${at}><button type="button" class="flag" data-do="more">再玩一次</button><button type="button" class="flag" data-do="fix">改這一份</button></div>`;
+const over = () => `<div id="said"><p role="status">${S.said === 'yes' ? '好，記下來了。' : '好，你藏得很好。'}</p></div>`;
+const act = () => fix(cur().id), more = () => ({});
+const digRe = () => { if (S?.at === 'done') digPut(0); else if (S?.at === 'ask' && !$('ask1').hidden) { const c = nowq(); $('q').textContent = c.q; for (const b of $('opts').children) { const o = b.dataset.o; b.lastElementChild.textContent = c.o[o]; if (c.s[o]) b.firstElementChild.textContent = c.s[o]; } } };
+/* 有中、不像我：一筆一筆記下來，寫的人才知道哪一份要改 */
+const VQ = store.get('mt-vq', []); let sending = false;
+function vote(ok) { VQ.push({ id: 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), e: cur().id, ok, g: S.g, why: S.why, k: S.k, q: S.qs.map(q => q.id), p: [...S.pick], c: [0, 1, 2].map(i => S.chg[i] ?? -1), m: sum().map(x => [x.k + '-' + x.i, x.s]), ms: S.ms.map(Math.round), at: Date.now() }); store.set('mt-vq', VQ); send(); }
+async function send() { if (!db || !first || sending) return; sending = true; try { while (VQ.length) { const { id, ...v } = VQ[0]; await db.doc('votes/' + id).set(v); VQ.shift(); store.set('mt-vq', VQ); } } catch (e) {} sending = false; }
+
+/* ── 玩。混著抽：全部題目洗牌，一局發三題，從所有解答裡挑最合的；選一組：三題固定，三個答案查一份 ── */
+let A = [], R = null, busy = false, DIG = true, NEW = false, MIX = false, deck = [], C = [], ci = 0;
+const POOL = KEYS.flatMap(k => D.read[k].map(x => { x.k = k; x.id = `n-${k}-${x.i}`; x.src = [...k.slice(-3)].map((c, n) => [D.sets[gi(k)][n], +c]); return x; }));
+function deal() { if (deck.length < 3) deck = [...deck, ...shuf(SET.flat().filter(q => !deck.includes(q)))]; Q3 = deck.splice(0, 3); }
+function find() {      // 分數接近的裡面，先給還沒看過的
+  for (const x of POOL) x.no = !!live(x.id)?.no; const seen = store.get('mt-seen1', []), L = match(POOL, Q3.map((q, i) => [q.id, A[i]]), D.no, 16), top = L.filter((c, i) => i < 3 || c.s >= L[0].s - 2); ci = 0;
+  const order = [...top.filter(c => !seen.includes(c.x.id)), ...top.filter(c => seen.includes(c.x.id))], out = []; let love = store.get('mt-love1', 0) ? 1 : 0;      // 同一局三張最多一張講感情，也不連兩局都先給感情
+  const calm = order.filter(c => !c.love), hot = order.filter(c => c.love); if (love && calm.length) out.push(calm.shift()); else { const c = order[0]; out.push(c); (c.love ? hot : calm).shift(); }
+  if (!out[0].love && hot.length) calm.splice(1, 0, hot.shift()); C = [...out, ...calm, ...hot].map(c => c.x); store.set('mt-love1', out[0].love ? 1 : 0); }
+const show = id => { for (const k of ['open', 'ask1', 'skip', 'res2', 'res']) $(k).hidden = k !== id; $('one').hidden = DIG || id !== 'ask1'; $('nav').hidden = id !== 'ask1'; if (DIG) $('back').hidden = true; $('snd').hidden = !DIG; $('deck').hidden = !DIG || id === 'res2'; $('stage').classList.toggle('asking', id !== 'open'); if (DIG) roll(); const el = $(id); if (!el) return; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
+function ask() { const q = Q3[A.length]; busy = false; $('step').textContent = `${A.length + 1} / 3`; $('back').hidden = !A.length; $('tag').hidden = true; $('q').textContent = q.q; $('opts').className = ''; $('opts').innerHTML = shuf(q.o.map((t, i) => `<button type="button" data-o="${i}">${esc(t)}</button>`)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
+function start() { A = []; R = null; S = null; still(); clearTimeout(wait); if (DIG) return front(); if (MIX) deal(); else Q3 = SET[NEW ? 0 : G]; ask(); }
+function pick() { const L = [['d', '跳針版', DIG], ['h', '新寫法', NEW], ['m', '混著抽', MIX]]; $('pick').innerHTML = L.map(([g, t, on]) => `<button type="button" class="mx" data-g="${g}" aria-pressed="${on}">${t}</button>`).join('') + SET.map((_, i) => `<button type="button" data-g="${i}" aria-label="第${NUM[i]}組" aria-pressed="${!DIG && !MIX && !NEW && i === G}">${NUM[i]}</button>`).join(''); }
+$('pick').addEventListener('click', e => { const b = e.target.closest('button'), g = b?.dataset.g; if (!b || busy) return; DIG = g === 'd'; MIX = g === 'm'; NEW = g === 'h'; if (/\d/.test(g)) G = +g; pick(); start(); scrollTo(0, 0); });
+let HK = ''; const near = () => {      // 先從改好的裡面找：三個答案一樣最多的，一樣多就給比較久沒看到的
+  const s = store.get('mt-near', []), n = k => [...k].filter((c, i) => +c === A[i]).length; HK = [...D.ready].sort((a, b) => n(b) - n(a) || s.indexOf(a) - s.indexOf(b))[0]; store.set('mt-near', [...s.filter(k => k !== HK), HK]); return HK; };
+function give() {
+  if (NEW) { R = { ...D.heart[HK], h: 1 }; return put(); }
+  if (MIX) { R = { ...C[ci++ % C.length] }; store.set('mt-seen1', [R.id, ...store.get('mt-seen1', []).filter(x => x !== R.id)].slice(0, 200)); return put(); }
+  const k = pre(G) + A.join(''), L = D.read[k], n = turn[k] || 0; let i = 0; while (i < 2 && live(`n-${k}-${L[(n + i) % 3].i}`)?.no) i++;      // 他說不要的跳過
+  R = { ...L[(n + i) % 3] }; turn[k] = (n + i + 1) % 3; store.set('mt-turn1', turn); put();
+}
+function put() {
+  $('step').textContent = ''; busy = false;
+  $('res').classList.toggle('hb', !!R.h); $('same').hidden = !!R.h; $('big').innerHTML = R.h ? '' : face(R); $('by').textContent = `${R.a}《${R.b}》`; text(); show('res'); if (!R.h) { $('res').classList.remove('in'); $('big').firstElementChild.classList.add('pop'); } scrollTo({ top: 0 });
+}
+const text = () => { bad(); $('mean').textContent = R.say; $('mean').style.setProperty('--n', Math.max(...R.say.split(/(?<=[，。？])/).map(x => x.length))); $('say').innerHTML = R.h ? `<p>${esc(R.now)}</p><div class="rec">${face(R)}<p>${esc(R.al)}</p></div>` : [R.now, R.al, R.next].map(t => `<p>${esc(t)}</p>`).join(''); };
+$('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || busy) return; if (DIG) return tap(b); busy = true; b.classList.add('on'); A.push(+b.dataset.o); back($('one').firstElementChild, lit());
+  let ready = 0; if (NEW && A.length === 3) new Image().src = `c/${near().slice(0, -1)}.jpg`; if (!MIX && !NEW && A.length === 2) new Image().src = `c/${pre(G) + A.join('')}.jpg`; if (MIX && A.length === 3) { find(); const m = new Image(); m.src = `c/${C[0].k.slice(0, -1)}.jpg`; ready = Promise.race([m.decode().catch(() => 0), new Promise(r => setTimeout(r, 2500))]); }      // 封面載好再翻牌，最多等兩秒半
+  setTimeout(async () => { if (A.length < 3) return ask(); await ready; give(); }, 420); });
+$('back').onclick = () => { if (busy || !A.length) return; A.pop(); ask(); };
+$('again').onclick = start; $('same').onclick = give;
+
+$('fixq').onclick = () => fix(DIG ? S.n < 3 ? 'q-' + S.qs[S.n].id : 'b-' + S.key : 'q-' + Q3[A.length].id); $('flag').onclick = () => fix(R.id);
+const bad = () => { const no = !!live(R.id)?.no; $('bad').textContent = no ? '記下來了' : '這份不行'; $('bad').setAttribute('aria-pressed', String(no)); };
+$('bad').onclick = () => { const id = R.id, e = live(id); set(id, [...(e?.now || T[id].base)], !e?.no); bad(); };      // 按一下就好，不用打字
+const redraw = () => {      // 改完回來玩，畫面上的字跟著換，進度不動
+  if (stale) apply(); if (DIG) return digRe(); if (R) { R = R.h ? { ...D.heart[R.k], h: 1 } : { ...D.read[R.k].find(x => x.i === R.i) }; text(); } else { $('q').textContent = Q3[A.length].q; for (const b of $('opts').children) b.textContent = Q3[A.length].o[b.dataset.o]; }
+};
+
+/* ── 改字的兩頁 ── */
+const val = (id, i) => (live(id)?.now || T[id].base)[i];
+const f = (id, i, lab, c = '') => `<textarea class="f ${c}" rows="1" id="f-${id}-${i}" data-id="${id}" data-i="${i}" aria-label="${esc(lab)}" placeholder="空著，我幫你重想" autocomplete="off" spellcheck="false">${esc(val(id, i))}</textarea>`;
+const lab = (id, i, t, c) => `<label class="lab" for="f-${id}-${i}">${esc(t)}</label>${f(id, i, t, c)}`;
+const acts = (id, t) => `<div class="acts"><button type="button" data-act="no" data-id="${id}" data-t="${t}" aria-pressed="false">${t}</button><button type="button" data-act="undo" data-id="${id}" hidden>改回原本的</button></div>`;
+const item = (id, h) => `<section class="item" id="i-${id}">${h}</section>`;
+const qi = (q, n, mine) => item('q-' + q.id, `<h3>第 ${n + 1} 題${(g => mine || g < 0 ? '' : `，以前的第${NUM[g]}組`)(D.sets.findIndex(L => L.includes(q.id)))}</h3>${f('q-' + q.id, 0, '題目', 'big')}<div class="four">${[1, 2, 3, 4].map(i => f('q-' + q.id, i, '選項 ' + i, 'opt')).join('')}</div>${acts('q-' + q.id, '整題不要')}`);
+const ni = (k, x) => { const id = `n-${k}-${x.i}`; return item(id, `<div class="cd">${im(k, x)}<h3>${esc(x.a)}《${esc(x.b)}》</h3></div>${lab(id, 0, '最上面那一句', 'big')}${lab(id, 1, '你現在怎樣')}${lab(id, 2, '這張專輯')}${lab(id, 3, '接下來會怎樣')}${acts(id, '這份不要')}`); };
+const grow = el => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 4 + 'px'; }, growAll = el => { for (const x of el.querySelectorAll('.f')) if (x.offsetParent) grow(x); };
+const opt = (g, i, c) => SET[g][i].o[c];
+const bi = k => { const [id, o] = k.split('-'), x = 'b-' + k; return `<details><summary><span>卡在「${esc(D.q.find(q => q.id === id).o[o])}」</span><em></em></summary><div>${item(x, `${lab(x, 0, '選了以後，翻過來的那句')}${lab(x, 1, '追問', 'big')}${[2, 4, 6, 8].map(i => `<div class="four">${f(x, i, '選項', 'opt')}${f(x, i + 1, '翻過來的那句')}</div>`).join('')}${lab(x, 10, '最後一題', 'big')}<div class="four">${[11, 12, 13, 14].map(i => f(x, i, '選項', 'opt')).join('')}</div>${acts(x, '這條不要')}`)}</div></details>`; };
+const ei = e => item(e.id, `<div class="cd">${im2(e)}<h3>${esc(e.a)}《${esc(e.b)}》</h3></div><p class="was"><b>最後一題選的</b>${esc(DG.b[e.k].o[1][e.n])}</p>${lab(e.id, 0, '心情', 'big')}${lab(e.id, 1, '標題', 'big')}${lab(e.id, 2, '講開來')}${lab(e.id, 3, '唱片')}${acts(e.id, '這份不要')}`);
+function build() {
+  const mine = DG.ids.map(id => D.q.find(q => q.id === id)), rest = [...ORD.flatMap(g => SET[g]), ...D.q.filter(q => !D.sets.flat().includes(q.id))].filter(q => !mine.includes(q));
+  $('lq').innerHTML = mine.map((q, n) => qi(q, n, 1) + [0, 1, 2, 3].map(o => bi(q.id + '-' + o)).join('')).join('') + '<h2 class="more">其他的題目</h2>' + rest.map((q, n) => qi(q, n + mine.length)).join('');
+  const hi = x => item(x.id, `<div class="cd">${im(x.k, x)}<h3>${esc(x.a)}《${esc(x.b)}》</h3></div><p class="was"><b>原本配的答案</b>${[...x.k].map((c, n) => esc(SET[0][n].o[c])).join('／')}</p>${lab(x.id, 0, '標題', 'big')}${lab(x.id, 1, '講開來')}${lab(x.id, 2, '唱片')}${acts(x.id, '這份不要')}`);
+  $('ls').innerHTML = mine.map(q => `<h2 class="more">${esc(q.q)}</h2>` + q.o.map((o, i) => `<details><summary><span>選了「${esc(o)}」</span><em></em></summary><div>${DG.b[q.id + '-' + i].end.map(ei).join('')}</div></details>`).join('')).join('') + `<h2 class="more">以前的：新寫法 ${D.ready.length} 份</h2><details><summary><span>先寫心情，小事只當例子</span><em></em></summary><div>${D.ready.map(k => hi(D.heart[k])).join('')}</div></details><h2 class="more">以前的：沒改完的 ${Object.keys(D.heart).length - D.ready.length} 份</h2><details><summary><span>玩的時候不會出現</span><em></em></summary><div>${Object.values(D.heart).filter(x => !D.ready.includes(x.k)).map(hi).join('')}</div></details>` + ORD.map(g => SET[g][0].o.map((o, a) => `<h2 class="more">以前的第${NUM[g]}組　${esc(o)}</h2>` + KEYS.filter(k => gi(k) === g && +k.at(-3) === a).map(k => `<details><summary><span>${esc(opt(g, 1, k.at(-2)))}<br>${esc(opt(g, 2, k.at(-1)))}</span><em></em></summary><div>${D.read[k].map(x => ni(k, x)).join('')}</div></details>`).join('')).join('')).join('');
+}
+const undone = {};
+function mark(id, fill) {      // 只動這一塊的樣子；正在打字的那格不碰
+  const el = $('i-' + id); if (!el) return; const e = live(id), now = e?.now || T[id].base;
+  for (const x of el.querySelectorAll('.f')) { const i = +x.dataset.i; if (fill && x !== document.activeElement && x.value !== now[i]) { x.value = now[i]; if (x.offsetParent) grow(x); } x.classList.toggle('ed', now[i] !== T[id].base[i]); }
+  el.classList.toggle('no', !!e?.no); const n = el.querySelector('[data-act=no]'), u = el.querySelector('[data-act=undo]'); n.setAttribute('aria-pressed', String(!!e?.no)); n.textContent = e?.no ? '不要了，按一下留著' : n.dataset.t;
+  const ch = e && !same(e.now, T[id].base); u.hidden = !ch && !undone[id]; u.textContent = ch ? '改回原本的' : '拿回我改的';
+  const d = el.closest('details'); if (d) { const c = d.querySelectorAll('.item.no,.item:has(.ed)').length; d.querySelector('em').textContent = c ? `改過 ${c}` : ''; }
+}
+
+/* ── 存：先存這支手機，再存到這一頁的資料庫（一塊一筆） ── */
+let db = null, link = 'wait', first = false; const timer = {}, busy1 = {};
+const keep = () => store.set('mt-edits1', ED);
+function stat() {
+  const n = Object.keys(ED).filter(live).length, wait = Object.values(ED).some(e => e.dirty); $('bar').hidden = !n || tab === 'play'; $('copy').hidden = link === 'on';
+  $('stat').textContent = `改了 ${n} 個，` + (link === 'on' ? wait ? '存檔中' : '都存好了' : link === 'wait' ? '存檔中' : '先存在這裡，改完按右邊貼給我');  if (link === 'wait') $('copy').hidden = true;
+}
+function set(id, now, no) { const was = T[id].base; ED[id] = { was, now, no: !!no, at: Date.now(), dirty: true, gone: !no && same(now, was) }; stale = true; keep(); mark(id); stat(); clearTimeout(timer[id]); timer[id] = setTimeout(() => push(id), 700); }
+async function push(id, again) {
+  if (!db || !first || busy1[id] || !ED[id]?.dirty) return; busy1[id] = 1; const e = ED[id]; let ok = true;
+  try { const ref = db.doc('edits/' + id); if (e.gone) await ref.delete(); else await ref.set({ was: e.was, now: e.now, no: e.no, at: e.at }); link = 'on'; } catch (x) { ok = false; }
+  busy1[id] = 0; if (ok) { if (ED[id]?.at === e.at) { if (e.gone) delete ED[id]; else ED[id].dirty = false; } else push(id); keep(); }
+  else if (!again) setTimeout(() => push(id, 1), 1500 + Math.random() * 1500); else link = 'off';
+  stat();
+}
+const good = d => d && Array.isArray(d.was) && Array.isArray(d.now) && d.now.length === d.was.length && [...d.was, ...d.now].every(x => typeof x === 'string');
+function took(s) {      // 別的裝置改的也會進來；同一塊看誰比較晚
+  const has = new Set(); for (const d of s.docs) { has.add(d.id); const v = d.data(), m = ED[d.id]; if (!T[d.id] || !good(v) || (m?.dirty && m.at >= (v.at || 0)) || (m && m.at === v.at)) continue; ED[d.id] = { was: [...v.was], now: [...v.now], no: !!v.no, at: v.at || 0, dirty: false }; stale = true; mark(d.id, 1); }
+  if (!s.metadata.fromCache) { for (const id in ED) if (!has.has(id) && !ED[id].dirty) { delete ED[id]; stale = true; mark(id, 1); } if (!first) { first = true; link = 'on'; for (const id in ED) push(id); send(); } }
+  keep(); stat(); if (stale && tab === 'play' && !busy) redraw();
+}
+async function join() {
+  const late = setTimeout(() => { if (!first) { link = 'off'; stat(); } }, 10000);
+  try { db = window.claude?.use ? await window.claude.use('db') : null; } catch (e) { db = null; } if (!db) { clearTimeout(late); link = 'off'; stat(); return; }
+  db.collection('edits').onSnapshot(s => { if (!s.metadata.fromCache) clearTimeout(late); took(s); }, () => { clearTimeout(late); db = null; link = 'off'; stat(); });
+}
+const typed = e => { const x = e.target.closest?.('.f'); if (!x) return; grow(x); if (e.isComposing && e.type === 'input') return; const id = x.dataset.id; delete undone[id]; set(id, [...$('i-' + id).querySelectorAll('.f')].map(y => y.value), live(id)?.no); };
+document.addEventListener('input', typed); document.addEventListener('compositionend', e => setTimeout(() => typed(e)));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return; const id = b.dataset.id, c = live(id), now = c?.now || T[id].base;
+  if (b.dataset.act === 'no') set(id, [...now], !c?.no); else if (undone[id]) { set(id, undone[id], c?.no); delete undone[id]; } else { set(id, [...T[id].base], c?.no); undone[id] = [...now]; } mark(id, 1);
+});
+document.addEventListener('toggle', e => { if (e.target.open) growAll(e.target); }, true);
+let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; growAll(document); } });
+addEventListener('pagehide', () => { for (const id in ED) push(id); });
+$('copy').onclick = async () => {
+  const L = Object.keys(ED).filter(live).map(id => { const e = ED[id]; return `【${id}】${e.no ? '不要' : ''}\n` + e.now.map((x, i) => x === e.was[i] ? '' : `原本：${e.was[i]}\n改成：${x || '（幫我重想）'}\n`).join(''); }), t = '心情選歌，我改的：\n' + L.join('\n');
+  try { await navigator.clipboard.writeText(t); $('stat').textContent = '複製好了，貼回對話就行'; } catch (e) { const a = document.createElement('textarea'); a.id = 'paste'; document.body.append(a); a.value = t; a.onblur = () => a.remove(); a.focus(); a.select(); $('stat').textContent = '全選複製，貼回對話'; }
+};
+
+/* ── 分頁 ── */
+const TAB = { play: 'game', questions: 'editq', readings: 'editr' }, y0 = {}; let tab = 'play';
+function go(t, at) {
+  if (!TAB[t]) t = 'play'; if (t !== tab) { y0[tab] = scrollY; tab = t; } for (const k in TAB) $(TAB[k]).hidden = k !== t; for (const a of document.querySelectorAll('#tabs a')) a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  if (t === 'play') { if (stale) redraw(); resume(); if (DIG) roll(); } else { growAll($(TAB[t])); pause(); cancelAnimationFrame(DK.raf); } stat(); if (!at) scrollTo(0, y0[t] || 0); if (location.hash.slice(1) !== t) try { history.replaceState(null, '', '#' + t); } catch (e) {}
+}
+function fix(id) { go(/^[qb]/.test(id) ? 'questions' : 'readings', 1); const el = $('i-' + id), d = el.closest('details'); if (d) { d.open = true; growAll(d); } el.scrollIntoView({ block: 'start' }); }
+$('tabs').addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); go(a.hash.slice(1)); }); addEventListener('hashchange', () => { const t = location.hash.slice(1); if (TAB[t] && t !== tab) go(t); });
+
+const boot = d => {
+  build(); apply(); for (const id in T) mark(id); pick(); sndText(); if (!backIn(d)) start(); go(location.hash.slice(1)); join();
+};
+if (window.claude?.hot?.ready) window.claude.hot.ready(boot); else boot();
+}
+</script>
+</body>
+</html>

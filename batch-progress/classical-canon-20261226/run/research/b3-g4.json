@@ -1,0 +1,650 @@
+[
+ {
+  "i": 119,
+  "artist": "Izumi Tateno 舘野泉",
+  "album": "Sibelius: Piano Works",
+  "year": {
+   "value": 1994,
+   "recorded": "1994-07",
+   "src": "https://musicbrainz.org/release/125062a6-7c70-40ed-81b4-6d3b2cb1a7db"
+  },
+  "facts": [
+   {
+    "text": "這張原名《アイノラのシベリウス》(Sibelius in Ainola)，舘野泉彈西貝流士的鋼琴小品，1994 年 10 月由 Canyon 發行。",
+    "src": "https://musicbrainz.org/release/125062a6-7c70-40ed-81b4-6d3b2cb1a7db",
+    "block": "what"
+   },
+   {
+    "text": "1994 年 7 月在 Ainola（西貝流士的故居）錄音。",
+    "src": "https://musicbrainz.org/release/125062a6-7c70-40ed-81b4-6d3b2cb1a7db",
+    "block": "story"
+   },
+   {
+    "text": "唱片用的是西貝流士自己收藏的那台鋼琴；2007 年再版的商品名就寫明「シベリウス所蔵のピアノによる」。",
+    "src": "https://www.billboard-japan.com/goods/detail/761798",
+    "block": "story"
+   },
+   {
+    "text": "曲目是《5 首素描》、以樹為題的 Op.75、以花為題的 Op.85 這類短小的鋼琴曲。",
+    "src": "https://music.apple.com/tw/album/%E3%82%A2%E3%82%A4%E3%83%8E%E3%83%A9%E3%81%AE%E3%82%B7%E3%83%99%E3%83%AA%E3%82%A6%E3%82%B9/1635708888",
+    "block": "what"
+   },
+   {
+    "text": "同一台鋼琴上的續篇《若き日のシベリウス～アイノラのシベリウスⅡ》在 1996 年發行。",
+    "src": "https://www.billboard-japan.com/goods/detail/761798",
+    "block": "after"
+   },
+   {
+    "text": "舘野泉 1964 年起住在赫爾辛基，長年彈西貝流士和其他芬蘭作曲家的作品。",
+    "src": "https://ja.wikipedia.org/wiki/舘野泉",
+    "block": "story"
+   },
+   {
+    "text": "舘野泉 2002 年腦溢血後右半身麻痺，2003 年起改以左手曲目復出（藝人生平，錄這張時還沒發生）。",
+    "src": "https://ja.wikipedia.org/wiki/舘野泉",
+    "block": "after"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "試過：src.py（Sibelius Tateno、Ainola piano、Ainola Steinway，14 站無這張的樂評）、ja 維基舘野泉（無專輯段落）、WebSearch 1 次（只查到 2020 年 Octavia 同名新錄音）、Billboard Japan 商品頁（有發行日與「所藏鋼琴」字樣）、Apple 頁（無介紹文）。聽感查無任何來源。注意：2020 年 Octavia 另有同名《アイノラのシベリウス》是另一份錄音，勿混。2007 年再版名稱『シベリウス所蔵のピアノによる』看起來指 1994 年這張（同名），寫作時可用。「所藏鋼琴是 Steinway、五十歲生日禮物」未查到來源，勿寫（classicstoday review-10679 僅證明 Ainola 那台是他自己的 Steinway：https://www.classicstoday.com/review/review-10679/）。"
+ },
+ {
+  "i": 120,
+  "artist": "Seong-Jin Cho 趙成珍",
+  "album": "Debussy",
+  "year": {
+   "value": 2017,
+   "recorded": "2017-06",
+   "src": "https://en.wikipedia.org/wiki/Seong-Jin_Cho"
+  },
+  "facts": [
+   {
+    "text": "2017 年 11 月由 DG 發行，是趙成珍的德布西獨奏專輯：《映像》兩冊、《兒童天地》、《貝加馬斯克組曲》和《快樂島》。",
+    "src": "https://en.wikipedia.org/wiki/Seong-Jin_Cho",
+    "block": "what"
+   },
+   {
+    "text": "2017 年 6 月在柏林 Siemens-Villa 錄音。",
+    "src": "https://musicbrainz.org/release/58cd77ac-9cff-44a2-af2d-e8025a4071c1",
+    "block": "story"
+   },
+   {
+    "text": "趙成珍 2015 年拿下蕭邦國際鋼琴大賽第一名，是第一位得到這個獎的韓國人。",
+    "src": "https://en.wikipedia.org/wiki/Seong-Jin_Cho",
+    "block": "story"
+   },
+   {
+    "text": "他 2012 年搬到巴黎，在巴黎高等音樂院跟 Michel Béroff 學琴。",
+    "src": "https://en.wikipedia.org/wiki/Seong-Jin_Cho",
+    "src2": "https://limelight-arts.com.au/reviews/debussy-images-suite-bergamasque-seong-jin-cho/",
+    "block": "story"
+   },
+   {
+    "text": "彈法細膩、力度輕柔，聲音的層次收得很細，不是炫光四射的那一路。",
+    "src": "https://www.classicstoday.com/review/color-light-seong-jin-chos-debussy/",
+    "src2": "https://www.audaud.com/debussy-images-childrens-corner-suite-bergamasque-seong-jin-cho-piano-dgg/",
+    "block": "sound"
+   },
+   {
+    "text": "和米開蘭傑利在〈水中倒影〉〈金魚〉的亮麗相比，他的規模比較小。",
+    "src": "https://www.classicstoday.com/review/color-light-seong-jin-chos-debussy/",
+    "block": "sound"
+   },
+   {
+    "text": "水一樣的段落他彈得流暢，像水波輕輕晃動。",
+    "src": "https://limelight-arts.com.au/reviews/debussy-images-suite-bergamasque-seong-jin-cho/",
+    "src2": "https://www.classicstoday.com/review/color-light-seong-jin-chos-debussy/",
+    "block": "sound"
+   },
+   {
+    "text": "這是他繼蕭邦錄音之後，把曲目轉向德布西的一張。",
+    "src": "https://limelight-arts.com.au/reviews/debussy-images-suite-bergamasque-seong-jin-cho/",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Audiophile Audition 評 *****（五星滿分）",
+    "src": "https://www.audaud.com/debussy-images-childrens-corner-suite-bergamasque-seong-jin-cho-piano-dgg/"
+   },
+   {
+    "text": "ClassicsToday 認為整體是一張好唱片、錄音出色（未列 Reference Recording）",
+    "src": "https://www.classicstoday.com/review/color-light-seong-jin-chos-debussy/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Apple 編輯介紹稱適逢德布西逝世百年前夕（他 1918 年去世）。錄音地點月份只有 MusicBrainz，附的是 MB 搜尋頁網址（API 忙碌拿不到 release 頁），寫作層可只寫 2017 年。Limelight 只看得到付費牆前段。趙成珍拿過 2009 濱松、2008 蕭邦少年組等，不需寫。Limelight 原文寫他是「2008 International Fryderyk Chopin Piano Competition」冠軍，實為少年組，勿引。"
+ },
+ {
+  "i": 121,
+  "artist": "Alice Sara Ott",
+  "album": "Nightfall",
+  "year": {
+   "value": 2018,
+   "recorded": "2018-03",
+   "src": "https://music.apple.com/us/album/nightfall/1411407226"
+  },
+  "facts": [
+   {
+    "text": "2018 年 8 月由 DG 發行的鋼琴獨奏專輯，收德布西、薩替、拉威爾三位法國作曲家。",
+    "src": "https://music.apple.com/us/album/nightfall/1411407226",
+    "src2": "https://en.wikipedia.org/wiki/Alice_Sara_Ott",
+    "block": "what"
+   },
+   {
+    "text": "主題是「夜」：三位作曲家各自回應夜晚的神祕、美和孤獨。",
+    "src": "https://music.apple.com/us/album/nightfall/1411407226",
+    "block": "story"
+   },
+   {
+    "text": "開頭是德布西天真的《夢幻曲》，再到《貝加馬斯克組曲》（裡面有〈月光〉，靈感和 Verlaine 的詩有關）。",
+    "src": "https://music.apple.com/us/album/nightfall/1411407226",
+    "block": "story"
+   },
+   {
+    "text": "中間三首薩替的慢曲（Gnossiennes 和 Gymnopédie）很有催眠感。",
+    "src": "https://music.apple.com/us/album/nightfall/1411407226",
+    "block": "sound"
+   },
+   {
+    "text": "接著是拉威爾《夜之加斯巴》，技巧很難的三首曲子，根據寫心碎、死亡與恐懼的詩寫成。",
+    "src": "https://music.apple.com/us/album/nightfall/1411407226",
+    "block": "what"
+   },
+   {
+    "text": "全張以拉威爾《死公主的孔雀舞》安靜收尾。",
+    "src": "https://music.apple.com/us/album/nightfall/1411407226",
+    "block": "sound"
+   },
+   {
+    "text": "Apple Music 編輯形容她彈得非常節制、控制得很好（只有一個來源，不能當聽感寫）。",
+    "src": "https://music.apple.com/us/album/nightfall/1411407226",
+    "block": "sound"
+   },
+   {
+    "text": "Alice Sara Ott 生於慕尼黑，母親是日本人、父親是德國人。",
+    "src": "https://en.wikipedia.org/wiki/Alice_Sara_Ott",
+    "block": "after"
+   },
+   {
+    "text": "她在 2019 年 2 月公開自己確診多發性硬化症（專輯發行半年後）。",
+    "src": "https://en.wikipedia.org/wiki/Alice_Sara_Ott",
+    "block": "after"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "試過：src.py（Ott Nightfall／Ott Gaspard／Ott Debussy Satie Ravel，14 站無這張樂評）、en 維基（只有曲目）、ja 維基（429／僅列盤名）、udiscovermusic、universal-music.co.jp、alicesaraott.com（404）、crescendo／resmusica／concerti 等 wp 搜尋（無）。故事與描述主要靠 Apple Music 編輯介紹（非廠牌稿，但只有一家），聽感依規定不收。WebSearch 額度本組已用在 119。"
+ },
+ {
+  "i": 122,
+  "artist": "Nikolai Lugansky",
+  "album": "Rachmaninoff: Études-tableaux",
+  "year": {
+   "value": 2023,
+   "recorded": "2022-09",
+   "src": "https://www.harmoniamundi.com/albums/etudes-tableaux-op-33-39-2/"
+  },
+  "facts": [
+   {
+    "text": "2023 年 2 月由 harmonia mundi 發行，收拉赫瑪尼諾夫兩套《音畫練習曲》Op.33、Op.39，再加三首小曲。",
+    "src": "https://www.harmoniamundi.com/albums/etudes-tableaux-op-33-39-2/",
+    "block": "what"
+   },
+   {
+    "text": "2022 年 9 月錄音，地點是 Grand Hotel 文化中心的馬勒廳（MusicBrainz 紀錄）。",
+    "src": "https://musicbrainz.org/search?type=release&query=Lugansky+Etudes-Tableaux",
+    "block": "story"
+   },
+   {
+    "text": "這張接在他錄完拉赫瑪尼諾夫全部前奏曲之後。",
+    "src": "https://www.harmoniamundi.com/albums/etudes-tableaux-op-33-39-2/",
+    "src2": "https://www.classicstoday.com/review/lugansky-rachmaninov-redux/",
+    "block": "story"
+   },
+   {
+    "text": "2018 年 ClassicsToday 評他在 harmonia mundi 重錄的前奏曲，認為比他早年 Erato 版進步很多（評的是前一張，只能當生涯背景）。",
+    "src": "https://www.classicstoday.com/review/lugansky-rachmaninov-redux/",
+    "block": "story"
+   },
+   {
+    "text": "《音畫練習曲》是既考技巧、又要畫面感的一套曲子：每首像一幅聲音的畫。",
+    "src": "https://www.harmoniamundi.com/albums/etudes-tableaux-op-33-39-2/",
+    "block": "what"
+   },
+   {
+    "text": "Lugansky 1994 年在莫斯科柴可夫斯基鋼琴大賽獲勝後展開國際生涯。",
+    "src": "https://de.wikipedia.org/wiki/Nikolai_Lwowitsch_Luganski",
+    "block": "story"
+   },
+   {
+    "text": "他早在 1994 年就錄過《音畫練習曲》，這次是多年後的重錄（舊版曲目範圍未核）。",
+    "src": "https://de.wikipedia.org/wiki/Nikolai_Lwowitsch_Luganski",
+    "block": "story"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "試過：src.py（Lugansky tableaux 等，無這張樂評；classicstoday 只評了前一張前奏曲）、harmonia mundi 商品頁（僅宣傳文，不算聽感）、de 維基（獲獎列表未含本盤）、resmusica 只有 2023 音樂會評（非本錄音）、crescendo 無、Apple 無介紹。樂團無（獨奏）。聽感無獨立來源，不寫。de 維基列 1994 年《Études-Tableaux》舊錄音。 錄音年月地點僅 MusicBrainz，附的是搜尋頁網址。"
+ },
+ {
+  "i": 123,
+  "artist": "Jean-Yves Thibaudet",
+  "album": "Warsaw Concerto",
+  "year": {
+   "value": 1998,
+   "recorded": "1994–1998",
+   "src": "https://musicbrainz.org/release/eaff8df5-7868-4464-af84-f4e50f7b5d8e"
+  },
+  "facts": [
+   {
+    "text": "1998 年 Decca 合輯，原名《Warsaw Concerto: Romantic Piano Classics from the Silver Screen》：和電影有關的鋼琴與樂團音樂。",
+    "src": "https://classicalcandor.blogspot.com/2018/07/addinsell-warsaw-concerto-cd-review.html",
+    "block": "what"
+   },
+   {
+    "text": "和他合作的是兩組：Vladimir Ashkenazy 指揮 Cleveland Orchestra（拉赫瑪尼諾夫兩段）、Hugh Wolff 指揮 BBC Symphony Orchestra（其他）。",
+    "src": "https://classicalcandor.blogspot.com/2018/07/addinsell-warsaw-concerto-cd-review.html",
+    "block": "what"
+   },
+   {
+    "text": "收錄 Addinsell《華沙協奏曲》、拉赫瑪尼諾夫第二號鋼琴協奏曲與《帕格尼尼主題狂想曲》的段落、Gershwin《藍色狂想曲》、蕭士塔高維契第二號鋼琴協奏曲的段落。",
+    "src": "https://classicalcandor.blogspot.com/2018/07/addinsell-warsaw-concerto-cd-review.html",
+    "block": "what"
+   },
+   {
+    "text": "五首裡只有《華沙協奏曲》是專為電影寫的，出自 1941 年英國片《Dangerous Moonlight》，其餘是電影借用的古典曲。",
+    "src": "https://classicalcandor.blogspot.com/2018/07/addinsell-warsaw-concerto-cd-review.html",
+    "src2": "https://en.wikipedia.org/wiki/Warsaw_Concerto",
+    "block": "story"
+   },
+   {
+    "text": "《華沙協奏曲》刻意寫得像拉赫瑪尼諾夫：片方原本想用拉赫瑪尼諾夫第二號鋼琴協奏曲，拿不到授權或太貴。",
+    "src": "https://en.wikipedia.org/wiki/Warsaw_Concerto",
+    "block": "story"
+   },
+   {
+    "text": "錄音年份在 1994 到 1998 之間，是從幾次錄音收集來的。",
+    "src": "https://classicalcandor.blogspot.com/2018/07/addinsell-warsaw-concerto-cd-review.html",
+    "block": "story"
+   },
+   {
+    "text": "鋼琴彈得很浪漫、帶渴望感，樂團伴奏豐厚；錄音聲音偏溫暖柔和、清晰度不算頂尖（單一來源，不能當聽感寫）。",
+    "src": "https://classicalcandor.blogspot.com/2018/07/addinsell-warsaw-concerto-cd-review.html",
+    "block": "sound"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠ 合輯：兩位指揮、兩個樂團，且為多次錄音拼成。試過：src.py 多組關鍵字、audaud 與 classicstoday 評的是 2006 年《The Movie Album》（另一張合輯，部分曲目重疊，不收聽感）、bostonmi 無關、en 維基 Warsaw Concerto。聽感只有 Classical Candor 一家。"
+ },
+ {
+  "i": 124,
+  "artist": "Joshua Rifkin",
+  "album": "Scott Joplin: Piano Rags",
+  "year": {
+   "value": 1970,
+   "recorded": "1970",
+   "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags"
+  },
+  "facts": [
+   {
+    "text": "鋼琴家兼音樂學者 Joshua Rifkin 彈 Scott Joplin 的散拍（ragtime，左手穩定打拍、右手節奏錯開的鋼琴曲），1970 年 11 月由古典廠牌 Nonesuch 發行。",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags",
+    "block": "what"
+   },
+   {
+    "text": "這個 CD 版是 1987 年再版的內容：原 LP 再加上他後來兩張 Joplin 專輯（1972、1974）的曲子。",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags",
+    "block": "what"
+   },
+   {
+    "text": "1960 年代末，作曲家 William Bolcom 等人讓 Rifkin 注意到 Joplin，他們還一起在 WBAI 電台辦散拍節目。",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin",
+    "block": "story"
+   },
+   {
+    "text": "第一年賣了 10 萬張，後來成為 Nonesuch 第一張百萬銷量唱片。",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags",
+    "src2": "https://en.wikipedia.org/wiki/Joshua_Rifkin",
+    "block": "after"
+   },
+   {
+    "text": "唱片行第一次把散拍放進古典樂區。",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags",
+    "block": "after"
+   },
+   {
+    "text": "1973 年電影《刺激》(The Sting) 用了 Joplin 的曲子後銷量更旺；電影配樂是 Marvin Hamlisch 改編的，不是 Rifkin 彈的。",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags",
+    "src2": "https://classicalcandor.blogspot.com/2022/03/reflections-scott-joplin-reconsidered.html",
+    "block": "after"
+   },
+   {
+    "text": "到 1974 年 9 月，三個相關版本（第一集、第二集、合併版）同時在 Billboard 古典榜第 3 到 5 名。",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags",
+    "block": "after"
+   },
+   {
+    "text": "常被認為是 1970 年代散拍復興的起點之一，比電影熱潮更早。",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags",
+    "src2": "https://classicalcandor.blogspot.com/2022/03/reflections-scott-joplin-reconsidered.html",
+    "block": "after"
+   },
+   {
+    "text": "彈法端正、打磨細緻而收斂，不是拿來跳舞的熱鬧散拍（兩篇都出自 Jed Distler，不算互相獨立）。",
+    "src": "https://www.classicstoday.com/review/review-11372/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "第 14 屆葛萊美（1972）提名兩項：最佳專輯解說、最佳無伴奏器樂獨奏",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags"
+   },
+   {
+    "text": "Nonesuch 第一張百萬銷量專輯",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags"
+   },
+   {
+    "text": "Billboard 古典暢銷榜前五，兩集合計在榜 64 週",
+    "src": "https://en.wikipedia.org/wiki/Scott_Joplin:_Piano_Rags"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "Apple ℗2005 Rhino 是再版年。聽感：ClassicsToday review-11372（respectful, polished, slightly inhibited）與 Dick Hyman 評 https://www.classicstoday.com/review/dick-hymans-scott-joplin-cycle-on-cd-finally/（effete, rhythmically stiff）同一作者且屬負評，沒有第二個獨立來源，不寫聽感。可寫事實：鋼琴獨奏。CD 版『收自三張』：維基寫 CD 加的 9 曲取自後兩張。"
+ },
+ {
+  "i": 125,
+  "artist": "Yin Chengzong 殷承宗",
+  "album": "The Yellow River Piano Concerto / Chinese Piano Favourites",
+  "year": {
+   "value": 1992,
+   "recorded": "",
+   "src": "https://musicbrainz.org/release/77be194e-637a-449e-a304-21f6d3787d08"
+  },
+  "facts": [
+   {
+    "text": "1992 年 Marco Polo 發行：前半是《黃河》鋼琴協奏曲，殷承宗獨奏、Adrian Leaper 指揮捷克斯洛伐克廣播交響樂團（Bratislava）；後面是他的中國鋼琴獨奏小品。",
+    "src": "https://music.apple.com/us/album/19434320",
+    "block": "what"
+   },
+   {
+    "text": "《黃河》協奏曲改編自冼星海《黃河大合唱》，1968–69 年由殷承宗主持，和儲望華、盛禮洪、劉莊等人集體完成。",
+    "src": "https://zh.wikipedia.org/wiki/黄河钢琴协奏曲",
+    "src2": "https://zh.wikipedia.org/wiki/殷承宗",
+    "block": "story"
+   },
+   {
+    "text": "這首曲子 1970 年 5 月 1 日在北京民族文化宮首演，鋼琴就是殷承宗。",
+    "src": "https://zh.wikipedia.org/wiki/黄河钢琴协奏曲",
+    "block": "story"
+   },
+   {
+    "text": "1971 年中國唱片公司出的首版（中央樂團合作）發行數百萬張。",
+    "src": "https://zh.wikipedia.org/wiki/殷承宗",
+    "block": "after"
+   },
+   {
+    "text": "殷承宗 1962 年在莫斯科柴可夫斯基鋼琴大賽得第二名。",
+    "src": "https://zh.wikipedia.org/wiki/殷承宗",
+    "block": "story"
+   },
+   {
+    "text": "他 1983 年移居美國，這張是移居後重新錄的《黃河》。",
+    "src": "https://zh.wikipedia.org/wiki/殷承宗",
+    "block": "story"
+   },
+   {
+    "text": "曲子背景：文化大革命期間的產物，樂曲高潮引用了《東方紅》。",
+    "src": "https://zh.wikipedia.org/wiki/黄河钢琴协奏曲",
+    "block": "what"
+   },
+   {
+    "text": "獨奏部分包括桑桐以內蒙古民歌寫的小曲、杜鳴心舞劇《魚美人》組曲的段落等。",
+    "src": "https://music.apple.com/us/album/19434320",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "1971 年首版《黃河》唱片發行數百萬張（那是另一份錄音）",
+    "src": "https://zh.wikipedia.org/wiki/殷承宗"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "⚠ Apple 把第 5 軌標成『V. Colourful Clouds』、作曲 Chu Wanghua，看起來是獨奏《彩雲追月》誤編進協奏曲，不是第五樂章。⚠ 卡上作曲家只有冼星海／桑桐／杜鳴心；Apple 曲目作曲欄另有儲望華（Chu Wanghua），Happy Loso、Red Lilies、3 Variations 作曲者未查到（一般認為王建中，但無來源，勿寫）。Apple 的『Ton San』：曲名為 Inner-Mongolian Folk Songs，推定是桑桐（《內蒙古民歌主題小曲七首》），zh 維基 429 未能開頁核對。試過：src.py（Yin Chengzong／Yellow River，無本盤樂評）、zh 維基殷承宗與協奏曲、Apple、MusicBrainz、wp 站搜尋。錄音年份查無，聽感查無。"
+ },
+ {
+  "i": 126,
+  "artist": "Lang Lang 郎朗",
+  "album": "Dragon Songs",
+  "year": {
+   "value": 2006,
+   "recorded": "2005–2006",
+   "src": "https://music.apple.com/us/album/1452189124"
+  },
+  "facts": [
+   {
+    "text": "2006 年 DG 發行的中國曲子專輯：《黃河》鋼琴協奏曲（余隆指揮中國愛樂樂團），加上中國鋼琴小品和幾首與中國傳統樂器的二重奏。",
+    "src": "https://www.audaud.com/lang-lang-piano-dragon-songs-the-yellow-river-piano-concerto-7-chinese-piano-pieces-3-duos-with-folk-instruments-plus-interviewintroductions-to-the-short-pieces-on-dvd-plus-a-documentary-on/",
+    "src2": "https://music.apple.com/us/album/1452189124",
+    "block": "what"
+   },
+   {
+    "text": "獨奏小品裡有台灣的〈望春風〉（鄧雨賢作曲），Apple 曲目英文寫成「Spring Wind (wang chunfeng)」，由郎朗一個人彈鋼琴。",
+    "src": "https://music.apple.com/tw/album/dragon-songs/1452189124",
+    "block": "what"
+   },
+   {
+    "text": "郎朗 2005–06 年回中國八城巡演，同時錄這張；唱片另有附巡演紀錄片的 DVD 版本。",
+    "src": "https://www.audaud.com/lang-lang-piano-dragon-songs-the-yellow-river-piano-concerto-7-chinese-piano-pieces-3-duos-with-folk-instruments-plus-interviewintroductions-to-the-short-pieces-on-dvd-plus-a-documentary-on/",
+    "block": "story"
+   },
+   {
+    "text": "他說一直想做一套和平常彈的歐洲曲目不同的獨奏，把中國的音樂分享給世界聽眾。",
+    "src": "https://www.audaud.com/lang-lang-piano-dragon-songs-the-yellow-river-piano-concerto-7-chinese-piano-pieces-3-duos-with-folk-instruments-plus-interviewintroductions-to-the-short-pieces-on-dvd-plus-a-documentary-on/",
+    "block": "story"
+   },
+   {
+    "text": "他覺得中國民歌和曲子跟法國印象派很接近，常描寫花、香氣、夜晚和月亮，氣氛淡而細。",
+    "src": "https://www.audaud.com/lang-lang-piano-dragon-songs-the-yellow-river-piano-concerto-7-chinese-piano-pieces-3-duos-with-folk-instruments-plus-interviewintroductions-to-the-short-pieces-on-dvd-plus-a-documentary-on/",
+    "block": "story"
+   },
+   {
+    "text": "獨奏小品多半是郎朗自己改編的。",
+    "src": "https://www.audaud.com/lang-lang-piano-dragon-songs-the-yellow-river-piano-concerto-7-chinese-piano-pieces-3-duos-with-folk-instruments-plus-interviewintroductions-to-the-short-pieces-on-dvd-plus-a-documentary-on/",
+    "block": "story"
+   },
+   {
+    "text": "二重奏分別搭琵琶、一種中國雙簧類吹管樂器和古箏。",
+    "src": "https://www.audaud.com/lang-lang-piano-dragon-songs-the-yellow-river-piano-concerto-7-chinese-piano-pieces-3-duos-with-folk-instruments-plus-interviewintroductions-to-the-short-pieces-on-dvd-plus-a-documentary-on/",
+    "block": "sound"
+   },
+   {
+    "text": "小品彈得很講究句法和強弱，像他彈舒曼或李斯特的小曲（單一來源）。",
+    "src": "https://www.audaud.com/lang-lang-piano-dragon-songs-the-yellow-river-piano-concerto-7-chinese-piano-pieces-3-duos-with-folk-instruments-plus-interviewintroductions-to-the-short-pieces-on-dvd-plus-a-documentary-on/",
+    "block": "sound"
+   },
+   {
+    "text": "《黃河》是文化大革命時期的作品，郎朗是重新演出它的當代鋼琴家之一。",
+    "src": "https://music.apple.com/us/album/1452189124",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Audiophile Audition 評 ****（評的是 CD＋DVD 版）",
+    "src": "https://www.audaud.com/lang-lang-piano-dragon-songs-the-yellow-river-piano-concerto-7-chinese-piano-pieces-3-duos-with-folk-instruments-plus-interviewintroductions-to-the-short-pieces-on-dvd-plus-a-documentary-on/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "（主線補：第 10 軌就是〈望春風〉，作曲標 Deng Yuxian＝鄧雨賢；《黃河》裡另有竹笛陳莎莎、琵琶吳玉霞；二重奏是琵琶范偉、吹管張佳理、古箏吉煒。「獨奏多半是郎朗自己改編」只有 audaud 說，勿寫。）⚠ 卡上作曲家寫冼星海／賀綠汀／杜鳴心；黃河協奏曲是殷承宗等人的改編，另有多首他人作品。試過：src.py（Dragon Songs Lang Lang，只有 audaud 一篇本盤評、posfeed 僅提及）、en 維基專輯條目空白、zh 維基郎朗（僅「獲得一致好評」）、Apple 編輯介紹（charming，單一）、wp 站搜尋。聽感無兩個獨立來源。audaud 對協奏曲本身無聽感描述（只說 CD 版琴音和錄音好），DVD 百架鋼琴版是另一場演出勿混。"
+ },
+ {
+  "i": 127,
+  "artist": "Kyoko Tabe 田部京子",
+  "album": "Yoshimatsu: Pleiades Dances",
+  "year": {
+   "value": 1996,
+   "recorded": "1996-01",
+   "src": "http://yoshim.music.coocan.jp/~data/PleiadesRoom/TABE01.html"
+  },
+  "facts": [
+   {
+    "text": "田部京子彈日本作曲家吉松隆的《プレイアデス舞曲集》第 1 到第 5 集，DENON 1996 年 5 月發行。",
+    "src": "http://yoshim.music.coocan.jp/~data/PleiadesRoom/TABE03.html",
+    "src2": "http://yoshim.music.coocan.jp/~data/PleiadesRoom/TABE02.html",
+    "block": "what"
+   },
+   {
+    "text": "錄音在 1996 年 1 月 16 到 19 日，地點是秩父 Muse Park；作曲家本人在場。",
+    "src": "http://yoshim.music.coocan.jp/~data/PleiadesRoom/TABE01.html",
+    "block": "story"
+   },
+   {
+    "text": "《舞曲集》是一批很短的鋼琴小品（每首約 1 到 3 分鐘），名字來自昴星團（七姊妹），用彩虹七色、七個音、3 到 9 拍的節奏當素材。",
+    "src": "https://ja.wikipedia.org/wiki/プレイアデス舞曲集",
+    "block": "what"
+   },
+   {
+    "text": "寫法比較簡單清透，常用中世紀教會調式（比大小調更古老的音階），拍子常換，也學巴赫兩條旋律互相追逐的寫法。",
+    "src": "https://ja.wikipedia.org/wiki/プレイアデス舞曲集",
+    "block": "sound"
+   },
+   {
+    "text": "吉松隆是先聽了田部京子彈舒伯特第 21 號奏鳴曲的 CD 被吸引，才有這次錄《舞曲集》。",
+    "src": "https://ja.wikipedia.org/wiki/ピアノソナタ第21番_(シューベルト)",
+    "block": "story"
+   },
+   {
+    "text": "錄音時的近距離接觸，讓吉松隆起意替她寫鋼琴協奏曲《メモ・フローラ》(1998)。",
+    "src": "http://yoshim.music.coocan.jp/~data/PleiadesRoom/TABE02.html",
+    "src2": "https://ja.wikipedia.org/wiki/プレイアデス舞曲集",
+    "block": "after"
+   },
+   {
+    "text": "後來寫的第 6 到第 9 集也題獻給田部京子，她在 2001 年錄成續篇。",
+    "src": "https://ja.wikipedia.org/wiki/プレイアデス舞曲集",
+    "src2": "http://yoshim.music.coocan.jp/~data/PleiadesRoom/TABE03.html",
+    "block": "after"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "試過：src.py（Yoshimatsu Pleiades、Tabe Yoshimatsu，無本盤樂評）、ja 維基舞曲集／田部京子、吉松隆官網『プレイアデスの部屋』4 頁、Apple（無介紹）。演奏聽感只有作曲家本人描述（高純度美音，屬參與者），不收。舒伯特那條已開 ja 維基 D960 條目確認。吉松官網寫第一張目錄 COCO-80115。"
+ },
+ {
+  "i": 128,
+  "artist": "Philip Martin",
+  "album": "The Maiden's Prayer: Piano Music from the 19th-Century Salon",
+  "year": {
+   "value": 2003,
+   "recorded": "2002-10",
+   "src": "https://www.audaud.com/the-maidens-prayer-and-other-gems-from-an-old-piano-stool-philip-martin-p-helios/"
+  },
+  "facts": [
+   {
+    "text": "愛爾蘭鋼琴家 Philip Martin 彈 24 首 19 世紀沙龍小曲（在家中客廳彈來娛樂的短曲），Hyperion 2003 年發行。",
+    "src": "https://www.audaud.com/the-maidens-prayer-and-other-gems-from-an-old-piano-stool-philip-martin-p-helios/",
+    "src2": "https://www.classicstoday.com/review/review-9375/",
+    "block": "what"
+   },
+   {
+    "text": "2002 年 10 月 22 日錄音，用 Steinway 鋼琴。",
+    "src": "https://www.audaud.com/the-maidens-prayer-and-other-gems-from-an-old-piano-stool-philip-martin-p-helios/",
+    "block": "story"
+   },
+   {
+    "text": "曲目有 Badarzewska《少女的祈禱》、Sinding《春之呢喃》、魯賓斯坦《F 大調旋律》等當年家家都彈的熱門小品。",
+    "src": "https://www.audaud.com/the-maidens-prayer-and-other-gems-from-an-old-piano-stool-philip-martin-p-helios/",
+    "block": "what"
+   },
+   {
+    "text": "這類曲子是給 1850 到 1910 年間進入英美家庭的鋼琴用的。",
+    "src": "https://www.audaud.com/the-maidens-prayer-and-other-gems-from-an-old-piano-stool-philip-martin-p-helios/",
+    "block": "story"
+   },
+   {
+    "text": "多半是安可曲型的甜美小品，鋼琴家 Arthur Loesser 稱這類音樂是「玉米裡的精華」（意思是最甜膩通俗的那一撮）。",
+    "src": "https://www.classicstoday.com/review/review-9375/",
+    "block": "story"
+   },
+   {
+    "text": "很多曲目讓人想起 Paderewski、Hofmann、Cherkassky 這些常拿它們當安可的老一輩鋼琴家。",
+    "src": "https://www.classicstoday.com/review/review-9375/",
+    "src2": "https://www.audaud.com/the-maidens-prayer-and-other-gems-from-an-old-piano-stool-philip-martin-p-helios/",
+    "block": "story"
+   },
+   {
+    "text": "彈得細緻、講究，聲音圓潤。",
+    "src": "https://www.classicstoday.com/review/review-9375/",
+    "src2": "https://www.audaud.com/the-maidens-prayer-and-other-gems-from-an-old-piano-stool-philip-martin-p-helios/",
+    "block": "sound"
+   },
+   {
+    "text": "ClassicsToday 認為溫吞的處理讓部分曲子（如《春之呢喃》）少了衝勁（單一來源）。",
+    "src": "https://www.classicstoday.com/review/review-9375/",
+    "block": "sound"
+   },
+   {
+    "src": "https://zh.wikipedia.org/wiki/%E5%9E%83%E5%9C%BE%E8%BB%8A",
+    "k": "after",
+    "f": "台灣的垃圾車沿街收垃圾時會放音樂，最常用的兩首是《給愛麗絲》和〈少女的祈禱〉。（主線補查）"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday 評 Artistic 7／Sound 10",
+    "src": "https://www.classicstoday.com/review/review-9375/"
+   },
+   {
+    "text": "Audiophile Audition 評 ****（Helios 再版）",
+    "src": "https://www.audaud.com/the-maidens-prayer-and-other-gems-from-an-old-piano-stool-philip-martin-p-helios/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "卡名與 Hyperion 原名《The Maiden's Prayer and Other Gems from an Old Piano Stool》不同（MusicBrainz 與兩篇樂評同名），Apple 名為《...19th-Century Salon》。「圓潤」僅 ClassicsToday（liquid sonority），「細緻」兩家（refined fingerwork／refined miniatures，audaud 那句形容曲子偏多，寫作時保守寫細緻）。arkiv 上另有 Naxos 同名合輯，是別張。"
+ }
+]

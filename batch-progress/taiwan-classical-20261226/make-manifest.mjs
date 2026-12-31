@@ -1,0 +1,26 @@
+// cards.mjs＋研究稿 → onboarding manifest（11 張新卡＋《樂典05》改名卡）
+import fs from 'node:fs';import {execSync} from 'node:child_process';import {NEW,RENAME} from './cards.mjs';
+const D='batch-progress/taiwan-classical-20261226/',J=f=>JSON.parse(fs.readFileSync(f)),R=new Map([...J(D+'research/cards-A.json'),...J(D+'research/cards-B.json')].map(x=>[x.i,x]));
+const T=JSON.parse(execSync('curl -s -X POST https://accounts.spotify.com/api/token -d grant_type=client_credentials')).access_token,now=new Date().toISOString().slice(0,19)+'Z',sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rar=s=>s>=9?'legendary':s>=8?'epic':s>=7?'uncommon':s>=6?'rare':'common';
+const st=async u=>{for(let t=0;t<3;t++){try{const r=await fetch(u,{signal:AbortSignal.timeout(15000)});r.body?.cancel();return r.status}catch{await sleep(1000)}}return 0};
+const MB={9:'fdea65d9-7601-42fe-a9b3-6969b974ebb5',6:RENAME.mbid};
+const Q={1:['artist:菁英藝術家三重奏','releasegroup:"Tyzen Hsiao"'],2:['artist:"Tim Lane"','releasegroup:"Tyzen Hsiao"'],3:['artist:菁英藝術家三重奏','"福爾摩沙" AND 菁英藝術家三重奏'],4:['artist:蕭泰然','releasegroup:"Tyzen Hsiao"'],5:['artist:蕭泰然','releasegroup:台灣情泰然心'],7:['artist:鄭智仁','artist:鄭大猷'],8:['artist:(Gordon AND Chin)','releasegroup:"Cello Concerto no. 1" AND artist:Chin'],10:['releasegroup:鄒之春神','artist:高一生'],11:['artist:福爾摩沙合唱團','artist:石青如'],12:['releasegroup:蔣渭水','artist:石青如']};
+const EXTRA={5:['https://webpac.npac-ntch.org/detail/32843588/','https://musikershop.com/goods.php?id=5624'],3:['https://www.audionet.com.tw/thread-12456-1-1.html'],2:['https://timlanepaperroutepress.com/publications'],10:['https://www.wild-fire-music.com/spring-spirit-2006/']};
+const NOTE={1:'平台標 2022，實為 2016 年底發行。',3:'平台標 2026，實為 2020 年發行。',4:'錄音 1999–2000 莫斯科；2003 年美國首發，2006 年望春風台灣版。卡片用台灣版名稱與封面。店主 2026-12-26 指定收錄（Apple 沒有）。',7:'試聽與專輯頁都標 2025。'};
+const albums=[];
+for(const c of [...NEW,RENAME]){const r=R.get(c.i),mb=MB[c.i]||'';let s=null;if(c.spotify)s=JSON.parse(execSync(`curl -s -H "Authorization: Bearer ${T}" "https://api.spotify.com/v1/albums/${c.spotify}?market=TW"`,{maxBuffer:3e7}));
+ let ap=null;if(c.apple){for(let t=0;t<4&&!ap?.length;t++){try{ap=JSON.parse(execSync(`curl -s --max-time 10 "https://itunes.apple.com/lookup?id=${c.apple}&entity=song&country=tw"`,{maxBuffer:3e7})).results}catch{}if(!ap?.length)await sleep(4000)}await sleep(1200)}
+ const url=c.i===6?ap[0].artworkUrl100.replace('100x100bb','600x600bb'):s.images[0].url,tk=ap?.find(x=>x.previewUrl);
+ const ev=[...new Set([...(EXTRA[c.i]||[]),...r.facts.map(f=>f.src),...(c.spotify?['https://open.spotify.com/album/'+c.spotify]:[])])].filter(u=>/^https:/.test(u)),cl=c.r[0],ob=c.r[1],ac=c.r[2],classical=c.genres[0]==='classical';
+ albums.push({artist:c.artist,album:c.album,composer:c.composer||null,...(c.oldArtist?{previousName:`${c.oldArtist}｜${c.oldAlbum}`}:{}),
+ identity:{releaseType:c.i===10?'Compilation':'Album',...(c.i===10?{exceptionReason:'高一生留下的歌曲第一次由家族與族人有系統錄成的紀念專輯，曲子沒有其他完整錄音形態。',exceptionEvidenceUrls:['https://www.wild-fire-music.com/spring-spirit-2006/','https://www.twreporter.org/a/family-dialogue-kao']}:{}),identitySource:mb?'pinned':'manual',rgMbid:mb,upc:s?.external_ids?.upc||'',aliasesChecked:true,aliasReview:`中英文名稱與作曲家掛名都比對過，卡池沒有同一張。Spotify ${c.spotify||'無'}、Apple ${c.apple||'無'}。`,
+ ...(mb?{}:{mbAbsenceProof:{queries:Q[c.i],checkedAt:now,conclusion:'兩組查詢都找不到這張的 release-group。'},manualEvidenceUrls:ev.slice(0,4),manualRuling:'2026-12-26 店主看過台灣音樂家名單後核可收錄，依 ALBUM_ONBOARDING §1 人工身分例外。'})},
+ research:{suggestedYear:c.year,yearNote:(NOTE[c.i]||'')+(r.year||'').slice(0,160)},genres:c.genres,
+ cover:{url,source:c.i===6?'apple-verified-collection':'spotify',httpStatus:await st(url),checkedAt:now,visuallyVerified:true,...(c.i===6?{appleCollectionId:String(c.apple),evidenceUrl:ap[0].collectionViewUrl}:{}),note:'主線 2026-12-26 逐張目視。'},
+ ratings:{classic:cl,obscurity:ob,accessibility:ac,listeners:null,source:classical?'manual:classical-rubric':'manual:regional-rubric',checkedAt:now,note:'評這張錄音在台灣音樂裡的地位；Last.fm 查無聽眾數。'},rarity:rar(cl+ac+(ob>=5?1:0)),
+ apexAssessment:{eligible:false,tier:null,evidenceUrls:[],reason:`已評估：classic ${cl}、obscurity ${ob}、accessibility ${ac}，沒有到頂點卡的 7 星錨點。`},
+ description:{text:c.desc,sourceUrls:[...new Set(r.facts.map(f=>f.src.replace(/^http:/,'https:')))].concat(ev).filter((x,i,a)=>a.indexOf(x)===i).slice(0,6),note:'研究→主線寫作→主線逐句對研究稿。'},
+ preview:tk?{status:'ready',url:tk.previewUrl,source:'apple',httpStatus:await st(tk.previewUrl),checkedAt:now,appleCollectionId:String(c.apple),storefront:'TW',collectionExplicitness:ap[0].collectionExplicitness||'notExplicit',trackName:tk.trackName,note:`Apple ${c.apple}「${ap[0].collectionName}」。`}:{status:'unavailable',url:'',source:'none',httpStatus:0,checkedAt:now,note:`Apple 沒有這張；Spotify https://open.spotify.com/album/${c.spotify} 有正式數位版，試聽改掛 YouTube Music 官方整張專輯。`},
+ published:{cardCatalog:false,descriptionKv:false,albumOverride:false,seedCards:false,apexPool:false}});console.log(c.i,url.slice(0,60),albums.at(-1).cover.httpStatus,albums.at(-1).preview.status,albums.at(-1).preview.httpStatus)}
+fs.writeFileSync('onboarding-manifest-taiwan-classical-20261226.json',JSON.stringify({schemaVersion:1,batch:'2026-12-26-taiwan-classical',batchNote:'蕭泰然等台灣音樂家：新增 11 張，《樂典05》改名 1 張',createdAt:now,albums},null,1)+'\n');

@@ -1,0 +1,534 @@
+[
+ {
+  "key": "Django Reinhardt|Djangology",
+  "docId": "django reinhardt|djangology",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "rare"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Dizzy Gillespie|Afro",
+  "docId": "dizzy gillespie|afro",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "uncommon"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Derek Bailey|Aida",
+  "docId": "derek bailey|aida",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "John Zorn|Naked City",
+  "docId": "john zorn|naked city",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex",
+   "classic",
+   "obscurity",
+   "accessibility"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    },
+    "classic": {
+     "integerValue": "5"
+    },
+    "obscurity": {
+     "integerValue": "3"
+    },
+    "accessibility": {
+     "integerValue": "5"
+    }
+   }
+  }
+ },
+ {
+  "key": "不失者|不失者 (Double Live)",
+  "docId": "不失者|不失者 (double live)",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "The Clark Sisters|Unworthy",
+  "docId": "the clark sisters|unworthy",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "rare"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "沖至|しらさぎ",
+  "docId": "沖至|しらさぎ",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "The Living Daylights|Any Way You Want",
+  "docId": "the living daylights|any way you want",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "common"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Taichi|Am I",
+  "docId": "taichi|am i",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "rare"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Nina-Noho|Ambient Classics 1990-1992",
+  "docId": "nina-noho|ambient classics 1990-1992",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "rare"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Strange Garden|For Speaker System",
+  "docId": "strange garden|for speaker system",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "uncommon"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Temdendam Suay|Sounzer Paranoun (Sound Tracks of Some Films)",
+  "docId": "temdendam suay|sounzer paranoun (sound tracks of some films)",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "epic"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Soundsmith|Aquanaut",
+  "docId": "soundsmith|aquanaut",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "uncommon"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Avrocar|Cinematography",
+  "docId": "avrocar|cinematography",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "uncommon"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Johnny Osbourne|In Nah Disco Style",
+  "docId": "johnny osbourne|in nah disco style",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "rare"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Armagideon|Through the Haze",
+  "docId": "armagideon|through the haze",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "rare"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Philipp Wachsmann, Roger Turner|Alizarin",
+  "docId": "philipp wachsmann, roger turner|alizarin",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "uncommon"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Anthony Johnson|I'm Ready",
+  "docId": "anthony johnson|i'm ready",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "rare"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Sly Boots|Notes on a Journey",
+  "docId": "sly boots|notes on a journey",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "uncommon"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "강태환|Live At Café Amores",
+  "docId": "강태환|live at café amores",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Gato Barbieri|In Search of the Mystery",
+  "docId": "gato barbieri|in search of the mystery",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Die Like a Dog Quartet|Little Birds Have Fast Hearts No.1",
+  "docId": "die like a dog quartet|little birds have fast hearts no.1",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Archgoat|Whore of Bethlehem",
+  "docId": "archgoat|whore of bethlehem",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "epic"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Mob 47|Kärnvapen Attack",
+  "docId": "mob 47|kärnvapen attack",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "Riistetyt|Valtion vankina",
+  "docId": "riistetyt|valtion vankina",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "legendary"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ },
+ {
+  "key": "D.R.I.|Dirty Rotten LP",
+  "docId": "d.r.i.|dirty rotten lp",
+  "updateMask": [
+   "rarity",
+   "seed",
+   "tier",
+   "apex"
+  ],
+  "body": {
+   "fields": {
+    "rarity": {
+     "stringValue": "epic"
+    },
+    "seed": {
+     "booleanValue": true
+    }
+   }
+  }
+ }
+]

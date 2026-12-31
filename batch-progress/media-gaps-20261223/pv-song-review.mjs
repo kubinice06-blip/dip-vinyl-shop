@@ -1,0 +1,7 @@
+// 12-30：列出 pv-song.jsonl 裡需要人看的命中（藝人名對不上、同一張只有一首合、盤名帶版本字樣、曲目年份與卡片年份差太多、只有一首而秒數差超過 1）。用法：node pv-song-review.mjs [起始列] [--all]
+import fs from 'node:fs'; const D = new URL('.', import.meta.url).pathname, J = f => JSON.parse(fs.readFileSync(D + f, 'utf8')), inv = new Map(J('inventory.json').map(r => [r.kvKey, r])), T = J('pv-song-tracks.json'), rej = fs.existsSync(D + 'pv-song-reject.json') ? J('pv-song-reject.json') : {}, from = +process.argv[2] || 0;
+let i = 0, n = 0, ok = 0; for (const l of fs.readFileSync(D + 'pv-song.jsonl', 'utf8').split('\n').filter(Boolean)) { const r = JSON.parse(l); if (++i <= from || !r.found || rej[r.kvKey]) continue; const p = r.pick, c = inv.get(r.kvKey), t = T[r.kvKey], f = [];
+  if (!p.ok) f.push('藝人?'); if (r.inCol < 2 && r.of > 2) f.push('單首'); if (p.v) f.push('版本字'); if (r.noSec) f.push('只有曲名'); if (c?.year && t?.y && Math.abs((t.early || t.y) - c.year) > 3) f.push('年 ' + c.year + '/' + (t.early || t.y)); if (Math.abs(p.d) > 1.5) f.push('秒差'); if (/^(various|群星)/i.test(c.artist)) f.push('合輯');
+  if (/\blive\b|en vivo|ao vivo|concert|carnegie|olympia|ライブ|ライヴ|現場|演唱會|콘서트|\bat the\b/i.test(c.album) && r.inCol < Math.min(3, r.of)) f.push('現場');
+  if (!f.length && !process.argv.includes('--all')) { ok++; continue; } n++; console.log(i, `${c.artist}《${c.album}》${c.year}`, f.join(','), `${r.n}/${r.of} 同張${r.inCol}`, `♪${p.t} ${p.s}s ${p.d} → ${p.trackName === p.t ? '' : p.trackName + ' '}/ ${p.artistName} / ${p.collectionName}`); }
+console.log('要看', n, '不用看', ok, '列', i);

@@ -1,0 +1,648 @@
+[
+ {
+  "i": 352,
+  "artist": "Clara Rockmore",
+  "album": "The Art of the Theremin",
+  "year": {
+   "value": 1977,
+   "recorded": "1975",
+   "src": "https://www.nadiareisenberg-clararockmore.org/clara-rockmore"
+  },
+  "facts": [
+   {
+    "text": "《The Art of the Theremin》是 Clara Rockmore 第一張商業唱片，1977 年以黑膠發行，十年後由 Delos 再版成 CD。",
+    "src": "https://www.nadiareisenberg-clararockmore.org/clara-rockmore",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Clara_Rockmore"
+   },
+   {
+    "text": "錄音是 1975 年做的：Rockmore 原本已退出舞台，在 Robert Moog（合成器先驅）的要求下復出錄了好幾個小時的曲目，多半是安可小品類。",
+    "src": "https://www.classicstoday.com/review/review-13549/",
+    "block": "story",
+    "src2": "https://www.audaud.com/clara-rockmore-theremin-music-and-memories-romeo-records/"
+   },
+   {
+    "text": "唱片由 Moog 夫婦（Bob 與 Shirleigh Moog）製作，Moog 本人負責錄音。",
+    "src": "https://en.wikipedia.org/wiki/Clara_Rockmore",
+    "block": "story",
+    "src2": "https://www.nadiareisenberg-clararockmore.org/clara-rockmore"
+   },
+   {
+    "text": "鋼琴伴奏是她的姊姊 Nadia Reisenberg，一位鋼琴家。",
+    "src": "https://en.wikipedia.org/wiki/Clara_Rockmore",
+    "block": "what",
+    "src2": "https://www.nadiareisenberg-clararockmore.org/clara-rockmore"
+   },
+   {
+    "text": "收的是把既有曲子改給特雷門琴與鋼琴的版本，改編出自 Rockmore，原曲作者有 Rachmaninoff、Saint-Saëns、Ravel、Stravinsky、Tchaikovsky 等。",
+    "src": "https://arkivmusic.com/products/the-art-of-the-theremin-clara-rockmore-57339",
+    "block": "what"
+   },
+   {
+    "text": "特雷門琴是不用碰觸就能演奏的電子樂器：手靠近直立天線音就變高，靠近橫向天線音量就變小。",
+    "src": "http://www.thereminworld.com/Article/14232/the-art-of-the-theremin",
+    "block": "sound",
+    "src2": "https://en.wikipedia.org/wiki/Theremin"
+   },
+   {
+    "text": "Rockmore 原是小提琴神童，因持弓手臂出問題放棄小提琴，改學特雷門琴。",
+    "src": "https://www.nadiareisenberg-clararockmore.org/clara-rockmore",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Clara_Rockmore"
+   },
+   {
+    "text": "她自創一套指法，能把快速樂句和大跳音彈準，不必靠特雷門琴常見的滑音。",
+    "src": "https://en.wikipedia.org/wiki/Clara_Rockmore",
+    "block": "sound",
+    "src2": "https://www.nadiareisenberg-clararockmore.org/clara-rockmore"
+   },
+   {
+    "text": "特雷門琴的發明者 Leon Theremin 曾向她求婚，她後來嫁給律師 Robert Rockmore，從此用這個姓。",
+    "src": "https://en.wikipedia.org/wiki/Clara_Rockmore",
+    "block": "story",
+    "src2": "https://www.nadiareisenberg-clararockmore.org/clara-rockmore"
+   },
+   {
+    "text": "同一批錄音裡另外十六首當年沒發行，她稱之為「遺失的專輯」，到 2006 年才由 Bridge Records 出版。",
+    "src": "https://www.nadiareisenberg-clararockmore.org/clara-rockmore",
+    "block": "after",
+    "src2": "https://www.classicstoday.com/review/review-13549/"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到具名獎項或名單。audaud 樂評稱 Rockmore 是史上最偉大的特雷門琴演奏家（講人，非講本片）。",
+    "src": "https://www.audaud.com/clara-rockmore-theremin-music-and-memories-romeo-records/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "年份：首發 1977（Delos CD 為 1987 再版，Apple ℗ 即此），錄音 1975。⚠ audaud 2007 文稱 1975 年那次是 Moog「出資」的錄音；Delos 那張首發 LP 原廠牌是否即 Delos 未確認（基金會只說 Delos CD 是十年後再版；主線派工寫「1977 年發行 Delos」，不要寫 1977 由 Delos 發行）。sound：試過 src.py 三組字（audaud/musicweb/classicstoday 只有 Bridge《Lost Theremin Album》與 Romeo 的評，非本片，未收其聽感）、arkiv 商品頁只有曲目、Delos 官網空白、thereminworld 只提伴奏。只收可查證的演奏手法。WebSearch 未用。"
+ },
+ {
+  "i": 353,
+  "artist": "Jean-Efflam Bavouzet",
+  "album": "Prokofiev: Piano Concertos",
+  "year": {
+   "value": 2014,
+   "recorded": "2012-06 至 2013-09",
+   "src": "https://www.audaud.com/prokofiev-piano-concertos-1-5-jean-efflam-bavouzet-p-bbc-philharmonicgianandrea-noseda-chandos-2-cds/"
+  },
+  "facts": [
+   {
+    "text": "這套兩片裝收 Prokofiev 全部五首鋼琴協奏曲，法國鋼琴家 Bavouzet 獨奏，Gianandrea Noseda 指揮 BBC Philharmonic，2012 年 6 月到 2013 年 9 月錄音，Chandos 2014 年發行。",
+    "src": "https://www.audaud.com/prokofiev-piano-concertos-1-5-jean-efflam-bavouzet-p-bbc-philharmonicgianandrea-noseda-chandos-2-cds/",
+    "block": "what"
+   },
+   {
+    "text": "五首協奏曲寫於 1907 到 1932 年間，主要是作曲家給自己巡演彈奏用的。",
+    "src": "https://www.audaud.com/prokofiev-piano-concertos-1-5-jean-efflam-bavouzet-p-bbc-philharmonicgianandrea-noseda-chandos-2-cds/",
+    "block": "what"
+   },
+   {
+    "text": "第四號是只用左手彈的協奏曲。Bavouzet 在解說冊裡說，他是在右手出毛病的那段時間仔細研讀這首曲子的，後來右手完全康復。",
+    "src": "https://limelight-arts.com.au/reviews/prokofiev-complete-piano-concertos-bavouzet-bbc-philharmonic-orchestranoseda/",
+    "block": "story"
+   },
+   {
+    "text": "Bavouzet 彈得輕巧靈活，重心放在詩意和曲子的古靈精怪，需要大音量的高潮處力道也夠。",
+    "src": "https://limelight-arts.com.au/reviews/prokofiev-complete-piano-concertos-bavouzet-bbc-philharmonic-orchestranoseda/",
+    "block": "sound",
+    "src2": "https://theclassicreview.com/beginners-guides/prokofiev-piano-concerto-no-3-a-beginners-guide/"
+   },
+   {
+    "text": "Limelight 認為這套裡第四、第五號最讓人耳目一新：別的全集裡第四號常像樂手不太熟，這裡樂句有色彩。",
+    "src": "https://limelight-arts.com.au/reviews/prokofiev-complete-piano-concertos-bavouzet-bbc-philharmonic-orchestranoseda/",
+    "block": "sound"
+   },
+   {
+    "text": "第三號裡鋼琴高音與長笛搭配得很好；有時輕到幾乎像耳語，反而讓突然的對比更強烈。",
+    "src": "https://theclassicreview.com/beginners-guides/prokofiev-piano-concerto-no-3-a-beginners-guide/",
+    "block": "sound"
+   },
+   {
+    "text": "錄音乾淨清楚。",
+    "src": "https://limelight-arts.com.au/reviews/prokofiev-complete-piano-concertos-bavouzet-bbc-philharmonic-orchestranoseda/",
+    "block": "sound"
+   },
+   {
+    "text": "這套拿下 2014 年 Gramophone 獎。",
+    "src": "https://en.wikipedia.org/wiki/Jean-Efflam_Bavouzet",
+    "block": "after",
+    "src2": "https://arkivmusic.com/products/stravinsky-works-for-piano-orchestra-095115514726"
+   }
+  ],
+  "stature": [
+   {
+    "text": "2014 年 Gramophone 獎（協奏曲類別名未另行核對）",
+    "src": "https://en.wikipedia.org/wiki/Jean-Efflam_Bavouzet"
+   },
+   {
+    "text": "audaud 五星",
+    "src": "https://www.audaud.com/prokofiev-piano-concertos-1-5-jean-efflam-bavouzet-p-bbc-philharmonicgianandrea-noseda-chandos-2-cds/"
+   },
+   {
+    "text": "The Classic Review 稱第三號這版是數位時代較成功的詮釋之一",
+    "src": "https://theclassicreview.com/beginners-guides/prokofiev-piano-concerto-no-3-a-beginners-guide/"
+   },
+   {
+    "text": "反面：classicstoday 樂評標題 Not His Best（全文付費未讀）",
+    "src": "https://www.classicstoday.com/review/bavouzets-prokofiev-best/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "輕巧靈活：Limelight light-fingered fleetness 與 The Classic Review light touch 兩家一致（src2）。其餘聽感為單一來源。audaud 稱 2/4/14 發行。WebSearch 未用。"
+ },
+ {
+  "i": 354,
+  "artist": "Antal Doráti",
+  "album": "Prokofiev: The Love for Three Oranges Suite",
+  "year": {
+   "value": 1958,
+   "recorded": "1957-07",
+   "src": "https://musicbrainz.org/release-group/2e416112-513c-4a9b-83b2-ebc24d7d558f"
+  },
+  "facts": [
+   {
+    "text": "Antal Doráti 指揮倫敦交響樂團的 Prokofiev 唱片，含《三橘之戀》組曲與《Scythian Suite》，1957 年 7 月在倫敦附近的 Watford Town Hall 錄音，屬 Mercury 的 Living Presence 系列，1958 年發行。",
+    "src": "https://classicalcandor.blogspot.com/2016/12/antal-dorati-conducts-albeniz-kodaly.html",
+    "block": "what",
+    "src2": "https://www.audaud.com/prokofiev-love-for-three-oranges-suite-scythian-suite-london-sym-orch-antal-dorati-1957-mercury-records-org-45-rpm-vinyls/"
+   },
+   {
+    "text": "《三橘之戀》組曲是從 Prokofiev 的同名喜歌劇抽出的六段音樂會組曲。",
+    "src": "https://classicalcandor.blogspot.com/2016/12/antal-dorati-conducts-albeniz-kodaly.html",
+    "block": "what"
+   },
+   {
+    "text": "《Scythian Suite》原是 Diaghilev 委託的芭蕾《Ala and Lolli》，故事寫古代斯基泰人；Diaghilev 還沒等譜寫完就退件，Prokofiev 改寫成音樂會組曲。",
+    "src": "https://en.wikipedia.org/wiki/Scythian_Suite",
+    "block": "what"
+   },
+   {
+    "text": "錄音的是 Mercury 的夫妻檔：製作人 Wilma Cozart Fine 管曲目，丈夫 C. Robert Fine 管錄音。",
+    "src": "https://limelight-arts.com.au/reviews/reissues-when-antal-dorati-brought-the-mercury-sound-to-london/",
+    "block": "story",
+    "src2": "https://classicalcandor.blogspot.com/2016/12/antal-dorati-conducts-albeniz-kodaly.html"
+   },
+   {
+    "text": "立體聲時代 Fine 只用左、中、右三支麥克風，幾乎不做混音調整，讓廳堂本身的聲響決定效果。",
+    "src": "https://limelight-arts.com.au/reviews/reissues-when-antal-dorati-brought-the-mercury-sound-to-london/",
+    "block": "sound"
+   },
+   {
+    "text": "這份倫敦錄音聲音清楚、動態大，廳堂帶來一點圓潤的殘響，很有現場感。",
+    "src": "https://classicalcandor.blogspot.com/2016/12/antal-dorati-conducts-albeniz-kodaly.html",
+    "block": "sound",
+    "src2": "https://www.audaud.com/prokofiev-love-for-three-oranges-suite-scythian-suite-london-sym-orch-antal-dorati-1957-mercury-records-org-45-rpm-vinyls/"
+   },
+   {
+    "text": "倫敦交響樂團在《三橘之戀》裡演得幹勁十足。",
+    "src": "https://classicalcandor.blogspot.com/2016/12/antal-dorati-conducts-albeniz-kodaly.html",
+    "block": "sound"
+   },
+   {
+    "text": "和《三橘之戀》比，《Scythian Suite》調性感弱得多、衝擊力更猛。",
+    "src": "https://www.audaud.com/prokofiev-love-for-three-oranges-suite-scythian-suite-london-sym-orch-antal-dorati-1957-mercury-records-org-45-rpm-vinyls/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "audaud 給 ORG 45 轉黑膠再版五星，稱為這批早期立體聲錄音的極致音質",
+    "src": "https://www.audaud.com/prokofiev-love-for-three-oranges-suite-scythian-suite-london-sym-orch-antal-dorati-1957-mercury-records-org-45-rpm-vinyls/"
+   },
+   {
+    "text": "沒查到這份錄音上 TAS 名單、企鵝花等的可靠出處",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "發行 1958-10、錄音 1957-07-04 依 MusicBrainz（研究包）；candor 亦寫 1957 年 7 月。聽感 src2 只支持「聲音好、有臨場感」（audaud 講 45 轉黑膠有空間感、衝勁、音色自然，candor 講 HDTT 轉錄版清楚、有殘響），都是再版版本，寫作請保守。Apple 盤名只寫 Love for Three Oranges，實際含 Scythian Suite。WebSearch 未用。"
+ },
+ {
+  "i": 355,
+  "artist": "Gennady Rozhdestvensky",
+  "album": "Shchedrin: Carmen Suite / The Little Humpbacked Horse",
+  "year": {
+   "value": "",
+   "recorded": "1960年代（《卡門組曲》約 1967–68）",
+   "src": "https://www.musicweb-international.com/classrev/2020/Feb/Shchedrin_Carmen_900183.htm"
+  },
+  "facts": [
+   {
+    "text": "唱片裡有兩位指揮：《卡門組曲》由 Gennady Rozhdestvensky 指揮，《小駝馬》組曲由 Algis Žiūraitis 指揮，兩者都是莫斯科大劇院樂團。",
+    "src": "https://music.apple.com/tw/album/shchedrin-carmen-suite-the-little-humpbacked-horse/1532870371",
+    "block": "what"
+   },
+   {
+    "text": "《卡門組曲》是 Shchedrin 把 Bizet 歌劇《卡門》重寫成的芭蕾音樂，拿掉所有木管和銅管，只用弦樂加一大組打擊樂器。",
+    "src": "https://www.runyanprogramnotes.com/program_note/carmen-suite/",
+    "block": "what"
+   },
+   {
+    "text": "這部芭蕾是為作曲家的妻子、大劇院首席女伶 Maya Plisetskaya 寫的，古巴編舞家 Alberto Alonso 為她編舞。",
+    "src": "https://en.wikipedia.org/wiki/Maya_Plisetskaya",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Rodion_Shchedrin"
+   },
+   {
+    "text": "1967 年 4 月 20 日在大劇院首演，指揮就是 Rozhdestvensky。",
+    "src": "https://ru.wikipedia.org/wiki/Кармен-сюита",
+    "block": "story"
+   },
+   {
+    "text": "首演後蘇聯文化部長（Furtseva）叫停演出，理由之一是認為對 Bizet 原作不敬、舞蹈太情色；後來刪改情色段落才准演。",
+    "src": "https://ru.wikipedia.org/wiki/Кармен-сюита",
+    "block": "story",
+    "src2": "https://www.musicweb-international.com/classrev/2020/Feb/Shchedrin_Carmen_900183.htm"
+   },
+   {
+    "text": "《小駝馬》是 Shchedrin 早年依 Yershov 同名童話寫的芭蕾，1960 年 3 月在大劇院首演，Plisetskaya 跳女沙皇，指揮也是 Rozhdestvensky。",
+    "src": "https://ru.wikipedia.org/wiki/Конёк-горбунок_(балет_Щедрина)",
+    "block": "what"
+   },
+   {
+    "text": "《卡門組曲》這份錄音聲音大而清楚、動態寬，打擊樂很有份量。",
+    "src": "https://ontherecord.co/2025/03/19/bizet-shchedrin-carmen-ballet-suite-rozhdestvensky/",
+    "block": "sound",
+    "src2": "https://positive-feedback.com/reviews/hardware-reviews/pass-labs-xp-17-phono-preamplifier/"
+   },
+   {
+    "text": "打擊樂器種類多到讓人眼花，是這張聽覺上的一大看點。",
+    "src": "https://ontherecord.co/2025/03/19/bizet-shchedrin-carmen-ballet-suite-rozhdestvensky/",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Positive Feedback 器材評測稱這份《卡門組曲》演出與錄音都極佳（音響器材測試用盤）",
+    "src": "https://positive-feedback.com/reviews/hardware-reviews/pass-labs-xp-17-phono-preamplifier/"
+   },
+   {
+    "text": "唱片商 ontherecord 稱之為 Demo Disc（販售者意見，份量低）",
+    "src": "https://ontherecord.co/2025/03/19/bizet-shchedrin-carmen-ballet-suite-rozhdestvensky/"
+   },
+   {
+    "text": "沒查到具名獎項",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "⚠ 兩位指揮，卡片只掛 Rozhdestvensky；作曲家欄 Bizet 只是改編來源。⚠ 錄音年：musicweb 說 Melodiya 版 1967，唱片商說母帶 1968；《小駝馬》Žiūraitis 那部分錄音年與首發年查不到（試過 src.py、ru 維基、WebSearch 1 次），year.value 留空。《卡門》LP 編號 C 01659-60（posfeed）。首演日期另有「禁演」說法（musicweb、runyan 稱部長下令禁）；ru 維基稱第二場取消後刪改放行，寫作宜寫「一度叫停」。《小駝馬》首演年 en 維基作 1955/1956、ru 作 1960，取 ru（首演劇院與卡司具體），寫作可只說「早年的芭蕾」。指揮分工依 Apple 演出者標示。WebSearch 用了 1 次。"
+ },
+ {
+  "i": 356,
+  "artist": "Igor Markevitch",
+  "album": "Stravinsky: L'Histoire du soldat",
+  "year": {
+   "value": 1963,
+   "recorded": "1962-10",
+   "src": "https://en.wikipedia.org/wiki/L%27Histoire_du_soldat"
+  },
+  "facts": [
+   {
+    "text": "《士兵的故事》是給演員、舞者和七件樂器的舞台作品，Stravinsky 作曲、瑞士作家 Ramuz 寫法文腳本，故事取自俄國民間傳說，1918 年在瑞士洛桑首演。",
+    "src": "https://en.wikipedia.org/wiki/L%27Histoire_du_soldat",
+    "block": "what"
+   },
+   {
+    "text": "這份錄音 1962 年 10 月在瑞士 Vevey 的市立劇院錄下，Igor Markevitch 指揮一組獨奏樂手，Philips 出版。",
+    "src": "https://en.wikipedia.org/wiki/L%27Histoire_du_soldat",
+    "block": "what",
+    "src2": "https://musicbrainz.org/release-group/f7d82c46-f787-4796-bb83-73d741215c32"
+   },
+   {
+    "text": "詩人 Jean Cocteau 唸旁白，演員 Peter Ustinov 演魔鬼，Jean-Marie Fertey 演士兵，Anne Tonietti 演公主。",
+    "src": "https://en.wikipedia.org/wiki/L%27Histoire_du_soldat",
+    "block": "story",
+    "src2": "https://music.apple.com/tw/album/stravinsky-lhistoire-du-soldat-symphony-de-psaumes/1581913815"
+   },
+   {
+    "text": "樂手裡有小號家 Maurice André 和小提琴家 Manoug Parikian。",
+    "src": "https://music.apple.com/tw/album/stravinsky-lhistoire-du-soldat-symphony-de-psaumes/1581913815",
+    "block": "what"
+   },
+   {
+    "text": "全劇用法文唸白，樂團只有七個人，和大編制管弦樂完全兩回事。",
+    "src": "https://en.wikipedia.org/wiki/L%27Histoire_du_soldat",
+    "block": "sound"
+   },
+   {
+    "text": "Markevitch 年輕時是作曲家，曾被叫作「第二個 Igor」（第一個是 Stravinsky）。",
+    "src": "https://en.wikipedia.org/wiki/Igor_Markevitch",
+    "block": "story"
+   },
+   {
+    "text": "Markevitch 和 Cocteau 早有合作：他 1929–30 年的《Cantate》用的就是 Cocteau 的詞。",
+    "src": "https://en.wikipedia.org/wiki/Igor_Markevitch",
+    "block": "story"
+   },
+   {
+    "text": "專輯後半是《詩篇交響曲》，由 Markevitch 指揮俄羅斯國家學院管弦樂團與合唱團的男童和男聲，和前半是不同的錄音。",
+    "src": "https://music.apple.com/tw/album/stravinsky-lhistoire-du-soldat-symphony-de-psaumes/1581913815",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到針對這份錄音的具名獎項或樂評首選",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "thin"
+  },
+  "notes": "⚠ 專輯另含 Symphony of Psalms（俄羅斯國家學院樂團與合唱團，MusicBrainz 標 1962-10 莫斯科），盤名欄只寫《士兵的故事》。year 1963 依 Apple ℗1963 Decca（原廠牌 Philips；MusicBrainz 首發 1988 是 CD，不採），首版年未另核。派工寫 Ustinov 演魔鬼、Cocteau 旁白：已核實。sound 只有編制與語言：試過 src.py 兩組字、musicweb Philips Legacy 全文（沒提本片）、Eloquence 站搜尋（無結果）、MusicBrainz release 查詢（空）。WebSearch 未用於本張。 MusicBrainz 條目連結是 release-group（首發欄 1988），錄音日期在其錄音關係裡（研究包）。"
+ },
+ {
+  "i": 357,
+  "artist": "Leonard Bernstein",
+  "album": "Stravinsky: Les Noces / Mass",
+  "year": {
+   "value": 1977,
+   "recorded": "1977-03",
+   "src": "https://music.apple.com/tw/album/stravinsky-les-noces-mass/1452295153"
+  },
+  "facts": [
+   {
+    "text": "《Les Noces》（婚禮）分四個場景連續演出，寫俄國農家婚禮：替新娘編辮子、在新郎家、送新娘出門、婚宴。",
+    "src": "https://en.wikipedia.org/wiki/Les_noces",
+    "block": "what"
+   },
+   {
+    "text": "歌詞是 Stravinsky 自己從俄國婚禮民歌編成的，題獻給芭蕾製作人 Diaghilev，1923 年由 Ballets Russes 在巴黎首演。",
+    "src": "https://en.wikipedia.org/wiki/Les_noces",
+    "block": "story"
+   },
+   {
+    "text": "編制很特別：四位獨唱、合唱、一組打擊樂器，加四台鋼琴。",
+    "src": "https://en.wikipedia.org/wiki/Les_noces",
+    "block": "sound"
+   },
+   {
+    "text": "這張的四台鋼琴由 Martha Argerich、Krystian Zimerman、Cyprien Katsaris、Homero Francesch 四位獨奏家彈。",
+    "src": "https://en.wikipedia.org/wiki/Les_noces",
+    "block": "story",
+    "src2": "https://music.apple.com/tw/album/stravinsky-les-noces-mass/1452295153"
+   },
+   {
+    "text": "Bernstein 指揮 English Bach Festival 的合唱團與樂手，獨唱是 Anny Mory、Patricia Parker、John Mitchinson、Paul Hudson，DG 發行。",
+    "src": "https://music.apple.com/tw/album/stravinsky-les-noces-mass/1452295153",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Les_noces"
+   },
+   {
+    "text": "1977 年 3 月在倫敦 Henry Wood Hall 錄音。",
+    "src": "https://musicbrainz.org/release-group/908eb883-56bd-3bf4-ab3c-e9227059d799",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到針對這份錄音的具名獎項或首選",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "⚠ 專輯另含 Mass（寫給合唱與管樂），本稿未找到該曲資料。派工「俄文唱」：維基只說本曲原文為俄語、通常以俄語或法語演唱，沒查到本片用哪個語言的直接出處，未收。year 1977 依 Apple ℗1977 DG；MusicBrainz 首發 1988（CD），LP 實際上市年未核。story/sound thin：試過 src.py 兩組字、classicstoday Bernstein 大盒與 Stravinsky 大盒頁（付費牆、無提及）、musicweb Bernstein Stravinsky DG（是以色列愛樂那套，非本片）、en 維基。"
+ },
+ {
+  "i": 358,
+  "artist": "Frank Peter Zimmermann",
+  "album": "Stravinsky, Bartók & Martinů: Violin Works",
+  "year": {
+   "value": 2024,
+   "recorded": "",
+   "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony"
+  },
+  "facts": [
+   {
+    "text": "德國小提琴家 Frank Peter Zimmermann 和 Jakub Hrůša 指揮的班貝格交響樂團，收 Stravinsky 小提琴協奏曲、Bartók 兩首《狂想曲》、Martinů 的《Suite concertante》與《Méditation》，BIS 出版。",
+    "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony",
+    "block": "what",
+    "src2": "https://limelight-arts.com.au/reviews/stravinsky-bartok-martinu-frank-peter-zimmermann-bamberg-symphony-orchestrajakob-hrusa/"
+   },
+   {
+    "text": "Stravinsky 的協奏曲 1931 年在柏林首演，是為小提琴家 Samuel Dushkin 寫的。",
+    "src": "https://en.wikipedia.org/wiki/Violin_Concerto_(Stravinsky)",
+    "block": "what"
+   },
+   {
+    "text": "Bartók 的兩首《狂想曲》照匈牙利恰爾達什舞曲的樣子分成慢、快兩段，旋律取自匈牙利與羅馬尼亞民間音樂。",
+    "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony",
+    "block": "what"
+   },
+   {
+    "text": "Martinů 的組曲第二版主要是應 Dushkin 要求寫的，他寫第一版時正為情所困。",
+    "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony",
+    "block": "what"
+   },
+   {
+    "text": "Zimmermann 早在 1990 年代初、24 歲時就錄過 Stravinsky 這首協奏曲（Gelmetti 指揮），這次是重錄。",
+    "src": "https://limelight-arts.com.au/reviews/stravinsky-bartok-martinu-frank-peter-zimmermann-bamberg-symphony-orchestrajakob-hrusa/",
+    "block": "story",
+    "src2": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony"
+   },
+   {
+    "text": "和同一組人合作的前一張（Martinů 兩首協奏曲加 Bartók 無伴奏奏鳴曲）拿過 Diapason d'or，這張是接著做的二十世紀小提琴曲目。",
+    "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony",
+    "block": "story"
+   },
+   {
+    "text": "Stravinsky 這首他拉得比年輕時更靈巧，有一種輕盈飄浮的感覺。",
+    "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony",
+    "block": "sound",
+    "src2": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony"
+   },
+   {
+    "text": "Bartók 的部分帶出民間音樂粗獷的一面，很有勁。",
+    "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony",
+    "block": "sound"
+   }
+  ],
+  "stature": [
+   {
+    "text": "arkiv 頁引 Gramophone 與 Pizzicato 好評；沒查到本片得獎。（派工提的 Gramophone 獎查不到，勿寫）",
+    "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony"
+   },
+   {
+    "text": "Diapason d'or、BBC Music Concerto Choice 屬前一張 BIS-2457，不是本片",
+    "src": "https://arkivmusic.com/products/stravinsky-bartok-martinu-works-for-violin-orchestra-zimmermann-hrusa-bamberg-symphony"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "⚠ 派工寫「2020–23 年錄」「Gramophone 獎」都查不到：錄音年月留空（試過 arkiv、limelight、pizzicato、classicreview、eclassical、bis.se、en 維基），獎項查無。首發依 MusicBrainz 2024-01-12（Apple ℗2023）。「靈巧／輕盈」的兩個來源是 arkiv 頁引的 Gramophone 與 Pizzicato 兩段書評（同一網址，故 src2 相同；兩家刊物互不相干，是否算數由主線定）。WebSearch 未用於本張。"
+ },
+ {
+  "i": 359,
+  "artist": "Antal Doráti",
+  "album": "Respighi: Ancient Airs and Dances",
+  "year": {
+   "value": 1959,
+   "recorded": "1958-06",
+   "src": "https://arkivmusic.com/products/mercury-masters-dorati-philharmonia-hungarica"
+  },
+  "facts": [
+   {
+    "text": "Antal Doráti 指揮匈牙利愛樂（Philharmonia Hungarica）錄的 Respighi《古風舞曲與詠嘆調》三套組曲，1958 年 6 月在維也納 Konzerthaus 錄音，Mercury 出版。",
+    "src": "https://arkivmusic.com/products/mercury-masters-dorati-philharmonia-hungarica",
+    "block": "what",
+    "src2": "https://www.classicstoday.com/review/reference-recording-respighis-ancient-airs-and-dances-by-dorati/"
+   },
+   {
+    "text": "這個樂團是 1956 年蘇聯鎮壓匈牙利後出走的樂手組成的，在維也納附近的 Baden 成立。",
+    "src": "https://en.wikipedia.org/wiki/Philharmonia_Hungarica",
+    "block": "story",
+    "src2": "https://arkivmusic.com/products/mercury-masters-dorati-philharmonia-hungarica"
+   },
+   {
+    "text": "Doráti 是樂團的榮譽團長，樂團成立不久就幫他們在 Mercury 錄了幾張唱片，這張是其中之一。",
+    "src": "https://en.wikipedia.org/wiki/Philharmonia_Hungarica",
+    "block": "story",
+    "src2": "https://arkivmusic.com/products/mercury-masters-dorati-philharmonia-hungarica"
+   },
+   {
+    "text": "Respighi 把十六、十七世紀的魯特琴曲自由改編成現代管弦樂，三套分別寫於 1917、1923、1931 年。",
+    "src": "https://en.wikipedia.org/wiki/Ancient_Airs_and_Dances",
+    "block": "what",
+    "src2": "https://classicalcandor.blogspot.com/2021/03/respighi-ancient-airs-and-dances-cd.html"
+   },
+   {
+    "text": "第三套只用弦樂，調子帶點憂鬱。",
+    "src": "https://en.wikipedia.org/wiki/Ancient_Airs_and_Dances",
+    "block": "sound",
+    "src2": "https://classicalcandor.blogspot.com/2021/03/respighi-ancient-airs-and-dances-cd.html"
+   },
+   {
+    "text": "Doráti 的處理偏浪漫派，不走仿古路線。",
+    "src": "https://classicalcandor.blogspot.com/2021/03/respighi-ancient-airs-and-dances-cd.html",
+    "block": "sound"
+   },
+   {
+    "text": "第二套最後的〈Bergamasca〉他拉得比樂譜指定速度慢不少。",
+    "src": "https://musicwebinternational.com/2023/05/respighi-the-birds-ancient-dances-and-airs-bis/",
+    "block": "sound"
+   },
+   {
+    "text": "錄音聲音漂亮，出版後常被發燒友拿來當示範片。",
+    "src": "https://www.classicstoday.com/review/reference-recording-respighis-ancient-airs-and-dances-by-dorati/",
+    "block": "sound",
+    "src2": "https://arkivmusic.com/products/mercury-masters-dorati-philharmonia-hungarica"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday Reference Recording（該版本首選）",
+    "src": "https://www.classicstoday.com/review/reference-recording-respighis-ancient-airs-and-dances-by-dorati/"
+   },
+   {
+    "text": "Classical Candor 樂評人稱這是他長年的標準版本",
+    "src": "https://classicalcandor.blogspot.com/2021/03/respighi-ancient-airs-and-dances-cd.html"
+   },
+   {
+    "text": "反面：MusicWeb 一篇認為 1950、60 年代錄音稱不上 demonstration quality，但肯定在當年是了不起的成就",
+    "src": "https://musicwebinternational.com/2023/05/respighi-the-birds-ancient-dances-and-airs-bis/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "首發 1959-08（MusicBrainz）；musicweb 寫 Doráti 這套是 1960，不採（錄音 1958-06，candor、arkiv、classicstoday 均 1958）。「示範片」的 arkiv 來源是唱片文案，ClassicsToday 全文付費只讀到開頭 Lustrously recorded in Vienna in 1958。派工說的「兩個來源」成立（維基＋arkiv）。WebSearch 未用於本張。"
+ },
+ {
+  "i": 360,
+  "artist": "André Previn",
+  "album": "Gershwin: Concerto in F / Rhapsody in Blue",
+  "year": {
+   "value": 1960,
+   "recorded": "1960-03",
+   "src": "https://music.apple.com/tw/album/gershwin-concerto-in-f-major-rhapsody-in-blue/1440480477"
+  },
+  "facts": [
+   {
+    "text": "André Previn 彈鋼琴，André Kostelanetz 指揮他自己的樂團，1960 年 3 月錄音、同年發行。",
+    "src": "https://music.apple.com/tw/album/gershwin-concerto-in-f-major-rhapsody-in-blue/1440480477",
+    "block": "what",
+    "src2": "https://en.wikipedia.org/wiki/Concerto_in_F_(Gershwin)"
+   },
+   {
+    "text": "Kostelanetz 是俄裔美國指揮與編曲家，以輕古典和百老匯曲調的流行管弦樂唱片出名，長年在 Columbia 出版。",
+    "src": "https://en.wikipedia.org/wiki/Andr%C3%A9_Kostelanetz",
+    "block": "story"
+   },
+   {
+    "text": "那幾年 Previn 是好萊塢配樂家：以《Gigi》和《Porgy and Bess》拿下奧斯卡。",
+    "src": "https://en.wikipedia.org/wiki/Andr%C3%A9_Previn",
+    "block": "story"
+   },
+   {
+    "text": "他同時是爵士鋼琴手，光 1960 年就出了好幾張爵士專輯。",
+    "src": "https://en.wikipedia.org/wiki/Andr%C3%A9_Previn",
+    "block": "story"
+   },
+   {
+    "text": "《藍色狂想曲》是樂隊指揮 Paul Whiteman 請 Gershwin 寫的，1924 年 2 月在紐約首演，作曲家自己彈鋼琴。",
+    "src": "https://en.wikipedia.org/wiki/Rhapsody_in_Blue",
+    "block": "what"
+   },
+   {
+    "text": "《F 調協奏曲》是指揮 Walter Damrosch 委託的正式鋼琴協奏曲，1925 年 12 月在卡內基廳首演，也是 Gershwin 親自獨奏。",
+    "src": "https://en.wikipedia.org/wiki/Concerto_in_F_(Gershwin)",
+    "block": "what"
+   },
+   {
+    "text": "Previn 後來又兩度重錄《F 調協奏曲》，改成自己一邊彈一邊指揮（倫敦交響樂團、匹茲堡交響樂團）。",
+    "src": "https://en.wikipedia.org/wiki/Concerto_in_F_(Gershwin)",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "維基《F 調協奏曲》條目把這份列為重要錄音",
+    "src": "https://en.wikipedia.org/wiki/Concerto_in_F_(Gershwin)"
+   },
+   {
+    "text": "Classical Candor「基本古典收藏」推薦名單列有 Previn/Kostelanetz（Sony）",
+    "src": "https://classicalcandor.blogspot.com/2009/09/basic-classical-collection-on-compact.html"
+   },
+   {
+    "text": "沒查到具名獎項",
+    "src": ""
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "none"
+  },
+  "notes": "sound none：試過 src.py 兩組字（musicweb/classicstoday/limelight 均無本片樂評，limelight Previn 大盒付費牆只到引言）、pizzicato 與 audaud 研究包（講別張）、classicstoday Gershwin Panorama（是 Previn 別版）、en 維基 Previn／Kostelanetz／Concerto in F／Rhapsody。WebSearch 未用於本張。 ⚠ 錄音年月 1960-03-25 至 27 出自研究包的 MusicBrainz 資料（MB 站忙查不到條目網址），年份連結暫掛 Apple（℗1960）。"
+ }
+]

@@ -16,7 +16,7 @@ rewrite 的主因是**沒寫聲音**（codes 含 3，9815 張）與**主體不�
 - **待店主處理**（全是 seed 欄位，本線不動 seed）：
   - 年份疑誤 15 張：宮間《New Herd》1969→1974？（rw-010）、鈴木良雄《Touch of Rain》1985→1986？（rw-017）、陳小雲《舞女》1984→1985？（rw-018）、Chirping Crickets 1962→1957？（rw-026）、Kubišová《Songy a balady》1970→1969？（rw-048）、Summer Babe 1993 實為 1991 單曲（rw-053）、Mravinsky 蕭五 1992 是發行年／錄音 1983–84（rw-068）、Byron Janis《The Mercury Masters》1962 實為 2023 盒裝（rw-086）、Cecil Taylor《Olu Iwa》1994→1986／87？（rw-088）、de Peyer & Amadeus《Mozart: Clarinet Quintet》1968→1975／76？（rw-108）、Hank Williams《Hank Williams Sings》1952→1951？（rw-111）、Kim Jung Mi《Now》1968 實為 1973（rw-125）、Mazhar ve Fuat 1971→1973？（rw-135）、Four Tops《Reach Out》1971→1967？與 Great Jazz Trio《At the Village Vanguard》1978→1977？（rw-168）。
   - 重複卡 2 組：Isaac Hayes《Shaft》＝《Shaft: Music From the Soundtrack》（rw-040）；《Dictionary of Soul》兩張（rw-053）。
-- **經典度≤3 尚未處理**：`retriage.json` 裡 severe／rewrite 且經典度≤3 的 **4349 張**（severe 30＋rewrite 4319；全部仍在 seed、無 tier），待店主決定是否開線。polish 3530 張另案未動。
+- **經典度≤3 尚未處理**：`retriage.json` 裡 severe／rewrite 且經典度≤3 的 **4349 張**（severe 30＋rewrite 4319；全部仍在 seed、無 tier），待店主決定是否開線。polish 3530 張另由 `desc-polish-20261201` 做完，2026-12-24 起改由 `desc-plain-20261224` 重查。
 
 ## 和 severe 線的差別
 

@@ -60,15 +60,22 @@
    },
    "rarity": "uncommon",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "evidenceUrls": [
-     "https://dip-vinyl-worker.kubinice06.workers.dev/album-rating?artist=Sly%20Boots&album=Notes%20on%20a%20Journey",
-     "https://www.discogs.com/master/656009"
-    ],
-    "reason": "流亡採用：Last.fm listeners 17（有效值、1–299）、研究層核對同藝人同盤非錯配、私壓或獨立小廠且無整張正式串流再發（Apple 多店面查無；考古廠黑膠／CD 重發不算），冷門度 5。研究層判定：合格（listeners 17，證據 https://dip-vinyl-worker.kubinice06.workers.dev/album-rating?artist=Sly%20Boots&album=Notes%20on%20a%20Journey ；Apple 無此盤，同名藝人 Sly Boots 2014 年專輯為另一組；Discogs 無任何數位再發 https://www.discogs.com/master/656009）。Last.fm 專輯頁在雲端環境回 600（Temporarily Unavailable）無法直接開，listeners 取自 worker。moodGuess 存疑：卡單預估輕柔，但有鼓與電貝斯、Acid Rock 標籤，實際可能較躁，聲音來源薄，需主線視聽。找不到樂評，status thin。（三軸 3/5/3、Last.fm listeners 17）",
-    "assessedAt": "2026-11-04T07:22:35Z",
-    "source": "主線 add-20261104-ax3 頂點採用"
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。商業發行的普通專輯，想要和持有的人數差不多；上網查不到故事或收藏地位。",
+    "evidenceUrls": [],
+    "previous": {
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "流亡採用：Last.fm listeners 17（有效值、1–299）、研究層核對同藝人同盤非錯配、私壓或獨立小廠且無整張正式串流再發（Apple 多店面查無；考古廠黑膠／CD 重發不算），冷門度 5。研究層判定：合格（listeners 17，證據 https://dip-vinyl-worker.kubinice06.workers.dev/album-rating?artist=Sly%20Boots&album=Notes%20on%20a%20Journey ；Apple 無此盤，同名藝人 Sly Boots 2014 年專輯為另一組；Discogs 無任何數位再發 https://www.discogs.com/master/656009）。Last.fm 專輯頁在雲端環境回 600（Temporarily Unavailable）無法直接開，listeners 取自 worker。moodGuess 存疑：卡單預估輕柔，但有鼓與電貝斯、Acid Rock 標籤，實際可能較躁，聲音來源薄，需主線視聽。找不到樂評，status thin。（三軸 3/5/3、Last.fm listeners 17）",
+     "evidenceUrls": [
+      "https://dip-vinyl-worker.kubinice06.workers.dev/album-rating?artist=Sly%20Boots&album=Notes%20on%20a%20Journey",
+      "https://www.discogs.com/master/656009"
+     ],
+     "source": "主線 add-20261104-ax3 頂點採用"
+    },
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Notes on a Journey》是 Michael Wendroff 與 David Greenberg 以 Sly Boots 之名，1969 年由紐約的 Faithful Virtue 出版的 LP，只有原版與宣傳版，沒有再版紀錄。兩人都唱歌、彈吉他並包辦詞曲，Tom Caccetta 彈貝斯，Bugs 打鼓，Eric Kihss 彈鍵盤。路數偏民謠搖滾與 acid rock。A 面的〈Notes On A Journey East〉長 4 分 45 秒，B 面的〈Notes On A Journey West〉只有 2 分 18 秒。",
@@ -90,8 +97,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {
@@ -1204,7 +1211,7 @@
     "reason": "已評估：classic 3、obscurity 5、accessibility 3；obscurity=5 但沒有遺珠級證據（listeners 38），不列 pearl，未觸及殿堂／遺珠／異端任一門檻，列為一般卡。"
    },
    "description": {
-    "text": "1970 年，《Friend》的單曲在美國輕音樂電台大量播放，發行它的是 Lawrence Welk 的廠牌 Ranwood。這是美國 sunshine pop 人聲團體 The Inner Dialogue 繼 1969 年首張專輯後的作品，由 Stephen Jahn 製作，人聲是 Kay Cole 與 Lynn Dolin。除了標題曲，也翻唱了〈Raindrops Keep Fallin' on My Head〉與〈Carolina in My Mind〉。",
+    "text": "加州合唱團體 The Inner Dialogue 1970 年出了這張專輯，輕音樂電台很常播裡面的歌。《Friend》是他們的第二張專輯，主唱是 Kay Cole 和 Lynn Dolin 兩位。他們唱的是 sunshine pop，也就是和聲很多、旋律明亮的流行歌。除了同名歌，他們也翻唱別人的歌，像〈Raindrops Keep Fallin' on My Head〉，還有 James Taylor 的〈Carolina in My Mind〉。",
     "sourceUrls": [
      "https://www.discogs.com/release/5066435",
      "https://www.discogs.com/label/164499",
@@ -1593,7 +1600,7 @@
     "reason": "已評估：classic 3、obscurity 5、accessibility 3；obscurity=5 但沒有遺珠級證據（listeners 10），不列 pearl，未觸及殿堂／遺珠／異端任一門檻，列為一般卡。"
    },
    "description": {
-    "text": "芝加哥的人聲團，唱的卻是東岸 Blue Magic 那種假音和聲。《Heaven and Earth》是 Heaven & Earth 1978 年在 Mercury 發行的專輯。團由 Dukes 兄弟 1974 年組成，Dwight Dukes 唱假音主唱，James Dukes 唱低音；製作人是 Clarence Johnson 與寫歌搭檔 Lawrence Hanks、Rodney Massey。和聲底下是芝加哥錄音室班底的康加、吉他、合成器與弦樂，抒情慢歌與快歌都有。",
+    "text": "Dukes 兄弟一個唱假音、一個唱低音，在芝加哥組了人聲團 Heaven & Earth。《Heaven and Earth》是他們 1978 年的專輯，唱的是靈魂樂，四個人和聲，常由假音帶頭。慢的情歌有，快歌也有。樂團 1974 年成軍，本來叫 Soul Majestics，團員常常換，一直找不到固定的男中音。製作人是 Clarence Johnson，和另外兩位寫歌的人一起做。伴奏請了芝加哥錄音室的樂手，有吉他、貝斯、康加鼓和合成器，再加上弦樂。",
     "sourceUrls": [
      "https://www.discogs.com/release/2698168",
      "https://jazzapedia.pages.dev/artists/heaven-and-earth",

@@ -1,0 +1,631 @@
+[
+ {
+  "i": 222,
+  "artist": "Lucia Popp",
+  "album": "Slavonic Opera Arias",
+  "year": {
+   "value": 1988,
+   "recorded": "",
+   "src": "https://music.apple.com/tw/album/lucia-popp-sings-slavonic-opera-arias/693858434"
+  },
+  "facts": [
+   {
+    "text": "Lucia Popp 在慕尼黑廣播管弦樂團伴奏下唱斯拉夫歌劇的詠嘆調，指揮是 Stefan Soltész。",
+    "src": "https://classical.music.apple.com/ca/album/693858434",
+    "block": "what"
+   },
+   {
+    "text": "曲目是捷克語與俄語的歌劇詠嘆調（德弗札克、史麥塔納、柴科夫斯基、楊納捷克、普羅科菲耶夫）。",
+    "src": "https://music.apple.com/tw/album/lucia-popp-sings-slavonic-opera-arias/693858434",
+    "block": "what"
+   },
+   {
+    "text": "Lucia Popp 是斯洛伐克女高音，1939 年生；從輕快少女型角色起步，後來轉向抒情與花腔女高音的戲路。",
+    "src": "https://en.wikipedia.org/wiki/Lucia_Popp",
+    "block": "story"
+   },
+   {
+    "text": "指揮 Stefan Soltész 生於匈牙利、在維也納受訓。",
+    "src": "https://en.wikipedia.org/wiki/Stefan_Solt%C3%A9sz",
+    "block": "story"
+   },
+   {
+    "text": "Popp 與 Soltész 另有合作的歌劇錄音（普契尼《波希米亞人》德語版，EMI）。",
+    "src": "https://de.wikipedia.org/wiki/Lucia_Popp",
+    "block": "story"
+   },
+   {
+    "text": "樂評談 EMI 的 Popp 精選時說：唱《尤金·奧涅金》的寫信場景，聽得出她的聲音不夠大，但唱得很美、情緒清楚。（評的是精選輯，是否出自本盤未核對。）",
+    "src": "https://www.classicstoday.com/review/review-9805/",
+    "block": "sound"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "試過：研究包（只有精選輯評與不相干文章）、src.py q 多組（review-11990 是 1982 年 Eichhorn 指揮的另一碟）、MusicBrainz release-group（只有 1997 再版、混掛 Garrett/Greenwood，無錄音日期）、Apple Classical（無錄音年月、無解說）、德／斯洛伐克／日文維基（沒提本盤）、DNB（有《Slavonic opera arias》1989，Angel CDC 7 49319 2）。錄音年月查不到，year 取 Apple ℗1988。最後一條聽感只一源且對應未核對，建議寫作層不用。"
+ },
+ {
+  "i": 223,
+  "artist": "Anne Sofie von Otter",
+  "album": "Brahms: Lieder",
+  "year": {
+   "value": 1991,
+   "recorded": "1989-11",
+   "src": "https://musicbrainz.org/release-group/126ab63f-2e0a-48fa-a29d-c0374662e4cb"
+  },
+  "facts": [
+   {
+    "text": "瑞典次女高音 Anne Sofie von Otter 唱布拉姆斯歌曲，鋼琴是 Bengt Forsberg。",
+    "src": "https://classical.music.apple.com/ca/album/1452217607",
+    "block": "what"
+   },
+   {
+    "text": "Op.91 的歌另加中提琴，由 Nils-Erik Sparf 演奏。",
+    "src": "https://classical.music.apple.com/ca/album/1452217607",
+    "block": "sound"
+   },
+   {
+    "text": "1989 年 11 至 12 月在柏林 Studio Lankwitz 錄音。",
+    "src": "https://musicbrainz.org/release-group/126ab63f-2e0a-48fa-a29d-c0374662e4cb",
+    "block": "story"
+   },
+   {
+    "text": "裡面的《吉普賽之歌》歌詞是匈牙利民歌，由布拉姆斯在維也納的熟人 Hugo Conrat 改寫成德文。",
+    "src": "https://de.wikipedia.org/wiki/Zigeunerlieder_(Brahms)",
+    "block": "what"
+   },
+   {
+    "text": "Forsberg 以和 von Otter 的大量合作聞名，是她固定的獨唱會與錄音夥伴。",
+    "src": "https://en.wikipedia.org/wiki/Bengt_Forsberg",
+    "block": "story",
+    "src2": "https://en.wikipedia.org/wiki/Anne_Sofie_von_Otter"
+   },
+   {
+    "text": "幾年後兩人的葛利格歌曲集拿下 1993 年 Gramophone 年度唱片，是這個獎第一次頒給歌曲錄音。",
+    "src": "https://en.wikipedia.org/wiki/Anne_Sofie_von_Otter",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到本盤的具名得獎或名單。",
+    "src": "https://en.wikipedia.org/wiki/Anne_Sofie_von_Otter"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "試過：研究包（無本盤樂評）、src.py q 多組、wp 全文 Otter×Forsberg×Brahms（無）、ArkivMusic（只有另一張 27 首合輯文案）、Apple Classical（只有角色表）、Limelight《10 Classic Albums》（付費牆）、Gramophone 得獎表（無本盤）。聽感查不到。錄音年月與首發 1991-01-02 來自研究包的 MusicBrainz；Apple ℗1990。"
+ },
+ {
+  "i": 224,
+  "artist": "Wiener Sängerknaben",
+  "album": "Johann Strauss Waltzes and Polkas",
+  "year": {
+   "value": 1972,
+   "recorded": "",
+   "src": "https://music.apple.com/tw/album/the-vienna-choir-boys-sing-johann-strauss-waltzes/326440987"
+  },
+  "facts": [
+   {
+    "text": "維也納少年合唱團唱約翰·史特勞斯二世的圓舞曲與波卡舞曲，指揮 Hans Gillesberger。",
+    "src": "https://classical.music.apple.com/ca/album/326440987",
+    "block": "what"
+   },
+   {
+    "text": "Apple Classical 的演出名單把 Helmuth Froschauer 列為鋼琴，沒有列任何管弦樂團。（僅一源）",
+    "src": "https://classical.music.apple.com/ca/album/326440987",
+    "block": "sound"
+   },
+   {
+    "text": "《藍色多瑙河》是為維也納男聲合唱協會寫的，1867 年 2 月首演；歌詞由協會詩人 Joseph Weyl 在音樂寫好後填上，史特勞斯同年才改成純管弦樂版。",
+    "src": "https://en.wikipedia.org/wiki/The_Blue_Danube",
+    "block": "story"
+   },
+   {
+    "text": "曲目包含《維也納森林的故事》《皇帝圓舞曲》《維也納氣質》等名曲，在這裡是用唱的。",
+    "src": "https://classical.music.apple.com/ca/album/326440987",
+    "block": "what"
+   },
+   {
+    "text": "英國 RCA 曾在 1978 年以《On the Beautiful Blue Danube》之名出過黑膠（RL12754）。",
+    "src": "https://fr.rarevinyl.com/products/johann-strauss-ii-1825-1899-on-the-beautiful-blue-danube-waltzes-and-polkas-by-johann-strauss-jr-uk-vinyl-lp-album-record-rl12754-765991",
+    "block": "after"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "⚠ 伴奏：Apple 只列 Gillesberger 與 Froschauer（Classical 頁標鋼琴），查不到樂團，可能是鋼琴伴奏，寫作層不要寫「樂團」。錄音年不明，year 取 Apple ℗1972（BMG）。只有《藍色多瑙河》查到合唱／填詞經過（且它先是合唱版），其他哪些原是純管弦樂未逐一查源。facts 只有 5 條。試過：研究包、src.py q、MusicBrainz（無日期、無關聯）、德文維基 Gillesberger／Froschauer、DNB（無）、圖書館目錄（擋）、eBay（403）、WebSearch 1 次（只有目錄頁、無樂評）。"
+ },
+ {
+  "i": 225,
+  "artist": "Rita Streich",
+  "album": "Waltzes and Arias",
+  "year": {
+   "value": "",
+   "recorded": "",
+   "src": "https://services.dnb.de/sru/dnb?version=1.1&operation=searchRetrieve&query=Streich%20and%20Gaebel&recordSchema=oai_dc"
+  },
+  "facts": [
+   {
+    "text": "這是 1998 年的合輯，Rita Streich 唱圓舞曲、詠嘆調與歌曲，指揮 Kurt Gaebel，樂團是柏林廣播交響樂團。",
+    "src": "https://music.apple.com/tw/album/rita-streich-waltzes-and-arias/1452213377",
+    "block": "what"
+   },
+   {
+    "text": "德國國家圖書館目錄裡，Streich 與 Gaebel 在 DG 出過《Rita Streich singt Walzer》等黑膠，相關目錄有的標 1960 年。",
+    "src": "https://services.dnb.de/sru/dnb?version=1.1&operation=searchRetrieve&query=Streich%20and%20Gaebel&recordSchema=oai_dc",
+    "block": "story"
+   },
+   {
+    "text": "Streich 1920 年生於西伯利亞的 Barnaul，母親是俄國人，父親是一戰時被俘的德國人，童年隨家人遷到德國。",
+    "src": "https://en.wikipedia.org/wiki/Rita_Streich",
+    "block": "story",
+    "src2": "https://de.wikipedia.org/wiki/Rita_Streich"
+   },
+   {
+    "text": "她被稱為「維也納夜鶯」。",
+    "src": "https://de.wikipedia.org/wiki/Rita_Streich",
+    "block": "story",
+    "src2": "https://services.dnb.de/sru/dnb?version=1.1&operation=searchRetrieve&query=Streich%20and%20Gaebel&recordSchema=oai_dc"
+   },
+   {
+    "text": "她從小德俄雙語，唱俄語作品幾乎沒有口音。",
+    "src": "https://en.wikipedia.org/wiki/Rita_Streich",
+    "block": "sound"
+   },
+   {
+    "text": "她是戰後最受推崇、錄音也最多的花腔女高音之一。",
+    "src": "https://en.wikipedia.org/wiki/Rita_Streich",
+    "block": "what"
+   },
+   {
+    "text": "她也是公認的古典輕歌劇好手。",
+    "src": "https://de.wikipedia.org/wiki/Rita_Streich",
+    "block": "story"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "原錄音年月查不到，year.value 與 recorded 留空；DNB 只顯示同指揮的原 LP（1960 年等），未逐曲對應，主線印象「1950 年代」未獲直接證實。出身俄國＝母親俄籍、生於西伯利亞。試過：研究包、src.py q 與 wp 全文（只有歌劇全曲與聖誕合輯評語）、MusicBrainz 錄音查詢（最早只到 1998）、Apple Classical、英德維基、DNB。"
+ },
+ {
+  "i": 226,
+  "artist": "Jussi Björling & Robert Merrill",
+  "album": "Operatic Duets",
+  "year": {
+   "value": 1952,
+   "recorded": "1950-11 至 1951-01",
+   "src": "https://musicbrainz.org/release-group/a5e8bf8d-337b-4a8c-a2ea-736689d11aa8"
+  },
+  "facts": [
+   {
+    "text": "男高音 Jussi Björling 與男中音 Robert Merrill 的歌劇二重唱，指揮 Renato Cellini，RCA Victor 交響樂團；1952 年 10 月由 RCA 發行。",
+    "src": "https://musicbrainz.org/release-group/a5e8bf8d-337b-4a8c-a2ea-736689d11aa8",
+    "block": "what"
+   },
+   {
+    "text": "1950 年 11 月 30 日 RCA 與 HMV 合作，在紐約錄音室先錄了那段長的二重唱；約一個月後兩人回到錄音室再錄四段，《採珠人》在內。",
+    "src": "https://arkivmusic.com/products/robert-merrill-jussi-bjorling-arias-duets-59929",
+    "block": "story"
+   },
+   {
+    "text": "錄音前幾週兩人剛一起演出大都會歌劇院 1950 年 11 月 6 日首演的新製作《唐·卡洛》，那場有電視轉播。",
+    "src": "https://arkivmusic.com/products/robert-merrill-jussi-bjorling-arias-duets-59929",
+    "block": "story"
+   },
+   {
+    "text": "樂評認為兩個聲音融得很好、又分得很清楚；錄音品質以當年來說只是夠用，樂團專業但不特別。",
+    "src": "https://arkivmusic.com/products/robert-merrill-jussi-bjorling-arias-duets-59929",
+    "block": "sound"
+   },
+   {
+    "text": "樂評形容兩人唱《採珠人》二重唱唱得從容不趕、功力老到。",
+    "src": "https://www.audaud.com/november-2004-part-1-of-2/",
+    "block": "sound"
+   },
+   {
+    "text": "《採珠人》的〈在聖殿深處〉是西洋歌劇裡最受歡迎的段落之一，多次進入澳洲 ABC Classic 的聽眾百大。",
+    "src": "https://en.wikipedia.org/wiki/Au_fond_du_temple_saint",
+    "block": "what"
+   },
+   {
+    "text": "樂評說這五段二重唱是錄音史上被反覆再版最多的一批，《採珠人》那段一直是點播最多的錄音之一。",
+    "src": "https://arkivmusic.com/products/robert-merrill-jussi-bjorling-arias-duets-59929",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "MusicWeb 樂評（Arkiv 商品頁轉載）：稱之為 legendary duets，很少有同年代錄音被這樣反覆再版。",
+    "src": "https://arkivmusic.com/products/robert-merrill-jussi-bjorling-arias-duets-59929"
+   },
+   {
+    "text": "audaud 樂評稱 Björling／Merrill 版是這首二重唱的 definitive versions 之一。",
+    "src": "https://www.audaud.com/november-2004-part-1-of-2/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "錄音日期 MusicBrainz 與樂評一致（1950-11-30、1951-01-03）。點播常勝軍有樂評 most requested ever 支持。Arkiv 轉載的樂評講的是 Nimbus NI 7945（同批錄音另加其他曲目），只收講二重唱的句子。"
+ },
+ {
+  "i": 227,
+  "artist": "Jessye Norman",
+  "album": "Les Chemins de l'amour",
+  "year": {
+   "value": 1977,
+   "recorded": "",
+   "src": "https://music.apple.com/tw/album/les-chemins-de-lamour-songs-by-duparc-ravel-poulenc-satie/1452674291"
+  },
+  "facts": [
+   {
+    "text": "Jessye Norman 唱法國歌曲（杜帕克、拉威爾、浦朗克、薩提），鋼琴 Dalton Baldwin；原掛 Philips 廠牌。",
+    "src": "https://en.wikipedia.org/wiki/Jessye_Norman_discography",
+    "block": "what"
+   },
+   {
+    "text": "鋼琴 Dalton Baldwin 是美國伴奏家，以和男中音 Gérard Souzay 的長年搭檔聞名，錄過一百多張唱片。",
+    "src": "https://en.wikipedia.org/wiki/Dalton_Baldwin",
+    "block": "story"
+   },
+   {
+    "text": "標題曲〈愛的小徑〉是浦朗克 1940 年為 Anouilh 的戲《Léocadia》寫的歌唱圓舞曲，題獻給在首演唱它的歌手兼演員 Yvonne Printemps。",
+    "src": "https://en.wikipedia.org/wiki/Les_chemins_de_l%27amour",
+    "block": "what"
+   },
+   {
+    "text": "薩提的〈我要你〉是寫給歌手 Paulette Darty 的歌唱圓舞曲，歌詞帶情色意味，她 1903 年在巴黎一家歌舞廳首唱。",
+    "src": "https://en.wikipedia.org/wiki/Je_te_veux",
+    "block": "what"
+   },
+   {
+    "text": "拉威爾的兩首希伯來歌曲也在其中。",
+    "src": "https://en.wikipedia.org/wiki/Jessye_Norman_discography",
+    "block": "what"
+   },
+   {
+    "text": "編制只有女高音加鋼琴。",
+    "src": "https://classical.music.apple.com/ca/album/1452674291",
+    "block": "sound"
+   }
+  ],
+  "stature": [],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "⚠ 錄音年月查不到（主線印象 1976–77 未證實），year 取 Apple ℗1977；MusicBrainz 只有 1986-08 CD（416 445-2）。試過：研究包、src.py q 多組、classicstoday《Very Best》（其中 Poulenc 出自 EMI，不確定同一錄音，未收）、pizzicato 紀念文（生平泛論）、Apple Classical（無解說）、英法維基與唱片目錄、DNB（只有 1986 CD）。聽感查不到。"
+ },
+ {
+  "i": 228,
+  "artist": "Boris Christoff",
+  "album": "Mussorgsky: The Nursery / Sunless / Songs and Dances of Death",
+  "year": {
+   "value": 1958,
+   "recorded": "1955 至 1957",
+   "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/"
+  },
+  "facts": [
+   {
+    "text": "保加利亞男低音 Boris Christoff 唱穆索斯基歌曲，鋼琴 Alexandre Labinsky，管弦伴奏部分是 Georges Tzipine 指揮法國國家廣播管弦樂團；1955 至 1957 年在巴黎 Salle de la Mutualité 單聲道錄音。",
+    "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/",
+    "block": "what"
+   },
+   {
+    "text": "本盤是從 1958 年那套三張唱片的穆索斯基歌曲全集裡挑出的名曲；樂評認為那套是第一次認真嘗試錄下全部歌曲。",
+    "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/",
+    "block": "story"
+   },
+   {
+    "text": "Christoff 原本念法律，因為發現穆索斯基而改走音樂這條路。",
+    "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/",
+    "block": "story"
+   },
+   {
+    "text": "《育兒室》的歌詞是穆索斯基自己寫的，講孩子的精力、玩耍和難過；男低音要同時扮孩子和保母。",
+    "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/",
+    "block": "what"
+   },
+   {
+    "text": "《死之歌舞》是對生與死的沉思；本盤用的是 Glazunov／Rimsky 配器的管弦版，不是鋼琴版。",
+    "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/",
+    "block": "what"
+   },
+   {
+    "text": "唱《育兒室》時他把聲音壓輕、改到幾乎認不出來，分別扮孩子和保母。",
+    "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/",
+    "block": "sound"
+   },
+   {
+    "text": "單聲道錄音；樂評說出乎意料地飽滿、細節多，指揮部分中規中矩。",
+    "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/",
+    "block": "sound"
+   },
+   {
+    "text": "錄音分多次進行，MusicBrainz 登錄的場次從 1955 年 4 月到 1957 年 9 月。",
+    "src": "https://musicbrainz.org/release-group/15109f1d-3547-4bcf-91d3-f24c60c51a76",
+    "block": "story"
+   }
+  ],
+  "stature": [
+   {
+    "text": "MusicWeb 樂評（2003 年初刊）：稱得上本世紀偉大錄音。",
+    "src": "https://musicwebinternational.com/2025/04/mussorgsky-songs-warner-classics/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "Grand Prix du Disque 沒查到來源（試過 musicweb、audaud、英法維基、DNB），不要寫。聽感主要出自一篇樂評，感覺類勿寫。year 取原全集盒 1958；Apple 是 2003 年 EMI France 選輯。"
+ },
+ {
+  "i": 229,
+  "artist": "Magdalena Kožená",
+  "album": "Songs My Mother Taught Me",
+  "year": {
+   "value": 2008,
+   "recorded": "2007-03",
+   "src": "https://musicbrainz.org/release-group/a1b2188e-2ec9-38b3-8dff-692f342885a5"
+  },
+  "facts": [
+   {
+    "text": "捷克次女高音 Magdalena Kožená 唱多位捷克作曲家的歌，這些人都深受本國民歌傳統影響；鋼琴 Malcolm Martineau。",
+    "src": "https://www.bbc.co.uk/music/reviews/5qp2",
+    "block": "what"
+   },
+   {
+    "text": "盤名取自裡面的一首德弗札克歌曲，也名副其實：有些是她母親唱給她聽的，有些是她在村子裡聽來的。",
+    "src": "https://www.bbc.co.uk/music/reviews/5qp2",
+    "block": "story"
+   },
+   {
+    "text": "2007 年 3 月在 Bavaria Musikstudios 錄音，2008 年由 DG 發行。",
+    "src": "https://musicbrainz.org/release-group/a1b2188e-2ec9-38b3-8dff-692f342885a5",
+    "block": "story"
+   },
+   {
+    "text": "開場曲是沒有伴奏的無名氏傳統歌，她用粗、近乎喉音的唱法，遠離古典聲樂技巧；她說那是酒窖裡會聽到的唱法，整張只有這首這樣唱。",
+    "src": "https://www.bbc.co.uk/music/reviews/5qp2",
+    "block": "sound"
+   },
+   {
+    "text": "Petr Eben 的魯特琴歌曲由吉他（Michael Freimuth）伴奏，歌詞講失去愛人的恐懼與現實。",
+    "src": "https://www.bbc.co.uk/music/reviews/5qp2",
+    "block": "what"
+   },
+   {
+    "text": "德弗札克的《摩拉維亞二重唱》由女高音 Dorothea Röschmann 和她合唱。",
+    "src": "https://www.bbc.co.uk/music/reviews/5qp2",
+    "block": "sound"
+   },
+   {
+    "text": "德弗札克那首〈母親教我的歌〉出自 1880 年寫的《吉普賽歌曲》Op.55，詞是 Adolf Heyduk 的詩。",
+    "src": "https://en.wikipedia.org/wiki/Songs_My_Mother_Taught_Me_(Dvo%C5%99%C3%A1k)",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "BBC 樂評（Charlotte Gardner, 2008）好評。",
+    "src": "https://www.bbc.co.uk/music/reviews/5qp2"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "查 Gramophone 得獎表沒有本盤；2001 年的 Gramophone Solo Vocal 是她與 Graham Johnson 的另一張歌曲專輯，不要混到本盤。"
+ },
+ {
+  "i": 230,
+  "artist": "Barbara Bonney",
+  "album": "Diamonds in the Snow",
+  "year": {
+   "value": 2000,
+   "recorded": "1999-08",
+   "src": "https://musicbrainz.org/release-group/0896382c-c774-4684-84b0-06fe38131c9e"
+  },
+  "facts": [
+   {
+    "text": "女高音 Barbara Bonney 唱北歐歌曲（葛利格、西貝流士、Stenhammar、Alfvén、Sjöberg），全部用原文唱；鋼琴 Antonio Pappano。",
+    "src": "https://www.classicstoday.com/review/review-3656/",
+    "block": "what"
+   },
+   {
+    "text": "1999 年 8 月 9 至 12 日在 Reitstadel 錄音，2000 年 1 月由 Decca 發行。",
+    "src": "https://musicbrainz.org/release-group/0896382c-c774-4684-84b0-06fe38131c9e",
+    "block": "story"
+   },
+   {
+    "text": "Pappano 多半以指揮身分為人所知（當時是比利時皇家鑄幣局劇院音樂總監），早年從歌劇院排練伴奏做起。",
+    "src": "https://en.wikipedia.org/wiki/Antonio_Pappano",
+    "block": "story"
+   },
+   {
+    "text": "〈沙沙，蘆葦〉（Säv, säv, susa）兩分半裡講一個故事、也畫出一個場景。",
+    "src": "https://www.classicstoday.com/review/review-3656/",
+    "block": "what"
+   },
+   {
+    "text": "歌的內容有天鵝、守口如瓶的夜鶯，也有向音樂本身致敬的歌〈Tonerna〉。",
+    "src": "https://www.classicstoday.com/review/review-3656/",
+    "block": "what"
+   },
+   {
+    "text": "樂評形容她聲音輕而美，技巧不著痕跡、從不過度渲染；Pappano 伴得細心。",
+    "src": "https://www.classicstoday.com/review/review-3656/",
+    "block": "sound"
+   },
+   {
+    "text": "這張拿下 2000 年 Gramophone 聲樂獎。",
+    "src": "https://en.wikipedia.org/wiki/Gramophone_Classical_Music_Awards",
+    "block": "after"
+   }
+  ],
+  "stature": [
+   {
+    "text": "Gramophone Award 2000（Vocal）：Pappano／Bonney《Diamonds in the Snow》。",
+    "src": "https://en.wikipedia.org/wiki/Gramophone_Classical_Music_Awards"
+   },
+   {
+    "text": "ClassicsToday 藝術 10／錄音 9。",
+    "src": "https://www.classicstoday.com/review/review-3656/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "聽感只有 ClassicsToday 一源（感覺類勿寫）。語言依曲名推知含挪威語、瑞典語、德語（Op.48），樂評只說原文演唱。故事層沒查到錄製緣由（研究包、src.py q、Apple Classical、pizzicato、英文維基）。"
+ },
+ {
+  "i": 231,
+  "artist": "Gundula Janowitz & Herbert von Karajan",
+  "album": "R. Strauss: Vier letzte Lieder",
+  "year": {
+   "value": 1974,
+   "recorded": "1973-02",
+   "src": "https://www.colinscolumn.com/many-happy-returns-to-gundula-janowitz-85-today-her-1974-dg-recording-of-richard-strausss-four-last-songs-with-herbert-von-karajan-berlin-philharmonic/"
+  },
+  "facts": [
+   {
+    "text": "Gundula Janowitz 與 Karajan 指揮柏林愛樂的《最後四首歌》，1973 年 2 月錄音。",
+    "src": "https://musicbrainz.org/release-group/7d27ec69-cec4-3ea5-b9d2-0b7d7c1ae5b8",
+    "block": "story"
+   },
+   {
+    "text": "原錄音 1974 年由 DG 發行。",
+    "src": "https://www.colinscolumn.com/many-happy-returns-to-gundula-janowitz-85-today-her-1974-dg-recording-of-richard-strausss-four-last-songs-with-herbert-von-karajan-berlin-philharmonic/",
+    "block": "story"
+   },
+   {
+    "text": "Apple 這份是 1995 年的合輯，另收《死與淨化》和給 23 把獨奏弦樂器的《變形》。",
+    "src": "https://music.apple.com/tw/album/r-strauss-tod-und-verkl%C3%A4rung-metamorphosen-vier-letzte/1452325324",
+    "block": "what"
+   },
+   {
+    "text": "歌詞出自赫塞與艾興多夫的詩，繞著死亡與告別；史特勞斯 1948 年在瑞士寫成。",
+    "src": "https://de.wikipedia.org/wiki/Vier_letzte_Lieder",
+    "block": "what"
+   },
+   {
+    "text": "Janowitz 是 Karajan 多年提拔的女高音。",
+    "src": "https://www.classicstoday.com/review/17-plus-hours-radiant-sound-gundula-janowitz/",
+    "block": "story"
+   },
+   {
+    "text": "一位樂評（他不喜歡這版）說她只顧圓滑長線條、Karajan 也一樣，整版慵懶、樂團黏稠、像催眠。",
+    "src": "https://www.classicstoday.com/review/review-7100/",
+    "block": "sound"
+   },
+   {
+    "text": "David Bowie 寫過：Janowitz 的演唱被稱為超越塵世，是正確的；它對悄悄消逝的生命滿懷眷戀，沒有別的曲子或演出這樣打動他。",
+    "src": "https://en.wikipedia.org/wiki/Gundula_Janowitz",
+    "block": "after"
+   },
+   {
+    "text": "很多聽者把它舉為這部作品的最佳錄音。",
+    "src": "https://www.classicstoday.com/review/review-7100/",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "ClassicsToday：許多聽者稱之為最佳版本（評者本人不同意）。",
+    "src": "https://www.classicstoday.com/review/review-7100/"
+   },
+   {
+    "text": "ClassicsToday 大盒評稱之為 the classic Four Last Songs。",
+    "src": "https://www.classicstoday.com/review/big-boxes-karajans-mostly-berlin-strauss/"
+   },
+   {
+    "text": "audaud 樂評（Steven Ritter）列為自己三個最愛版本之一。",
+    "src": "https://www.audaud.com/richard-strauss-der-burder-als-edelmann-le-bourgeois-gentilhomme-suite-wiegenlied-zueignung-four-last-songs-morgen-lisa-larsson-sop-musikkollegium-winterthur-douglas-boyd/"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "thin"
+  },
+  "notes": "聽感只有一位持反對意見的樂評（感覺類勿寫）。池中另有 Karajan 指揮的別版，簡介要點名 Janowitz 與 1973。試過：研究包、wp 全文、英德維基。"
+ },
+ {
+  "i": 232,
+  "artist": "Kiri Te Kanawa",
+  "album": "Verdi & Puccini Arias",
+  "year": {
+   "value": 1983,
+   "recorded": "1981-09",
+   "src": "https://musicbrainz.org/release/a87486e0-fa31-4649-968d-5699109863fe"
+  },
+  "facts": [
+   {
+    "text": "女高音 Kiri Te Kanawa 唱威爾第與普契尼詠嘆調，John Pritchard 指揮倫敦愛樂；原唱片《Verdi & Puccini》1983 年由 CBS 發行。",
+    "src": "https://musicbrainz.org/release/a87486e0-fa31-4649-968d-5699109863fe",
+    "block": "what"
+   },
+   {
+    "text": "1981 年 9 月在 EMI Studios 錄音。",
+    "src": "https://musicbrainz.org/release/a87486e0-fa31-4649-968d-5699109863fe",
+    "block": "story"
+   },
+   {
+    "text": "同一年她在查爾斯王子與黛安娜的婚禮上演唱，估計有六億人看到聽到。",
+    "src": "https://en.wikipedia.org/wiki/Kiri_Te_Kanawa",
+    "block": "story"
+   },
+   {
+    "text": "1985 年電影《窗外有藍天》用了她與 Pritchard、倫敦愛樂的〈親愛的爸爸〉和《燕子》裡的〈多蕾塔的美夢〉。",
+    "src": "https://en.wikipedia.org/wiki/A_Room_with_a_View_(1985_film)",
+    "block": "after",
+    "src2": "https://en.wikipedia.org/wiki/Kiri_Te_Kanawa"
+   },
+   {
+    "text": "她在 Joseph Losey 1979 年電影版《唐·喬望尼》飾演 Donna Elvira（Maazel 指揮、巴黎歌劇院管弦樂團）；Apple 這份另收的莫札特詠嘆調與該歌劇有關。",
+    "src": "https://en.wikipedia.org/wiki/Don_Giovanni_(1979_film)",
+    "block": "what"
+   },
+   {
+    "text": "Apple 曲目除了威爾第、普契尼，還有莫札特、亨伯定克、杜魯菲，℗ 橫跨 1977 到 1984 年。",
+    "src": "https://music.apple.com/tw/album/kiri-te-kanawa-sings-puccini-and-verdi/201282173",
+    "block": "what"
+   }
+  ],
+  "stature": [
+   {
+    "text": "沒查到本盤具名得獎或名單；電影配樂使用可視為傳播度。",
+    "src": "https://en.wikipedia.org/wiki/A_Room_with_a_View_(1985_film)"
+   }
+  ],
+  "coverage": {
+   "what": "ok",
+   "story": "thin",
+   "sound": "none"
+  },
+  "notes": "⚠ 合輯混了多位指揮（Pritchard、Maazel 等），Pritchard 只能歸到威爾第／普契尼那部分。電影使用兩源已確認。Donna Elvira 那條與本盤莫札特軌是否同一錄音未核對，寫作層勿寫成本盤內容。聽感查不到：研究包（limelight、classicstoday 評的是別的合輯）、src.py q、wp 全文。"
+ }
+]

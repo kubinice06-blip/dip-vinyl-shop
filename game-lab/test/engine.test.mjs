@@ -3442,7 +3442,7 @@ section('29 第 C 波（SPEC-C §11.1）：全關＝舊行為、戰利品列、�
       reached.push(o.pos); s += JSON.stringify(o) + '\n';
     }
     eq(reached, [37, 29, 41, 3, 18, 51], 'off: reached the same positions as before wave C');
-    eq(EN.fnv1a32(s), 2624311946, 'off: run JSON (minus wave C fields) = engine before wave C (fnv of 6 runs)');
+    eq(EN.fnv1a32(s), 2914260690, 'off: run JSON (minus wave C fields) = engine before wave C (fnv of 6 runs)');
     eq(EN.trialGuest(C, 31, 'normal').hp, 12, 'off: no guest hp step'); }
 
   // ---- 2／3 戰利品列 ----
@@ -5388,8 +5388,8 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
       [{ seedKey: 'dfo7', runNo: 2, ace: 'pearl', prologue: false, fac: false }, {}],
       [{ seedKey: 'dfo8', runNo: 5, ace: 'heresy', prologue: false }, {}], [{ seedKey: 'dfo9', runNo: 6, ace: 'hall', prologue: false }, {}],
       [{ seedKey: 'dfo10', runNo: 7, ace: 'pearl', prologue: false }, {}]];
-    const GOLD = [1794932615, 1692952676, 1026817591, 2363953906, 3504440446, 2276411752, 4057151923, 1478015873, 379443766, 2376625160], POS = [31, 30, 31, 15, 8, 31, 24, 31, 31, 31];
-    const FGOLD = [2428713715, 2888461008, 3200831665, 2284420510, 129534551, 3577909009, 4063794191, 3488001656, 3595541586, 841694143], FPOS = [31, 31, 22, 31, 15, 31, 24, 31, 31, 30];
+    const GOLD = [1794932615, 1692952676, 1026817591, 2363953906, 3504440446, 2276411752, 3173721168, 1478015873, 379443766, 2376625160], POS = [31, 30, 31, 15, 8, 31, 24, 31, 31, 31];
+    const FGOLD = [2428713715, 2888461008, 57011020, 2284420510, 129534551, 3577909009, 662914922, 3488001656, 3595541586, 323325858], FPOS = [31, 31, 22, 31, 15, 31, 24, 31, 31, 30];
     const NOT = Object.assign({}, K, { trial: Object.assign({}, K.trial, { tiers: [] }) });
     const VAR = [[K, {}], [K, { tier: 0 }], [K, { facTal: { a1: 1, a2: 1, a3: 3, b1: 1, b2: 1, b3: 1 } }], [K, { fac: false, facTal: { a1: 1, b2: 1 } }], [NOT, {}]];
     VAR.forEach(([content, ex], j) => CASES.forEach(([o, fo], i) => {

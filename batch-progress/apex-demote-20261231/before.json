@@ -1,0 +1,788 @@
+[
+ {
+  "key": "Django Reinhardt|Djangology",
+  "docId": "django reinhardt|djangology",
+  "card_catalog": {
+   "updatedAt": 1793752216694,
+   "coverUrl": "https://coverartarchive.org/release/2528eefe-1222-4486-bbc4-a723c3f549d1/front-1200",
+   "rarity": "rare",
+   "accessibility": 1,
+   "album": "Djangology",
+   "classic": 5,
+   "cardId": "django reinhardt|djangology",
+   "obscurity": 2,
+   "artist": "Django Reinhardt",
+   "seed": true,
+   "apex": true,
+   "tier": "hall"
+  },
+  "album_overrides": {
+   "tier": "hall",
+   "album": "Djangology",
+   "updatedAt": 1793752216694,
+   "artist": "Django Reinhardt"
+  },
+  "apex_pool": {
+   "tier": "hall",
+   "generatedAt": 1793752216694,
+   "album": "Djangology",
+   "addedAt": 1793752190545,
+   "artist": "Django Reinhardt"
+  }
+ },
+ {
+  "key": "Dizzy Gillespie|Afro",
+  "docId": "dizzy gillespie|afro",
+  "card_catalog": {
+   "cardId": "dizzy gillespie|afro",
+   "coverUrl": "https://coverartarchive.org/release-group/30c0d7cb-789f-3e21-a07c-eba2de2d03ac/front",
+   "accessibility": 2,
+   "apex": true,
+   "upc": "731451705229",
+   "artist": "Dizzy Gillespie",
+   "classic": 5,
+   "album": "Afro",
+   "tier": "hall",
+   "obscurity": 3,
+   "updatedAt": 1793752216213,
+   "rarity": "uncommon",
+   "rgMbid": "30c0d7cb-789f-3e21-a07c-eba2de2d03ac"
+  },
+  "album_overrides": {
+   "updatedAt": 1793752216213,
+   "album": "Afro",
+   "tier": "hall",
+   "artist": "Dizzy Gillespie"
+  },
+  "apex_pool": {
+   "album": "Afro",
+   "addedAt": 1793752190545,
+   "tier": "hall",
+   "generatedAt": 1793752216213,
+   "artist": "Dizzy Gillespie"
+  }
+ },
+ {
+  "key": "Derek Bailey|Aida",
+  "docId": "derek bailey|aida",
+  "card_catalog": {
+   "cardId": "derek bailey|aida",
+   "album": "Aida",
+   "accessibility": 5,
+   "updatedAt": 1788092483745,
+   "artist": "Derek Bailey",
+   "rarity": "legendary",
+   "tier": "heresy",
+   "desc": "你把話講完就停住了，沒有人接，你也不覺得需要有人接。他彈的東西也是這樣，音符與音符之間常常拖得很久，沒有下一個音接上來。空著的地方就讓它空著。沒有人接話的那段安靜，你其實過得下去。",
+   "classic": 4,
+   "coverUrl": "https://coverartarchive.org/release/a368a42a-1118-4b7c-8f49-a621a57f6bc0/21911154962-1200.jpg",
+   "obscurity": 4,
+   "apex": true
+  },
+  "album_overrides": {
+   "tier": "heresy",
+   "artist": "Derek Bailey",
+   "album": "Aida",
+   "updatedAt": 1788092483745
+  },
+  "apex_pool": {
+   "tier": "heresy",
+   "artist": "Derek Bailey",
+   "addedAt": 1788092313506,
+   "generatedAt": 1788092483745,
+   "album": "Aida"
+  }
+ },
+ {
+  "key": "John Zorn|Naked City",
+  "docId": "john zorn|naked city",
+  "card_catalog": {
+   "apex": true,
+   "artist": "John Zorn",
+   "album": "Naked City",
+   "tier": "heresy",
+   "coverUrl": "https://coverartarchive.org/release/e6ffbc6d-8481-49e6-8463-436ded2522e0/front-1200",
+   "updatedAt": 1788092492912,
+   "cardId": "john zorn|naked city"
+  },
+  "album_overrides": {
+   "album": "Naked City",
+   "updatedAt": 1788092492912,
+   "tier": "heresy",
+   "artist": "John Zorn"
+  },
+  "apex_pool": {
+   "generatedAt": 1788092492912,
+   "album": "Naked City",
+   "addedAt": 1788092313506,
+   "artist": "John Zorn",
+   "tier": "heresy"
+  }
+ },
+ {
+  "key": "不失者|不失者 (Double Live)",
+  "docId": "不失者|不失者 (double live)",
+  "card_catalog": {
+   "tier": "heresy",
+   "classic": 4,
+   "artist": "不失者",
+   "coverUrl": "https://coverartarchive.org/release-group/cbea5a38-7796-3d54-946d-092b519453cb/front",
+   "cardId": "不失者|不失者 (double live)",
+   "rarity": "legendary",
+   "rgMbid": "cbea5a38-7796-3d54-946d-092b519453cb",
+   "seed": true,
+   "apex": true,
+   "accessibility": 5,
+   "obscurity": 4,
+   "updatedAt": 1788092517624,
+   "album": "不失者 (Double Live)"
+  },
+  "album_overrides": {
+   "artist": "不失者",
+   "tier": "heresy",
+   "album": "不失者 (Double Live)",
+   "updatedAt": 1793756709524
+  },
+  "apex_pool": {
+   "album": "不失者 (Double Live)",
+   "generatedAt": 1788092517624,
+   "tier": "heresy",
+   "addedAt": 1788092313506,
+   "artist": "不失者",
+   "demotedAt": 1793696916593
+  }
+ },
+ {
+  "key": "The Clark Sisters|Unworthy",
+  "docId": "the clark sisters|unworthy",
+  "card_catalog": {
+   "classic": 3,
+   "updatedAt": 1793752276096,
+   "rarity": "rare",
+   "coverUrl": "https://coverartarchive.org/release-group/b64f35ef-6ee2-48bf-a40d-78087f5cbf75/front",
+   "cardId": "the clark sisters|unworthy",
+   "tier": "pearl",
+   "album": "Unworthy",
+   "obscurity": 5,
+   "artist": "The Clark Sisters",
+   "apex": true,
+   "accessibility": 2,
+   "rgMbid": "b64f35ef-6ee2-48bf-a40d-78087f5cbf75"
+  },
+  "album_overrides": {
+   "artist": "The Clark Sisters",
+   "updatedAt": 1793752276096,
+   "album": "Unworthy",
+   "tier": "pearl"
+  },
+  "apex_pool": {
+   "album": "Unworthy",
+   "artist": "The Clark Sisters",
+   "addedAt": 1793696916593,
+   "generatedAt": 1793752276096,
+   "tier": "pearl"
+  }
+ },
+ {
+  "key": "沖至|しらさぎ",
+  "docId": "沖至|しらさぎ",
+  "card_catalog": {
+   "rarity": "legendary",
+   "tier": "heresy",
+   "classic": 4,
+   "apex": true,
+   "obscurity": 4,
+   "accessibility": 5,
+   "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/c4/85/b3/c485b354-44f9-5447-bb34-2368b6f2f158/4540957003403.itmsp.jpg/1200x1200bb.jpg"
+  },
+  "album_overrides": null,
+  "apex_pool": null
+ },
+ {
+  "key": "The Living Daylights|Any Way You Want",
+  "docId": "the living daylights|any way you want",
+  "card_catalog": {
+   "rarity": "common",
+   "tier": "pearl",
+   "apex": true,
+   "album": "Any Way You Want",
+   "coverUrl": "https://coverartarchive.org/release-group/7ada39f4-3805-4584-a2f4-6dce400719ff/front",
+   "accessibility": 2,
+   "cardId": "the living daylights|any way you want",
+   "obscurity": 5,
+   "artist": "The Living Daylights",
+   "rgMbid": "7ada39f4-3805-4584-a2f4-6dce400719ff",
+   "updatedAt": 1793752276531,
+   "classic": 2
+  },
+  "album_overrides": {
+   "artist": "The Living Daylights",
+   "tier": "pearl",
+   "album": "Any Way You Want",
+   "updatedAt": 1793752276531
+  },
+  "apex_pool": {
+   "addedAt": 1793696916593,
+   "album": "Any Way You Want",
+   "generatedAt": 1793752276531,
+   "artist": "The Living Daylights",
+   "tier": "pearl"
+  }
+ },
+ {
+  "key": "Taichi|Am I",
+  "docId": "taichi|am i",
+  "card_catalog": {
+   "rarity": "rare",
+   "apex": true,
+   "obscurity": 5,
+   "artist": "Taichi",
+   "rgMbid": "5ced8e00-060a-3557-a701-583131ce9d6f",
+   "album": "Am I",
+   "tier": "pearl",
+   "classic": 3,
+   "coverUrl": "https://coverartarchive.org/release-group/5ced8e00-060a-3557-a701-583131ce9d6f/front",
+   "updatedAt": 1793752275037,
+   "accessibility": 2,
+   "cardId": "taichi|am i"
+  },
+  "album_overrides": {
+   "artist": "Taichi",
+   "updatedAt": 1793752275037,
+   "tier": "pearl",
+   "album": "Am I"
+  },
+  "apex_pool": {
+   "generatedAt": 1793752275037,
+   "album": "Am I",
+   "tier": "pearl",
+   "addedAt": 1793696916593,
+   "artist": "Taichi"
+  }
+ },
+ {
+  "key": "Nina-Noho|Ambient Classics 1990-1992",
+  "docId": "nina-noho|ambient classics 1990-1992",
+  "card_catalog": {
+   "coverUrl": "https://coverartarchive.org/release-group/64853cf2-71cd-4811-ab70-06a752568be7/front",
+   "artist": "Nina-Noho",
+   "updatedAt": 1793752234568,
+   "rgMbid": "64853cf2-71cd-4811-ab70-06a752568be7",
+   "rarity": "rare",
+   "cardId": "nina-noho|ambient classics 1990-1992",
+   "album": "Ambient Classics 1990-1992",
+   "classic": 3,
+   "obscurity": 5,
+   "apex": true,
+   "accessibility": 2,
+   "tier": "pearl"
+  },
+  "album_overrides": {
+   "artist": "Nina-Noho",
+   "tier": "pearl",
+   "updatedAt": 1793752234568,
+   "album": "Ambient Classics 1990-1992"
+  },
+  "apex_pool": {
+   "generatedAt": 1793752234568,
+   "album": "Ambient Classics 1990-1992",
+   "addedAt": 1793696916593,
+   "tier": "pearl",
+   "artist": "Nina-Noho"
+  }
+ },
+ {
+  "key": "Strange Garden|For Speaker System",
+  "docId": "strange garden|for speaker system",
+  "card_catalog": {
+   "artist": "Strange Garden",
+   "updatedAt": 1793752271150,
+   "cardId": "strange garden|for speaker system",
+   "rarity": "uncommon",
+   "accessibility": 3,
+   "apex": true,
+   "album": "For Speaker System",
+   "tier": "pearl",
+   "rgMbid": "cbbbd5a7-d9e8-443d-b980-0f98f92e2ca0",
+   "coverUrl": "https://i.discogs.com/BmTRN4qMapHtpQwWxCCObESwT6DQycGpiN_RYurdk-o/rs:fit/g:sm/q:90/h:530/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyMjU1/OS0xMTY2NzE2NjIw/LmpwZWc.jpeg",
+   "classic": 3,
+   "obscurity": 5
+  },
+  "album_overrides": {
+   "updatedAt": 1793752271150,
+   "artist": "Strange Garden",
+   "album": "For Speaker System",
+   "tier": "pearl"
+  },
+  "apex_pool": {
+   "generatedAt": 1793752271150,
+   "album": "For Speaker System",
+   "artist": "Strange Garden",
+   "addedAt": 1793696916593,
+   "tier": "pearl"
+  }
+ },
+ {
+  "key": "Temdendam Suay|Sounzer Paranoun (Sound Tracks of Some Films)",
+  "docId": "temdendam suay|sounzer paranoun (sound tracks of some films)",
+  "card_catalog": {
+   "classic": 3,
+   "apex": true,
+   "obscurity": 5,
+   "tier": "pearl",
+   "rgMbid": "c703493e-c19f-4064-9b7e-9a59645fb163",
+   "cardId": "temdendam suay|sounzer paranoun (sound tracks of some films)",
+   "updatedAt": 1793752275465,
+   "artist": "Temdendam Suay",
+   "coverUrl": "https://i.discogs.com/vnuRskWEGu-rq3Nuf3X-sWCFfY8iOXM9tiXlPNzKGuw/rs:fit/g:sm/q:90/h:532/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTMyMjU0/OC0xMTY2ODc2NDkw/LmpwZWc.jpeg",
+   "rarity": "epic",
+   "album": "Sounzer Paranoun (Sound Tracks of Some Films)",
+   "accessibility": 4
+  },
+  "album_overrides": {
+   "album": "Sounzer Paranoun (Sound Tracks of Some Films)",
+   "artist": "Temdendam Suay",
+   "updatedAt": 1793752275465,
+   "tier": "pearl"
+  },
+  "apex_pool": {
+   "tier": "pearl",
+   "album": "Sounzer Paranoun (Sound Tracks of Some Films)",
+   "artist": "Temdendam Suay",
+   "addedAt": 1793696916593,
+   "generatedAt": 1793752275465
+  }
+ },
+ {
+  "key": "Soundsmith|Aquanaut",
+  "docId": "soundsmith|aquanaut",
+  "card_catalog": {
+   "tier": "pearl",
+   "accessibility": 3,
+   "obscurity": 5,
+   "album": "Aquanaut",
+   "classic": 3,
+   "updatedAt": 1793752269808,
+   "artist": "Soundsmith",
+   "apex": true,
+   "rgMbid": "8b76d01f-2624-4fd0-96b7-439535fef360",
+   "coverUrl": "https://i.discogs.com/Clr-fkW551ztpqRsMyKMM2LwhfeKpl3uGF1W0qMUw-E/rs:fit/g:sm/q:90/h:590/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTEyMTYz/ODYtMTIwMTM3Nzg5/My5qcGVn.jpeg",
+   "cardId": "soundsmith|aquanaut",
+   "rarity": "uncommon"
+  },
+  "album_overrides": {
+   "updatedAt": 1793752269808,
+   "artist": "Soundsmith",
+   "album": "Aquanaut",
+   "tier": "pearl"
+  },
+  "apex_pool": {
+   "artist": "Soundsmith",
+   "addedAt": 1793696916593,
+   "album": "Aquanaut",
+   "generatedAt": 1793752269808,
+   "tier": "pearl"
+  }
+ },
+ {
+  "key": "Avrocar|Cinematography",
+  "docId": "avrocar|cinematography",
+  "card_catalog": {
+   "cardId": "avrocar|cinematography",
+   "rarity": "uncommon",
+   "obscurity": 5,
+   "album": "Cinematography",
+   "updatedAt": 1793752205487,
+   "classic": 3,
+   "accessibility": 3,
+   "apex": true,
+   "coverUrl": "https://coverartarchive.org/release-group/d048857d-0b6c-48f7-8b1b-c7821ada7ac1/front",
+   "rgMbid": "d048857d-0b6c-48f7-8b1b-c7821ada7ac1",
+   "artist": "Avrocar",
+   "tier": "pearl"
+  },
+  "album_overrides": {
+   "artist": "Avrocar",
+   "album": "Cinematography",
+   "updatedAt": 1793752205487,
+   "tier": "pearl"
+  },
+  "apex_pool": {
+   "tier": "pearl",
+   "generatedAt": 1793752205487,
+   "artist": "Avrocar",
+   "album": "Cinematography",
+   "addedAt": 1793696916593
+  }
+ },
+ {
+  "key": "Johnny Osbourne|In Nah Disco Style",
+  "docId": "johnny osbourne|in nah disco style",
+  "card_catalog": {
+   "accessibility": 2,
+   "tier": "pearl",
+   "obscurity": 5,
+   "cardId": "johnny osbourne|in nah disco style",
+   "rarity": "rare",
+   "album": "In Nah Disco Style",
+   "classic": 3,
+   "artist": "Johnny Osbourne",
+   "coverUrl": "https://coverartarchive.org/release-group/edd477ce-3fd8-3791-9e31-cca547e0e6fa/front",
+   "updatedAt": 1793752226366,
+   "apex": true,
+   "rgMbid": "edd477ce-3fd8-3791-9e31-cca547e0e6fa"
+  },
+  "album_overrides": {
+   "artist": "Johnny Osbourne",
+   "updatedAt": 1793752226366,
+   "tier": "pearl",
+   "album": "In Nah Disco Style"
+  },
+  "apex_pool": {
+   "album": "In Nah Disco Style",
+   "generatedAt": 1793752226366,
+   "artist": "Johnny Osbourne",
+   "addedAt": 1793696916593,
+   "tier": "pearl"
+  }
+ },
+ {
+  "key": "Armagideon|Through the Haze",
+  "docId": "armagideon|through the haze",
+  "card_catalog": {
+   "coverUrl": "https://coverartarchive.org/release-group/281e9783-00b6-3e50-8841-2d55a9547463/front",
+   "rarity": "rare",
+   "artist": "Armagideon",
+   "rgMbid": "281e9783-00b6-3e50-8841-2d55a9547463",
+   "cardId": "armagideon|through the haze",
+   "apex": true,
+   "obscurity": 5,
+   "classic": 3,
+   "tier": "pearl",
+   "updatedAt": 1793752204625,
+   "accessibility": 2,
+   "album": "Through the Haze"
+  },
+  "album_overrides": {
+   "album": "Through the Haze",
+   "updatedAt": 1793752204625,
+   "tier": "pearl",
+   "artist": "Armagideon"
+  },
+  "apex_pool": {
+   "generatedAt": 1793752204625,
+   "artist": "Armagideon",
+   "tier": "pearl",
+   "addedAt": 1793696916593,
+   "album": "Through the Haze"
+  }
+ },
+ {
+  "key": "Philipp Wachsmann, Roger Turner|Alizarin",
+  "docId": "philipp wachsmann, roger turner|alizarin",
+  "card_catalog": {
+   "rarity": "uncommon",
+   "cardId": "philipp wachsmann, roger turner|alizarin",
+   "tier": "pearl",
+   "updatedAt": 1793752266968,
+   "album": "Alizarin",
+   "coverUrl": "https://i.discogs.com/REgvWRYLSCz1mj-aYUhbDN-ezJauwerUpEpIvqaoArY/rs:fit/g:sm/q:90/h:597/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTY5OTA0/MjAtMTQzMTE1ODcw/Ny0yMjE1LmpwZWc.jpeg",
+   "obscurity": 5,
+   "apex": true,
+   "classic": 2,
+   "artist": "Philipp Wachsmann, Roger Turner",
+   "accessibility": 4,
+   "rgMbid": "22788762-8f54-4148-8b30-280c25c6d146"
+  },
+  "album_overrides": {
+   "tier": "pearl",
+   "album": "Alizarin",
+   "artist": "Philipp Wachsmann, Roger Turner",
+   "updatedAt": 1793752266968
+  },
+  "apex_pool": {
+   "album": "Alizarin",
+   "artist": "Philipp Wachsmann, Roger Turner",
+   "tier": "pearl",
+   "generatedAt": 1793752266968,
+   "addedAt": 1793696916593
+  }
+ },
+ {
+  "key": "Anthony Johnson|I'm Ready",
+  "docId": "anthony johnson|i'm ready",
+  "card_catalog": {
+   "accessibility": 2,
+   "classic": 3,
+   "tier": "pearl",
+   "artist": "Anthony Johnson",
+   "updatedAt": 1793752204069,
+   "rgMbid": "f7cc83c9-2e0e-3ca0-b87e-0d1e0d3d0b66",
+   "obscurity": 5,
+   "apex": true,
+   "album": "I'm Ready",
+   "coverUrl": "https://coverartarchive.org/release-group/f7cc83c9-2e0e-3ca0-b87e-0d1e0d3d0b66/front",
+   "rarity": "rare",
+   "cardId": "anthony johnson|i'm ready"
+  },
+  "album_overrides": {
+   "artist": "Anthony Johnson",
+   "updatedAt": 1793752204069,
+   "album": "I'm Ready",
+   "tier": "pearl"
+  },
+  "apex_pool": {
+   "tier": "pearl",
+   "generatedAt": 1793752204069,
+   "album": "I'm Ready",
+   "artist": "Anthony Johnson",
+   "addedAt": 1793696916594
+  }
+ },
+ {
+  "key": "Sly Boots|Notes on a Journey",
+  "docId": "sly boots|notes on a journey",
+  "card_catalog": {
+   "accessibility": 3,
+   "coverUrl": "https://i.discogs.com/IYDnaj1yDCcudG8LxvrR2Mh3VIo9g10M2oNJKXL2WlU/rs:fit/g:sm/q:90/h:600/w:588/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTUwMTQw/NDMtMTYzMjEzMzg2/Ny02OTA3LmpwZWc.jpeg",
+   "tier": "pearl",
+   "classic": 3,
+   "obscurity": 5,
+   "album": "Notes on a Journey",
+   "updatedAt": 1793790846596,
+   "cardId": "sly boots|notes on a journey",
+   "rarity": "uncommon",
+   "artist": "Sly Boots",
+   "apex": true
+  },
+  "album_overrides": {
+   "tier": "pearl",
+   "artist": "Sly Boots",
+   "album": "Notes on a Journey",
+   "updatedAt": 1793790846596
+  },
+  "apex_pool": {
+   "addedAt": 1793790842436,
+   "album": "Notes on a Journey",
+   "tier": "pearl",
+   "generatedAt": 1793790846596,
+   "artist": "Sly Boots"
+  }
+ },
+ {
+  "key": "강태환|Live At Café Amores",
+  "docId": "강태환|live at café amores",
+  "card_catalog": {
+   "cardId": "강태환|live at café amores",
+   "updatedAt": 1793807961348,
+   "accessibility": 5,
+   "apex": true,
+   "classic": 4,
+   "tier": "heresy",
+   "rarity": "legendary",
+   "artist": "강태환",
+   "coverUrl": "https://i.discogs.com/KBOuJuWVBtwgDTeXevTYzHequMm5euknT3V3eG6pHK4/rs:fit/g:sm/q:90/h:600/w:594/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTExNDY2/NzY3LTE1MTY4MzAw/NTUtNzA5NS5qcGVn.jpeg",
+   "album": "Live At Café Amores",
+   "obscurity": 5
+  },
+  "album_overrides": {
+   "tier": "heresy",
+   "updatedAt": 1793807961348,
+   "artist": "강태환",
+   "album": "Live At Café Amores"
+  },
+  "apex_pool": {
+   "tier": "heresy",
+   "generatedAt": 1793807961348,
+   "addedAt": 1793807951725,
+   "album": "Live At Café Amores",
+   "artist": "강태환"
+  }
+ },
+ {
+  "key": "Gato Barbieri|In Search of the Mystery",
+  "docId": "gato barbieri|in search of the mystery",
+  "card_catalog": {
+   "classic": 3,
+   "tier": "heresy",
+   "apex": true,
+   "rarity": "legendary",
+   "updatedAt": 1793807962027,
+   "artist": "Gato Barbieri",
+   "accessibility": 5,
+   "cardId": "gato barbieri|in search of the mystery",
+   "album": "In Search of the Mystery",
+   "rgMbid": "bf75cd4e-93ce-4f44-9eb2-304e8bb49623",
+   "coverUrl": "https://coverartarchive.org/release-group/bf75cd4e-93ce-4f44-9eb2-304e8bb49623/front",
+   "obscurity": 5
+  },
+  "album_overrides": {
+   "album": "In Search of the Mystery",
+   "tier": "heresy",
+   "updatedAt": 1793807962027,
+   "artist": "Gato Barbieri"
+  },
+  "apex_pool": {
+   "album": "In Search of the Mystery",
+   "generatedAt": 1793807962027,
+   "artist": "Gato Barbieri",
+   "addedAt": 1793807951725,
+   "tier": "heresy"
+  }
+ },
+ {
+  "key": "Die Like a Dog Quartet|Little Birds Have Fast Hearts No.1",
+  "docId": "die like a dog quartet|little birds have fast hearts no.1",
+  "card_catalog": {
+   "rarity": "legendary",
+   "album": "Little Birds Have Fast Hearts No.1",
+   "obscurity": 5,
+   "accessibility": 5,
+   "rgMbid": "2c0e6789-b15b-4ecd-89e4-61069f67a5db",
+   "classic": 4,
+   "coverUrl": "https://coverartarchive.org/release-group/2c0e6789-b15b-4ecd-89e4-61069f67a5db/front",
+   "apex": true,
+   "cardId": "die like a dog quartet|little birds have fast hearts no.1",
+   "tier": "heresy",
+   "artist": "Die Like a Dog Quartet",
+   "updatedAt": 1793807962268
+  },
+  "album_overrides": {
+   "artist": "Die Like a Dog Quartet",
+   "updatedAt": 1793807962268,
+   "tier": "heresy",
+   "album": "Little Birds Have Fast Hearts No.1"
+  },
+  "apex_pool": {
+   "addedAt": 1793807951725,
+   "artist": "Die Like a Dog Quartet",
+   "generatedAt": 1793807962268,
+   "album": "Little Birds Have Fast Hearts No.1",
+   "tier": "heresy"
+  }
+ },
+ {
+  "key": "Archgoat|Whore of Bethlehem",
+  "docId": "archgoat|whore of bethlehem",
+  "card_catalog": {
+   "artist": "Archgoat",
+   "accessibility": 5,
+   "rgMbid": "9c1a97f0-6e47-363f-86b7-27a9d1024c97",
+   "updatedAt": 1793807962363,
+   "classic": 3,
+   "rarity": "epic",
+   "cardId": "archgoat|whore of bethlehem",
+   "coverUrl": "https://i.discogs.com/iYBOGqHL90jKUbl0wkvGYm6GFcjaSOUk41zV24WolQs/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTE2NTEz/ODgtMTMwOTAwMjAw/Ny5qcGVn.jpeg",
+   "album": "Whore of Bethlehem",
+   "obscurity": 3,
+   "tier": "heresy",
+   "apex": true
+  },
+  "album_overrides": {
+   "artist": "Archgoat",
+   "updatedAt": 1793807962363,
+   "tier": "heresy",
+   "album": "Whore of Bethlehem"
+  },
+  "apex_pool": {
+   "album": "Whore of Bethlehem",
+   "tier": "heresy",
+   "addedAt": 1793807951725,
+   "generatedAt": 1793807962363,
+   "artist": "Archgoat"
+  }
+ },
+ {
+  "key": "Mob 47|Kärnvapen Attack",
+  "docId": "mob 47|kärnvapen attack",
+  "card_catalog": {
+   "tier": "heresy",
+   "apex": true,
+   "artist": "Mob 47",
+   "cardId": "mob 47|kärnvapen attack",
+   "updatedAt": 1793807962510,
+   "rgMbid": "50354dff-0b1f-466c-8050-1e49f1438a96",
+   "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/f1/75/33/f1753365-2eed-efac-57f6-cd06b782d79b/0885014265351.jpg/600x600bb.jpg",
+   "obscurity": 4,
+   "classic": 4,
+   "album": "Kärnvapen Attack",
+   "rarity": "legendary",
+   "accessibility": 5
+  },
+  "album_overrides": {
+   "artist": "Mob 47",
+   "tier": "heresy",
+   "updatedAt": 1793807962510,
+   "album": "Kärnvapen Attack"
+  },
+  "apex_pool": {
+   "album": "Kärnvapen Attack",
+   "tier": "heresy",
+   "addedAt": 1793807951725,
+   "generatedAt": 1793807962510,
+   "artist": "Mob 47"
+  }
+ },
+ {
+  "key": "Riistetyt|Valtion vankina",
+  "docId": "riistetyt|valtion vankina",
+  "card_catalog": {
+   "album": "Valtion vankina",
+   "apex": true,
+   "coverUrl": "https://i.discogs.com/hBuVzQDBjSvofaZs_AXUIiHpbQMt7gc6tq2Tlo-Nsus/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQyMzcx/MDAtMTcwMTE5MDY1/OC0zNDU5LmpwZWc.jpeg",
+   "rarity": "legendary",
+   "cardId": "riistetyt|valtion vankina",
+   "tier": "heresy",
+   "obscurity": 4,
+   "accessibility": 5,
+   "artist": "Riistetyt",
+   "updatedAt": 1793807962568,
+   "rgMbid": "4d7ddcc0-afff-3d00-901f-7164db7d3370",
+   "classic": 4
+  },
+  "album_overrides": {
+   "updatedAt": 1793807962568,
+   "tier": "heresy",
+   "artist": "Riistetyt",
+   "album": "Valtion vankina"
+  },
+  "apex_pool": {
+   "album": "Valtion vankina",
+   "artist": "Riistetyt",
+   "generatedAt": 1793807962568,
+   "tier": "heresy",
+   "addedAt": 1793807951725
+  }
+ },
+ {
+  "key": "D.R.I.|Dirty Rotten LP",
+  "docId": "d.r.i.|dirty rotten lp",
+  "card_catalog": {
+   "tier": "heresy",
+   "updatedAt": 1793807963047,
+   "classic": 3,
+   "apex": true,
+   "cardId": "d.r.i.|dirty rotten lp",
+   "rarity": "epic",
+   "obscurity": 3,
+   "artist": "D.R.I.",
+   "rgMbid": "d19cca76-883f-3887-b88e-08dbddfc1c88",
+   "coverUrl": "https://coverartarchive.org/release-group/d19cca76-883f-3887-b88e-08dbddfc1c88/front",
+   "album": "Dirty Rotten LP",
+   "accessibility": 5
+  },
+  "album_overrides": {
+   "tier": "heresy",
+   "album": "Dirty Rotten LP",
+   "artist": "D.R.I.",
+   "updatedAt": 1793807963047
+  },
+  "apex_pool": {
+   "tier": "heresy",
+   "generatedAt": 1793807963047,
+   "artist": "D.R.I.",
+   "addedAt": 1793807951725,
+   "album": "Dirty Rotten LP"
+  }
+ }
+]

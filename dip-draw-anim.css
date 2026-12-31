@@ -25,6 +25,9 @@
 .da-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   border: 1px solid #111; background: #fff; box-shadow: 0 10px 28px rgba(0,0,0,0.18); }
 .da-face.da-front { transform: rotateY(180deg); background-size: cover; background-position: center; }
+/* 封面太慢、還沒到就得翻牌時：牌面先印藝人與片名，跟清單上沒封面的卡同一種長相 */
+.da-face.da-noimg { background: #111; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 12px; text-align: center; font-size: 13px; line-height: 1.4; overflow: hidden; }
 /* 牌背：素色，顏色由 backColor 參數控制（JS 套 inline style） */
 .da-face.da-back { background: #fff; display: flex; align-items: center; justify-content: center; }
 .da-backlabel { width: 64px; height: 64px; border-radius: 50%; background: #b8860b; border: 2px solid #8a6508;

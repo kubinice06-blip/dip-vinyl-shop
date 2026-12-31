@@ -1171,22 +1171,23 @@
    },
    "rarity": "uncommon",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L2有效，但壓量無據、無收藏圈聖杯地位依據；屬5星冷門，不到7",
-    "evidenceUrls": [
-     "https://www.last.fm/music/Philipp%20Wachsmann%2C%20Roger%20Turner/Alizarin",
-     "https://musicbrainz.org/release-group/22788762-8f54-4148-8b30-280c25c6d146",
-     "https://www.discogs.com/release/6990420"
-    ],
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。2015 年的新錄音，只知道是 CDr，沒有張數也沒有故事，只能說很少人聽過。",
+    "evidenceUrls": [],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：classic 3、obscurity 5、accessibility 3；obscurity=5 但沒有遺珠級證據（listeners 2），不列 pearl，未觸及殿堂／遺珠／異端任一門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L2有效，但壓量無據、無收藏圈聖杯地位依據；屬5星冷門，不到7",
+     "evidenceUrls": [
+      "https://www.last.fm/music/Philipp%20Wachsmann%2C%20Roger%20Turner/Alizarin",
+      "https://musicbrainz.org/release-group/22788762-8f54-4148-8b30-280c25c6d146",
+      "https://www.discogs.com/release/6990420"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "茜素紅是一種顏料，曲名也一路排成顏色。打擊樂手 Roger Turner 1946 年生於英國 Whitstable，大學唸英國文學與當代哲學，與他搭檔的是小提琴手 Philipp Wachsmann。盤名 Alizarin 就是茜素紅，曲目多以顏色命名，例如〈Red Introduction〉。前九首是 2012 年在棚內錄的，第 10 首則來自 2011 年倫敦一場音樂節的現場。作曲由兩人共同掛名，Bead 在 2015 年把它推出。",
@@ -1207,8 +1208,8 @@
     "cardCatalog": false,
     "descriptionKv": false,
     "albumOverride": false,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {

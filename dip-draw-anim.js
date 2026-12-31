@@ -6,7 +6,7 @@
  *
  * 流程：狂閃封面 → 急停蓋回牌背 → 彈起 → 翻牌揭曉 → （可選）飛進結果頁封面框。
  * 抽卡與封面解析由呼叫端在背景並行跑；資產晚到就多閃幾拍掩蓋延遲，
- * state.ready 才進急停，state.fail 則淡出跳過動畫。
+ * state.ready 而且封面下載好了才進急停，state.fail 則淡出跳過動畫。
  *
  * 頁面用法：
  *   DipDrawAnim.configure({ fetchConfig, fetchCovers });   // 兩者皆 async，由頁面接 Firestore
@@ -57,6 +57,11 @@
   const cfgCache = {};            // profile → 線上設定
   let coversCache = null;
 
+  // 閃卡一律用小圖（dip-cover.js；頁面沒載就照原網址）。原本 60 張原尺寸封面，光預載就 30 MB 上下，
+  // 閃一張只有 45–250 毫秒、畫面上最多 200px 寬，300px 的圖就夠；一輪最多閃 20 張出頭，留 24 張。
+  const small = u => (global.DipCover ? global.DipCover.thumb(u, 300) : u);
+  const warm = list => { list.forEach(u => { const im = new Image(); im.src = u; }); return list; };
+
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const rndf = (a, b) => a + Math.random() * (b - a);
 
@@ -73,8 +78,8 @@
     if (coversCache) return coversCache;
     let list = null;
     if (hooks.fetchCovers) { try { list = await hooks.fetchCovers(); } catch (e) {} }
-    coversCache = (list && list.length >= 12) ? list : FALLBACK_COVERS;
-    coversCache.forEach(u => { const im = new Image(); im.src = u; });
+    if (!list || list.length < 12) list = FALLBACK_COVERS;
+    coversCache = warm(list.slice().sort(() => Math.random() - 0.5).slice(0, 24).map(small));
     return coversCache;
   }
 
@@ -159,6 +164,8 @@
     const profile = o.profile || 'front';
     const host = o.host;
     if (!host) return null;
+    // 手機開了「減少動態」：閃卡每秒 5～6 下，直接不播，呼叫端會改顯示「分析中…／挖掘中…」
+    if (global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
     const known = cfgCache[profile];
     if (known && known.enabled === false) return null;    // 已知停用 → 呼叫端自理
 
@@ -190,8 +197,8 @@
     // 不等 Firestore：先用「已快取線上設定或內建預設」＋「已快取封面池或內建樣本」立刻開跑，
     // 資料晚到熱插拔（cfg 就地合併，閃卡迴圈每拍讀最新值；封面池整組換掉）。
     const cfg = { ...defaultsFor(profile), ...(cfgCache[profile] || {}) };
-    const own = Array.isArray(o.covers) && o.covers.length >= 4 ? o.covers : null;
-    let order = (own || coversCache || FALLBACK_COVERS).slice().sort(() => Math.random() - 0.5);
+    const own = Array.isArray(o.covers) && o.covers.length >= 4 ? o.covers.map(small) : null;
+    let order = (own || coversCache || FALLBACK_COVERS.map(small)).slice().sort(() => Math.random() - 0.5);
     loadConfig(profile).then(c => { Object.assign(cfg, c); applyVisuals(); }).catch(() => {});
     if (!own) loadCovers().then(list => { if (list && list.length >= 4) order = list.slice().sort(() => Math.random() - 0.5); }).catch(() => {});
     if (soundAllowed(cfg) && ac().resume) ac().resume();
@@ -224,13 +231,32 @@
     }
     applyVisuals();
 
-    const state = { ready: false, fail: false, cover: '', apex: false };
+    const state = { ready: false, fail: false, cover: '', apex: false, name: null };
+
+    // 封面「下載好」才翻牌：拿到網址就翻的話，慢一點的圖會翻出一張白卡。還沒到就繼續閃；
+    // 等太久就照翻，牌面先印藝人與片名（state.name），圖到了再蓋上去。
+    const COVER_WAIT = 4500;
+    let asked = '', askedAt = 0, coverOk = false, faceUp = false;
+    const paintFace = () => { front.classList.remove('da-noimg'); front.textContent = ''; front.style.backgroundImage = 'url("' + state.cover + '")'; };
+    const coverReady = () => {
+      if (!state.ready) return false;
+      if (asked !== state.cover) {
+        const url = asked = state.cover, im = new Image();
+        askedAt = performance.now(); coverOk = false;
+        im.onload = () => { if (asked === url) { coverOk = true; if (faceUp) paintFace(); } };
+        im.onerror = () => { if (asked === url) askedAt = -COVER_WAIT; };      // 抓不到就別再等
+        im.src = url;
+      }
+      return coverOk || performance.now() - askedAt > COVER_WAIT;
+    };
 
     const done = (async () => {
       flip.style.transform = 'rotateY(180deg)';
       let t = 0, i = 0, last = null;
       // 閃卡：跑滿設定時長；資產未到就用收尾間隔繼續閃（上限再等 15 秒）
-      while ((t < cfg.flashDuration || !state.ready) && !state.fail) {
+      for (;;) {
+        const ok = coverReady();                            // 每拍都問：封面一有網址就開始下載，不必等閃完
+        if (state.fail || (ok && t >= cfg.flashDuration)) break;
         if (t > cfg.flashDuration + 15000) { state.fail = true; break; }
         if (!alive()) { teardownFs(); return; }             // 使用者關掉畫面 → 靜默中止
         const prog = Math.min(1, t / cfg.flashDuration);
@@ -259,7 +285,14 @@
       flip.style.transition = 'none'; flip.style.transform = 'rotateY(0deg)';
       card.classList.add('slam'); snd('thud', cfg);
       setTimeout(() => card.classList.remove('slam'), 300);
-      front.style.backgroundImage = 'url(' + state.cover + ')';
+      faceUp = true;
+      if (coverOk) paintFace();
+      else {
+        front.style.backgroundImage = 'none'; front.classList.add('da-noimg');
+        front.innerHTML = '<b></b><span></span>';
+        front.children[0].textContent = state.name ? state.name[0] : '';
+        front.children[1].textContent = state.name ? state.name[1] : '';
+      }
       await sleep(cfg.pauseBeforePop);
       if (!alive()) { teardownFs(); return; }
       // 彈起
@@ -296,7 +329,7 @@
       await sleep(cfg.flipDuration * 0.45 + Math.max(0, cfg.handoffDelay));
       // 留一個 fixed clone 停在卡片視覺位置：呼叫端渲染結果頁時（舞台被拆掉）由它蓋住版面跳動，
       // 之後 finishHandoff() 讓它飛進結果頁封面框。呼叫端不接軌就 cancel()。
-      if (alive() && state.cover) {
+      if (alive() && coverOk) {
         const ra = front.getBoundingClientRect();
         const cl = document.createElement('div'); cl.className = 'da-handoff-clone';
         cl.style.backgroundImage = 'url(' + state.cover + ')';
@@ -351,7 +384,7 @@
     configure(h) { hooks = { ...hooks, ...(h || {}) }; },
     preload(profile) { loadConfig(profile || 'front').catch(() => {}); loadCovers().catch(() => {}); },
     // 預載一組封面（選到分類時先暖好，閃卡才不會閃到空白）
-    preloadCovers(list) { (Array.isArray(list) ? list : []).forEach(u => { const im = new Image(); im.src = u; }); },
+    preloadCovers(list) { warm((Array.isArray(list) ? list : []).map(small)); },
     invalidate() { Object.keys(cfgCache).forEach(k => delete cfgCache[k]); },
     start, finishHandoff, cancel: cancelHandoff,
   };

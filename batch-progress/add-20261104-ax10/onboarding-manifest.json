@@ -561,14 +561,22 @@
    },
    "rarity": "epic",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "heresy",
-    "evidenceUrls": [
-     "https://www.deathmetal.org/news/30-years-ago-dirty-rotten-lp/",
-     "https://maximumrocknroll.com/review/mrr-5/dirty-rotten",
-     "https://en.wikipedia.org/wiki/Dirty_Rotten_LP"
-    ],
-    "reason": "異端（accessibility 5、7 星）：22 首平均不到 45 秒、整張短促連打；Spin 稱「爛泥般的聲響」（維基引）與 deathmetal.org 的『推土機』描述，另有 MRR 的『狂躁、強烈 thrash』。"
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原異端降為一般卡。故事可愛、歷史地位也高，但歌曲就是短快的硬核龐克，影響力在速度，不在噪音。不到整張難入耳。",
+    "evidenceUrls": [],
+    "previous": {
+     "eligible": true,
+     "tier": "heresy",
+     "reason": "異端（accessibility 5、7 星）：22 首平均不到 45 秒、整張短促連打；Spin 稱「爛泥般的聲響」（維基引）與 deathmetal.org 的『推土機』描述，另有 MRR 的『狂躁、強烈 thrash』。",
+     "evidenceUrls": [
+      "https://www.deathmetal.org/news/30-years-ago-dirty-rotten-lp/",
+      "https://maximumrocknroll.com/review/mrr-5/dirty-rotten",
+      "https://en.wikipedia.org/wiki/Dirty_Rotten_LP"
+     ]
+    },
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Dirty Rotten LP》是 D.R.I. 的首張作品，22 首歌合計約 17 分鐘，一首平均不到 45 秒。它被視為最早的 thrashcore 專輯之一，也被當作 crossover thrash 的起點。1982 年 11 月，樂團在鼓手 Eric Brecht 父母家的練團室自己錄製，牆上貼蛋盒隔音；1983 年 3 月先以 33 轉 7 吋 EP 自行發行，同年改制成 12 吋 LP。歌曲結構仍是 hardcore punk，短促爆發，演奏狂躁而緊繃，把金屬 riff 放進 punk 裡；吉他單調吵雜，人聲用嘶吼，錄音粗糙。",
@@ -595,8 +603,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {

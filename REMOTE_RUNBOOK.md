@@ -141,6 +141,7 @@ node scripts/kv-token-check.mjs      # 會寫一個測試鍵、讀回、刪掉�
   ```bash
   node scripts/kv-from-manifest.mjs <manifest.json> publish-stage/kv-<批>-<stamp>.json
   npx -y wrangler@4 kv bulk put publish-stage/kv-<批>-<stamp>.json --namespace-id 5f65e74b17d644b68a3f542b08a5c105 --remote
+  node scripts/spotify-link.mjs <manifest.json> --write     # Spotify 連結（2026-12-28 起必做，ALBUM_ONBOARDING §5.8）
   node scripts/verify-wave-kv.mjs <stamp> <批…>
   ```
   **一定要寫 `wrangler@4`**：`--remote` 是 v4 的旗標，雲端沒有預裝 wrangler，裸的 `npx wrangler` 可能抓到 v3 而直接報錯
@@ -151,6 +152,13 @@ node scripts/kv-token-check.mjs      # 會寫一個測試鍵、讀回、刪掉�
 - **exit 非 0（沒設 token、權限不夠、連不到）→ 不寫 KV，也不寫 seed。**
   做到 `card_catalog` 為止，把 KV bulk 檔產好放進 `batch-progress/<批>/kv-bulk.json`，
   在 handoff 的 `pendingLocal` 寫明「KV、seed、published gate 待本機」。**不要重試、不要找別的路寫。**
+
+## 工具金鑰（2026-12-26）
+
+- 拿 Spotify 權杖一律用 `scripts/spotify-token.mjs`，不要自己打後端。
+- 整批讀後端的工具要帶工具金鑰（標頭 `X-Tool-Key`）。雲端：環境的網路密鑰會自動加上，Node 的 `fetch` 要加 `NODE_USE_ENV_PROXY=1` 才會走代理。
+  本機：環境變數 `DIP_TOOL_KEY`。
+- 後端回 429 就停一分鐘再繼續，不要連打；沒有金鑰時，整批核對簡介改用 `wrangler kv bulk get`。
 
 ## 分支與 PR
 

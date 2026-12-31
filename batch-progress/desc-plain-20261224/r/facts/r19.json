@@ -1,0 +1,733 @@
+[
+ {
+  "id": 1006,
+  "facts": [
+   {
+    "text": "美國爵士吉他手 John Abercrombie 第一張掛自己名字的專輯，1974 年用兩天錄完，當時他 29 歲，隔年由德國廠牌 ECM 發行。音樂是 fusion（爵士加上搖滾的電氣聲音）。",
+    "src": "https://de.wikipedia.org/wiki/Timeless_(John-Abercrombie-Album)",
+    "block": "what"
+   },
+   {
+    "text": "三個人演奏：Abercrombie 彈吉他，Jan Hammer 彈風琴、合成器和鋼琴，Jack DeJohnette 打鼓。沒有找貝斯手，〈Lungs〉的低音是 Hammer 用合成器彈的。",
+    "src": "https://de.wikipedia.org/wiki/Timeless_(John-Abercrombie-Album)",
+    "block": "what"
+   },
+   {
+    "text": "Abercrombie 和 Hammer 是熟人，1960 年代當過室友。ECM 的老闆 Manfred Eicher 主動邀他錄自己的專輯，他就找了 Hammer 和鼓手 DeJohnette。",
+    "src": "https://en.wikipedia.org/wiki/John_Abercrombie_(guitarist)",
+    "block": "story"
+   },
+   {
+    "text": "靈感來自 Miles Davis 的《In a Silent Way》那類電氣爵士，不過這張走的是比較細緻、含蓄的那一面，標題曲最明顯。",
+    "src": "https://de.wikipedia.org/wiki/Timeless_(John-Abercrombie-Album)",
+    "block": "story"
+   },
+   {
+    "text": "開場的〈Lungs〉一開始就很快很猛：風琴短促地連打，鼓聲炸開，吉他手指飛快。幾分鐘後突然轉彎，變成帶放克味的段落，風琴在後面悶悶地燒，吉他拉出長長的獨奏。",
+    "src": "https://ecmreviews.com/2010/03/22/timeless/",
+    "block": "sound"
+   },
+   {
+    "text": "中間穿插兩首安靜的抒情曲〈Love Song〉和〈Remembering〉，只有木吉他和鋼琴兩個人對彈，沒有鼓。",
+    "src": "https://ecmreviews.com/2010/03/22/timeless/",
+    "block": "sound"
+   },
+   {
+    "text": "標題曲〈Timeless〉將近十二分鐘，旋律很簡單。開頭是合成器拉著一個長音，吉他零零星星地彈，像飄在太空裡，之後風琴和鼓慢慢加進來，愈來愈強烈。",
+    "src": "https://de.wikipedia.org/wiki/Timeless_(John-Abercrombie-Album)",
+    "block": "sound"
+   },
+   {
+    "text": "〈Ralph's Piano Waltz〉是搖擺輕快、會讓人跟著踩腳的曲子，吉他和風琴輪流帶頭，互相模仿；曲名來自他在朋友 Ralph Towner 的鋼琴上寫出這首歌。",
+    "src": "https://ecmreviews.com/2010/03/22/timeless/",
+    "block": "sound"
+   },
+   {
+    "text": "標題曲讓他在 1970 年代中期紅到爵士圈外，他也從此和 ECM 長期合作。",
+    "src": "https://de.wikipedia.org/wiki/Timeless_(John-Abercrombie-Album)",
+    "block": "after"
+   }
+  ],
+  "feel": "電吉他、風琴加鼓的電氣爵士，時而又快又猛，時而安靜得像飄在太空",
+  "hook": "吉他手找來以前的室友彈風琴，兩天錄出自己的第一張專輯",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿說曲目多由兩人「共同創作」是錯的：六首裡四首是 Abercrombie 寫的，兩首（〈Lungs〉〈Red and Orange〉）是 Hammer 寫的，各寫各的。法文維基說這是第二張專輯，英文、德文都說是首作，採首作。「沒有貝斯手」是看樂手名單加德文維基說的 Moog 低音。兩人怎麼認識，英文藝人頁說 1960 年代室友、德文說在 Billy Cobham 樂團遇到，不衝突但別寫成「在 Cobham 團裡認識」。"
+ },
+ {
+  "id": 1012,
+  "facts": [
+   {
+    "text": "威爾斯音樂人 John Cale 1974 年的第四張個人錄音室專輯，是搖滾。他是美國樂團 The Velvet Underground 的創團成員，1968 年離開後單飛。",
+    "src": "https://en.wikipedia.org/wiki/Fear_(John_Cale_album)",
+    "block": "what"
+   },
+   {
+    "text": "這年他從美國搬回倫敦，第二段婚姻正走向破裂。他在一年左右趕出三張個人專輯，這是第一張，三張都陰暗、有威脅感，像在壓著怒氣。",
+    "src": "https://en.wikipedia.org/wiki/John_Cale",
+    "block": "story"
+   },
+   {
+    "text": "幫忙的人都來自同一家唱片公司：Roxy Music 的 Brian Eno 和吉他手 Phil Manzanera，還有 Fairport Convention 的吉他手 Richard Thompson。Cale 自己除了唱，也彈鍵盤、吉他、貝斯，拉中提琴。",
+    "src": "https://en.wikipedia.org/wiki/Fear_(John_Cale_album)",
+    "block": "story"
+   },
+   {
+    "text": "前一張《Paris 1919》用了很華麗的管弦樂，這張幾乎全拿掉，只留最基本的伴奏襯著他的聲音，聽起來空、乾、有點荒涼，但旋律還是短而好記。",
+    "src": "https://en.wikipedia.org/wiki/Fear_(John_Cale_album)",
+    "block": "sound"
+   },
+   {
+    "text": "開場曲〈Fear Is a Man's Best Friend〉一開始像首普通的歌，愈唱愈疑神疑鬼，最後整個垮掉，變成一團不和諧的噪音和尖叫。",
+    "src": "https://en.wikipedia.org/wiki/John_Cale",
+    "block": "sound"
+   },
+   {
+    "text": "他的歌喉不算好，面無表情地唱，帶著威爾斯混美國的口音，反而剛好有股銳利的味道。",
+    "src": "https://en.wikipedia.org/wiki/Fear_(John_Cale_album)",
+    "block": "sound"
+   },
+   {
+    "text": "他聲音裡本來就有焦慮，錄音又很乾淨，旁邊夾著扭曲抽動的吉他聲，更讓人不安。〈Ship of Fools〉比較安靜，稍微能喘口氣。",
+    "src": "https://trouserpress.com/reviews/john-cale/",
+    "block": "sound"
+   },
+   {
+    "text": "八分鐘的〈Gun〉氣氛很悶很緊繃。中間那段怪吉他獨奏是兩個人一起做的：Manzanera 彈，Eno 同時用合成器把他的吉他聲當場扭曲。",
+    "src": "https://en.wikipedia.org/wiki/Fear_(John_Cale_album)",
+    "block": "sound"
+   },
+   {
+    "text": "也有輕鬆的時候：〈The Man Who Couldn't Afford to Orgy〉是開心地學美國樂團 The Beach Boys 的唱法和味道。",
+    "src": "https://ja.wikipedia.org/wiki/%E6%81%90%E3%82%8C_(%E3%82%A2%E3%83%AB%E3%83%90%E3%83%A0)",
+    "block": "sound"
+   },
+   {
+    "text": "BBC 後來的樂評說它是一張密實、硬脆的搖滾專輯，替後來的龐克指了路。",
+    "src": "https://ja.wikipedia.org/wiki/%E6%81%90%E3%82%8C_(%E3%82%A2%E3%83%AB%E3%83%90%E3%83%A0)",
+    "block": "after"
+   }
+  ],
+  "feel": "伴奏很少、旋律好記的搖滾，唱得冷冷的，聽著聽著會突然失控尖叫",
+  "hook": "開場曲像首普通的歌，唱到最後卻變成一團噪音和尖叫",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿說〈Gun〉是 Eno 的合成器和 Manzanera 的吉他「即興對飆」不準：底稿寫的是 Eno 用合成器即時處理 Manzanera 的吉他聲。舊稿說 Eno 是「掛名執行製作人」、錄音室名稱，底稿沒有，只寫他負責音效，別寫。舊稿說「帶回粗礪失真」也不如「伴奏變少變空」準確。曲名底稿有 Fear Is a Man's Best Friend／The Man's 兩種寫法，採前者。"
+ },
+ {
+  "id": 1015,
+  "facts": [
+   {
+    "text": "美國薩克斯風手 John Coltrane 的爵士專輯，他吹次中音薩克斯風。1957 年錄音，1958 年初發行，曲風是 hard bop（節奏強、帶藍調味的 1950 年代爵士）。",
+    "src": "https://en.wikipedia.org/wiki/Blue_Train_(album)",
+    "block": "what"
+   },
+   {
+    "text": "常被說是他這段時期最好的一張，五首裡四首是他自己寫的，這在 1950 年代很少見。標題曲、〈Moment's Notice〉和〈Lazy Bird〉後來都成了爵士樂手常演奏的經典曲。",
+    "src": "https://en.wikipedia.org/wiki/John_Coltrane",
+    "block": "what"
+   },
+   {
+    "text": "Coltrane 還沒出自己的專輯前，去找過 Blue Note 的老闆 Alfred Lion。老闆想簽他，他後來卻簽給了別家；為了還這個約定，他準備好點子，回頭替 Blue Note 錄了這一張，也是唯一一張。",
+    "src": "https://ja.wikipedia.org/wiki/%E3%83%96%E3%83%AB%E3%83%BC%E3%83%BB%E3%83%88%E3%83%AC%E3%82%A4%E3%83%B3_(%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%BB%E3%82%B3%E3%83%AB%E3%83%88%E3%83%AC%E3%83%BC%E3%83%B3%E3%81%AE%E3%82%A2%E3%83%AB%E3%83%90%E3%83%A0)",
+    "block": "story"
+   },
+   {
+    "text": "曲子和找誰來吹，大多由 Coltrane 自己決定。Blue Note 還付錢讓樂手先排練再進錄音室，這是他之前的公司不做的。",
+    "src": "https://en.wikipedia.org/wiki/Blue_Train_(album)",
+    "block": "story"
+   },
+   {
+    "text": "標題曲〈Blue Train〉以慢藍調開場，三支管樂一起吹出像號角一樣的主題，帶點陰沉。輪到 Coltrane 獨奏時速度加快、變得明亮，到後面貝斯獨奏又慢下來。",
+    "src": "https://de.wikipedia.org/wiki/Blue_Train_(Album)",
+    "block": "sound"
+   },
+   {
+    "text": "雖然是藍調，標題曲聽起來有種懸著、揮之不去的味道。",
+    "src": "https://en.wikipedia.org/wiki/Blue_Train_(album)",
+    "block": "sound"
+   },
+   {
+    "text": "〈Locomotion〉是快節奏的藍調，跟標題曲的慢開場剛好相反。",
+    "src": "https://de.wikipedia.org/wiki/Blue_Train_(Album)",
+    "block": "sound"
+   },
+   {
+    "text": "Coltrane 一口氣吹出一串串上上下下的音，常常不照著拍子走，後來招牌的吹法在這裡已經聽得到。",
+    "src": "https://en.wikipedia.org/wiki/Blue_Train_(album)",
+    "block": "sound"
+   },
+   {
+    "text": "英國樂評 Colin Larkin 說，Coltrane 也許有更重要的專輯，但沒有一張搖擺得像這張這麼帶勁。",
+    "src": "https://en.wikipedia.org/wiki/Blue_Train_(album)",
+    "block": "sound"
+   },
+   {
+    "text": "1960 年受訪時，Coltrane 說這是到那時為止自己最喜歡的一張專輯。",
+    "src": "https://en.wikipedia.org/wiki/Blue_Train_(album)",
+    "block": "after"
+   }
+  ],
+  "feel": "帶藍調味、很有搖擺感的爵士，三支管樂齊吹，薩克斯風獨奏又快又長",
+  "hook": "為了還一個約定，John Coltrane 替 Blue Note 錄了這張",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿「客廳改成的空間給了近距離而溫暖的收音」底稿查不到，不要用。還約定的故事只有日文維基有，英文沒提，寫「據說」較穩。這是他唯一一張自己掛名的 Blue Note 專輯（以前當過伴奏樂手替他們錄過）。日文維基標 1957 是錄音年，發行是 1958 年 1 月，年份 1958 對。"
+ },
+ {
+  "id": 1019,
+  "facts": [
+   {
+    "text": "美國薩克斯風手 John Coltrane 過世那年（1967）錄的專輯，1974 年才發行。全程只有兩個人：他吹次中音薩克斯風，Rashied Ali 打鼓。音樂是 free jazz（不照固定和弦、固定拍子走的即興爵士）。",
+    "src": "https://en.wikipedia.org/wiki/Interstellar_Space",
+    "block": "what"
+   },
+   {
+    "text": "那天 Ali 以為是一般的樂團錄音，到了錄音室卻發現沒別人。他問 Coltrane 還有誰要來，Coltrane 說就你跟我；又問要打快還是打慢，Coltrane 說隨你，我先搖鈴，你打個前奏。",
+    "src": "https://en.wikipedia.org/wiki/Interstellar_Space",
+    "block": "story"
+   },
+   {
+    "text": "幾乎沒有事先準備，一遍就錄完。Ali 後來說自己被弄得措手不及，總覺得有準備的話可以打得更好。",
+    "src": "https://en.wikipedia.org/wiki/Interstellar_Space",
+    "block": "story"
+   },
+   {
+    "text": "四首曲子叫〈Mars〉〈Venus〉〈Jupiter〉〈Saturn〉，火星、金星、木星、土星，因為 Coltrane 對占星有興趣。",
+    "src": "https://en.wikipedia.org/wiki/Interstellar_Space",
+    "block": "story"
+   },
+   {
+    "text": "每首都用鈴聲開頭和結尾，是 Coltrane 自己搖的。音樂從平靜開始，中間衝到近乎瘋狂，再慢慢回到平靜。",
+    "src": "https://en.wikipedia.org/wiki/Interstellar_Space",
+    "block": "sound"
+   },
+   {
+    "text": "薩克斯風有時是短促生硬的句子，有時把一長串音飛快往下吹，又快又清楚，像腳下的地板突然被抽掉；偶爾也很溫柔。",
+    "src": "https://en.wikipedia.org/wiki/Interstellar_Space",
+    "block": "sound"
+   },
+   {
+    "text": "Ali 的鼓不打固定的拍子，一直密密地滾動，像地底的隆隆聲；《滾石》樂評說兩個人合起來像火山爆發。",
+    "src": "https://en.wikipedia.org/wiki/Interstellar_Space",
+    "block": "sound"
+   },
+   {
+    "text": "沒有鋼琴也沒有貝斯，除了鼓就只剩薩克斯風，聲音常常吹到像要撕裂。",
+    "src": "https://it.wikipedia.org/wiki/Interstellar_Space",
+    "block": "sound"
+   },
+   {
+    "text": "乍聽很亂，其實每首都是先吹一段主題，跑開去即興，衝到最高點後冷靜下來，再吹一次主題。替他寫傳記的 Lewis Porter 說，想聽懂晚期的 Coltrane，從這張開始最合適。",
+    "src": "https://en.wikipedia.org/wiki/Interstellar_Space",
+    "block": "sound"
+   }
+  ],
+  "feel": "只有薩克斯風和鼓的自由爵士，從鈴聲的平靜一路衝到像火山爆發",
+  "hook": "鼓手到了錄音室才知道，今天只有他和 John Coltrane 兩個人",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "德文維基開頭寫 1972 年發行，內文又寫 1974 年 9 月，英文是 1974，採 1974。舊稿事實對得上。"
+ },
+ {
+  "id": 1016,
+  "facts": [
+   {
+    "text": "美國薩克斯風手 John Coltrane 早期的專輯，1957 年 8 月一天錄完，1958 年初發行，是他第三張自己掛名的錄音室專輯。他吹次中音薩克斯風，搭配鋼琴手 Red Garland 的三人組（鋼琴、貝斯、鼓）。",
+    "src": "https://en.wikipedia.org/wiki/John_Coltrane_with_the_Red_Garland_Trio",
+    "block": "what"
+   },
+   {
+    "text": "原本的專輯名就叫《John Coltrane with the Red Garland Trio》，1961 年換封面重發，改用第一首的曲名《Traneing In》。Trane 是 Coltrane 的外號。",
+    "src": "https://en.wikipedia.org/wiki/John_Coltrane_with_the_Red_Garland_Trio",
+    "block": "what"
+   },
+   {
+    "text": "Coltrane、Garland 和貝斯手 Paul Chambers 都是 Miles Davis 五重奏的團員，1955 年起就一起演出，彼此很熟。Garland 年輕時還打過業餘拳擊，輸給過拳王 Sugar Ray Robinson。",
+    "src": "https://en.wikipedia.org/wiki/Red_Garland",
+    "block": "story"
+   },
+   {
+    "text": "1957 年是 Coltrane 翻身的一年：Miles Davis 的樂團那年春天解散，部分原因是他的海洛因毒癮；他後來戒掉，下半年跟著鋼琴手 Thelonious Monk 演出，年底又回到 Davis 身邊。這張就錄在中間。",
+    "src": "https://en.wikipedia.org/wiki/John_Coltrane",
+    "block": "story"
+   },
+   {
+    "text": "標題曲〈Traneing In〉是一首單純直接的藍調，好聽在節奏的味道，會讓人跟著彈手指。",
+    "src": "https://somethingelsereviews.com/?p=363",
+    "block": "sound"
+   },
+   {
+    "text": "標題曲前三分半都是鋼琴在帶，右手繞著藍調句子輕鬆地玩，後來變成兩手一起按厚厚的和弦，之後薩克斯風才進場。",
+    "src": "https://somethingelsereviews.com/?p=363",
+    "block": "sound"
+   },
+   {
+    "text": "Coltrane 一進來就吹得又密又快，一大串音連著出來，但每個音都清清楚楚，也沒有離開藍調太遠，憑直覺就聽得進去。",
+    "src": "https://somethingelsereviews.com/?p=363",
+    "block": "sound"
+   },
+   {
+    "text": "氣氛很放鬆：貝斯手獨奏到一半，還偷塞了一句〈聖誕老人進城〉的旋律。",
+    "src": "https://somethingelsereviews.com/?p=363",
+    "block": "sound"
+   },
+   {
+    "text": "最後一首〈Soft Lights and Sweet Music〉是 Irving Berlin 寫的老歌，他們用飛快的速度猛衝到底。",
+    "src": "https://www.allaboutjazz.com/traneing-in-john-coltrane-concord-music-group-review-by-stephen-wood",
+    "block": "sound"
+   }
+  ],
+  "feel": "放鬆、帶藍調味的四人爵士，鋼琴悠閒，薩克斯風一進來就又密又快",
+  "hook": "第一首前三分半都是鋼琴，John Coltrane 的薩克斯風才進場",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "維基只有兩段版本資料，聲音主要靠 Something Else Reviews 寫標題曲的文章。〈Soft Lights and Sweet Music〉「fast and furious」來自搜尋摘要，摘要沒標明是 All About Jazz 哪一篇（Stephen Wood 或 John Barron），網頁本身 403 看不到。舊稿說〈Slow Dance〉是「少見的抒情敘事」找不到出處，別用；這首怎麼樣沒查到。義大利文維基寫 1968 年改名重發，英文、波蘭文是 1961，採 1961。AllMusic、Qobuz 403，Jazz Journal 429，Concord 抓不到。戒毒時間維基沒寫確切月份，只能說那年。 Trane 是外號這點出自日文維基的藝人頁。"
+ },
+ {
+  "id": 1023,
+  "facts": [
+   {
+    "text": "英國歌手 John Foxx 1980 年的第一張個人專輯，是幾乎全用電子聲音做的 synth-pop（合成器流行歌）。他原本是新浪潮樂團 Ultravox 的主唱，前一年才離團。",
+    "src": "https://en.wikipedia.org/wiki/Metamatic",
+    "block": "what"
+   },
+   {
+    "text": "他受夠了巡迴演出，也不想再跟團員妥協，1979 年 3 月離團，開始寫自己的歌。",
+    "src": "https://de.wikipedia.org/wiki/Metamatic",
+    "block": "story"
+   },
+   {
+    "text": "他想要的是腦子裡一直聽到的極簡電子聲音：核心只有錄音帶、合成器、鼓機和人聲。錄音室在倫敦北邊，小小一間，他騎腳踏車就能到。",
+    "src": "http://www.electricityclub.co.uk/john-foxx-the-metamatic-interview/",
+    "block": "story"
+   },
+   {
+    "text": "歌詞受英國科幻作家 J. G. Ballard 影響，寫汽車、公路、水泥城市和人與人的疏離，有六首歌提到車子或高速公路。專輯名來自藝術家 Jean Tinguely 做的一台會自己畫畫的機器。",
+    "src": "https://en.wikipedia.org/wiki/Metamatic",
+    "block": "story"
+   },
+   {
+    "text": "Foxx 自己說，這張在當時聽起來又怪、又冷、又硬，還有點超現實。聲音很少很空，常常只留一個聲音，讓它特別有力。這招是跟牙買加的 dub（把歌拆空、只留鼓和低音的混音手法）學的。",
+    "src": "http://www.electricityclub.co.uk/john-foxx-the-metamatic-interview/",
+    "block": "sound"
+   },
+   {
+    "text": "他的歌聲冷淡，像從遠處傳來的回音，配著乾淨到近乎無菌的電子聲，但唱得直接，還是很打動人。",
+    "src": "https://en.wikipedia.org/wiki/Metamatic",
+    "block": "sound"
+   },
+   {
+    "text": "單曲〈Underpass〉（地下道）最能代表這張：只有合成器和電子鼓，主歌唱得像機器人一樣冷，副歌只有一個字，卻像大合唱的口號。",
+    "src": "https://en.wikipedia.org/wiki/Underpass_(song)",
+    "block": "sound"
+   },
+   {
+    "text": "聲音雖然冷，旋律其實很流行、帶點浪漫；最後一首〈Touch and Go〉還多了迷幻的味道。",
+    "src": "https://en.wikipedia.org/wiki/Metamatic",
+    "block": "sound"
+   },
+   {
+    "text": "常被算成英國歌手最早的全電子專輯之一，這種極簡的聲音後來影響了紐約早期的嘻哈和底特律的 techno。",
+    "src": "https://de.wikipedia.org/wiki/Metamatic",
+    "block": "after"
+   }
+  ],
+  "feel": "用合成器和鼓機做的冷冰冰流行歌，唱得像機器人，旋律卻很好記",
+  "hook": "離開樂團的 John Foxx，用合成器和鼓機唱水泥城市",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿說器材「只有」三樣不準：德文維基還列了 Minimoog 合成器，也有一點電貝斯，寫「主要用」較穩。歌的快慢沒有來源明講，別寫。Trouser Press 原頁擋住，用維基引文。"
+ },
+ {
+  "id": 1024,
+  "facts": [
+   {
+    "text": "美國創作歌手 John Hiatt 1987 年的第八張錄音室專輯，曲風是帶藍調味的民謠搖滾，也是他第一張進美國排行榜的專輯。",
+    "src": "https://en.wikipedia.org/wiki/Bring_the_Family",
+    "block": "what"
+   },
+   {
+    "text": "那時他剛戒酒，得罪了不少業界的人，又被唱片公司放掉，懷疑自己還有沒有價值。一位吉他店的訂場人聽了他的新歌，說這是他寫過最好的幾首，勸他去錄。英國一家小公司出了約三萬美元。",
+    "src": "https://en.wikipedia.org/wiki/Bring_the_Family",
+    "block": "story"
+   },
+   {
+    "text": "對方問他夢想中的樂團是誰，他說吉他要 Ry Cooder、貝斯要 Nick Lowe、鼓要 Jim Keltner，結果三個人都答應了。老朋友 Lowe 沒拿錢，還跟他擠一間 Holiday Inn。",
+    "src": "https://en.wikipedia.org/wiki/Bring_the_Family",
+    "block": "story"
+   },
+   {
+    "text": "四天錄完，沒有排練。Hiatt 先用木吉他把歌彈一遍給大家聽，樂團跟著走個幾次就開錄，幾乎沒有事後補錄。",
+    "src": "https://fr.wikipedia.org/wiki/Bring_The_Family",
+    "block": "story"
+   },
+   {
+    "text": "歌詞寫的是遲來的長大：開始負責任、好好過日子，用詞聰明俏皮。有樂評說這是一張給成年人聽的搖滾。",
+    "src": "https://en.wikipedia.org/wiki/Bring_the_Family",
+    "block": "story"
+   },
+   {
+    "text": "聽起來很樸素、很真，樂器之間留了很多空隙。大家彈得好但不搶戲，焦點都在 Hiatt 沙啞又用力的歌聲上。",
+    "src": "https://trouserpress.com/reviews/john-hiatt/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Have a Little Faith in Me〉只用他自己彈的鋼琴伴奏，是他戒酒戒毒後寫的第一首歌。原本錄過樂器比較多的版本，最後留下最簡單的這個。",
+    "src": "https://en.wikipedia.org/wiki/Have_a_Little_Faith_in_Me",
+    "block": "sound"
+   },
+   {
+    "text": "整張是藍調底的民謠搖滾，Ry Cooder 彈電吉他，也彈滑音吉他（拿管子在弦上滑著彈）。",
+    "src": "https://fr.wikipedia.org/wiki/Bring_The_Family",
+    "block": "sound"
+   },
+   {
+    "text": "〈Thing Called Love〉後來由 Bonnie Raitt 唱紅；〈Have a Little Faith in Me〉成了他最受歡迎的歌之一，Joe Cocker、Bon Jovi 等人都翻唱過。",
+    "src": "https://en.wikipedia.org/wiki/John_Hiatt",
+    "block": "after"
+   }
+  ],
+  "feel": "帶藍調味的樸素搖滾，伴奏留很多空隙，歌聲沙啞用力，像在講真心話",
+  "hook": "剛戒酒又丟了合約的 John Hiatt，說出夢想中的樂團，三個人全答應",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿故事大致對得上。「1987 年 2 月」底稿沒寫明月份（只說 1 月演出後不久、17 到 20 日），寫 1987 年就好。滑音吉他出自法文維基樂手表。PopMatters、AllMusic 403，滾石轉到付費牆沒讀。"
+ },
+ {
+  "id": 1033,
+  "facts": [
+   {
+    "text": "美國作曲家 John Williams 替史匹柏 1982 年電影《E.T. 外星人》寫的配樂，由大型管弦樂團演奏。電影講男孩 Elliott 幫一個留在地球回不了家的外星人回家。",
+    "src": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(soundtrack)",
+    "block": "what"
+   },
+   {
+    "text": "這份配樂拿下奧斯卡、金球獎、葛萊美和英國電影學院獎。《大白鯊》《星際大戰》也是他替電影寫的，同樣四個獎全拿。",
+    "src": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(soundtrack)",
+    "block": "what"
+   },
+   {
+    "text": "錄最後的追逐戲時，音樂一直對不上畫面。史匹柏乾脆把放映機關掉，叫 Williams 照自己想要的感覺錄，之後再重剪畫面去配合音樂。平常是反過來的。",
+    "src": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(soundtrack)",
+    "block": "story"
+   },
+   {
+    "text": "Williams 說最難的是 E.T. 長得很怪，音樂要讓觀眾心疼他。",
+    "src": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+    "block": "story"
+   },
+   {
+    "text": "E.T. 的主題特別突出豎琴、鋼琴、鋼片琴（聲音像音樂盒的小鍵盤）和打擊樂，讓人感覺到他像小孩的一面。",
+    "src": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+    "block": "sound"
+   },
+   {
+    "text": "整體聽起來神祕、像在作夢，又有英雄出場的氣勢。做法之一是讓兩個不同的調同時響。",
+    "src": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial",
+    "block": "sound"
+   },
+   {
+    "text": "鋼琴也帶出一小段讓人不安的旋律，代表未知的東西；等男孩和外星人變成朋友，這段旋律就不見了。",
+    "src": "https://thelegacyofjohnwilliams.com/2025/10/07/john-williams-piano-works/",
+    "block": "sound"
+   },
+   {
+    "text": "電影最後十五分鐘是一首不間斷的長曲，從逃跑、警察追、單車飛上天，一路寫到告別。",
+    "src": "https://it.wikipedia.org/wiki/E.T._l'extra-terrestre_(colonna_sonora)",
+    "block": "sound"
+   },
+   {
+    "text": "唱片裡的〈Over the Moon〉是兩分鐘的小曲，由鋼琴當主角、樂團伴奏。",
+    "src": "https://thelegacyofjohnwilliams.com/2025/10/07/john-williams-piano-works/",
+    "block": "sound"
+   },
+   {
+    "text": "1982 年這張唱片裡有不少曲子，是電影配樂錄完約一個月後，Williams 另外改編成音樂會版本重錄的，跟電影裡聽到的不完全一樣。",
+    "src": "https://en.wikipedia.org/wiki/E.T._the_Extra-Terrestrial_(soundtrack)",
+    "block": "story"
+   }
+  ],
+  "feel": "大型管弦樂的電影配樂，像作夢一樣神祕，帶孩子氣，到結尾很有氣勢",
+  "hook": "史匹柏把放映機關掉，叫 John Williams 照自己的感覺錄，再重剪畫面",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿內容大致對得上。1982 年唱片：英文維基一處說整張是音樂會版錄音，一處說有五首是另外改編重錄（〈Flying〉〈Over the Moon〉等），寫「不少曲子」最穩。十五分鐘長曲是電影裡的長度，出自義大利文維基，唱片上是縮編過的〈Adventure on Earth〉，別把分鐘數套在唱片上。Filmtracks 403，Classic FM 沒有聲音描述。"
+ },
+ {
+  "id": 1032,
+  "facts": [
+   {
+    "text": "美國作曲家 John Williams 替史匹柏 1977 年科幻片《第三類接觸》寫的配樂，由管弦樂團演奏。是他最複雜、最前衛的配樂之一。",
+    "src": "https://en.wikipedia.org/wiki/Close_Encounters_of_the_Third_Kind_(soundtrack)",
+    "block": "what"
+   },
+   {
+    "text": "電影裡人類和外星人不會講對方的話，靠五個音的旋律打招呼。Williams 寫了三百多個版本，史匹柏從裡面挑了一個。",
+    "src": "https://en.wikipedia.org/wiki/Close_Encounters_of_the_Third_Kind",
+    "block": "story"
+   },
+   {
+    "text": "為什麼是五個音？他們覺得四個音太短，像沒講完；七個音又已經是一首歌了，要夾在中間。",
+    "src": "https://en.wikipedia.org/wiki/Close_Encounters_of_the_Third_Kind",
+    "block": "story"
+   },
+   {
+    "text": "音樂在電影剪接之前就寫好了，史匹柏是照著音樂去剪片的，所以整部片有種唱歌般的感覺。",
+    "src": "https://fr.wikipedia.org/wiki/Rencontres_du_troisi%C3%A8me_type",
+    "block": "story"
+   },
+   {
+    "text": "最有名的一段是人和太空船用音樂對話：地球這邊用雙簧管吹那五個音，太空船用又低又沉的低音號回答，你一句我一句，愈聊愈起勁。",
+    "src": "https://en.wikipedia.org/wiki/John_Williams",
+    "block": "sound"
+   },
+   {
+    "text": "那五個音聽起來有點意外，因為前三個音已經像講完了，後面兩個音又接了上去。",
+    "src": "https://en.wikipedia.org/wiki/John_Williams",
+    "block": "sound"
+   },
+   {
+    "text": "五個音以外，不少段落寫得很前衛：沒有固定的調，還讓樂手用不尋常的方法演奏樂器。",
+    "src": "https://en.wikipedia.org/wiki/Close_Encounters_of_the_Third_Kind_(soundtrack)",
+    "block": "sound"
+   },
+   {
+    "text": "電影一開始有大約十秒全黑，只聽得到一團沒有形狀的音樂。",
+    "src": "https://de.wikipedia.org/wiki/Unheimliche_Begegnung_der_dritten_Art",
+    "block": "sound"
+   },
+   {
+    "text": "史匹柏形容這音樂是迪士尼老歌〈When You Wish Upon a Star〉碰上科幻片，結尾還聽得到這首歌的片段。",
+    "src": "https://en.wikipedia.org/wiki/Close_Encounters_of_the_Third_Kind",
+    "block": "sound"
+   },
+   {
+    "text": "唱片還附送一張迪斯可版主題曲的小唱片，連這張贈品自己都打進了美國單曲榜。",
+    "src": "https://en.wikipedia.org/wiki/Close_Encounters_of_the_Third_Kind_(soundtrack)",
+    "block": "after"
+   }
+  ],
+  "feel": "管弦樂電影配樂，不少段落古怪前衛，最好認的是五個音的招呼聲",
+  "hook": "人類和外星人用五個音打招呼，John Williams 寫了三百多個版本",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿對得上，只是用術語、銷量太多。〈When You Wish Upon a Star〉的片段在電影導演版結尾和 1998 年後的唱片裡有，1977 年原版唱片有沒有不確定，講電影就好；史匹柏那句話是講五音主題還是整份配樂，底稿不夠清楚。照音樂剪片出自法文維基。Filmtracks 403，Movie Wave 空白頁。"
+ },
+ {
+  "id": 1035,
+  "facts": [
+   {
+    "text": "美國曼菲斯三人團 The Rock and Roll Trio 1956 年的第一張專輯，曲風是 rockabilly（藍調加鄉村的早期搖滾）。主唱是 Johnny Burnette，兄弟 Dorsey 彈貝斯，Paul Burlison 彈電吉他。",
+    "src": "https://en.wikipedia.org/wiki/Johnny_Burnette_and_the_Rock_'n_Roll_Trio",
+    "block": "what"
+   },
+   {
+    "text": "三個人都是業餘拳擊冠軍，Dorsey 和 Burlison 就是在拳賽上認識的，之後一起在曼菲斯附近的小酒館演出，白天各有工作。",
+    "src": "https://en.wikipedia.org/wiki/The_Rock_and_Roll_Trio",
+    "block": "story"
+   },
+   {
+    "text": "1956 年初有兩個人被裁員，他們就冒著大風雪開車去紐約，住 YMCA、打零工，參加電視選秀節目，連贏三次，才拿到唱片合約。",
+    "src": "https://en.wikipedia.org/wiki/The_Rock_and_Roll_Trio",
+    "block": "story"
+   },
+   {
+    "text": "不少歌是翻唱別人的節奏藍調，像 Fats Domino、Big Joe Turner 的歌。樂評說〈Train Kept A-Rollin'〉和〈Honey Hush〉就是最純、火燙、完全放開的 rockabilly。",
+    "src": "https://en.wikipedia.org/wiki/Johnny_Burnette_and_the_Rock_'n_Roll_Trio",
+    "block": "sound"
+   },
+   {
+    "text": "1956 年這批錄音速度都很快、很有衝勁，不像他們隔年在納許維爾錄的歌那麼溫和。",
+    "src": "https://en.wikipedia.org/wiki/The_Rock_and_Roll_Trio",
+    "block": "sound"
+   },
+   {
+    "text": "Johnny 的歌聲會發抖，情緒很滿。",
+    "src": "https://en.wikipedia.org/wiki/Johnny_Burnette",
+    "block": "sound"
+   },
+   {
+    "text": "電吉他的聲音又尖又刺，因為製作人認為高音多才會紅，叫 Burlison 把音箱的高音轉大。",
+    "src": "https://en.wikipedia.org/wiki/The_Rock_and_Roll_Trio",
+    "block": "sound"
+   },
+   {
+    "text": "代表作〈The Train Kept A-Rollin'〉從頭到尾重複三個音的吉他句子，聲音糊糊破破的，常被說是搖滾樂裡最早故意弄破的吉他聲。原唱是 1951 年速度中等、有薩克斯風的跳舞歌。",
+    "src": "https://en.wikipedia.org/wiki/The_Train_Kept_A-Rollin'",
+    "block": "sound"
+   },
+   {
+    "text": "Burlison 說那個破音是意外：音箱裡一根真空管鬆了，他覺得好聽，之後想要那個聲音，就伸手把管子轉鬆。",
+    "src": "https://en.wikipedia.org/wiki/The_Train_Kept_A-Rollin'",
+    "block": "story"
+   },
+   {
+    "text": "當時沒有一首歌打進全國排行，1957 年就解散了。後來卻影響了很多搖滾樂手，吉他手 Jimmy Page 也說受過他們的吉他啟發。",
+    "src": "https://en.wikipedia.org/wiki/The_Rock_and_Roll_Trio",
+    "block": "after"
+   }
+  ],
+  "feel": "又快又衝的早期搖滾，歌聲發抖、情緒很滿，電吉他又尖又破",
+  "hook": "三個曼菲斯拳擊手冒著大風雪開車到紐約，靠電視選秀拿到唱片合約",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "破音吉他是誰彈的有爭議：有人主張是錄音室吉他手 Grady Martin，可以一句帶過或不寫。唱片在英國 1956 年 12 月先出，美國 1957 年才出，年份 1956 沒問題。專輯錄音另有鼓手和 Grady Martin，不是只有三個人。舊稿說 1966 年英國重發，底稿查不到。rockabillyhall 連不上。"
+ },
+ {
+  "id": 1053,
+  "facts": [
+   {
+    "text": "英國樂團 Joy Division 1980 年的第二張、也是最後一張專輯，曲風是 post-punk（龐克之後變得更陰沉、更冷的搖滾），常被當成這個類型的代表作。",
+    "src": "https://en.wikipedia.org/wiki/Closer_(Joy_Division_album)",
+    "block": "what"
+   },
+   {
+    "text": "1980 年 3 月錄完，兩個月後主唱兼作詞的 Ian Curtis 自殺過世，23 歲，正好在樂團第一次美國巡迴的前一晚。專輯 7 月才發行，剩下的三個人後來改組成 New Order。",
+    "src": "https://en.wikipedia.org/wiki/Joy_Division",
+    "block": "story"
+   },
+   {
+    "text": "錄音時 Curtis 跟吉他手 Bernard Sumner 說，這次很奇怪，歌詞好像自己寫出來的，他覺得自己被捲進漩渦往下拉，快要淹死。",
+    "src": "https://en.wikipedia.org/wiki/Closer_(Joy_Division_album)",
+    "block": "story"
+   },
+   {
+    "text": "封面是義大利一座家族墓的照片，早在 Curtis 過世前就選好了；設計師聽到消息嚇一跳，說封面上可是一座墳墓。",
+    "src": "https://en.wikipedia.org/wiki/Closer_(Joy_Division_album)",
+    "block": "story"
+   },
+   {
+    "text": "聽起來比第一張《Unknown Pleasures》更空、更遠。Curtis 的歌聲很有威嚴，壓過一切，旁邊是鋸齒般的吉他，偶爾有扭曲的合成器。",
+    "src": "https://trouserpress.com/reviews/joy-division/",
+    "block": "sound"
+   },
+   {
+    "text": "鼓和貝斯的節奏陰暗、翻滾，拍子有點歪，很有自己的生命；有樂評說它其實很適合跳舞，連像輓歌的慢歌都有旋律。",
+    "src": "https://en.wikipedia.org/wiki/Closer_(Joy_Division_album)",
+    "block": "sound"
+   },
+   {
+    "text": "開場的〈Atrocity Exhibition〉鼓像部落儀式一樣反覆敲，拍子歪歪的，吉他被製作人處理到像怪叫。",
+    "src": "https://en.wikipedia.org/wiki/Atrocity_Exhibition_(song)",
+    "block": "sound"
+   },
+   {
+    "text": "〈Isolation〉是比較亮的一首：電子鼓配上又細又尖的鍵盤，速度很快，中途鼓和腳踏鈸衝進來，接近電子流行歌。",
+    "src": "https://en.wikipedia.org/wiki/Isolation_(Joy_Division_song)",
+    "block": "sound"
+   },
+   {
+    "text": "〈The Eternal〉以鋼琴為主，沉重哀傷；〈A Means to an End〉則是像行軍一樣的拍子。1980 年新寫的幾首用了更多合成器。",
+    "src": "https://trouserpress.com/reviews/joy-division/",
+    "block": "sound"
+   },
+   {
+    "text": "當年就被英國音樂雜誌《NME》選為年度最佳專輯。",
+    "src": "https://en.wikipedia.org/wiki/Closer_(Joy_Division_album)",
+    "block": "after"
+   }
+  ],
+  "feel": "陰沉冰冷的搖滾，聲音很空，歌聲有壓迫感，鼓和貝斯陰暗地滾動",
+  "hook": "主唱 Ian Curtis 說歌詞像自己寫出來的，專輯發行時他已經過世",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿說 Hannett 把主唱單獨留在錄音室收音、說團員是三個傻瓜和一個天才，底稿都查不到，別用。團員 Hook 和 Sumner 都不滿意製作人的處理，Hook 說吉他被弄得像有人在掐貓。〈Love Will Tear Us Apart〉不在這張。涉及自殺，平實寫就好。「1980 年新寫的用更多合成器」出自英文維基專輯頁。Pitchfork、Treblezine 抓不到，用維基引文。"
+ },
+ {
+  "id": 1059,
+  "facts": [
+   {
+    "text": "墨西哥國民歌手 Juan Gabriel 的第一張現場專輯，1990 年 5 月在墨西哥城藝術宮連唱四晚錄成。他自己寫歌，一生寫了約 1800 首，唱流行情歌、也唱 ranchera（墨西哥傳統鄉村情歌）。",
+    "src": "https://en.wikipedia.org/wiki/Juan_Gabriel_en_el_Palacio_de_Bellas_Artes",
+    "block": "what"
+   },
+   {
+    "text": "藝術宮是墨西哥最高級的古典音樂和歌劇殿堂，他是第一個在那裡開唱的流行歌手，由國家交響樂團伴奏。",
+    "src": "https://en.wikipedia.org/wiki/Juan_Gabriel_en_el_Palacio_de_Bellas_Artes",
+    "block": "what"
+   },
+   {
+    "text": "消息一出，有文化界的人寫信抗議，說這是褻瀆殿堂，要求取消。主管文化的官員挺他，宣布收入捐給交響樂團，演出才照常舉行，四晚全滿。",
+    "src": "https://es.wikipedia.org/wiki/Juan_Gabriel",
+    "block": "story"
+   },
+   {
+    "text": "他在台上穿綴滿金色亮片的黑西裝，唱了將近三小時，還說這座宮殿是用人民的錢蓋的，大眾歌手也該有位置。最久的一次掌聲長達十五分鐘。",
+    "src": "https://www.unotv.com/entretenimiento/juan-gabriel-en-bellas-artes-asi-fue-su-primer-concierto-en-el-palacio/",
+    "block": "story"
+   },
+   {
+    "text": "他的暢銷歌由整個交響樂團來演奏，從 mariachi（墨西哥傳統樂隊的音樂）、抒情歌一路唱到搖滾，中間還跟觀眾開玩笑。",
+    "src": "https://www.eluniversal.com.mx/espectaculos/30-anos-del-disco-en-bellas-artes-juan-gabriel-vive/",
+    "block": "sound"
+   },
+   {
+    "text": "他唱得很戲劇化，墨西哥作家 Carlos Monsiváis 在節目冊裡形容他的聲音又焦急、又溫柔、又激動。",
+    "src": "https://www.chilango.com/que-hacer/musica/asi-hablaba-monsivais-de-juan-gabriel/",
+    "block": "sound"
+   },
+   {
+    "text": "〈Hasta Que Te Conocí〉（直到遇見你）是全場最高潮，他一下輕聲細語，一下激動高唱。",
+    "src": "https://www.nacion.com/viva/historico-concierto-de-juan-gabriel-en-bellas/EA7RKRQTYBDSVDDCJELY4FJNUA/story/",
+    "block": "sound"
+   },
+   {
+    "text": "這首歌寫一個從沒受過苦的人，遇到一個對他不好的戀人之後才知道什麼是痛苦，常被當成他的代表作。",
+    "src": "https://es.wikipedia.org/wiki/Hasta_que_te_conoc%C3%AD",
+    "block": "sound"
+   },
+   {
+    "text": "現場很熱鬧：他一邊唱一邊扭腰跳舞，連交響樂團和合唱團的人都笑著跟著唱、跟著跳，像坐在觀眾席一樣。",
+    "src": "https://www.univision.com/estilo-de-vida/yo-vi-tres-veces-a-juan-gabriel-en-bellas-artes",
+    "block": "sound"
+   },
+   {
+    "text": "後來演唱會影片在墨西哥城的憲法廣場放映，來了超過 17 萬人。",
+    "src": "https://www.record.com.mx/historia/juan-gabriel-reune-mas-de-170-mil-personas-en-el-zocalo-para-ver-su-concierto-en-bellas-2026012012410083293",
+    "block": "after"
+   }
+  ],
+  "feel": "交響樂團伴奏的墨西哥情歌現場，唱得很戲劇化，從輕聲到激動，很熱鬧",
+  "hook": "流行歌手 Juan Gabriel 要在古典殿堂開唱，有人寫信抗議說這是褻瀆",
+  "coverage": {
+   "what": "ok",
+   "story": "ok",
+   "sound": "ok"
+  },
+  "notes": "舊稿說「館內音樂家聯署」，底稿只有寫信抗議、要求取消，沒有「聯署」。榜位不必寫。樂手跟著唱跳出自 Univision 現場觀眾回憶；17 萬人出自搜尋結果標題，日期不明。維基說這張現在常被選進史上最好的現場專輯。有報導說台上也有 mariachi 樂隊（México Desconocido）。索尼官網那篇 404。"
+ }
+]

@@ -1,0 +1,4 @@
+// 哪些卡還需要 Apple 星號／iTunes 順序：Spotify 沒有答案，且 Deezer 對不到或前兩名差不到 25%
+import fs from 'node:fs';import {D,map,apple,dz,amp,sp,itop,extra,ready,settled} from './load.mjs';import {songGroups} from '/home/user/dip-vinyl-shop/scripts/popular-preview.mjs';
+const need=[],nodz=[];let truth=0,clear=0,n=0;for(const k of ready()){n++;const x=extra(k);const {cand,deezerOk}=songGroups(apple.get(k).tracks,dz.get(k).rows,null,x);if(cand.some(c=>c.sp)){truth++;continue}if(!settled(k))continue;const d=cand.map(c=>c.dz||0).sort((a,b)=>b-a);if(!deezerOk)nodz.push(k);if(deezerOk&&d[0]>=1.25*(d[1]||1)){clear++;continue}if(cand.length>1)need.push(k)}
+fs.writeFileSync(D+'need-amp.json',JSON.stringify(need));fs.writeFileSync(D+'need-itop.json',JSON.stringify(nodz));console.log('ready',n,'spotify',truth,'deezer clear',clear,'need stars',need.length,'left',need.filter(k=>!amp.has(k)).length,'no deezer',nodz.length);

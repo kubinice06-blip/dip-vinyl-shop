@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { spotifyToken } from '../spotify-token.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..');
 const OUT = path.join(ROOT, 'scripts', 'cover-audit', 'data');
@@ -27,7 +28,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 // Spotify 還要限流多久（秒）；0 代表可以動了
 async function limitedFor() {
   try {
-    const tok = await (await fetch('https://dip-vinyl-worker.kubinice06.workers.dev/spotify-token')).json();
+    const tok = { access_token: await spotifyToken() };
     if (!tok.access_token) return 900;
     const r = await fetch('https://api.spotify.com/v1/search?q=abbey%20road&type=album&limit=1&market=TW',
       { headers: { Authorization: 'Bearer ' + tok.access_token } });

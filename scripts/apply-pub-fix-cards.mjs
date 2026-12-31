@@ -12,6 +12,10 @@
 //   4. card-preview-status.js（鍵＝card id）
 //   5. data/apple-audio-map-v1.json（鍵＝NFKD 正規化的 artist\0album）→ 之後重建 runtime 檔
 //   6. card-subgenres.json（鍵＝原字 `Artist|Album`）
+//   7. data/youtube-preview-runtime-v1.json（鍵同 Apple runtime：normalizePreviewText 後的 artist\0album）
+//      → 2026-12-23 起的 YouTube 試聽索引。它的鍵出自 yt-resolve.jsonl 的解析列（舊名），重跑 yt-build 不會自己改名：
+//        改名後在 batch-progress/media-gaps-20261223/ 依序 `node inventory.mjs` → `node yt-resolve.mjs --only=<新名 kvKey 的一段>` →
+//        `node yt-build.mjs`（舊名的列不在 inventory 會被略過，新名的列重新分類／送審）。
 // 這支只動 1、4、5、6，並把 2、3 的工作檔寫到 publish-stage/pub-fix-<日期>/。
 import fs from 'node:fs';
 

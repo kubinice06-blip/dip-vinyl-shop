@@ -1,0 +1,122 @@
+# 同一首曲子的不同版本。一行一首：曲名（詳情頁顯示）|作曲家短名|盤名正則（不分大小寫）（可用「|」列多種）|不收：排除正則（可省）
+# 只收「整首都在這張裡」的；選曲、片段、全集裡的單曲不掛。卡池裡不到兩張的不會輸出。改完跑 node scripts/build-classical-works.mjs --write
+《郭德堡變奏曲》|J.S. Bach|goldberg
+巴哈《無伴奏大提琴組曲》|J.S. Bach|cello suites|不收：recomposed
+巴哈《無伴奏小提琴奏鳴曲與組曲》|J.S. Bach|sonatas (&|and) partitas
+巴哈《平均律鍵盤曲集》|J.S. Bach|well-tempered|wohltemperierte|不收：synth
+《聖馬太受難曲》|J.S. Bach|matthew
+《聖約翰受難曲》|J.S. Bach|john passion|johannes-passion
+巴哈 B 小調彌撒|J.S. Bach|mass in b minor
+《布蘭登堡協奏曲》|J.S. Bach|brandenburg
+巴哈鍵盤協奏曲|J.S. Bach|harpsichord concertos|keyboard concertos
+貝多芬第三號交響曲《英雄》|Beethoven|eroica
+貝多芬第五號交響曲|Beethoven|symphony no\. 5|symphonies 5
+貝多芬第七號交響曲|Beethoven|symphonies 5 & 7|symphony no\. 7
+貝多芬第九號交響曲|Beethoven|symphony no\. 9
+貝多芬交響曲全集|Beethoven|9 symphonies|the symphonies|symphonies \(period\)|beethoven: symphonies$
+貝多芬鋼琴奏鳴曲全集|Beethoven|complete piano sonatas|les sonates pour|beethoven: piano sonatas$
+貝多芬晚期弦樂四重奏|Beethoven|late (string )?quartets
+貝多芬弦樂四重奏全集|Beethoven|complete string quartets|beethoven: string quartets
+《大公》三重奏|Beethoven|archduke
+貝多芬小提琴協奏曲|Beethoven|violin concerto
+貝多芬小提琴奏鳴曲|Beethoven|violin sonatas|kreutzer
+貝多芬大提琴奏鳴曲|Beethoven|cello sonatas|piano and violoncello
+貝多芬鋼琴協奏曲全集|Beethoven|beethoven: piano concertos
+《熱情》奏鳴曲|Beethoven|appassionata|8, 14, 23
+莫札特《安魂曲》|Mozart|requiem
+《費加洛婚禮》|Mozart|figaro
+《唐喬望尼》|Mozart|don giovanni
+莫札特單簧管協奏曲|Mozart|clarinet concerto
+莫札特第 23 號鋼琴協奏曲|Mozart|piano concertos 17 & 23|piano concertos 23
+莫札特第 24 號鋼琴協奏曲|Mozart|20 & 24|23 & 24
+莫札特小提琴協奏曲第 3、5 號|Mozart|violin concertos
+莫札特第 40、41 號交響曲|Mozart|symphonies (38-41|40 & 41)
+莫札特鋼琴奏鳴曲全集|Mozart|mozart: piano sonatas
+舒伯特第九號交響曲《偉大》|Schubert|symphony no\. 9
+《冬之旅》|Schubert|winterreise
+《美麗的磨坊少女》|Schubert|müllerin
+《死與少女》|Schubert|death and the maiden
+舒伯特 D. 887 弦樂四重奏|Schubert|d 887
+舒伯特 D. 960 鋼琴奏鳴曲|Schubert|d\. ?960|late piano sonatas
+布拉姆斯第四號交響曲|Brahms|symphony no\. 4
+布拉姆斯小提琴協奏曲|Brahms|violin concerto
+布拉姆斯第一號鋼琴協奏曲|Brahms|piano concerto no\. 1|the piano concertos
+布拉姆斯第二號鋼琴協奏曲|Brahms|piano concerto no\. 2|the piano concertos
+馬勒第一號交響曲|Mahler|symphony no\. 1
+馬勒第二號交響曲《復活》|Mahler|resurrection
+馬勒第五號交響曲|Mahler|symphony no\. 5
+馬勒第六號交響曲|Mahler|symphony no\. 6
+馬勒第九號交響曲|Mahler|symphony no\. 9
+《大地之歌》|Mahler|lied von der erde
+布魯克納第四號交響曲|Bruckner|symphony no\. 4
+布魯克納第八號交響曲|Bruckner|symphony no\. 8
+布魯克納第九號交響曲|Bruckner|symphony no\. 9
+蕭邦夜曲|Chopin|chopin:.*nocturnes( \(1978\)| et préludes)?$
+蕭邦馬厝卡舞曲|Chopin|mazurkas
+蕭邦練習曲|Chopin|études
+蕭邦敘事曲|Chopin|ballades
+蕭士塔高維契第五號交響曲|Shostakovich|symphony no\. 5
+蕭士塔高維契第一號大提琴協奏曲|Shostakovich|cello concerto
+蕭士塔高維契第一號小提琴協奏曲|Shostakovich|violin concerto
+蕭士塔高維契弦樂四重奏|Shostakovich|string quartet
+柴可夫斯基第一號鋼琴協奏曲|Tchaikovsky|piano concerto no\. 1
+柴可夫斯基小提琴協奏曲|Tchaikovsky|violin concerto
+柴可夫斯基第五號交響曲|Tchaikovsky|symphony no\. 5|symphonies 4-6
+柴可夫斯基第六號交響曲《悲愴》|Tchaikovsky|pathétique|symphonies 4-6
+《達芙妮與克羅伊》全本|Ravel|daphnis
+拉威爾弦樂四重奏|Ravel|quartet
+德布西弦樂四重奏|Debussy|quartet
+拉威爾 G 大調鋼琴協奏曲|Ravel|piano concerto
+拉威爾鋼琴作品|Ravel|ravel: piano works
+德布西《海》|Debussy|la mer
+德布西小提琴奏鳴曲|Debussy|violin sonatas|debussy: sonat
+法朗克小提琴奏鳴曲|Franck|violin sonatas|franck: sonat
+《展覽會之畫》|Mussorgsky|pictures at an exhibition
+《包里斯·郭多諾夫》|Mussorgsky|boris godunov
+卡特第一號弦樂四重奏|Carter|quartets nos\. 1|quartets 1 & 4|^elliott carter: string quartets
+巴爾托克弦樂四重奏全集|Bartók|6 string quartets
+《藍鬍子公爵的城堡》|Bartók|bluebeard
+威爾第《安魂曲》|Verdi|requiem
+《奧泰羅》|Verdi|otello
+李蓋提鋼琴練習曲|Ligeti|études
+布列茲鋼琴奏鳴曲|Boulez|notations & piano sonatas|piano sonatas nos|trois sonates|complete music for solo piano|sonate no\. 2
+拉赫曼尼諾夫第三號鋼琴協奏曲|Rachmaninoff|piano concerto no\. 3
+拉赫曼尼諾夫鋼琴協奏曲全集|Rachmaninoff|piano concertos
+拉赫曼尼諾夫第二號交響曲|Rachmaninoff|symphony no\. 2
+《崔斯坦與伊索德》|Wagner|tristan
+《尼貝龍指環》|Wagner|ring
+《魏森東克之歌》|Wagner|wesendonck
+《玫瑰騎士》|R. Strauss|rosenkavalier
+《艾蕾克特拉》|R. Strauss|elektra
+《最後四首歌》|R. Strauss|vier letzte
+德弗札克大提琴協奏曲|Dvořák|cello concerto
+德弗札克第九號交響曲《新世界》|Dvořák|symphony no\. 9
+普羅高菲夫第三號鋼琴協奏曲|Prokofiev|piano concerto no\. 3
+西貝流士小提琴協奏曲|Sibelius|violin concerto
+西貝流士第二號交響曲|Sibelius|symphony no\. 2|the symphonies
+《波希米亞人》|Puccini|bohème
+《蝴蝶夫人》|Puccini|butterfly
+《托斯卡》|Puccini|tosca
+《杜蘭朵》|Puccini|turandot
+《卡門》|Bizet|bizet: carmen
+《夢遊女》|Bellini|sonnambula
+《春之祭》|Stravinsky|rite of spring
+李斯特 B 小調鋼琴奏鳴曲|Liszt|piano sonata in b minor|sonata, ballades
+舒曼《克萊斯勒魂》|Schumann|kreisleriana
+舒曼《C 大調幻想曲》|Schumann|fantasie
+《圖倫加利拉交響曲》|Messiaen|turangalîla
+蒙台威爾第《聖母晚禱》|Monteverdi|vespers|vespro
+《四季》|Vivaldi|four seasons|quattro stagioni
+孟德爾頌小提琴協奏曲|Mendelssohn|violin concerto
+《幻想交響曲》|Berlioz|fantastique
+聖桑第三號交響曲《管風琴》|Saint-Saëns|organ
+葛利格《抒情小品》|Grieg|lyric pieces
+帕格尼尼《二十四首隨想曲》|Paganini|caprices
+艾伍士《康科德奏鳴曲》|Ives|concord
+艾爾加大提琴協奏曲|Elgar|cello concerto
+《奧菲歐與尤麗狄茜》|Gluck|orfeo
+《阿蘭費茲協奏曲》|Rodrigo|aranjuez
+《羅馬之松》與《羅馬之泉》|Respighi|roma?e?\b
+巴拉凱鋼琴奏鳴曲|Barraqué|sonate
+史卡拉第鍵盤奏鳴曲|D. Scarlatti|^d\. scarlatti|^scarlatti$
+《機械芭蕾》|Antheil|mécanique

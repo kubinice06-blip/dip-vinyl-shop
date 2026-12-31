@@ -1,0 +1,3 @@
+import fs from 'node:fs';const D='batch-progress/card-fix-20261231/',R=JSON.parse(fs.readFileSync(D+'renames.json')),k=r=>`${r.to[0]}|${r.to[1]}`.toLowerCase();
+const j=await(await fetch('https://api.cloudflare.com/client/v4/accounts/3a23f905e8f31d91c85050f2ed304321/storage/kv/namespaces/5f65e74b17d644b68a3f542b08a5c105/bulk/get',{method:'POST',headers:{Authorization:'Bearer '+process.env.CLOUDFLARE_API_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({keys:R.map(r=>'desc2:'+k(r))})})).json();
+fs.writeFileSync(D+'ren-rows.json',JSON.stringify(R.map(r=>({key:k(r),artist:r.to[0],album:r.to[1],desc:JSON.parse(j.result.values['desc2:'+k(r)]).desc})),null,1));

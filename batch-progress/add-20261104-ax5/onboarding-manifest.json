@@ -412,13 +412,24 @@
    },
    "rarity": "legendary",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "heresy",
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原異端降為一般卡。樂評說他吹得很兇，但充滿自然的旋律感，還常換成柔和緩慢的段落。這是一般的自由爵士，不到極端。",
     "evidenceUrls": [
-     "https://en.wikipedia.org/wiki/In_Search_of_the_Mystery",
-     "https://www.freejazzblog.org/2009/05/gato-barbieri-in-search-of-mystery-esp.html"
+     "https://www.freejazzblog.org/2009/05/gato-barbieri-in-search-of-mystery-esp.html",
+     "https://en.wikipedia.org/wiki/In_Search_of_the_Mystery"
     ],
-    "reason": "異端（accessibility 5、7 星）：尖叫式超吹的次中音、無固定拍號、無調的民主式集體；Penguin Guide 稱『unremitting』；但有緩慢段落與旋律性，屬偏弱的 heresy。"
+    "previous": {
+     "eligible": true,
+     "tier": "heresy",
+     "reason": "異端（accessibility 5、7 星）：尖叫式超吹的次中音、無固定拍號、無調的民主式集體；Penguin Guide 稱『unremitting』；但有緩慢段落與旋律性，屬偏弱的 heresy。",
+     "evidenceUrls": [
+      "https://en.wikipedia.org/wiki/In_Search_of_the_Mystery",
+      "https://www.freejazzblog.org/2009/05/gato-barbieri-in-search-of-mystery-esp.html"
+     ]
+    },
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《In Search of the Mystery》是阿根廷次中音薩克斯風手 Gato Barbieri 的首張個人專輯，他以強烈超吹吹出複音爆發與尖銳的超高音，安靜段落也會突然爆成狂嚎，被視為激烈且毫不鬆懈的錄音，熟悉他拉丁作品的聽眾可能會吃驚。1967 年 3 月錄於紐約，由 ESP-Disk' 發行。伴奏是 Calo Scott 的大提琴、Sirone 的貝斯與 Bobby Kapp 的鼓：弦樂在鼓聲周圍自由行動，沒有固定拍號，節奏組給出緩慢穩定的脈動，高能量段落與較柔和的段落交替。強烈能量底下仍保留旋律性。",

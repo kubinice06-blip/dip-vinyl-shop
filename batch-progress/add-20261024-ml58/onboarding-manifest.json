@@ -2368,21 +2368,24 @@
    },
    "rarity": "rare",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。牙買加小廠LP，壓量無據，非收藏聖杯",
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。成名曲是別首，這張只是同期普通專輯；上網也查不到壓量或特別故事。只找到一個來源。",
     "evidenceUrls": [
-     "https://www.last.fm/music/Anthony%20Johnson/I'm%20Ready",
-     "https://musicbrainz.org/release-group/f7cc83c9-2e0e-3ca0-b87e-0d1e0d3d0b66"
+     "https://www.roots-archives.com/album/1221"
     ],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：classic 3、obscurity 5、accessibility 3；obscurity=5 但沒有遺珠級證據（listeners 32），不列 pearl，未觸及殿堂／遺珠／異端任一門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。牙買加小廠LP，壓量無據，非收藏聖杯",
+     "evidenceUrls": [
+      "https://www.last.fm/music/Anthony%20Johnson/I'm%20Ready",
+      "https://musicbrainz.org/release-group/f7cc83c9-2e0e-3ca0-b87e-0d1e0d3d0b66"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "聖誕節出生的歌手，外號卻叫 Gunshot。Anthony Johnson 來自 Trenchtown，唱 reggae，1959 年 12 月 25 日出生。1983 年由 Gorgon 唱片出版的本作，共收六首歌。Channel One 包辦錄音和混音，Peter Chemist 坐在混音台前，伴奏由 Roots Radics 擔綱。",
@@ -2405,8 +2408,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   }
  ]

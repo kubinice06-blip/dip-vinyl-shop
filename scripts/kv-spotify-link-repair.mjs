@@ -21,11 +21,11 @@
 //   node scripts/kv-spotify-link-repair.mjs --limit 2000              # 這一輪最多查 2000 張（預設 2000），1.2 秒一張
 //   node scripts/kv-spotify-link-repair.mjs --interval 1500 --all     # --all：不限卡池內的鍵（預設只修 seed_cards 裡的）
 // 可重複執行：進度在 batch-progress/spotify-link-repair/state.json，每 50 張存一次；遇到 429 會印出要等多久後退出（exit 2）。
-// 需要環境變數 CLOUDFLARE_API_TOKEN（KV 讀寫）；Spotify token 向 worker 的 /spotify-token 取。
+// 需要環境變數 CLOUDFLARE_API_TOKEN（KV 讀寫）；Spotify token 由 scripts/spotify-token.mjs 取。
 import fs from 'node:fs';
+import { spotifyToken } from './spotify-token.mjs';
 
 const ACC = '3a23f905e8f31d91c85050f2ed304321', NS = '5f65e74b17d644b68a3f542b08a5c105';
-const WORKER = 'https://dip-vinyl-worker.kubinice06.workers.dev';
 const TOKEN = process.env.CLOUDFLARE_API_TOKEN;
 const args = process.argv.slice(2);
 const flag = n => args.includes(n);
@@ -74,9 +74,8 @@ function exactMatch(artist, album, items) {
 // ── Spotify token（向 worker 拿，與線上同一個 app；401 時重拿一次）──
 let spToken = '';
 async function refreshToken() {
-  const r = await fetch(WORKER + '/spotify-token', { signal: AbortSignal.timeout(20000) });
-  spToken = (await r.json()).access_token || '';
-  if (!spToken) throw new Error('worker /spotify-token 沒給 token');
+  spToken = await spotifyToken();
+  if (!spToken) throw new Error('拿不到 Spotify token（見 scripts/spotify-token.mjs）');
 }
 // 回 { items } 或 { retryAfter }（429）；其他錯誤丟出
 async function spotifySearch(artist, album) {

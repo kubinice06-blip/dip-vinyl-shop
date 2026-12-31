@@ -20,6 +20,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readComposers } from './build-composers.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PULL = process.argv.includes('--pull');
@@ -549,32 +550,40 @@ const ROCK_FALLBACK = [
   ['classic', /^(classic rock|hard rock|blues rock|glam rock|soft rock|aor|southern rock|country rock|rock and roll|rockabilly|folk rock|pop rock|power pop)$/],
 ];
 
-// 古典作曲家 → 時期（只需覆蓋卡池實際出現的；查無則用年份與標籤兜底）
-const COMPOSER_ERA = [
-  [/bach|handel|vivaldi|scarlatti|purcell|monteverdi|telemann|corelli|rameau|couperin|buxtehude|palestrina|lassus|victoria|byrd|tallis|dowland|gesualdo|schütz|biber|albinoni|pachelbel/i, 'baroque'],
-  [/mozart|haydn|beethoven|schubert|gluck|salieri|clementi|boccherini|cherubini/i, 'classical-era'],
-  [/chopin|liszt|brahms|tchaikovsky|schumann|mendelssohn|wagner|verdi|dvořák|dvorak|grieg|rachmaninoff|rachmaninov|mahler|bruckner|saint-saëns|saint-saens|berlioz|bizet|puccini|rossini|donizetti|bellini|paganini|smetana|borodin|mussorgsky|rimsky|franck|fauré|faure|elgar|sibelius|richard strauss|johann strauss/i, 'romantic'],
-  [/debussy|ravel|stravinsky|prokofiev|shostakovich|bartók|bartok|schoenberg|berg|webern|hindemith|poulenc|milhaud|honegger|janáček|janacek|kodály|kodaly|respighi|varèse|varese|ives|copland|barber|gershwin|weill|orff|messiaen|britten|walton|vaughan williams|holst|nielsen|szymanowski|enescu|villa-lobos|ginastera|revueltas|chávez|chavez|weinberg|schnittke|gubaidulina|ustvolskaya|lutosławski|lutoslawski|penderecki|ligeti|xenakis|nono|berio|stockhausen|boulez|cage|feldman/i, 'modern'],
-  [/pärt|part|glass|reich|riley|la monte young|adams|górecki|gorecki|tavener|nyman|richter|einaudi|frahm|arnalds|jóhannsson|johannsson|sakamoto|takemitsu|scelsi|radigue|lucier|niblock|palestine|bryars|budd|eno|hassell|saariaho|lachenmann|sciarrino|ferneyhough|grisey|murail|haas|abrahamsen|adès|ades|muhly|shaw|montgomery|higdon|chin|zhou|chen|tan dun|unsuk/i, 'contemporary'],
-];
+// 古典作曲家 → 時期：讀對照表 data/composers.txt（2026-12-25 起；原本是一串正則，「Bach」會吃到 Offenbach、
+// 「part」會吃到任何含 part 的藝人名，指揮掛名的卡又被標籤帶到別的時期）
+const COMPOSERS = readComposers();
+const ERA_OF = new Map(COMPOSERS.flatMap(c => [[c.name, c.era], [c.full.toLowerCase(), c.era], ...c.alias.map(a => [a.toLowerCase(), c.era])]));
+const composerEras = card => [...new Set(card.composer ? card.composer.split(' / ').map(n => ERA_OF.get(n)) : card.artist.toLowerCase().split(' & ').map(n => ERA_OF.get(n)))].filter(Boolean);
+// 曲子本來就是電影或音樂劇的才留 film／musical；否則「貝多芬第九號被標成電影配樂」這種標籤雜訊不採信
+const FILM_ALBUM = /\b(films?|motion picture|soundtrack|movies?|cinema|scores?)\b/i;
+// 歌劇與聲樂看曲名：標籤常常只寫演奏者，《托斯卡》《茶花女》都沒有 opera 標籤（2026-12-25 補）
+const VOCAL_ALBUM = new RegExp([
+  'lieder|\\bsongs(?! without)|mélodies|arias?\\b|opera\\b|requiem|exequien|\\bpassion(?!ata)|passio\\b|messiah|\\bmass(es)?\\b(?!\\.)|messe\\b|missa\\b|cantat|motet|oratorio|miserere|spem in alium|tenebrae|lamentations of jeremiah|membra jesu|vesper|vespro|selva morale|madrigal|te deum|stabat mater|glagolitic|canticles|glagol|l.homme armé|sea pictures|nuits d.été|kindertotenlieder|winterreise|müllerin|schwanengesang|frauenliebe|lied von der erde|hirt auf dem felsen|knoxville|carmina burana|canto sospeso|adam.s lament|récitations|english orpheus|the dart of love|feather on the breath|cantatrice|faust et hélène|hiawatha|kullervo',
+  'dido|orfeo|poppea|giulio cesare|\\batys\\b|indes galantes|médée|liberazione di ruggiero|don giovanni|nozze di figaro|zauberflöte|così fan|fidelio|schöpfung|jahreszeiten|semiramide|rossini / carmen|norma\\b|sonnambula|lucia di|lucrezia|three queens|traviata|trovatore|rigoletto|otello|\\baida\\b|don carlo|tosca|bohème|butterfly|turandot|carmen\\b|gounod: faust|contes d.hoffmann|lustige witwe|troyens$|ring des nibelungen|der ring|tristan und isolde|parsifal|meistersinger|wesendonck|onegin|boris godunov|rusalka|jenůfa|cunning little vixen|pelléas|enfant et les sortil|bluebeard|salome|elektra|rosenkavalier|wozzeck|lulu|moses und aron|pierrot lunaire|gezeichneten|tote stadt|kaiser von atlantis|brundibár|lady macbeth|dialogues des carm|grand macabre|doktor faust|midsummer marriage|passenger|treemonisha|porgy and bess'
+].join('|'), 'i');
+const MUSICAL_ALBUM = /west side story|candide|porgy|threepenny|dreigroschen|mahagonny|show ?boat|musical/i;
 const FILM_RE = /^(film score|soundtrack score|original score|movie score|film music|soundtrack|score)$/;
 const OPERA_RE = /^(opera|operetta|art song|lieder|choral|sacred music|requiem|cantata|oratorio)$/;
 
 function classifyClassical(card) {
   const out = new Set();
   const tags = card.tags;
-  if (tags.some(t => FILM_RE.test(t))) out.add('film');
-  if (tags.some(t => /^(musical|musicals|show tunes|showtunes|showtune|broadway|west end)$/.test(t))) out.add('musical');
+  const eras = composerEras(card);
+  if (tags.some(t => FILM_RE.test(t)) && (!eras.length || !card.composer || FILM_ALBUM.test(card.album))) out.add('film');
+  if (tags.some(t => /^(musical|musicals|show tunes|showtunes|showtune|broadway|west end)$/.test(t)) && (!eras.length || MUSICAL_ALBUM.test(card.album))) out.add('musical');
   else if (tags.some(t => OPERA_RE.test(t))) out.add('opera');
-  if (tags.some(t => /^(baroque|early music|renaissance|medieval|gregorian)$/.test(t))) out.add('baroque');
-  if (tags.some(t => /^(minimalism|minimal|post-minimalism|neoclassical|post-classical|modern classical|contemporary classical|neo-classical|new age)$/.test(t))) out.add('contemporary');
-  if (tags.some(t => /^(20th century classical|serialism|twelve-tone|atonal|musique concrete)$/.test(t))) out.add('modern');
-  if (tags.some(t => /^(romantic|romanticism)$/.test(t))) out.add('romantic');
-  // 作曲家欄優先於年份；沒有作曲家欄時用 artist（古典卡的 artist 常常就是作曲家）
-  const hay = card.composer || card.artist;
-  for (const [re, era] of COMPOSER_ERA) if (re.test(hay)) { out.add(era); break; }
-  // 完全無訊息時才用年份兜底（錄音年份對古典意義不大）
-  if (!out.size && card.year >= 1980) out.add('contemporary');
+  if (card.composer && VOCAL_ALBUM.test(card.album)) out.add('opera');
+  // 知道是誰寫的，時期就只看作曲家；標籤多半是演奏者整體的標籤，不準
+  if (eras.length) for (const era of eras) out.add(era);
+  else {
+    if (tags.some(t => /^(baroque|early music|renaissance|medieval|gregorian)$/.test(t))) out.add('baroque');
+    if (tags.some(t => /^(minimalism|minimal|post-minimalism|neoclassical|post-classical|modern classical|contemporary classical|neo-classical|new age)$/.test(t))) out.add('contemporary');
+    if (tags.some(t => /^(20th century classical|serialism|twelve-tone|atonal|musique concrete)$/.test(t))) out.add('modern');
+    if (tags.some(t => /^(romantic|romanticism)$/.test(t))) out.add('romantic');
+    // 完全無訊息時才用年份兜底（錄音年份對古典意義不大）
+    if (!out.size && card.year >= 1980) out.add('contemporary');
+  }
   // 第三層：目前只有「當代與極簡」有標籤可切
   const paths = [...out];
   for (const l2 of out) {

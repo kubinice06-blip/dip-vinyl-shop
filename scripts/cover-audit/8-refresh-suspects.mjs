@@ -11,6 +11,7 @@
 // 產出：scripts/cover-audit/data/refresh-result.json（逐張 before／after）
 import fs from 'node:fs';
 import path from 'node:path';
+import { spotifyToken } from '../spotify-token.mjs';
 
 const OUT = path.join(process.cwd(), 'scripts', 'cover-audit', 'data');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -29,7 +30,7 @@ const H = { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json'
 const WORKER = 'https://dip-vinyl-worker.kubinice06.workers.dev';
 
 // ── 前提檢查：Spotify 還在限流就不要動 ──
-const tok = await (await fetch(`${WORKER}/spotify-token`)).json();
+const tok = { access_token: await spotifyToken() };
 if (!tok.access_token) { console.error('拿不到 Spotify token，中止'); process.exit(1); }
 const probe = await fetch('https://api.spotify.com/v1/search?q=abbey%20road&type=album&limit=1&market=TW',
   { headers: { Authorization: 'Bearer ' + tok.access_token } });

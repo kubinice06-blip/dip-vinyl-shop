@@ -1,0 +1,988 @@
+[
+ {
+  "key": "paul chihara",
+  "name": "Paul Chihara",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Paul Seiko Chihara 是日裔美國作曲家，1938 年 7 月 9 日生於西雅圖。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Chihara",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/chihara-paul-seiko",
+      "from": "new"
+     },
+     {
+      "f": "二戰時依 9066 號行政命令，他童年有三年與家人被關在愛達荷州 Minidoka 拘留營。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Chihara",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/chihara-paul-seiko",
+      "from": "new"
+     },
+     {
+      "f": "他回憶自己在拘留營長大，聽到的音樂一點也不日本，孩子們主要聽 1940 年代的大樂團爵士，這影響了他的品味。",
+      "src": "https://www.bruceduffie.com/chihara.html",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他原本讀英國文學（華盛頓大學學士、康乃爾大學碩士），1965 年取得康乃爾音樂藝術博士。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Chihara",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他曾向巴黎的 Nadia Boulanger、西柏林的 Ernst Pepping 與 Tanglewood 的 Gunther Schuller 學作曲。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Chihara",
+      "src2": "https://steinhardt.nyu.edu/people/paul-chihara",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他用過序列手法、偶爾用機遇手法，許多作品聽得到東方音樂的影響，合唱作品取法文藝復興複音。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/chihara-paul-seiko",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他的作品常把對比強烈的音色、織體與情緒戲劇性地並置，也會引用爵士標準曲、民歌與古典曲目。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Chihara",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他自述品味很雜，取材德布西、法國印象派與美國流行音樂（尤其 Duke Ellington），希望音樂讓人愉悅、讓人激動。",
+      "src": "https://www.bruceduffie.com/chihara.html",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他的第一部電影配樂是 Roger Corman 監製的《Death Race 2000》；他說寫電影得用調性、直接的語言，與前衛的音樂會作品像兩個人格，而電影的疊層與剪接手法反過來影響了他的音樂會寫作。",
+      "src": "https://www.bruceduffie.com/chihara.html",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他寫過大量影視配樂（逾 80 部，NYU 稱逾百部），包括《Prince of the City》《Crossing Delancey》與影集《China Beach》等。",
+      "src": "https://steinhardt.nyu.edu/people/paul-chihara",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/chihara-paul-seiko",
+      "from": "new"
+     },
+     {
+      "f": "1971 至 1974 年他是洛杉磯室內樂團首任駐團作曲家（指揮 Neville Marriner），後來長年擔任舊金山芭蕾舞團駐團作曲家。",
+      "src": "https://en.wikipedia.org/wiki/Paul_Chihara",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/chihara-paul-seiko",
+      "from": "new"
+     },
+     {
+      "f": "他在 UCLA 創立並主持影像媒體音樂研究所，培養為電影、百老匯與音樂會寫曲的作曲家，之後任教於紐約大學。",
+      "src": "https://steinhardt.nyu.edu/people/paul-chihara",
+      "src2": "https://en.wikipedia.org/wiki/Paul_Chihara",
+      "from": "new"
+     },
+     {
+      "f": "他為百老匯音樂劇《Sophisticated Ladies》（Duke Ellington 作品）編曲，並為《Shogun: The Musical》作曲。",
+      "src": "https://steinhardt.nyu.edu/people/paul-chihara",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他自述 1960 年代末在東京待了約三年，與武滿徹密切往來。",
+      "src": "https://www.bruceduffie.com/chihara.html",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 3,
+  "failedFetches": [
+   "https://encyclopedia.densho.org/Paul_Chihara/ (403)",
+   "https://chiharamusic.com/ (DNS)"
+  ],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "舊金山芭蕾駐團年份來源不一致（維基與 NYU 寫 1973–1986，encyclopedia.com 寫 1979–1987），facts 不帶年份。《Kiki's Delivery Service》共同作曲（NYU 頁）指英語版配樂的可能性高，單源未收。兩次艾美獎提名僅維基單源。《The Tempest》為首部美國全長芭蕾之說僅維基單源且屬「第一」類，未收。chiharamusic.com 在雲端解析不到。"
+ },
+ {
+  "key": "peter lieberson",
+  "name": "Peter Lieberson",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Peter Lieberson，美國作曲家，1946 年 10 月 25 日生於紐約。",
+      "src": "https://en.wikipedia.org/wiki/Peter_Lieberson",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/lieberson-peter",
+      "from": "new"
+     },
+     {
+      "f": "父親 Goddard Lieberson 是哥倫比亞唱片總裁。",
+      "src": "https://en.wikipedia.org/wiki/Peter_Lieberson",
+      "src2": "https://www.bruceduffie.com/lieberson.html",
+      "from": "new"
+     },
+     {
+      "f": "母親是芭蕾舞者兼編舞家 Vera Zorina。",
+      "src": "https://en.wikipedia.org/wiki/Peter_Lieberson",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他少年時先迷爵士、想當爵士鋼琴手，靠扒唱片學和聲；聽了巴爾托克《奇異的滿洲官吏》與史特拉溫斯基後，約 18 歲才決定當作曲家。",
+      "src": "https://www.bruceduffie.com/lieberson.html",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他向藏傳佛教上師邱陽創巴（Chögyam Trungpa）學習，後來到加拿大哈利法克斯擔任香巴拉禪修訓練的國際主任。",
+      "src": "https://en.wikipedia.org/wiki/Peter_Lieberson",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/lieberson-peter",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他受 Babbitt、Wuorinen、Martino 等嚴格的十二音訓練，卻自認偏向浪漫，常回頭向早期調性音樂取養分。",
+      "src": "https://www.bruceduffie.com/lieberson.html",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他的歌劇《Ashoka's Dream》1997 年在聖塔菲歌劇院首演，取材自佛教傳統重視的阿育王。",
+      "src": "https://en.wikipedia.org/wiki/Peter_Lieberson",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/lieberson-peter",
+      "from": "new"
+     },
+     {
+      "f": "《Neruda Songs》是為次女高音與管弦樂團寫的五首聶魯達情詩歌曲，寫給妻子 Lorraine Hunt Lieberson 演唱。",
+      "src": "https://en.wikipedia.org/wiki/Neruda_Songs",
+      "src2": "https://www.nonesuch.com/albums/neruda-songs",
+      "from": "new"
+     },
+     {
+      "f": "他說自己是在 Albuquerque 機場偶然發現聶魯達的情詩；詩雖是聶魯達寫給別人的，他是藉此直接對自己的愛人 Lorraine 說話。",
+      "src": "https://www.nonesuch.com/albums/neruda-songs",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他 1997 年在聖塔菲排演《Ashoka's Dream》時認識次女高音 Lorraine Hunt，兩人 1999 年結婚。",
+      "src": "https://en.wikipedia.org/wiki/Peter_Lieberson",
+      "src2": "https://en.wikipedia.org/wiki/Lorraine_Hunt_Lieberson",
+      "from": "new"
+     },
+     {
+      "f": "Lorraine 首演《Neruda Songs》後不久即因病離世（2006 年，52 歲）；Nonesuch 於 2006 年 12 月發行她與 James Levine、波士頓交響的現場錄音。",
+      "src": "https://en.wikipedia.org/wiki/Neruda_Songs",
+      "src2": "https://www.nonesuch.com/albums/neruda-songs",
+      "from": "new"
+     },
+     {
+      "f": "這張《Neruda Songs》錄音獲得葛萊美獎。",
+      "src": "https://www.nonesuch.com/albums/neruda-songs",
+      "src2": "https://en.wikipedia.org/wiki/Lorraine_Hunt_Lieberson",
+      "from": "new"
+     },
+     {
+      "f": "妻子過世後不久他被診斷出淋巴癌，抱病繼續作曲；原本想作為悼念與告別的新聶魯達歌集《Songs of Love and Sorrow》，完成時也帶進了女兒與第三任妻子的影響。",
+      "src": "https://en.wikipedia.org/wiki/Peter_Lieberson",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他第一段婚姻的三個女兒後來都是樂團 TEEN 的成員。",
+      "src": "https://en.wikipedia.org/wiki/Peter_Lieberson",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 6,
+  "failedFetches": [
+   "https://www.wisemusicclassical.com/composer/2925/Peter-Lieberson/ (404)",
+   "https://www.wisemusicclassical.com/composer/901/Peter-Lieberson/ (404)",
+   "https://www.santafenewmusic.org/ (DNS)",
+   "https://www.peterlieberson.com/ (DNS)"
+  ],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "單源（維基）：2011 年 4 月 23 日因淋巴癌併發症於特拉維夫過世（生卒年 wikidata 同源家族）；2008 年 Grawemeyer 作曲獎（Neruda Songs，維基兩條目非獨立）；Rilke Songs、Neruda Songs、鋼琴協奏曲入圍普立茲。首演地點不一致：維基寫 2005/5/20 洛杉磯愛樂（Salonen）首演，Nonesuch 寫 11 月波士頓首演，facts 不帶首演地點。Lorraine 的葛萊美年份寫法不一（Nonesuch 稱 2007 Grammy、維基稱 2008 追授），facts 不帶年份。 Lorraine 卒年與享年的第二源 Nonesuch 只稱其為已故妻子，2006 年與 52 歲出自維基。"
+ },
+ {
+  "key": "petr eben",
+  "name": "Petr Eben",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Petr Eben 是捷克作曲家、管風琴家，1929 年 1 月 22 日生於波希米亞東北部的 Žamberk，在南波希米亞的 Český Krumlov 長大，學鋼琴、大提琴與管風琴。",
+      "src": "https://en.wikipedia.org/wiki/Petr_Eben",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eben-petr-0",
+      "from": "new"
+     },
+     {
+      "f": "他自小受天主教養育，但父親是猶太人，1943 年他被逐出學校，關進 Buchenwald 集中營直到戰爭結束。",
+      "src": "https://www.eclassical.com/eclassical/composers/eben-petr/",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eben-petr-0",
+      "from": "new"
+     },
+     {
+      "f": "少年時他就在 Český Krumlov 的聖維特教堂擔任管風琴師。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eben-petr-0",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "戰後進布拉格音樂學院，師從 František Rauch 學鋼琴、Pavel Bořkovec 學作曲，1954 年畢業。",
+      "src": "https://en.wikipedia.org/wiki/Petr_Eben",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eben-petr-0",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他以管風琴與鋼琴即興聞名，但以作曲為本業。",
+      "src": "https://www.eclassical.com/eclassical/composers/eben-petr/",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eben-petr-0",
+      "from": "new"
+     },
+     {
+      "f": "作品核心是管風琴曲與宗教合唱曲，管風琴組曲《Nedělní hudba》（週日音樂，1957–59）是代表作之一。",
+      "src": "https://cs.wikipedia.org/wiki/Petr_Eben",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eben-petr-0",
+      "from": "new"
+     },
+     {
+      "f": "《Nedělní hudba》受葛利果聖歌啟發，是他最常被演奏的作品。",
+      "src": "https://cs.wikipedia.org/wiki/Petr_Eben",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他寫了大量以聖經文本與禮儀文本為題的作品，如管風琴曲《約伯》《聖經舞曲》與神劇《Posvátná znamení》。",
+      "src": "https://cs.wikipedia.org/wiki/Petr_Eben",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "共產時期他拒絕入黨、公開上教堂，因此仕途長期受阻；1989 年後才獲得重要職位，並主持布拉格之春音樂節。",
+      "src": "https://en.wikipedia.org/wiki/Petr_Eben",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eben-petr-0",
+      "from": "new"
+     },
+     {
+      "f": "1990 年後他在布拉格表演藝術學院任作曲教授，也曾在英國曼徹斯特皇家北方音樂學院任教。",
+      "src": "https://en.wikipedia.org/wiki/Petr_Eben",
+      "src2": "https://www.eclassical.com/eclassical/composers/eben-petr/",
+      "from": "new"
+     },
+     {
+      "f": "捷克 Opava 自 2004 年起舉辦以他命名的國際管風琴大賽，每位參賽者都必須彈他的作品。",
+      "src": "https://cs.wikipedia.org/wiki/Petr_Eben",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他的兒子 David Eben 創立並指揮男聲無伴奏合唱團 Schola Gregoriana Pragensis。",
+      "src": "https://en.wikipedia.org/wiki/Petr_Eben",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "2007 年 10 月 24 日在布拉格過世。",
+      "src": "https://en.wikipedia.org/wiki/Petr_Eben",
+      "src2": "https://cs.wikipedia.org/wiki/Petr_Eben",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 5,
+  "failedFetches": [
+   "https://www.interlude.hk/petr-eben/ (404)",
+   "https://holocaustmusic.ort.org/ (404)",
+   "https://ump.co.uk/?p=167 (503)"
+  ],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "卒日第二源為捷克維基（同維基家族，非獨立）；卒年 2007 另有 eclassical 佐證。捷克維基稱他在共產時期被列為國安（StB）特工名冊，單一來源且語意未明，未收，寫作層勿用。Buchenwald 全家被送入之說僅 encyclopedia.com。"
+ },
+ {
+  "key": "philip rosseter",
+  "name": "Philip Rosseter",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Philip Rosseter 是英國魯特琴家與作曲家，約 1567/1568 年生，1623 年 5 月 5 日在倫敦過世。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/rosseter-philip",
+      "from": "new"
+     },
+     {
+      "f": "他是詹姆士一世的宮廷魯特琴手（1603/1604 年起任職至去世）。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/rosseter-philip",
+      "from": "new"
+     },
+     {
+      "f": "他的家族可能來自 Somerset 或 Lincolnshire，1598 年時住在倫敦。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "代表作是 1601 年出版的《A Booke of Ayres》，與詩人兼作曲家 Thomas Campion 合作的魯特琴歌集。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/rosseter-philip",
+      "from": "new"
+     },
+     {
+      "f": "他的魯特琴歌多半短小、主音織體，很少反覆或刻意用音畫描字，但樂思豐富。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "《A Booke of Ayres》的序言很可能出自 Campion，批評繁複的對位與糾纏的和聲讓歌詞聽不清楚。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1609 年的《Lessons for Consort》是為魯特琴、西滕琴、低音維奧爾等混合合奏寫的曲集。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/rosseter-philip",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Campion 1620 年過世時把全部遺產留給他。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "src2": "https://en.wikipedia.org/wiki/Thomas_Campion",
+      "from": "new"
+     },
+     {
+      "f": "他也是劇場經營者，1609 年起管理童伶劇團，在宮廷與公共劇院製作演出。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/rosseter-philip",
+      "from": "new"
+     },
+     {
+      "f": "他取得國王許可在黑修士區附近蓋 Porter's Hall 劇院，因倫敦市政當局反對，法院判決後，快完工的劇院在 1617 年被拆除。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他的一首曲子經 Martin Shaw 使用、再改編，成為 1969 年前衛搖滾樂團 Uriel 專輯《Arzachel》中的〈Garden of Earthly Delights〉。",
+      "src": "https://en.wikipedia.org/wiki/Philip_Rosseter",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 2,
+  "failedFetches": [],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "薄。生年 wikidata 作 1568、encyclopedia.com 作約 1567/68，寫「約 1567/1568」。卒日 wikidata 5/5、維基導言 5 May，一致。宮廷任職起年不一（維基 1604、encyclopedia.com 1603）。Campion 遺囑第二源為維基另一條目（非獨立）。encyclopedia.com 稱兩人 1621 年出版歌集，與 Campion 1620 年卒不合，未收。"
+ },
+ {
+  "key": "philippe hurel",
+  "name": "Philippe Hurel",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Philippe Hurel，法國當代作曲家，1955 年 7 月 24 日生於 Domfront。",
+      "src": "https://en.wikipedia.org/wiki/Philippe_Hurel",
+      "src2": "https://brahms.ircam.fr/en/philippe-hurel",
+      "from": "new"
+     },
+     {
+      "f": "他在土魯斯讀音樂學（並習小提琴、分析與作曲），再到巴黎高等音樂院師從 Ivo Malec 與 Betsy Jolas。",
+      "src": "https://en.wikipedia.org/wiki/Philippe_Hurel",
+      "src2": "https://brahms.ircam.fr/en/philippe-hurel",
+      "from": "new"
+     },
+     {
+      "f": "他曾半職業地演奏爵士吉他與小提琴，舉 Michael Brecker、Herbie Hancock 為啟發來源。",
+      "src": "https://brahms.ircam.fr/en/composer/philippe-hurel/workcourse",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1980 年代兩度在巴黎 IRCAM 做音樂研究，1986 至 1988 年為羅馬梅第奇別墅駐院藝術家。",
+      "src": "https://en.wikipedia.org/wiki/Philippe_Hurel",
+      "src2": "https://brahms.ircam.fr/en/philippe-hurel",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他承接 Grisey 的頻譜樂派，把它當成一種「態度」而非封閉技法，在和聲與音色之間造出混合聲響，並用電腦輔助計算聲音之間的轉變。",
+      "src": "https://brahms.ircam.fr/en/composer/philippe-hurel/workcourse",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "不同於 Grisey 永不停歇的漸變過程，他愛用迴圈、倒退與像倒敘的回返，例如《Loops》系列。",
+      "src": "https://brahms.ircam.fr/en/composer/philippe-hurel/workcourse",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "《Six miniatures en trompe-l'œil》（視覺陷阱的六首小品）照一種順序演奏是各自獨立的小曲，換一種順序就成為連續演變的整體。",
+      "src": "https://brahms.ircam.fr/en/composer/philippe-hurel/workcourse",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "《Leçon de choses》（1993）受小說家 Claude Simon 啟發，電子部分播放快到、寬到樂手做不到的取樣器樂聲。",
+      "src": "https://brahms.ircam.fr/en/composer/philippe-hurel/workcourse",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1991 年他與指揮 Pierre-André Valade 創立當代樂團 Court-circuit，擔任藝術總監。",
+      "src": "https://fr.wikipedia.org/wiki/Philippe_Hurel",
+      "src2": "https://brahms.ircam.fr/en/philippe-hurel",
+      "from": "new"
+     },
+     {
+      "f": "《Six miniatures en trompe-l'œil》1995 年獲慕尼黑 Siemens 基金會獎。",
+      "src": "https://fr.wikipedia.org/wiki/Philippe_Hurel",
+      "src2": "https://brahms.ircam.fr/en/philippe-hurel",
+      "from": "new"
+     },
+     {
+      "f": "管弦曲《Aura》獲 2003 年 Sacem 年度最佳新作獎。",
+      "src": "https://fr.wikipedia.org/wiki/Philippe_Hurel",
+      "src2": "https://brahms.ircam.fr/en/philippe-hurel",
+      "from": "new"
+     },
+     {
+      "f": "他曾在 IRCAM 電腦音樂課程（1997–2001）與里昂高等音樂院（2013–2017）教作曲。",
+      "src": "https://fr.wikipedia.org/wiki/Philippe_Hurel",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 3,
+  "failedFetches": [
+   "https://www.henry-lemoine.com/en/compositeurs/fiche/philippe-hurel (403)"
+  ],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "薄（地位格多為獎項與職務，缺後輩點名）。encyclopedia.com 無此條。《Six miniatures》年份 IRCAM 作品頁寫 1991。"
+ },
+ {
+  "key": "pierre max dubois",
+  "name": "Pierre Max Dubois",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Pierre-Max Dubois，法國作曲家，1930 年 3 月 1 日生於法國南部 Tarn 省的 Graulhet。",
+      "src": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/dubois-pierre-max",
+      "from": "new"
+     },
+     {
+      "f": "少年時在圖爾音樂院習琴並得鋼琴獎，後入巴黎高等音樂院，作曲師從「法國六人組」成員 Darius Milhaud。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/dubois-pierre-max",
+      "src2": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "from": "new"
+     },
+     {
+      "f": "他 19 歲還在學時就接到第一件委託：法國廣播的《Suite humouristique》。",
+      "src": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他的音樂以輕快幽默、和聲與旋律織體有趣著稱，承接了六人組的精神。",
+      "src": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他寫調性、重旋律的音樂，不追隨當時流行的十二音與序列主義。",
+      "src": "https://fr.wikipedia.org/wiki/Pierre-Max_Dubois",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "作品以管樂為多，特別偏愛薩克斯風，有薩克斯風四重奏與協奏曲。",
+      "src": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "src2": "https://fr.wikipedia.org/wiki/Pierre-Max_Dubois",
+      "from": "new"
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1955 年以清唱劇《Le rire de Gargantua》贏得羅馬大獎。",
+      "src": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/dubois-pierre-max",
+      "from": "new"
+     },
+     {
+      "f": "1964 年的弦樂作品《Symphonie-sérénade》同年他獲巴黎市音樂大獎。",
+      "src": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "src2": "https://fr.wikipedia.org/wiki/Pierre-Max_Dubois",
+      "from": "new"
+     },
+     {
+      "f": "他曾在巴黎高等音樂院教音樂分析，也當指揮到比利時、加拿大、美國等地巡演。",
+      "src": "https://fr.wikipedia.org/wiki/Pierre-Max_Dubois",
+      "src2": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "from": "new"
+     },
+     {
+      "f": "1995 年 8 月 29 日在巴黎近郊 Rocquencourt 過世。",
+      "src": "https://en.wikipedia.org/wiki/Pierre_Max_Dubois",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/dubois-pierre-max",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 2,
+  "failedFetches": [
+   "http://www.musimem.com/dubois_pierre-max.htm (503)"
+  ],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "薄。維基自述他「不算廣受歡迎但受敬重」。encyclopedia.com 把巴黎市音樂獎寫在 1955，與維基（英法）的 1964 不一致；facts 沿用 1964（兩源皆維基家族，非獨立），寫作層可不提該獎年份。指揮巡演、教職第二源為維基家族。"
+ },
+ {
+  "key": "péter eötvös",
+  "name": "Péter Eötvös",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Péter Eötvös，匈牙利作曲家兼指揮，1944 年 1 月 2 日生於外西凡尼亞的 Székelyudvarhely（今屬羅馬尼亞）。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eotvos-peter",
+      "from": "new"
+     },
+     {
+      "f": "他一歲時全家被迫逃離，但他一直把外西凡尼亞與它的多元文化當作故鄉。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "母親是鋼琴家，常帶他看歌劇、輕歌劇與戲劇；他 11 歲贏得作曲比賽，經李蓋悌（György Ligeti）引薦給高大宜，14 歲進李斯特音樂院。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1958 年起他在放映電影時以鋼琴與 Hammond 電子琴即興伴奏，之後為劇場與電影寫配樂。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1966 年赴科隆深造，與 Stockhausen 密切合作，也在西德廣播電台電子音樂工作室工作。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eotvos-peter",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他說匈牙利語的文法與巴爾托克的音樂緊密相連，匈牙利演奏家的詮釋帶著這語言細微的重音與節奏。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他的興趣橫跨文藝復興作曲家 Gesualdo、1960 年代美國爵士、電子音樂與 Boulez。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "代表作是改編契訶夫《三姊妹》的歌劇（1998 里昂首演），劇情不照原作順序，拆成以各角色為主角的「段落」，四個主要女角由假聲男高音演唱。",
+      "src": "https://en.wikipedia.org/wiki/Three_Sisters_(opera)",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eotvos-peter",
+      "from": "new"
+     },
+     {
+      "f": "《三姊妹》里昂首演由天兒牛大（Ushio Amagatsu）執導、Kent Nagano 指揮，舞台取法歌舞伎；每個主要角色配一件獨奏樂器。",
+      "src": "https://en.wikipedia.org/wiki/Three_Sisters_(opera)",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "1979 年起任巴黎 Ensemble InterContemporain 音樂總監逾十年，1985 至 1988 年任 BBC 交響樂團首席客座指揮。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eotvos-peter",
+      "from": "new"
+     },
+     {
+      "f": "他創立國際 Eötvös 學院與基金會（1991），2004 年在布達佩斯再設當代音樂基金會，培養年輕指揮與作曲家。",
+      "src": "https://eotvospeter.com/biography",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/eotvos-peter",
+      "from": "new"
+     },
+     {
+      "f": "《三姊妹》被德國歌劇評論界選為 1998 年最重要的新作，之後在巴黎、布魯塞爾、維也納、法蘭克福、布宜諾斯艾利斯等地重新製作。",
+      "src": "https://en.wikipedia.org/wiki/Three_Sisters_(opera)",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "2024 年 3 月 24 日在布達佩斯過世。",
+      "src": "https://en.wikipedia.org/wiki/P%C3%A9ter_E%C3%B6tv%C3%B6s",
+      "src2": "https://eotvospeter.com/biography",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 4,
+  "failedFetches": [
+   "https://www.schott-music.com/en/person/peter-eotvos (404)",
+   "https://bmc.hu/en/artists/eotvos-peter (404)",
+   "https://hu.wikipedia.org/ (404)",
+   "https://www.gramophone.co.uk/ (403)"
+  ],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "Ensemble InterContemporain 卸任年份來源不一（維基 1991、encyclopedia.com 1992），facts 寫「逾十年」。維基稱《三姊妹》等曾在匈牙利境外演出。eotvospeter.com 只記基金會 2004 年成立、學院 1991 年。"
+ },
+ {
+  "key": "reena esmail",
+  "name": "Reena Esmail",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Reena Esmail 是印度裔美國作曲家，生於芝加哥。",
+      "src": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "她自述 14 歲在洛杉磯戶外劇場和父母聽到 Barber《Knoxville: Summer of 1915》，人生從此改變，決定走音樂。",
+      "src": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "她在茱莉亞學院與耶魯音樂學院受訓，老師包括 Aaron Jay Kernis、Christopher Rouse。",
+      "src": "https://www.reenaesmail.com/bio/",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "她以 Fulbright-Nehru 獎學金赴印度學習北印度斯坦尼古典音樂，之後立志銜接印度與西方兩套傳統。",
+      "src": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "src2": "https://www.reenaesmail.com/bio/",
+      "from": "new"
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "她的音樂把印度斯坦尼與西方古典編織在一起，讓兩邊的樂手走進同一個創作空間。",
+      "src": "https://www.reenaesmail.com/bio/",
+      "src2": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "from": "new"
+     },
+     {
+      "f": "弦樂四重奏《Ragamala》每個樂章都從輕輕的持續音開始，模仿她在印度聽到每首 raag 介紹前觀眾跟著哼的聲音。",
+      "src": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "她常舉拉威爾為主要影響，發現用法國音樂的色彩、織體與自由反而更能聽懂印度斯坦尼音樂。",
+      "src": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "2019 年的《鋼琴三重奏》各樂章用真正的 raag，慢板以顫動、滑音與泛音造出即興般、像時間停住的感覺。",
+      "src": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "她曾任洛杉磯大師合唱團駐團藝術家（2020–2025）與西雅圖交響樂團駐團作曲家（2020–21）。",
+      "src": "https://www.reenaesmail.com/bio/",
+      "src2": "https://www.reenaesmail.com/",
+      "from": "new"
+     },
+     {
+      "f": "作曲家 Andrew Norman 2020 年在《紐約時報》推薦她的小提琴曲《Darshan》，形容它熟悉又新鮮、親密又壯闊。",
+      "src": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "她的合唱曲多由牛津大學出版社出版，其中〈TaReKiTa〉銷量逾十萬份。",
+      "src": "https://www.reenaesmail.com/bio/",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "她與人共同創立非營利組織 Shastra，串連印度音樂傳統與西方，擔任藝術總監。",
+      "src": "https://en.wikipedia.org/wiki/Reena_Esmail",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 2,
+  "failedFetches": [
+   "https://www.reenaesmail.com/about/ (404)",
+   "https://www.reenaesmail.com/biography/ (404)"
+  ],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "生年僅維基／wikidata 單源（官網不列），寫作層宜避免精確年份或寫「1983 年生」時知其單源。師承兩源同一官網頁（非獨立）；駐團兩源同為官網（非獨立）。TaReKiTa 銷量為在世者數字，依特注預設不建議寫。"
+ },
+ {
+  "key": "reginald smith brindle",
+  "name": "Reginald Smith Brindle",
+  "slots": {
+   "origin": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "Reginald Smith Brindle，英國作曲家與著述者，1917 年生於蘭開夏。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/smith-brindle-reginald",
+      "from": "new"
+     },
+     {
+      "f": "他 6 歲學鋼琴，後來學單簧管、薩克斯風與吉他，在父母壓力下改讀建築，期間一度以薩克斯風手身分職業演出爵士。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "1937 年他在 Chester 大教堂聽了一場管風琴獨奏會，從此改學管風琴與作曲。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "二戰大半時間以皇家工兵上尉身分在非洲與義大利服役，期間重拾對吉他的興趣；他在義大利認識後來的妻子 Giulia Borsi。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "戰後以《Fantasia Passacaglia》（1946）贏得義大利作曲比賽首獎，1949 年赴義大利師從 Pizzetti、Dallapiccola。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "sound": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "創作分三期：1951 年前寫調性音樂，到約 1970 年用十二音／序列，之後轉為較自由的寫法、多為吉他與管風琴。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他的音樂受義大利前衛派 Berio、Maderna、Nono 影響。",
+      "src": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/smith-brindle-reginald",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他最為人知的是吉他獨奏曲，塞戈維亞與 Julian Bream 這樣的演奏家都很看重，代表作《El Polifemo de Oro》（1956）是為 Bream 寫的。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "from": "new",
+      "single": true
+     }
+    ]
+   },
+   "legacy": {
+    "status": "gap",
+    "facts": [
+     {
+      "f": "他寫了《Serial Composition》（序列作曲法，1966）等教科書。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/smith-brindle-reginald",
+      "from": "new"
+     },
+     {
+      "f": "他在北威爾斯大學學院（Bangor）任教，1970 年起任薩里大學音樂教授。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/smith-brindle-reginald",
+      "from": "new"
+     },
+     {
+      "f": "他在薩里大學創辦 Tonmeister（音樂與錄音）課程。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "他寫吉他、管風琴之外也寫歌劇與交響曲，一直作曲到 1998 年。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "from": "new",
+      "single": true
+     },
+     {
+      "f": "2003 年過世。",
+      "src": "https://en.wikipedia.org/wiki/Reginald_Smith_Brindle",
+      "src2": "https://www.encyclopedia.com/arts/dictionaries-thesauruses-pictures-and-press-releases/smith-brindle-reginald",
+      "from": "new"
+     }
+    ]
+   },
+   "era": {
+    "status": "none",
+    "facts": []
+   }
+  },
+  "milestones": [],
+  "conflicts": [],
+  "searches": 1,
+  "failedFetches": [
+   "https://www.independent.co.uk/ (無法抓取)"
+  ],
+  "status": "full",
+  "pubIssues": [],
+  "notes": "薄。出生地：維基 Cuerdon、encyclopedia.com Bamber Bridge（同區），facts 寫蘭開夏。Bangor 任教起年不一（維基 1957、encyclopedia.com 1967），facts 不帶年份。「El Polifemo de Oro 為 Bream 而寫」僅維基。"
+ }
+]

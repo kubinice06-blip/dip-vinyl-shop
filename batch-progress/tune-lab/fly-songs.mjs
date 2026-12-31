@@ -1,4 +1,4 @@
-// 試用版（/tune-lab/）要顯示「正在放的是哪一首」：歌名平常從 data/apple-audio-map-v1.json 的 previewTrackName 拿；
+// 頻率光譜要顯示「正在放的是哪一首」：歌名平常從 data/apple-audio-map-v1.json 的 previewTrackName 拿；
 // 那裡沒記到的（多半是早期上架批次），用專輯編號跟蘋果查，拿試聽檔號對出是哪一首，存成 fly-songs.json { 雜湊: 歌名 }。
 // 用法：NODE_USE_ENV_PROXY=1 node batch-progress/tune-lab/fly-songs.mjs（已經查過的不會重查；查不到的記空字串，頁面就維持原樣不寫歌名）
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';

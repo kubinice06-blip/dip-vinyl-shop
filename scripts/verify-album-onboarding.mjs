@@ -26,6 +26,10 @@ const EXCEPTION_GENRES = new Set(['electronic', 'hardcore-7inch', 'asia-mini-alb
 // 外部識別硬規則（2026-07-24 起新開批次適用）：新卡一律記 release-group MBID，
 // 讓「當初指的是哪張碟」不再單點依賴 Apple collectionId。生效日之前的批次不回溯檢查。
 const MBID_RULE_EFFECTIVE = '2026-07-24';
+// Spotify 連結（2026-12-28 店主：「要 加進新增專輯的固定流程」）：每張都要查過、有結論。生效日之前的批次不回溯。
+const SPOTIFY_RULE_EFFECTIVE = '2026-12-28';
+const SPOTIFY_URL_RE = /^https:\/\/open\.spotify\.com\/album\/[A-Za-z0-9]{22}$/;
+const KV_BASE = process.env.DIP_SPLINK_KV || `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID || '3a23f905e8f31d91c85050f2ed304321'}/storage/kv/namespaces/5f65e74b17d644b68a3f542b08a5c105`;
 const MBID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const UPC_RE = /^\d{8,14}$/;
 const PREVIEW_SOURCES = new Set(['apple', 'youtube']);
@@ -217,6 +221,9 @@ const mbidRuleApplies = !batchDateMatch || batchDateMatch[1] >= MBID_RULE_EFFECT
 if (!Array.isArray(manifest?.albums) || manifest.albums.length === 0) err('manifest', 'albums 必須是非空陣列');
 
 const albums = Array.isArray(manifest?.albums) ? manifest.albums : [];
+// 批名寫法不一（2026-12-26-xxx、add-20261106-ml81），日期在哪裡都認；認不出來就當新批
+const anyDate = String(manifest?.batch || '').match(/(20\d{2})-?(\d{2})-?(\d{2})/);
+const spotifyRuleApplies = !anyDate || anyDate.slice(1).join('-') >= SPOTIFY_RULE_EFFECTIVE;
 const seen = new Set();
 const seenAlbumOnly = new Map();
 
@@ -361,6 +368,21 @@ for (let index = 0; index < albums.length; index++) {
     }
   }
 
+  // Spotify 連結（ALBUM_ONBOARDING §5.8）：scripts/spotify-link.mjs 會填這一欄，不要手寫
+  const sp = row?.spotify;
+  if (!isObj(sp)) { if (spotifyRuleApplies) err(label, '缺 spotify：先跑 node scripts/spotify-link.mjs <manifest>'); }
+  else if (sp.status === 'linked') {
+    if (!SPOTIFY_URL_RE.test(sp.url || '')) err(label, 'spotify.url 必須是 https://open.spotify.com/album/<22 碼>');
+    if (!validIso(sp.checkedAt)) err(label, 'spotify.checkedAt 必須是 ISO 日期');
+    const classical = (Array.isArray(row.genres) && row.genres.includes('classical')) || clean(row.composer);
+    if (classical && sp.reviewed !== true) err(label, '古典卡的 Spotify 連結必須人工審過是同一次錄音（spotify-link.mjs --decide）');
+  } else if (sp.status === 'none') {
+    if (clean(sp.url)) err(label, 'spotify.status=none 不可留 url');
+    if (charCount(sp.note) < 6) err(label, 'spotify.status=none 要寫查過什麼');
+  } else if (sp.status === 'review') err(label, 'Spotify 候選還沒人工審（spotify-link.mjs --show／--decide）');
+  else if (sp.status === 'deferred') warn(label, `Spotify 還沒查完（${sp.note || '額度用完'}），可以先上架，之後要補查`);
+  else err(label, `spotify.status 不支援：${sp.status}`);
+
   // 自我同名卡（2026-09-04 店主裁定放寬）：這條規則的目的是「證明配到的是哪一張碟」，
   // 試聽只是其中一種證據。rgMbid 釘住 release-group、或 §1 走完人工身分舉證，
   // 都已經把身分釘死；Apple 在該地區沒有這張碟不該讓資料完整的碟收不進來
@@ -467,7 +489,9 @@ if (publishedMode && errors.length === 0) {
         else if (entry[2] !== row.preview.url) err(label, '靜態地圖 previewUrl 與 manifest 不一致');
       } else {
         const status = staticPreviewStatus()[keyOf(row.artist, row.album)];
-        if (status !== row.preview.status) err(label, `${row.preview.status} 但 album_overrides 與 card-preview-status.js 皆無對應狀態`);
+        // 2026-12-23：Apple 沒有、之後補上覆核過的 YouTube 試聽的卡，狀態行改成 "youtube"（見 ALBUM_ONBOARDING.md §6），視同已處理。
+        const youtubeCovered = status === 'youtube' && ['unavailable', 'disabled'].includes(row.preview.status);
+        if (status !== row.preview.status && !youtubeCovered) err(label, `${row.preview.status} 但 album_overrides 與 card-preview-status.js 皆無對應狀態`);
       }
     }
 
@@ -483,6 +507,21 @@ if (publishedMode && errors.length === 0) {
     await checkUrl(row.cover.url, `${label} coverUrl`);
     if (row.preview.status === 'ready') await checkUrl(row.preview.url, `${label} previewUrl`);
   }
+}
+
+// Spotify 連結回讀（直接讀 KV：打後端 /spotify-search 會觸發搜尋）
+const spLinked = publishedMode && errors.length === 0 ? albums.filter(a => a.spotify?.status === 'linked') : [];
+if (spLinked.length && !process.env.CLOUDFLARE_API_TOKEN) warn('spotify', `沒有 CLOUDFLARE_API_TOKEN，${spLinked.length} 張的連結沒有回讀`);
+else for (let i = 0; i < spLinked.length; i += 100) {
+  const part = spLinked.slice(i, i + 100), kvKey = a => `cover6:${clean(a.artist).toLowerCase()}|${clean(a.album).toLowerCase()}`;
+  try {
+    const j = await (await fetch(KV_BASE + '/bulk/get', { method: 'POST', headers: { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ keys: part.map(kvKey) }), signal: AbortSignal.timeout(30000) })).json();
+    if (!j.success) throw new Error(JSON.stringify(j.errors));
+    for (const a of part) {
+      let v = j.result?.values?.[kvKey(a)]; try { if (typeof v === 'string') v = JSON.parse(v); } catch { v = null; }
+      if (v?.spotifyUrl !== a.spotify.url) err(`${a.artist} — ${a.album}`, `KV 的 Spotify 連結不一致（KV：${v?.spotifyUrl || '沒有'}）；剛寫完要隔 90 秒再驗，還沒寫就跑 spotify-link.mjs --write`);
+    }
+  } catch (error) { err('spotify KV 回讀', error.message); }
 }
 
 for (const message of warnings) console.warn(`WARN ${message}`);

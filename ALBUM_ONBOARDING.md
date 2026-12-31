@@ -11,7 +11,8 @@
 3. 一次頂點卡資格評估；不得因三軸高分自動升頂點。
 4. 經資料查證的繁體中文固定簡介，預生成進 Worker KV，不把現場 AI 生成當完成品。
 5. 經人工核對的固定試聽網址，或明確的 `unavailable`／`disabled` 狀態。
-6. `card_catalog`、簡介 KV、`album_overrides` 與 `seed_cards.json`／`apex_pool.json` 寫入完成並回讀一致。
+6. Spotify 連結查過、有結論（接好／查過沒有；額度用完可先上架、事後補，見 §5.8）。
+7. `card_catalog`、簡介 KV、`album_overrides` 與 `seed_cards.json`／`apex_pool.json` 寫入完成並回讀一致。
 
 任一項缺失就留在待處理批次，不得先上架。
 
@@ -58,6 +59,14 @@
       "text": "樂手以緊密的節奏組推動演奏，旋律線在克制與爆發之間展開。編曲保留充足空間，讓各聲部的音色與互動清楚浮現。作品重點落在動態控制、段落銜接與長時間累積出的張力。",
       "sourceUrls": ["https://...", "https://..."]
     },
+    "spotify": {
+      "status": "linked",
+      "url": "https://open.spotify.com/album/0000000000000000000000",
+      "via": "upc",
+      "reviewed": true,
+      "note": "演出者、年份、版權與卡片一致",
+      "checkedAt": "2026-12-28T12:00:00Z"
+    },
     "preview": {
       "status": "ready",
       "url": "https://...",
@@ -95,20 +104,27 @@
   2. 簡介 KV 用 `desc4:` 前綴（CJK 鍵）。
 - 三軸評分（Last.fm listeners）也要用串流拼法查，manifest 記錄實際查詢用名。
 
-### 0.6 古典特例：作曲家欄（2026-08-14 店主指定）
+### 0.6 古典特例：一張唱片三個主角（2026-08-14 店主指定，2026-12-25 補齊）
 
-古典卡的 `artist` 欄依慣例放**演奏者／指揮**（Karl Richter、Martha Argerich），作曲家寫在專輯名。
-但這樣卡片資訊欄看不出這是誰的作品，所以古典開特例：**作曲家另存一欄，前端獨立顯示**。
+作曲家、演奏家、這張錄音各有自己的欄位，故事也各放各的地方，不要混寫：
 
-- **儲存位置**：`seed_cards.json` 每列**第 8 欄**（index 7）、`apex_pool.json` 每列**第 5 欄**（index 4），
-  值為作曲家字串（如 `"J.S. Bach"`）。與年份（seed 第 7 欄／apex 第 4 欄）同一套載入路徑。
-- **向後相容**：既有 7,484 列維持 7 欄不動，只有需要的卡多帶第 8 欄。
-  前端 `COMPOSER_MAP` 讀不到就回空字串，`.cd-composer:empty` 自動收起，非古典卡版面零影響。
-- **不另開檔案**：卡池本體開場就會載入，同一個 URL 走瀏覽器快取，實質零額外請求，
-  也避免另一份檔案的同步問題（與年份欄當初的決策一致）。
-- `build-seed-genres.mjs` 用 `JSON.stringify(r)` 整列寫回、只改第 6 欄，第 8 欄會被保留。
-- **多作曲家的卡**（選輯型如 Stile Antico《Song of Songs》收 Palestrina／Lassus／Victoria）
-  填主要作曲家或留空，不要塞一長串。
+| 主角 | 放哪裡 | 故事寫在 |
+| --- | --- | --- |
+| 演奏者／指揮／樂團 | `artist` 欄 | 藝人介紹（§11） |
+| 作曲家 | seed **第 8 欄**，盤名開頭也寫（`Beethoven: Symphony no. 9`） | 作曲家介紹（同一條藝人介紹產線；卡片上「作曲：」那行點進去看） |
+| 這次錄音 | `album` 欄 | 專輯簡介（這次錄音怎麼來、跟別的版本差在哪；曲子背景最多一句） |
+
+- 前台（2026-12-26 起）：古典卡的專輯頁、抽卡結果、專輯介紹小視窗都有「演出：」「作曲：」兩行，點開的小視窗標題寫
+  「演出者介紹」或「作曲家介紹」。第 8 欄沒填就只剩一行沒標示的藝人名；作曲家本人掛名的標「作曲：」（`index.html` 的 `creditHtml`）。
+- **`artist` 欄不放作曲家**，除非是本人演奏或指揮（Chávez、Philip Glass、坂本龍一）。本人掛名的不填第 8 欄。
+  查不到是誰演的卡不上架。
+- **第 8 欄必填**，用 `data/composers.txt` 的短名（`J.S. Bach`、`Shostakovich`）；兩位以上用 ` / ` 隔開，全部列出。
+  真的列不完的合輯（一張十幾位）才留空。
+- 新作曲家先在 `data/composers.txt` 加一行（短名｜全名｜中文名｜時期｜別名｜旗標），時期就是曲風樹第二層；
+  沒有介紹的跟新藝人一起補（§11）。
+- 改完跑 `node scripts/build-composers.mjs --write`（查漏填、寫法不一、作曲家誤掛藝人欄）和
+  `node scripts/build-classical-works.mjs --write`（同一首曲子的不同版本會在卡片上互相連結，認盤名）。
+- 同一個人用兩種名字（坂本龍一／Ryuichi Sakamoto）只留一種，照 §0.5。
 
 ### 0.7 古典三軸與 pearl 特例（2026-08-14 店主核定）
 
@@ -404,16 +420,41 @@ Last.fm listeners 只當報警。補充三條口徑（重評線定案）：
   本節針對 `primary-type=Compilation`（或 MB 判為合輯而先前被擋）的條目。
 - 其餘流程（封面、三軸、頂點評估、固定簡介、固定試聽、published gate）與正規專輯完全相同。
 
+### 5.8 Spotify 連結（2026-12-28 店主指示：「要 加進新增專輯的固定流程」）
+
+起因：這一步原本沒有，12-26 上架約 550 張，464 張的 Spotify 按鈕是灰的。
+
+manifest 寫好、**選試聽曲之前**跑（§6 選最紅那首要靠 Spotify 連結）。`spotify` 欄由腳本填，不要手寫：
+
+```bash
+node scripts/spotify-link.mjs <manifest.json>                    # 找；一次最多 8 分鐘，沒查完就重跑
+node scripts/spotify-link.mjs <manifest.json> --show             # 看待審的：版權、演出者、曲目、卡片簡介
+node scripts/spotify-link.mjs <manifest.json> --decide=裁定.json  # [{"n":3,"id":"專輯 id"｜"none"｜"retry","why":"理由"}]
+node scripts/spotify-link.mjs <manifest.json> --write            # 寫 KV；在 §8 第 2 步，寫 seed 之前
+```
+
+- **自動收的條件**：盤名與歌手完全相同，而且沒有疑點（合輯、單曲、年份不對、同名短名等）。其他都進人工審。
+- **古典一律人工審**：要是卡片那一次錄音。看版權的 ℗ 年份與廠牌、每軌演出者、曲目。同曲重錄、只有第一集、現場盤、混音盤都不收；
+  盒裝或二合一有完整收進那張、錄音也相同的可以收。
+- 候選都不對：確定沒有就 `none`，想再找別的就 `retry`（退掉的不會再出現）。自己找到的 id 也可以直接填。
+- `preview.appleCollectionName` 要填：Spotify 用的是唱片公司的正式盤名，古典還常把作曲家掛成歌手，用卡片盤名多半搜不到。
+- **查過沒有的也會寫 KV**，後端才不會在有人看卡時自己再搜一次、配錯。
+- **額度**：跟正式站共用，一天約 1,000 次；上架加補缺口合計一天別超過 600 次。一張約 1～3 次，`--budget` 預設 300。
+  用完的卡標 `deferred`，不擋上架，隔天用同一個指令補查，再 `--write`。
+- 結論存在 `batch-progress/spotify-links/<批>.json`，**要跟著提交**。每次開新批次前先跑 `node scripts/spotify-link.mjs --pending`，把前面沒收尾的補完。
+- 走 `onboard-wave.sh` 的：先 `PREP_ONLY=1` 建 manifest，跑完上面的找與審，再正式跑；寫回結論和寫 KV 它會自己做。
+- 少套件時，腳本會印出安裝指令。
+
 ### 6. 固定試聽
 
 - 優先 Apple 可直接播放的預覽音檔；其次 YouTube Music 官方 Album playlist；再其次經人工核對的完整專輯影片。
-- **試聽一律播該盤最紅的那首（2026-11-05 店主：「試聽播出時都是播在該專輯最紅的歌」）**：不再取第一軌。
+- **試聽一律播該盤的主打／最紅那首（2026-11-05、12-25 店主：「最好都是播放專輯主打歌以及最紅的播放次數最高的那首」）**：不取第一軌。
   manifest 的 Apple ready 條目寫好（`storefront`＋`appleCollectionId`）後、`--write-preview` 之前，跑
-  `node scripts/popular-preview.mjs manifest <manifest.json>`，它會在同一 collectionId、同一商店內換成最紅那首，
-  並寫 `preview.trackName`／`preview.popularity`（來源）。熱度：Deezer 單曲 rank（專輯曲目＋藝人熱門榜，同曲取所有版本最高）
-  為主；Deezer 對不到的退回 Apple Music 專輯頁熱門星號；都沒有才保留原曲（原曲是 60 秒以下前奏時換第一首 ≥90 秒的正曲）。
-  demo／live／remix 等變體與 60 秒以下短曲只在別無選擇時才選。Apple 30 秒片段的起點由 Apple 決定，前台改不了。
-  全卡池重掃見 `batch-progress/preview-popular-20261105/`。
+  `node scripts/popular-preview.mjs manifest <manifest.json>`，它會在同一 collectionId、同一商店內換歌，
+  並寫 `preview.trackName`／`preview.popularity`（來源）。順序：Spotify 藝人目前熱門前 5 首裡屬於這張、播放次數最高的
+  （manifest 要有 `open.spotify.com/album/…` 連結才查得到）→ Deezer rank＋Apple 星號＋標題曲＋介紹提到的歌合併評分 → 星號 → 標題曲。
+  訪談、解說不播；現場／demo／附贈曲只在整張都是那種錄音時才播。Apple 30 秒片段的起點由 Apple 決定，前台改不了。
+  規則與準確度見 `batch-progress/preview-lead-20261225/rulings.md`。
 - 必須同時核對藝人、專輯、版本，並實際確認網址 HTTP 2xx／3xx。
 - **版本核對必須包含 Apple 的 `collectionExplicitness`（2026-08-23 增列）**：同一張碟在 Apple
   常有**同名、同曲數、曲序也一致**的雙胞胎條目，一筆 `explicit`、一筆 `cleaned`（消音淨化版），
@@ -423,11 +464,25 @@ Last.fm listeners 只當報警。補充三條口徑（重評線定案）：
   搖滾批 217 張則為 0），見 `audits/cleaned-previews-hiphop.md`。
 - **兩條等價寫入路徑，擇一即可**（2026-07-22 店主確認靜態路徑為預設，不需後台人工操作）：
   1. **靜態路徑（預設）**：ready → 寫進 `data/apple-audio-map-v1.json` 並重建 `data/apple-audio-runtime-v1.json`（鍵＝`appleAudioKey` 正規化，值＝`[storefront, collectionId, previewUrl]`，僅限 Apple .m4a 直連）；unavailable／disabled → 追加進 `card-preview-status.js`。git push 即生效。
-  2. **後台路徑**：經 admin.html 批次工具寫 `album_overrides.previewUrl`／`previewStatus`。YouTube 連結只能走這條（靜態地圖不收）。
-- 驗證器兩條都認：`album_overrides` 有文件就比對文件，否則回讀靜態地圖／狀態檔。
+  2. **後台路徑**：經 admin.html 批次工具寫 `album_overrides.previewUrl`／`previewStatus`。
+  3. **YouTube 靜態索引（2026-12-23 起；店主：「確保所有專輯都能試聽 可以掛上yt音樂連結（照之前的方式 避免掛到live版之類的）」）**：
+     Apple 確定沒有的卡，寫進 `data/youtube-preview-runtime-v1.json`（鍵同 `appleAudioKey`，值＝`[OLAK 專輯清單 ID, 最紅那首影片 ID, 秒數, 曲名]`；
+     整張專輯影片第 1 欄留空），並把 `card-preview-status.js` 那張卡標 `"youtube"`。
+     來源＝正式站 Worker `/yt-music-link`（官方 Album playlist 優先、≥20 分鐘 Full Album 影片其次；最紅那首＝YouTube Data API 依觀看數），
+     再經 `batch-progress/media-gaps-20261223/yt-classify.mjs` 本機複驗（自我同名、精選／現場／重錄字樣、二合一、類型、年份、
+     最紅那首是否在 Spotify 那張的曲目裡）分成直接收／直接退／送審，送審走 judge＋反方兩審。古典卡、固定連結標題對不上的、三盲鼠一律送審；
+     審核結論綁定當時審的那個 YouTube 來源，來源換了就重審。建置：`yt-build.mjs`（也會同步狀態檔；轉成 `"youtube"` 前的原狀態記在
+     `yt-status-prev.json`，退回時照原樣還原）。**YouTube 索引不收 Apple 有的卡**（播放器的 Apple 索引若一時沒載完，才不會先播到 YouTube）。
+     播放器：Apple 索引優先；沒有才播這份索引的「最紅那首 30 秒」（iframe；桌機有淡入淡出，**iPhone 上 iframe 音量控不了、沒有淡入淡出**，
+     且每次造訪第一次要點一下解鎖，代碼 Y2）。對戰／Roguelike（`itunes-only`）照舊不播 YouTube，`"youtube"` 狀態的卡在那兩頁跳過。
+     Apple 之後配上的卡，`pv-apply` 會自動把它從 YouTube 索引拿掉、`"youtube"` 狀態行也拿掉（Apple 優先）。
+     改藝人名時 YouTube 索引的鍵也要跟著改：`inventory.mjs` → `yt-resolve.mjs --only=<新名>` → `yt-build.mjs`（索引鍵出自解析列，只重跑 yt-build 改不了名）。
+     三盲鼠等店主 `disabled` 的卡轉成 `"youtube"` 後，原值留在 `yt-status-prev.json`，Apple 管線（gapset、pv-apply）照它把這些卡仍當 disabled。
+- 驗證器兩條都認：`album_overrides` 有文件就比對文件，否則回讀靜態地圖／狀態檔（`"youtube"` 視同已處理 unavailable／disabled）。
 - 查過但無可靠來源：`previewStatus=unavailable`，不留 URL。
 - 明確不提供試聽：`previewStatus=disabled`，不留 URL。
-- 不可為了提高命中率接受疑似配對。以上三種狀態都代表前端 `fixedOnly`，不得再即時搜尋 provider。
+- 不可為了提高命中率接受疑似配對。以上三種狀態都代表前端 `fixedOnly`，不得再即時搜尋 provider
+  （`"youtube"` 也一樣：播放器只讀 YouTube 靜態索引，不即時搜尋 Apple／YouTube）。
 
 ### 7. Prepare gate
 
@@ -451,6 +506,8 @@ node scripts/verify-album-onboarding.mjs <manifest.json>
    npx -y wrangler@4 kv bulk put <kv-bulk.json> --namespace-id 5f65e74b17d644b68a3f542b08a5c105 --remote
    ```
 
+   接著寫 Spotify 連結：`node scripts/spotify-link.mjs <manifest.json> --write`（§5.8）。KV 已有不同連結時它會停下來，看過確定才加 `--overwrite`。
+
 3. `album_overrides`：固定試聽／負面狀態，以及經明確採用的頂點 tier。
 4. 回讀上述三處，確認內容與 manifest 一致。
 5. **最後**才追加 `seed_cards.json`；若本次明確採用頂點卡則改寫 `apex_pool.json`。這一步是上架開關。
@@ -466,13 +523,20 @@ node scripts/verify-album-onboarding.mjs <manifest.json>
 node scripts/verify-album-onboarding.mjs <manifest.json> --published
 ```
 
-此模式會驗 seed／apex membership、Firestore `card_catalog`、`album_overrides`、固定簡介快取，以及封面／試聽網址的實際 HTTP 狀態。全部通過才可 commit／push。
+此模式會驗 seed／apex membership、Firestore `card_catalog`、`album_overrides`、固定簡介快取、KV 的 Spotify 連結（寫完隔 90 秒再驗），以及封面／試聽網址的實際 HTTP 狀態。全部通過才可 commit／push。
 
 ### 10. 收尾
 
 - 更新 `PROJECT_MEMORY.md` 最上方紀錄批次數量、頂點判定、固定試聽分布與驗證結果。
 - 提交前再 fetch；只暫存本次檔案，直接 push `main`。
-- 回報「候選／排除／一般卡／頂點候選／ready／unavailable／disabled」數量，不用模糊的「大約完成」。
+- 回報「候選／排除／一般卡／頂點候選／ready／unavailable／disabled／Spotify 接好・沒有・待補」數量，不用模糊的「大約完成」。
+
+### 10.5 頻率光譜的小表（2026-12-23 起）
+
+頻率光譜（`dip-tune-fly.js`）的封面縮圖、那句介紹、歌名來自 `batch-progress/tune-lab/fly-record.json`／`fly-songs.json`，
+部署時切成小檔；**試聽網址與三軸座標不用管**，部署時直接讀正式資料。新卡不在紀錄檔裡不會壞（星圖會自己去查封面、那句留白），
+但**改過封面或介紹的卡**，星圖上的縮圖與那句會停在舊的。上架或改完一批後照 `batch-progress/tune-lab/fly-record.mjs` 開頭的步驟重跑
+（只讀 Firestore／KV，不寫），小批可以攢著一起跑。
 
 ### 11. 藝人介紹（2026-10-13 店主指示：新增專輯要同時新增藝人介紹）
 
@@ -484,6 +548,7 @@ node scripts/verify-album-onboarding.mjs <manifest.json> --published
 3. 照 `.claude/skills/dip-artist-intro/SKILL.md` 跑：萃取 → 維基預抓 → 補洞 4 組 → 寫作 2 組 → `qa-artist.mjs` →
    主線逐位審 → alias → issues → `scripts/build-artist-intros.mjs`。
 4. 素材不足 thin 門檻的照該線規則 `skipped`，不硬寫。藝人介紹線不改卡池與專輯簡介。
+5. 古典批次另外檢查 `data/composers.txt` 新加的作曲家（用全名查），沒有介紹的一起排進同一批。
 
 7. 接著執行 `node scripts/build-genre-tree.mjs --write` 更新曲風樹與卡片歸屬；搖滾批次先跑 `node scripts/build-asia-country-map.mjs`，
    把「待裁定」的亞洲藝人國別手寫進 `rock-asia-country-map.json`（日亞搖滾第三層靠它），再 `--write`；樹寫完再跑 `node scripts/build-draw-covers.mjs --pull --write` 更新抽卡動畫的分類封面池（`draw-covers/`）

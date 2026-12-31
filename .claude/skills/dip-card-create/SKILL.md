@@ -7,7 +7,7 @@ description: One-line entry point for adding album cards to dip vinyl — accept
 
 輸入一個或複數個藝人／專輯／兩者組合／曲風延伸請求，走完「候選 → 身分 → 封面 → 三軸 →
 簡介產線 → 頂點與試聽 → 寫入 → 驗收」全程。**完成定義以 `dip-vinyl-shop/ALBUM_ONBOARDING.md` 為準**，
-封面、三軸、頂點判定、固定簡介、固定試聽／無來源狀態缺一不可，不得先上 seed 再補其他資料。
+封面、三軸、頂點判定、固定簡介、Spotify 連結、固定試聽／無來源狀態缺一不可，不得先上 seed 再補其他資料。
 
 **與既有兩條產線的分工**：
 - 底層腳本沿用 `dip-card-pool-expand/scripts/`（1／1b／1c 清單、2 封面、2b 評分排序、3 三軸、
@@ -113,6 +113,9 @@ node fix-spacing.mjs batches/output/… [--write]
 
 - 頂點卡逐張評估（hall 經典共識／pearl listeners 有效且 <300／heresy 極端難入耳證據），
   三軸 5 或 legendary **不自動升格**。
+- **Spotify 連結（2026-12-28 起必做，排在選試聽曲之前）**：`node scripts/spotify-link.mjs <manifest.json>` 找 →
+  `--show` 逐張審（古典一律要核對是同一次錄音）→ `--decide`。額度用完的標 `deferred`，可先上架、隔天補。規則見 `ALBUM_ONBOARDING.md` §5.8。
+  開工前先跑 `--pending`，把前幾批沒收尾的補完。
 - 試聽：`/yt-music-link` 查找＋人工核對（只接受 Apple 直連、YT Music album playlist、完整專輯影片）。
   **Apple ready 一律播最紅那首**：manifest 寫好後跑 `node scripts/popular-preview.mjs manifest <manifest.json>`
   （換成同一 collectionId 內最紅的曲目，見 `ALBUM_ONBOARDING.md` §6），再 `--write-preview`。
@@ -127,6 +130,7 @@ node fix-spacing.mjs batches/output/… [--write]
 node dip-vinyl-shop/scripts/verify-album-onboarding.mjs <manifest> # prepare gate，0 error
 node dip-card-pool-expand/scripts/4-prewarm-covers.mjs … --dry     # card_catalog 預熱（先乾跑）
 npx -y wrangler@4 kv bulk put batches/add-…-kv.json --namespace-id 5f65e74b17d644b68a3f542b08a5c105 --remote
+node dip-vinyl-shop/scripts/spotify-link.mjs <manifest> --write    # Spotify 連結寫 KV（seed 之前）
 node verify-kv.mjs add-YYYYMMDD          # 逐字回讀；wrangler 要親眼看到 Success!
 # seed_cards.json / apex_pool.json 最後才寫（曝光開關；單行壓縮格式用字串替換，勿 re-stringify）
 node dip-vinyl-shop/scripts/build-seed-genres.mjs
@@ -135,7 +139,7 @@ node dip-vinyl-shop/scripts/verify-album-onboarding.mjs <manifest> --published
 
 收尾：`PROJECT_MEMORY.md` 逐次改動記錄最上方補一筆（CRLF 保留）、`git status --short` 只提交
 本次相關檔案、`git fetch origin` 確認無分歧後 push（不需事先問店主）、回報精確數量
-（候選／排除／一般卡／頂點／preview ready･unavailable･disabled）。
+（候選／排除／一般卡／頂點／preview ready･unavailable･disabled／Spotify 接好･沒有･待補）。
 
 **接著補藝人介紹**（2026-10-13 店主指示）：本批藝人中還沒有介紹、也沒排隊的，補名冊、切 `ar-d-xxx`，
 照 `dip-artist-intro` skill 跑完再收工（`ALBUM_ONBOARDING.md` §11）。

@@ -1,0 +1,5 @@
+// 新規則 vs 現況：抽樣看
+import fs from 'node:fs';import {D,map,apple,dz,amp,extra,ready,settled} from './load.mjs';import {choose} from '/home/user/dip-vinyl-shop/scripts/popular-preview.mjs';
+const st={},ch={};const S={};let n=0;for(const k of ready()){if(!settled(k)&&!process.argv.includes('--all'))continue;n++;const e=map[k];const r=choose(apple.get(k),dz.get(k).rows,amp.get(k)?.stars,e.previewUrl,extra(k));st[r.source]=(st[r.source]||0)+1;if(!r.track||r.track.name===e.previewTrackName)continue;ch[r.source]=(ch[r.source]||0)+1;(S[r.source]??=[]).push(`${e.artist} — ${e.album} | ${e.previewTrackName} → ${r.track.name} (${r.rank??''} ×${r.margin??''})`)}
+console.log(n,JSON.stringify(st),'\nchanged',JSON.stringify(ch));const m=+(process.argv.find(x=>/^--n=/.test(x))||'--n=14').slice(4);for(const[s,l]of Object.entries(S)){console.log('\n## '+s+' '+l.length);console.log(l.filter((_,i)=>i%Math.max(1,Math.floor(l.length/m))===0).slice(0,m).join('\n'))}
+const k='malwaldron\0leftalone';if(dz.has(k)&&apple.has(k)){const r=choose(apple.get(k),dz.get(k).rows,amp.get(k)?.stars,map[k].previewUrl,extra(k));console.log('\nLEFT ALONE →',r.track?.name,r.source,r.rank)}

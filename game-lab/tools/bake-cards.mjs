@@ -37,7 +37,7 @@
 //   不烘平台連結（唱片資訊退回搜尋）、不打網路驗封面試聽（pool5k check.md 逐張驗過；改名單＝回 pool5k 工具重產、重跑 pool5k/tools/check.mjs）。
 //   擋（任一條 exit 1、不寫檔）：MISSING-IN-SEED、POOL-APEX（seed 有 tier）、POOL-DUP-CORE（撞核心 catalogId）、POOL-DUP、NO-TUNE、POOL-REGION、POOL-STARS、
 //     POOL-BIN（沒有這個箱）、POOL-BIN-RULE（箱子規則；subs 從 card-subgenres 現算）、POOL-RARITY（FEATURE 只能史詩／傳奇、其他只能普通／稀有／獨特）、
-//     POOL-COVER-HOST（rewrite 後 https 且主機是 coverartarchive.org／is1–5-ssl.mzstatic.com／i.scdn.co）、POOL-PREVIEW（https://audio-ssl.itunes.apple.com/）、POOL-MEDIA-CODE。
+//     POOL-COVER-HOST（rewrite 後 https 且主機是 coverartarchive.org／is1–5-ssl.mzstatic.com／i.scdn.co／cdn-images.dzcdn.net／dipvinyl.tw；2026-12-25 加後兩個：主站換封面用到，兩邊都准跨站讀圖）、POOL-PREVIEW（https://audio-ssl.itunes.apple.com/）、POOL-MEDIA-CODE。
 //
 // 卡片 id（第 B 波 SPEC-B §1.1，2026-11-16）：一律是主站 catalogId＝(藝人+'|'+專輯).toLowerCase()、斜線換連字號（＝主站 cardIdOf、Firestore 唱片櫃文件 id）。
 //   之前的 id 是舊 slug（oldSlug，下面；只留給 migrate-ids.mjs／content.js C.legacyIds 當舊存檔對照）。下面說的「卡片 id」都是 catalogId：
@@ -294,7 +294,7 @@ function coverOf(k) {
 }
 const previewCode = u => String(u || '').indexOf(PREVIEW_BASE) === 0 ? u.slice(PREVIEW_BASE.length) : String(u || '');
 const previewOf = k => !k ? '' : /^https:\/\//.test(k) ? k : PREVIEW_BASE + k;
-const COVER_HOST = /^(coverartarchive\.org|is[1-5]-ssl\.mzstatic\.com|i\.scdn\.co)$/;
+const COVER_HOST = /^(coverartarchive\.org|is[1-5]-ssl\.mzstatic\.com|i\.scdn\.co|cdn-images\.dzcdn\.net|dipvinyl\.tw)$/;
 function bakePool() {
   const probs = [];
   const rows = Array.isArray(POOL_LIST.rows) ? POOL_LIST.rows : [];
@@ -571,6 +571,8 @@ function bandcampMatches(url, artist, album) {
 const LINK_OVERRIDES = {
   // 審查 11-13：/bandcamp-search 回的 themilesdavisquintet.bandcamp.com 是第三方的 50 週年 K2 CD 再版頁，不是原版、也不是唱片公司官方
   "miles davis|cookin' with the miles davis quintet": { bandcampUrl: '' },
+  // 2026-12-24 Bandcamp 連結稽核（batch-progress/genre-reps/bandcamp-links.json）：搜回來的 orbita86 是另一個人，不是 Orbital
+  'orbital|blue album': { bandcampUrl: '' },
   // 11-17 稽核（batch-progress/spotify-fallback-20261117；#467）：KV 沒有、主線判讀為同一錄音的，固定保留
   'goblin|profondo rosso': { spotifyUrl: 'https://open.spotify.com/album/2NoDQ9XSGdio43xMKm6rM8' },
   'glenn gould & leonard bernstein|brahms: piano concerto no. 1 (1962)': { spotifyUrl: 'https://open.spotify.com/album/4SDwjgfk4ZSdDEt9k96thp' },

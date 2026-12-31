@@ -1,0 +1,6 @@
+import fs from 'node:fs';import {itOf,D,map,apple,dz,amp,extra,ready} from './load.mjs';import {songGroups} from '/home/user/dip-vinyl-shop/scripts/popular-preview.mjs';
+const out=[];const t0=Date.now();const only=process.argv[2]==='--cal'?new Set(JSON.parse(fs.readFileSync(D+'amp-cal.json'))):null;for(const k of ready()){if(only&&!only.has(k))continue;if(process.argv[2]==='--starred'&&!amp.has(k))continue;const e=map[k];const {cand,deezerOk,boxLike}=songGroups(apple.get(k).tracks,dz.get(k).rows,amp.get(k)?.stars,extra(k));if(cand.length<2||!deezerOk)continue;const top=Math.max(...cand.map(x=>x.sp));if(!top)continue;
+const cur=cand.findIndex(x=>x.items.some(i=>i.t.url===e.previewUrl||i.t.id===e.previewTrackId));
+out.push({k,truth:cand.findIndex(x=>x.sp===top),cur,starred:amp.has(k),it:!!itOf(e)?.r?.length,c:cand.map(x=>[x.dz||0,+x.title,x.desc,+x.star,x.pos,x.g,x.it||0,+(x.items.some(i=>i.t.url===e.previewUrl||i.t.id===e.previewTrackId)),+!!x.only])})}
+fs.writeFileSync(D+'fit.json',JSON.stringify(out));console.log('usable',out.length,'cur right',out.filter(x=>x.cur===x.truth).length,'with stars',out.filter(x=>x.starred).length,(Date.now()-t0)+'ms');
+const need=out.filter(x=>!x.starred).map(x=>x.k).filter((_,i)=>i%2===0).slice(0,350);if(!fs.existsSync(D+'amp-cal.json'))fs.writeFileSync(D+'amp-cal.json',JSON.stringify(need));

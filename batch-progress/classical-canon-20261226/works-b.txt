@@ -1,0 +1,333 @@
+# 名曲表（浪漫～20 世紀）。欄位同 works-a.txt
+rossini.barbiere|Rossini|《塞維亞理髮師》|barbiere|barbiere|
+rossini.overtures|Rossini|序曲集（《威廉泰爾》《鵲賊》）|overture|sinfonia|overtures|
+rossini.cenerentola|Rossini|《灰姑娘》|cenerentola|cenerentola|
+rossini.stabat|Rossini|《聖母悼歌》|stabat|stabat|
+rossini.semiramide|Rossini|《賽密拉米德》|semiramide|semiramide|
+donizetti.lucia|Donizetti|《拉美莫爾的露琪亞》|lucia|lucia|
+donizetti.elisir|Donizetti|《愛情靈藥》（《偷灑一滴淚》）|furtiva lagrima|elisir|elisir|
+donizetti.fille|Donizetti|《聯隊之花》|fille du regiment|ah! ?mes amis|fille|
+donizetti.pasquale|Donizetti|《唐・帕斯夸雷》|pasquale|pasquale|
+donizetti.queens|Donizetti|都鐸三女王歌劇||queens|
+bellini.norma|Bellini|《諾瑪》（《聖潔的女神》）|norma|casta diva|norma|
+bellini.sonnambula|Bellini|《夢遊女》|sonnambula|sonnambula|
+bellini.puritani|Bellini|《清教徒》|puritani|puritani|
+berlioz.fantastique|Berlioz|《幻想交響曲》|fantastique|fantastique|
+berlioz.harold|Berlioz|《哈洛德在義大利》|harold|harold|
+berlioz.troyens|Berlioz|《特洛伊人》|troyens|les troyens$|
+berlioz.requiem|Berlioz|《安魂曲》|requiem|messe des morts|
+berlioz.nuits|Berlioz|《夏夜》|nuits d'ete|nuits d'ete|
+berlioz.carnaval|Berlioz|《羅馬狂歡節》序曲|carnaval romain|roman carnival|carnaval romain|overtures|
+berlioz.romeo|Berlioz|《羅密歐與茱麗葉》|romeo|romeo|
+adam.giselle|Adam|芭蕾《吉賽爾》|giselle|giselle|
+adam.noel|Adam|《聖善夜》（O Holy Night）|o holy night|cantique de noel|minuit,? chretiens|noel|
+mendelssohn.vc|Mendelssohn|小提琴協奏曲|violin concerto|violin concerto|
+mendelssohn.pc|Mendelssohn|鋼琴協奏曲|piano concerto|concerto no|piano concertos|
+mendelssohn.scottish|Mendelssohn|第三號交響曲《蘇格蘭》|scottish|symphony no\. ?3|symphonies|
+mendelssohn.italian|Mendelssohn|第四號交響曲《義大利》|italian|symphony no\. ?4|symphonies|
+mendelssohn.hebrides|Mendelssohn|《芬加爾洞窟》序曲|hebrides|fingal|hebrides|
+mendelssohn.midsummer|Mendelssohn|《仲夏夜之夢》（《結婚進行曲》）|midsummer|sommernacht|midsummer|
+mendelssohn.octet|Mendelssohn|八重奏|octet|octet|
+mendelssohn.trio|Mendelssohn|第一號鋼琴三重奏|trio|piano trio|
+mendelssohn.quartets|Mendelssohn|弦樂四重奏|quartet|string quartets|
+mendelssohn.lieder|Mendelssohn|《無言歌》（《春之歌》）|songs? without words|lieder ohne worte|songs without words|
+mendelssohn.wings|Mendelssohn|《乘著歌聲的翅膀》|flugeln des gesanges|wings of song|lieder$|
+mendelssohn.elijah|Mendelssohn|《以利亞》|elijah|elias|elijah|elias|
+chopin.pc1|Chopin|第一號鋼琴協奏曲|concerto no\. ?1|piano concerto no\. 1|piano concertos|
+chopin.pc2|Chopin|第二號鋼琴協奏曲|concerto no\. ?2|piano concerto no\. 2|piano concertos|
+chopin.nocturnes|Chopin|夜曲|nocturne|nocturnes|
+chopin.ballades|Chopin|敘事曲|ballade|ballades|
+chopin.scherzos|Chopin|詼諧曲|scherzo|scherzo|
+chopin.etudes|Chopin|練習曲（《離別》《革命》《黑鍵》）|etude|etudes|
+chopin.preludes|Chopin|二十四首前奏曲（《雨滴》）|prelude|preludes|Martha Argerich~24 Préludes, op. 28
+chopin.waltzes|Chopin|圓舞曲（《小狗》）|waltz|valse|waltzes|
+chopin.polonaises|Chopin|波蘭舞曲（《英雄》《軍隊》）|polonaise|polonaises|
+chopin.mazurkas|Chopin|馬厝卡舞曲|mazurka|mazurkas|
+chopin.s2|Chopin|第二號奏鳴曲《送葬》|sonata no\. ?2|piano sonata no\. 2|
+chopin.s3|Chopin|第三號奏鳴曲|sonata no\. ?3|sonata no\. 3|sonatas 2 & 3|
+chopin.barcarolle|Chopin|《船歌》《搖籃曲》|barcarolle|berceuse|barcarolle|
+chopin.fi|Chopin|《幻想即興曲》|fantaisie-? ?impromptu|impromptus|
+chopin.cello|Chopin|大提琴奏鳴曲|cello|cello sonata|
+schumann.kinder|Schumann|《兒時情景》（《夢幻曲》）|kinderszenen|traumerei|kinderszenen|
+schumann.jugend|Schumann|《少年曲集》（《快樂的農夫》）|album fur die jugend|album for the young|frohlicher landmann|jugend|
+schumann.kreis|Schumann|《克萊斯勒魂》|kreisleriana|kreisleriana|
+schumann.fantasie|Schumann|C 大調幻想曲|fantas.*op\. ?17|fantas.*c major|fantasie|
+schumann.carnaval|Schumann|《狂歡節》|carnaval,? op|carnaval|
+schumann.symetudes|Schumann|《交響練習曲》|symphoni.* etu?des?|etudes symphoniques|symphonic etudes|
+schumann.wald|Schumann|《森林情景》（《預言鳥》）|waldszenen|vogel als prophet|waldszenen|
+schumann.david|Schumann|《大衛同盟舞曲》|davidsbundler|davidsbundler|
+schumann.pc|Schumann|鋼琴協奏曲|piano concerto|concerto .*54|piano concertos?$|
+schumann.cc|Schumann|大提琴協奏曲|cello concerto|129|cello concerto|
+schumann.quintet|Schumann|鋼琴五重奏|quintet|piano quintet|
+schumann.sym|Schumann|交響曲（《春》《萊茵》）|symphony no|symphonies|
+schumann.dichter|Schumann|《詩人之戀》|dichterliebe|dichterliebe|
+schumann.frauen|Schumann|《女人的愛與生命》|frauenliebe|frauenliebe|
+schumann.liederkreis|Schumann|《歌集》作品 24、39 與《獻詞》|liederkreis|widmung|liederkreis|alle lieder|
+schumann.romances|Schumann|三首浪漫曲（雙簧管）|romanzen|romances|romances|
+liszt.pc|Liszt|第一、二號鋼琴協奏曲|concerto no|piano concerto|
+liszt.totentanz|Liszt|《死之舞》|totentanz|totentanz|
+liszt.sonata|Liszt|B 小調奏鳴曲|sonata|sonata|
+liszt.rhapsodies|Liszt|《匈牙利狂想曲》|rhapsod|rhapsodies|
+liszt.annees|Liszt|《巡禮之年》|annees|annees|
+liszt.trans|Liszt|《超技練習曲》|transcend|mazeppa|transcendental|Daniil Trifonov~Transcendental (Liszt)
+liszt.campanella|Liszt|《鐘》|campanella|campanella|Daniil Trifonov~Transcendental (Liszt)
+liszt.liebestraum|Liszt|《愛之夢》|liebestr|liebestr|
+liszt.mephisto|Liszt|《梅菲斯特圓舞曲》|mephisto|mephisto|
+liszt.consolation|Liszt|《安慰曲》《嘆息》|consolation|sospiro|consolation|
+liszt.preludes|Liszt|交響詩《前奏曲》|les preludes|les preludes|
+liszt.faust|Liszt|《浮士德交響曲》|faust|faust|
+wagner.ring|Wagner|《尼貝龍指環》（《女武神的騎行》）|walkure|gotterdammerung|rheingold|ring|
+wagner.tristan|Wagner|《崔斯坦與伊索德》|tristan|tristan|
+wagner.parsifal|Wagner|《帕西法爾》|parsifal|parsifal|
+wagner.meister|Wagner|《紐倫堡的名歌手》|meistersinger|meistersinger|
+wagner.hollander|Wagner|《漂泊的荷蘭人》|hollander|hollander|
+wagner.lohengrin|Wagner|《羅恩格林》（《結婚進行曲》）|lohengrin|lohengrin|
+wagner.tannhauser|Wagner|《唐懷瑟》|tannhauser|tannhauser|
+wagner.idyll|Wagner|《齊格飛牧歌》|idyll|idyll|
+wagner.overtures|Wagner|序曲與前奏曲集|vorspiel|overture|prelude|orchestral|preludes|overtures|
+wagner.wesendonck|Wagner|《魏森東克之歌》|wesendonck|wesendonck|
+verdi.requiem|Verdi|《安魂曲》|requiem|dies irae|requiem|
+verdi.traviata|Verdi|《茶花女》（《飲酒歌》）|traviata|libiamo|traviata|
+verdi.rigoletto|Verdi|《弄臣》（《善變的女人》）|rigoletto|donna e mobile|rigoletto|
+verdi.trovatore|Verdi|《遊唱詩人》|trovatore|trovatore|
+verdi.aida|Verdi|《阿伊達》（《凱旋進行曲》）|aida|aida|
+verdi.otello|Verdi|《奧泰羅》|otello|otello|
+verdi.falstaff|Verdi|《法斯塔夫》|falstaff|falstaff|
+verdi.carlo|Verdi|《唐卡洛》|don carlo|don carlo|
+verdi.ballo|Verdi|《化妝舞會》|ballo in maschera|ballo|
+verdi.nabucco|Verdi|《拿布果》（《飛吧，思想》）|nabucco|va,? pensiero|nabucco|
+verdi.macbeth|Verdi|《馬克白》|macbeth|macbeth|
+verdi.boccanegra|Verdi|《西蒙・波卡涅拉》|boccanegra|boccanegra|
+verdi.forza|Verdi|《命運之力》|forza del destino|forza|
+verdi.choruses|Verdi|歌劇合唱曲集|coro|chorus|va,? pensiero|choruses|
+alkan.solo|Alkan|鋼琴獨奏協奏曲||concerto|
+gounod.faust|Gounod|《浮士德》|faust|faust|
+gounod.romeo|Gounod|《羅密歐與茱麗葉》|romeo|romeo|
+offenbach.contes|Offenbach|《霍夫曼的故事》（《船歌》）|hoffmann|hoffmann|
+offenbach.cancan|Offenbach|《天堂與地獄》（康康舞曲）|orphee aux enfers|can-?can|gaite parisienne|
+clara.pc|Clara Schumann|鋼琴協奏曲||piano concerto|
+franck.sonata|Franck|小提琴奏鳴曲|sonat|violin sonatas|franck: sonat|
+franck.symphony|Franck|D 小調交響曲|symphony|symphonie|symphony in d|
+franck.variations|Franck|《交響變奏曲》|variations symphoniques|symphonic variations|variations symph|
+franck.panis|Franck|《天使之糧》|panis angelicus|panis|
+franck.quintet|Franck|鋼琴五重奏|quintet|piano quintet|
+smetana.vlast|Smetana|《我的祖國》（《莫爾道河》）|ma vlast|vltava|moldau|ma vlast|
+smetana.life|Smetana|弦樂四重奏《我的生涯》|from my life|z meho zivota|aus meinem leben|string quartet|
+smetana.bartered|Smetana|《被出賣的新娘》|bartered bride|prodana nevesta|verkaufte braut|bartered|prodana|
+bruckner.s3|Bruckner|第三號交響曲|symphony no\. ?3|no\. 3|
+bruckner.s4|Bruckner|第四號交響曲《浪漫》|symphony no\. ?4|no\. 4|
+bruckner.s5|Bruckner|第五號交響曲|symphony no\. ?5|no\. 5|
+bruckner.s6|Bruckner|第六號交響曲|symphony no\. ?6|no\. 6|
+bruckner.s7|Bruckner|第七號交響曲|symphony no\. ?7|no\. 7|
+bruckner.s8|Bruckner|第八號交響曲|symphony no\. ?8|no\. 8|
+bruckner.s9|Bruckner|第九號交響曲|symphony no\. ?9|no\. 9|
+bruckner.motets|Bruckner|經文歌|locus iste|christus factus|ave maria|motets|
+brahms.s1|Brahms|第一號交響曲|symphony no\. ?1|symphony no\. 1|
+brahms.s2|Brahms|第二號交響曲|symphony no\. ?2|symphony no\. 2|
+brahms.s3|Brahms|第三號交響曲|symphony no\. ?3|symphony no\. 3|
+brahms.s4|Brahms|第四號交響曲|symphony no\. ?4|symphony no\. 4|
+brahms.pc1|Brahms|第一號鋼琴協奏曲|concerto no\. ?1|piano concerto no\. 1|the piano concertos|
+brahms.pc2|Brahms|第二號鋼琴協奏曲|concerto no\. ?2|piano concerto no\. 2|the piano concertos|
+brahms.vc|Brahms|小提琴協奏曲|violin concerto|violin concerto|
+brahms.double|Brahms|雙重協奏曲|double|102|double concerto|
+brahms.haydn|Brahms|《海頓變奏曲》|theme (of|by|von) (joseph )?haydn|haydn.*variation|haydn variations|
+brahms.overtures|Brahms|《學院慶典》《悲劇》序曲|academic|akademische|tragi|overture|
+brahms.hungarian|Brahms|《匈牙利舞曲》|hungarian dance|ungarische|hungarian dances|
+brahms.requiem|Brahms|《德意志安魂曲》|requiem|requiem|
+brahms.sextet|Brahms|弦樂六重奏|sextet|sextet|
+brahms.clq|Brahms|單簧管五重奏|clarinet quintet|clarinet quintet|
+brahms.cls|Brahms|單簧管（中提琴）奏鳴曲|(clarinet|viola|op\. ?120)|(clarinet sonatas|viola)|
+brahms.horn|Brahms|法國號三重奏|horn|horn|
+brahms.pquintet|Brahms|鋼琴五重奏|piano quintet|piano quintet|
+brahms.pquartet|Brahms|鋼琴四重奏|piano quartet|piano quartets|
+brahms.trios|Brahms|鋼琴三重奏|piano trio|trio no|piano trios|
+brahms.vs|Brahms|小提琴奏鳴曲（《雨之歌》）|violin sonata|violin sonatas|
+brahms.cs|Brahms|大提琴奏鳴曲|cello sonata|cello sonatas|
+brahms.late|Brahms|晚期鋼琴小品作品 116–119|intermezz|klavierstucke|complete piano works|Glenn Gould~10 Intermezzi for Piano
+brahms.alto|Brahms|《女低音狂想曲》|alto rhapsody|alt-?rhapsodie|alto rhapsody|
+brahms.wiegenlied|Brahms|《搖籃曲》|wiegenlied|lullaby|cradle|wiegenlied|
+lanner.waltz|Lanner|《宮廷舞會》圓舞曲、《施蒂利亞舞曲》|hofball|styrian|steyrische|lanner|
+jstrauss.donau|J. Strauss II|《藍色多瑙河》|blauen donau|blue danube|donau|小澤征爾 Seiji Ozawa~Neujahrskonzert 2002
+jstrauss.waltz|J. Strauss II|《春之聲》《皇帝圓舞曲》等圓舞曲|kaiser-?walzer|fruhlingsstimmen|wiener blut|walz|waltz|
+jstrauss.fledermaus|J. Strauss II|《蝙蝠》|fledermaus|fledermaus|
+jstrauss.radetzky|J. Strauss I|《拉德茨基進行曲》|radetzky|radetzky|小澤征爾 Seiji Ozawa~Neujahrskonzert 2002
+suppe.overtures|Suppé|《輕騎兵》《詩人與農夫》序曲|leichte kavallerie|light cavalry|poet and peasant|dichter und bauer|suppe|
+saintsaens.s3|Saint-Saëns|第三號交響曲《管風琴》|symphony no\. ?3|organ|
+saintsaens.danse|Saint-Saëns|《骷髏之舞》|danse macabre|danse macabre|Alexander Gibson~Witches' Brew
+saintsaens.carnaval|Saint-Saëns|《動物狂歡節》（《天鵝》）|carnaval des animaux|cygne|swan|carnaval|
+saintsaens.intro|Saint-Saëns|《序奏與輪旋隨想曲》|rondo capriccioso|capriccioso|
+saintsaens.vc3|Saint-Saëns|第三號小提琴協奏曲|concerto no\. ?3|violin concerto|
+saintsaens.cc|Saint-Saëns|第一號大提琴協奏曲|cello concerto|cello concerto|
+saintsaens.pc2|Saint-Saëns|第二號鋼琴協奏曲|concerto no\. ?2|piano concerto|
+saintsaens.pc5|Saint-Saëns|第五號鋼琴協奏曲《埃及》|concerto no\. ?5|piano concerto.*5|
+saintsaens.samson|Saint-Saëns|《參孫與達利拉》|samson|samson|
+bizet.carmen|Bizet|《卡門》|carmen|carmen|
+bizet.arlesienne|Bizet|《阿萊城姑娘》|arlesienne|arlesienne|
+bizet.pearl|Bizet|《採珠人》|pecheurs|pearl fishers|pecheurs|
+bizet.sym|Bizet|C 大調交響曲|symphony in c|symphonie en ut|symphony in c|
+bruch.vc1|Bruch|第一號小提琴協奏曲|concerto no\. ?1|violin concert|
+bruch.scottish|Bruch|《蘇格蘭幻想曲》|scottish|scottish|
+bruch.kolnidrei|Bruch|《晚禱》|kol nidrei|kol nidrei|
+lalo.espagnole|Lalo|《西班牙交響曲》|espagnole|espagnole|
+wieniawski.vc2|Wieniawski|第二號小提琴協奏曲、《傳奇曲》|wieniawski|legende|concerto no\. ?2|wieniawski|
+vieuxtemps.vc|Vieuxtemps|第四、五號小提琴協奏曲|vieuxtemps|concerto no\. ?[45]|vieuxtemps|
+sarasate.zigeuner|Sarasate|《流浪者之歌》|zigeunerweisen|zigeunerweisen|
+sarasate.carmen|Sarasate|《卡門幻想曲》|carmen|carmen|
+chausson.poeme|Chausson|《詩曲》|poeme|poeme|
+duparc.songs|Duparc|《邀遊》等歌曲|invitation au voyage|duparc|
+chabrier.espana|Chabrier|《西班牙》狂想曲|espana|espana|Ataúlfo Argenta~España
+delibes.coppelia|Delibes|芭蕾《柯碧莉亞》|coppelia|coppelia|
+delibes.lakme|Delibes|《拉克美》（《花之二重唱》《銀鈴之歌》）|lakme|dome epais|clochettes|lakme|
+minkus.donq|Minkus|芭蕾《唐吉訶德》|don qui(xote|chotte|jote)|don quixote|
+minkus.bayadere|Minkus|芭蕾《舞姬》|bayadere|bayadere|
+massenet.meditation|Massenet|《泰伊思》（《冥想曲》）|meditation|thais|thais|
+massenet.werther|Massenet|《維特》|werther|werther|
+massenet.manon|Massenet|《曼儂》|manon|manon|
+massenet.cid|Massenet|《席德》芭蕾音樂|le cid|cid|
+dukas.apprentice|Dukas|《魔法師的學徒》|apprenti|sorcerer|apprenti|sorcerer|
+widor.toccata|Widor|第五號管風琴交響曲（《觸技曲》）|widor|toccata|widor|
+vierne.organ|Vierne|管風琴交響曲、《西敏寺鐘聲》|vierne|westminster|symphonie|vierne|
+faure.requiem|Fauré|《安魂曲》|requiem|requiem|
+faure.pavane|Fauré|《孔雀舞曲》|pavane|pavane|
+faure.apres|Fauré|《夢後》《悲歌》|apres un reve|elegie|melodies|
+faure.nocturnes|Fauré|夜曲與船歌|nocturne|barcarolle|nocturnes|
+faure.dolly|Fauré|《桃麗》組曲|dolly|dolly|
+faure.vs|Fauré|第一號小提琴奏鳴曲|sonata|sonate|sonate no\. 1|
+faure.pq|Fauré|鋼琴四重奏|piano quartet|piano quartets|
+satie.gymnopedies|Satie|《吉姆諾佩第》《玄秘曲》|gymnopedie|gymnopedies|柴野さつき~Erik Satie (France 1866-1925)
+satie.je|Satie|《我要你》|je te veux|je te veux|
+badarzewska.maiden|Bądarzewska|《少女的祈禱》|maiden'?s prayer|priere d'une vierge|madchens|maiden|
+burgmuller.op100|Burgmüller|《二十五首練習曲》作品 100|op\. ?100|arabesque|burgmuller|
+ketelbey.persian|Ketèlbey|《波斯市場》|persian market|persian market|
+glinka.ruslan|Glinka|《魯斯蘭與露蜜拉》序曲|rusl|ruslan|
+borodin.polovtsian|Borodin|《韃靼人舞曲》|polovtsian|polovetsian|polovtsian|
+borodin.q2|Borodin|第二號弦樂四重奏（《夜曲》）|quartet no\. ?2|notturno|string quartet no\. 2|
+borodin.steppes|Borodin|《中亞草原》|steppes|central asia|steppes|
+balakirev.islamey|Balakirev|《伊斯拉美》|islamey|islamey|
+mussorgsky.pictures|Mussorgsky|《展覽會之畫》|pictures|tableaux|pictures at an exhibition|Vladimir Horowitz~Pictures at an Exhibition (1951 Carnegie)
+mussorgsky.bald|Mussorgsky|《荒山之夜》|bald mountain|bare mountain|mont chauve|bald|bare|Alexander Gibson~Witches' Brew
+mussorgsky.boris|Mussorgsky|《包里斯・郭多諾夫》|boris|boris|
+mussorgsky.khov|Mussorgsky|《霍凡辛那》（《莫斯科河上的黎明》）|khovans|hovans|khovan|
+mussorgsky.songs|Mussorgsky|《死之歌舞》等歌曲|songs (and|&) dances of death|trepak|songs|
+tchaik.pc1|Tchaikovsky|第一號鋼琴協奏曲|concerto no\. ?1|piano concerto no\. 1|
+tchaik.vc|Tchaikovsky|小提琴協奏曲|violin concerto|violin concerto|
+tchaik.rococo|Tchaikovsky|《洛可可主題變奏曲》|rococo|rococo|
+tchaik.s1|Tchaikovsky|第一號交響曲《冬之夢》|winter|symphony no\. ?1|winter|
+tchaik.s4|Tchaikovsky|第四號交響曲|symphony no\. ?4|symphonies 4-6|
+tchaik.s5|Tchaikovsky|第五號交響曲|symphony no\. ?5|symphony no\. 5|symphonies 4-6|
+tchaik.s6|Tchaikovsky|第六號交響曲《悲愴》|symphony no\. ?6|pathetique|symphonies 4-6|
+tchaik.manfred|Tchaikovsky|《曼弗雷德》交響曲|manfred|manfred|
+tchaik.swan|Tchaikovsky|《天鵝湖》|swan lake|swan lake|
+tchaik.beauty|Tchaikovsky|《睡美人》|sleeping beauty|sleeping beauty|
+tchaik.nut|Tchaikovsky|《胡桃鉗》|nutcracker|nutcracker|
+tchaik.romeo|Tchaikovsky|《羅密歐與茱麗葉》幻想序曲|romeo|romeo|
+tchaik.1812|Tchaikovsky|《1812》序曲|1812|1812|
+tchaik.italien|Tchaikovsky|《義大利隨想曲》|capriccio italien|italien|
+tchaik.francesca|Tchaikovsky|《里米尼的法蘭契斯卡》|francesca|francesca|
+tchaik.serenade|Tchaikovsky|弦樂小夜曲|serenade|serenades for strings|
+tchaik.seasons|Tchaikovsky|鋼琴曲《四季》|the seasons|barcarolle|troika|seasons|
+tchaik.trio|Tchaikovsky|鋼琴三重奏《紀念偉大藝術家》|trio|trio|
+tchaik.florence|Tchaikovsky|《佛羅倫斯的回憶》|florence|florence|
+tchaik.andante|Tchaikovsky|第一號弦樂四重奏（《如歌的行板》）|andante cantabile|quartet no\. ?1|quartet|
+tchaik.onegin|Tchaikovsky|《尤金・奧涅金》|onegin|onegin|
+tchaik.pique|Tchaikovsky|《黑桃皇后》|queen of spades|pique dame|pikovaya|queen of spades|pique|
+dvorak.s7|Dvořák|第七號交響曲|symphony no\. ?7|symphony no\. 7|
+dvorak.s8|Dvořák|第八號交響曲|symphony no\. ?8|symphony no\. 8|
+dvorak.s9|Dvořák|第九號交響曲《新世界》|symphony no\. ?9|new world|symphony no\. 9|
+dvorak.cc|Dvořák|大提琴協奏曲|cello concerto|cello concerto|
+dvorak.vc|Dvořák|小提琴協奏曲|violin concerto|violin concerto|
+dvorak.american|Dvořák|《美國》四重奏|american|quartet no\. ?12|american|
+dvorak.dumky|Dvořák|《杜姆卡》三重奏|dumky|trio no\. ?4|dumky|
+dvorak.quintet|Dvořák|鋼琴五重奏|quintet|piano quintet|
+dvorak.slavonic|Dvořák|《斯拉夫舞曲》|slavonic dance|slavonic dances|
+dvorak.serenade|Dvořák|弦樂小夜曲|serenade|serenades for strings|
+dvorak.humoresque|Dvořák|《幽默曲》|humoresque|humoresque|
+dvorak.mother|Dvořák|《母親教我的歌》|songs my mother|kdyz mne|mother taught|
+dvorak.stabat|Dvořák|《聖母悼歌》|stabat|stabat|
+dvorak.rusalka|Dvořák|《水仙女》（《月之頌》）|rusalka|rusalka|
+grieg.pc|Grieg|鋼琴協奏曲|piano concerto|concerto .*16|piano concertos?$|
+grieg.peer|Grieg|《皮爾金》（《清晨》《山魔王的宮殿》）|peer gynt|peer gynt|
+grieg.holberg|Grieg|《霍爾堡組曲》|holberg|holberg|
+grieg.lyric|Grieg|《抒情小品》|lyric piece|lyric pieces|
+grieg.vs|Grieg|小提琴奏鳴曲|violin sonata|sonata|violin sonatas|
+grieg.songs|Grieg|歌曲（《蘇爾維格之歌》《我愛你》）|solveig|jeg elsker|songs|
+rimsky.schehe|Rimsky-Korsakov|《天方夜譚》|scheherazade|scheherazade|
+rimsky.capriccio|Rimsky-Korsakov|《西班牙隨想曲》|capriccio espagnol|espagnol|Ataúlfo Argenta~España
+rimsky.bee|Rimsky-Korsakov|《大黃蜂的飛行》|bumble ?bee|bumblebee|
+rimsky.easter|Rimsky-Korsakov|《俄羅斯復活節》序曲|easter|easter|
+arensky.trio|Arensky|第一號鋼琴三重奏|trio|arensky|
+glazunov.vc|Glazunov|小提琴協奏曲|violin concerto|violin concerto|
+glazunov.seasons|Glazunov|芭蕾《四季》|seasons|seasons|
+humperdinck.hansel|Humperdinck|《糖果屋》|hansel|hansel|
+wolf.lieder|Wolf|藝術歌曲||lieder|
+rstrauss.zara|R. Strauss|《查拉圖斯特拉如是說》|zarathustra|zarathustra|Fritz Reiner~Also sprach Zarathustra
+rstrauss.helden|R. Strauss|《英雄的生涯》|heldenleben|heldenleben|
+rstrauss.juan|R. Strauss|《唐璜》|don juan|don juan|
+rstrauss.till|R. Strauss|《提爾惡作劇》|eulenspiegel|eulenspiegel|
+rstrauss.tod|R. Strauss|《死與變容》|tod und verklarung|death and transfig|verklarung|
+rstrauss.quixote|R. Strauss|《唐吉訶德》|don quixote|don quixote|
+rstrauss.alpen|R. Strauss|《阿爾卑斯交響曲》|alpensinfonie|alpine|alpen|
+rstrauss.meta|R. Strauss|《變形》|metamorphosen|metamorphosen|
+rstrauss.horn|R. Strauss|法國號協奏曲|horn|horn|
+rstrauss.four|R. Strauss|《最後四首歌》|letzte lieder|im abendrot|vier letzte|
+rstrauss.morgen|R. Strauss|《明朝》《獻詞》|morgen|zueignung|morgen|
+rstrauss.rosen|R. Strauss|《玫瑰騎士》|rosenkavalier|rosenkavalier|
+rstrauss.salome|R. Strauss|《莎樂美》|salome|salome|
+rstrauss.elektra|R. Strauss|《艾蕾克特拉》|elektra|elektra|
+rstrauss.ariadne|R. Strauss|《納克索斯島的亞莉安妮》|ariadne|ariadne|
+rstrauss.frau|R. Strauss|《沒有影子的女人》|frau ohne schatten|frau ohne|
+rstrauss.arabella|R. Strauss|《阿拉貝拉》|arabella|arabella|
+rstrauss.capriccio|R. Strauss|《隨想曲》|capriccio|capriccio|
+mahler.s1|Mahler|第一號交響曲《巨人》|symphony no\. ?1|symphony no\. 1$|
+mahler.s2|Mahler|第二號交響曲《復活》|resurrection|symphony no\. ?2|resurrection|
+mahler.s3|Mahler|第三號交響曲|symphony no\. ?3|symphony no\. 3|
+mahler.s4|Mahler|第四號交響曲|symphony no\. ?4|symphony no\. 4|
+mahler.s5|Mahler|第五號交響曲（《稍慢板》）|symphony no\. ?5|symphony no\. 5|
+mahler.s6|Mahler|第六號交響曲《悲劇》|symphony no\. ?6|symphony no\. 6|
+mahler.s7|Mahler|第七號交響曲《夜之歌》|symphony no\. ?7|symphony no\. 7|
+mahler.s8|Mahler|第八號交響曲《千人》|symphony no\. ?8|symphony no\. 8|
+mahler.s9|Mahler|第九號交響曲|symphony no\. ?9|symphony no\. 9|
+mahler.s10|Mahler|第十號交響曲|symphony no\. ?10|symphony no\. 10|
+mahler.erde|Mahler|《大地之歌》|lied von der erde|lied von der erde|
+mahler.kinder|Mahler|《悼亡兒之歌》|kindertotenlieder|kindertotenlieder|
+mahler.fahrend|Mahler|《旅人之歌》《呂克特之歌》|fahrenden|ruckert|ich bin der welt|fahrenden|ruckert|
+mahler.wunder|Mahler|《少年魔法號角》|wunderhorn|wunderhorn|
+giordano.chenier|Giordano|《安德烈・謝尼埃》|chenier|chenier|
+ponchielli.gioconda|Ponchielli|《歌女喬宮達》（《時辰之舞》）|gioconda|gioconda|
+boito.mefistofele|Boito|《梅菲斯托費勒》|mefistofele|mefistofele|
+cilea.adriana|Cilea|《雅德里安娜・勒庫夫勒》|adriana|adriana|
+mascagni.cavalleria|Mascagni|《鄉村騎士》|cavalleria|cavalleria|
+leoncavallo.pagliacci|Leoncavallo|《丑角》|pagliacci|vesti la giubba|pagliacci|
+puccini.boheme|Puccini|《波希米亞人》|boheme|boheme|
+puccini.tosca|Puccini|《托斯卡》（《星光燦爛》）|tosca|tosca|
+puccini.butterfly|Puccini|《蝴蝶夫人》|butterfly|butterfly|
+puccini.turandot|Puccini|《杜蘭朵》（《公主徹夜未眠》）|turandot|nessun dorma|turandot|
+puccini.manon|Puccini|《瑪儂・雷斯考》|manon|manon|
+puccini.trittico|Puccini|《三聯劇》（《我親愛的爸爸》）|gianni schicchi|babbino|suor angelica|tabarro|trittico|schicchi|
+puccini.fanciulla|Puccini|《西部女郎》|fanciulla|fanciulla|
+puccini.rondine|Puccini|《燕子》|rondine|rondine|
+napoli.songs||拿坡里民謠（《我的太陽》《歸來吧，蘇連多》）|sole mio|sorrento|surriento|napol|
+lehar.witwe|Lehár|《風流寡婦》|lustige witwe|merry widow|witwe|
+lehar.land|Lehár|《微笑王國》（《妳是我全部的心》）|dein ist mein ganzes herz|land des lachelns|lacheln|
+kalman.csardas|Kálmán|《查爾達斯公主》|csardasfurstin|csardas princess|gypsy princess|csardas|
+sullivan.mikado|Sullivan|《日本天皇》|mikado|mikado|
+canteloube.auvergne|Canteloube|《奧文涅之歌》|bailero|auvergne|auvergne|
+hahn.songs|Reynaldo Hahn|《致克洛莉絲》等歌曲|chloris|heure exquise|hahn|
+elgar.cc|Elgar|大提琴協奏曲|cello concerto|cello concerto|
+elgar.vc|Elgar|小提琴協奏曲|violin concerto|violin concerto|
+elgar.enigma|Elgar|《謎語變奏曲》|enigma|enigma|
+elgar.pomp|Elgar|《威風凜凜進行曲》|pomp|pomp|
+elgar.salut|Elgar|《愛的禮讚》|salut|salut|
+elgar.serenade|Elgar|弦樂小夜曲、《序奏與快板》|serenade|introduction (and|&) allegro|english string|
+elgar.s1|Elgar|第一號交響曲|symphony no\. ?1|symphony no\. 1|
+elgar.s2|Elgar|第二號交響曲|symphony no\. ?2|symphony no\. 2|
+elgar.gerontius|Elgar|《傑隆修斯之夢》|gerontius|gerontius|
+holst.planets|Holst|《行星》組曲|planets|planets|
+rvw.lark|Vaughan Williams|《雲雀高飛》|lark ascending|lark|
+rvw.tallis|Vaughan Williams|《塔利斯主題幻想曲》|tallis|tallis|
+rvw.green|Vaughan Williams|《綠袖子幻想曲》|greensleeves|greensleeves|
+rvw.sym|Vaughan Williams|交響曲（《倫敦》《海》、第五號）|symphony|symphony|
+rvw.travel|Vaughan Williams|《旅人之歌》|songs of travel|vagabond|travel|
+butterworth.shropshire|Butterworth|《什羅普郡少年》|shropshire|loveliest of trees|shropshire|
+finzi.eclogue|Finzi|單簧管協奏曲、《誕生日》|eclogue|clarinet concerto|let us garlands|finzi|
+delius.cuckoo|Delius|《孟春初聞杜鵑啼》|cuckoo|orchestral works|
