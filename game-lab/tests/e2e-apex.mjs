@@ -42,7 +42,7 @@
 //   15 出貨的規則卡（第 6 行、頁尾 1／3／2、不寫翻面段、不捲）、標題沒有試做章與跳過鈕、序章 O12／O14 換張數句、L6、開局包包前 5 張＝giftsOf
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, jsClick, waitScreen, noScroll, scrollOk, duelReady, tapAt, hitPoint,
-  seededContinue, seedRun, watchSay, tapHot, longPress, infoOpen, closeInfo, openTitle, prologueToDuel, advanceUntil } from './e2e-lib.mjs';
+  seededContinue, seedRun, watchSay, tapHot, longPress, infoOpen, closeInfo, openTitle, prologueToDuel, advanceUntil, pickRelic } from './e2e-lib.mjs';
 
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.APEX_ONLY || '').split(',').filter(Boolean).map(Number);
@@ -175,7 +175,7 @@ async function runSize(browser, w, h) {
         box.l >= 16 - 0.5 && box.r <= w - 16 + 0.5 && box.chips === 0 && box.popHidden && box.on && (box.bottom <= box.hTop || box.top >= box.hBottom);
       const ok3 = ready && t0.mode && /\bapx\b/.test(t0.tile) && t0.st === 'can' && !t0.legalAce && !t0.anyAce && t0.aceCard === THRILLER && !(t0.best && t0.best.ace) && playAce === false && n1 === t0.n &&
         boxOk && closed.hidden && !closed.used && closed.can;
-      if (want(3)) record(3, size, ok3 && !errs(page).length, `對決 ${ready}；王牌格 ${JSON.stringify(t0)}；play({ace}) ${playAce}、手數 ${t0.n}→${n1}；能力框 ${JSON.stringify(box)}；點框外 ${JSON.stringify(closed)}`);
+      if (want(3)) record(3, size, ok3 && !errs(page).length, `對決 ${ready}；名盤格 ${JSON.stringify(t0)}；play({ace}) ${playAce}、手數 ${t0.n}→${n1}；能力框 ${JSON.stringify(box)}；點框外 ${JSON.stringify(closed)}`);
 
       // ---- 4 發動 → 出一張專輯
       await tapAt(page, 'dt:card-ace'); await sleep(450);
@@ -219,7 +219,7 @@ async function runSize(browser, w, h) {
         !!plan && !!res && res.toE === plan.toE && res.call.l2 === '他 −' + plan.toE && res.notes.includes(exNote) && res.call.notes.includes(exNote) && plan.apex.dE >= 1 && plan.toE - plan.baseE === plan.apex.dE &&
         after.st === 'used' && after.lab === u.used && usedBox && usedBox.t.includes(u.usedNote) && !usedBox.go;
       if (want(4)) record(4, size, ok4 && !errs(page).length, `發動 ${JSON.stringify({ apxf: f0.ui.apxf, tile: f0.tile, n: f0.n, on: f0.on })}；出 ${plan && plan.card} ${plan && plan.X}（他 ${plan && plan.Y}）→ ` +
-        `${JSON.stringify(res && { l2: res.call.l2, notes: res.notes })}（預期 他 −${plan && plan.toE}、沒王牌 −${plan && plan.baseE}、「${exNote}」）；揭曉後 ${JSON.stringify(after)}；再點 ${JSON.stringify(usedBox)}；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
+        `${JSON.stringify(res && { l2: res.call.l2, notes: res.notes })}（預期 他 −${plan && plan.toE}、沒名盤 −${plan && plan.baseE}、「${exNote}」）；揭曉後 ${JSON.stringify(after)}；再點 ${JSON.stringify(usedBox)}；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
     } catch (e) { for (const n of [1, 2, 3, 4]) if (want(n)) record(n, size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -324,7 +324,7 @@ async function runSize(browser, w, h) {
       if (inf) await closeInfo(page);
       // v6 第 3 段：content C.assist 開著時，?apex=1 試做的打贏回也照 assist.winHeal（engine finishFight 同一份）＝頁尾照 C.assist.ui.foot；關著照舊「打贏回 4」
       const footWant = await C(page, () => { const A = window.DipLabContent.assist, T = window.DipLabContent.trial; return A && A.on === true && A.winHeal ? A.ui.foot.replace('{hp}', T.youHp).replace('{normal}', A.winHeal.normal).replace('{elite}', A.winHeal.elite).replace('{boss}', A.winHeal.boss) : '打贏回 4'; });
-      const ok6 = plate === u.tag && rl && rl.l6.includes(u.rule) && !rl.l6.includes('王牌 7 星') && rl.foot.includes(footWant) && rl.sc <= 1 && scrollOk(sc) &&
+      const ok6 = plate === u.tag && rl && rl.l6.includes(u.rule) && !rl.l6.includes('名盤 7 星') && rl.foot.includes(footWant) && rl.sc <= 1 && scrollOk(sc) &&
         inf && ci.apx.includes(u.infoTitle) && ci.apx.includes(ab.name) && ci.apx.includes(ab.text) && ci.ns === u.noStar && ci.dim;
       record(6, size, ok6 && !errs(page).length, `標題牌「${plate}」；規則卡 ${JSON.stringify(rl)} ${JSON.stringify(sc)}；唱片資訊 ${JSON.stringify(ci)}（卡池 ${total.cards}）`);
     } catch (e) { record(6, size, false, 'error ' + e.message); }
@@ -360,14 +360,14 @@ async function runSize(browser, w, h) {
       const l6 = await C(page, () => { const li = document.querySelectorAll('.lb-modal .rl li'); return li[5] ? li[5].textContent : ''; });
       const shelf = await C(page, () => window.__lab.save && Object.keys(window.DipLabContent.cards).length);
       const ok7 = !auto && up && pk.h3 === aceAsk && pk.n === 3 && pk.tiers === 'hall,pearl,heresy' && pk.apx === 0 && pk.locked === 0 && pk.acex.every(x => / 7/.test(x)) && !pk.apexFlag &&
-        !plate && !t.mode && /\bace\b/.test(t.tile) && !/\bapx\b/.test(t.tile) && t.legal && !t.view && chip && /7/.test(chip) && inf && !ci.apx && !ci.ns && l6.includes('王牌 7 星');
-      record(7, size, ok7 && !errs(page).length, `沒旗標：來客自動跳 ${auto}；換王牌面板 ${up} ${JSON.stringify(pk)}；標題牌小字 ${plate}；對決 ${JSON.stringify(t)} 屬性鈕「${chip}」；唱片資訊 ${JSON.stringify(ci)}；規則第 6 行「${l6}」`);
-      // 唱片櫃分母＝卡池扣掉試做的 42 張（旗標關時不算）：5,003（第 B 波卡池 368 → 5,045；之前 326，特價箱換牌前 316）
+        !plate && !t.mode && /\bace\b/.test(t.tile) && !/\bapx\b/.test(t.tile) && t.legal && !t.view && chip && /7/.test(chip) && inf && !ci.apx && !ci.ns && l6.includes('名盤 7 星');
+      record(7, size, ok7 && !errs(page).length, `沒旗標：來客自動跳 ${auto}；換名盤面板 ${up} ${JSON.stringify(pk)}；標題牌小字 ${plate}；對決 ${JSON.stringify(t)} 屬性鈕「${chip}」；唱片資訊 ${JSON.stringify(ci)}；規則第 6 行「${l6}」`);
+      // 唱片櫃分母＝卡池扣掉試做的 42 張（旗標關時不算）：5,014（卡池 5,056：第 B 波 368 → 5,045，三十張名盤再加 11；之前 326，特價箱換牌前 316）
       await jsClick(page, '.lb-modal [data-x]'); await sleep(200);
       await C(page, () => window.__lab.openPage('shelf')); await sleep(500);
       const sh = await C(page, () => (document.querySelector('.lb-top.page .tt small') || {}).textContent || '');
       const only = await C(page, () => window.DipLabContent.apexTrialOnly.length);
-      record(7.1, size, sh.includes('／' + (shelf - only)) && only === 42 && shelf === 5045, `唱片櫃「${sh}」（cards ${shelf}、試做 ${only} 張；分母要是 ${shelf - only}）`);
+      record(7.1, size, sh.includes('／' + (shelf - only)) && only === 42 && shelf === 5056, `唱片櫃「${sh}」（cards ${shelf}、試做 ${only} 張；分母要是 ${shelf - only}）`);
     } catch (e) { record(7, size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -399,7 +399,7 @@ async function runSize(browser, w, h) {
       }) : null;
       if (up) { await jsClick(page, '.lb-sheet.apxpick [data-a=ok]'); await sleep(900); }
       const ok9a = up && pk && pk.n === 45 && !pk.bad.length;
-      record('9a', size, ok9a && !errs(page).length, `挑王牌面板 45 張逐一點：${pk && pk.n} 個狀態、蓋住 ${pk && pk.bad.length} ${pk && pk.bad.length ? JSON.stringify(pk.bad.slice(0, 3)) : ''}`);
+      record('9a', size, ok9a && !errs(page).length, `挑名盤面板 45 張逐一點：${pk && pk.n} 個狀態、蓋住 ${pk && pk.bad.length} ${pk && pk.bad.length ? JSON.stringify(pk.bad.slice(0, 3)) : ''}`);
 
       const lab = (o) => C(page, o => window.__lab.duelLab.start(o), o).then(() => duelReady(page));
       // (b) 看穿的章不疊在提示句上（16 場）
@@ -454,7 +454,7 @@ async function runSize(browser, w, h) {
       const fx = await C(page, () => {
         const F = window.DipLabDuel._fmt, T = F.text(window.DipLabContent), H = window.DipLabContent.hints, n = (o) => Object.assign({ pAttr: 'c', eAttr: 'o', pStar: 3, eStar: 3, notes: [] }, o);
         return {
-          both: F.clashText(n({ kind: 'countered', toE: 1, toP: 2, apex: { op: 'bounce' }, notes: [{ apex: 'x', text: '王牌：彈回去 1' }] }), T, H),
+          both: F.clashText(n({ kind: 'countered', toE: 1, toP: 2, apex: { op: 'bounce' }, notes: [{ apex: 'x', text: '名盤：彈回去 1' }] }), T, H),
           free: F.clashText(n({ kind: 'mirrorLose', pAttr: 'c', eAttr: 'c', toE: 0, toP: 0, apex: { op: 'loseZero' } }), T, H),
           eace: F.clashText(n({ kind: 'mirrorWin', pAttr: 'h', eAttr: 'h', toE: 2, toP: 0, eAce: true, apex: null }), T, H),
           offTie: F.clashText(n({ kind: 'mirrorLose', pAttr: 'c', eAttr: 'c', toE: 0, toP: 0 }), T, H),
@@ -482,7 +482,7 @@ async function runSize(browser, w, h) {
         bo.seed = seed;
       }
       const ok9f = !!bo && bo.eAce && bo.notes.includes(u.eAceNote);
-      record('9f', size, ok9f && !errs(page).length, `藏家丟王牌 ${JSON.stringify(bo)}`);
+      record('9f', size, ok9f && !errs(page).length, `藏家丟名盤 ${JSON.stringify(bo)}`);
     } catch (e) { for (const k of ['9a', '9b', '9c', '9d', '9e', '9f']) record(k, size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -526,7 +526,7 @@ async function runSize(browser, w, h) {
       if (card) await jsClick(page, '#panel > .lb-sheet.one [data-i="0"]');
       const relic = await advanceUntil(page, () => !!document.querySelector('.lb-sheet.relics [data-r]'), null, 40000);
       await sleep(450);
-      if (relic) await jsClick(page, '.lb-sheet.relics [data-r]');
+      if (relic) await pickRelic(page);
       await watchSay(page);                                                    // 老闆那句在來客畫面一畫出來就說：先包好
       await page.evaluate(() => { const st = window.__lab.stage, o = st.say; window.__sayT = []; window.__toasts.length = 0;   // 老闆每句的時間（泡泡要等那句說完）；吐司從這裡起算
         st.say = function (id, t) { if (t) window.__sayT.push([performance.now(), String(t)]); return o.apply(this, arguments); }; });
@@ -539,7 +539,7 @@ async function runSize(browser, w, h) {
           const t = document.getElementById('tut'), b = t && t.querySelector('.tut-bub'), on = !!(t && /\bon\b/.test(t.className) && b && !b.hidden), toast = !!document.querySelector('.lb-toast');
           if (document.querySelector('.lb-sheet.apxpick')) panel = true;
           const ms = Math.round(performance.now() - t0);
-          if (on || ms > 12000) { clearInterval(iv); const it = (window.__sayT || []).filter(x => /王牌不上場比星/.test(x[1])).pop();
+          if (on || ms > 12000) { clearInterval(iv); const it = (window.__sayT || []).filter(x => /名盤不上場比星/.test(x[1])).pop();
             done({ at: on ? ms : null, afterSay: on && it ? Math.round(performance.now() - it[0]) : null, toastNow: toast, panel, tx: on ? (b.querySelector('.tx') || {}).textContent || '' : '', said: (window.__said || []).map(x => x.t), toasts: window.__toasts.slice() }); }
         }, 25);
       })) : null;
@@ -554,14 +554,35 @@ async function runSize(browser, w, h) {
       const hintAfter = await C(page, () => ({ toasts: window.__toasts.slice(), seen: !!window.__lab.save.seen.unlockHint, panel: !!document.querySelector('.lb-sheet.apxpick') }));
       const lockHint = await C(page, t => { const Cn = window.DipLabContent, nx = window.DipLabEngine.TIER_BEATS[t];
         return Cn.trial.ui.lockHint.replace('{title}', Cn.aceTitle[nx]).replace('{axis}', { hall: '經典', pearl: '冷門', heresy: '硬蕊' }[nx]); }, tier);
+      // v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6 裁定 10）：一位只講一則「第一次」的話——第 1 位已經講了老闆四句（night），流派那則這一位輪不到、不記看過。這一趟沒有 v8 快照＝照舊：四句看完就出
+      //   v8.3 T4、T7（MAIN 第四輪；NOTES-U8）：講過的那則存進存檔＝回標題再進第 1 位也不出（同一位不再講另一則）；流派那則第 1 輪打倒傳說藏家之前任何空著的那一位都能講＝到第 2 位出一次、記看過
+      //   （第 2 位本來先講盲選那句：量的是流派那則的字與只出一次，先把盲選、委託那兩則記成看過〔同 NOTES-U6 裁定 11〕；排程本身 e2e-v8 U42 量）
+      const s3 = await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine; return !!r && ['tag', 'blind', 'ask', 'doc', 'loot'].some(k => E.v8On(r, k)); });
+      let hintBack = null;
+      if (s3 && !hintAfter.toasts.includes(lockHint) && !hintAfter.seen) {
+        await openTitle(page, QA());
+        await page.evaluate(() => { window.__toasts = []; new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.classList && n.classList.contains('lb-toast')) window.__toasts.push(n.textContent); }))).observe(document.getElementById('app'), { childList: true }); });
+        await jsClick(page, '[data-a=cont]');
+        const back = await waitScreen(page, 'night', 15000);
+        await sleep(4000);
+        const same = await C(page, () => ({ pos: window.__lab.run.pos, toasts: window.__toasts.slice(), seen: !!window.__lab.save.seen.unlockHint }));
+        await C(page, () => { const sv = window.__lab.save.seen; sv.v8blind = true; sv.v8ask = true; window.__toasts.length = 0; window.__lab.jump(2); });
+        const got = back && await page.waitForFunction(t => window.__toasts.includes(t), lockHint, { timeout: 8000 }).then(() => true, () => false);
+        await sleep(600);
+        hintBack = await C(page, () => ({ pos: window.__lab.run.pos, toasts: window.__toasts.slice(), seen: !!window.__lab.save.seen.unlockHint }));
+        hintBack.same = same;
+        hintBack.ok = !!back && same.pos === 1 && !same.toasts.includes(lockHint) && !same.seen && !!got && hintBack.pos === 2 && hintBack.toasts.filter(t => t === lockHint).length === 1 && hintBack.seen;
+      }
+      const hintOk = s3 ? !hintAfter.toasts.includes(lockHint) && !hintAfter.seen && !!hintBack && hintBack.ok : hintAfter.toasts.includes(lockHint) && hintAfter.seen;
       const intro0 = await C(page, () => [].concat(window.DipLabContent.shopLines.nightIntro || [])[0] || '');
       const ok8 = ready && !pd.mode && !pd.hasApex && pd.ace && pd.star === 7 && pd.legal && pd.pick.includes(u.tutNote) && pd.pick.includes(await C(page, () => window.DipLabContent.trial.ui.firstPickNote)) && pd.toasts.some(t => t.includes(u.tutNote)) &&
         // 泡泡在老闆那句之後（700＋2600 ms，?fast=1 照速度 ÷4 ≈ 825 ms）才出、那時沒有吐司；送牌、配件那兩則（序章收尾）之後沒有別的吐司
         night && !!st1 && !st1.panel && st1.said.includes(u.intro.replace(/^「|」$/g, '')) && st1.at != null && st1.afterSay != null && st1.afterSay >= 700 && !st1.toastNow &&
         !st1.toasts.some(t => t === lockHint || t.startsWith(u.aceSwapped.split('{')[0])) && !!intro0 && st1.tx.includes(intro0.slice(0, 6)) &&
-        !st1.said.includes(u.aceKeep) && hintAfter.toasts.includes(lockHint) && hintAfter.seen && !hintAfter.panel;
-      record(8, size, ok8 && !errs(page).length, `序章挑王牌那行「${pd.pick}」；序章對決 ${JSON.stringify({ mode: pd.mode, hasApex: pd.hasApex, star: pd.star, legal: pd.legal })} 吐司 ${JSON.stringify(pd.toasts)}；` +
-        `打完 → 來客 ${night}（${tier}）、${JSON.stringify(st1)}；泡泡看完 ${JSON.stringify(hintAfter)}（要「${lockHint}」）；錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
+        !st1.said.includes(u.aceKeep) && hintOk && !hintAfter.panel;
+      record(8, size, ok8 && !errs(page).length, `序章挑名盤那行「${pd.pick}」；序章對決 ${JSON.stringify({ mode: pd.mode, hasApex: pd.hasApex, star: pd.star, legal: pd.legal })} 吐司 ${JSON.stringify(pd.toasts)}；` +
+        `打完 → 來客 ${night}（${tier}）、${JSON.stringify(st1)}；泡泡看完 ${JSON.stringify(hintAfter)}（要「${lockHint}」${s3 ? '；v8.2 S3：這一位講過四句＝不出、不記看過' : ''}）；` +
+        `${s3 ? `回標題再進第 1 位不出、到第 2 位 ${JSON.stringify(hintBack)}（流派那則出一次、記看過）；` : ''}錯誤 ${errs(page).length}${errs(page).length ? '：' + errs(page).slice(0, 2).join(' / ') : ''}`);
     } catch (e) { record(8, size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -786,7 +807,7 @@ async function runSize(browser, w, h) {
       await seedRun(page, { ace: 'heresy', idx: 0 });
       const bag = await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); return { bag: s.run.bag.slice(0, 5), gifts: window.DipLabEngine.giftsOf(window.DipLabContent, 'heresy'), g5: window.DipLabContent.assist.gift5.heresy }; });
       const foot = u.foot.replace('{hp}', u.youHp).replace('{normal}', u.winHeal.normal).replace('{elite}', u.winHeal.elite).replace('{boss}', u.winHeal.boss);
-      const ok15 = !ttl.skip && !ttl.plate && rl && rl.l6.includes(u.rule) && !rl.l6.includes('王牌 7 星') && rl.foot.includes(foot) && !rl.enc && rl.sc <= 1 && scrollOk(sc) &&
+      const ok15 = !ttl.skip && !ttl.plate && rl && rl.l6.includes(u.rule) && !rl.l6.includes('名盤 7 星') && rl.foot.includes(foot) && !rl.enc && rl.sc <= 1 && scrollOk(sc) &&
         sp.o12 === u.giftSay && sp.pr === u.giftPrompt && sp.bt === u.giftButton && sp.o14 === u.bagSay && sp.l6 === u.tutL6 &&
         bag.gifts.length === 5 && bag.gifts[4] === bag.g5 && JSON.stringify(bag.bag) === JSON.stringify(bag.gifts);
       record(15, size, ok15 && !errs(page).length, `標題 ${JSON.stringify(ttl)}；規則卡 ${JSON.stringify(rl)} ${JSON.stringify(sc)}（頁尾要「${foot}」）；序章字 ${JSON.stringify(sp)}；開局 ${JSON.stringify(bag)}；錯誤 ${errs(page).length}`);

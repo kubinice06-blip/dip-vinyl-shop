@@ -1,0 +1,90 @@
+/* endpage.css：v15 一趟結束那一頁（endpage.js；規格 dev/v15/SPEC.md §5）。只管 .lb-screen.end.e15，舊的一趟（.end.ten、.end）一個都碰不到。
+   顏色：橘只給輸的那一格；綠只給「剋他」那句；金只給帶回去那一條（照原本那塊金框）與樂歷那顆；其他黑白灰 */
+.lb-screen.end.e15{--pv:52px;--gp:10px;--cm:64px;}
+.lb-screen.end.e15 .lb-pad{display:flex;flex-direction:column;gap:var(--gp);padding:10px 12px;}
+.lb-screen.end.e15 b.c{color:var(--c);} .lb-screen.end.e15 b.o{color:var(--o);} .lb-screen.end.e15 b.h{color:var(--h);}
+.lb-screen.end.e15 .ed-in.pre{pointer-events:none;}
+
+/* 標題：這一頁最大的字 */
+.e15 .e-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.e15 .e-hero .tt{min-width:0;}
+.e15 .e-at{margin:0;font-size:21px;line-height:1.3;font-weight:700;letter-spacing:.04em;white-space:nowrap;}
+.e15 .e-at .tp{display:inline-block;margin-right:6px;padding:0 5px;border:1px solid var(--ink);font-size:12px;line-height:18px;letter-spacing:.02em;vertical-align:4px;}
+.e15 .e-l2{margin:1px 0 0;font-size:14px;line-height:1.4;}
+.e15 .e-l2.less{color:var(--gray2);}
+.e15 .e-l2.rec{margin-top:3px;} .e15 .e-l2.rec span{display:inline-block;padding:1px 8px;background:var(--ink);color:#fff;font-weight:700;letter-spacing:.02em;}
+.e15 .lb-cxp{position:relative;}
+.e15 .lb-cxp .cx-bar i{transition:none;}
+.e15 .lb-cxp.wait0 .t{opacity:0;}
+.e15 .lb-cxp.up{animation:edUp .7s ease-out;}
+
+/* 為什麼輸：兩行 */
+.e15 .e-why{display:flex;align-items:center;gap:10px;}
+.e15 .e-why .fc{flex:none;width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--ink);background:#e9e7e1;overflow:hidden;}
+.e15 .ed-why{margin:0;min-width:0;word-break:keep-all;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:1px;font-size:13px;line-height:1.45;}
+.e15 .ed-why .w1{font-size:14px;font-weight:700;letter-spacing:.01em;text-wrap:pretty;}
+.e15 .ed-why .w2{font-weight:700;color:#2f6b3a;text-wrap:pretty;}
+.e15 .ed-why .w3{color:var(--gray2);}
+.e15 .l2{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:9px;}
+.e15 .e-cps{margin:0;font-size:12px;line-height:1.5;color:var(--gray2);} .e15 .e-cps .cp{display:inline-block;}
+
+/* 今晚的唱片 */
+.e15 .e-set{border-top:1px solid var(--line);padding-top:calc(var(--gp) - 2px);}
+.e15 .e-set .hd{display:flex;align-items:baseline;gap:8px;margin-bottom:5px;font-size:12px;line-height:1.4;color:var(--gray2);white-space:nowrap;}
+.e15 .e-set .hd b{font-size:14px;color:var(--ink);letter-spacing:.04em;}
+.e15 .e-set .hd .mo{margin-left:auto;}
+.e15 .e-set ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;grid-template-columns:repeat(var(--n),minmax(0,1fr));}
+.e15 .e-set ol.few{gap:8px;grid-template-columns:repeat(var(--n),minmax(0,var(--cm)));}
+.e15 .e-set li{min-width:0;text-align:center;}
+.e15 .e-set li .lb-cv{display:block;width:100%;height:auto;aspect-ratio:1/1;}
+.e15 .e-set li>span:last-child{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:var(--gray2);white-space:nowrap;}
+.e15 .e-set li.lost{position:relative;} .e15 .e-set li.lost::before{content:'';position:absolute;z-index:4;left:-1px;right:-1px;top:-1px;aspect-ratio:1/1;border:3px solid #c25700;box-sizing:border-box;pointer-events:none;}
+.e15 .e-set li.lost>span:last-child{color:#c25700;font-weight:700;}
+
+/* 今晚最得意的一手 */
+.e15 .e-proud{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:var(--gp);}
+.e15 .e-proud .cvs{flex:none;display:flex;gap:4px;}
+.e15 .e-proud .lb-cv{width:var(--pv);height:var(--pv);}
+.e15 .e-proud .tx{min-width:0;display:flex;flex-direction:column;}
+.e15 .e-proud small{font-size:12px;line-height:1.35;color:var(--gray2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+.e15 .e-proud b{font-size:16px;line-height:1.3;letter-spacing:.02em;}
+
+/* 帶一張回去 */
+.e15 .lb-keep.k15{margin:0;min-height:0;padding:6px 8px;gap:9px;cursor:default;}
+.e15 .lb-keep.k15:active{background:var(--cream,#fbf6e8);} .e15 .lb-keep.k15.done,.e15 .lb-keep.k15.done:active{background:#fff;}
+.e15 .lb-keep.k15>.lb-cv{flex:none;width:42px;height:42px;}
+.e15 .lb-keep.k15.done>.lb-cv{box-shadow:0 0 0 2px var(--gold);}
+.e15 .lb-keep.k15 .tx{gap:0;}
+.e15 .lb-keep.k15 .nm{display:flex;font-size:14px;line-height:1.4;letter-spacing:.01em;white-space:nowrap;}
+.e15 .lb-keep.k15 .nm span{flex:none;} .e15 .lb-keep.k15 .nm .al{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;}
+.e15 .lb-keep.k15 .tx small{font-size:12px;line-height:1.35;}
+.e15 .lb-keep.k15 .lb-btn{flex:none;min-height:44px;padding:0 12px;font-size:13px;background:#fff;}
+.e15 .lb-keep.k15.pop{animation:edPop .32s cubic-bezier(.3,1.5,.6,1) both;}
+
+.e15 .lb-endbtns{border-top:0;padding-top:0;}
+.e15 .lb-endbtns .row .lb-btn{font-size:13px;}
+.e15 .lb-endbtns [data-a=shelf].got{animation:edGot .9s ease-out;}
+
+@media (min-height:800px){
+  .lb-screen.end.e15{--pv:64px;--gp:14px;--cm:84px;}
+  .e15 .e-at{font-size:26px;} .e15 .e-l2{font-size:16px;} .e15 .ed-why{font-size:14px;} .e15 .ed-why .w1{font-size:16px;}
+  .e15 .e-why .fc{width:64px;height:64px;} .e15 .e-proud b{font-size:18px;} .e15 .lb-keep.k15{padding:10px;} .e15 .lb-keep.k15>.lb-cv{width:52px;height:52px;} .e15 .lb-keep.k15 .nm{font-size:15px;}
+}
+@media (max-height:600px){
+  .lb-screen.end.e15{--pv:46px;--gp:7px;--cm:54px;}
+  .lb-screen.end.e15 .lb-pad{padding:7px 12px;}
+  .e15 .lb-keep.k15{padding:4px 7px;} .e15 .lb-keep.k15>.lb-cv{width:38px;height:38px;}
+  .e15 .lb-endbtns{gap:6px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}
+  .e15 .e-hero .lb-cxp{margin:0;}
+  .e15 .e-set,.e15 .e-proud{border-top:0;padding-top:0;} .e15 .e-set .hd{margin-bottom:4px;}
+}
+/* 放不下才收（endpage.js fit；由上往下） */
+.lb-screen.end.e15.k0{--cm:48px;}
+.lb-screen.end.e15.k1 .ed-why .w2{display:none;}
+.lb-screen.end.e15.k3 .e-proud .at{display:none;}
+.lb-screen.end.e15.k4{--pv:36px;--cm:42px;} .lb-screen.end.e15.k4 .e-set ol.full{gap:9px;padding:0 6px;}
+.lb-screen.end.e15.k5 .e-cps{display:none;}
+/* 面板比這一頁高（很高的手機、第 1 位就輸）：帶一張回去靠下面三顆鈕，中間那位客人放大、字跟著大，不要空一塊 */
+.lb-screen.end.e15.roomy .lb-pad{min-height:100%;box-sizing:border-box;} .lb-screen.end.e15.roomy .lb-keep{margin-top:auto;}
+.lb-screen.end.e15.roomy .e-why.him{margin:auto 0;gap:16px;} .e15.roomy .e-why.him .fc{width:112px;height:112px;} .e15.roomy .e-why.him .fc svg{width:96px;height:auto;} .e15.roomy .e-why.him .ed-why{gap:5px;font-size:15px;} .e15.roomy .e-why.him .w1{font-size:18px;}
+@media (prefers-reduced-motion:reduce){ .e15 .lb-cxp.up,.e15 .lb-keep.k15.pop,.e15 .lb-endbtns [data-a=shelf].got{animation:none;} }

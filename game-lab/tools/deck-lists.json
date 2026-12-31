@@ -1,5 +1,5 @@
 {
- "_doc": "keep_pool＝店主 11-13 殿堂禮物換成有名的之後、原本那兩張留在卡池（不再是禮物）。v4 牌組／箱子清單（SPEC-v4 §2.2.1、§4；FIXLIST 4／5 改成店主網站的十大類＋TW＋NEW＋門口牆 FEATURE／PICKS；v5 店面改版（店主 11-13）：POP 改 CITY POP、門口長櫃拆 INDIE ROCK／INDIE POP、BLUES 搬到窗下矮櫃，三個新區用子曲風規則 sub）。每張以 seed_cards.json 原字串 \"artist|album\" 列出；bake-cards.mjs 跳過 _ 開頭的鍵。_region＝卡片區域覆寫 {cardId: tw|jp|zh|xx}；_bins＝每一區 {label（名牌英文）, zh（點了掛的中文全名）, rule（上架規則，見 tools/check-covers.mjs ruleMisses）}；bin_<key>＝那一區的卡池（正面封面在 shops/dip.json，烘焙時讀進 bins.js 的 front）。 apex_trial＝頂點卡純輔助卡試做（?apex=1，2026-11-15）的 42 張頂點卡（三派各 15 張扣掉 ace_* 那 3 張；名單與能力在 content.js C.apexTrial）：tier 照 seed、星數照王牌烘（那軸 7、其他 1）、不用推薦語；engine trialPool 濾掉 tier，不進客人牌組、箱子、收音機。 bargain＝特價箱（2026-11-16 店主：每張最高星 ≤3、三軸加起來 ≤5；12 張，經／冷／硬三條各 4 張，峰值並列算兩色；名單同 content.js C.bargain.pool）；放在最後一組：新卡接在 cards.js 最後面。bargain_v4＝換下來的舊特價箱 9 張（舊存檔的包包、這一輪的特價箱可能還有，卡要留在 cards.js；content.js C.bargain.retired 照特價算價、不上架）。",
+ "_doc": "keep_pool＝店主 11-13 殿堂禮物換成有名的之後、原本那兩張留在卡池（不再是禮物）；2026-12-10（v7 試玩回饋二：教學每一手出最高軸）再換下來的 Miles Davis《Cookin'》、Brian Eno《Ambient 1》、Magma《MDK》也留在這裡。gift_*＝老闆送的四張：2026-12-10 起可以同時在箱子裡（陳建年《大地》在 bin_tw、Ornette Coleman《This Is Our Music》在 bin_jazz、Ryoji Ikeda《1000 Fragments》在 bin_elec；engine drawLot 本來就不上包包裡的，bake-cards／check-covers 的箱子互斥不算禮物）。v4 牌組／箱子清單（SPEC-v4 §2.2.1、§4；FIXLIST 4／5 改成店主網站的十大類＋TW＋NEW＋門口牆 FEATURE／PICKS；v5 店面改版（店主 11-13）：POP 改 CITY POP、門口長櫃拆 INDIE ROCK／INDIE POP、BLUES 搬到窗下矮櫃，三個新區用子曲風規則 sub）。每張以 seed_cards.json 原字串 \"artist|album\" 列出；bake-cards.mjs 跳過 _ 開頭的鍵。_region＝卡片區域覆寫 {cardId: tw|jp|zh|xx}；_bins＝每一區 {label（名牌英文）, zh（點了掛的中文全名）, rule（上架規則，見 tools/check-covers.mjs ruleMisses）}；bin_<key>＝那一區的卡池（正面封面在 shops/dip.json，烘焙時讀進 bins.js 的 front）。 apex_trial＝頂點卡純輔助卡試做（?apex=1，2026-11-15）的 42 張頂點卡（三派各 15 張扣掉 ace_* 那 3 張；名單與能力在 content.js C.apexTrial）：tier 照 seed、星數照王牌烘（那軸 7、其他 1）、不用推薦語；engine trialPool 濾掉 tier，不進客人牌組、箱子、收音機。 bargain＝特價箱（2026-11-16 店主：每張最高星 ≤3、三軸加起來 ≤5；12 張，經／冷／硬三條各 4 張，峰值並列算兩色；名單同 content.js C.bargain.pool）；放在最後一組：新卡接在 cards.js 最後面。bargain_v4＝換下來的舊特價箱 9 張（舊存檔的包包、這一輪的特價箱可能還有，卡要留在 cards.js；content.js C.bargain.retired 照特價算價、不上架）。 三十張名盤（2026-12-30）：apex_trial 再加 11 張；_aux＝其中 7 張主站不是頂點卡、只在遊戲裡當名盤的 {卡片 id: 派}（主站卡池不動、不升等；烘成 aux: true）。Otha Turner 原本在 skip（二手店老闆），改當名盤，那一格換 Thomas Mapfumo《Gwindingwi Rine Shumba》（一樣 4/5/3；舊存檔裡的一般卡照 content.js C.movedIds 換過去）。",
  "_region": {
   "吉田美奈子|monochrome": "jp",
   "松田聖子|風立ちぬ": "jp",
@@ -35,7 +35,17 @@
   "ryoji ikeda|+--": "jp",
   "非常階段|蔵六の奇病": "jp",
   "零與聲音解放組織|z.s.l.o.": "tw",
-  "生活向上委員会|生活向上委員会ニューヨーク支部": "jp"
+  "生活向上委員会|生活向上委員会ニューヨーク支部": "jp",
+  "陳達|民族樂手陳達和他的歌": "tw"
+ },
+ "_aux": {
+  "陳達|民族樂手陳達和他的歌": "pearl",
+  "fraction|moon blood": "pearl",
+  "ukandanz|yetchalal": "pearl",
+  "charles dodge|earth's magnetic field": "pearl",
+  "otha turner & the rising star fife & drum band|everybody hollerin' goat": "pearl",
+  "death grips|exmilitary": "heresy",
+  "jonathan nott|ligeti: atmosphères - lontano": "heresy"
  },
  "_bins": {
   "jazz": {
@@ -251,24 +261,27 @@
  "gift_hall": [
   "David Bowie|Low",
   "Daft Punk|Random Access Memories",
-  "Miles Davis|Cookin' with the Miles Davis Quintet",
-  "Brian Eno|Ambient 1: Music for Airports"
+  "陳建年|大地",
+  "Ornette Coleman|This Is Our Music"
  ],
  "keep_pool": [
   "Scott Walker|Tilt",
-  "Beverly Glenn-Copeland|...Keyboard Fantasies..."
+  "Beverly Glenn-Copeland|...Keyboard Fantasies...",
+  "Miles Davis|Cookin' with the Miles Davis Quintet",
+  "Brian Eno|Ambient 1: Music for Airports",
+  "Magma|Mëkanïk Dëstruktïw Kömmandöh"
  ],
  "gift_pearl": [
   "Charles Brackeen|Rhythm X",
   "Bark Psychosis|Hex",
   "黃小楨|賞味期限",
-  "傷心欲絕|我愛您"
+  "Ryoji Ikeda|1000 Fragments"
  ],
  "gift_heresy": [
   "The Velvet Underground|White Light/White Heat",
   "Melt-Banana|Speak Squeak Creak",
   "Pharoah Sanders|Tauhid",
-  "Magma|Mëkanïk Dëstruktïw Kömmandöh"
+  "傷心欲絕|我愛您"
  ],
  "bargain_v4": [
   "Blur|The Great Escape",
@@ -324,7 +337,7 @@
   "Amália Rodrigues|Gostava de ser quem era",
   "King Sunny Adé|Aura",
   "Washington Phillips|The Key to the Kingdom",
-  "Otha Turner & The Rising Star Fife & Drum Band|Everybody Hollerin' Goat",
+  "Thomas Mapfumo & The Blacks Unlimited|Gwindingwi Rine Shumba",
   "Tony Scott & The Indonesian All Stars|Djanger Bali",
   "Barney Wilen|Moshi"
  ],
@@ -691,7 +704,18 @@
   "零與聲音解放組織|Z.S.L.O.",
   "Sunn O)))|Black One",
   "Napalm Death|Scum",
-  "Peter Brötzmann|Machine Gun"
+  "Peter Brötzmann|Machine Gun",
+  "Robert Johnson|King of the Delta Blues Singers",
+  "Kraftwerk|Trans-Europe Express",
+  "Buena Vista Social Club|Buena Vista Social Club",
+  "陳達|民族樂手陳達和他的歌",
+  "Fraction|Moon Blood",
+  "uKanDanZ|Yetchalal",
+  "Charles Dodge|Earth's Magnetic Field",
+  "Otha Turner & The Rising Star Fife & Drum Band|Everybody Hollerin' Goat",
+  "Pierre Henry|Variations pour une porte et un soupir",
+  "Death Grips|Exmilitary",
+  "Jonathan Nott|Ligeti: Atmosphères / Lontano"
  ],
  "bargain": [
   "Oasis|Dig Out Your Soul",

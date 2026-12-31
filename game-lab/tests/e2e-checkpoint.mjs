@@ -113,7 +113,7 @@ async function runSize(browser, w, h) {
       const cps = await C(page, () => window.__lab.save.best.checkpoints.slice());
       const okCp = await pushUntil(page, () => !!document.querySelector('.lb-sheet.st-cp [data-cp]'));
       await sleep(400);
-      const opts = await C(page, () => [...document.querySelectorAll('.lb-sheet.st-cp [data-cp]')].map(b => [b.getAttribute('data-cp'), b.textContent]));
+      const opts = await C(page, () => [...document.querySelectorAll('.lb-sheet.st-cp [data-cp]')].map(b => [b.getAttribute('data-cp'), (b.querySelector('b') || b).textContent]));   // v12：新牌桌的鈕底下多一行小字，只比大字
       const cpTitle = await C(page, () => (document.querySelector('.lb-sheet.st-cp h3') || {}).textContent || '');
       await tapReady(page, '.lb-sheet.st-cp [data-cp="10"]');
       await page.waitForSelector('.lb-sheet.st-draft [data-dpick]', { timeout: 10000 }).catch(() => {});
@@ -169,7 +169,7 @@ async function runSize(browser, w, h) {
         (st.p.mode !== 'market' || (!st.p.tiles.includes('market') && !st.p.tiles.includes('studio'))) &&   // 11-23 市集：攤位格也沒有黑膠特賣、錄音室（只加）
         end && e.txt.indexOf(fill(x.cpFrom, { n: 10 })) >= 0 && e.from === 10 && e.lexp && e.lexp.base > 0;
       record(1, size, ok && !errs(page).length, `checkpoints ${JSON.stringify(cps)}；「${cpTitle}」${JSON.stringify(opts)}；選秀 ${JSON.stringify(d1)}；重新整理 ${JSON.stringify(d2)}；題目 ${JSON.stringify(titles)}；升級題順序 ${JSON.stringify(orders)}；` +
-        `第 10 位 ${JSON.stringify(n10)} 撿的算撿來的 ${found1}、換王牌鈕 ${swapBtn}；之後攤位 cp ${st.p && st.p.cp} post ${JSON.stringify(st.p && st.p.post)}；結算 ${end} from ${e.from} lexp ${JSON.stringify(e.lexp)}；${errTxt(page)}`);
+        `第 10 位 ${JSON.stringify(n10)} 撿的算撿來的 ${found1}、換名盤鈕 ${swapBtn}；之後攤位 cp ${st.p && st.p.cp} post ${JSON.stringify(st.p && st.p.post)}；結算 ${end} from ${e.from} lexp ${JSON.stringify(e.lexp)}；${errTxt(page)}`);
     } catch (e) { record(1, size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -195,8 +195,8 @@ async function runSize(browser, w, h) {
       await tapReady(page, '.lb-dq .lb-dqopt');
       const again = await waitScreen(page, 'duel', 15000);
       await duelReady(page, 20000);
-      const a = await C(page, () => ({ retry: window.__lab.run.retryLeft, safety: !!window.__lab.run.safety, pos: window.__lab.run.pos }));
-      // 再輸一次：照舊說情選單（兩顆）
+      const a = await C(page, () => ({ retry: window.__lab.run.retryLeft, safety: !!window.__lab.run.safety, pos: window.__lab.run.pos, v9: !!window.__lab.run.v9 }));
+      // 再輸一次：照舊說情選單（兩顆，細節在 e2e-v12-s）
       await C(page, () => window.__lab.loseNext(1));
       await C(page, () => window.DipLabDuel.play({ i: 0, attr: 'c' }));
       await advanceUntil(page, () => !!document.querySelector('.lb-dq.hasmenu .lb-dqopt'), null, 40000);

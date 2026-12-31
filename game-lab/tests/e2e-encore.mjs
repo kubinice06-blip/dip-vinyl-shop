@@ -13,7 +13,7 @@
 //      下一手造看穿而且打贏這場 → 領獎畫面標題下「翻面留到下一位」（run.encCarry {give:'again'}）→ 下一位開打王牌格金籤「翻面×1」→
 //      丟原王牌（7 星）→ 王牌回到手上 5 星（金）→ 再丟 → 收起；打贏 → 領獎沒有那行小字 → 再下一位王牌格灰籤（沒有留下來的）
 //   3  ?apex=1 OK Computer（聲望 6／12 開打）：發動回 2 → 發動那手造看穿不翻面 → 下一手造看穿 → 能力格回到可以發動（data-apex can、金籤）、
-//      結果框「翻面！再發動一次」、吐司「…可以再發動一次」點了就收 → 再發動回 2 → 籤收起；apexHist[0].heal 2、apexOn.heal 2；
+//      結果框「翻面！再用一次」、吐司「…可以再用一次」點了就收 → 再發動回 2 → 籤收起；apexHist[0].heal 2、apexOn.heal 2；
 //      上一手詳情第 1、3 手（兩次發動那手）都有「王牌：回 2 聲望」那句。滿聲望（11／12 開打）：發動回 1 → 造看穿翻面 → 發動鈕灰、寫原因
 //   4  ?apex=1 Glenn Gould（整場型：比星多算 1）：發動 → 下一手造看穿 → 王牌格籤「下一手 +1 星」（金）、engine preview 的 notes 有「翻面：+1 星」→
 //      那手出牌 clash notes 有那句 → 打完籤收起
@@ -22,7 +22,7 @@
 //   6  版面（每個尺寸）：王牌格的籤在王牌格裡、不壓到提示框；吐司在舞台那條（不蓋盤面）；結果框那行在結果框裡；變淡王牌格的說明框在畫面裡
 //   1  （續）這場紀錄：第 1 手「翻面」章、你那張 7 星；第 2 手 5 星沒章。1b 第一次翻面：頭上飄「翻面！」、老闆那句（ui.first）說 1 次、save.seen.encore 記上；下一場再翻面不再說
 //   2  （續）第 2 手剋中沒看穿＝還在等，「第 3 手」看穿才打贏（SPEC §1.9）；lastFight 成立那手＝3；領獎畫面重新整理（存檔來回）小字還在
-//   3  （續）這場紀錄只有第 2 手有「翻面」章、上一手詳情第 2 手有「翻面！再發動一次」
+//   3  （續）這場紀錄只有第 2 手有「翻面」章、上一手詳情第 2 手有「翻面！再用一次」
 //   4  （續）吃加成那手 clash pStar＝牌面＋1（上一手沒加）、這場紀錄寫的星數＝它
 //   6c–6e 版面：金籤「翻面×1」、「下一手 +1 星」、「下一手剋中多扣 2」在王牌格裡、最上層是籤、字沒被切、不壓提示框
 //   8  ?apex=1 Swans《Filth》（crit 整場：連剋 → 回 2 聲望）：聲望 6 → 8、結果框「翻面！回 2 聲望」、飄「翻面：聲望 +2」、沒吐司、籤收起；滿聲望回 0＝不寫不飄；
@@ -264,8 +264,8 @@ async function runSize(browser, w, h) {
       const fails = [];
       if (!(t0.has && t0.tag === '看穿→再丟' && /\bwait\b/.test(t0.tagCls) && v0.enc && v0.enc.state === 'idle')) fails.push('開打 ' + short([t0, v0 && v0.enc]));
       if (!(a1.chip && a1.chip.n === '7')) fails.push('第一次丟 7 星 ' + short(a1));
-      if (!(h1 && h1.ct.encLine === '翻面！王牌回到手上（5 星）' && h1.evs.some(e => e.t === 'encore' && e.give === 'again' && e.src === 'hit'))) fails.push('結果框 ' + short(h1 && [h1.ct.encLine, h1.evs]));
-      if (!(t1.has && /\benc\b/.test(t1.cls) && /\blit\b/.test(t1.cls) && /\blit\b/.test(t1.tagCls || '') && v1.aceStar === 5 && v1.enc.state === 'hit')) fails.push('王牌回來 ' + short([t1, v1 && v1.enc]));
+      if (!(h1 && h1.ct.encLine === '翻面！名盤回到手上（5 星）' && h1.evs.some(e => e.t === 'encore' && e.give === 'again' && e.src === 'hit'))) fails.push('結果框 ' + short(h1 && [h1.ct.encLine, h1.evs]));
+      if (!(t1.has && /\benc\b/.test(t1.cls) && /\blit\b/.test(t1.cls) && /\blit\b/.test(t1.tagCls || '') && v1.aceStar === 5 && v1.enc.state === 'hit')) fails.push('名盤回來 ' + short([t1, v1 && v1.enc]));
       if (!(pre6.chip === '5' && pre6.pre === '5')) fails.push('5 星 ' + short(pre6));
       if (!(gotT && ts.length === 1 && ts[0].t === '翻面！《OK Computer》可以再丟一次' && ts[0].ms >= 2950)) fails.push('吐司 ' + short(ts));
       if (!(a2.chip && a2.chip.n === '5' && !t2.has && v2.enc.state === 'done' && v2.aceUsed)) fails.push('再丟收起 ' + short([a2, t2, v2 && v2.enc]));
@@ -282,7 +282,7 @@ async function runSize(browser, w, h) {
         const f6 = [];
         if (!(inside(lay.tag, lay.tile) && !meets(lay.tag, lay.hint))) f6.push('籤 ' + short([lay.tag, lay.tile, lay.hint]));
         if (!(lay.toast && !meets(lay.toast, lay.board) && lay.toast[0] >= 0 && lay.toast[2] <= lay.vw)) f6.push('吐司 ' + short([lay.toast, lay.board]));
-        record('6a', size, !f6.length, f6.length ? f6.join('；') : `籤 ${short(lay.tag)} 在王牌格裡、不壓提示框；吐司 ${short(lay.toast)} 在盤面上面`);
+        record('6a', size, !f6.length, f6.length ? f6.join('；') : `籤 ${short(lay.tag)} 在名盤格裡、不壓提示框；吐司 ${short(lay.toast)} 在盤面上面`);
       }
     } catch (e) { record(1, size, false, 'error ' + e.message); }
     await ctx.close();
@@ -310,7 +310,7 @@ async function runSize(browser, w, h) {
       await shot(page, `${size}-2a-ghost.png`);
       const line = await C(page, () => window.DipLabEngine.encoreLine(window.DipLabContent, window.DipLabEngine.aceEncoreOf(window.DipLabContent, 'hall', false), { ace: true }));
       if (!(tg.has && /\bghost\b/.test(tg.cls) && tg.tag === '看穿→再丟' && /\bwait\b/.test(tg.tagCls) && vg.enc.state === 'wait' && vg.aceUsed)) fails.push('丟了在等 ' + short([tg, vg && vg.enc]));
-      if (!(tip.tx === line && !tip.chip)) fails.push('點變淡王牌格 ' + short([tip, line]));
+      if (!(tip.tx === line && !tip.chip)) fails.push('點變淡名盤格 ' + short([tip, line]));
       if (want(6)) record('6b', size, !!tip.rect && tip.rect[0] >= 0 && tip.rect[2] <= tip.vw && tip.rect[1] >= 0, `說明框 ${short(tip.rect)}（畫面 ${tip.vw}×${tip.vh}）`);
       // 第 2 手沒看穿（剋中但他沒唬）→ 還在等；第 3 手看穿而且打贏 → 留到下一位（SPEC §1.9「丟王牌之後第 3 手看穿」）
       await force(page, { kind: 'counter', toE: 1, toP: 0, caught: false });
@@ -322,7 +322,7 @@ async function runSize(browser, w, h) {
       await throwCard(page, 0);
       await force(page, null);
       const hW = await lastHand(page), litCarry = await C(page, () => window.DipLabContent.encore.ui.litCarry), tW = await aceTile(page);
-      if (!(hW && hW.ct.encLine === litCarry && hW.evs.some(e => e.t === 'encore' && e.src === 'hit') && !/王牌回到手上/.test(JSON.stringify(hW.ct)))) fails.push('打完那手的結果框（留到下一位） ' + short([hW && hW.ct, tW]));
+      if (!(hW && hW.ct.encLine === litCarry && hW.evs.some(e => e.t === 'encore' && e.src === 'hit') && !/名盤回到手上/.test(JSON.stringify(hW.ct)))) fails.push('打完那手的結果框（留到下一位） ' + short([hW && hW.ct, tW]));
       await waitScreen(page, 'reward', 20000); await sleep(1500);
       const rwOf = () => C(page, () => { const p = document.querySelector('#panel .lb-sheet.reward .lb-enccarry'); const r = p && p.getBoundingClientRect(); return { tx: p ? p.textContent : null, carry: window.__lab.run.encCarry, vis: !!r && r.height > 0 && r.top >= 0 && r.bottom <= innerHeight,
         litAt: (((window.__lab.run.lastFight || {}).log) || []).filter(L => L.enc).map(L => L.n + ':' + L.enc.when + ':' + L.enc.give) }; });
@@ -343,7 +343,7 @@ async function runSize(browser, w, h) {
       await sleep(300);
       const tc = await aceTile(page), vc = await V(page), pos1 = await C(page, () => window.__lab.run.pos);
       const layC = await tagLay(page);
-      if (want(6)) record('6c', size, tagLayOk(layC), `金籤「${layC.tx}」${short([layC.tag, layC.tile])}：在王牌格裡、最上層 ${layC.onTop}、字切掉 ${layC.clip}、不壓提示框 ${!meets(layC.tag, layC.hint)}`);
+      if (want(6)) record('6c', size, tagLayOk(layC), `金籤「${layC.tx}」${short([layC.tag, layC.tile])}：在名盤格裡、最上層 ${layC.onTop}、字切掉 ${layC.clip}、不壓提示框 ${!meets(layC.tag, layC.hint)}`);
       await shot(page, `${size}-2c-carrytag.png`);
       await force(page, { kind: 'counter', toE: 1, toP: 0, caught: false });
       const ac1 = await throwAce(page);
@@ -354,7 +354,7 @@ async function runSize(browser, w, h) {
       await force(page, null);
       const td = await aceTile(page), vd = await V(page);
       if (!(pos1 === pos0 + 1 && tc.has && tc.tag === '翻面×1' && /\blit\b/.test(tc.tagCls) && vc.enc.state === 'carry' && vc.enc.carry)) fails.push('下一位金籤 ' + short([pos0, pos1, tc, vc && vc.enc]));
-      if (!(ac1.chip && ac1.chip.n === '7' && tb.has && /\blit\b/.test(tb.cls) && vb.aceStar === 5 && vb.enc.state === 'hit')) fails.push('丟原王牌 → 5 星回來 ' + short([ac1, tb, vb && vb.enc]));
+      if (!(ac1.chip && ac1.chip.n === '7' && tb.has && /\blit\b/.test(tb.cls) && vb.aceStar === 5 && vb.enc.state === 'hit')) fails.push('丟原名盤 → 5 星回來 ' + short([ac1, tb, vb && vb.enc]));
       if (!(ac2.chip && ac2.chip.n === '5' && !td.has && vd.enc.state === 'done')) fails.push('再丟收起 ' + short([ac2, td, vd && vd.enc]));
       // 打贏（沒有留下來的）→ 領獎沒有小字 → 再下一位灰籤
       await C(page, () => window.__lab.forceWin());
@@ -371,7 +371,7 @@ async function runSize(browser, w, h) {
     } catch (e) { record(2, size, false, 'error ' + e.message); }
     await ctx.close();
   }
-  // ---------------------------------------------------------------- 3：?apex=1 OK Computer 再發動一次
+  // ---------------------------------------------------------------- 3：?apex=1 OK Computer 再用一次
   if (want(3)) {
     const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
     try {
@@ -405,13 +405,13 @@ async function runSize(browser, w, h) {
       const rcAt = async k => { await C(page, k => window.DipLabDuel.api().recap('hand', k), k); await sleep(350); const t = await C(page, () => { const p = document.querySelector('.dl .dl-rc'); return p ? p.textContent : null; }); await C(page, () => window.DipLabDuel.api().recap(false)); await sleep(200); return t; };
       const rc1 = await rcAt(1), rc = await rcAt(3), rc2 = await rcAt(2);
       const healNote = await C(page, () => (window.DipLabContent.apexTrial.notes.heal || '').replace('{d}', 2).replace('{h}', 2));
-      // 這場紀錄：只有第 2 手（翻面成立那手）有「翻面」章；上一手詳情第 2 手有「翻面！再發動一次」那行
+      // 這場紀錄：只有第 2 手（翻面成立那手）有「翻面」章；上一手詳情第 2 手有「翻面！再用一次」那行
       const rows3 = await recapRows(page), recapTx = await C(page, () => window.DipLabContent.encore.ui.recap);
-      if (!(rows3.length >= 3 && rows3.filter(r => r.enc).map(r => r.n + ':' + r.enc).join() === '2:' + recapTx && rc2 && rc2.includes('翻面！再發動一次'))) fails.push('這場紀錄章 ' + short([rows3, rc2]));
-      if (!(t0.tag === '看穿→再一次' && /\bwait\b/.test(t0.tagCls) && b1 && b1.go && b1.enc === '翻面：看穿他一次，再發動一次。')) fails.push('開打 ' + short([t0, b1]));
+      if (!(rows3.length >= 3 && rows3.filter(r => r.enc).map(r => r.n + ':' + r.enc).join() === '2:' + recapTx && rc2 && rc2.includes('翻面！再用一次'))) fails.push('這場紀錄章 ' + short([rows3, rc2]));
+      if (!(t0.tag === '看穿→再一次' && /\bwait\b/.test(t0.tagCls) && b1 && b1.go && b1.enc === '翻面：看穿他一次，再用一次。')) fails.push('開打 ' + short([t0, b1]));
       if (!(h1 && !h1.evs.some(e => e.t === 'encore') && t1.apex === 'used' && /\bwait\b/.test(t1.tagCls || '') && v1.enc.state === 'wait')) fails.push('發動那手不算 ' + short([h1 && h1.evs, t1, v1 && v1.enc]));
-      if (!(h2 && h2.ct.encLine === '翻面！再發動一次' && t2.apex === 'can' && /\blit\b/.test(t2.tagCls || '') && v2.apex.can && !v2.apex.used)) fails.push('下一手看穿 → 能力回來 ' + short([h2 && h2.ct.encLine, t2, v2 && v2.apex]));
-      if (!(gotT && ts.length === 1 && ts[0].t === '翻面！《OK Computer》可以再發動一次' && ts[0].ms != null && ts[0].ms < 1500)) fails.push('吐司點了收 ' + short(ts));
+      if (!(h2 && h2.ct.encLine === '翻面！再用一次' && t2.apex === 'can' && /\blit\b/.test(t2.tagCls || '') && v2.apex.can && !v2.apex.used)) fails.push('下一手看穿 → 能力回來 ' + short([h2 && h2.ct.encLine, t2, v2 && v2.apex]));
+      if (!(gotT && ts.length === 1 && ts[0].t === '翻面！《OK Computer》可以再用一次' && ts[0].ms != null && ts[0].ms < 1500)) fails.push('吐司點了收 ' + short(ts));
       if (!(b2 && b2.go && vF.pHp === hp0 + 2 && !t3.tag && v3.enc.state === 'done' && raw.hist[0] === 2 && raw.on === 2 && raw.apexAt2 === 3)) fails.push('再發動回 2 ' + short([b2, hp0, vF.pHp, t3, v3 && v3.enc, raw]));
       if (!(rc && healNote && rc.includes(healNote) && (how1 === 'forced' || (rc1 && rc1.includes(healNote))))) fails.push('上一手詳情 ' + short([how1, healNote, rc1, rc]));
       // 滿聲望：發動回 1 → 造看穿翻面 → 發動鈕灰、寫原因
@@ -449,7 +449,7 @@ async function runSize(browser, w, h) {
       await shot(page, `${size}-4a-next.png`);
       const pv = await C(page, () => { const d = window.__lab.rawDuel(), E = window.DipLabEngine, a = E.legalActions(d).find(x => !x.ace && !x.apex); const p = E.preview(d, a, { i: d.plan.idx, attr: d.plan.attr }) || {}; return { a, notes: (p.notes || []).map(n => n.text || n) }; });
       const lay4 = await tagLay(page);
-      if (want(6)) record('6d', size, tagLayOk(lay4), `「${lay4.tx}」${short([lay4.tag, lay4.tile])}：在王牌格裡、最上層 ${lay4.onTop}、字切掉 ${lay4.clip}、不壓提示框 ${!meets(lay4.tag, lay4.hint)}`);
+      if (want(6)) record('6d', size, tagLayOk(lay4), `「${lay4.tx}」${short([lay4.tag, lay4.tile])}：在名盤格裡、最上層 ${lay4.onTop}、字切掉 ${lay4.clip}、不壓提示框 ${!meets(lay4.tag, lay4.hint)}`);
       await throwCard(page, 0);
       const h3 = await lastHand(page), t3 = await aceTile(page), v3 = await V(page);
       // 那手你那張的星數：clash 的 pStar＝牌面（pBase）＋1；牌桌／這場紀錄寫的就是這個數；上一手（第 2 手）沒加
@@ -482,7 +482,7 @@ async function runSize(browser, w, h) {
       const h2 = await lastHand(page), t2 = await aceTile(page), v2 = await V(page);
       await shot(page, `${size}-5a-hit.png`);
       const lay5 = await tagLay(page);
-      if (want(6)) record('6e', size, tagLayOk(lay5), `「${lay5.tx}」${short([lay5.tag, lay5.tile])}：在王牌格裡、最上層 ${lay5.onTop}、字切掉 ${lay5.clip}、不壓提示框 ${!meets(lay5.tag, lay5.hint)}`);
+      if (want(6)) record('6e', size, tagLayOk(lay5), `「${lay5.tx}」${short([lay5.tag, lay5.tile])}：在名盤格裡、最上層 ${lay5.onTop}、字切掉 ${lay5.clip}、不壓提示框 ${!meets(lay5.tag, lay5.hint)}`);
       // 他唬你、你剋中：挑手牌第 i 張的最高那色 X，他出被 X 剋的那色 Y（≠ 提示色＝看得出來的唬）、他手牌裡有那色的牌
       const plan = await C(page, () => {
         const d = window.__lab.rawDuel(), E = window.DipLabEngine, BE = { o: 'c', c: 'h', h: 'o' }, h = d.plan.hint;
@@ -501,6 +501,7 @@ async function runSize(browser, w, h) {
       if (!plan) fails.push('找不到他唬你、你剋中的那手');
       else {
         await C(page, p => window.__lab.duelLab.setNext({ i: p.j, attr: p.Y }), plan);
+        await handStill(page);   // 上一手丟完手牌還在補位：不等它停，375 會點到隔壁那張（跟 throwCard 同一個理由）
         await tapAt(page, `dt:card-${plan.i}`); await sleep(220);
         await tapAt(page, `.dl [data-tut="chip-${plan.i}-${plan.X}"]`);
         await settle(page);
@@ -599,7 +600,7 @@ async function runSize(browser, w, h) {
   //   第 1 手同色比贏（王牌還沒丟）→ 不算 → 第 2 手丟王牌、剋中＋看穿（異端不吃看穿）→ 不翻面 → 第 3 手同色比贏 → 王牌回到手上 5 星；
   //   按住王牌＝唱片資訊寫的是同色比贏那句（修正輪 finding 3：cardinfo 讀得到 run.fac；只開 ?fac=1 也一樣）
   if (want(9)) {
-    const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1 });
+    const { ctx, page } = await newPage(browser, w, h, { dpr: SHOTS ? 2 : 1, tree: '0' });
     try {
       const fails = [];
       await openTitle(page, Q('&fast=1&fac=1&apex=0'));
@@ -620,11 +621,11 @@ async function runSize(browser, w, h) {
       const how3 = await sameWinHand(page);
       const h3 = await lastHand(page), t3 = await aceTile(page), v3 = await V(page);
       if (facOn !== 'heresy') fails.push('沒帶派別 ' + short(facOn));
-      if (!(t0.tag === '同色贏→再丟' && v0.enc.when === 'sameWin' && ref.her === '翻面：丟出之後同色比贏一次，王牌回到手上（5 星）。' && ref.hall === '看穿→再丟')) fails.push('開打 ' + short([t0, v0 && v0.enc, ref]));
-      if (inf !== '王牌翻面：丟出之後同色比贏一次，王牌回到手上（5 星）。') fails.push('唱片資訊（?fac=1 異端） ' + short(inf));
+      if (!(t0.tag === '同色贏→再丟' && v0.enc.when === 'sameWin' && ref.her === '翻面：丟出之後同色比贏一次，名盤回到手上（5 星）。' && ref.hall === '看穿→再丟')) fails.push('開打 ' + short([t0, v0 && v0.enc, ref]));
+      if (inf !== '名盤翻面：丟出之後同色比贏一次，名盤回到手上（5 星）。') fails.push('唱片資訊（?fac=1 異端） ' + short(inf));
       if (!(h1 && !h1.evs.some(e => e.t === 'encore') && v1.enc.state === 'idle')) fails.push('丟之前同色比贏不算 ' + short([how1, h1 && h1.evs, v1 && v1.enc]));
-      if (!(a1.chip && a1.chip.n === '7' && h2 && !h2.evs.some(e => e.t === 'encore') && v2.enc.state === 'wait')) fails.push('丟王牌那手（看穿不算）不翻面 ' + short([a1, h2 && h2.evs, v2 && v2.enc]));
-      if (!(h3 && h3.ct.encLine === '翻面！王牌回到手上（5 星）' && v3.enc.state === 'hit' && v3.aceStar === 5 && /\blit\b/.test(t3.tagCls || ''))) fails.push('同色比贏 → 王牌回來 ' + short([how3, h3 && h3.ct.encLine, v3 && v3.enc, t3]));
+      if (!(a1.chip && a1.chip.n === '7' && h2 && !h2.evs.some(e => e.t === 'encore') && v2.enc.state === 'wait')) fails.push('丟名盤那手（看穿不算）不翻面 ' + short([a1, h2 && h2.evs, v2 && v2.enc]));
+      if (!(h3 && h3.ct.encLine === '翻面！名盤回到手上（5 星）' && v3.enc.state === 'hit' && v3.aceStar === 5 && /\blit\b/.test(t3.tagCls || ''))) fails.push('同色比贏 → 名盤回來 ' + short([how3, h3 && h3.ct.encLine, v3 && v3.enc, t3]));
       const anko = await noAnko(page), er = errs(page);
       record(9, size, !fails.length && anko && !er.length, fails.length ? fails.join('；') : `?fac=1 異端：籤「${t0.tag}」、唱片資訊同色比贏那句 → 丟之前同色比贏、丟那手看穿都不算 → 丟之後同色比贏（${how3}）「${h3.ct.encLine}」5 星；經典照舊「${ref.hall}」${anko ? '' : '；有「安可」'}${er.length ? '；主控台 ' + er.join(' | ') : ''}`);
     } catch (e) { record(9, size, false, 'error ' + e.message); }
@@ -706,7 +707,7 @@ async function runSize(browser, w, h) {
       const i1 = await infoOpen(page) ? await C(page, () => { const e = document.querySelector('#cardInfoMask .drawcard > .enc'); return e ? e.textContent : null; }) : 'no-info';
       await shot(page, `${size}-7a-info.png`);
       await closeInfo(page);
-      if (i1 !== '王牌翻面：丟出之後看穿他一次，王牌回到手上（5 星）。') fails.push('7 星王牌唱片資訊 ' + short(i1));
+      if (i1 !== '名盤翻面：丟出之後看穿他一次，名盤回到手上（5 星）。') fails.push('7 星名盤唱片資訊 ' + short(i1));
       await C(page, () => window.__lab.rules()); await sleep(500);
       const rl = await C(page, () => { const m = document.querySelector('.lb-modal'), p = m && m.querySelector('.renc'), pane = m && m.querySelector('.pane'); return { tx: p ? p.textContent : null, sc: pane ? pane.scrollHeight - pane.clientHeight : null, msc: m ? m.scrollHeight - m.clientHeight : null }; });
       // 修正輪：規則卡翻面那段＝「翻面（例外）：」＋這一趟王牌的翻面句（去掉開頭「翻面：」）＋「剛好打完就留到下一位。」；第 6 行照店主拍板逐字（e2e.spec #39）
@@ -726,7 +727,7 @@ async function runSize(browser, w, h) {
       await longPress(page, ctx, 'dt:card-ace', 700);
       const i2 = await infoOpen(page) ? await C(page, () => { const e = document.querySelector('#cardInfoMask .apx .enc'); return e ? e.textContent : null; }) : 'no-info';
       await closeInfo(page);
-      if (i2 !== '王牌翻面：看穿他一次，下一手剋中多扣 ' + HIT + '。') fails.push('頂點卡唱片資訊 ' + short(i2));
+      if (i2 !== '名盤翻面：看穿他一次，下一手剋中多扣 ' + HIT + '。') fails.push('頂點卡唱片資訊 ' + short(i2));
       await openTitle(page, Q('&fast=1&apex=1'));
       await seedRun(page, { ace: 'heresy', idx: 0, ownAces: ['hall', 'pearl'], ownIds: [], seen: { apexPick: false } });   // 要挑王牌面板自動跳（e2e-lib 預設看過了）
       await openTitle(page, Q('&fast=1&apex=1'));
@@ -754,10 +755,10 @@ async function runSize(browser, w, h) {
         await tapAt(page, '.lb-sheet.apxpick .apx-enc'); await sleep(150);
         const full = await C(page, () => document.querySelector('.lb-sheet.apxpick .apx-enc').classList.contains('full'));
         if (!full) bad.push('點那行沒展開');
-      } else bad.push('挑王牌面板沒跳');
-      if (bad.length) fails.push('頂點卡挑王牌面板：' + bad.slice(0, 4).join('；'));
+      } else bad.push('挑名盤面板沒跳');
+      if (bad.length) fails.push('頂點卡挑名盤面板：' + bad.slice(0, 4).join('；'));
       const anko = await noAnko(page), er = errs(page);
-      record(7, size, !fails.length && anko && !er.length, fails.length ? fails.join('；') : `唱片資訊兩種、規則卡一段（不捲）、挑王牌面板 ${n} 張逐一點（最大捲動 ${worst}）${anko ? '' : '；有「安可」'}${er.length ? '；主控台 ' + er.join(' | ') : ''}`);
+      record(7, size, !fails.length && anko && !er.length, fails.length ? fails.join('；') : `唱片資訊兩種、規則卡一段（不捲）、挑名盤面板 ${n} 張逐一點（最大捲動 ${worst}）${anko ? '' : '；有「安可」'}${er.length ? '；主控台 ' + er.join(' | ') : ''}`);
     } catch (e) { record(7, size, false, 'error ' + e.message); }
     await ctx.close();
   }

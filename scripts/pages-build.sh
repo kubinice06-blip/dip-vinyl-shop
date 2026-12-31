@@ -12,6 +12,7 @@
 # **2026-12-23 起連內部文件與工具腳本也不進網站**：原本 PROJECT_MEMORY.md（2.3 MB 的工作筆記）、
 # 全部規劃文件、`scripts/`（24 MB）與 `.claude/` 都能從 dipvinyl.tw 直接下載。
 # 前台沒有任何一頁會讀 .md／.mjs／.py，整類拿掉；要新增給網站讀的檔請用 .js／.json。
+# 遊戲的 `game-lab/dev`（草圖、測試台）、`test`、`tests`、`tools` 同理不進網站（2026-12-31；遊戲本身不讀這幾夾）。
 # `data/` 底下只拿掉前台沒有任何程式會讀的產線中間檔（逐檔 grep 過），`data/shop/print/` 是印刷檔，留著。
 set -euo pipefail
 
@@ -42,6 +43,10 @@ tar -c \
   --exclude=./scripts \
   --exclude=./functions \
   --exclude=./play-demo \
+  --exclude=./game-lab/dev \
+  --exclude=./game-lab/test \
+  --exclude=./game-lab/tests \
+  --exclude=./game-lab/tools \
   --exclude=./.claude \
   --exclude=./.gitignore \
   --exclude=./.assetsignore \

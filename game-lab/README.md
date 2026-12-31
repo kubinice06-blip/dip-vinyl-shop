@@ -49,7 +49,7 @@
 3. 冷剋經、經剋硬、硬剋冷：剋中，就用你那個屬性的星數扣他聲望。
 4. 被剋的一方高 2 星以上，剋不動，改成比星數。
 5. 沒有相剋就比星數，高的扣差額；一樣大不扣。
-6. 提示會暗示他這手的打算，但有些人會唬你。王牌 7 星，一場用一次。六手內沒分出勝負，比誰的聲望條剩得多。
+6. 提示會暗示他這手的打算，但有些人會唬你。王牌 7 星，一場用一次。打到其中一方聲望歸零為止。（2026-12-22 店主取消六手；`?v9=0` 與改版前開打的那一場照舊寫「六手內沒分出勝負，比誰的聲望條剩得多。」）
 
 六行下面另起一段「為什麼這樣剋：冷門笑經典太大眾，經典壓得住難懂的硬蕊，硬蕊拆穿只是沒人聽過的冷門。」（`C.rules.why`，店主 11-12）。
 
@@ -69,7 +69,8 @@
 - **唬人**：照機率（無限試煉照位數，11-17 起：第 1–2 位 75% 照實、3–4 位 72%、第 5 位 75%、之後每位少 5 點、第 8 位起封底 60%（`C.trial.curve.q`；之前是第 1–4 位 75%、第 5 位 82% 起每位少 5 點、第 13 位起封底 45%，11-17 起難度改由讀你、兩種唬法、提示分級撐）；第 1–2 位 easy 你落後時跟 normal／hard 一樣少唬，主線 11-16「放水前期保留」；序章男子老實）。店主 11-16「前期太簡單了，沒有挑戰性」：原本第 1–2 位不唬、3–4 位 85%，只會照提示剋的新手第 1–3 位幾乎不會輸（sim smart 死 1.5%）；改成第 1 位就會唬（那位品味、底氣仍 0，難度全在讀不讀得出唬人），新手第 1–3 位死約 9%、會讀的約 1%（`sim.mjs` T1／T1b；第 A 波合併後客人第 1 位起照主屬性組牌、easy 也放水，掉到約 7%，第 1–2 位照實 80%→75% 拉回），第 5 位起攻、底氣逐位跟 V3 一樣（照實機率 11-17 起另算，見上）。唬你的時候他出「剋掉你剋提示那招」的那色；第 3 位起也會出「剋提示色本身」的那色（11-17，約三分之一），而且**會讀你**：看你上一手怎麼應付提示，這手出剋你照舊那招的那色（連兩手同一招更容易被讀）；第 5 位起被唬到又被剋多扣 1。第 1–2 位不讀你、只有一種唬法。王牌那手一定照實。誠實度**不顯示**（名牌、來客都沒有；店主：看了很煩），從結果句「他唬你！」自己體會。
 - **王牌**：那軸 7 星、一場一次。沒有「不會被剋」：被 ≤5 星剋＝高 2 星以上剋不動、改比星數（結果句跟一般剋不動一樣）；第一次丟王牌時老闆小提示「王牌 7 星，一場用一次。」
 - **結果句**：揭曉後一句講清楚，順便教關鍵字，例：「冷門剋經典，命中！他 −4」「冷門剋經典，但他高你 2 星以上，剋不動。比星數，你 −3」「他唬你！『紀念版』是經典，他出的是硬蕊。你 −4」。11-17 起只有教學那場念關鍵字；正式對局只說真假：「他照實出。」「他唬你！他出的是硬蕊。」「你看穿了！他出的是冷門。」，被讀到時「他讀到你了！他出的是經典。」＋「你上一手照提示剋，他就在等這招。」（或「跟提示同色，他換了一招」「防他唬人，他偏偏照實來」）。
-- **六手上限**：六手打完（或他牌出完）比**聲望條剩幾成**（剩餘÷滿血），一樣算你贏。大章「六手打完，比聲望條」＋「你剩 90%，他剩 70%：你贏」（% 用引擎 `pctPair`：整數一樣但勝負分得出來時寫一位小數）；兩邊真的一樣寫「一樣，算你贏」。整場最後一手播**整場贏家**的那張當勝利曲。
+- **不限手數**（店主 2026-12-22「取消六手的限制」；`C.v9.duel.rules.noCap`）：打到其中一方聲望歸零，他出掉的牌也回他牌堆底、輪到再抽上來。下面這一條只剩 `?v9=0` 與改版前開打、還沒打完的那一場：
+- **六手上限（舊規則）**：六手打完（或他牌出完）比**聲望條剩幾成**（剩餘÷滿血），一樣算你贏。大章「六手打完，比聲望條」＋「你剩 90%，他剩 70%：你贏」（% 用引擎 `pctPair`：整數一樣但勝負分得出來時寫一位小數）；兩邊真的一樣寫「一樣，算你贏」。整場最後一手播**整場贏家**的那張當勝利曲。
 - **對手名牌**：只有名字（身分名），沒有副標、沒有誠實度。
 - **相剋圖旁那一行**（v5 第二項小尾巴，11-15）：打開一張手牌、選屬性時，提示框下面、貼著中間字帶下緣多一行「冷門：剋經典｜怕硬蕊」（`C.triLegend`；剋綠、怕紅＝相剋圖亮的綠／紅箭頭；屬性第一字上色）。跟相剋圖綠紅同條件（選了一顆、還沒丟、不在揭曉）；教學裡不出（強制亮邊時沒有紅箭頭、遮罩洞邊會切過這行字）。提示框兩行時自己往上讓（`placeLeg`，看提示框高度不看選牌 → 打開手牌不跳）；離字帶下緣留 3 px 讓屬性鈕的黑框與陰影。
 - **上一手小列**（店主 11-16）：牌桌最上面一列、兩張大封面正上方（`.lastplay`，data-tut `lastplay`／`lp-e`／`lp-p`）。左＝他上一手（小封面＋「［上一手］他・硬蕊 4」＋專輯名一行，太長截成「…」），右＝你上一手（鏡像）；兩項字首各掛深灰「上一手」籤（白字對 `#5f5f5f` 約 6.4:1）、屬性字灰色不上三軸色（審查 11-16：他那項疊在他蓋著的袖套正上方，原本中間只有一個淡籤＋全彩「他・經典 5」，會被讀成他這手）；灰底灰字、封面原色，他的王牌加金框。
@@ -193,13 +194,14 @@ H5-1 只動聲望：**你 10 → 9** 壓通關率（約 −7 點），客人聲�
 | `engine.js` | 規則（純函式、可重現）：對決、提示與唬人、六手、無限試煉（位數曲線、升級、中繼點）、經濟（`choose`）、策略（sim／autoplay 用） |
 | `content.js` | 文案與資料：劇本 `C.script`、規則卡、提示句、結果句、客人與牌單、禮物、特價箱、配件、經濟、教學、店內字 |
 | `cards-pool.js`、`cards-media.json` | 第 B 波精選新卡 4,677 張（照欄存的邏輯＋名字，同步載）與它們的封面／試聽（延後載；`?v=poolVersion`、版本不合不套）；`tools/bake-cards.mjs --pool-only` 產生。卡片 id 一律 catalogId（`藝人|專輯` 小寫）；舊 slug 對照在 `tools/legacy-ids.json`（存檔 v6→v7 遷移、主站舊連結） |
-| `cards.js`、`bins.js` | 核心卡池（368 張；`require('./cards.js')` 永遠只有核心，整池讀 `content.js` 的 `C.cards`＝5,045 張）與 16 區（十大類的 POP 改 CITY POP＋INDIE ROCK／INDIE POP＋TW＋NEW＋FEATURE＋PICKS）的卡池與店裡畫的封面（`tools/bake-cards.mjs` 產生，不要手改；封面覆寫在 `tools/cover-overrides.json`） |
+| `cards.js`、`bins.js` | 核心卡池（379 張；`require('./cards.js')` 永遠只有核心，整池讀 `content.js` 的 `C.cards`＝5,056 張）與 16 區（十大類的 POP 改 CITY POP＋INDIE ROCK／INDIE POP＋TW＋NEW＋FEATURE＋PICKS）的卡池與店裡畫的封面（`tools/bake-cards.mjs` 產生，不要手改；封面覆寫在 `tools/cover-overrides.json`） |
 | `ui.js`、`style.css` | 外殼：頂欄＋常駐舞台＋面板、標題、逐句執行器與序章面板、來客（第 n 位、聲望那顆）、進退場、挑唱片（掉落旁白）、升級三選一、打倒藏家、老闆說情、結算（一趟留一張）、挑種子、唱片櫃（我的收藏／認識過）、規則卡、⏸、店內熱點、存檔 v7（第 B 波：v6→v7 卡片 id 換 catalogId、`.bak6` 備份、遷移失敗／卡池沒載到唯讀；v5、v4 遷移）、一檔貨介面、今日推薦集點卡（獨立鍵 `.daily`）、主站帶卡（`?card=`；傳奇帶不進來，主線 M2） |
 | `recap.js` | 上一手詳情／這場紀錄面板（`DipLabRecap`：duel.log 一筆組回 clash 形狀 → `clashText`；對決中掛在盤面上、打完在 modal 裡；11-17） |
 | `duel.js`、`duel.css` | 對決盤面：提示句、蓋著的封套、牌桌兩張（主角）、上一手小列（牌桌最上面）、他名字旁的稱號小名牌、小相剋圖例（字帶左邊）、結果句、手牌（疊成一排、點一張在那張打開＋屬性鈕）、品味／底氣小籤 |
 | `econ.js`、`econ.css` | 經濟介面：箱子抽屜（名牌＋中文、稀有度、價；FEATURE 金名牌與大稀有度標；錢不夠指去櫃檯）、櫃檯兩個分頁（配件／賣給老闆：包包太長時格子那一區自己捲）、特價箱兩種模式（每格標價） |
 | `tutorial.js`、`tutorial.css` | 教學六手、一次性老闆小提示 |
 | `cardinfo.js` | 唱片資訊（`DipLabCardInfo.open(card)`）＋試聽 |
+| `cond.js`、`cond.css` | 片況的共用畫面（`DipLabCond`，v144）：封面左下角那顆貼紙、等級階梯、唱片資訊那一行、播壞的小卡、洗片的字。數字在 `content.js` 的 `C.cond.num`、規則在 `engine.js`「片況」那一段；還剩幾次是藏起來的，畫面只准寫等級。沒有片況的一趟每一支都回空字串 |
 | `shop.js`、`shop-props.js`、`stage.js`、`shop.css`、`shops/*.json` | 像素店渲染器（命中、深度、避障、腳下範圍）、道具庫、舞台介面（`DipLabStage`：走位、唱盤演出、鏡頭、抽屜聚焦）、店家配置 |
 | `fx.js` | 合成音效（落針＋屬性短音、平手空轉唱針）、試聽播放、遇敵黑條、藏家登場卡 |
 | `chars.js`、`charedit.*` | 16×16 小人與捏人 |
@@ -212,12 +214,18 @@ H5-1 只動聲望：**你 10 → 9** 壓通關率（約 −7 點），客人聲�
 ## 除錯旗標
 
 - `?seed=20261106`：指定日期種子。`?fast=1`：動畫 4 倍速。`?strict=1`：走不到就丟錯（e2e 用）。
+- `?v9=0`：v9 的規則類（對決、天賦）全關＝這一趟不拍快照，照改版前的規則與畫面；`?v9=all` 全開；`?v9=duel.raise,tal.fav` 只開列出的（名字帶命名空間，只寫 `duel` 或 `tal`＝那一整塊）。只在開新的一趟時讀，進行中的那一趟照它自己的快照 `run.v9`（`?v7=`、`?v8=` 同一套寫法，名字不帶命名空間）。清單裡不認得的名字會被丟掉、不報錯，一條認得的都沒有＝全關（打錯字要留意；`sim.mjs --v9` 遇到不認得的名字會直接報錯）。
+  - 開關與數字在 `content.js` 的 `C.v9`：`duel`（對決）、`tal`（天賦）是規則類，開新的一趟時拍快照；`plant`（盆栽）是畫面類，不進快照、不進引擎，`?v9=` 管不到它（看 `C.v9.plant.on`）。引擎只從快照讀（`engine.v9On／v9Get／v9Num`）。底座筆記 `dev/v9/build/NOTES-BASE.md`。
+  - 模擬：`node game-lab/sim.mjs --v9 off|all|duel.raise,tal`（`--patch` 之後套；只收小寫的 `off`／`all`）。T9：`bash game-lab/dev/v9/build/t9.sh`＝`--v9 off` 的模擬輸出跟 v9 開工前的基準（`e5798c689`）逐位元相同，每一棒結束前必跑。幾個工作樹可以同時跑（基準共用，每一次跑的輸出各放各的資料夾；`t8.sh` 也是）。
+  - 天賦板子（`C.v9.tal`；施工筆記 `dev/v9/build/NOTES-TAL.md`）：模擬帶板子跑 `node game-lab/sim.mjs --board fav=jazz,find=keep,kit=cash`（排與格照 `C.v9.tal.rows`；沒給＝板子是空的），`--favbot`＝會湊的機器人；多趟 `node game-lab/career.mjs --board fav=auto,find=keep,kit=cash`（`--v9 off`＝改版前的舊七條）。黃金：`bash game-lab/dev/v9/build/t9-tal.sh`＝天賦開著、板子空的，拿掉 `report.v9` 之後跟 `--v9 off` 逐位元相同。
 - `?debug=1`：開 `window.__lab`
   - `__lab.autoplay('thoughtful')` 自動打完這場；`{until:'end'}` 一直打到這一趟結束（開局特價箱三張、升級三選一都自動挑；無限試煉不會自己結束，配 `loseNext`）；`{animated:true}` 用盤面真的點
   - `__lab.jump(23, {hp, maxHp, atk, def, level, xp, retryLeft, money})` 直接跳到第 23 位（`engine.jumpTo`；序章算完成、特價箱算挑過）；`__lab.skipTo(3)` 跳到這一輪第 4 位
   - `__lab.loseNext(1, {noRetry:true})` 下一場第一手就輸（n 場；noRetry＝這一輪的說情也用掉）；`__lab.forceWin()`／`forceLose()`；`__lab.force({kind:'counter',toE:3,toP:0})` 之後每手都照這個結果（`null` 取消）
   - `__lab.money(n)` 設錢；`__lab.shop()` 這一輪的貨；`__lab.timeline()` 逐句執行器的時間軸；`__lab.stageAction('crate:jazz')` 模擬點店裡的東西
   - `__lab.duelLab.start({enemy:'copycat', seed:7, hp, ehp, pos, atk, def, eAtk, eDef, hold})` 直接在對決畫面開一場（打完停在大章、不結算；pos＝照第幾位的曲線，atk／def＝你的品味／底氣；hold:true＝照真玩家揭曉後停住等點，沒給＝照原本時序）；`duelLab.setNext({i,attr})` 他下一手照這個出（e2e-duel 用）
+
+- `?cond=0`：新開的一趟不用片況，照舊是「聽膩」（v144；只在開新的一趟時讀，進行中的那一趟照它自己存的 `run.cond`）。整條關掉＝`C.cond.on` 改 false。模擬：`node game-lab/sim.mjs --cond off`。
 
 ## 檢查（在 repo 根目錄跑；e2e 需要 `python3 -m http.server 8765`）
 
@@ -230,7 +238,12 @@ node game-lab/test/chars.test.mjs           # 小人
 node game-lab/sim.mjs --n 3000              # 平衡門檻 S1–S9＋HP 聲望單調（任何一條沒過 exit 1）
 node game-lab/sim.mjs --n 4000 --flows smart --fac --ace hall   # 第 D 波三流派（?fac=1）：三派各一支（--ace hall|pearl|heresy）；--nofacpick 只開被動、--facfx 調被動、--apex 同開（換一格）；多印流派被動表
 node game-lab/diffplay.mjs --n 300          # 打法差異（SPEC-D F7）：同一局面三派各算一次，出的不全一樣 ≥25%
+bash game-lab/dev/v9/build/t9.sh            # T9：--v9 off 的 sim JSON 跟 v9 開工前的基準逐位元相同（約 2–3 分鐘；T9_N、T9_DIR 見檔頭）
+bash game-lab/dev/v9/build/t9-tal.sh        # v9 天賦：規則開著、板子空的＝跟 --v9 off 一樣（拿掉 report.v9 之後逐位元相同；約 2–3 分鐘）
 node game-lab/tools/lint-copy.mjs           # 文案：禁用字、原句／店主句逐字、劇本 25 句順序（第一句 11-10 改成開頭旁白）；重產 LINES-REVIEW.md
+node game-lab/test/v12-t.test.mjs           # 教學六手：玩家自己挑的每一種走法都走一遍（696 種挑法、約 24.7 萬條檢查；約 45 秒）
+node game-lab/test/v12-d.test.mjs           # 對決畫面的帳：結果框每一顆加減加起來＝大字（V12D_HANDS、V12D_SEED）
+node game-lab/test/v12-m.test.mjs           # 配件二十件的說明句逐件跟引擎核對
 node game-lab/tools/check-content.mjs       # 資料形狀、牌組限制、教學步驟、劇本
 node game-lab/tools/check-shops.mjs         # 店家配置、熱點（含 bin:* 與 buildHotList 交叉比對）、任兩站位的路線不穿家具
 node game-lab/tools/check-covers.mjs        # 每個看得到的封面在 cards.js、全店不重複、符合那一區的曲風
@@ -241,6 +254,7 @@ LAB_SIZES=$S node game-lab/tests/e2e-duel.mjs                # 對決盤面（in
 LAB_SIZES=$S node game-lab/tests/e2e-econ.mjs                # 經濟介面（econ-harness＋index.html #21–#31；#7 包包 8／24 張直接買、#15 錢不夠指去櫃檯＋櫃檯「賣給老闆」（24 張格子捲、賣、交還、留 5 張）、#29 包包面板只看＋點老闆賣給老闆、#31 去櫃檯的提示）
 LAB_SIZES=$S LAB_SCREENS=title,night node game-lab/tests/e2e-taps.mjs   # 真點每個熱點與家具（標題、來客）
 node game-lab/tests/e2e-prologue.mjs                         # 序章時間軸 P1–P13（390×664、速度 1）
+LAB_SIZES=$S node game-lab/tests/e2e-bump.mjs               # 教相剋時牌撞牌（v9 回饋六）BU1–BU10：唱盤前 T3–T6、教學 k3／c3／h3／h4／b3；看完整段、演到一半點一下、減少動態、?fast=1（一個尺寸約 5 分鐘）
 LAB_SIZES=$S node game-lab/tests/e2e-intro.mjs              # 開頭旁白＋玻璃倒影捏人（?debug=1 預設不演，這支加 &intro=1）
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-apex.mjs   # 頂點卡試做（?apex=1）：挑王牌面板、能力框、跳過序章（解鎖制：擁有的卡先放進存檔）
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-unlock.mjs # 流派與頂點卡解鎖：新存檔只有初始派、鎖住的派點不了、打倒藏家掉被剋那派、旗標開沒收到的卡不能挑
@@ -248,6 +262,22 @@ LAB_SIZES=$S LAB_MAIN_BASE=<main 的伺服器根> node game-lab/tests/e2e-pool.m
                                                              #   P9 首屏 gzip 只印參考（對照 800 KB，不擋：店主 11-17「我從沒有限定檔案上限」；11-22 實測約 1,061 KB）＋Fast 3G 計時（參考；LAB_MAIN_BASE 給了才跟 main 交錯比）；POOL_ONLY=P1,P3 只跑幾項
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-recap.mjs  # 上一手細節（11-17）：揭曉後停住等點、⏸ 自動換手、上一手詳情、這場紀錄、結算畫面的紀錄、半指／不露不洩漏
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-career.mjs # 第 D 波樂歷：開機入帳冪等（v8 不升、.bak8）、結算一行＋明細＋過場卡、樂歷頁、下一趟天賦、關樂歷、標題兩行、退版／跨版（CAREER_PREV＝C 版 git ref，git show 回應 game-lab-c/）、備用說情、演唱會上限字、第一次挑派預設冷門
+node game-lab/tests/e2e-v11swap.mjs                      # 樂歷 Lv 3 開打換一張（店主 2026-12-23；dev/v10/SPEC-swap.md）W1–W15，五個尺寸、真手指；V11_ONLY=W1,W4 只跑幾條
+# v12 教學與手感（店主 2026-12-23；dev/v11/SPEC-teach.md）：都是真手指、五個尺寸，一段一段跑（每段 ≤110 秒，段名見各檔頭）
+node game-lab/tests/e2e-v12-t.mjs                        # 教學六手：V12T=walk|wrong|skip|direct|replay|rules、LAB_TIER=hall|pearl|heresy
+node game-lab/tests/e2e-v12-h.mjs                        # 第一次遇到的事老闆當場講一句、開店三句、聲望低去哪補：V12H_ONLY=T8a|T8b|T8c|S01|S02
+node game-lab/tests/e2e-v12-d.mjs                        # 對決畫面的字與帳：V12D_ONLY=D0…D12
+node game-lab/tests/e2e-v12-r.mjs                        # 揭曉與打擊感：V12_ONLY=R5,R6,R9:0…3,R10,R13,R14,R15:0…2
+node game-lab/tests/e2e-v12-p.mjs                        # 序章與面板：P_ONLY=A,A2,B,C,C4,D,E,F,G,I
+node game-lab/tests/e2e-v12-s.mjs                        # 一趟的流程（再打一次、結算、帶走一張、來客、樂歷頁）：S_ONLY=1,2,3 / 4,5,6 / 7,8 / 9,10,11
+node game-lab/tests/e2e-v12-m.mjs                        # 市集、櫃檯、規則頁：V12M_ONLY=1…13
+node game-lab/tests/e2e-v12-x.mjs                        # 試玩與審查抓到的每一條（連點、輸了的選單、藏家木箱、破紀錄、吐司、斷行…）：V12X_ONLY=1…51，每一條在做什麼見檔頭
+# 片況（v144；店主 2026-12-23、12-24；dev/v13/SPEC-cond.md）：引擎＝engine.test 第 76 節（ENGINE_ONLY=76,）
+node game-lab/tests/e2e-cond.mjs                         # 片況畫面：真手指、五個尺寸，COND_ONLY=1…40，每一條在做什麼見檔頭
+# 天賦樹與三十張名盤（店主 2026-12-30；dev/v10/TREE.md、LIST-30.md）：引擎＝engine.test 第 88（天賦樹）、89（18 張新能力）、90（給片）節
+node game-lab/tests/e2e-ace30.mjs                        # 對決畫面：18 張新名盤各播一次、三派一直有的小牌子、點過的清單、打贏的小結算、名盤不列屬性；A30_ONLY=smash,T1…、LAB_SIZES
+node game-lab/tests/e2e-v10ace.mjs                       # 名盤（A1–A16、B1–B8）：給片、開局挑一張、開打前看得到要送哪張、舊存檔；V10_ONLY=A10,B7…
+LAB_V9=1 node game-lab/tests/e2e-talent.mjs              # 樂歷頁一排五格、三棵樹一格一格點與收回、二選一換著用、共用那一頁、真的開一趟的快照、暫停「這一趟我帶了什麼」、「本」字四個地方、換一批、本命履歷、開關關著＝跟底座頁面 DOM 一樣（TAL_BASE）；TAL_ONLY=1…9
 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-fac.mjs    # 第 D 波三流派（?fac=1）F1–F8：開局派系卡（新手標、鎖住的派、375 一次一張可滑）、換派、序章那場沒有被動、結果行小字＋第一次那句、頂欄一字圖示、第二招上限（吸血 2／反傷 2 次）、Lv5 本派格、?fac=1&apex=1 章與換一格、沒旗標的頁面續玩、中繼點選秀沒有本派格；FAC_ONLY=2,4 只跑幾項
 ```
 

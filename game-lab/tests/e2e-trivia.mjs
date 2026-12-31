@@ -6,7 +6,9 @@
 //   1 第一次點熟客保證講：小魚 hello 第 1 泡 →「包包」開場（你王牌那張的專輯名）→ trivia.json 那張第 1 條（quote 泡、下緣「《專輯》・站名」）；講的時候她舉著那張（Stage.hold）、講完放下；
 //     存檔 tv.first、said＝['王牌#0']；泡泡在舞台框內、不碰來客面板的鈕；之後點阿凱＝普通 hello（保證只一次）
 //   2 trivia.json 載不到（擋掉）：第一次點＝照舊 hello 兩泡、不記 first、主控台 0 錯；
-//   3 一趟裡的頻率：見過六位、保證講過了；連叫熟客各聊 1–3 段（共 ≥24 段）：冷知識 ≥1 段、≤3 段、兩段之間全店至少隔 3 段、講過的條目不重複、每段的冷知識泡泡＝trivia.json 原文
+//   3 一趟裡的頻率：見過六位、保證講過了；連叫熟客各聊 1–3 段（共 ≥24 段）：冷知識 ≥1 段、≤maxTrip 段、兩段之間全店至少隔 gap 段、講過的條目不重複、每段的冷知識泡泡＝trivia.json 原文
+//     v8.6 Y4／Y8（dev/v8/build/MAIN.md 第七輪；NOTES-U11b）：這一趟有 v8 快照（種的存檔預設有；快照 run.v8.ask.trivia）＝C.v8.ask.trivia 蓋過的數字（gap 2／maxTrip 5／w 30／wz 40）；
+//     3b＝同一套、這一趟沒有 v8 快照（存檔拿掉 run.v8）＝C.trivia 原值（gap 3／maxTrip 3／w 15／wz 25）。兩條都先看 __lab.crowd.tvCfg() 用的是哪一組
 //   4 退回開關 ?trivia=0：不抓 trivia.json、第一次點小魚＝hello 原句兩泡、存檔沒有 tv
 //   5 試玩面板（?try=1）：乾淨存檔按「熟客講冷知識」→ 熟客進店直接講一段（有 quote 泡）；連按換下一位；「冷知識三種來源」連按三次＝包包（舉王牌那張）→ 架上（舉的那張在他停那箱）→ 他帶的（他口味）；
 //     「第一次見面保證」＝小魚 hello 第 1 泡＋王牌那張
@@ -46,6 +48,7 @@ async function openNight(browser, w, h, o = {}) {
   await openTitle(page, q);
   await seedRun(page, { idx: 1, seen: { crowdIntro: true, expertIntro: true } });
   if (o.regulars) await C(page, r => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); s.regulars = r; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); }, o.regulars);
+  if (o.noV8) await C(page, () => { const s = JSON.parse(localStorage.getItem('dipGameLab_v1')); delete s.run.v8; localStorage.setItem('dipGameLab_v1', JSON.stringify(s)); });   // v8.6 Y4：這一趟沒有 v8 快照
   await openTitle(page, q);
   await jsClick(page, '[data-a=cont]');
   const ok = await waitScreen(page, 'night', 20000);
@@ -101,7 +104,7 @@ async function runSize(browser, w, h) {
         seg.every(x => x.hold === ace) && holds.some(x => x[1] === ace) && holds[holds.length - 1][1] === null &&
         reg.tv && reg.tv.first === true && JSON.stringify(reg.tv.said) === JSON.stringify([ace + '#0']) &&
         seg2.length && seg2.every(x => !x.quote && !x.hold) && seg2[0].cat === 'hello' && !errs(page).length;
-      record('T1 第一次點熟客保證講', size, ok, `王牌 ${ace}：${seg.map(x => (x.quote ? '「' + x.text + '」〔' + x.src + '〕' : x.text)).join('｜')}；舉 ${JSON.stringify(holds.slice(-3))}；存檔 ${JSON.stringify(reg.tv)}；` +
+      record('T1 第一次點熟客保證講', size, ok, `名盤 ${ace}：${seg.map(x => (x.quote ? '「' + x.text + '」〔' + x.src + '〕' : x.text)).join('｜')}；舉 ${JSON.stringify(holds.slice(-3))}；存檔 ${JSON.stringify(reg.tv)}；` +
         `泡泡 ${JSON.stringify(q.map(x => x.b))}；之後阿凱 ${seg2.map(x => x.text).join('｜')}；錯誤 ${errs(page).length}` + (errs(page).length ? ' ' + errs(page).slice(0, 2).join(' | ') : ''));
     } catch (e) { record('T1 第一次點熟客保證講', size, false, 'error ' + e.message); }
     // 截圖：再叫一次（試玩鈕的強制段，停在冷知識那泡）
@@ -130,12 +133,17 @@ async function runSize(browser, w, h) {
     await ctx.close();
   }
 
-  // 3 一趟裡的頻率、不重複
-  if (want(3)) {
+  // 3 一趟裡的頻率、不重複（3＝v8 開、3b＝v8 關）
+  for (const v8 of [true, false]) {
+    const T3 = v8 ? 'T3 頻率、不重複（v8 開）' : 'T3b 頻率、不重複（v8 關）';
+    if (!want(v8 ? 3 : '3b')) continue;
+    const CF = v8 ? Object.assign({}, CT.trivia, CT.v8.ask.trivia) : CT.trivia;
     const met = {}; Object.keys(CT.regulars).forEach(id => { met[id] = { talks: 4, againAt: '', seen: {} }; });
     const regs = { v: 1, n: 20, met, seen: { passer: [], owner: {} }, enc: { offered: 0, fought: 0, won: 0, lost: 0 }, tv: { first: true, said: [] } };
-    const { ctx, page } = await openNight(browser, w, h, { regulars: regs });
+    const { ctx, page } = await openNight(browser, w, h, { regulars: regs, noV8: !v8 });
     try {
+      const cfg = await C(page, () => window.__lab.crowd.tvCfg());
+      const cfgOk = cfg.v8 === v8 && cfg.w === CF.w && cfg.wz === CF.wz && cfg.gap === CF.gap && cfg.maxTrip === CF.maxTrip && cfg.againP === CF.againP;
       const who = Object.keys(CT.regulars), stop = { xiaoyu: 'c-citypop', akai: 'c-rock', datou: 'c-elec', afang: 'c-world', laochen: 'c-classical', zhoujie: 'c-folk' };
       const log = []; let k = 0;
       for (let round = 0; round < 3; round++) for (const id of who) {
@@ -149,9 +157,9 @@ async function runSize(browser, w, h) {
       const gaps = tv.slice(1).map(([i], j) => i - tv[j][0]);
       const okText = tv.every(([, x]) => (TV.c[x.hold] || []).some(it => JSON.stringify(it.t) === JSON.stringify(x.q)));
       const said = reg.tv.said;
-      const ok = log.length >= 24 && tv.length >= 1 && tv.length <= CT.trivia.maxTrip && gaps.every(g => g >= CT.trivia.gap + 1) && okText && new Set(said).size === said.length && said.length === tv.length && !errs(page).length;
-      record('T3 頻率、不重複', size, ok, `${log.length} 段裡冷知識 ${tv.length} 段（第 ${tv.map(([i]) => i + 1).join('、')} 段；間隔 ${JSON.stringify(gaps)}）；講的 ${JSON.stringify(tv.map(([, x]) => x.id + ':' + x.hold))}；said ${JSON.stringify(said)}；錯誤 ${errs(page).length}`);
-    } catch (e) { record('T3 頻率、不重複', size, false, 'error ' + e.message); }
+      const ok = cfgOk && log.length >= 24 && tv.length >= 1 && tv.length <= CF.maxTrip && gaps.every(g => g >= CF.gap + 1) && okText && new Set(said).size === said.length && said.length === tv.length && !errs(page).length;
+      record(T3, size, ok, `數字 ${JSON.stringify(cfg)}（要 ${JSON.stringify({ w: CF.w, wz: CF.wz, gap: CF.gap, maxTrip: CF.maxTrip, againP: CF.againP })}）；${log.length} 段裡冷知識 ${tv.length} 段（第 ${tv.map(([i]) => i + 1).join('、')} 段；間隔 ${JSON.stringify(gaps)}）；講的 ${JSON.stringify(tv.map(([, x]) => x.id + ':' + x.hold))}；said ${JSON.stringify(said)}；錯誤 ${errs(page).length}`);
+    } catch (e) { record(T3, size, false, 'error ' + e.message); }
     await ctx.close();
   }
 
@@ -210,7 +218,7 @@ async function runSize(browser, w, h) {
         const [a, b, c] = segs, inBin = id => Object.values(info.bins).some(x => Array.isArray(x) && x.includes(id));
         const ownOk = c && c[0] && c[0].hold && (() => { const cd = CT.cards[c[0].hold], R = CT.regulars[c[0].who]; return cd && ((R.likes || []).map(s => s.replace(/^c-/, '')).includes(cd.bin) || R.enc.deck.includes(c[0].hold)); })();
         record('T5 試玩 三種來源', size, qOk(a) && qOk(b) && qOk(c) && a[0].hold === info.ace && inBin(b[0].hold) && ownOk && !errs(page).length,
-          `包包 ${a[0] && a[0].who}:${a[0] && a[0].hold}（王牌 ${info.ace}）；架上 ${b[0] && b[0].who}:${b[0] && b[0].hold}（在箱子裡 ${b[0] && inBin(b[0].hold)}）；他帶的 ${c[0] && c[0].who}:${c[0] && c[0].hold}（他口味 ${ownOk}）；錯誤 ${errs(page).length}`);
+          `包包 ${a[0] && a[0].who}:${a[0] && a[0].hold}（名盤 ${info.ace}）；架上 ${b[0] && b[0].who}:${b[0] && b[0].hold}（在箱子裡 ${b[0] && inBin(b[0].hold)}）；他帶的 ${c[0] && c[0].who}:${c[0] && c[0].hold}（他口味 ${ownOk}）；錯誤 ${errs(page).length}`);
       } catch (e) { record('T5 試玩 三種來源', size, false, 'error ' + e.message); }
       await ctx.close();
     }
@@ -225,7 +233,7 @@ async function runSize(browser, w, h) {
         const ace = await C(page, () => window.__lab.aceId ? window.__lab.aceId() : window.DipLabContent.aces[window.__lab.save.run.ace]);
         const hello0 = [].concat(CT.chat.find(l => l.id === 'xiaoyu-hello-01').text)[0];
         record('T5 試玩 第一次見面保證', size, s[0] && s[0].who === 'xiaoyu' && s[0].text === hello0 && s[0].cat === 'hello' && qOk(s) && s[0].hold === ace && !errs(page).length,
-          `${JSON.stringify(s.map(x => x.text))}（舉 ${s[0] && s[0].hold}、王牌 ${ace}）；錯誤 ${errs(page).length}`);
+          `${JSON.stringify(s.map(x => x.text))}（舉 ${s[0] && s[0].hold}、名盤 ${ace}）；錯誤 ${errs(page).length}`);
       } catch (e) { record('T5 試玩 第一次見面保證', size, false, 'error ' + e.message); }
       await ctx.close();
     }

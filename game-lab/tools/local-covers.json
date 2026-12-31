@@ -1,0 +1,16 @@
+{
+ "_doc": "local-covers.json：原圖抓回來放在 game-lab/covers/ 的封面（500 見方）。{cardId: {file, source}}；tools/bake-cards.mjs 三條路都套，蓋過 cover-overrides.json。只收一定會看到的那幾張：老闆送的、三十張名盤裡封面在 coverartarchive 的、序章特價箱（coverartarchive 常常十幾秒才來，或整張空白）。",
+ "高柳昌行|eclipse-侵蝕": {"file": "takayanagi-eclipse.jpg", "source": "CAA release-group 63e7b676（ISKRA Records 原版）"},
+ "黃小楨|賞味期限": {"file": "huang-shangwei-qixian.jpg", "source": "CAA release-group b56d2717"},
+ "melt-banana|speak squeak creak": {"file": "melt-banana-speak-squeak-creak.jpg", "source": "CAA release 53e474c5（Nux Organization NUX-D9，1994-09 原版；cover-overrides.json 同一張）"},
+ "the velvet underground|squeeze": {"file": "velvet-underground-squeeze.jpg", "source": "CAA release 10e96514（Polydor 2383 180，1972 原版；cover-overrides.json 同一張）"},
+ "beyond|再見理想": {"file": "beyond-zaijian-lixiang.jpg", "source": "CAA release-group 14c2e2d5"},
+ "生活向上委員会|生活向上委員会ニューヨーク支部": {"file": "seikatsu-kojo-iinkai.jpg", "source": "CAA release-group e5b1dfdd"},
+ "零與聲音解放組織|z.s.l.o.": {"file": "zslo.jpg", "source": "CAA release-group c653c34d"},
+ "black renaissance|body, mind and spirit": {"file": "black-renaissance.jpg", "source": "CAA release-group e6de0982"},
+ "非常階段|蔵六の奇病": {"file": "hijokaidan-zoroku.jpg", "source": "CAA release-group 290a6d01"},
+ "peter brötzmann|machine gun": {"file": "brotzmann-machine-gun.jpg", "source": "CAA release ec4978ea"},
+ "charles dodge|earth's magnetic field": {"file": "charles-dodge-magnetic-field.jpg", "source": "CAA release-group ba95ec60"},
+ "death grips|exmilitary": {"file": "death-grips-exmilitary.jpg", "source": "CAA release-group f1f6c7e2"},
+ "jonathan nott|ligeti: atmosphères - lontano": {"file": "ligeti-project-2.jpg", "source": "CAA release-group 97005812"}
+}

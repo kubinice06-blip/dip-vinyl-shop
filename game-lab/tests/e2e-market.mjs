@@ -207,6 +207,7 @@ const layout = page => C(page, () => {
   const btns = [...document.querySelectorAll(sel)].filter(vis).map(b => { const r = rr(b); return { c: (b.className || '').split(' ').slice(0, 3).join('.'), a: b.getAttribute('data-a') || b.getAttribute('data-k') || '', w: Math.round(r.width), h: Math.round(r.height) }; });
   const tiles = [...document.querySelectorAll('.st-mk .st-mt')].filter(vis).map(b => { const r = rr(b); return [Math.round(r.width), Math.round(r.height)]; });
   const grid = document.querySelector('.st-pick.st-mk');
+  if (a.scrollHeight - a.clientHeight > 1) { const w0 = a.style.width; a.style.width = (a.getBoundingClientRect().width - 0.5) + 'px'; void a.scrollHeight; a.style.width = w0; }   // 瀏覽器記住面板滑到一半的高度：真的重排一次再讀（說明見 e2e-lib.mjs 的 noScroll 那一段）
   return { app: a.scrollHeight - a.clientHeight, docY: de.scrollHeight - innerHeight, docX: de.scrollWidth - innerWidth, vh: Math.round(vh), nSheets: all.length, footVis,
     sheetH: sheet ? Math.round(rr(sheet).height) : null, sheetTop: sheet ? Math.round(rr(sheet).top) : null, sheetScroll: sheet ? sheet.scrollHeight - sheet.clientHeight : 0,
     topBot: top ? Math.round(rr(top).bottom) : 0, btns, small: btns.filter(b => b.h < 44), tiles, gridScroll: grid ? grid.scrollHeight - grid.clientHeight : 0,
@@ -655,7 +656,7 @@ async function runSize(browser, w, h) {
       await ctx.close();
     }
     { // ?fac=1：試錄；中繼點；黑膠特賣
-      const { ctx, page } = await newPage(browser, w, h); await watchToasts(page);
+      const { ctx, page } = await newPage(browser, w, h, { tree: '0' }); await watchToasts(page);
       try {
         await start(page, { q: QM('&fac=1'), extra: 3 });
         const x = await UI(page);
@@ -846,7 +847,7 @@ async function runSize(browser, w, h) {
 
   // ---------------------------------------------------------------- 10 版面（攤位格、每一種攤位面板）
   if (want(10)) {
-    const { ctx, page } = await newPage(browser, w, h);
+    const { ctx, page } = await newPage(browser, w, h, { tree: '0' });
     try {
       await start(page, { q: QM('&fac=1'), extra: 3 });
       const rows = [], bad = [], hidden = [];
@@ -957,15 +958,17 @@ async function runSize(browser, w, h) {
           const m = await marketAt(page, after, { money: 20000, leave: 1 });
           const g = await mk(page);
           await enter(page, 'fortune'); await sheetReady(page, 'fortune');
-          const btn = await C(page, () => (document.querySelector('.lb-sheet.stall.st-k-fortune .st-slip.next .lb-btn[data-a=flip]') || {}).textContent || '');
-          const m0 = await C(page, () => window.__lab.run.money);
-          await tapSheet(page, '.st-slip.next .lb-btn[data-a=flip]'); await sleep(300);
-          const m1 = await C(page, () => window.__lab.run.money);
+          // v12 S-09：這一趟是新牌桌（run.v9）→ 翻完第一張停住，第二張是底下那顆「再翻一張（免費）」；真的翻開一張、錢不動
+          const N12 = await C(page, () => window.__lab.run.v9 ? window.DipLabContent.shop12.ui.flipMoreFree : ''), fsel = N12 ? '[data-a=pay9]' : '.st-slip.next .lb-btn[data-a=flip]';
+          const btn = await C(page, q => (document.querySelector('.lb-sheet.stall.st-k-fortune ' + q) || {}).textContent || '', fsel);
+          const m0 = await C(page, () => window.__lab.run.money), n0 = await C(page, () => window.__lab.run.pending.cur.n | 0);
+          await tapSheet(page, fsel); await sleep(300);
+          const m1 = await C(page, () => window.__lab.run.money), n1 = await C(page, () => window.__lab.run.pending.cur.n | 0);
           await tapSheet(page, '[data-a=back]'); await gridReady(page);
           await enter(page, 'dig'); await sheetReady(page, 'dig');
           const dig = await C(page, () => ({ cards: window.__lab.run.pending.cur.cards.length, tiles: document.querySelectorAll('.lb-sheet.stall.st-k-dig .st-c').length }));
           const x = await UI(page);
-          out.play = { after, paid: m.tiles.filter(k => !m.free.includes(k)).length, btn, ok: btn === x.mkFlipFree && m1 === m0, dig, grid: g.grid.length };
+          out.play = { after, paid: m.tiles.filter(k => !m.free.includes(k)).length, btn, ok: btn === (N12 || x.mkFlipFree) && m1 === m0 && n1 === n0 + 1, dig, grid: g.grid.length };
         } else {
           await openTitle(page, Q('&fast=1&market=0')); await jsClick(page, '[data-a=cont]'); await waitScreen(page, 'night', 15000); await sleep(800);
           await C(page, () => { const r = window.__lab.run, E = window.DipLabEngine, Cn = window.DipLabContent; E.jumpTo(r, Cn, 6); E.stallSession(r, Cn); window.__lab.money(9000); window.__lab.go('night'); });
@@ -1109,6 +1112,9 @@ async function runSize(browser, w, h) {
       await marketAt(page, 25, { money: 9000, leave: 1, tiles: ['doctor', 'snack', 'gear', 'fortune', 'dig'], free: [] });
       await C(page, k => { const r = window.__lab.run; r.pressN = 3; r.lineupFresh = [r.bag[3]]; r.wear = {}; window.__lab.money(9000); window.__lab.go('night'); }, ids[3]); await gridReady(page);
       await enter(page, 'doctor'); await sheetReady(page, 'doctor');
+      // v8.2 S6（BUGS F；NOTES-E4／NOTES-U6）：v8 整新開著時，清潔墊預設那張改成「有一顆亮的」（新到那張壓滿了＝預設換成能整新的那張）＝先點新到那張，再看它的重壓為什麼灰
+      const d3pick = await C(page, () => { const s = window.DipLabStalls.state(); return s.doc && s.doc.id; });
+      if (d3pick !== ids[3] && (await page.$(`.lb-sheet.stall [data-doc="${ids[3]}"]`))) { await tapSheet(page, `[data-doc="${ids[3]}"]`); await sleep(300); }
       const d3 = await C(page, () => { const pb = document.querySelector('.lb-sheet.stall [data-a=press]'); return { dis: !!(pb && pb.disabled), tx: pb ? pb.textContent : '' }; });
       // 第 4 張重壓被擋（引擎；在 run 的拷貝上試，畫面那顆鈕已經灰）：這一輪新到的那張照樣 pressMax、錢與 plus 不動
       const blk = await C(page, k => { const E = window.DipLabEngine, Cn = window.DipLabContent, r = JSON.parse(JSON.stringify(window.__lab.run)), m0 = r.money;
@@ -1488,7 +1494,10 @@ async function drawRules(browser) {
           const p = r.pending, paid = p.tiles.filter(k => !p.free.includes(k)), tag = seedKey + (six ? '/6' : '') + '#' + after;
           if (p.mode !== 'market') { bad.push(tag + ' mode ' + p.mode); continue; }
           if (p.first) {
-            if (after !== 5 || JSON.stringify(paid) !== JSON.stringify(F.first) || JSON.stringify(p.free) !== JSON.stringify(['studio']) || p.slots !== F.slots) bad.push(tag + ' first ' + JSON.stringify(p.tiles));
+            // v8.2 S5（dev/v8/build/MAIN.md 第三輪；NOTES-E4／NOTES-U6）：這一趟 v8 整新開著（doc＋tag、doc.mint、newStalls）＝固定組 doc.first 那一格（出貨 'home'）換成唱片醫生（同一格）；v8 關＝照 F.first
+            const sw = E.v8On && E.v8On(r, 'doc') && E.v8On(r, 'tag') && r.v8 && r.v8.doc && r.v8.doc.mint === true && E.fairCfg(Cn).newStalls ? r.v8.doc.first : null;
+            const first = F.first.map(k => (k === sw ? 'doctor' : k));
+            if (after !== 5 || JSON.stringify(paid) !== JSON.stringify(first) || JSON.stringify(p.free) !== JSON.stringify(['studio']) || p.slots !== F.slots) bad.push(tag + ' first ' + JSON.stringify(p.tiles));
             continue;
           }
           const core = p.cp ? paid.filter(k => k !== 'market') : paid;

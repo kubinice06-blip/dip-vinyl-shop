@@ -496,6 +496,8 @@ try {
   const sb = { window: { DipShop: DS }, console, Math, JSON, Object, Array, String, Number, Promise, RegExp, parseInt, parseFloat, isFinite };
   vm.createContext(sb);
   vm.runInContext(fs.readFileSync(path.join(LAB, 'shop-props.js'), 'utf8'), sb, { filename: 'shop-props.js' });
+  if (fs.existsSync(path.join(LAB, 'shop-props17.js'))) vm.runInContext(fs.readFileSync(path.join(LAB, 'shop-props17.js'), 'utf8'), sb, { filename: 'shop-props17.js' });
+  if (fs.existsSync(path.join(LAB, 'shop-props21.js'))) vm.runInContext(fs.readFileSync(path.join(LAB, 'shop-props21.js'), 'utf8'), sb, { filename: 'shop-props21.js' });
 } catch (e) { DS = null; notes.push('shop.js／shop-props.js 載不起來（棒 1 可能正在改）：' + String(e.message).slice(0, 120)); }
 const OBS = DS && DS.navObstacles ? DS.navObstacles(dip) : null;
 function route(keys, from) {

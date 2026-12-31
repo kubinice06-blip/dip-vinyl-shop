@@ -91,7 +91,7 @@ const FULL = process.env.LAB_FULL === '1';
 //   7 星王牌那幾項（#54 點老闆三選一換王牌）釘 ?apex=0。關掉 C.assist＝照舊
 const ASSIST = (() => { const Cn = createRequire(import.meta.url)(path.join(LAB, 'content.js')); return Cn.assist && Cn.assist.on === true ? Cn.assist : null; })();
 const GIFT_N = ASSIST && ASSIST.gift5 ? 5 : 4;
-const shownRule = (l, i) => ASSIST && i === 5 ? l.replace('王牌 7 星，一場用一次。', ASSIST.ui.rule) : l;
+const shownRule = (l, i) => ASSIST && i === 5 ? l.replace('名盤 7 星，一場用一次。', ASSIST.ui.rule) : l;
 const LAYOUT = new Set([1, 3, 4, 6, 10, 16, 17, 18, 19, 20, 22, 27, 29, 33, 35, 36, 39, 40, 41, 42, 45, 46, 48, 49, 50, 51, 52, 54, 55, 57]);
 const SHOTS = process.env.LAB_SHOTS || '';      // 設了就把 #55 的挑種子面板、唱片資訊截圖存到這個資料夾（給店主看）
 const ECON = process.env.LAB_ECON || (fs.existsSync(path.join(LAB, 'econ.js')) ? 'real' : 'stub');
@@ -103,8 +103,10 @@ const RULE_LINES = [
   '冷門剋經典、經典剋硬蕊、硬蕊剋冷門：剋中，就用你那個屬性的星數扣他聲望。',
   '被剋的一方高 2 星以上，剋不動，改成比星數。',
   '沒有相剋就比星數，高的扣差額；一樣大不扣。',
-  '提示會暗示他這手的打算，但有些人會唬你。王牌 7 星，一場用一次。六手內沒分出勝負，比誰的聲望條剩得多。'
+  '提示會暗示他這手的打算，但有些人會唬你。名盤 7 星，一場用一次。打到其中一方聲望歸零為止。'
 ];
+// 第 6 行最後一句：店主 2026-12-22 取消六手 → content 換成上面那句；這支照舊規則跑（網址 v9=0，還有六手上限）＝畫面要換回原本那句；LAB_V9=1＝新規則，照 content 那句
+const RULE_CAP = l => process.env.LAB_V9 === '1' ? l : l.replace('打到其中一方聲望歸零為止。', '六手內沒分出勝負，比誰的聲望條剩得多。');
 let FIRST = true;
 const want = n => (!ONLY || ONLY.has(n)) && (FULL || FIRST || LAYOUT.has(n));
 
@@ -275,7 +277,7 @@ async function run() {
               const ok1 = await jsClick(page, s); opened[k] = ok1 ? await infoOpen(page) : 'missing'; if (opened[k] === true) await closeInfo(page);
             }
             // 上一手小列（店主 11-16）：第 2 手開始時牌桌最上面那列＝第 1 手兩張；長按他那張開唱片資訊（where＝last-e）；
-            //   11-17 起點一下＝上一手詳情（.dl-rc），詳情裡真點兩張封面開唱片資訊（where＝recap-e／recap-p）；放開手指 400 ms 後還開著
+            //   12-10 起點一下也是唱片資訊（where＝last-e／last-p；11-17～12-09 是上一手詳情）；放開手指 400 ms 後還開著
             const n2 = await duelReady(page, 15000) && await page.evaluate(() => { const x = window.DipLabDuel.debug(); return x.n === 2 && !x.view.over; });
             if (!n2) opened.last = 'no hand 2';
             else {
@@ -284,14 +286,7 @@ async function run() {
                 const sel = `.dl .lastplay .lp.${side}`;
                 let where = 'last-' + side, panel = null;
                 if (how === 'long') await longPress(page, ctx, sel);
-                else {
-                  const r0 = await hitPoint(page, sel); if (r0) await page.touchscreen.tap(r0.x, r0.y);
-                  panel = await page.waitForSelector('.dl .dl-rc', { timeout: 2500 }).then(() => true, () => false);
-                  await sleep(250);
-                  const r1 = panel ? await hitPoint(page, `.dl .dl-rc [data-rc-card="${side}"]`) : null;
-                  if (r1) await page.touchscreen.tap(r1.x, r1.y);
-                  where = 'recap-' + side;
-                }
+                else { const r0 = await hitPoint(page, sel); if (r0) await page.touchscreen.tap(r0.x, r0.y); }   // 12-10 店主試玩回饋三：點一下＝那張的唱片資訊（不再開上一手詳情）
                 const open0 = await infoOpen(page, 2500);
                 await sleep(400);
                 const mask = !!(await page.$('#cardInfoMask'));
@@ -443,7 +438,7 @@ async function run() {
           rows: [...document.querySelectorAll('.lb-sum li')].map(li => li.textContent.replace(/\s+/g, ' ').trim()), again: !!document.querySelector('[data-a=again]'), runs: S.runs.length, far: S.best.far,
           txt: document.getElementById('app').textContent, trail: window.__lab.trail(), relics: S.relics.slice() }; });
         const sawNight = r.trail.filter(s => s === 'night').length, sawReward = r.trail.includes('reward');
-        const rowsOk = r.rows.length === 3 && r.rows[0].indexOf('第 ' + r.pos + ' 位') >= 0 && r.rows[1].indexOf(r.streak + ' 位') >= 0 && r.rows[2].indexOf(r.taken + ' 張') >= 0;
+        const rowsOk = r.rows.length === 3 && r.rows[0].indexOf('第 ' + r.pos + ' 位') >= 0 && r.rows[1].indexOf(r.streak + ' 位') >= 0 && r.rows[2].replace(/\s+/g, '').indexOf('收了' + (r.taken + 1) + '張') >= 0;   // v10：這一趟收的＋老闆送的王牌（跟底下那排「背包 n 張」同一個算法）
         const noNight = !/今晚|打烊|\d\d:\d\d/.test(r.txt);
         if (want(9)) record(9, size, end && r.over === 'dead' && rowsOk && r.again && r.runs === 1 && r.far === r.pos && r.pos >= 4 && sawNight >= 4 && sawReward && r.level >= 2 && r.picks === r.level - 1 && noNight,
           `end ${end} ${r.over} at 第 ${r.pos} 位 (loseNext from ${lose}); rows ${JSON.stringify(r.rows)}; best.far ${r.far}; Lv ${r.level} picks ${r.picks}; night×${sawNight}, reward ${sawReward}; 沒有一晚字 ${noNight}`);
@@ -466,10 +461,13 @@ async function run() {
             if (!n2) { await answerBargain(page); await sleep(200); }
           }
           await sleep(500);
-          const rr = await page.evaluate(() => !window.__lab.run ? { noRun: true, s: window.__lab.screen(), beat: window.__lab.beat, trail: window.__lab.trail().slice(-5), sheet: (document.querySelector('#panel > .lb-sheet') || {}).className || null, calls: (window.__econCalls || []).map(c => c.m) } : ({ prologue: window.__lab.run.prologue, runNo: window.__lab.run.runNo, pos: window.__lab.run.pos, hp: window.__lab.run.hp, relics: window.__lab.run.relics, bag: window.__lab.run.bag.length, picked: window.__lab.run.shop.bargainPicked, ace: window.__lab.run.ace, lastAce: window.__lab.save.lastAce, trail: window.__lab.trail().slice(-4) }));
+          const rr = await page.evaluate(() => !window.__lab.run ? { noRun: true, s: window.__lab.screen(), beat: window.__lab.beat, trail: window.__lab.trail().slice(-5), sheet: (document.querySelector('#panel > .lb-sheet') || {}).className || null, calls: (window.__econCalls || []).map(c => c.m) } : ({ prologue: window.__lab.run.prologue, runNo: window.__lab.run.runNo, pos: window.__lab.run.pos, hp: window.__lab.run.hp, relics: window.__lab.run.relics, bag: window.__lab.run.bag.length, picked: window.__lab.run.shop.bargainPicked, ace: window.__lab.run.ace, lastAce: window.__lab.save.lastAce, carryAsk: window.__lab.run.carryAsk || null, v7c3: !!(window.DipLabEngine.v7On && window.DipLabEngine.v7On(window.__lab.run, 'c3')), trail: window.__lab.trail().slice(-4) }));
           const ms = Date.now() - t1;
-          record(13, size, !sawAce && a2 === last.want && rr.ace === last.tier && rr.lastAce === last.tier && sawSeeds === expSeeds && n2 && rr.prologue == null && rr.runNo === 2 && rr.pos === 1 && rr.hp === YOU_HP && rr.bag === GIFT_N + 3 && rr.picked && JSON.stringify(rr.relics) === JSON.stringify(r.relics),
-            `再挑戰一趟 → 挑王牌面板 ${sawAce}（不該有）→ 老闆「${a2}」（要「${last.want}」）→ 挑種子（先不挑）${sawSeeds}（該不該開 ${expSeeds}）→ night ${n2} (${ms} ms); 王牌 ${rr.ace}＝上一趟 ${last.tier}; ${JSON.stringify(rr)}; relics last run ${JSON.stringify(r.relics)}`);
+          // v7 C3 帶一件開局（VERIFY3 第 3 段；v8.3 T7）：上一趟留下兩件以上＝這一趟先帶第一件、r.carryAsk＝上一趟那幾件（第 1 位來客畫面開帶一件面板）；一件以下＝照帶
+          const c3 = !!rr.v7c3 && r.relics.length >= 2;
+          const relOk = c3 ? JSON.stringify(rr.relics) === JSON.stringify(r.relics.slice(0, 1)) && JSON.stringify(rr.carryAsk) === JSON.stringify(r.relics) : JSON.stringify(rr.relics) === JSON.stringify(r.relics);
+          record(13, size, !sawAce && a2 === last.want && rr.ace === last.tier && rr.lastAce === last.tier && sawSeeds === expSeeds && n2 && rr.prologue == null && rr.runNo === 2 && rr.pos === 1 && rr.hp === YOU_HP && rr.bag === GIFT_N + 3 && rr.picked && relOk,
+            `再挑戰一趟 → 挑名盤面板 ${sawAce}（不該有）→ 老闆「${a2}」（要「${last.want}」）→ 挑種子（先不挑）${sawSeeds}（該不該開 ${expSeeds}）→ night ${n2} (${ms} ms); 名盤 ${rr.ace}＝上一趟 ${last.tier}; ${JSON.stringify(rr)}; relics last run ${JSON.stringify(r.relics)}（${c3 ? '兩件以上：帶第一件、carryAsk＝上一趟那幾件' : '照帶'} ${relOk}）`);
         }
         if (want(11)) {
           const ks = await page.evaluate(() => ({ keys: [...new Set(window.__lsKeys)], v: JSON.parse(localStorage.getItem('dipGameLab_v1')).v }));
@@ -742,7 +740,7 @@ async function run() {
           return { lines: [...document.querySelectorAll('.lb-rules .rl li > div')].map(d => d.textContent), foot: document.querySelector('.lb-rules .rfoot').textContent, mScroll: m.scrollHeight - m.clientHeight, bottom: p.bottom, vh: innerHeight,
             replay: !!m.querySelector('[data-a=replay]'), learned: m.querySelectorAll('.lb-learned span').length, contentLines: window.DipLabContent.rules.lines };
         });
-        const linesOk = JSON.stringify(rc.lines) === JSON.stringify(RULE_LINES.map(shownRule)) && JSON.stringify(rc.contentLines) === JSON.stringify(RULE_LINES);   // v6 第 3 段：第 6 行顯示時換輔助牌那句
+        const linesOk = JSON.stringify(rc.lines) === JSON.stringify(RULE_LINES.map((l, i) => RULE_CAP(shownRule(l, i)))) && JSON.stringify(rc.contentLines) === JSON.stringify(RULE_LINES);   // v6 第 3 段：第 6 行顯示時換輔助牌那句
         // 頁尾：開局聲望（升級會加）＋品味／底氣在做什麼（審查 #11、#13）
         const footOk = !/[{}]/.test(rc.foot) && rc.foot.includes('你開局 ' + YOU_HP + ' 聲望（升級會加）') && /品味/.test(rc.foot) && /最多擋一半/.test(rc.foot);
         await jsClick(page, '.lb-modal [data-x]'); await sleep(300);
@@ -996,7 +994,7 @@ async function run() {
         await sleep(2600);
         const r2 = await page.evaluate(() => { const t = window.__lab.trail(); return { tail: t.slice(t.lastIndexOf('duel')), one: !!document.querySelector('#panel > .lb-sheet.one'), said: (window.__said || []).filter(x => x.id === 'f').map(x => x.t), lose: [].concat((window.DipLabContent.lines[window.DipLabContent.boss] || {}).lose || [])[0] || '' }; });
         const noGift = rew2 && r2.tail.join() === 'duel,reward' && !r2.one && !!r2.lose && !r2.said.some(t => t.indexOf(r2.lose) >= 0);
-        const ok = stake && one && one.cid === r0.bossAce && r0.legacy && shelf1 && rew && night && r1.pos === 6 && r1.round === 2 && r1.idx === 0 && r1.retry === 1 && !r1.over && r1.ps[0] === '第 6 位' && r1.ps[4] === '第 10 位' && fresh >= 1 && !r1.trail.includes('end') &&
+        const ok = stake && one && one.cid === r0.bossAce && r0.legacy && shelf1 && rew && night && r1.pos === 6 && r1.round === 2 && r1.idx === 0 && r1.retry === 0 && !r1.over && r1.ps[0] === '第 6 位' && r1.ps[4] === '第 10 位' && fresh >= 1 && !r1.trail.includes('end') &&
           trail1.slice(0, 3).join() === 'duel,scene,reward' && noGift;
         record(47, size, ok, `ace panel ${one && one.cid} (want ${r0.bossAce}, on shelf ${shelf1}) said「${one && one.said}」; reward ${rew}; night ${night}; ${JSON.stringify({ pos: r1.pos, round: r1.round, retry: r1.retry, ps: r1.ps })}; 新面孔 ${fresh}/3 (${r0.order.slice(0, 3)} → ${r1.order.slice(0, 3)}); 1st ${trail1.join('>')}; 2nd boss ${r2.tail.join('>')} panel ${r2.one} said ${JSON.stringify(r2.said)}`);
       } catch (e) { record(47, size, false, 'error ' + e.message); }
@@ -1304,7 +1302,7 @@ async function run() {
             unl: window.DipLabEngine.unlockedTiers(C, id => !!(S.shelf[id] && S.shelf[id].own), { start: S.lastAce }).slice().sort().join() }; });
         // 解鎖制：lastAce（hall）那派預設那張補記成擁有（src 'start'）；自己挑過的 pearl（一晚版那趟）照舊只是認識（流派解鎖照 lastAce ∪ 擁有頂點卡的派：hall、heresy）
         const lgOk = lg.v === 8 && lg.heresy && lg.heresy.own === true && lg.heresy.src === 'boss' && lg.pearl && !lg.pearl.own && lg.hall && lg.hall.own === true && lg.hall.src === 'start' && lg.unl === 'hall,heresy';
-        record(53, size, ok && lgOk, `解鎖制：lastAce 那張 ${JSON.stringify(m.shelf[ref.start])}、舊 run 補快照 ${m.unlock}（收了 ${m.won} 張）、第二份存檔解鎖 ${lg.unl}；一晚版 clear 那晚的藏家王牌 ${JSON.stringify(lg.heresy)}、自己挑的 ${JSON.stringify(lg.pearl)}、dead 那晚 ${JSON.stringify(lg.hall)}；v${m.v}（localStorage 還是 v${m.stored}：下一次寫入才換）；認識那張 own=${own(ref.known)}；hall／heresy 送的 own；pearl（一晚版那趟）own=${ref.gifts.pearl.every(own)}；藏家王牌 ${ref.boss1} ${JSON.stringify(m.shelf[ref.boss1])}、這一趟打倒的 ${ref.bossRun} ${JSON.stringify(m.shelf[ref.bossRun])}、第 3 位就倒的那趟 ${ref.boss2} own=${own(ref.boss2)}；進行中的 run 留著 ${m.run}`);
+        record(53, size, ok && lgOk, `解鎖制：lastAce 那張 ${JSON.stringify(m.shelf[ref.start])}、舊 run 補快照 ${m.unlock}（收了 ${m.won} 張）、第二份存檔解鎖 ${lg.unl}；一晚版 clear 那晚的藏家名盤 ${JSON.stringify(lg.heresy)}、自己挑的 ${JSON.stringify(lg.pearl)}、dead 那晚 ${JSON.stringify(lg.hall)}；v${m.v}（localStorage 還是 v${m.stored}：下一次寫入才換）；認識那張 own=${own(ref.known)}；hall／heresy 送的 own；pearl（一晚版那趟）own=${ref.gifts.pearl.every(own)}；藏家名盤 ${ref.boss1} ${JSON.stringify(m.shelf[ref.boss1])}、這一趟打倒的 ${ref.bossRun} ${JSON.stringify(m.shelf[ref.bossRun])}、第 3 位就倒的那趟 ${ref.boss2} own=${own(ref.boss2)}；進行中的 run 留著 ${m.run}`);
       } catch (e) { record(53, size, false, 'error ' + e.message); }
       await ctx.close();
     }
@@ -1358,7 +1356,7 @@ async function run() {
         const lockOk = pk.locked === 'heresy' && lockTap.sel === 'hall' && lockTap.det.indexOf(U.aceLocked) >= 0;
         const swOk = pickUp && pk.h3 === U.aceAsk && pk.sel === 'hall' && pk.n === 3 && pk.okIn && lockOk && scrollOk(scP) && sw.scr === 'night' && sw.ace === 'pearl' &&
           JSON.stringify(sw.bag) === JSON.stringify(sw.want.concat(before.bag.slice(GIFT_N))) && JSON.stringify(sw.gifts) === JSON.stringify(sw.want) && sw.lastAce === 'pearl' && sw.taken === before.taken && sw.money === before.money &&
-          sw.own && sw.aceKnown && sw.bossOk && sw.stored === 'pearl' && sw.said.includes(U.aceDone) && sw.toasts.includes(U.aceSwapped.replace('{album}', sw.album)) && sw.can && sw.bagN === String(sw.bag.length);   // 包包條只寫張數（「包包 <b>n</b> 張」，店主 11-16 包包不限張數）
+          sw.own && sw.aceKnown && sw.bossOk && sw.stored === 'pearl' && sw.said.includes(U.aceDone) && sw.toasts.includes(U.aceSwapped.replace('{album}', sw.album)) && sw.can && sw.bagN === String(sw.bag.length + 1);   // 背包條只寫張數（「背包 <b>n</b> 張」，店主 11-16 不限張數；v10：張數含王牌，dev/v10/SPEC.md）
         // 再換一次、選同一張（pearl）＝不換
         await page.evaluate(() => window.__lab.stageAction('talk:owner')); await sleep(500);
         await jsClick(page, '.lb-sheet.owner [data-a=swap]');
@@ -1387,7 +1385,7 @@ async function run() {
         const lateOk = !midFight && !!hot2 && late.pos === 2 && !late.menu && !late.pick && late.sell && !late.can && late.eng === 'notNow' && late.ace === 'pearl' && !late.toasts.includes(U.aceHint);
         record(54, size, hintOk && menuOk && talkOk && swOk && sameOk && lateOk,
           `提示 ${hintOk} ${JSON.stringify(hint.toasts)}；點老闆 ${hot && hot.id} → 選單 ${menuOk} ${JSON.stringify(menu)} ${JSON.stringify(scM)}；聊聊 ${talkOk} ${JSON.stringify(talk.said)}；` +
-          `換王牌面板 ${pickUp}「${pk.h3}」sel ${pk.sel} 鎖住 ${pk.locked}（點了 ${JSON.stringify(lockTap)}）${JSON.stringify(scP)} → ${swOk} ${JSON.stringify({ ace: sw.ace, bag: sw.bag, lastAce: sw.lastAce, own: sw.own, said: sw.said, toasts: sw.toasts, bagN: sw.bagN })}；` +
+          `換名盤面板 ${pickUp}「${pk.h3}」sel ${pk.sel} 鎖住 ${pk.locked}（點了 ${JSON.stringify(lockTap)}）${JSON.stringify(scP)} → ${swOk} ${JSON.stringify({ ace: sw.ace, bag: sw.bag, lastAce: sw.lastAce, own: sw.own, said: sw.said, toasts: sw.toasts, bagN: sw.bagN })}；` +
           `同一張 ${sameOk}；打過第 1 位 ${lateOk} ${JSON.stringify({ midFight, pos: late.pos, menu: late.menu, sell: late.sell, said: late.said, can: late.can, eng: late.eng })}`);
       } catch (e) { record(54, size, false, 'error ' + e.message); }
       await ctx.close();
@@ -1485,13 +1483,13 @@ async function run() {
         record(55, size, aOk && b0.bring && b0.bring.id === BR && !b0.toasts.length && sdOk && runOk && ciOk && badOk && twoOk,
           `收下 ${aOk}（網址 ${a.search}、吐司 ${JSON.stringify(a.toasts)}）、重新整理 ${JSON.stringify(b0)}；挑種子 ${sdOk} ${JSON.stringify(sd && { first: sd.tiles[0], n: sd.tiles.length, sel: sd.sel, badge: sd.badge, badgeIn: sd.badgeIn, cnt: sd.cnt })} ${JSON.stringify(scS)}；` +
           `開局 ${runOk} ${JSON.stringify({ bag0: rr.bag[0], n: rr.bag.length, seeds: rr.seeds, bring: rr.bring, shelf: rr.shelf })}；唱片資訊 ${ciOk} ${JSON.stringify(ci)} 新分頁 ${popUrl} 聲音 ${JSON.stringify(snd0)}→${JSON.stringify(snd1)}；` +
-          `王牌／舊 slug／第二次 ${badOk} ${JSON.stringify(bad.toasts)} ${g1.bring && g1.bring.id} ${JSON.stringify(g2.toasts)}；` +
+          `名盤／舊 slug／第二次 ${badOk} ${JSON.stringify(bad.toasts)} ${g1.bring && g1.bring.id} ${JSON.stringify(g2.toasts)}；` +
           `兩個分頁 ${twoOk} ${JSON.stringify({ c: c7 && c7.id, aLs: a7.ls && a7.ls.id, aMem: a7.mem && a7.mem.id, first: sd7.first, sel: sd7.sel, ls: sd7.ls && sd7.ls.id })}`);
       } catch (e) { record(55, size, false, 'error ' + e.message); }
       await ctx.close();
     }
 
-    // #56 包包不限張數（店主 11-16）：包包 8 張打贏 → 挑唱片面板小字「包包 8 張」→ 收這張＝直接進包包（第 9 張，沒有「挑一張拿出來」面板）；
+    // #56 包包不限張數（店主 11-16；v10：畫面上的張數含王牌＝唱片＋1）：包包 8 張打贏 → 挑唱片面板小字「背包 9 張」→ 收這張＝直接進包包（第 9 張，沒有「挑一張拿出來」面板）；
     //     包包 20 張再打贏一位 → 收第 21 張也一樣；來客包包條「包包 21 張」
     if (want(56)) {
       const { ctx, page } = await newPage(browser, w, h); track(page);
@@ -1530,10 +1528,10 @@ async function run() {
         };
         const n8 = await pad(8);
         const a = await winTake();
-        const okA = n8 === 8 && a.pre.bag === 8 && a.pre.sub === '包包 8 張' && !!a.pre.pick && !a.dropSheet && a.scr === 'night' && a.post.bag.length === 9 && a.post.bag.includes(a.pre.pick) && a.post.line === '包包9張';
+        const okA = n8 === 8 && a.pre.bag === 8 && a.pre.sub === '背包 9 張' && !!a.pre.pick && !a.dropSheet && a.scr === 'night' && a.post.bag.length === 9 && a.post.bag.includes(a.pre.pick) && a.post.line === '背包10張';
         const n20 = await pad(20);
         const b = await winTake();
-        const okB = n20 === 20 && b.pre.sub === '包包 20 張' && !!b.pre.pick && !b.dropSheet && b.scr === 'night' && b.post.bag.length === 21 && b.post.bag.includes(b.pre.pick) && b.post.line === '包包21張';
+        const okB = n20 === 20 && b.pre.sub === '背包 21 張' && !!b.pre.pick && !b.dropSheet && b.scr === 'night' && b.post.bag.length === 21 && b.post.bag.includes(b.pre.pick) && b.post.line === '背包22張';
         record(56, size, okA && okB, `包包 ${n8}：小字「${a.pre.sub}」→ 收《${a.pre.pick}》→ 拿出來面板 ${a.dropSheet}、${a.scr}、包包 ${a.post.bag.length}（有那張 ${a.post.bag.includes(a.pre.pick)}）、包包條「${a.post.line}」；` +
           `包包 ${n20}：小字「${b.pre.sub}」→ 收《${b.pre.pick}》→ 拿出來面板 ${b.dropSheet}、${b.scr}、包包 ${b.post.bag.length}、包包條「${b.post.line}」`);
       } catch (e) { record(56, size, false, 'error ' + e.message); }
