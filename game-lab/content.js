@@ -4702,7 +4702,8 @@
         "非常階段|蔵六の奇病", "peter brötzmann|machine gun", "ryoji ikeda|+--", "pierre henry|variations pour une porte et un soupir", "death grips|exmilitary", "jonathan nott|ligeti: atmosphères - lontano"]
     },
     keep: ["les rallizes dénudés|'77 live"],
-    cutin: ['okc-airbag', 'thriller-no1', 'delta-crossroads'],   // 發動時演「甩出唱片」的名盤（能力 id；店主 2026-12-31 先做這三張，說可以再加其他的；cutin.js）
+    cutin: true,   // 名盤發動時演「甩出唱片」（cutin.js；店主 2026-12-31「先這個動畫吧」，三十張都套）、放歌名那一首（play）。拿掉＝退回金底字條
+    cutSrc: ['hall'],   // 這幾派演的時候寫原文歌名（src；店主 2026-12-31「經典歌用原文寫看看」）；拿掉＝全部寫中文名字。中文歌本來就是原文
     // 給片（店主 2026-12-30「應該是每打贏一次傳說藏家就給一張專輯 當下可以選擇換卡 然後未來玩家開局選流派後可以選不同專輯」）：打贏傳說藏家一定送一張還沒有的名盤——先給這一趟這一派的，收齊了才給別派；
     //   開打前那一頁看得到是哪張、當場選「換這張」或「先帶原本的」；之後只有開局（選流派那一頁）換得了。解鎖別派照舊：他那張 7 星＝那一派的第一張。拿掉＝名單上的一開始都有
     give: true,

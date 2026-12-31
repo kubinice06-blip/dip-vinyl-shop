@@ -2853,7 +2853,7 @@ export function ui12Problems(C) {
 }
 // v10 王牌融進牌桌（C.v9.ace；規格 dev/v10/SPEC.md、三十張 dev/v10/LIST-30.md）：每派十張、第一張＝C.aces 那張；每一張（＋keep）的能力只准名單上那幾種、字數、字裡的數字跟 params 一樣、都有一句故事；
 //   翻面一條規則六張一樣；教學第 6 手三派各一套（老闆送的四張之一、照最高的屬性出、真的剋得中、扣完他剛好倒）；畫面字的鍵齊、格子放得下
-const ACE10_KEYS = ['on', 'list', 'keep', 'cutin', 'give', 'first', 'openAt', 'abil', 'flip', 'grow', 'story', 'notes', 'tut', 'ui'], ACE10_OPS = ['heal', 'resay', 'theirStar', 'deckCut', 'reveal', 'guard', 'tieHit', 'fetch', 'duo', 'crit', 'eOne',
+const ACE10_KEYS = ['on', 'list', 'keep', 'cutin', 'cutSrc', 'give', 'first', 'openAt', 'abil', 'flip', 'grow', 'story', 'notes', 'tut', 'ui'], ACE10_OPS = ['heal', 'resay', 'theirStar', 'deckCut', 'reveal', 'guard', 'tieHit', 'fetch', 'duo', 'crit', 'eOne',
   'boom', 'streak', 'stand', 'revenge', 'loan', 'capIn', 'regen', 'steal', 'guest', 'improv', 'ghost', 'rev', 'aged', 'smash', 'sweep', 'mark', 'shut', 'bet', 'rest'];
 const ACE10_N = 10;   // 每派幾張（店主 2026-12-30「這10張定案」）
 export function ace10Problems(C, E) {
@@ -2877,9 +2877,11 @@ export function ace10Problems(C, E) {
   TIERS.forEach(t => ((C.assist || {}).list || {})[t].forEach(id => ok(all.includes(id) || KEEP.includes(id), '：' + id + ' 在 C.assist.list、不在這裡的 list／keep（舊存檔會少一張）')));
   const AB = A.abil || {}; ok(JSON.stringify(Object.keys(AB).sort()) === JSON.stringify(all.concat(KEEP).sort()), '.abil 要剛好是 list＋keep 那幾張');
   const ids = new Set(), used = new Set();
-  if (A.cutin !== undefined) {   // 發動時演「甩出唱片」的名盤：能力 id 要對得到，名字每個字都要在 cutin.js 的字型名單裡（少一個字就整句退回粗體）
+  if (A.cutin !== undefined) {   // 發動時演「甩出唱片」：每張名盤的名字每個字都要在 cutin.js 的字型名單裡（少一個字就整句退回粗體）
     const F = new Set([...((/NAMES = new Set\(\[\.\.\.'([^']+)'/.exec(fs.readFileSync(path.join(LAB, 'cutin.js'), 'utf8')) || [])[1] || '')]);
-    if (ok(Array.isArray(A.cutin), '.cutin：要是能力 id 的陣列')) for (const id of A.cutin) { const y = Object.values(AB).find(z => z.id === id); if (ok(y, '.cutin：沒有這個能力 ' + id)) ok([...y.name].every(c => c === ' ' || F.has(c)), '.cutin：「' + y.name + '」有字不在 fonts/dela-names.woff2，要重做字型子集'); }
+    if (ok(typeof A.cutin === 'boolean', '.cutin：true／false')) for (const y of Object.values(AB)) { ok([...y.name].every(c => c === ' ' || F.has(c)), '.cutin：「' + y.name + '」有字不在 fonts/dela-names.woff2，要重做字型子集'); }
+    ok(A.cutSrc === undefined || (Array.isArray(A.cutSrc) && A.cutSrc.every(t => TIERS.includes(t))), '.cutSrc：要是派別的陣列');
+    for (const t of A.cutSrc || []) for (const id of L[t] || []) { const s = (AB[id] || {}).src; ok(!s || [...s].every(c => c === ' ' || F.has(c)), '.cutSrc：「' + s + '」有字不在 fonts/dela-names.woff2'); }
   }
   for (const [card, x] of Object.entries(AB)) {
     const w = '.abil［' + card + '］', e = trialOf(card);

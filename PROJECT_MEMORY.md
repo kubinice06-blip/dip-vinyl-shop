@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v194：三十張名盤都演「甩出唱片」，經典寫原文歌名
+
+- 店主「先這個動畫吧」：`C.v9.ace.cutin` 改成開關（`true`），每張名盤發動都演；原本放錯歌的九首試聽一起換成歌名那首（`play`）。
+- 店主「經典歌用原文寫看看」：`C.v9.ace.cutSrc: ['hall']`，經典那派演的時候寫原文（Karma Police、So Much Things to Say…）；14 個字母以上拆兩行。其他畫面還是中文名字＋〈原文〉。
+- 字型子集加全部英文字母與自己拼的「櫥」（標的木字旁＋廚），20 KB；產生方式 `dev/v9/build/dela-names.py`、字表 `dela-chars.txt`。
+- 演完接一條金底小字寫做了什麼（回聲望的兩張不寫，數字自己會飄）。試玩挑〈再見理想〉時背包補到八張，不然播不了。
+- 主要檔案：`game-lab/cutin.js`、`duel.js`、`content.js`、`ui.js`、`fonts/dela-names.woff2`、`tools/check-content.mjs`、`tests/e2e-cutin.mjs`。
+- 驗證：`e2e-cutin` 三十張各播一次 30/30（393×671）、三種尺寸 C1–C5、`e2e-duelmusic` 11/11、check-content 通過；`e2e-v10ace`、`e2e-ace30`、`e2e-v9duel` N4、`e2e-v12-x` 跑完再補。
+
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v193：名盤發動演「甩出唱片」
 
 - 店主定案「改回原本的5」、方向改成右到左：自己捏的人物從右邊衝進來把唱片往左甩，唱片掃回來露出歌名（Dela Gothic One），再往左收走，約 2.5 秒；點一下跳過、減少動態只停住歌名。先做業力警察、顫慄、十字路口的藍調，其他名盤照舊金底字條。〈業力警察〉發動時改放 Karma Police 的試聽。

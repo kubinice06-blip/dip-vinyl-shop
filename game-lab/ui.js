@@ -11396,6 +11396,7 @@
     tryFightWith('a10' + (k | 0), function (r) {
       if (!tryAceAs(r, id)) { toast(TK('aceAsFail')); return; }
       tryHealRoom(r, id);
+      if ((E.abilityOf(C, id) || {}).op === 'fetch') { Object.keys(C.gifts || {}).forEach(function (t) { (C.gifts[t] || []).forEach(function (x) { if (r.bag.length < 8 && r.bag.indexOf(x) < 0) r.bag.push(x); }); }); tryBagFix(r); }   // 從背包挑的那張：試玩只帶五張、背包是空的就播不了
       r.duel = null; r.duelEnemy = null; persist();
       toast(T10('aceGo', { album: (card(id) || {}).album || '' }), 'long');
       tryGo();

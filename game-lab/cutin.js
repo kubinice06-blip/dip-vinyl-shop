@@ -1,7 +1,7 @@
-/* 名盤發動的演出：甩出唱片（店主 2026-12-31 定案「改回原本的5」「丟的方向應該是右到左」）
+/* 名盤發動的演出：甩出唱片（店主 2026-12-31 定案「改回原本的5」「丟的方向應該是右到左」；v194 起每一張名盤都演這個）
  * 中間拉開一條白底 → 你捏的那個人衝進來、把唱片往左（對手那邊）甩出去 → 唱片繞一圈掃回來，掃過的地方就是歌名 → 停一下 → 唱片往左掃走、收起來。
  * 只畫在一張蓋在對決桌面上的 canvas：不碰引擎、不碰桌上的東西；50 ms 一格（8bit 的一格一格）。
- * 字型：fonts/dela-names.woff2（Dela Gothic One，SIL OFL 1.1，授權在 fonts/dela-OFL.txt；只留名盤名字用到的字）。缺字／還沒載到＝退回畫面本來的粗體。
+ * 字型：fonts/dela-names.woff2（Dela Gothic One，SIL OFL 1.1，授權在 fonts/dela-OFL.txt；只留名盤名字用到的字；字型本來沒有「櫥」，用同一套字的「標」的木字旁＋「廚」拼的）。缺字／還沒載到＝退回畫面本來的粗體。
  *   ⚠ 名盤改名、加新名字：要重做這個子集（少一個字，那個名字整句就會退回粗體，不會混兩種字）。
  *
  * DipLabCutin.preload()；DipLabCutin.play({ host, top, bottom, name, spec, still, speed, paused, stop, cue }) → Promise（演完或 stop() 回 true 就結束，canvas 自己拿掉）
@@ -19,15 +19,28 @@
   }
   // 一行放得下：字越多字越小、但拉得越高（七個字照樣有份量）
   function lay(g, name, w, hh) {
-    const ch = [...name], ok = ready && ch.every(c => c === ' ' || NAMES.has(c));
-    const base = ok ? FAM : '"Noto Sans TC","PingFang TC",sans-serif', em = c => (/[ -~]/.test(c) ? (c === ' ' ? .35 : .68) : 1), n = ch.reduce((s, c) => s + em(c), 0);
+    const ch = [...name], ok = ready && ch.every(c => c === ' ' || NAMES.has(c)), base = ok ? FAM : '"Noto Sans TC","PingFang TC",sans-serif';
+    if (/^[ -~]+$/.test(name)) return latin(g, name, w, hh, (ok ? '400 ' : '900 ') + '100px ' + base);
+    const em = c => (/[ -~]/.test(c) ? (c === ' ' ? .35 : .68) : 1), n = ch.reduce((s, c) => s + em(c), 0);
     const size = Math.min(136, (w - 17) / Math.max(1, n)), sy = Math.max(1.1, Math.min(1.62, 1.12 + (94 - size) * .0124));
     g.font = (ok ? '400 ' : '900 ') + size + 'px ' + base;   // Dela Gothic One 本來就這麼粗：再寫 900 瀏覽器會自己加粗、筆畫糊在一起
     const m = g.measureText('力'), asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent, k = Math.min(sy, (hh * 2 - 24) / Math.max(1, asc + desc));
     let x = -n * size / 2; const at = ch.map(c => { const e = em(c) * size, o = x + e / 2; x += e; return o; });
-    return { ch, at, font: g.font, dy: (asc - desc) / 2, sy: k };
+    return { ch, at, font: g.font, dy: (asc - desc) / 2, sy: k, half: (asc + desc) * k / 2 };
   }
-  const NAMES = new Set([...'業力警察話真多天秤座侵蝕對還是錯那又怎樣口心非再見理想紐約支部人間煉獄無意識鋼鐵位移顫慄看你自己農村出事情十字路的藍調窗假魔法儀式思起颱風眼阿迪斯我家地球磁場酥油和母鴨磔機關槍正負號發燒斷頭台幻影赤裸鋸腦Chan']);
+  // 原文歌名（經典那一派，店主 2026-12-31「經典歌用原文寫看看」）：14 個字母以上拆兩行，照真的墨跡撐滿左右、上下置中
+  function latin(g, name, w, hh, font) {
+    g.font = font;
+    const p = name.split(' '), W1 = t => { const m = g.measureText(t); return m.actualBoundingBoxLeft + m.actualBoundingBoxRight; };
+    let L = [name], best = Infinity;
+    if (name.length > 13) for (let i = 1; i < p.length; i++) { const a = [p.slice(0, i).join(' '), p.slice(i).join(' ')], s = Math.max(...a.map(W1)); if (s < best * 1.08) { best = Math.min(best, s); L = a; } }
+    const M = L.map(t => g.measureText(t)), gap = 10 * (L.length - 1), ink = M.reduce((s, m) => s + m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 0);
+    const sx = Math.min(1.36, (w - 20) / Math.max(...L.map(W1))), sy = Math.min(sx * 1.75, (hh * 2 - 24 - gap) / ink);
+    let y = -(ink * sy + gap) / 2;
+    const rows = L.map((t, i) => { const m = M[i], o = { t, x: (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, y: y + m.actualBoundingBoxAscent * sy }; y += (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) * sy + 10; return o; });
+    return { rows, font, sx, sy, half: (ink * sy + gap) / 2 };
+  }
+  const NAMES = new Set([...'業力警察話真多天秤座侵蝕對還是錯那又怎樣口心非再見理想紐約支部人間煉獄無意識鋼鐵位移顫慄看你自己農村出事情十字路的藍調櫥窗假魔法儀式思起颱風眼阿迪斯我家地球磁場酥油和母鴨磔機關槍正負號發燒斷頭台幻影赤裸鋸腦ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()']);
   // 皺眉：throw 兩格的臉中線差兩格（MID，相對腳底）。兩眼中間露出來才畫（墨鏡、面具、瀏海蓋住眼睛的就不畫）
   const BROW = [[-8, -35], [-6, -34], [-4, -33], [6, -35], [4, -34], [2, -33]], MID = [-1, 1];
   function canBrow(s, f) {
@@ -51,8 +64,9 @@
     const gray = {};
     function tint(s, col) { const k = (s === T0 ? 0 : 1) + col; if (!gray[k]) { const c = D.createElement('canvas'); c.width = s.width; c.height = s.height; const x = c.getContext('2d'); x.drawImage(s, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = col; x.fillRect(0, 0, c.width, c.height); gray[k] = c; } return gray[k]; }
     function word() {
-      if (!L || Lr !== ready) { L = lay(g, o.name, w, HH); Lr = ready; }
-      g.save(); g.translate(CX, CY); g.scale(1, L.sy); g.fillStyle = INK; g.font = L.font; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      g.save(); g.translate(CX, CY); g.fillStyle = INK; g.font = L.font; g.textBaseline = 'alphabetic';
+      if (L.rows) { g.textAlign = 'left'; L.rows.forEach(r => { g.save(); g.translate(0, r.y); g.scale(L.sx, L.sy); g.fillText(r.t, r.x, 0); g.restore(); }); g.restore(); return; }
+      g.scale(1, L.sy); g.textAlign = 'center';
       L.ch.forEach((c, i) => g.fillText(c, L.at[i], L.dy)); g.restore();
     }
     // 人：左右翻過來（面朝左丟）；ghost＝衝進來那兩格的灰影
@@ -87,11 +101,12 @@
     const part = (x0, x1, fn) => { x0 = Math.max(0, x0); x1 = Math.min(w, x1); if (x1 <= x0) return; g.save(); g.beginPath(); g.rect(x0, 0, x1 - x0, h); g.clip(); fn(); g.restore(); };
     const st = (t, a) => Math.floor((t - a) / 50);
     function draw(t) {
+      if (!L || Lr !== ready) { g.save(); g.textAlign = 'left'; L = lay(g, o.name, w, HH); Lr = ready; g.restore(); }
       g.clearRect(0, 0, w, h); dim();
       if (o.still) { band(HH, word); return; }
       const hh = t < 50 ? 4 : t < 100 ? 36 : t < 2350 ? HH : [q4(HH * .66), 24, 6][Math.min(2, st(t, 2350))];
       band(hh, () => {
-        if (t < 2300) bars(t, hh, t < 900 ? 0 : 58, t < 500 ? 1 : -1);
+        if (t < 2300) bars(t, hh, t < 900 ? 0 : L ? Math.max(58, L.half + 4) : 58, t < 500 ? 1 : -1);
         const step = (w + 180) / 6, sw = t < 900 ? -999 : t < 1250 ? -90 + st(t, 900) * step : 9999, bk = t >= 2050 ? w + 90 - st(t, 2050) * (w + 170) / 5 : 9999;
         if (t >= 50 && t < 1250) part(sw, w, () => {   // 人：掃回來的唱片經過就換成字
           const j = st(t, 100), x = MX + (j < 0 ? 260 : j === 0 ? 150 : j === 1 ? 30 : 0) - (t >= 500 && t < 600 ? 12 : 0), a = t < 500;
