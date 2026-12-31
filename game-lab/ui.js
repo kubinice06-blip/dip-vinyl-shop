@@ -3740,6 +3740,8 @@
   function aceNth(t, k) { var id = (((C.v9 && C.v9.ace && C.v9.ace.list) || {})[t] || [])[k]; return id && card(id) ? id : null; }
   function aceIds(t) { return (((C.v9 && C.v9.ace && C.v9.ace.list) || {})[t] || []).filter(function (id) { return !!card(id); }); }
   function aceGot(t) { var ow = apexOwnedNow(); return aceIds(t).filter(function (id) { return ow.indexOf(id) >= 0; }).length; }
+  // 名盤的歌名原文（C.v9.ace.abil[].src）：名字旁邊那個小字〈Karma Police〉；名字本來就是原文的＝沒有（店主 2026-12-31「附上取名原文」）
+  function srcTx(A) { var X = A && (((C.v9 || {}).ace || {}).abil || {})[A.card], t = X && X.src; return typeof t === 'string' && t ? '<small class="or">' + esc('〈' + t + '〉') + '</small>' : ''; }
   function aceStory(id) { var S = (C.v9 && C.v9.ace && C.v9.ace.story) || {}; return typeof S[id] === 'string' ? S[id] : ''; }
   // 幫你一次的名盤（三十張＋以前帶過的那一張）：{flow 哪一派、a 那一派的屬性、tx 會做什麼、story}；別張＝null。店主 2026-12-30「這幾張輔助卡就不用特別列出屬性」：
   //   封面角寫哪一派、三個星數的地方寫會做什麼、唱片資訊寫能力＋一句故事。藏家手上那張 7 星照舊比星（唱片資訊的 from 結尾 -e，不走這裡）
@@ -3964,7 +3966,7 @@
       function detHTML(id, lk) {
         var c = card(id) || {}, A = aceAbOf(id, 1) || {}, st = aceStory(id);
         return '<div class="al"><b>' + esc('《' + albTx(c) + '》') + '</b><small>' + esc(c.artist || '') + '</small></div><button type="button" class="p12i" data-a="i" aria-label="' + esc(P12U('aceInfo', { album: c.album })) + '"><i aria-hidden="true">i</i></button>' +
-          '<p class="ab"><b>' + esc(A.name || '') + '</b>' + t9Nw(A.text || '') + '</p>' + (lk ? '<p class="lk">' + lockIcon(11) + '<span>' + esc(GV('lock')) + '</span></p>' : st ? '<p class="st">' + esc(st) + '</p>' : '');
+          '<p class="nmr"><b>' + esc(A.name || '') + '</b>' + srcTx(A) + '</p><p class="ab">' + t9Nw(A.text || '') + '</p>' + (lk ? '<p class="lk">' + lockIcon(11) + '<span>' + esc(GV('lock')) + '</span></p>' : st ? '<p class="st">' + esc(st) + '</p>' : '');
       }
       function mark() {
         var tab = peek && peek.indexOf('tab:') === 0 ? peek.slice(4) : null, pk = peek && !tab ? peek : null;
@@ -6333,7 +6335,7 @@
       var nth = save.seen.bossGift | 0, L = [].concat((C.lines.boss || {}).give || []), say = nth && L.length ? '「' + L[(nth - 1) % L.length] + '」' : ((C.script.bossDown || [])[0] || {}).text || '', still = rm() || FAST;
       var html = '<div class="hd"><h3>' + esc(GV('title')) + '</h3><span class="gv-n">' + esc(GV('n', { fac: (C.aceTitle || {})[t] || '', n: aceIds(t).filter(function (id) { return id === g.id || ow.indexOf(id) >= 0; }).length, all: aceIds(t).length })) + '</span></div>' +
         '<div class="gv-new"><div class="gv-r"><span class="cv">' + coverHTML(c, { badge: false }) + '<i class="bk" aria-hidden="true"><i></i></i></span><div class="t"><small>' + esc(c.artist) + '</small><b class="al">' + esc('《' + albTx(c) + '》') + '</b>' +
-          '<p class="ab"><b>' + esc(A.name || '') + '</b>' + t9Nw(A.text || '') + '</p></div></div>' + (aceStory(g.id) ? '<p class="st">' + esc(aceStory(g.id)) + '</p>' : '') + '</div>' +
+          '<p class="nmr"><b>' + esc(A.name || '') + '</b>' + srcTx(A) + '</p><p class="ab">' + t9Nw(A.text || '') + '</p></div></div>' + (aceStory(g.id) ? '<p class="st">' + esc(aceStory(g.id)) + '</p>' : '') + '</div>' +
         (un ? '<p class="gv-un">' + lockIcon(12, true) + '<span>' + esc(GV('un', { fac: C.aceTitle[un], album: albTx(card(aceNth(un, 0))) })) + '</span></p>' : '') +
         (was ? '<div class="gv-now"><span class="cv">' + coverHTML(was, { badge: false }) + '</span><div class="t"><p class="nw1"><small>' + esc(GV('now')) + '</small><b>' + esc('《' + albTx(was) + '》') + '</b></p><p class="ab"><b>' + esc(B.name || '') + '</b>' + t9Nw(B.text || '') + '</p></div></div>'
           : '<p class="gv-un"><span>' + esc(GV('other', { fac: (C.aceTitle || {})[t] || '' })) + '</span></p>') +

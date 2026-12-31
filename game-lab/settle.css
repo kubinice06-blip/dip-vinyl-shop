@@ -285,6 +285,7 @@
 .gv-new .gv-r{display:flex;align-items:center;gap:12px;}
 .gv-new .cv{width:108px;height:108px;}
 .gv-new .t small{color:var(--cream-ink);}
+.gv-new .nmr{margin:5px 0 0;font:900 15px/20px var(--zh);color:var(--gold-ink);}.gv-new .nmr b{margin-right:3px;}.gv-new .t .nmr .or{display:inline-block;max-width:100%;margin-left:-3px;white-space:normal;overflow:visible;font:400 12px/18px var(--zh);color:var(--cream-ink);}
 .gv-new .st{margin:8px 0 0;padding-top:7px;border-top:1px solid var(--gold);font:400 13px/19px var(--zh);color:var(--cream-ink);text-wrap:pretty;}
 .gv-un{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;font:700 13px/19px var(--zh);color:var(--ink);}
 .gv-un svg{flex:none;margin-top:3px;}

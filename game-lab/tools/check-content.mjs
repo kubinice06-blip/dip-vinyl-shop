@@ -2881,7 +2881,9 @@ export function ace10Problems(C, E) {
     const w = '.abil［' + card + '］', e = trialOf(card);
     if (!ok(obj(x), w + '：不是物件')) continue;
     ok(/^[a-z0-9-]+$/.test(x.id || '') && !ids.has(x.id), w + '：能力 id 要英數短橫線、不重複：' + x.id); ids.add(x.id);
-    ok(typeof x.name === 'string' && x.name && clen(x.name) <= 8, w + '：name ≤8 字'); ok(typeof x.text === 'string' && x.text && clen(x.text) <= 25, w + '：text ≤25 字：' + x.text);
+    ok(typeof x.name === 'string' && x.name && clen(x.name.replace(/[ -~]{2}/g, '字')) <= 8, w + '：name ≤8 字（英文兩個字母算一個字）：' + x.name); ok(typeof x.text === 'string' && x.text && clen(x.text) <= 25, w + '：text ≤25 字：' + x.text);
+    ok(x.src === undefined || (typeof x.src === 'string' && x.src && x.src !== x.name && clen(x.src) <= 40 && !/[〈〉]/.test(x.src)), w + '：src（歌名原文）≤40 字、不能跟名字一樣、不用自己加〈〉：' + x.src);
+    ok(!Object.entries(AB).some(([c2, y]) => c2 !== card && y.name === x.name), w + '：名字跟別張一樣：' + x.name);
     ok(typeof x.short === 'string' && x.short && clen(x.short.replace(/ /g, '')) <= 5, w + '：short ≤5 字（名盤格下緣一行；360 寬那格 64 px、12 px 字；空格不算）：' + x.short);
     for (const b of APEX_BANNED) ok(!String(x.text).includes(b) && !String(x.name).includes(b), w + '：禁區字「' + b + '」');
     if (!ok(ACE10_OPS.includes(x.op) && OPS[x.op], w + '：op ' + x.op + '（只准這一手就看得到的 ' + ACE10_OPS.join(' ') + '）')) continue;
@@ -2903,7 +2905,6 @@ export function ace10Problems(C, E) {
     if (say9) for (const q of say9()) ok(x.text.includes(q), w + '：text 要寫「' + q + '」（跟 params ' + JSON.stringify(P) + ' 一樣）');
     if (x.op === 'smash') ok(P.mult === 2, w + '：text 寫兩倍，params.mult 要是 2');
     if (x.op === 'loan') ok(P.back < P.n, w + '：還的要比拿的少'); if (x.op === 'capIn') ok(x.short === '最多扣 ' + P.n, w + '：short 的數字要＝params.n');
-    if (e && TIERS.every(t => (L[t] || []).indexOf(card) < 4)) ok(x.name === e.name || (C.assist.abil || {})[card] && x.name === C.assist.abil[card].name, w + '：名字照原本那張（' + e.name + '）');
   }
   const SY = A.story || {}; ok(JSON.stringify(Object.keys(SY).sort()) === JSON.stringify(all.concat(KEEP).sort()), '.story 要剛好是 list＋keep 那幾張（每張一句故事）');
   for (const [card, tx] of Object.entries(SY)) { ok(typeof tx === 'string' && /[。」]$/.test(tx) && clen(tx) <= 34, '.story［' + card + '］：一兩句、≤34 字、句號收尾：' + tx); for (const b of APEX_BANNED) ok(!String(tx).includes(b), '.story［' + card + '］：禁區字「' + b + '」'); }

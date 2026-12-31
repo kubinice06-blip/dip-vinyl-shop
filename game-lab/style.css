@@ -2212,7 +2212,11 @@ html.v9c .drawcard .v8line.first{color:var(--ink);}   /* 紅只給硬蕊 */
 .p9-d .al{display:flex;align-items:baseline;gap:4px;min-width:0;padding-right:28px;white-space:nowrap;}
 .p9-d .al b{flex:0 1 auto;min-width:0;margin-left:-.42em;overflow:hidden;text-overflow:ellipsis;font:900 15px/21px var(--zh);color:var(--ink);}
 .p9-d .al small{flex:1 1 30%;min-width:0;overflow:hidden;text-overflow:ellipsis;font:400 12px/21px var(--zh);color:var(--cream-ink);}
-.p9-d .ab{margin:2px 0 0;font:400 14px/20px var(--zh);color:var(--ink);}
+.p9-d .nmr{margin:3px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:900 14px/20px var(--zh);color:var(--gold-ink);}
+.p9-d .or,.drawcard .apx.ten .or{margin-left:2px;font:400 12px/18px var(--zh);color:var(--cream-ink);}
+.drawcard .apx.ten .nm{flex-wrap:wrap;}
+.p9-d .ab{margin:1px 0 0;font:400 14px/20px var(--zh);color:var(--ink);}
+.lb-sheet.q4 .p9-d .nmr{margin-top:0;line-height:19px;}.lb-sheet.q4 .p9-d .ab{margin-top:0;line-height:19px;}   /* 最矮的手機：多了原文那一行，縫收緊 */
 .p9-d .ab b{margin-right:7px;font-weight:900;color:var(--gold-ink);white-space:nowrap;}.p9-d .nw{white-space:nowrap;}
 .p9-d .st{margin:3px 0 0;font:400 13px/19px var(--zh);color:var(--cream-ink);text-wrap:pretty;}
 .p9-d .lk{display:flex;align-items:flex-start;gap:4px;margin:3px 0 0;font:700 13px/19px var(--zh);color:var(--ink);}.p9-d .lk svg{flex:none;margin-top:3px;}

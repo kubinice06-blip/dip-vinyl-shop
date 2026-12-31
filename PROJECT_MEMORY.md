@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v192：三十張名盤改用歌名、旁邊附原文
+
+- 店主在「名盤取名」網頁自己挑（改了 12 張，其他照建議），能力名字換成那張專輯裡的歌；效果、數字、能力 id 都沒動。
+- 歌名原文寫在名字旁邊〈Karma Police〉：挑名盤、藏家送名盤、唱片資訊三處；對決畫面不加。資料在 `C.v9.ace.abil[].src`，整排拿掉就不顯示。
+- 《OK Computer》的小故事改成〈Karma Police〉的由來。內容檢查拿掉「名字照原本那張」，加「名字不重複」「原文長度」。
+- 裁定 639–642 在 `game-lab/dev/v9/build/RULINGS.md`；名單 `game-lab/dev/v10/LIST-30.md`。
+- 主要檔案：`game-lab/content.js`、`game-lab/ui.js`、`game-lab/cardinfo.js`、`game-lab/style.css`、`game-lab/settle.css`、`game-lab/tools/check-content.mjs`、`game-lab/index.html`（`?v=192`）、`game-lab/tests/e2e-v10ace.mjs`。
+- 驗證：引擎測試 90 節過（第一輪第 80 節 12 件沒過：原文欄位進了對決存檔，改由畫面自己查，`engine.js` 還原後重跑通過）、其他單元測試 0 失敗；三十張在五種手機尺寸逐一點開不捲、不切（只有《Z.S.L.O.》原文尾巴收「…」）；`e2e-ace30` 25、`e2e-v10ace` 390×664 全部 116 件與其他四種尺寸 B7／B8 各 15 件全過。
+
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v191：天賦樹與三十張名盤調平衡、整套回歸、上預覽
 
 - 天賦樹開著時客人每位多 1 點聲望、第 6 位起再多 6：第一趟跟改版前一樣難（平均走到第 10 位上下），三派差不到 1 位。

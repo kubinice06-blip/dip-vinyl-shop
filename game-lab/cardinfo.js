@@ -147,9 +147,9 @@
     return '<div class="v8line ' + t.k + '" data-tut="info-v8">' + h + '</div>';
   }
   function apexHTML(A, X10) {
-    var U9 = (((W.DipLabContent.v9 || {}).ace || {}).ui) || {};
+    var U9 = (((W.DipLabContent.v9 || {}).ace || {}).ui) || {}, src9 = ((((W.DipLabContent.v9 || {}).ace || {}).abil || {})[A.card] || {}).src || '';
     if (U9.flip && W.DipLabEngine && typeof W.DipLabEngine.ace9 === 'function' && W.DipLabEngine.ace9(W.DipLabContent)) {          // v10 王牌：叫什麼、會做什麼、怎麼翻面（沒有時機小字、沒有等級）
-      return '<div class="apx ten" data-ab="' + esc(A.id) + '"><div class="k">名盤' + (X10 && X10.flow ? '<span class="fl ' + esc(X10.a) + '">' + esc(X10.flow) + '</span>' : '') + '</div><div class="nm"><b>' + esc(A.name) + '</b></div><div class="tx">' + esc(A.text) + '</div><div class="enc" data-tut="info-enc">' + esc(U9.flip) + '</div>' +
+      return '<div class="apx ten" data-ab="' + esc(A.id) + '"><div class="k">名盤' + (X10 && X10.flow ? '<span class="fl ' + esc(X10.a) + '">' + esc(X10.flow) + '</span>' : '') + '</div><div class="nm"><b>' + esc(A.name) + '</b>' + (src9 ? '<small class="or">' + esc('〈' + src9 + '〉') + '</small>' : '') + '</div><div class="tx">' + esc(A.text) + '</div><div class="enc" data-tut="info-enc">' + esc(U9.flip) + '</div>' +
         (X10 && X10.story ? '<div class="sy">' + esc(X10.story) + '</div>' : '') + '</div>';
     }
     var U = (W.DipLabContent.apexTrial || {}).ui || {}, tm = (U.timing || {})[A.timing] || '';
