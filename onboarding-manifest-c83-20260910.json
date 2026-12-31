@@ -2441,22 +2441,23 @@
    },
    "rarity": "uncommon",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L24有效，但壓量無據、無收藏圈聖杯地位依據；屬5星冷門，不到7",
-    "evidenceUrls": [
-     "https://www.last.fm/music/Soundsmith/Aquanaut",
-     "https://musicbrainz.org/release-group/8b76d01f-2624-4fd0-96b7-439535fef360",
-     "https://www.discogs.com/release/1216386"
-    ],
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。臥室錄的小廠光碟，線上想要的人比擁有的還少，沒有故事也沒有評價",
+    "evidenceUrls": [],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：三軸未觸及任何一種頂點卡的最低門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L24有效，但壓量無據、無收藏圈聖杯地位依據；屬5星冷門，不到7",
+     "evidenceUrls": [
+      "https://www.last.fm/music/Soundsmith/Aquanaut",
+      "https://musicbrainz.org/release-group/8b76d01f-2624-4fd0-96b7-439535fef360",
+      "https://www.discogs.com/release/1216386"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Aquanaut》是 Paul Gulati 以 Soundsmith 名義在 1998 年發行的 CD，出版者是前一年發行 Electroscope 首張專輯的英國小廠 Wurlitzer Jukebox。它只發行過這一次，沒有留下樂評，收藏的人很少。隨盤宣傳單把它放在「West Country Psych」，即英格蘭西部的迷幻樂，並拿 Flying Saucer Attack 對照。全碟只署名他一人作曲，在自己臥室獨力完成。十四首共約 50 分鐘，最長的〈Lovers of the Unknown〉5:49，末首〈Tatski〉只有 43 秒。",
@@ -2478,8 +2479,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {
@@ -3006,21 +3007,22 @@
    },
    "rarity": "uncommon",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。listeners 266接近門檻，小廠CD壓量無據",
-    "evidenceUrls": [
-     "https://www.last.fm/music/Avrocar/Cinematography",
-     "https://musicbrainz.org/release-group/d048857d-0b6c-48f7-8b1b-c7821ada7ac1"
-    ],
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。壓一千張又是一般光碟，線上想要的人遠少於擁有的，沒有特別故事",
+    "evidenceUrls": [],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：三軸未觸及任何一種頂點卡的最低門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。listeners 266接近門檻，小廠CD壓量無據",
+     "evidenceUrls": [
+      "https://www.last.fm/music/Avrocar/Cinematography",
+      "https://musicbrainz.org/release-group/d048857d-0b6c-48f7-8b1b-c7821ada7ac1"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Cinematography》是英國伯明罕電子樂團 Avrocar 的首張專輯，1999 年由 Earworm 出 CD，只壓了 1000 張，沒有黑膠或再版紀錄。他們和 Broadcast、Pram、Plone 被歸在同一批伯明罕樂團。母帶在 Abbey Road 由 Adam Nunn 完成，Damian Gaffney 打現場鼓。樂團用吉他、鍵盤、貝斯、程式鼓、大提琴、鋼琴與不明的電子裝置做實驗音樂；開場的〈Fega〉6:07 與末首〈Cathode & Cello'd〉10:11 都是綿長的持續音器樂曲。",
@@ -3044,8 +3046,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {
