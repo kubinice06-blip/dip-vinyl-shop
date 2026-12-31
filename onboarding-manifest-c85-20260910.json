@@ -191,21 +191,26 @@
    },
    "rarity": "rare",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。小廠／自發盤、聽眾<300，但壓量未見數百張以下的確據，也非收藏圈公認聖杯；只到 5",
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。這就是他的熱門專輯《Nightfall》在歐洲換個名字出版，2008、2019 年都再版過，Apple Music 現在就能聽。",
     "evidenceUrls": [
-     "https://www.last.fm/music/Johnny%20Osbourne/In%20Nah%20Disco%20Style",
-     "https://musicbrainz.org/release-group/edd477ce-3fd8-3791-9e31-cca547e0e6fa"
+     "https://music.apple.com/us/album/288806112",
+     "https://www.shugarecords.com/collections/all/products/054645422611",
+     "https://unitedreggae.com/articles/n524/112910/johnny-osbourne-reggae-legend"
     ],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：三軸未觸及任何一種頂點卡的最低門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。小廠／自發盤、聽眾<300，但壓量未見數百張以下的確據，也非收藏圈公認聖杯；只到 5",
+     "evidenceUrls": [
+      "https://www.last.fm/music/Johnny%20Osbourne/In%20Nah%20Disco%20Style",
+      "https://musicbrainz.org/release-group/edd477ce-3fd8-3791-9e31-cca547e0e6fa"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《In Nah Disco Style》是牙買加歌手 Johnny Osbourne 的專輯《Nightfall》由英國小廠 Cha Cha 發行的版本，在收藏網站上想要的人比擁有的人多。原版 1981 年在牙買加出版，2019 年由 VP Records 重發。錄音在 Channel One，Linval Thompson 製作，Scientist 混音，伴奏是 The Roots Radics。它被視為 Osbourne 當時最重的一張，Flabba Holt 的貝斯很突出，十首裡有幾首配著自己的 version，歌詞多是情歌。",
@@ -227,8 +232,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {
@@ -2185,21 +2190,22 @@
    },
    "rarity": "rare",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。小廠CD非私壓，壓量無據",
-    "evidenceUrls": [
-     "https://www.last.fm/music/Armagideon/Through%20the%20Haze",
-     "https://musicbrainz.org/release-group/281e9783-00b6-3e50-8841-2d55a9547463"
-    ],
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。一般獨立廠發行，黑膠光碟都有，查不到壓量，也沒有特別的故事或名聲",
+    "evidenceUrls": [],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：三軸未觸及任何一種頂點卡的最低門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。小廠CD非私壓，壓量無據",
+     "evidenceUrls": [
+      "https://www.last.fm/music/Armagideon/Through%20the%20Haze",
+      "https://musicbrainz.org/release-group/281e9783-00b6-3e50-8841-2d55a9547463"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Through the Haze》是 Armagideon 1998 年在英國廠牌 Dubhead 發行的專輯，全部在布里斯托的 Armagideon Studio 製作、編曲與混音，製作掛名只有 Gaffa 一人。曲風跨得很廣，從 dub、drum and bass、downtempo 到 deep techno、dancehall 與 hip house。黑膠版收十首，從〈Grow More Dub〉排到〈Super Nova〉，每首三到五分鐘。CD 版多出六首加軌，包括〈Edutainment〉、幾首改混與〈Spiral Galaxy〉的續篇。",
@@ -2224,8 +2230,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {

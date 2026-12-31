@@ -12,6 +12,17 @@
 - 主要檔案：`batch-progress/card-fix-20261231/`（README、years.txt、genres.txt、renames.json、腳本）、`seed_cards.json`、`data/{pool-removed,year-overrides,apple-audio-map-v1,apple-audio-runtime-v1,rawgenres-cache}.json`、`data/mood/card-moods-v0.json`、`card-subgenres.json`、`genre-tree.json`、`mood-bank.json`、`game-lab/cards.js`、onboarding manifest。
 - 驗證：卡池逐列比對，只有年份、曲風和 7 列刪改不同；簡介 20 張 KV 與前台一致；改名 4 張前台讀得到。
 
+### 2026-12-31｜dip-vinyl-shop＋Firestore｜26 張頂點卡降成一般卡（頂點 778 → 752）
+
+- **店主**：看過重看報告後說「開始動工吧」。降的是「建議降」的 26 張：殿堂 302→**300**、流亡 297→**284**、異端 179→**168**。「有疑慮」的 84 張沒有動。
+- 店主點名過的沖至《しらさぎ》、강태환《Live At Café Amores》也在內；事先提醒過，店主沒有說要留。
+- **只拿掉等級**，三軸不動，稀有度照公式（傳奇 9、史詩 3、獨特 6、稀有 7、普通 1）。
+- **寫入**：`seed_cards.json` 26 列、Firestore `card_catalog` 26 筆（全部讀回一致）、上架紀錄 24 檔 33 筆。KV 沒動。
+- **待店主**：後台「頂級牌管理」按「⇄ 依卡池同步頂點旗標」。沒按之前，其中 25 張玩家新收進唱片櫃或拿去對戰還是當頂點卡。
+- **沒做的**：這 26 張的介紹文還是頂點卡寫法，要不要改成一般卡寫法等店主決定。
+- **主要檔案**：`seed_cards.json`、`onboarding-manifest-*.json`（16 份）與 `batch-progress/add-*/onboarding-manifest.json`（8 份）、`batch-progress/apex-demote-20261231/`（`REPORT.md`、`apply.mjs`、`before.json` 可還原）。
+- **驗證**：防呆三道過、重跑 0 變動；published gate 改前改後錯誤完全一樣（5 個舊問題）；線上與卡池 752 張頂點 0 不符；26 張都不在遊戲卡池與門市。
+
 ### 2026-12-31｜dip-vinyl-shop｜流亡卡照店主的「我聽過別人沒聽過」重判（只改報告，沒有改卡）
 
 - **店主**：「冷門有個關鍵是 我聽過別人沒聽過 所以像波蘭最紅的爵士團 但現在人沒聽過 所以自認品味很好 這樣懂我邏輯嗎？」

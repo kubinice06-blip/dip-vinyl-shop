@@ -1,0 +1,105 @@
+{
+ "note": "album_overrides.tier 要清掉的（管理員集合，雲端寫不了）。後台「頂級牌管理」按「⇄ 依卡池同步頂點旗標」會照卡池一次處理，不用逐張。",
+ "clear": [
+  {
+   "key": "Django Reinhardt|Djangology",
+   "was": "hall"
+  },
+  {
+   "key": "Dizzy Gillespie|Afro",
+   "was": "hall"
+  },
+  {
+   "key": "Derek Bailey|Aida",
+   "was": "heresy"
+  },
+  {
+   "key": "John Zorn|Naked City",
+   "was": "heresy"
+  },
+  {
+   "key": "不失者|不失者 (Double Live)",
+   "was": "heresy"
+  },
+  {
+   "key": "The Clark Sisters|Unworthy",
+   "was": "pearl"
+  },
+  {
+   "key": "The Living Daylights|Any Way You Want",
+   "was": "pearl"
+  },
+  {
+   "key": "Taichi|Am I",
+   "was": "pearl"
+  },
+  {
+   "key": "Nina-Noho|Ambient Classics 1990-1992",
+   "was": "pearl"
+  },
+  {
+   "key": "Strange Garden|For Speaker System",
+   "was": "pearl"
+  },
+  {
+   "key": "Temdendam Suay|Sounzer Paranoun (Sound Tracks of Some Films)",
+   "was": "pearl"
+  },
+  {
+   "key": "Soundsmith|Aquanaut",
+   "was": "pearl"
+  },
+  {
+   "key": "Avrocar|Cinematography",
+   "was": "pearl"
+  },
+  {
+   "key": "Johnny Osbourne|In Nah Disco Style",
+   "was": "pearl"
+  },
+  {
+   "key": "Armagideon|Through the Haze",
+   "was": "pearl"
+  },
+  {
+   "key": "Philipp Wachsmann, Roger Turner|Alizarin",
+   "was": "pearl"
+  },
+  {
+   "key": "Anthony Johnson|I'm Ready",
+   "was": "pearl"
+  },
+  {
+   "key": "Sly Boots|Notes on a Journey",
+   "was": "pearl"
+  },
+  {
+   "key": "강태환|Live At Café Amores",
+   "was": "heresy"
+  },
+  {
+   "key": "Gato Barbieri|In Search of the Mystery",
+   "was": "heresy"
+  },
+  {
+   "key": "Die Like a Dog Quartet|Little Birds Have Fast Hearts No.1",
+   "was": "heresy"
+  },
+  {
+   "key": "Archgoat|Whore of Bethlehem",
+   "was": "heresy"
+  },
+  {
+   "key": "Mob 47|Kärnvapen Attack",
+   "was": "heresy"
+  },
+  {
+   "key": "Riistetyt|Valtion vankina",
+   "was": "heresy"
+  },
+  {
+   "key": "D.R.I.|Dirty Rotten LP",
+   "was": "heresy"
+  }
+ ]
+}

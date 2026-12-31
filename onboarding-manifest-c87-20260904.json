@@ -800,22 +800,26 @@
    },
    "rarity": "legendary",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "heresy",
-    "reason": "店主點名收（比照 Kowald Quintet、姜泰煥點名例外，2026-11-04）：1974 告別巡演最後一晚現場，兩首各 20:06／24:40 不間斷自由爵士長篇，編制無鋼琴或和聲樂器。聽感描述來源偏薄（找不到樂評逐段描述），依點名例外收。",
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原異端降為一般卡。告別演出的故事很好，但還接進一首抒情標準曲，找不到任何人說它難入耳。",
     "evidenceUrls": [
-     "https://www.freejazzblog.org/2019/05/teruto-soejima-free-jazz-in-japan_26.html?m=1",
      "https://www.soundohm.com/product/shirasagi-1",
-     "https://www.discogs.com/release/1039349"
+     "https://jazzmusicarchives.com/album/itaru-oki-沖至/しらさぎ-shirasagi(live)"
     ],
-    "assessedAt": "2026-11-04T00:00:00Z",
-    "source": "manual:apex-fix-20261104",
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：三軸未觸及任何一種頂點卡的最低門檻，列為一般卡。",
-     "evidenceUrls": []
-    }
+     "eligible": true,
+     "tier": "heresy",
+     "reason": "店主點名收（比照 Kowald Quintet、姜泰煥點名例外，2026-11-04）：1974 告別巡演最後一晚現場，兩首各 20:06／24:40 不間斷自由爵士長篇，編制無鋼琴或和聲樂器。聽感描述來源偏薄（找不到樂評逐段描述），依點名例外收。",
+     "evidenceUrls": [
+      "https://www.freejazzblog.org/2019/05/teruto-soejima-free-jazz-in-japan_26.html?m=1",
+      "https://www.soundohm.com/product/shirasagi-1",
+      "https://www.discogs.com/release/1039349"
+     ],
+     "source": "manual:apex-fix-20261104"
+    },
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《しらさぎ》是小號手沖至 1974 年移居巴黎前的告別現場，整張只有兩段各二十多分鐘的自由爵士長篇，編制裡沒有鋼琴或任何和聲樂器。那年他在日本跑了 33 場告別巡演，由副島輝人製作，6 月 7 日東京赤坂草月會館的最後一晚錄成這張唱片。A 面〈しらさぎ〉約 20 分鐘；B 面約 25 分鐘，從抒情標準曲〈You Don't Know What Love Is〉接進〈October Revolution〉。台上是沖至的小號、印第安笛與打擊，加上宇梶昌二的上低音薩克斯風、德弘崇的低音提琴與中村達也的打擊。沖至自認這一場做出了可以叫做「日本的爵士」的東西。",
@@ -841,8 +845,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {

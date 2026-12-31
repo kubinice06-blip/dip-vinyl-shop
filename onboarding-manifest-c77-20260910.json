@@ -2509,21 +2509,25 @@
    },
    "rarity": "common",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L11有效，In Phaze 小廠LP，壓量無據、無收藏圈聖杯依據；5星",
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。混音台是錄音室的事，不確定用在這張。唱片本身幾乎沒有評論，想要的人比擁有的還少，補查也沒有故事。",
     "evidenceUrls": [
-     "https://www.last.fm/music/The%20Living%20Daylights/Any%20Way%20You%20Want",
-     "https://musicbrainz.org/release-group/7ada39f4-3805-4584-a2f4-6dce400719ff"
+     "https://allnightflightrecords.com/products/the-living-daylights-any-way-you-want",
+     "https://tape-mag.com/Any_Way_You_Want+the_Living_Daylights+RELEASES-1-1-33033-8.html"
     ],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：三軸未觸及任何一種頂點卡的最低門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L11有效，In Phaze 小廠LP，壓量無據、無收藏圈聖杯依據；5星",
+     "evidenceUrls": [
+      "https://www.last.fm/music/The%20Living%20Daylights/Any%20Way%20You%20Want",
+      "https://musicbrainz.org/release-group/7ada39f4-3805-4584-a2f4-6dce400719ff"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Any Way You Want》是英國樂團 The Living Daylights 1984 年在 In Phaze Records 發行的 LP，之後未見再版，也幾乎沒有樂評留下。In Phaze 起家於廠主 Pat Bermingham 在 Ilford 自家花園小屋的行動錄音室，也出過 The Legendary Pink Dots 的作品。製作由 Bermingham 與樂團共同掛名，人聲由 Amanda Bradshaw 與 Steve Piper 分擔，樂器欄只列 Rolfe Kent。十首歌多在兩分半到四分半之間，合計約 35 分鐘。",
@@ -2545,8 +2549,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {

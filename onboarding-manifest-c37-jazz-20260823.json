@@ -13929,21 +13929,22 @@
       },
       "rarity": "uncommon",
       "apexAssessment": {
-        "eligible": true,
-        "tier": "hall",
-        "reason": "店主 2026-11-03 定案殿堂擴充（hall-expansion-20261103）：升為殿堂。",
-        "evidenceUrls": [
-          "https://www.last.fm/music/Dizzy%20Gillespie/Afro",
-          "https://musicbrainz.org/release-group/30c0d7cb-789f-3e21-a07c-eba2de2d03ac"
-        ],
+        "eligible": false,
+        "tier": null,
+        "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原殿堂降為一般卡。他打響古巴爵士的〈Manteca〉是 1947 年錄的，這張是七年後的延伸作，不是源頭；人是殿堂，這張不是",
+        "evidenceUrls": [],
         "previous": {
-          "eligible": false,
-          "tier": null,
-          "reason": "拉丁爵士領域要作但未達全樂史殿堂共識；無 listeners 數值，pearl 不評。",
-          "evidenceUrls": []
+          "eligible": true,
+          "tier": "hall",
+          "reason": "店主 2026-11-03 定案殿堂擴充（hall-expansion-20261103）：升為殿堂。",
+          "evidenceUrls": [
+            "https://www.last.fm/music/Dizzy%20Gillespie/Afro",
+            "https://musicbrainz.org/release-group/30c0d7cb-789f-3e21-a07c-eba2de2d03ac"
+          ],
+          "source": "manual:hall-expansion-20261103"
         },
-        "assessedAt": "2026-11-03T00:00:00Z",
-        "source": "manual:hall-expansion-20261103"
+        "assessedAt": "2026-12-31T00:00:00Z",
+        "source": "manual:apex-demote-20261231"
       },
       "description": {
         "text": "《Afro》是 Dizzy Gillespie 1954 年由 Norgran 發行的專輯，延續他 1947 年與古巴打擊樂手 Chano Pozo 寫下〈Manteca〉開出的 Afro-Cuban 爵士路線，被視為這條路線上的出色錄音。前四首從〈Manteca Theme〉起由 Chico O'Farrill 編曲，用大編制錄成；後三首〈A Night in Tunisia〉〈Con Alma〉〈Caravan〉改用小編制，節奏組全是拉丁樂手，打擊有 Cándido Camero 與 Mongo Santamaría。",
@@ -13975,8 +13976,8 @@
         "cardCatalog": true,
         "descriptionKv": true,
         "albumOverride": true,
-        "seedCards": false,
-        "apexPool": true
+        "seedCards": true,
+        "apexPool": false
       }
     },
     {

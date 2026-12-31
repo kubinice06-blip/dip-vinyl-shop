@@ -134,14 +134,24 @@
    },
    "rarity": "legendary",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "heresy",
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原異端降為一般卡。廠牌自己形容它平靜、節制、像深度冥想，跟難入耳相反；只查到一個出處。",
     "evidenceUrls": [
-     "https://www.nobusinessrecords.com/live-at-cafe-lp.html",
-     "https://www.freejazzblog.org/2020/10/kang-tae-hwan-kang-hae-jin-circle-point.html",
-     "https://www.indiefulrok.com/?p=5732"
+     "https://www.nobusinessrecords.com/live-at-cafe-lp.html"
     ],
-    "reason": "異端（accessibility 5、7 星）：店主 2026-11-04 點名收入異端（主線 52074）：全程循環換氣、不換氣不停頓的中音薩克斯風長篇獨奏，多音與持續氣流取代旋律"
+    "previous": {
+     "eligible": true,
+     "tier": "heresy",
+     "reason": "異端（accessibility 5、7 星）：店主 2026-11-04 點名收入異端（主線 52074）：全程循環換氣、不換氣不停頓的中音薩克斯風長篇獨奏，多音與持續氣流取代旋律",
+     "evidenceUrls": [
+      "https://www.nobusinessrecords.com/live-at-cafe-lp.html",
+      "https://www.freejazzblog.org/2020/10/kang-tae-hwan-kang-hae-jin-circle-point.html",
+      "https://www.indiefulrok.com/?p=5732"
+     ]
+    },
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Live At Café Amores》是韓國中音薩克斯風手 강태환（Kang Tae Hwan）的現場獨奏，整場沒有節拍、沒有主題、沒有伴奏，靠循環換氣讓氣流從頭到尾不中斷。1995 年 10 月 8 日錄於日本山口縣防府市的 Café Amores，2018 年才由立陶宛 NoBusiness Records 在 Chap Chap 檔案系列首度發行，LP 限量 300 張，他也因這個系列重新受到關注。四段長篇即興多半建立在五、六個音的 F 小調音階上，長音不斷，同時吹出多重泛音，聽得出爵士與民謠成分，情緒在憂鬱與節制之間移動，偶有緊繃的爆發。",
@@ -163,8 +173,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {

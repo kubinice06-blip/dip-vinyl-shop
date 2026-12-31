@@ -1395,21 +1395,22 @@
    },
    "rarity": "rare",
    "apexAssessment": {
-    "eligible": true,
-    "tier": "pearl",
-    "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L17有效，Sound of Gospel 原盤，壓量無據、無聖杯名聲；5星",
-    "evidenceUrls": [
-     "https://www.last.fm/music/The%20Clark%20Sisters/Unworthy",
-     "https://musicbrainz.org/release-group/b64f35ef-6ee2-48bf-a40d-78087f5cbf75"
-    ],
+    "eligible": false,
+    "tier": null,
+    "reason": "頂點卡重看（apex-review-20261230，店主 2026-12-31 同意）：原流亡降為一般卡。知名福音團的一般目錄盤，原廠出過 CD，近年也有選輯。聽眾數低得不合理，可能沒對到，不算冷門祕寶。",
+    "evidenceUrls": [],
     "previous": {
-     "eligible": false,
-     "tier": null,
-     "reason": "已評估：三軸未觸及任何一種頂點卡的最低門檻，列為一般卡。",
-     "evidenceUrls": []
+     "eligible": true,
+     "tier": "pearl",
+     "reason": "方案 C（audit-20261102，2026-11-03）：升為流亡（該軸 7 星）。L17有效，Sound of Gospel 原盤，壓量無據、無聖杯名聲；5星",
+     "evidenceUrls": [
+      "https://www.last.fm/music/The%20Clark%20Sisters/Unworthy",
+      "https://musicbrainz.org/release-group/b64f35ef-6ee2-48bf-a40d-78087f5cbf75"
+     ],
+     "source": "manual:audit-20261102"
     },
-    "assessedAt": "2026-11-03T00:00:00Z",
-    "source": "manual:audit-20261102"
+    "assessedAt": "2026-12-31T00:00:00Z",
+    "source": "manual:apex-demote-20261231"
    },
    "description": {
     "text": "《Unworthy》是福音姊妹團 The Clark Sisters 1976 年的第三張專輯，也是她們轉到福音廠牌 Sound of Gospel 的第一張。這時 Elbernita「Twinkie」Clark 已接手寫歌、編曲、指揮與製作，開始把藍調、爵士與 R&B 揉進福音。專輯以她的靈魂味鋼琴與母親的聲音開場，唱法就是「Clark Sound」：快速的花腔轉音、顫音、反覆樂句與喉音吼唱；收有後來成為福音標準曲的〈I Can Do All Things Through Christ〉。這批錄音 2002 年與 2020 年都重發過。",
@@ -1430,8 +1431,8 @@
     "cardCatalog": true,
     "descriptionKv": true,
     "albumOverride": true,
-    "seedCards": false,
-    "apexPool": true
+    "seedCards": true,
+    "apexPool": false
    }
   },
   {
