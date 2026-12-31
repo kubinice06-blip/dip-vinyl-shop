@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v196：名盤動畫三派都寫原文歌名
+
+- 店主看過經典的原文後「好 開始」：`C.v9.ace.cutSrc` 加上冷門、硬蕊。其他畫面照舊中文名字＋〈原文〉。
+- `abil` 新欄位 `cut`＝大字另外寫法（「|」斷行）：Addis Abèba|Bété、Short'nin'|Henduck、Out of|Conscious-Steel-|Displacements；磔磔只寫磔磔（京都與日期留在小字）。
+- 字型子集加重音字母、數字、`+ - / ・`，21 KB。
+- 主要檔案：`game-lab/content.js`、`cutin.js`、`duel.js`、`fonts/dela-names.woff2`、`tools/check-content.mjs`、`tests/e2e-cutin.mjs`。
+- 驗證：`e2e-cutin` 393×671 C1–C5 7/7、改到的冷門硬蕊 16 張各播一次、小手機長歌名 8/8；check-content、lint-copy 通過；其他名盤測試跑完再補。
+
 ## 2026-12-31｜dip-vinyl-shop（分支 claude/v7-fun）｜game-lab v195：對決裡打開名盤那一頁補上歌名
 
 - 店主截圖「怎麼這一頁沒有寫歌名？」：封面下面黑底那塊最上面加一行「業力警察〈Karma Police〉」，跟挑名盤、唱片資訊同一個寫法；原文放不下就整段換到下一行，不切尾巴。

@@ -1,7 +1,7 @@
 // game-lab/tests/e2e-cutin.mjs：名盤發動的「甩出唱片」（cutin.js；店主 2026-12-31 定案，往左甩）
 //   C1 挑三張各自真的點「播這張」：畫布蓋在桌面上、沒蓋到兩條聲望、念得出歌名、用的是那套字、演的時候沒有金底字條、約 2.5 秒演完、聲望照效果變、對決接著能打
 //   C2 演到一半點一下＝直接看結果   C3 減少動態＝只停住歌名   C4 cutin 關掉＝退回金底字條、沒有畫布   C5 ?fast=1 不演
-//   C6 每一張名盤（三十張）都演得出來：打開那一頁寫著歌名、念得出歌名（經典念原文）、那套字每個字都有、放的是歌名那一首、演完才寫做了什麼（回聲望的不寫）、沒有報錯、還能接著打
+//   C6 每一張名盤（三十張）都演得出來：打開那一頁寫著歌名、念得出歌名（有原文的念原文）、那套字每個字都有、放的是歌名那一首、演完才寫做了什麼（回聲望的不寫）、沒有報錯、還能接著打
 //   LAB_BASE=… LAB_SIZES=393x671,… C_ONLY=C1 C_IDS=能力id,… node tests/e2e-cutin.mjs
 import { launch, newPage, sleep, Q, jsClick, openTitle, tapAt } from './e2e-lib.mjs';
 const SZ = (process.env.LAB_SIZES || '393x671').split(',').map(s => s.split('x').map(Number)), ONLY = (process.env.C_ONLY || '').split(',').filter(Boolean), J = JSON.stringify;
@@ -45,7 +45,7 @@ const T = {
     await page.waitForSelector('.a10cut', { state: 'attached', timeout: 4000 }); await sleep(1300); const a = await now(page);
     if (SHOT) await page.screenshot({ path: `${SHOT}/all-${id}-${W}.png` });
     await page.waitForFunction(() => !document.querySelector('.a10cut'), null, { timeout: 8000, polling: 20 }); await sleep(250); const m = await page.evaluate(() => { const g = document.querySelector('.a10ban'); return { ban: g && !g.hidden ? g.querySelector('b').textContent : '' }; }), op = await page.evaluate(id => Object.values(window.DipLabContent.v9.ace.abil).find(y => y.id === id).op, id); if (SHOT) await page.screenshot({ path: `${SHOT}/end-${id}-${W}.png` });
-    await done(page); const z = await now(page), x = await page.evaluate(id => { const C = window.DipLabContent, e = Object.entries(C.v9.ace.abil).find(([, y]) => y.id === id); const A = C.v9.ace, nm = e[1].src && A.cutSrc.some(t => A.list[t].includes(e[0])) ? e[1].src : e[1].name; return { nm, play: e[1].play || C.cards[e[0]].previewUrl || null, has: window.DipLabCutin.has(nm) }; }, id);
+    await done(page); const z = await now(page), x = await page.evaluate(id => { const C = window.DipLabContent, e = Object.entries(C.v9.ace.abil).find(([, y]) => y.id === id); const A = C.v9.ace, nm = e[1].src && A.cutSrc.some(t => A.list[t].includes(e[0])) ? e[1].src : e[1].name; return { nm, play: e[1].play || C.cards[e[0]].previewUrl || null, has: window.DipLabCutin.has(e[1].cut || nm) }; }, id);
     say(cp.ok && a.nm === x.nm && !a.ban && (['heal', 'loan'].includes(op) ? !m.ban : m.ban.length > 2) && x.has && a.font && z.why && !z.busy && !z.ban && !z.cv && (!x.play || a.song === x.play) && !errs.length, `C6 ${W}×${H} ${x.nm}：打開那一頁有歌名 ${cp.ok}${cp.cut ? '（尾巴收掉）' : ''}、念 ${a.nm}、演完寫「${m.ban}」、字都有 ${x.has}、歌 ${x.play ? a.song === x.play : '（這張沒有試聽）'}、錯誤 ${errs.length}`); await ctx.close(); },
   C5: async (W, H) => { const { ctx, page, errs } = await open(W, H, 'okc-airbag', { q: '&fast=1' }); await tapAt(page, '.dl .v9o .a10go'); await sleep(60); const a = await now(page); await page.waitForFunction(() => !window.DipLabDuel.api().busy(), null, { timeout: 8000 }); const z = await now(page); say(!a.cv && z.hp >= 8 && !errs.length, `C5 ${W}×${H} 測試用的快轉不演：聲望 5→${z.hp}`); await ctx.close(); },
 };

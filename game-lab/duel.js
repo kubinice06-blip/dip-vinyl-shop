@@ -2007,8 +2007,9 @@
     function cutIn10(X, br, still) {
       const q = els.p.querySelector('.hpn'), rr = root.getBoundingClientRect(), k = rr.height && root.offsetHeight ? rr.height / root.offsetHeight : 1, y = e => (e.getBoundingClientRect().top - rr.top) / k;
       if (!q) return wait(520, br);
+      const src = X.src && (((content.v9 || {}).ace || {}).cutSrc || []).includes((S.v.aceCard || {}).tier);   // 這一派寫原文；cut＝大字另外寫法（「|」斷行）
       const SF = { throw: 'pop', sweep: 'scratch', land: 'readHit', out: 'pop' };
-      return window.DipLabCutin.play({ host: root, top: Math.round(y(els.table)), bottom: Math.round(y(q)) - 3, name: X.src && (((content.v9 || {}).ace || {}).cutSrc || []).includes((S.v.aceCard || {}).tier) ? X.src : X.name, spec: opts.player && opts.player.avatar, still, speed: () => S.speed, paused, stop: br, cue: n => sfx(SF[n]) });
+      return window.DipLabCutin.play({ host: root, top: Math.round(y(els.table)), bottom: Math.round(y(q)) - 3, name: src ? X.cut || X.src : X.name, label: src ? X.src : X.name, spec: opts.player && opts.player.avatar, still, speed: () => S.speed, paused, stop: br, cue: n => sfx(SF[n]) });
     }
     // 金底那一條：蓋在相剋圖與他那句話上面（提示那一帶）
     function ban10(v, ev, c) {

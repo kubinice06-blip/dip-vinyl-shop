@@ -4703,7 +4703,7 @@
     },
     keep: ["les rallizes dénudés|'77 live"],
     cutin: true,   // 名盤發動時演「甩出唱片」（cutin.js；店主 2026-12-31「先這個動畫吧」，三十張都套）、放歌名那一首（play）。拿掉＝退回金底字條
-    cutSrc: ['hall'],   // 這幾派演的時候寫原文歌名（src；店主 2026-12-31「經典歌用原文寫看看」）；拿掉＝全部寫中文名字。中文歌本來就是原文
+    cutSrc: ['hall', 'pearl', 'heresy'],   // 這幾派演的時候寫原文歌名（src；店主 2026-12-31「經典歌用原文寫看看」→ 三派都寫）；abil 的 cut＝大字另外寫法（「|」斷行）；拿掉＝全部寫中文名字。中文歌本來就是原文
     // 給片（店主 2026-12-30「應該是每打贏一次傳說藏家就給一張專輯 當下可以選擇換卡 然後未來玩家開局選流派後可以選不同專輯」）：打贏傳說藏家一定送一張還沒有的名盤——先給這一趟這一派的，收齊了才給別派；
     //   開打前那一頁看得到是哪張、當場選「換這張」或「先帶原本的」；之後只有開局（選流派那一頁）換得了。解鎖別派照舊：他那張 7 星＝那一派的第一張。拿掉＝名單上的一開始都有
     give: true,
@@ -4722,7 +4722,7 @@
       "beyond|再見理想": { id: 'beyond-selffund', name: '再見理想', song: true, text: '從背包自己挑一張換上台，這一手多 2 星。', short: '自己挑', timing: 'hand', op: 'fetch', params: { star: 2 }, hold: null, fact: '出道前自己出錢錄、以卡帶發行。' },
       "生活向上委員会|生活向上委員会ニューヨーク支部": { id: 'seikatsu-ny', name: '紐約支部', text: '同屬性的兩張一起出，星數相加，最多 7 星。', short: '兩張一起', timing: 'hand', op: 'duo', params: { cap: 7 }, hold: null, fact: '梅津和時、原田依幸 1975 年在紐約跟當地樂手一起錄下的一張。' },
       "discharge|hear nothing see nothing say nothing": { id: 'hnsnsn-hear-nothing', name: '人間煉獄', src: "A Hell on Earth", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/b8/12/2ab81237-a1bd-7556-40e2-1484cdac9be2/mzaf_16444574885620765581.plus.aac.p.m4a', text: '下一次剋中，不管出哪一種，都爆音，扣兩倍。', short: '剋中兩倍', timing: 'hand', op: 'boom', params: { stay: true }, hold: null },
-      "零與聲音解放組織|z.s.l.o.": { id: 'zslo-zero', name: '無意識鋼鐵位移', src: "Out of Conscious-Steel-Displacements", text: '他這一手的唱片，只剩 1 星。', short: '他剩 1 星', timing: 'hand', op: 'eOne', params: {}, hold: null },
+      "零與聲音解放組織|z.s.l.o.": { id: 'zslo-zero', name: '無意識鋼鐵位移', src: "Out of Conscious-Steel-Displacements", cut: "Out of|Conscious-Steel-|Displacements", text: '他這一手的唱片，只剩 1 星。', short: '他剩 1 星', timing: 'hand', op: 'eOne', params: {}, hold: null },
       // 三十張名盤的另外 18 張（店主 2026-12-30「這10張定案」；名單與故事 dev/v10/LIST-30.md、規則 RULINGS 605 起）。經典＝撐得久、冷門＝讓他落空或借別人的、硬蕊＝拆他的、豁出去
       "michael jackson|thriller": { id: 'thriller-no1', name: '顫慄', src: "Thriller", text: '每贏一手，補回 3 聲望。輸一手就停。', short: '贏就補回', timing: 'hand', op: 'streak', params: { n: 3 }, hold: null },
       "guru|jazzmatazz, vol. 1": { id: 'jazzmatazz-live', name: '看看你自己', src: "Take a Look (at Yourself)", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/3e/70/5a3e705d-875a-211e-8e31-0fb7e3a4d840/mzaf_13632384379495760257.plus.aac.p.m4a', text: '這一手不扣你，改由台上另一張掉一級片況。', short: '不扣你', timing: 'hand', op: 'stand', params: {}, hold: null },
@@ -4733,10 +4733,10 @@
       "black renaissance|body, mind and spirit": { id: 'blackren-unsigned', name: '魔法儀式', src: "Magic Ritual", text: '從他出過的唱片挑一張，拿來出這一手。', short: '拿他一張', timing: 'hand', op: 'steal', params: {}, hold: null },
       "陳達|民族樂手陳達和他的歌": { id: 'chenda-improvise', name: '思想起', song: true, text: '等他翻開，再換成對你最好的屬性。', short: '翻開再選', timing: 'hand', op: 'improv', params: {}, hold: null },
       "fraction|moon blood": { id: 'fraction-200', name: '颱風眼', src: "Eye of the Hurricane", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/ba/80/af/ba80af79-ce96-61f6-a1be-5f70671686d6/mzaf_15194306678460895055.plus.aac.p.m4a', text: '接下來兩手，他都扣不到你。', short: '扣不到你', timing: 'hand', op: 'ghost', params: { k: 2 }, hold: null },
-      "ukandanz|yetchalal": { id: 'ukandanz-guest', name: '阿迪斯是我家', src: "Addis Abèba Bété", text: '店裡抽三張，借一張出這一手，多 2 星。', short: '借一張', timing: 'hand', op: 'guest', params: { n: 3, star: 2 }, hold: null },
+      "ukandanz|yetchalal": { id: 'ukandanz-guest', name: '阿迪斯是我家', src: "Addis Abèba Bété", cut: "Addis Abèba|Bété", text: '店裡抽三張，借一張出這一手，多 2 星。', short: '借一張', timing: 'hand', op: 'guest', params: { n: 3, star: 2 }, hold: null },
       "charles dodge|earth's magnetic field": { id: 'dodge-flip', name: '地球磁場', src: "Earth's Magnetic Field", text: '這一手相剋反過來：被剋變剋中。', short: '相剋反轉', timing: 'hand', op: 'rev', params: {}, hold: null },
-      "otha turner & the rising star fife & drum band|everybody hollerin' goat": { id: 'otha-tough', name: '酥油和母鴨', src: "Short'nin' / Henduck", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e3/09/f3/e309f375-8979-1efd-1249-28adc9cd3977/mzaf_15853780025037452487.plus.aac.p.m4a', text: '這一手，唱片的片況每掉一級，就多 1 星。', short: '越舊越強', timing: 'hand', op: 'aged', params: {}, hold: null },
-      "非常階段|蔵六の奇病": { id: 'hijokaidan-smash', name: '磔磔', src: "磔磔（京都）1981.4.19", text: '砸壞台上一張，照它星數的兩倍扣他。', short: '砸壞一張', timing: 'hand', op: 'smash', params: { mult: 2 }, hold: null },
+      "otha turner & the rising star fife & drum band|everybody hollerin' goat": { id: 'otha-tough', name: '酥油和母鴨', src: "Short'nin' / Henduck", cut: "Short'nin'|Henduck", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e3/09/f3/e309f375-8979-1efd-1249-28adc9cd3977/mzaf_15853780025037452487.plus.aac.p.m4a', text: '這一手，唱片的片況每掉一級，就多 1 星。', short: '越舊越強', timing: 'hand', op: 'aged', params: {}, hold: null },
+      "非常階段|蔵六の奇病": { id: 'hijokaidan-smash', name: '磔磔', src: "磔磔（京都）1981.4.19", cut: "磔磔", text: '砸壞台上一張，照它星數的兩倍扣他。', short: '砸壞一張', timing: 'hand', op: 'smash', params: { mult: 2 }, hold: null },
       "peter brötzmann|machine gun": { id: 'brotzmann-spray', name: '機關槍', src: "Machine Gun", text: '台上一起播，剋得到的每張扣他 4。都掉一級片況。', short: '一起播', timing: 'hand', op: 'sweep', params: { n: 4, all: true }, hold: null },
       "ryoji ikeda|+--": { id: 'ikeda-sign', name: '正負號', src: "+/-", text: '先付 2 聲望，接下來兩手，他說完就標出真假。', short: '標出真假', timing: 'hand', op: 'mark', params: { k: 2, pay: 2 }, hold: null },
       "pierre henry|variations pour une porte et un soupir": { id: 'henry-shut', name: '發燒', src: "Fièvre 1・2", text: '先付 1 聲望，挑一種屬性，他接下來兩手不准出。', short: '封一種', timing: 'hand', op: 'shut', params: { k: 2, pay: 1 }, hold: null },

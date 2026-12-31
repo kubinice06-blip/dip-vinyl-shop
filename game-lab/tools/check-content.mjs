@@ -2878,10 +2878,10 @@ export function ace10Problems(C, E) {
   const AB = A.abil || {}; ok(JSON.stringify(Object.keys(AB).sort()) === JSON.stringify(all.concat(KEEP).sort()), '.abil 要剛好是 list＋keep 那幾張');
   const ids = new Set(), used = new Set();
   if (A.cutin !== undefined) {   // 發動時演「甩出唱片」：每張名盤的名字每個字都要在 cutin.js 的字型名單裡（少一個字就整句退回粗體）
-    const F = new Set([...((/NAMES = new Set\(\[\.\.\.'([^']+)'/.exec(fs.readFileSync(path.join(LAB, 'cutin.js'), 'utf8')) || [])[1] || '')]);
+    const F = new Set([...((/NAMES = new Set\(\[\.\.\.`([^`]+)`/.exec(fs.readFileSync(path.join(LAB, 'cutin.js'), 'utf8')) || [])[1] || '')]);
     if (ok(typeof A.cutin === 'boolean', '.cutin：true／false')) for (const y of Object.values(AB)) { ok([...y.name].every(c => c === ' ' || F.has(c)), '.cutin：「' + y.name + '」有字不在 fonts/dela-names.woff2，要重做字型子集'); }
     ok(A.cutSrc === undefined || (Array.isArray(A.cutSrc) && A.cutSrc.every(t => TIERS.includes(t))), '.cutSrc：要是派別的陣列');
-    for (const t of A.cutSrc || []) for (const id of L[t] || []) { const s = (AB[id] || {}).src; ok(!s || [...s].every(c => c === ' ' || F.has(c)), '.cutSrc：「' + s + '」有字不在 fonts/dela-names.woff2'); }
+    for (const t of A.cutSrc || []) for (const id of L[t] || []) { const s = (AB[id] || {}).cut || (AB[id] || {}).src; ok(!s || [...s].every(c => c === ' ' || c === '|' || F.has(c)), '.cutSrc：「' + s + '」有字不在 fonts/dela-names.woff2'); }
   }
   for (const [card, x] of Object.entries(AB)) {
     const w = '.abil［' + card + '］', e = trialOf(card);
@@ -2889,6 +2889,7 @@ export function ace10Problems(C, E) {
     ok(/^[a-z0-9-]+$/.test(x.id || '') && !ids.has(x.id), w + '：能力 id 要英數短橫線、不重複：' + x.id); ids.add(x.id);
     ok(typeof x.name === 'string' && x.name && clen(x.name.replace(/[ -~]{2}/g, '字')) <= 8, w + '：name ≤8 字（英文兩個字母算一個字）：' + x.name); ok(typeof x.text === 'string' && x.text && clen(x.text) <= 25, w + '：text ≤25 字：' + x.text);
     ok(x.src === undefined || (typeof x.src === 'string' && x.src && x.src !== x.name && clen(x.src) <= 40 && !/[〈〉]/.test(x.src)), w + '：src（歌名原文）≤40 字、不能跟名字一樣、不用自己加〈〉：' + x.src);
+    ok(x.cut === undefined || (typeof x.cut === 'string' && x.src && x.cut.split('|').every(s => s && clen(s) <= 20 && x.src.includes(s))), w + '：cut（大字另外寫法，「|」斷行）每一行都要是 src 裡的字：' + x.cut);
     ok(x.song === undefined || (x.song === true && !x.src), w + '：song（名字本身就是歌名）只能寫 true，而且不能跟 src 一起寫'); ok(x.play === undefined || (/^https:\/\/audio-ssl\.itunes\.apple\.com\/.+\.m4a$/.test(x.play) && (x.src || x.song)), w + '：play（那首歌的試聽）要是 Apple 試聽網址、要有歌名');
     ok(!Object.entries(AB).some(([c2, y]) => c2 !== card && y.name === x.name), w + '：名字跟別張一樣：' + x.name);
     ok(typeof x.short === 'string' && x.short && clen(x.short.replace(/ /g, '')) <= 5, w + '：short ≤5 字（名盤格下緣一行；360 寬那格 64 px、12 px 字；空格不算）：' + x.short);

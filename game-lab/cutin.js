@@ -19,8 +19,8 @@
   }
   // 一行放得下：字越多字越小、但拉得越高（七個字照樣有份量）
   function lay(g, name, w, hh) {
-    const ch = [...name], ok = ready && ch.every(c => c === ' ' || NAMES.has(c)), base = ok ? FAM : '"Noto Sans TC","PingFang TC",sans-serif';
-    if (/^[ -~]+$/.test(name)) return latin(g, name, w, hh, (ok ? '400 ' : '900 ') + '100px ' + base);
+    const ch = [...name], ok = ready && ch.every(c => c === ' ' || c === '|' || NAMES.has(c)), base = ok ? FAM : '"Noto Sans TC","PingFang TC",sans-serif';
+    if (/^[ -~À-ÿ・]+$/.test(name)) return latin(g, name, w, hh, (ok ? '400 ' : '900 ') + '100px ' + base);
     const em = c => (/[ -~]/.test(c) ? (c === ' ' ? .35 : .68) : 1), n = ch.reduce((s, c) => s + em(c), 0);
     const size = Math.min(136, (w - 17) / Math.max(1, n)), sy = Math.max(1.1, Math.min(1.62, 1.12 + (94 - size) * .0124));
     g.font = (ok ? '400 ' : '900 ') + size + 'px ' + base;   // Dela Gothic One 本來就這麼粗：再寫 900 瀏覽器會自己加粗、筆畫糊在一起
@@ -28,19 +28,19 @@
     let x = -n * size / 2; const at = ch.map(c => { const e = em(c) * size, o = x + e / 2; x += e; return o; });
     return { ch, at, font: g.font, dy: (asc - desc) / 2, sy: k, half: (asc + desc) * k / 2 };
   }
-  // 原文歌名（經典那一派，店主 2026-12-31「經典歌用原文寫看看」）：14 個字母以上拆兩行，照真的墨跡撐滿左右、上下置中
+  // 原文歌名（店主 2026-12-31「經典歌用原文寫看看」→「好 開始」三派都寫）：14 個字母以上拆兩行，照真的墨跡撐滿左右、上下置中；名字裡寫了「|」＝照那裡斷行
   function latin(g, name, w, hh, font) {
     g.font = font;
     const p = name.split(' '), W1 = t => { const m = g.measureText(t); return m.actualBoundingBoxLeft + m.actualBoundingBoxRight; };
-    let L = [name], best = Infinity;
-    if (name.length > 13) for (let i = 1; i < p.length; i++) { const a = [p.slice(0, i).join(' '), p.slice(i).join(' ')], s = Math.max(...a.map(W1)); if (s < best * 1.08) { best = Math.min(best, s); L = a; } }
+    let L = name.split('|'), best = Infinity;
+    if (L.length < 2 && name.length > 13) for (let i = 1; i < p.length; i++) { const a = [p.slice(0, i).join(' '), p.slice(i).join(' ')], s = Math.max(...a.map(W1)); if (s < best * 1.08) { best = Math.min(best, s); L = a; } }
     const M = L.map(t => g.measureText(t)), gap = 10 * (L.length - 1), ink = M.reduce((s, m) => s + m.actualBoundingBoxAscent + m.actualBoundingBoxDescent, 0);
     const sx = Math.min(1.36, (w - 20) / Math.max(...L.map(W1))), sy = Math.min(sx * 1.75, (hh * 2 - 24 - gap) / ink);
     let y = -(ink * sy + gap) / 2;
     const rows = L.map((t, i) => { const m = M[i], o = { t, x: (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2, y: y + m.actualBoundingBoxAscent * sy }; y += (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) * sy + 10; return o; });
     return { rows, font, sx, sy, half: (ink * sy + gap) / 2 };
   }
-  const NAMES = new Set([...'業力警察話真多天秤座侵蝕對還是錯那又怎樣口心非再見理想紐約支部人間煉獄無意識鋼鐵位移顫慄看你自己農村出事情十字路的藍調櫥窗假魔法儀式思起颱風眼阿迪斯我家地球磁場酥油和母鴨磔機關槍正負號發燒斷頭台幻影赤裸鋸腦ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()']);
+  const NAMES = new Set([...`業力警察話真多天秤座侵蝕對還是錯那又怎樣口心非再見理想紐約支部人間煉獄無意識鋼鐵位移顫慄看你自己農村出事情十字路的藍調櫥窗假魔法儀式思起颱風眼阿迪斯我家地球磁場酥油和母鴨磔機關槍正負號發燒斷頭台幻影赤裸鋸腦ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz()'èéä+-/・0123456789.`]);
   // 皺眉：throw 兩格的臉中線差兩格（MID，相對腳底）。兩眼中間露出來才畫（墨鏡、面具、瀏海蓋住眼睛的就不畫）
   const BROW = [[-8, -35], [-6, -34], [-4, -33], [6, -35], [4, -34], [2, -33]], MID = [-1, 1];
   function canBrow(s, f) {
@@ -53,7 +53,7 @@
     const host = o.host, w = host.offsetWidth, h = Math.round(o.bottom - o.top);
     if (!host || !(w > 100) || !(h > 90)) return Promise.resolve();
     const cv = D.createElement('canvas'), R = Math.min(3, Math.max(1, W.devicePixelRatio || 1));
-    cv.className = 'a10cut'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', o.name);
+    cv.className = 'a10cut'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', o.label || o.name);
     cv.width = Math.round(w * R); cv.height = Math.round(h * R); cv.style.cssText = `left:0;top:${o.top}px;width:${w}px;height:${h}px`;
     host.appendChild(cv);
     const g = cv.getContext('2d'); g.scale(R, R);
@@ -134,5 +134,5 @@
       W.requestAnimationFrame(loop);
     });
   }
-  W.DipLabCutin = { preload, play, has: s => [...String(s)].every(c => c === ' ' || NAMES.has(c)) };
+  W.DipLabCutin = { preload, play, has: s => [...String(s)].every(c => c === ' ' || c === '|' || NAMES.has(c)) };
 })(window);
