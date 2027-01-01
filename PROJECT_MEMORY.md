@@ -3,10 +3,23 @@
 ### 2026-12-31｜dip-vinyl-shop｜最有名的 500 張：前 50 張簡介改完上線
 
 - 店主看舊簡介問「體育館尺度是什麼意思」，說「改」。前 50 張（Kings of Leon 到 Jason Mraz）照維基全文與樂評重寫，感覺類的說法要兩位以上樂評才寫，依據逐句列在 `out/` 的 `+` 行。
-- 新舊對照做成網頁給店主看；**KV 沒動**，點頭才上線。
+- 新舊對照做成網頁給店主看。
 - 主要檔案：`batch-progress/desc-top500-20261231/`（`prompt.md`、`tools/`、`out/g01.txt`、`out/g02.txt`、`rows/g01-g02.json`、`notes.md`、`page/index.html`）。
 - 驗證：50 張機器檢查沒有硬傷，主線逐張讀過、改 8 張。
 - **2027-01-01 定下的做法**：整篇重寫退了三次（沒重點、沒懸念、AI 感），改回 12-27 通過的做法——**留原稿，只修看不懂、寫錯、榜單堆太多的地方**，第一句盡量照原稿；一般人不認得的名字加稱呼（「名製作人 Max Martin」）。已寫進 `desc-tools/prompts/general-desc-base.md` 第三節與該批 `prompt.md`。現行版本 `rows/j01-j02.json`。**店主 2027-01-01 說「好可以」，50 張已上線**，KV 與前台 50/50 對過，還原用 `desc-plain-20261224/kv-before-top50.json`。其餘 450 張分批照同一份 `prompt.md` 改。
+## 2027-01-01｜dip-vinyl-shop（雲端分支）｜補 Spotify 連結 w92：新增 82 張，搜尋寫法改正
+
+- 店主：「繼續掃」。
+- 發現以前的搜尋寫法漏很多：20 張已知有連結的卡，舊寫法（指定盤名與藝人欄位）找到 5 張，直接打「藝人 盤名」找到 19 張。全部缺口改用新寫法重搜。
+- 第一批搜 384 張，審過寫入 **82 張**，其中 79 張以前搜過沒中。缺口 3,530 → **3,448**。還有 3,146 張要重搜，一天最多 600 次。
+- 試聽放錯版本 2 張已換：あがた森魚《日本少年》、Prêtre《Massenet: Werther》。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（新增 `sp-plain.mjs`、`sp-plain-check.mjs`、`sp-plain-review.mjs`；`sp-apply.mjs` 可解封舊的整卡否決）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- 驗證：KV 讀回 82/82；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜挑流派那句改成店主寫的，用字要精煉（v203）
+
+- 店主「初始流派，其他兩派於日後解鎖。／用字避免奇怪的ai感 像我一樣精煉」：`game-lab/content.js` 的 `firstPickNote` 照他的原句；同一件事的另外兩句一起縮短：「{流派}尚未解鎖。」「打贏傳說藏家，解鎖{流派}。」以後的字都照這個標準（RULINGS 662）。
+- 驗證：check-content、lint-copy 過；393×793 主畫面 App、375×548 截圖沒有溢出；v12p、proA、taps、U42 見 PR。
 
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜六張 Apple 沒有試聽的名盤改放 YouTube（v202）
 

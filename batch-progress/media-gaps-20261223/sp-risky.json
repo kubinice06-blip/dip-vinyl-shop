@@ -1,10 +1,26 @@
 [
  {
+  "k": "cover6:eric dolphy|iron man",
+  "card": "Eric Dolphy — Iron Man (1968)",
+  "spotify": "Eric Dolphy — Iron Man (2005, COMPILATION, 5 軌, 台灣可播 null)",
+  "id": "6IJ5eucxSEPApZOZje8MmJ",
+  "flags": "compilation-type",
+  "via": "wikidata"
+ },
+ {
   "k": "cover6:ghostdance|ghostdance",
   "card": "Ghostdance — Ghostdance (1980)",
   "spotify": "Ghost Dance — Ghost Dance (2015, SINGLE, 3 軌, 台灣可播 true)",
   "id": "73figcaNHiKpSOulepcAEF",
   "flags": "title-via-mb-release-name, self-titled-or-short-name-year-gap, single-not-album?",
   "via": "musicbrainz"
+ },
+ {
+  "k": "cover6:t-bone walker|i get so weary",
+  "card": "T-Bone Walker — I Get So Weary (1961)",
+  "spotify": "T-Bone Walker — I Get So Weary (Original Sound) (2011, COMPILATION, 14 軌, 台灣可播 null)",
+  "id": "15Ni4E5YuqM7gaK3V1UP2d",
+  "flags": "edition-suffix, compilation-type",
+  "via": "artist-page"
  }
 ]

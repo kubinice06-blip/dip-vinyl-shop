@@ -1095,11 +1095,11 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・streak | 連勝 +1（{n} 連勝） | 本規格新寫 | `trial.ui.streak` |
 | （畫面字）・closeWin | 險勝！ | 本規格新寫 | `trial.ui.closeWin` |
 | （畫面字）・aceLocked | 打贏傳說藏家解鎖 | 本規格新寫 | `trial.ui.aceLocked` |
-| （畫面字）・aceLockedNote | {title}還鎖著，打贏傳說藏家解鎖。 | 本規格新寫 | `trial.ui.aceLockedNote` |
+| （畫面字）・aceLockedNote | {title}尚未解鎖。 | 本規格新寫 | `trial.ui.aceLockedNote` |
 | （畫面字）・aceSwapNone | 其他流派還鎖著 | 本規格新寫 | `trial.ui.aceSwapNone` |
 | （畫面字）・firstPick | 「先挑一派。其他流派，打贏傳說藏家再解鎖。」 | 本規格新寫 | `trial.ui.firstPick` |
-| （畫面字）・firstPickNote | 挑了就是初始流派。其他兩派，打贏傳說藏家解鎖。 | 本規格新寫 | `trial.ui.firstPickNote` |
-| （畫面字）・lockHint | 其他流派還鎖著：打贏傳說藏家，解鎖{title}。 | 本規格新寫 | `trial.ui.lockHint` |
+| （畫面字）・firstPickNote | 初始流派，其他兩派於日後解鎖。 | 本規格新寫 | `trial.ui.firstPickNote` |
+| （畫面字）・lockHint | 打贏傳說藏家，解鎖{title}。 | 本規格新寫 | `trial.ui.lockHint` |
 | （畫面字）・unlocked | 解鎖了{title} | 本規格新寫 | `trial.ui.unlocked` |
 | （畫面字）・unlockedSub | 下一趟開局就能選。 | 本規格新寫 | `trial.ui.unlockedSub` |
 | （畫面字）・newOwn | 新收藏 | 本規格新寫 | `trial.ui.newOwn` |
