@@ -7,6 +7,7 @@
 - w92 寫完 82 張；下一波 **w93**，審稿批次下一號 **sp-214**。Spotify 缺口 **3,448**，沒有試聽 **1,628**。
 - **一律改用純文字搜尋**（欄位式會漏，見 `rulings.md` w92）。全部缺口重搜，待搜 3,146 張：Apple 有的 390、有曲目秒數的 1,352、其他 1,207、台灣不能播的 197。
 - 每天一輪：`inventory-refresh` → `sp-plain.mjs --budget=<600 減 24 小時內用量>` → `sp-plain-check.mjs <簡介檔>` → `sp-plain-review.mjs <NNN>`（逐張看）→ 帶決定檔 `--write` → `sp-recheck.mjs` → `sp-apply.mjs w<N> --dry` → KV 檢查 → 寫 → 90 秒後 `kv-readback.mjs`。
+- 試聽（Apple／YouTube 索引）有動就跑 `node game-lab/tools/bake-cards.mjs --previews-only`，遊戲才會跟上；`yt-manual.json` 01-01 加了 15 張。
 - 簡介檔是 mapKey → 簡介文字的 JSON，放在暫存區，容器重建後要重做。
 - API 用量：01-01 05:10～05:24 UTC 共 424 次。下次要晚於 **01-02 05:25 UTC**，才有整份 600 次。
 

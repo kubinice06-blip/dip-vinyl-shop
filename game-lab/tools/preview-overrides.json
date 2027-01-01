@@ -1,0 +1,15 @@
+{
+  "_說明": "遊戲試聽的逐張指定（bake-cards.mjs --previews-only 與完整烘焙都套）：{卡片 id: {yt: {id, at}, note}}。主站索引沒有對的來源、或整張影片開頭沒聲音要指定秒數的才寫；一般的卡跟著主站走，不用寫。",
+  "captain beefheart & his magic band|trout mask replica": { "yt": { "id": "aF0g-2SeoMM", "at": 0 }, "note": "整張影片，從第一首開始" },
+  "灰野敬二|滲有無": { "yt": { "id": "-eCIKLigI2U", "at": 900 }, "note": "整張不分軌、開頭很輕，取中間" },
+  "derek bailey|solo guitar volume 1": { "yt": { "id": "2RyMUqjVRE8", "at": 20 }, "note": "整張影片" },
+  "嘉手苅林昌|嘉手苅林昌": { "yt": { "id": "AttfzBZtNZI", "at": 20 }, "note": "整張影片，1965 年マルフク F-8" },
+  "gorilla biscuits|demo 1987": { "yt": { "id": "fHSn96Xi2k4", "at": 20 }, "note": "整捲 demo" },
+  "alton ellis|a new day": { "yt": { "id": "P-h1D4p_20o", "at": 20 }, "note": "整張影片，1983 LP" },
+  "james moody|james moody with strings": { "yt": { "id": "3vOob9piHwg", "at": 20 }, "note": "整張影片" },
+  "eugen jochum|bruckner: symphony no. 5 (dg 1958)": { "yt": { "id": "aP6Nj-sln7w", "at": 60 }, "note": "1958 巴伐利亞廣播交響樂團；開頭撥奏很輕，往後取" },
+  "eugen jochum|bruckner: symphony no. 7": { "yt": { "id": "2daCkLup-wE", "at": 20 }, "note": "1964 柏林愛樂；原本的 Apple 試聽是德勒斯登 EMI 版" },
+  "emil gilels|brahms: piano concerto no. 2": { "yt": { "id": "x9TlSOeFU1Q", "at": 10 }, "note": "Jochum、柏林愛樂；原本的 Apple 試聽是 Reiner、芝加哥" },
+  "claudio abbado|mahler: symphony no. 6": { "yt": { "id": "YsEo1PsSmbg", "at": 90 }, "note": "琉森音樂節現場（這張本來就是現場）；原本的 Apple 試聽是柏林愛樂 2004" },
+  "karl böhm|mozart: così fan tutte": { "yt": { "id": "_fGHfh2d5Rg", "at": 30 }, "note": "1962 倫敦、Schwarzkopf／Ludwig／Kraus；原本的 Apple 試聽是維也納愛樂現場" }
+}
