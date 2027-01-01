@@ -3334,9 +3334,10 @@
       var s = sheet(html, 'acepick' + (ten ? ' p12' : ''));
       if (sc) talkGuard(s);                          // 序章、跳過序章：老闆那句剛講完就跳出來（v12 P-1）
       if (ten) s._early = '.lb-ct .cvw,.lb-ct .acex';
+      if (ten) ytWarm9(Object.keys(C.aces).map(function (t) { return C.aces[t]; }));
       // 選到哪張放哪張（現成的試聽；沒有來源、關了聲音＝不動原本那首），一路放到老闆走出櫃檯
       var heard = false, playSel = function () {
-        var c = card(C.aces[sel]), f = FX(); if (!ten || UI.auto || !c || !c.previewUrl || !soundOn() || !f || !f.music) return;
+        var c = card(C.aces[sel]), f = FX(); if (!ten || UI.auto || !c || !(c.previewUrl || c.yt) || !soundOn() || !f || !f.music) return;
         try { f.music.play(c, { fadeMs: 600 }); heard = true; } catch (e) { console.error(e); }
       };
       // 焦點放在「就這張」：不要讓第一行名號（經典流）的焦點框跟選中的那張同時亮（V01 兩個框）
@@ -3999,8 +4000,9 @@
         if (UI.camName !== 'strip' && vh - 32 - h < 240) cam('strip', 'reward', 380, null, h);
       }
       renderGrid(); mark(); fit(); mark();
+      if (o.start) ytWarm9(tabs.reduce(function (a, t) { return a.concat(ids(t).filter(has)); }, []));
       var re = function () { if (s.isConnected && !done) { fit(); mark(); } else W.removeEventListener('resize', re); }; W.addEventListener('resize', re);
-      var play = function () { var c = card(sel), f = FX(); if (o.start && !UI.auto && c && soundOn() && f && f.music) try { if (c.previewUrl) f.music.play(c, { fadeMs: 600 }); else f.music.stop({ fadeMs: 600 }); } catch (e) { console.error(e); } };   // 沒有片段的（自己壓的、沒上串流的）＝停掉，不要繼續放上一張的歌
+      var play = function () { var c = card(sel), f = FX(); if (o.start && !UI.auto && c && soundOn() && f && f.music) try { if (c.previewUrl || c.yt) f.music.play(c, { fadeMs: 600 }); else f.music.stop({ fadeMs: 600 }); } catch (e) { console.error(e); } };   // 沒有片段的（自己壓的、沒上串流的）＝停掉，不要繼續放上一張的歌
       // 按住封面＝唱片資訊（放開的那一下不算「選」）
       var lp = null, swallow = false, lpOff = function () { if (lp) { clearTimeout(lp.h); lp = null; } };
       grid.addEventListener('pointerdown', function (e) {
@@ -4254,7 +4256,7 @@
       if (opts.talk || opts.guard) talkGuard(s);           // 剛講完話（v12 P-1）；guard＝只要保護、不換排法（打贏藏家收到的那張：半秒點一下的人只看到一閃，v143 試玩）
       if (U || opts.note || (opts.talk && ace10())) roomForSheet(s);   // 多了解鎖那塊／收到新的一張那行：舞台讓出放得下的高（不用在面板裡捲才看到「收進唱片櫃」）
       if (opts.title) watchPlaying(qs('.np', s));
-      var f = FX(); if (f && f.music && soundOn() && c.previewUrl) try { f.music.play(c, { fadeMs: 1500 }); } catch (_) {}
+      var f = FX(); if (f && f.music && soundOn() && (c.previewUrl || c.yt)) try { f.music.play(c, { fadeMs: 1500 }); } catch (_) {}
       stg('play', true);
       var done = false;
       s.addEventListener('click', function (e) {
@@ -7943,6 +7945,8 @@
   function askKey(A) { var r = save && save.run; return A && r ? [r.seedKey, r.runNo, A.round, A.id].join('#') : ''; }
   function askOpen(A) { return !!(A && A.live && A.state === 'open'); }
   function askTold(A) { return !!A && v8s().told === askKey(A); }
+  // 挑名盤的畫面：裡面有要去 YouTube 放的，先把播放器備好（iPhone 要在點下去的當下就能叫它播，才有聲音）
+  function ytWarm9(list) { var f = FX(), L = list.map(card).filter(function (c) { return c && c.yt; }); if (L.length && !UI.auto && soundOn() && f && f.music && f.music.preload) try { f.music.preload(L); } catch (e) { console.error(e); } }
   // 試聽（▶）：跟唱片資訊同一個播放器（FX().music）；在放這張＝停。回 true＝在放
   function askPlay(id, btn) {
     var f = FX(), c = card(id); if (!f || !f.music || !c || !c.previewUrl) return false;
@@ -10082,7 +10086,7 @@
       '<div class="ks-tx"><span class="ks-rk ' + esc(rk) + '">' + esc((C.rarityZh || {})[rk] || '') + '</span><b class="al">' + esc('《' + albTx(c) + '》') + '</b><span class="ar">' + esc(c.artist + (c.year ? '・' + c.year : '')) + '</span>' + starsHTML(c, { cls: 'big' }) + '</div></div>' +
       '<div class="foot"><button type="button" class="lb-btn pri big wide col key" data-a="ok"><span class="lb">' + esc(FLU('keepOk')) + '</span><span class="sub">' + esc(FLU('nextBring')) + '</span></button></div>', 'keepshow');   // 舞台照結算那條橫的、不換鏡頭（換了收掉面板時結算頁會變矮）
     sfx('win');
-    var f = FX(); if (f && f.music && soundOn() && c.previewUrl) try { f.music.play(c, { fadeMs: 900 }); } catch (_) {}
+    var f = FX(); if (f && f.music && soundOn() && (c.previewUrl || c.yt)) try { f.music.play(c, { fadeMs: 900 }); } catch (_) {}
     var done = false;
     s.addEventListener('click', function (e) {
       if (done || !(e.target.closest && e.target.closest('[data-a=ok]'))) return;
@@ -10145,7 +10149,7 @@
     var ORD = { run: 0, boss: 1, start: 1, daily: 2, lexp: 2, gift: 3 };
     return Object.keys(save.shelf).filter(card).reverse().filter(isOwned).sort(function (a, b) { return (ORD[save.shelf[a].src] | 0) - (ORD[save.shelf[b].src] | 0); });
   }
-  function homePlayable() { return homeOwnedIds().filter(function (id) { return !!(card(id) || {}).previewUrl; }); }
+  function homePlayable() { return homeOwnedIds().filter(function (id) { var c = card(id) || {}; return !!(c.previewUrl || c.yt); }); }
   function homeLayout() {
     var SG = W.DipLabStage;
     var p = SG && SG.loadLayout ? SG.loadLayout('home') : Promise.reject(new Error('DipLabStage 不在'));
@@ -10263,7 +10267,7 @@
     var ids = own.slice(pg * HOME_PAGE, (pg + 1) * HOME_PAGE), f = FX(), cur = f && f.music && f.music.current && f.music.current();
     var html = '<div class="hd"><h3>' + esc(line('homeShelf')) + '</h3><span class="sub">' + esc(SU('shelfOwn', { n: own.length })) + '</span><button type="button" class="x" data-a="close" aria-label="關閉">✕</button></div>' +
       (own.length ? (hush('notes') ? '' : '<p class="sub">' + esc(line('homeShelfSub')) + '</p>') +
-        '<div class="lb-pick hshelf">' + ids.map(function (id) { var c = card(id); return tileHTML(c, { text: false, stars: false, store: isStore(id), pick: line('homePut') || '放唱盤', disabled: !c.previewUrl, sel: !!(cur && cur.id === id) }); }).join('') + '</div>' +
+        '<div class="lb-pick hshelf">' + ids.map(function (id) { var c = card(id); return tileHTML(c, { text: false, stars: false, store: isStore(id), pick: line('homePut') || '放唱盤', disabled: !(c.previewUrl || c.yt), sel: !!(cur && cur.id === id) }); }).join('') + '</div>' +
         (pages > 1 ? '<div class="lb-pager"><button type="button" class="lb-btn" data-pg="' + (pg - 1) + '"' + (pg ? '' : ' disabled') + ' aria-label="上一頁">‹</button><span class="pn" aria-live="polite">' + (pg + 1) + '／' + pages + '</span>' +
           '<button type="button" class="lb-btn" data-pg="' + (pg + 1) + '"' + (pg < pages - 1 ? '' : ' disabled') + ' aria-label="下一頁">›</button></div>' : '') +
         (save.want.length ? '<p class="sub sm">' + esc(fill(line('homeWantN'), { n: save.want.length })) + '</p>' : '')
@@ -12027,7 +12031,7 @@
         relicOf: relicOf, ds12: ds12, relicIcon: function (id, size) { return relicIcon(id, size); },
         relicMore: function (id) { return g2More(id); }, relicDot: function (id) { return g2Dot(id); },   // v6 第 4 段 gear2：器材行那幾列的灰字、削弱類小紅點
         relicPanel: relicPanel, levelPanel: levelPanel,
-        play: function (c) { var f = FX(); if (c && c.previewUrl && soundOn() && f && f.music && f.music.play) try { f.music.play(c, { fadeMs: 600 }); } catch (e) { console.error(e); } },
+        play: function (c) { var f = FX(); if (c && (c.previewUrl || c.yt) && soundOn() && f && f.music && f.music.play) try { f.music.play(c, { fadeMs: 600 }); } catch (e) { console.error(e); } },
         bgmFront: function (id) { bgmFront(id); },   // 第 I 波：「店裡唱盤」放上去那張＝插到背景音樂佇列最前面、馬上放
         // 第 I 波 I-3b 算命心情題：那張進想要清單（save.want；滿 200 張＝不加 'full'、已經在＝'had'、加了＝'add'）；moodResult 先挑沒擁有、不在清單的
         want: function (id) { if (!card(id)) return null; if (save.want.indexOf(id) >= 0) return 'had'; if (save.want.length >= 200) return 'full'; save.want.push(id); if (save.run) save.run.want = save.want.slice(-200); persist(); return 'add'; },
