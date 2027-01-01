@@ -82,7 +82,7 @@
   function visH() {
     var h = W.innerHeight || 664, v = W.visualViewport;
     if (v && v.height) h = Math.min(h, v.height);
-    return h;
+    return h - (W.__dipSapp | 0);   // 主畫面 App：上面讓給 iOS 的那一截（ui.js SAPP）
   }
   function reduced() { try { return !!(W.matchMedia && W.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; } }
   function layoutURL(id, base) { return (base || 'shops/') + encodeURIComponent(id) + '.json'; }
