@@ -91,7 +91,7 @@
   .dlfx-stamp.green{color:#2e7d52;} .dlfx-stamp.ink{color:#111;}
   .dlfx-stamp small.c{color:#1f5fae;} .dlfx-stamp small.o{color:#6a3fa0;} .dlfx-stamp small.h{color:#c11628;}
   .dlfx-spark{position:fixed;width:6px;height:6px;background:#f0c75e;pointer-events:none;box-shadow:0 0 6px #f0c75e;}
-  .dlfx-flash{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:2147480500;}
+  .dlfx-flash{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:2147480500;opacity:0;}   /* 平常就是透明的：動畫沒跑＝看不到，不會留下一片白（v159） */
   `;
   function injectCss() {
     if (document.getElementById('dlfx-css')) return;
@@ -300,21 +300,30 @@
     src.start(t0, Math.random() * 0.5); src.stop(t0 + d + 0.05);
     return src;
   }
+  const volOf = o => (o && o.q > 0 ? Math.min(1, o.q) : 1);   // 音量倍率（沒給＝1）
   const NOTE = { C4: 261.63, E4: 329.63, G4: 392.0, C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880, B5: 987.77, C6: 1046.5, D6: 1174.66, E6: 1318.51 };
 
   const SFX = {
     bell(c) { [1320, 1760].forEach(f => tone(c, { f, d: 0.9, g: 0.22, a: 0.002 })); [1320, 1760].forEach(f => tone(c, { f, t: 0.14, d: 0.9, g: 0.22 * 0.7, a: 0.002 })); },
+    // 推門：木門使力推開的一聲悶響＋門軸的吱呀（起始畫面、2026-12-28）
+    door(c) { noise(c, { d: 0.09, g: 0.3, filter: { type: 'bandpass', f: 420, q: 0.8 } }); tone(c, { type: 'triangle', f: 300, f2: 210, d: 0.1, g: 0.2, a: 0.003 }); tone(c, { type: 'sawtooth', f: 360, f2: 520, t: 0.1, d: 0.3, g: 0.035, a: 0.06, lin: true, filter: { type: 'bandpass', f: 900, q: 3 } }); },
     tick(c) { tone(c, { type: 'square', f: 880, d: 0.025, g: 0.12, a: 0.001 }); },
     select(c) { tone(c, { type: 'triangle', f: 440, f2: 660, d: 0.07, g: 0.3, a: 0.003 }); },
     // 低頻本體照 SPEC；另外疊一點 250 Hz 以上的泛音／噪音，手機喇叭才聽得到（手機喇叭 250 Hz 以下幾乎不出聲）
-    slam(c) { tone(c, { f: 60, f2: 40, d: 0.12, g: 0.65, a: 0.002 }); noise(c, { d: 0.03, g: 0.35, filter: { type: 'highpass', f: 2000 } }); noise(c, { d: 0.05, g: 0.45, filter: { type: 'bandpass', f: 500, q: 0.8 } }); tone(c, { type: 'square', f: 240, f2: 160, d: 0.09, g: 0.4, filter: { type: 'lowpass', f: 1600 } }); },
+    // o.q＝音量倍率（0–1；v12 D-9 對決裡兩張撞上：扣越多越大聲；沒給＝原本的音量）
+    slam(c, o) { const q = volOf(o); tone(c, { f: 60, f2: 40, d: 0.12, g: 0.65 * q, a: 0.002 }); noise(c, { d: 0.03, g: 0.35 * q, filter: { type: 'highpass', f: 2000 } }); noise(c, { d: 0.05, g: 0.45 * q, filter: { type: 'bandpass', f: 500, q: 0.8 } }); tone(c, { type: 'square', f: 240, f2: 160, d: 0.09, g: 0.4 * q, filter: { type: 'lowpass', f: 1600 } }); },
     // 落針：90 Hz 的「咚」手機喇叭放不出來，疊一個 250 Hz 以上的短「叩」（三角波＋中頻噪音）
     needle(c) { noise(c, { d: 0.04, g: 0.35, filter: { type: 'bandpass', f: 3000, q: 1.2 } }); tone(c, { f: 90, d: 0.06, g: 0.5, a: 0.002 }); tone(c, { type: 'triangle', f: 340, f2: 210, d: 0.06, g: 0.34, a: 0.002 }); noise(c, { d: 0.035, g: 0.3, filter: { type: 'bandpass', f: 900, q: 1 } }); },
     readHit(c, o) { const k = (o && o.oct) || 1; [NOTE.C5, NOTE.E5, NOTE.G5].forEach((f, i) => tone(c, { type: 'triangle', f: f * k, t: i * 0.04, d: 0.14, g: 0.32 })); },
     feintHit(c) { tone(c, { type: 'sawtooth', f: 400, f2: 90, d: 0.22, g: 0.25, a: 0.003, filter: { type: 'lowpass', f: 2400 } }); noise(c, { d: 0.2, g: 0.18, filter: { type: 'bandpass', f: 1800, f2: 500, q: 0.8 } }); },
     scratch(c) { tone(c, { type: 'sawtooth', f: 300, f2: 120, d: 0.14, g: 0.16, a: 0.003, filter: { type: 'lowpass', f: 2000 } }); noise(c, { d: 0.12, g: 0.12, filter: { type: 'bandpass', f: 1500, f2: 600, q: 0.8 } }); },
-    hurt(c) { tone(c, { f: 110, d: 0.18, g: 0.5 }); tone(c, { type: 'square', f: 55, d: 0.08, g: 0.25 }); tone(c, { type: 'square', f: 220, f2: 110, d: 0.14, g: 0.38, filter: { type: 'lowpass', f: 1800 } }); noise(c, { d: 0.06, g: 0.3, filter: { type: 'bandpass', f: 800, q: 0.9 } }); },
+    hurt(c, o) { const q = volOf(o); tone(c, { f: 110, d: 0.18, g: 0.5 * q }); tone(c, { type: 'square', f: 55, d: 0.08, g: 0.25 * q }); tone(c, { type: 'square', f: 220, f2: 110, d: 0.14, g: 0.38 * q, filter: { type: 'lowpass', f: 1800 } }); noise(c, { d: 0.06, g: 0.3 * q, filter: { type: 'bandpass', f: 800, q: 0.9 } }); },
+    // 跳針（片況 2026-12-24；播壞了那張小卡）：同一小段音樂卡住重播——「喀」一聲接 60 ms 的兩個音，每 0.18 秒原樣再來，一共四次。四次一模一樣才聽得出是跳針，不是在演奏；主體都在 250 Hz 以上（手機喇叭）
+    skip(c) { [0, 1, 2, 3].forEach(i => { const t = i * 0.18; noise(c, { t, d: 0.018, g: 0.34, a: 0.001, filter: { type: 'highpass', f: 2600 } }); [392, 587.33].forEach(f => tone(c, { type: 'sawtooth', f, t: t + 0.014, d: 0.06, g: 0.15, a: 0.003, lin: true, filter: { type: 'lowpass', f: 2200 } })); }); },
     mirror(c) { tone(c, { f: 720, d: 0.06, g: 0.5, a: 0.001 }); },
+    // 天賦樹（2026-12-30）：爆音＝音箱開到破掉的一下強力和弦；不算＝從旁邊掃過去、沒打到
+    boom(c) { [110, 164.81, 220, 329.63].forEach((f, i) => tone(c, { type: 'sawtooth', f, f2: f * 0.97, d: 0.3, g: 0.17 - i * 0.02, a: 0.002, filter: { type: 'lowpass', f: 2600, f2: 700 } })); noise(c, { d: 0.09, g: 0.3, a: 0.001, filter: { type: 'bandpass', f: 1500, q: 0.6 } }); },
+    whiff(c) { noise(c, { d: 0.2, g: 0.3, a: 0.04, filter: { type: 'bandpass', f: 700, f2: 3200, q: 1.4 } }); tone(c, { type: 'triangle', f: 520, f2: 980, t: 0.04, d: 0.12, g: 0.16, a: 0.01 }); },
     faceChange(c) { SFX.feintHit(c); tone(c, { type: 'square', f: 220, t: 0.06, d: 0.07, g: 0.15 }); tone(c, { type: 'square', f: 220, t: 0.2, d: 0.07, g: 0.15 }); },
     ko(c) { tone(c, { f: 300, f2: 80, d: 0.5, g: 0.6, a: 0.005, lin: true }); },
     win(c) { [NOTE.C5, NOTE.E5, NOTE.G5, NOTE.C6].forEach((f, i) => tone(c, { type: 'square', f, t: i * 0.09, d: 0.09, g: 0.14, a: 0.002 })); },
@@ -327,7 +336,9 @@
     coin(c, o) { const k = Math.pow(2, (2 * ((o && o.k) | 0)) / 12); tone(c, { type: 'square', f: NOTE.B5 * k, d: 0.05, g: 0.12, a: 0.001 }); tone(c, { type: 'square', f: NOTE.E6 * k, t: 0.05, d: 0.11, g: 0.12, a: 0.001 }); },
     // 第 C 波（SPEC-C §4.5；戰利品列、寶箱，loot.js）：主體都在 400 Hz 以上（手機喇叭）
     //   啵：地上跳出一樣東西（o.k＝第幾樣，一次比一次高兩個半音）；入袋：收一張進包包；木箱：寶箱落地／掀蓋；叮：金邊盤翻開
-    pop(c, o) { const k = Math.pow(2, (2 * ((o && o.k) | 0)) / 12); tone(c, { type: 'triangle', f: 520 * k, f2: 980 * k, d: 0.06, g: 0.3, a: 0.002 }); noise(c, { d: 0.02, g: 0.12, filter: { type: 'highpass', f: 3000 } }); },
+    pop(c, o) { const k = Math.pow(2, (2 * ((o && o.k) | 0)) / 12), q = o && o.q > 0 ? Math.min(1, o.q) : 1; tone(c, { type: 'triangle', f: 520 * k, f2: 980 * k, d: 0.06, g: 0.3 * q, a: 0.002 }); noise(c, { d: 0.02, g: 0.12 * q, filter: { type: 'highpass', f: 3000 } }); },   // o.q＝音量倍率（0–1；v9 盆栽土濕時點它那一聲小的；沒給＝原本的音量）
+    // v9 盆栽：澆水＝三個往下滑的短音（三滴水；音量比按鈕聲小）。o.n＝幾滴、o.q＝音量倍率（v15 一次洗好幾張：後面每張只有一滴、輕一點；沒給＝原本的三滴）
+    water(c, o) { [0, 1, 2].slice(0, (o && o.n) || 3).forEach(i => tone(c, { f: 1480 - i * 140, f2: 640 - i * 60, t: i * 0.13, d: 0.09, g: 0.1 * volOf(o), a: 0.003 })); },
     pocket(c) { noise(c, { d: 0.07, g: 0.22, filter: { type: 'bandpass', f: 1600, f2: 700, q: 0.9 } }); tone(c, { type: 'triangle', f: 660, f2: 440, t: 0.04, d: 0.09, g: 0.26, a: 0.003 }); },
     crate(c) { noise(c, { d: 0.09, g: 0.4, filter: { type: 'bandpass', f: 700, q: 0.8 } }); tone(c, { type: 'square', f: 420, f2: 260, d: 0.08, g: 0.22, filter: { type: 'lowpass', f: 1800 } }); noise(c, { t: 0.1, d: 0.05, g: 0.25, filter: { type: 'bandpass', f: 1100, q: 1 } }); },
     ding(c) { [NOTE.E6, NOTE.B5 * 2].forEach((f, i) => tone(c, { f, t: i * 0.07, d: 0.5, g: 0.16, a: 0.002 })); },
@@ -449,9 +460,153 @@
     const cur = M.cur; M.cur = null; if (!cur) return;
     M.out = { g: cur.g, at: nowMs(), ms: fadeMs, ambient: cur.ambient, id: cur.card ? cur.card.id : null };   // e2e：剛淡出的那一首（看音量是慢慢降的）
     clearTimeout(cur.maxT);
+    if (cur.yt) { ytOut(cur, fadeMs); return; }
     try { const t = cur.ctx.currentTime, d = Math.max(0.02, fadeMs / 1000); cur.g.gain.cancelScheduledValues(t); cur.g.gain.setValueAtTime(cur.g.gain.value, t); cur.g.gain.linearRampToValueAtTime(0.0001, t + d); cur.src.stop(t + d + 0.05); } catch (_) {}
   }
+  // ---- 對決音樂（2026-12-24；店主「對戰時的音樂怎辦…我怕太硬蕊的音樂嚇跑人」；2026-12-26 起預設開；規則寫在 duel.js「對決音樂」）
+  //   on＝在對決裡：之後放的每一首多接兩節：低通濾波（隔著一道門）＋音量（每一首自動調成差不多大聲）；level＝不在對決裡也調音量（門全開）；兩個都關＝原本那條線，什麼都不接
+  //   三種聽感 [低通 Hz, 音量倍數]：far 想牌的時候（悶、小聲）｜near 贏的那一刻（全開）｜soft 硬蕊的那一刻（高音收一點、小聲一點）
+  const ROOM = { on: false, level: false, tone: 'near', F: { near: [20000, 1], soft: [4800, 0.75], far: [1100, 0.6] }, target: -15, up: 6 };
+  // 這一首有多大聲（LUFS；EBU R128 的 K 權重＋兩道門檻，整首平均抽 100 小段，每首幾毫秒；跟 ffmpeg 量的差中位 0.1 dB）；pk＝抽到的最大振幅
+  const LOUD = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function loudOf(buf) {
+    const hit = LOUD && LOUD.get(buf); if (hit) return hit;
+    const len = buf.length, B = 2048, W = 512, n = Math.min(100, Math.max(1, Math.floor(len / 3072))), chs = [], P = []; let pk = 0;
+    for (let c = 0; c < Math.min(2, buf.numberOfChannels); c++) chs.push(buf.getChannelData(c));
+    for (let k = 0; k < n; k++) {
+      const s = Math.min(len - B - W, Math.floor((len - B - W) * (k + 0.5) / n)); if (s < 0) break; let e = 0;
+      for (const x of chs) {
+        let x1 = 0, x2 = 0, y1 = 0, y2 = 0, z1 = 0, z2 = 0, sum = 0;
+        for (let i = 0; i < B + W; i++) {
+          const v = x[s + i], y = 1.53512485958697 * v - 2.69169618940638 * x1 + 1.19839281085285 * x2 + 1.69065929318241 * y1 - 0.73248077421585 * y2, z = y - 2 * y1 + y2 + 1.99004745483398 * z1 - 0.99007225036621 * z2;
+          x2 = x1; x1 = v; y2 = y1; y1 = y; z2 = z1; z1 = z; if (i >= W) sum += z * z; if (v > pk) pk = v; else if (-v > pk) pk = -v;
+        }
+        e += sum / B;
+      }
+      P.push(chs.length === 1 ? e * 2 : e);
+    }
+    const lk = p => -0.691 + 10 * Math.log10(p || 1e-12), mean = a => a.reduce((q, x) => q + x, 0) / (a.length || 1), A = P.filter(p => lk(p) > -70);
+    const g = A.length ? lk(mean(A)) - 10 : 0, o = { i: A.length ? lk(mean(A.filter(p => lk(p) > g))) : ROOM.target, pk };
+    if (LOUD) LOUD.set(buf, o); return o;
+  }
+  // 調幾倍：大聲的壓下來；小聲的最多拉 6 dB，不拉到破音
+  function loudK(L) { let k = Math.pow(10, Math.min(ROOM.up, ROOM.target - L.i) / 20); if (k > 1 && L.pk > 0) k = Math.max(1, Math.min(k, 1.25 / L.pk)); return k; }
+  function roomChain(c, src, buf, tone) {
+    let k = 1; try { k = loudK(loudOf(buf)); } catch (_) {}
+    const F = ROOM.F[tone] || ROOM.F.near, lp = c.createBiquadFilter(), lg = c.createGain();
+    lp.type = 'lowpass'; lp.Q.value = 0.5; lp.frequency.value = Math.min(F[0], c.sampleRate / 2 - 100); lg.gain.value = k * F[1]; src.connect(lp); lp.connect(lg); return { lp, lg, k, out: lg };
+  }
+  function roomTone(k, ms) {
+    const F = ROOM.F[k]; if (!F) return; ROOM.tone = k;
+    if (M.cur && M.cur.yt) { M.cur.k = F[1]; ytFade(M.cur, ytVol(M.cur), ms == null ? 600 : ms); return; }   // 嵌入的影片接不了濾波：只調大小聲
+    const cur = M.cur, q = cur && cur.rm; if (!q) return;
+    try {
+      const t = cur.ctx.currentTime, d = Math.max(0.03, (ms == null ? 600 : ms) / 1000), hold = p => { const v = p.value; p.cancelScheduledValues(t); p.setValueAtTime(v, t); };
+      hold(q.lp.frequency); q.lp.frequency.exponentialRampToValueAtTime(Math.min(F[0], cur.ctx.sampleRate / 2 - 100), t + d); hold(q.lg.gain); q.lg.gain.linearRampToValueAtTime(q.k * F[1], t + d);
+    } catch (_) {}
+  }
+  // ---- YouTube（店主 2027-01-01「沒有找到試聽片段的 去yt找」）：Apple 沒有的那幾首，card.yt＝{ id: 影片, at: 從第幾秒開始 }，放 30 秒
+  //   只用 YouTube 自己的嵌入播放器（跟主站 dip-player.js 同一種做法）；第一次要用才載入；載不到、被擋＝安靜收場（回 false），不擋遊戲
+  //   正在放的時候 M.cur＝{ yt: true, … }：換歌、停止、靜音、切背景、音量都走原本那幾支，裡面分出來
+  //   iPhone：第一次要在手指點下去的當下叫它播才有聲音，所以挑名盤、打開名盤的時候先備好（warm）；程式也改不了影片音量，淡出縮到很短
+  const YT = { api: null, pl: null, ready: null, ok: false, gen: 0, busy: null, LEN: 30000, WAIT: 7000 };
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const ytOf = card => card && card.yt && card.yt.id && !FAKE() ? card.yt : null;
+  const later = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]);
+  function ytApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+    if (YT.api) return YT.api;
+    return YT.api = new Promise(res => {
+      const prev = window.onYouTubeIframeAPIReady, s = document.createElement('script');
+      window.onYouTubeIframeAPIReady = () => { if (typeof prev === 'function') try { prev(); } catch (_) {} res(window.YT || null); };
+      s.src = 'https://www.youtube.com/iframe_api'; s.async = true; s.onerror = () => { s.remove(); YT.api = null; res(null); }; document.head.appendChild(s);
+    });
+  }
+  // 備好播放器（重複叫沒關係）；失敗下次再試
+  function ytWarm(id) {
+    if (YT.ok) return Promise.resolve(YT.pl);
+    if (YT.ready) return YT.ready;
+    const p = YT.ready = later(ytApi(), 8000).then(api => {
+      if (!api || !api.Player) return null;
+      // 播放器要有真的 200×200 的面：外面那層 1px 裁掉，不進版面、點不到
+      const box = document.createElement('div'), el = document.createElement('div'); box.className = 'lb-yt'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('inert', '');
+      box.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1';
+      box.appendChild(el); document.body.appendChild(box);
+      return later(new Promise(res => {
+        try { YT.pl = new api.Player(el, { width: 200, height: 200, videoId: id, playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, origin: location.origin }, events: { onReady: () => { YT.ok = true; res(YT.pl); }, onStateChange: e => ytState(e && e.data), onError: () => ytState('err') } }); } catch (_) { res(null); }
+      }), 8000).then(pl => { if (!pl) { box.remove(); YT.pl = null; YT.ok = false; } return pl; });
+    });
+    p.then(pl => { if (!pl && YT.ready === p) YT.ready = null; });
+    return p;
+  }
+  // 先載好停著（對決裡點開名盤那一頁）：靜音播到有畫面就停；按下去接著播，歌跟動畫一起出來，動畫也不會被載入卡住
+  function ytCue(y) {
+    const k = y.id + '@' + (y.at || 0); if (!YT.ok || YT.busy || YT.cued === k || YT.cueing === k || (M.cur && M.cur.yt) || S.hidden) return;
+    YT.gen++; clearInterval(YT.fade); YT.cued = null; YT.cueing = k;
+    try { YT.pl.mute(); YT.pl.loadVideoById({ videoId: y.id, startSeconds: y.at || 0 }); YT.pl.playVideo(); } catch (_) { YT.cueing = null; }
+  }
+  function ytState(s) {
+    if (YT.cueing && (s === 1 || s === 'err')) { if (s === 1) { YT.cued = YT.cueing; try { YT.pl.pauseVideo(); } catch (_) {} } YT.cueing = null; return; }
+    if (YT.busy && (s === 1 || s === 'err')) { const f = YT.busy; YT.busy = null; f(s === 1); return; }
+    // 放到一半自己停了（影片結束、被別的 App 搶走）：當成放完。換影片的空檔也會報一次停，等一下再看
+    const me = M.cur; if (!me || !me.yt || (s !== 0 && s !== 2 && s !== 'err')) return;
+    setTimeout(() => { let n = -1; try { n = YT.pl.getPlayerState(); } catch (_) {} if (M.cur === me && n !== 1 && n !== 3) ytEnd(me, 0); }, 300);
+  }
+  const ytVol = me => Math.round(100 * M.vol * (ROOM.on ? me.k : 1));
+  function ytFade(me, to, ms, done) {
+    clearInterval(YT.fade); const from = me.v, t0 = nowMs(), set = v => { me.v = v; try { YT.pl.setVolume(Math.round(v)); } catch (_) {} };
+    if (!(ms > 60)) { set(to); if (done) done(); return; }
+    YT.fade = setInterval(() => { const q = Math.min(1, (nowMs() - t0) / ms); set(from + (to - from) * q); if (q >= 1) { clearInterval(YT.fade); if (done) done(); } }, 80);
+  }
+  // 淡出後停（接著又放別支影片＝號碼換了，不去停它）
+  function ytOut(me, ms) { clearTimeout(me.endT); const g = YT.gen; ytFade(me, 0, IOS ? Math.min(ms, 200) : ms, () => { if (g === YT.gen) try { YT.pl.pauseVideo(); } catch (_) {} }); }
+  function ytEnd(me, ms) {
+    if (M.cur !== me) return; clearTimeout(me.maxT); M.cur = null; ytOut(me, ms); armIdle(ms);
+    M.endCbs.forEach(cb => { try { cb(me.card); } catch (e) { console.error(e); } });
+  }
+  // 叫它播（要在手指點下去的那一刻直接呼叫到這裡：播放器已經備好時中間不能有等待）→ Promise<有沒有開始>
+  function ytStart(y) {
+    const g = ++YT.gen; clearInterval(YT.fade); if (YT.busy) { const f = YT.busy; YT.busy = null; f(false); }
+    const p = new Promise(res => { YT.busy = res; setTimeout(() => { if (YT.busy === res) { YT.busy = null; res(false); } }, YT.WAIT); });
+    const k = y.id + '@' + (y.at || 0), hot = YT.cued === k; YT.cued = YT.cueing = null;
+    try { YT.pl.unMute(); YT.pl.setVolume(0); if (!hot) YT.pl.loadVideoById({ videoId: y.id, startSeconds: y.at || 0 }); YT.pl.playVideo(); } catch (_) { const f = YT.busy; YT.busy = null; if (f) f(false); }
+    return p.then(ok => { if (!ok ? g === YT.gen : g !== YT.gen && !YT.busy && !(M.cur && M.cur.yt)) try { YT.pl.pauseVideo(); } catch (_) {} return ok; });   // 沒播成；或途中被取消、晚到的那一聲＝停掉
+  }
+  function ytPlay(card, y, opts, tok, ambient, why) {
+    const fadeMs = opts.fadeMs != null ? opts.fadeMs : 1500;
+    M.loading++;
+    return new Promise(resolve => {
+      let done = false;
+      const fin = (ok, r) => { if (done) return; done = true; M.loading = Math.max(0, M.loading - 1); M.pend.delete(tok); if (!ok) why.r = r; resolve(ok); };
+      M.pend.set(tok, { card, ambient, giveUpMs: opts.giveUpMs || 0, kill: r => { if (YT.owner === tok && !(M.cur && M.cur.yt)) try { YT.gen++; if (YT.ok) YT.pl.pauseVideo(); } catch (_) {} fin(false, r); } });
+      const go = () => {
+        if (done) return;
+        // 上一支影片還在放：同一個播放器，直接換掉
+        if (M.cur && M.cur.yt) { clearTimeout(M.cur.maxT); clearTimeout(M.cur.endT); M.cur = null; }
+        YT.owner = tok;
+        ytStart(y).then(ok => {
+          if (done) return;
+          if (!ok || tok !== M.token || !soundOn() || S.hidden) { if (ok) try { YT.pl.pauseVideo(); } catch (_) {} fin(false, tok !== M.token ? 'stale' : S.hidden ? 'hidden' : ok ? 'silent' : 'fetch'); emitMusic(); return; }
+          fadeOutCur(IOS ? Math.min(fadeMs, 400) : fadeMs);
+          const tn = typeof opts.tone === 'function' ? opts.tone() : opts.tone; if (ROOM.on && tn) ROOM.tone = tn;
+          const me = { yt: true, ctx: { state: 'running' }, card, v: 0, k: (ROOM.F[ROOM.tone] || ROOM.F.near)[1], ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), maxT: 0 };
+          me.endT = setTimeout(() => ytEnd(me, 1200), YT.LEN - 1200);
+          if (opts.maxMs) me.maxT = setTimeout(() => { if (M.cur === me) { fadeOutCur(1200); armIdle(1200); } }, Math.max(0, opts.maxMs - 1200));
+          M.cur = me; M.card = card; M.cardAmb = ambient; ytFade(me, ytVol(me), fadeMs);
+          sfx('scratch'); emitMusic(); fin(true);
+        });
+      };
+      if (YT.ok) go(); else ytWarm(y.id).then(pl => { if (pl) go(); else fin(false, tok !== M.token ? 'stale' : 'fetch'); });
+    });
+  }
   const music = {
+    // 對決音樂：room(true/false) 進出對決；roomOn()；tone(聽感, 毫秒) 換現在這首與之後的；level(true)＝不在對決裡也每首調成差不多大聲
+    room(on) { ROOM.on = !!on; if (!on) ROOM.tone = 'near'; },
+    roomOn() { return ROOM.on; },
+    level(on) { ROOM.level = !!on; return ROOM.level; },
+    tone(k, ms) { if (ROOM.on) roomTone(k, ms); },
+    _room() { const q = M.cur && M.cur.rm; return { on: ROOM.on, tone: ROOM.tone, id: M.cur && M.cur.card ? M.cur.card.id : null, hz: q ? Math.round(q.lp.frequency.value) : null, gain: q ? +q.lg.gain.value.toFixed(3) : null, k: q ? +q.k.toFixed(3) : null }; },   // 測試用
+    _loud(buf) { const L = loudOf(buf); return { i: L.i, pk: L.pk, k: loudK(L) }; },   // 測試用
     // play(card,{fadeMs, maxMs, exclusive, session, why}) → Promise<boolean>：真的出聲才 true。靜音時只換「唱盤上那張」（視覺），不出聲。
     //   maxMs：放這麼久就淡出（試聽機 15 秒）；exclusive：一呼叫就先把正在放的那首收掉（抓檔慢時，不會讓上一首墊在底下被當成題目）
     //   session（第 I 波 §4.2-7）：'ambient'＝背景音樂（換首時跟著靜音鍵）；沒給＝玩家點的、勝利曲、劇本（換首時切回 'playback'）
@@ -465,14 +620,16 @@
       const tok = newTok(); why.tok = tok;
       const F = FAKE(); if (F && Array.isArray(F.calls)) F.calls.push({ id: card ? card.id : null, t: Date.now(), fadeMs, maxMs: opts.maxMs || 0, exclusive: !!opts.exclusive, session: ambient ? 'ambient' : 'playback', sound: soundOn() });
       if (!card) { why.r = 'nosrc'; return Promise.resolve(false); }
-      if (!soundOn() || !card.previewUrl || S.hidden) {
-        if (!card.previewUrl) { why.r = 'nosrc'; return Promise.resolve(false); }
+      const y = ytOf(card);
+      if (!soundOn() || !(card.previewUrl || y) || S.hidden) {
+        if (!(card.previewUrl || y)) { why.r = 'nosrc'; return Promise.resolve(false); }
         M.card = card; M.cardAmb = ambient; S.resumeCard = card; S.resumeSess = ambient ? 'ambient' : null; S.resumeGiveUp = opts.giveUpMs || 0; why.r = S.hidden && soundOn() ? 'hidden' : 'silent'; emitMusic(); return Promise.resolve(false);
       }
       if (M.card && M.card.id === card.id && M.cur && !opts.maxMs) return Promise.resolve(true);
       // 舊 iOS 的循環靜音 <audio> 只能在手勢裡開：玩家點的那一下（play 呼叫當下）就開
       if (!ambient) { try { if (!navigator.audioSession && S.silentEl && S.silentEl.paused) { const p = S.silentEl.play(); if (p && p.catch) p.catch(() => {}); } } catch (_) {} }
       if (opts.exclusive) fadeOutCur(Math.min(fadeMs, M.cur && M.cur.ambient ? BGM_OUT_MS : 400));
+      if (y) return ytPlay(card, y, opts, tok, ambient, why);
       M.loading++;
       return new Promise(resolve => {
         let done = false;
@@ -491,10 +648,14 @@
             // 換首這一下才切 session（正在放的那首不切）；v6-6：背景音樂也用 'playback'（BGM_MUTE_SWITCH）
             if (ambient && BGM_MUTE_SWITCH) audioSessionAmbient(); else sessionPlaybackType();
             const src = buf && buf.fake ? fakeSrc() : c.createBufferSource(); if (!src.fake) src.buffer = buf;
+            if (!src.fake && opts.loop) src.loop = true; if (!src.fake && opts.rate > 0) { try { src.playbackRate.value = opts.rate; } catch (_) {} }   // v17 調轉速：循環播、一開始就是跑掉的轉速
             const g = c.createGain(); const t = c.currentTime, d = Math.max(0.02, fadeMs / 1000);
             g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(Math.max(0.0001, M.vol), t + d);
-            src.connect(g); g.connect(c.destination); src.start(t);
-            const me = { ctx: c, src, g, card, maxT: 0, ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), endAt: (!src.fake && buf && buf.duration > 0) ? t + buf.duration : 0, inEnd: t + d };
+            const tn = typeof opts.tone === 'function' ? opts.tone() : opts.tone;   // 函式＝真的開始放的這一刻才決定（慢網路晚到的那首，門可能已經關了）
+            if (ROOM.on && tn) ROOM.tone = tn;
+            const rm = (ROOM.on || ROOM.level) && !src.fake ? roomChain(c, src, buf, !ROOM.on ? 'near' : tn || (ambient ? ROOM.tone : 'near')) : null;   // 玩家自己點的試聽＝全開
+            (rm ? rm.out : src).connect(g); g.connect(c.destination); src.start(t);
+            const me = { ctx: c, src, g, card, rm, maxT: 0, ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), endAt: (!src.fake && !opts.loop && buf && buf.duration > 0) ? t + buf.duration : 0, inEnd: t + d };
             tailFade(me);
             // 自然放完（不是被換掉、不是被 maxMs 收掉）才通知：讓對決畫面接著放下一張，不留 20 秒的空白
             src.onended = () => { if (M.cur === me) { M.cur = null; armIdle(0); M.endCbs.forEach(cb => { try { cb(card); } catch (e) { console.error(e); } }); } };
@@ -519,8 +680,9 @@
       newTok(); fadeOutCur(BGM_OUT_MS);   // v6-6：⏸ 關聲音也淡出（約 0.8 秒），不是一刀切
     },
     // 預抓（最多 3 首；只在有聲時抓，避免靜音玩家白下載）：只抓原始檔，換歌時再解碼（約 0.1 s）
-    preload(cards) {
+    preload(cards, o) {
       if (!soundOn()) return;
+      const y1 = (cards || []).map(ytOf).find(Boolean); if (y1) ytWarm(y1.id).then(pl => { if (pl && o && o.cue) ytCue(y1); });   // cue＝馬上就要放的那一首，先載好
       (cards || []).filter(c => c && c.previewUrl).slice(0, 3).forEach(c => { fetchBytes(c.previewUrl).catch(() => {}); });
     },
     current() { return M.card; },
@@ -538,10 +700,13 @@
       v = Math.max(0, Math.min(1, +v)); if (!isFinite(v)) return M.vol;
       M.vol = v;
       const cur = M.cur;
+      if (cur && cur.yt) ytFade(cur, ytVol(cur), 300);
       if (cur && cur.g && cur.ctx) { try { const t = cur.ctx.currentTime; cur.g.gain.cancelScheduledValues(t); cur.g.gain.setValueAtTime(Math.max(0.0001, cur.g.gain.value), t); cur.g.gain.linearRampToValueAtTime(Math.max(0.0001, v), t + 0.3); } catch (_) {} tailFade(cur); }
       return v;
     },
     volume() { return M.vol; },
+    // v17 調轉速：正在放的那首換轉速（1＝原本；音高跟著變）。替身、沒在放＝不做事
+    rate(r) { const cur = M.cur; if (!cur || !cur.src || cur.src.fake || !cur.src.playbackRate || !(r > 0)) return false; try { cur.src.playbackRate.value = r; return true; } catch (_) { return false; } },
     // 正在放的那首是哪一種 session：'ambient'（背景音樂）｜'playback'（玩家點的、勝利曲、劇本）｜null（沒在放）。唱片資訊關掉時接回原本那首要照原本的 session（第 I 波 §4.2-7）
     session() { return M.cur ? (M.cur.ambient ? 'ambient' : 'playback') : null; },
     // 原始檔快取留幾首：max(6, min(12, n))（n＝背景音樂佇列長度）
@@ -563,7 +728,7 @@
     _end() { if (!FAKE()) return false; const cur = M.cur; if (!cur || !cur.src || typeof cur.src.onended !== 'function') return false; cur.src.onended(); return true; },
     _lru() { return { max: M.lruMax, size: M.cache.size, keys: Array.from(M.cache.keys()) }; },
     // e2e（v6-6 淡入淡出）：正在放那首的音量（GainNode 當下的值）、剛淡出那首的音量與淡出毫秒、context 狀態
-    _gain() { const c = M.cur, o = M.out; return { cur: c ? c.g.gain.value : null, curId: c && c.card ? c.card.id : null, out: o ? o.g.gain.value : null, outMs: o ? o.ms : null, outId: o ? o.id : null, outAgo: o ? nowMs() - o.at : null, ctx: S.own ? S.own.state : null }; },
+    _gain() { const c = M.cur, o = M.out; return { cur: c ? c.yt ? c.v / 100 : c.g.gain.value : null, curId: c && c.card ? c.card.id : null, out: o && o.g ? o.g.gain.value : null, outMs: o ? o.ms : null, outId: o ? o.id : null, outAgo: o ? nowMs() - o.at : null, ctx: S.own ? S.own.state : null }; },
   };
 
   // ---------------------------------------------------------------- 切背景／回前景（B13）
@@ -597,6 +762,26 @@
   ['pointerup', 'touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, kickCtx, true));
 
   // ---------------------------------------------------------------- visual fx
+  // 動畫保險（v159；店主 2026-12-27「玩到一半白畫面」）：手機的動畫時鐘有時會停住（切出去再回來、省電、系統忙），畫面就凍在第一格：封面翻到一半、名字透明、閃白留著不走。
+  //   每一支有長度的動畫，時間到了去看一眼：時鐘沒往前走＝直接跳到結尾；還在走（被停格、放慢過）＝再等剩下的；被遊戲自己暫停的（⏸、老闆講解）＝不碰，半秒後再看
+  (function () {
+    const P = typeof Element === 'function' && Element.prototype, raw = P && P.animate; if (!raw || raw._guard) return;
+    const look = (a, end, last) => {
+      let st, t; try { st = a.playState; t = a.currentTime; } catch (_) { return; }
+      if (st === 'finished' || st === 'idle') return;
+      if (st === 'paused') { setTimeout(look, 500, a, end, null); return; }
+      const rate = Math.abs(a.playbackRate) || 1, now = +t || 0;
+      if (last !== null && now - last < 5) { try { a.finish(); G.n++; } catch (_) {} return; }
+      setTimeout(look, last === null ? 250 : Math.max(200, (end - now) / rate + 200), a, end, now);
+    };
+    const G = { n: 0 };
+    P.animate = function () {
+      const a = raw.apply(this, arguments);
+      try { const end = +a.effect.getComputedTiming().endTime; if (isFinite(end) && end > 0) setTimeout(() => look(a, end, 0), end / (Math.abs(a.playbackRate) || 1) + 300); } catch (_) {}
+      return a;
+    };
+    P.animate._guard = G;
+  })();
   function reducedMotion() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (_) { return false; } }
   const sp = () => S.speed || 1;
   function setSpeed(n) { S.speed = Math.max(0.25, +n || 1); }
@@ -608,7 +793,7 @@
   function anim(el, kf, o) {
     try { const a = el.animate(kf, Object.assign({}, o, { duration: (o.duration || 100) / sp() })); return a; } catch (_) { return null; }
   }
-  function fin(a, ms) { return new Promise(r => { if (a && a.finished) a.finished.then(r, r); else setTimeout(r, ms / sp()); }); }
+  function fin(a, ms) { return new Promise(r => { if (a && a.finished) a.finished.then(r, r); setTimeout(r, (ms || 0) / sp() + (a && a.finished ? 1000 : 0)); }); }   // 動畫不回報播完＝多等一秒自己收（v159）
 
   function shake(el, px, ms) {
     if (!el || reducedMotion()) return Promise.resolve();
@@ -618,19 +803,22 @@
     return fin(anim(el, kf, { duration: ms, easing: 'linear' }), ms);
   }
   // 打擊停頓：整個畫面的動畫凍住 ms（WAAPI＋CSS 動畫都暫停）
-  function hitStop(ms) {
+  function hitStop(ms, once) {
     ms = ms || 90;
     let list = [];
     try { list = document.getAnimations().filter(a => a.playState === 'running'); list.forEach(a => a.pause()); } catch (_) {}
-    return new Promise(r => setTimeout(() => { list.forEach(a => { try { a.play(); } catch (_) {} }); r(); }, ms / sp()));
+    return new Promise(r => setTimeout(() => { list.forEach(a => { try { if (!once || a.playState === 'paused') a.play(); } catch (_) {} }); r(); }, ms / sp()));   // once（新牌桌 v12 D-9）：停頓中被直接做完的（點一下跳過）不再放一次；沒給＝照舊
   }
-  function flash(color, ms) {
+  //   v159（店主：玩到一半白畫面）：手機的動畫時鐘停住時，這一層會整片白留在畫面上。所以：平常透明、時間到用計時器拿掉（不等動畫回報）、蓋整個畫面的最多七成白。
+  //   el＝只閃那一塊（「他唬你！」只閃他那張封面）
+  function flash(color, ms, el) {
     ms = ms || 120;
     if (reducedMotion()) return Promise.resolve();
     const f = document.createElement('div'); f.className = 'dlfx-flash'; f.style.background = color || '#fff';
     document.body.appendChild(f);
-    const a = anim(f, [{ opacity: 0.9 }, { opacity: 0 }], { duration: ms, easing: 'ease-out', fill: 'forwards' });
-    return fin(a, ms).then(() => f.remove());
+    if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); Object.assign(f.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', right: 'auto', bottom: 'auto' }); }
+    anim(f, [{ opacity: el ? 0.9 : 0.7 }, { opacity: 0 }], { duration: ms, easing: 'ease-out' });
+    return new Promise(r => setTimeout(() => { f.remove(); r(); }, ms / sp() + 40));
   }
   function anchorPt(el) {
     if (!el || !el.getBoundingClientRect) return { x: window.innerWidth / 2, y: window.innerHeight / 2, w: 0, h: 0 };
@@ -705,6 +893,19 @@
     ], { duration: dur + 300, easing: 'ease-out', fill: 'forwards' });
     return fin(a, dur + 300).then(() => { liveFloats.delete(rec); d.remove(); });
   }
+  // 蓋章開頭那一下的數字（2.4 倍 → .92 → 1 倍，300 ms，七成的地方到 .92）：stamp() 與 stampIn() 共用這一份
+  const STAMP_IN = { ms: 300, from: 2.4, dip: 0.92, at: 0.7 };
+  // stampIn(el, base)：把「蓋下去那一下」演在現成的元素上（base＝元素自己平常的 transform，例 'rotate(-2deg)'）；演完停在元素自己的樣子、不淡出、不移除。減少動態＝不演
+  function stampIn(el, base) {
+    if (!el || reducedMotion()) return Promise.resolve();
+    const b = base ? base + ' ' : '';
+    const a = anim(el, [
+      { transform: `${b}scale(${STAMP_IN.from})`, opacity: 0 },
+      { transform: `${b}scale(${STAMP_IN.dip})`, opacity: 1, offset: STAMP_IN.at },
+      { transform: `${b}scale(1)`, opacity: 1 },
+    ], { duration: STAMP_IN.ms, easing: 'ease-out' });
+    return fin(a, STAMP_IN.ms);
+  }
   // 蓋章：300 ms 彈出，停 ms（預設 900）後淡出。sub＝章下屬性色小字（技能名），subCls 'c'|'o'|'h'
   function stamp(anchorEl, text, cls, ms, sub, subCls) {
     const p = anchorPt(anchorEl);
@@ -718,9 +919,9 @@
     let a;
     if (reducedMotion()) a = anim(d, [{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: 300 + hold + 200, fill: 'forwards' });
     else a = anim(d, [
-      { transform: 'translate(-50%,-50%) rotate(-6deg) scale(2.4)', opacity: 0 },
-      { transform: 'translate(-50%,-50%) rotate(-6deg) scale(.92)', opacity: 1, offset: 300 / (500 + hold) * 0.7 },
-      { transform: 'translate(-50%,-50%) rotate(-6deg) scale(1)', opacity: 1, offset: 300 / (500 + hold) },
+      { transform: `translate(-50%,-50%) rotate(-6deg) scale(${STAMP_IN.from})`, opacity: 0 },
+      { transform: `translate(-50%,-50%) rotate(-6deg) scale(${STAMP_IN.dip})`, opacity: 1, offset: STAMP_IN.ms / (500 + hold) * STAMP_IN.at },
+      { transform: 'translate(-50%,-50%) rotate(-6deg) scale(1)', opacity: 1, offset: STAMP_IN.ms / (500 + hold) },
       { transform: 'translate(-50%,-50%) rotate(-6deg) scale(1)', opacity: 1, offset: (300 + hold) / (500 + hold) },
       { transform: 'translate(-50%,-50%) rotate(-6deg) scale(.5)', opacity: 0 },
     ], { duration: 500 + hold, easing: 'ease-out', fill: 'forwards' });
@@ -779,6 +980,8 @@
   //   → 約 960 ms 蓋滿：onCovered() →「！」收掉 → 1000 ms 黑條往兩邊退開（鏡頭還在收最後一段）→ 約 1420 ms 收掉、resolve。
   //   掃進來的時候縫隙裡看得到店內畫面往上收，退開時已經是兩個對決者的橫條＋盤面 → 讀起來是同一個動作。
   //   減少動態：不閃、不掃，「！」300 ms 後 onPush（鏡頭由舞台改 150 ms 淡入淡出），600 ms resolve。
+  //   v12 D-9：opts.onShut＝黑條合起來那一刻（ui.js 配一聲 slam、舞台晃一下）；opts.card＝[一行, 一行]（達人登場）：全黑時一行一行打上白字、
+  //     每一行叫一次 opts.onCard(i)，停 cardMs（預設 560）才推鏡頭。沒給就跟原本一模一樣
   const ENC2_CSS = `
   .enc2{position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147482000;pointer-events:none;overflow:hidden;}
   .enc2.inhost{position:absolute;z-index:60;}
@@ -797,6 +1000,11 @@
   @keyframes enc2OutR{to{transform:translateX(101%);}}
   @keyframes enc2OutL{to{transform:translateX(-101%);}}
   .enc2.soft{background:#000;opacity:0;transition:opacity .15s;} .enc2.soft.on{opacity:.85;}
+  .enc2 .cd{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-family:'Noto Sans TC','PingFang TC','Heiti TC',sans-serif;font-weight:900;white-space:nowrap;}
+  .enc2 .cd b{display:block;opacity:0;font-size:26px;line-height:34px;letter-spacing:.3em;text-indent:.3em;}
+  .enc2 .cd b+b{font-size:44px;line-height:58px;letter-spacing:.08em;text-indent:.08em;}
+  .enc2 .cd b.on{opacity:1;animation:enc2Cd .16s steps(4,end) 1;}
+  @keyframes enc2Cd{0%{opacity:0;transform:scale(2.2);}60%{opacity:1;transform:scale(.94);}100%{opacity:1;transform:scale(1);}}
   `;
   function encounter2(targetEl, opts) {
     opts = opts || {};
@@ -810,10 +1018,10 @@
       try { if (getComputedStyle(targetEl).position === 'static') targetEl.style.position = 'relative'; } catch (_) {}
       targetEl.appendChild(ex);
     }
-    sfx('bell');
+    api.sfx('bell');
     if (reducedMotion()) {
       return (async () => {
-        await t(300); call(opts.onPush); await t(300); if (ex) ex.remove(); call(opts.onCovered);
+        await t(300); call(opts.onShut); call(opts.onPush); await t(300); if (ex) ex.remove(); call(opts.onCovered);
       })();
     }
     // v3（O2／ART-03）：opts.host（#stage）有給，黑條就只蓋在舞台裡、跟著舞台一起收；盤面從下方滑入全程看得到。
@@ -826,7 +1034,18 @@
     return (async () => {
       await t(150); ov.classList.add('flash');
       await t(30); ov.classList.add('in');
-      await t(360); call(opts.onPush);
+      await t(360); call(opts.onShut);
+      const card = Array.isArray(opts.card) ? opts.card.filter(Boolean) : [];
+      if (card.length) {
+        const cd = document.createElement('div'); cd.className = 'cd';
+        card.forEach(x => { const b = document.createElement('b'); b.textContent = x; cd.appendChild(b); });
+        ov.appendChild(cd);
+        const ms = opts.cardMs || 560, gap = Math.min(220, ms / (card.length + 0.5));
+        for (let i = 0; i < card.length; i++) { if (!i) await t(60); cd.children[i].classList.add('on'); if (typeof opts.onCard === 'function') call(() => opts.onCard(i)); await t(gap); }
+        await t(Math.max(0, ms - 60 - gap * card.length));
+        cd.remove();
+      }
+      call(opts.onPush);
       await t(40); if (ex) ex.remove(); call(opts.onCovered);
       ov.classList.remove('flash', 'in'); ov.classList.add('out');
       await t(380); ov.remove();
@@ -851,7 +1070,7 @@
       let done = false, t1 = 0, t2 = 0;
       const t0 = Date.now();
       const fin = () => { if (done) return; done = true; clearTimeout(t1); clearTimeout(t2); m.remove(); document.body.classList.remove('boss-shake'); r(); };
-      const out = () => { if (done) return; m.classList.add('out'); clearTimeout(t2); t2 = setTimeout(fin, 450); };
+      const out = () => { if (done || (o.once && t2)) return; m.classList.add('out'); clearTimeout(t2); t2 = setTimeout(fin, 450); };   // o.once（新牌桌）＝只算第一下：連點的人原本每一下都重新等，下半頁一直空白
       const swallow = e => { e.stopPropagation(); e.preventDefault(); if (o.tapToClose !== false && Date.now() - t0 > 600) out(); };
       ['click', 'pointerdown', 'touchstart'].forEach(k => m.addEventListener(k, swallow, { passive: false }));
       t1 = setTimeout(out, 1850);
@@ -863,7 +1082,7 @@
     init, unlockFromGesture, soundOn, soundState, sessionPlayback, mountToggle, onSound, sfx, sfxNames: () => Object.keys(SFX), blip, rainStart, rainStop, music,
     // 自己的 AudioContext（v5 第六項第三期：聆聽室的控制台載主站 dip-tune.js，它的轉台音效借這個，不另開一個）
     audioContext() { try { return ctx(); } catch (_) { return null; } },
-    shake, hitStop, flash, floatText, stamp, sparks, encounter, encounter2, bossIntro, reducedMotion, setSpeed, vibrate, setSound,
+    shake, hitStop, flash, floatText, stamp, stampIn, sparks, encounter, encounter2, bossIntro, reducedMotion, setSpeed, vibrate, setSound,
     get speed() { return S.speed; },
     _state: S,
   };

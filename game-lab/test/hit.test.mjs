@@ -48,8 +48,8 @@ await section('buildHotList：主熱點、子熱點、跟著人走、遮擋物�
   eq(['indierock', 'indiepop', 'blues'].map(k => hots.filter(h => /^rack:/.test(h.id) && h.parent === 'bin:' + k).length), [4, 4, 7], '後牆三櫃的封面（4＋4＋7）父熱點＝bin:indierock／bin:indiepop／bin:blues');
   eq([byId(hots, 'now').parent, byId(hots, 'cat').parent], ['counter', 'counter'], '櫃檯 now／cat 的父熱點＝counter');
   const occ = hots.filter(h => h.occluder).map(h => h.prop.type).sort();
-  eq(occ, ['plant', 'plant', 'shelving', 'stool'], '遮擋物＝沒有主熱點的站立道具（植物、凳子、高櫃；窗下矮櫃改成藍調櫃了；唱盤台第 A 波起是「對戰台」熱點）');
-  { const dk = byId(hots, 'deck'); ok(!!dk && dk.action === 'duel' && dk.label === '對戰台' && !dk.occluder, '唱盤台＝「對戰台」熱點（action duel；第 A 波 1：客人在這裡等你，點了走過去開打）', dk && [dk.action, dk.label]); }
+  eq(occ, ['plant', 'plant', 'shelving', 'stool', 'x21bench', 'x21sofa', 'x21table'], '遮擋物＝沒有主熱點的站立道具（植物、凳子、高櫃；窗下矮櫃改成藍調櫃了；唱盤台第 A 波起是「對戰台」熱點；v162 沙發、矮桌、工作檯——工作檯的熱點要一趟有 v17 才有）');
+  { const dk = byId(hots, 'deck'); ok(!!dk && dk.action === 'duel' && dk.label === '唱盤台' && !dk.occluder, '唱盤台熱點（action duel；第 A 波 1：客人在這裡等你，點了走過去開打）', dk && [dk.action, dk.label]); }
   ok(hots.filter(h => h.occluder).every(h => h.enabled === false && h.depth === h.prop.y), '遮擋物不能點、深度＝o.y');
   eq(byId(hots, 'poster-event').depth, -1, '沒有 follow 的 layout 熱點（公告）＝牆層 −1');
   eq(byId(hots, 'door').depth, -1, '門（牆層）＝−1');
@@ -177,6 +177,20 @@ await section('容錯只在沒命中時；點在植物上＝null；停用的前�
   eq(idOf(pick(hots, 200, 80, { enabled: onlyRack })), null, '只開 rack:*：窗下藍調櫃櫃身 → null');
   eq(idOf(pick(hots, 221, 163, { enabled: onlyRack })), 'now', '只開 rack:*／now：櫃檯正在放點得到');
   eq(idOf(pick(hots, 247, 195, { enabled: onlyRack })), null, '只開 rack:*／now：櫃檯正面 → null');
+});
+
+await section('v17 店裡多擺的東西（shop-props17.js）：沙發、檯燈、霓虹燈、店貓不擋手指；櫃子、木箱擺出來才點得到（店主 2026-12-26 補給 26、互動 10、11）', () => {
+  const X = ['x17cab', 'x17tri', 'x17sofa', 'x17lamp', 'x17neon', 'x17pet'], cp = () => JSON.parse(JSON.stringify(dip)), bare = cp(); bare.props = bare.props.filter(o => !X.includes(o.type));
+  eq(dip.props.filter(o => X.includes(o.type)).map(o => o.type).sort(), X.slice().sort(), '六樣都在 dip.json');
+  const map = (d, x17, o) => { const hs = DS.buildHotList(d, PROPS, Object.assign({}, S0, { state: { x17 } })), out = []; for (let y = 0; y < dip.size[1]; y++) for (let x = 0; x < dip.size[0]; x++) out.push(idOf(pick(hs, x, y, o))); return out; };
+  const diff = (A, B) => { const m = {}; A.forEach((v, i) => { if (v !== B[i]) { const k = v + '→' + B[i]; m[k] = (m[k] || 0) + 1; } }); return m; };
+  const base = map(bare, null), none = map(cp(), null), deco = map(cp(), { sofa: true, lamp: true, neon: true, pet: 1 });
+  eq(diff(base, none), {}, '什麼都沒擺：店裡每一格點到的跟以前一模一樣');
+  eq(diff(base, deco), {}, '擺了沙發、檯燈、霓虹燈、貓坐在腳邊：後面的櫃檯、對戰台、試聽機照樣點得到');
+  const full = map(cp(), { lock: { id: 'x', open: false, n: 1, label: 'a' }, tri: { done: false, label: 'b' } }), d = diff(base, full);
+  ok(Object.keys(d).every(k => /→x17-(cab|tri)$/.test(k)) && ['cab', 'tri'].every(k => full.filter(v => v === 'x17-' + k).length > 700), '櫃子、木箱擺出來：只多了它們自己點得到的那一塊', d);
+  const L2 = { lock: { id: 'x', open: false, n: 1, label: 'a' }, tri: { done: false, label: 'b' } }, d0 = diff(map(bare, null, { r: 0 }), map(cp(), L2, { r: 0 }));
+  eq(Object.keys(d0).sort(), ['null→x17-cab', 'null→x17-tri'], '……真的碰得到別的東西的地方一格都沒被蓋掉（只借走空地上的容錯）：' + JSON.stringify(d0));
 });
 
 await section('老闆熱點的深度跟著他的 y（站到箱子前面就擋住箱子）', () => {
@@ -338,7 +352,7 @@ try {
     const shop = mountL(dip);
     shop.put('o', 'counter', 'owner');
     const pts = shop.hotPoints(), v = shop.view();
-    const want = shop.hotspots().map(h => h.id);
+    const want = shop.hotspots().filter(h => h.rect[1] < v.y + v.h).map(h => h.id);   // v161 起店面往下加大：這個鏡頭（0–322）看不到的（穿衣鏡、衣架）沒有點
     eq(pts.map(p => p.id).sort(), want.slice().sort(), '每個啟用熱點都有一點（' + want.length + ' 個）');
     for (const p of pts) {
       const ax = Math.floor(p.x / v.scale), ay = Math.floor(p.y / v.scale) + v.y;   // fromEvent 的換算（host 與畫布同寬、左緣 0）

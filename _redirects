@@ -10,6 +10,11 @@
 /history       /   200
 /album-search  /   200
 
+# 品味生死鬥（店主 2027-01-01：「我是要換到 /pvp」）：網址 /pvp/，檔案在 game-lab/（相對路徑照原樣，存檔共用）
+/pvp           /pvp/            301
+/pvp.html      /pvp/            301
+/pvp/*         /game-lab/:splat 200
+
 # 收掉的舊功能：聽歌猜人（Akinator）已停用，帶去選片頁
 /guess         /#find   301
 /akinator      /#find   301

@@ -4,7 +4,7 @@
 //   環境變數（見 e2e-lib.mjs）：LAB_BASE／LAB_URL；LAB_SIZES（這支預設 390x664,375x548）；FAC_ONLY＝只跑這幾項（例 2,4）
 //
 // 數字與字照規格寫死（不從 content 讀數字，免得引擎跟資料一起錯也過；畫面字從 C.factions 讀，跟規格的字逐字比）：
-//   經典流「比」同色大 2 星以上扣整張、同色平手扣 1；冷門流「借」剋他一定剋得動、扣他那張、被剋多扣 1；異端流「拆」。
+//   經典流「比」同色大 2 星以上扣整張、同色平手扣 1；冷門流「借」剋他一定剋得動、扣他那張、被剋多扣 1；硬蕊流「拆」。
 //   第二招：吸血一場最多回 2；反傷被剋他也扣 2、一場最多 2 次。本派格每 5 級（Lv5、10、15、20…）第 4 格、佔那一級（不加屬性）；中繼點選秀不出。
 //   換一格（?fac=1&apex=1）：冷門 theirStar／pThr →「這手抓到他唬你，多扣 2。」
 //
@@ -13,7 +13,7 @@
 //      a 序章第一次挑（新存檔、?fac=1；猜錯今晚那張）：.lb-sheet.acepick.fac 三張派系卡、預設停冷門、冷門「新手推薦」、經典「前期較難」、異端不標；
 //        每張：名號「經典流・比」、軸「經 7」、一句定位、被動（黑）＋代價（灰）字＝C.factions、送的四張縮圖、「熟練 Lv1」；面板不捲、大鈕在畫面裡；
 //        390 寬三欄（點哪張選哪張）；375 寬一次一張（軌道比可視寬、真的滑一下＝換到下一張、三個點跟著亮）；挑冷門 →「就這一派」→ run.ace pearl、run.fac 有（createRun 帶 fac:true）
-//      b 換派（點老闆；冷門、經典解鎖，異端鎖）：沒有新手標；點（375＝點下方的點）鎖住的異端 → 選中的不變、異端 .peek、（390）說明那行「異端流還鎖著…」／（375）大鈕 .off 按了不關；
+//      b 換派（點老闆；冷門、經典解鎖，異端鎖）：沒有新手標；點（375＝點下方的點）鎖住的異端 → 選中的不變、異端 .peek、（390）說明那行「硬蕊流還鎖著…」／（375）大鈕 .off 按了不關；
 //        改挑經典 →「就這一派」→ run.ace hall、run.fac 還在、picks 空
 //   5  F5 序章那場沒有被動（接 1a：一路到序章對決）：run.fac 有、duel.p.fac 沒有、頂欄沒有一字圖示、打完整場每手 clash 沒有 fac、結果行沒有任何流派小字、沒有第一次那句、save.seen.facFirst 沒記
 //   2  F2 結果行（__lab.duelLab，經典、沒拿本派選項）：同色大 2 星那手 →「正面對決：扣整張 n」（n＝這手扣他的＝clash.toE）＋第一次那句（C.factions.hall.first）、
@@ -34,9 +34,11 @@
 //      到第 10 位後 Lv19 打贏 → Lv20 升級面板第 4 格本派照出
 //   每項最後看主控台 0 錯誤。任何 FAIL → exit 1。
 import { createRequire } from 'module';
-import { launch, newPage, SIZES as SIZES0, record, results, sleep, Q, SEED, jsClick, tapAt, tapReady, waitScreen, noScroll, scrollOk, openTitle, seedRun,
+import { launch, newPage as newPage0, SIZES as SIZES0, record, results, sleep, Q, SEED, jsClick, tapAt, tapReady, waitScreen, noScroll, scrollOk, openTitle, seedRun,
   prologueToDuel, passLoot, watchSay, longPress, infoOpen, closeInfo, answerBargain } from './e2e-lib.mjs';
 
+// ?fac=1（2026-11 的流派試做）在天賦樹開著時不再生效（ui.js facBoot）：這一支驗的是它自己，所以一律把天賦樹關掉
+const newPage = (b, w, h, o) => newPage0(b, w, h, Object.assign({ tree: '0' }, o || {}));
 const SIZES = process.env.LAB_SIZES ? SIZES0 : [[390, 664], [375, 548]];
 const ONLY = (process.env.FAC_ONLY || '').split(',').filter(Boolean).map(Number);
 const want = n => !ONLY.length || ONLY.includes(n);
@@ -53,11 +55,11 @@ const TIERS = ['hall', 'pearl', 'heresy'];
 
 // ---- 規格的字（SPEC-D §3.1、§3.9、§4.2、§6-3；寫死，跟 content 逐字比）----
 const SPEC = {
-  title: { hall: '經典流', pearl: '冷門流', heresy: '異端流' }, icon: { hall: '比', pearl: '借', heresy: '拆' },
+  title: { hall: '經典流', pearl: '冷門流', heresy: '硬蕊流' }, icon: { hall: '比', pearl: '借', heresy: '拆' },
   newbie: { pearl: '新手推薦', hall: '前期較難' },
   notes: { full: '正面對決：扣整張 {n}', tieCost: '平手算你輸 {n}', borrow: '借他的份量：扣他 {n}', underdog: '以小搏大：扣他 {n}', cCost: '被剋：多扣 {n}',
-    crit: '拆穿！多扣 {n}', crit2: '爆擊！多扣 {n}', heal: '回 {n} 聲望', loseCost: '比星輸：多扣 {n}', leech: '吸血：回 {n} 聲望', thorn: '反傷：他也扣 {n}' },
-  badge: '流派試做', badgeBoth: '流派＋頂點卡試做', pickTag: '本派', pickNote: '不加屬性', pickFirst: '這一級可以學一招本派的。',
+    crit: '拆穿！多扣 {n}', crit2: '爆音！多扣 {n}', heal: '回 {n} 聲望', loseCost: '比星輸：多扣 {n}', leech: '餘韻：回 {n} 聲望', thorn: '回授：他也扣 {n}' },
+  badge: '流派試做', badgeBoth: '流派＋頂點唱片試做', pickTag: '本派', pickNote: '不加屬性', pickFirst: '這一級可以學一招本派的。',
   swapTheirStar: '這手抓到他唬你，多扣 2。'
 };
 // 畫面字（content）
@@ -256,7 +258,7 @@ async function runSize(browser, w, h) {
       const r1 = await C(page, () => { const r = window.__lab.run; return r ? { ace: r.ace, fac: r.fac ? JSON.parse(JSON.stringify(r.fac)) : null, prologue: r.prologue } : null; });
       const w1 = [];
       if (!flag) w1.push('__lab.fac() 不是 true');
-      if (!up || !s0) w1.push('挑王牌面板沒出來');
+      if (!up || !s0) w1.push('挑名盤面板沒出來');
       else {
         if (!s0.fac) w1.push('不是派系卡（.acepick.fac）');
         if (s0.cards.length !== 3 || !s0.cards.every(c => c.fxc && c.cover)) w1.push(`派系卡 ${s0.cards.length} 張`);
@@ -468,7 +470,7 @@ async function runSize(browser, w, h) {
           if (!(x.cl.heal > 0) || !x.cl.notes.some(n => n && n.kind === 'leech' && n.text === t) || !x.dom.ns.some(s => s.replace(/・$/, '') === t)) w4.push(`吸血那手 ${J({ heal: x.cl.heal, notes: x.cl.notes, ns: x.dom.ns })}（要「${t}」）`);
           if (x.after.pHp - x.before.pHp !== x.cl.heal) w4.push(`聲望 ${x.before.pHp}→${x.after.pHp}（回 ${x.cl.heal}）`);
         }
-        if (after && (after.cl.notes.some(n => n && n.kind === 'leech') || after.dom.ns.some(s => s.indexOf('吸血') >= 0))) w4.push(`回滿之後還有吸血字 ${J(after.dom.ns)}`);
+        if (after && (after.cl.notes.some(n => n && n.kind === 'leech') || after.dom.ns.some(s => s.indexOf('餘韻') >= 0))) w4.push(`回滿之後還有吸血字 ${J(after.dom.ns)}`);
         const last = seq[seq.length - 1];
         if (!last || !last.facN || last.facN.leech > 2) w4.push(`facN ${J(last && last.facN)}`);
         if (!last || !last.left || last.left.leech !== 0) w4.push(`view.fac.left ${J(last && last.left)}`);
@@ -496,7 +498,7 @@ async function runSize(browser, w, h) {
         cs.slice(0, 3).forEach((x, k) => {
           const th = !!(x.cl.fac && x.cl.fac.thorn), dE = x.before.eHp - x.after.eHp;
           if (k < 2 && (!th || dE !== 2 || !x.dom.ns.some(s => s.replace(/・$/, '') === thornT))) w4b.push(`第 ${k + 1} 次被剋：反傷 ${th}、他 −${dE}、小字 ${J(x.dom.ns)}`);
-          if (k === 2 && (th || dE !== 0 || x.dom.ns.some(s => s.indexOf('反傷') >= 0))) w4b.push(`第 3 次被剋：反傷 ${th}、他 −${dE}、小字 ${J(x.dom.ns)}`);
+          if (k === 2 && (th || dE !== 0 || x.dom.ns.some(s => s.indexOf('回授') >= 0))) w4b.push(`第 3 次被剋：反傷 ${th}、他 −${dE}、小字 ${J(x.dom.ns)}`);
           if (!x.cl.fac || !x.cl.fac.cCost || !x.dom.ns.some(s => s.replace(/・$/, '') === cCostT)) w4b.push(`第 ${k + 1} 次被剋沒有「${cCostT}」${J(x.dom.ns)}`);
         });
         if (cs[0] && cs[0].dom.f1 !== X.pearl.first) w4b.push(`冷門第一次那句「${cs[0].dom.f1}」`);
@@ -673,7 +675,7 @@ async function runSize(browser, w, h) {
       const S = await stored(page);
       const w7 = [];
       if (t0.flag || t0.plate) w7.push(`沒旗標的標題 ${J(t0)}`);
-      if (!me || me.indexOf(fill(X.ui.mine, { list: '反傷' })) < 0) w7.push(`我的狀態 ${J(me)}`);
+      if (!me || me.indexOf(fill(X.ui.mine, { list: '回授' })) < 0) w7.push(`我的狀態 ${J(me)}`);
       if (!fought || !d0 || d0.fac !== 'pearl' || d0.thorn !== 2 || d0.chip !== SPEC.icon.pearl) w7.push(`對決 ${J(d0)}`);
       const k0 = r && r.cl && r.cl.fac ? (r.cl.fac.borrow ? 'borrow' : r.cl.fac.underdog ? 'underdog' : null) : null;
       if (!k0) w7.push(`剋他那手沒有借／以小搏大 ${J(r && r.cl)}`);

@@ -12,6 +12,7 @@
 # **2026-12-23 起連內部文件與工具腳本也不進網站**：原本 PROJECT_MEMORY.md（2.3 MB 的工作筆記）、
 # 全部規劃文件、`scripts/`（24 MB）與 `.claude/` 都能從 dipvinyl.tw 直接下載。
 # 前台沒有任何一頁會讀 .md／.mjs／.py，整類拿掉；要新增給網站讀的檔請用 .js／.json。
+# 遊戲的 `game-lab/dev`（草圖、測試台）、`test`、`tests`、`tools` 同理不進網站（2026-12-31；遊戲本身不讀這幾夾）。
 # `data/` 底下只拿掉前台沒有任何程式會讀的產線中間檔（逐檔 grep 過），`data/shop/print/` 是印刷檔，留著。
 set -euo pipefail
 
@@ -42,6 +43,10 @@ tar -c \
   --exclude=./scripts \
   --exclude=./functions \
   --exclude=./play-demo \
+  --exclude=./game-lab/dev \
+  --exclude=./game-lab/test \
+  --exclude=./game-lab/tests \
+  --exclude=./game-lab/tools \
   --exclude=./.claude \
   --exclude=./.gitignore \
   --exclude=./.assetsignore \
@@ -101,7 +106,7 @@ if [ -n "$BIG" ]; then
 fi
 
 # 守門二：網站的必要檔案一個都不能少。少了任何一個就是排除清單寫錯了，當場擋下來。
-MUST="index.html records/index.html tune/index.html site.css dip-pixel.css tune/cubic11/Cubic_11.woff2 tune/cubic11/dip-px.woff2 tune/cubic11/dip-px-kr.woff2 fonts/space-mono.css fonts/space-mono-400.woff2 fonts/read.css fonts/read/118.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js dip-bandcamp.js data/bandcamp-ok.json sitemap.xml robots.txt og-home.png og-records.png og-pvp.png og-map.png
+MUST="index.html records/index.html tune/index.html site.css dip-pixel.css tune/cubic11/Cubic_11.woff2 tune/cubic11/dip-px.woff2 tune/cubic11/dip-px-kr.woff2 fonts/space-mono.css fonts/space-mono-400.woff2 fonts/read.css fonts/read/118.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js dip-bandcamp.js data/bandcamp-ok.json sitemap.xml robots.txt og-home.png og-records.png og-pvp.png game-lab/index.html og-map.png
 data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
  manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
 seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-sky.js dip-sky-play.js dip-tune.js tune-lab/index.html

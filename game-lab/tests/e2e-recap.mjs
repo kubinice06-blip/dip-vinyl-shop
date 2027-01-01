@@ -1,5 +1,5 @@
 // game-lab/tests/e2e-recap.mjs：上一手細節（店主 11-17「上一場發生了什麼事的細節還是來不及看清楚，一閃就沒了，怎麼辦」；scratchpad v5/recap DESIGN）
-//   ① 揭曉後停住等點 ② 點上一手小列＝上一手詳情 ③ 頂欄「紀錄」＝這場每一手一行、打完在結算畫面也看得到。
+//   ① 揭曉後停住等點 ② 上一手詳情（11-17 點上一手小列開；12-10 店主試玩回饋三起小列點一下＝那張的唱片資訊，詳情從「紀錄」的列表進） ③ 頂欄「紀錄」＝這場每一手一行、打完在結算畫面也看得到。
 //   需要靜態伺服器：cd <repo 根> && python3 -m http.server 8765
 //   LAB_BASE=http://localhost:8765 LAB_SIZES=390x664,375x548 node game-lab/tests/e2e-recap.mjs
 // 每個尺寸（預設 390x664、375x548）：
@@ -7,12 +7,12 @@
 //      停住後 500 ms 內的點擊不算；點盤面（他那一塊）→ 換手（T_GO 約 220 ms＋輪詢）、手數 +1、'settled' 在放行後才發
 //   R2 停住中按住大格封面＝唱片資訊（slot-e），關掉後照樣停著；點盤面外的舞台＝放行；Enter＝放行
 //   R2b 停住中點大格封面（他那張、你那張）＝放行、不開唱片資訊；點兩張中間的縫（觸控校正）＝放行（審查 11-17：「點一下繼續」最自然點的就是畫面正中）
-//   R6 上一手詳情：第 4 手點小列他那張＝「第 3 手」面板（蓋住整個盤面）：雙方唱片（aria 的藝人《專輯》＝log 的 eId／pId）、屬性與星＝log、提示原句＝hintOf(log.line)、
+//   R6 上一手詳情：第 4 手點小列他那張／你那張＝那張的唱片資訊（last-e／last-p；不開面板、不換手）；頂欄「紀錄」→ 點第 3 手＝「第 3 手」面板（蓋住整個盤面）：雙方唱片（aria 的藝人《專輯》＝log 的 eId／pId）、屬性與星＝log、提示原句＝hintOf(log.line)、
 //      結果框的字＝那手 clash 事件的 clashText（debug().hands 的 ct）、打完的聲望＝log pHp／eHp；‹ › 走到頭 disabled；面板裡點封面＝唱片資訊（recap-e）；
 //      ✕ 關掉、Esc 關掉；打開的手牌照樣打開
 //   R8 這場紀錄：頂欄「紀錄」第 1 手揭曉前沒有、揭曉後才有；列數＝已揭曉手數；揭曉前（出牌後 150 ms）打開不含這一手；每列扣分＝log toE／toP；點一列＝那手詳情
 //   R10 版面：詳情、紀錄不捲（.rc-bd 不溢出）、面板在畫面裡、列 ≥44 高、按鈕命中區 ≥40；頂欄名字不被「紀錄」擠到截斷；⏸ 選單不捲
-//   R5 最後一手也停：KO 那手停住時沒有大章、'over' 沒發；點了才出大章、duelLab.ended 有值
+//   R5 最後一手也停：KO 那手停住時沒有大章、'over' 沒發；點了才出大章；大章也停住等點（12-10 店主試玩回饋六），再點一下 duelLab.ended 才有值
 //   R3 ⏸「揭曉後自動換手」：預設關、點了變開、存進存檔（localStorage）；開＝一般手約 2 秒自己換手、不停；停住中打開＝關選單就放行；關回去又會停
 //   R4 相容：?fast=1、autoplay、duelLab 預設（沒給 hold）都不停
 //   R9 結算（真的一趟：種存檔 autoNext:false）：對決中停住、紀錄 2 列；R11 第 3 手重新整理：小列＝第 2 手、紀錄 2 列跟重整前一字不差；
@@ -21,7 +21,7 @@
 // 只跑一次（390x664）：R7 不洩漏（半指、不露那手：面板只有 clashText 的字，不露那手沒有「唬」「照實」「看穿」、沒有籤；不寫他藏起來的計畫色）
 // 每一項印 PASS／FAIL；任何 FAIL → exit 1。LAB_SHOTS＝目錄 → 另存截圖（deviceScaleFactor 2）：揭曉後停住、上一手詳情、這場紀錄、結算畫面的紀錄
 import fs from 'fs';
-import { launch, newPage, record, results, sleep, hitPoint, openTitle, seededContinue, waitScreen, duelReady, jsClick, advanceUntil, longPress, URL0 } from './e2e-lib.mjs';
+import { launch, newPage, record, results, sleep, hitPoint, openTitle, seededContinue, waitScreen, duelReady, jsClick, advanceUntil, longPress, passStamp, URL0 } from './e2e-lib.mjs';
 
 const SIZES = (process.env.LAB_SIZES || '390x664,375x548').split(',').filter(Boolean).map(s => s.split('x').map(Number));
 const SHOTS = process.env.LAB_SHOTS ? process.env.LAB_SHOTS.replace(/\/+$/, '') + '/' : null;
@@ -51,6 +51,14 @@ const dbg = page => page.evaluate(() => { const d = window.DipLabDuel.debug(); r
 const infoOpen = (page, ms = 3000) => page.waitForSelector('#cardInfoMask', { timeout: ms }).then(() => true, () => false);
 async function closeInfo(page) { await page.evaluate(() => { const b = document.querySelector('#ciClose'); if (b) b.click(); }); await page.waitForSelector('#cardInfoMask', { state: 'detached', timeout: 2000 }).catch(() => {}); await sleep(200); }
 async function shot(page, name) { if (SHOTS) await page.screenshot({ path: SHOTS + name }); }
+// 上一手詳情的入口（12-10 店主試玩回饋三起）：頂欄「紀錄」→ 列表裡點那一手（上一手小列點一下改成開那張的唱片資訊）
+async function openHand(page, n) {
+  await jsClick(page, '#top [data-a=recap]');
+  await page.waitForSelector('.dl .dl-rc', { timeout: 3000 }).catch(() => {});
+  await sleep(150);
+  await page.evaluate(n => { const b = document.querySelector(`.dl .dl-rc .rc-row[data-rc-n="${n}"]`); if (b) b.click(); }, n);
+  await sleep(250);
+}
 // 面板的內容（.dl-rc：盤面裡或 modal 裡）
 const panelOf = (page, root = '.dl') => page.evaluate(root => {
   const el = document.querySelector(root + ' .dl-rc'); if (!el) return null;
@@ -165,12 +173,21 @@ async function runSize(browser, w, h) {
       await sleep(350);
       const open0 = (await dbg(page)).open;
       await page.evaluate(() => { window.__ev.length = 0; });
+      // 點小列他那張＝他那張的唱片資訊（last-e）、不開詳情面板、關掉後還是第 4 手（12-10 回饋三）
+      const lpE = { n0: (await dbg(page)).n };
       await tapSel(page, '.dl .lastplay .lp.e');
-      await page.waitForSelector('.dl .dl-rc', { timeout: 3000 }).catch(() => {});
-      await sleep(300);
+      lpE.info = await infoOpen(page);
+      lpE.ev = await page.evaluate(() => window.__ev.filter(e => e[0] === 'info').map(e => e[1]));
+      lpE.card = await page.evaluate(() => { const d = window.__lab.rawDuel() || window.__lab.duelLab.duel, L = d.log.find(x => x.n === 3), b = document.querySelector('.dl .lastplay .lp.e'); return { want: L && L.eId, got: b && b.dataset.card }; });
+      lpE.panel = !!(await page.$('.dl .dl-rc'));
+      if (lpE.info) await closeInfo(page);
+      lpE.n1 = (await dbg(page)).n;
+      await page.evaluate(() => { window.__ev.length = 0; });
+      await openHand(page, 3);
       const P3 = await panelOf(page), X3 = await expectHand(page, 3);
       await shot(page, `${size}-2-detail.png`);
       const w6 = checkHand(P3, X3);
+      if (!lpE.info || lpE.ev.join() !== 'last-e' || lpE.panel || lpE.card.want !== lpE.card.got || lpE.n0 !== 4 || lpE.n1 !== 4) w6.push('點小列他那張不是只開唱片資訊：' + short(lpE));
       if (P3 && (P3.n !== 3 || !/^第 3 手／6/.test(P3.title))) w6.push(`標題「${P3.title}」第 ${P3.n} 手`);
       if (P3 && !(P3.rect.t === P3.host.t && P3.rect.b === P3.host.b && P3.rect.w === P3.host.w)) w6.push('沒蓋住整個盤面 ' + short([P3.rect, P3.host]));
       // 唱片資訊（面板裡點他那張）
@@ -190,15 +207,22 @@ async function runSize(browser, w, h) {
       // ✕
       await page.evaluate(() => document.querySelector('.dl .dl-rc [data-rc=x]').click()); await sleep(200);
       const x1 = await dbg(page);
-      // Esc（點小列你那張開、Esc 關）
+      // 點小列你那張＝你那張的唱片資訊（last-p），不開面板
+      await page.evaluate(() => { window.__ev.length = 0; });
       await tapSel(page, '.dl .lastplay .lp.p');
-      await page.waitForSelector('.dl .dl-rc', { timeout: 3000 }).catch(() => {});
+      const okLp = await infoOpen(page);
+      const evLp = await page.evaluate(() => window.__ev.filter(e => e[0] === 'info').map(e => e[1]));
+      const rcLp = !!(await page.$('.dl .dl-rc'));
+      if (okLp) await closeInfo(page);
+      if (!okLp || evLp.join() !== 'last-p' || rcLp) w6.push(`點小列你那張：唱片資訊 ${okLp}（${evLp.join(',')}）、面板 ${rcLp}`);
+      // Esc（頂欄「紀錄」→ 第 3 手開、Esc 關）
+      await openHand(page, 3);
       const P3p = await panelOf(page);
       await page.keyboard.press('Escape'); await sleep(250);
       const x2 = await dbg(page);
       if (x1.recap || x2.recap || !P3p || P3p.n !== 3) w6.push('✕／Esc 沒關（' + short([x1.recap, x2.recap, P3p && P3p.n]) + '）');
       if (open0 !== 1 || x1.open !== 1 || x2.open !== 1) w6.push(`手牌 ${open0} → ${x1.open} → ${x2.open}`);
-      record('R6', size, !w6.length, `${w6.join('；') || 'ok'}；第 3 手：提示「${P3 && P3.hint}」｜${P3 && P3.whoE}｜${P3 && P3.whoP}｜${P3 && P3.v1 || ''}｜${P3 && P3.v2}｜${P3 && (P3.v3 || '')}｜${P3 && P3.notes.join('・')}｜${P3 && P3.hp}`);
+      record('R6', size, !w6.length, `${w6.join('；') || 'ok'}；點小列他那張 → 唱片資訊（${lpE.ev.join(',')}）、你那張 → （${evLp.join(',')}）；「紀錄」→ 第 3 手：提示「${P3 && P3.hint}」｜${P3 && P3.whoE}｜${P3 && P3.whoP}｜${P3 && P3.v1 || ''}｜${P3 && P3.v2}｜${P3 && (P3.v3 || '')}｜${P3 && P3.notes.join('・')}｜${P3 && P3.hp}`);
       // R10 詳情的版面
       const L6 = await page.evaluate(() => {
         const out = [];
@@ -336,9 +360,13 @@ async function runSize(browser, w, h) {
       await tapSel(page, '.dl .dl-e .nmrow');
       const okK = await page.waitForFunction(() => !!document.querySelector('.dl .kost.on'), null, { timeout: 4000 }).then(() => true, () => false);
       const ms = Date.now() - t0;
+      // 12-10 店主試玩回饋六：大章也停住等點（他打完那一句不用讀秒收掉）——2 秒後還沒打完；再點一下才往下
+      await sleep(2000);
+      const S2 = await page.evaluate(() => ({ wait: !!document.querySelector('.dl .kost.on.wait'), ended: !!window.__lab.duelLab.ended, over: window.__ev.filter(e => e[0] === 'over').length }));
+      const taps = await passStamp(page);
       const okE = await page.waitForFunction(() => !!window.__lab.duelLab.ended, null, { timeout: 15000 }).then(() => true, () => false);
-      const ok = okW && !S.kost && S.over === 0 && !S.ended && S.hold === 'tap' && okK && okE;
-      record('R5', size, ok, `KO 那手停住 ${okW}：2 秒後大章 ${S.kost}、over ${S.over}、ended ${!!S.ended}；點了 ${ms} ms 出大章 ${okK}、打完 ${okE}`);
+      const ok = okW && !S.kost && S.over === 0 && !S.ended && S.hold === 'tap' && okK && S2.wait && !S2.ended && S2.over === 1 && taps === 1 && okE;
+      record('R5', size, ok, `KO 那手停住 ${okW}：2 秒後大章 ${S.kost}、over ${S.over}、ended ${!!S.ended}；點了 ${ms} ms 出大章 ${okK}；大章停住 ${S2.wait}（2 秒後 over ${S2.over}、ended ${S2.ended}）；再點 ${taps} 下 → 打完 ${okE}`);
     } catch (e) { record('R5', size, false, 'error ' + e.message); }
     await ctx.close();
   }
@@ -429,12 +457,12 @@ async function runReal(browser, w, h) {
     const strip = await page.evaluate(() => { const d = window.__lab.rawDuel(), L = d.log[d.log.length - 1], lp = document.querySelector('.dl .lastplay'); return { n: window.DipLabDuel.debug().n, e: (lp.querySelector('.lp.e') || { dataset: {} }).dataset.card, p: (lp.querySelector('.lp.p') || { dataset: {} }).dataset.card, want: [L.eId, L.pId], hidden: lp.hidden }; });
     const linkR = await page.evaluate(() => { const b = document.querySelector('#top [data-a=recap]'); return !!b && !b.hidden; });
     const PR = await listIn();
-    await tapSel(page, '.dl .lastplay .lp.e'); await sleep(300);
+    await openHand(page, 2);
     const PD = await panelOf(page);
     await page.evaluate(() => { const b = document.querySelector('.dl .dl-rc [data-rc=x]'); if (b) b.click(); }); await sleep(200);
     const rowsT = P => P ? P.rows.map(r => r.text).join(' ／ ') : null;
     const ok11 = !!PA && PA.rows.length === 2 && strip.n === 3 && !strip.hidden && strip.e === strip.want[0] && strip.p === strip.want[1] && linkR && rowsT(PR) === rowsT(PA) && PD && PD.n === 2;
-    record('R11', size, ok11, `第 3 手重新整理：第 ${strip.n} 手、小列 ${strip.e}／${strip.p}（log 第 2 手 ${strip.want.join('／')}）；「紀錄」${linkR}；重整前後列表一樣 ${rowsT(PR) === rowsT(PA)}（${rowsT(PA)}）；點小列 → 第 ${PD && PD.n} 手`);
+    record('R11', size, ok11, `第 3 手重新整理：第 ${strip.n} 手、小列 ${strip.e}／${strip.p}（log 第 2 手 ${strip.want.join('／')}）；「紀錄」${linkR}；重整前後列表一樣 ${rowsT(PR) === rowsT(PA)}（${rowsT(PA)}）；「紀錄」點第 2 手 → 第 ${PD && PD.n} 手`);
     // 打贏 → 領獎畫面
     const fid1 = await page.evaluate(() => window.__lab.rawDuel().e.id);
     await page.evaluate(() => window.__lab.forceWin());
@@ -500,6 +528,7 @@ async function runReal(browser, w, h) {
       await sleep(800);
       const kost0 = await page.evaluate(() => !!document.querySelector('.dl .kost.on'));
       await tapSel(page, '.dl .dl-e .nmrow');
+      await passStamp(page);                              // 大章也停住等點（12-10 回饋六）
       const okSc = await waitScreen(page, 'scene', 20000);
       await sleep(600);
       const scLink = await page.evaluate(() => !!document.querySelector('#top [data-a=recap]'));

@@ -1,0 +1,5 @@
+import { launch, newPage, openTitle, Q, SEED, seedRun, sleep } from '/home/user/dip-vinyl-shop/game-lab/tests/e2e-lib.mjs';
+const b=await launch(),{page}=await newPage(b,393,671,{v9:'1',v16:'1',v17:'1',hints:'0',title:'1',dpr:3,room:'new'});page.on('pageerror',e=>console.log(String(e)));
+const fs=await import('fs');await page.route('**/shop-props21.js*',r=>r.fulfill({contentType:'text/javascript',body:fs.readFileSync('/home/user/dip-vinyl-shop/game-lab/shop-props21.js','utf8')+fs.readFileSync('/tmp/claude-0/s/913273823859/scratchpad/v28/inside-patch.js','utf8')+';DipShop.O34.PROPS.bang.draw=function(){};DipShop.O34.PROPS.bang.glow=null;'}));await openTitle(page,Q(''));await seedRun(page,{v7:'1',v9:'1',ace:'hall',runNo:2,autoNext:false,seedKey:SEED,pos:12,money:1000,seen:{night:true,glass:true,guide:true}});await openTitle(page,Q(''));
+await page.evaluate(()=>{ (document.querySelector('[data-a=cont]')||document.querySelector('[data-a=push]')).click();});
+await sleep(7000);console.log(await page.evaluate(()=>window.__lab.screen()));await page.screenshot({path:'/tmp/claude-0/s/913273823859/scratchpad/v28/in2.png'});await b.close();

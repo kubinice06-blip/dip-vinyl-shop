@@ -51,7 +51,7 @@ import path from 'path';
 import zlib from 'zlib';
 import { fileURLToPath } from 'url';
 import { createRequire } from 'module';
-import { launch, newPage, openTitle, Q, URL0, SIZES, record, results, sleep, jsClick, waitScreen, duelReady, resolveHands, ALLOWED_LS, prologueToDuel, advanceUntil, passLoot } from './e2e-lib.mjs';
+import { launch, newPage, openTitle, Q, URL0, SIZES, record, results, sleep, jsClick, waitScreen, duelReady, retryDuel, resolveHands, ALLOWED_LS, prologueToDuel, advanceUntil, passLoot } from './e2e-lib.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -97,7 +97,7 @@ const BASE7 = (o = {}) => Object.assign({ v: 7, seen: { night: true, apexPick: t
   tutorialDone: true, prologueDone: true, lastAce: 'pearl', lastBargain: null, bring: null, want: [] }, o);
 // 非序章的 run：挑好特價箱（不然來客一進去先開特價區）
 function newRun(o) {
-  const r = E.newRun(C, Object.assign({ runNo: 1, ace: 'pearl', prologue: false, relics: [], want: [] }, o));
+  const r = E.newRun(C, Object.assign({ runNo: 1, ace: 'pearl', prologue: false, relics: [], want: [], v16: false }, o));
   r.tut = false;
   if (!o.prologue) { const ch = E.bargainPolicy(r, C); if (ch) E.choose(r, C, ch); }
   return r;
@@ -319,7 +319,7 @@ async function P3(w, h, size) {
       got.push(ok);
       if (!ok) record('P3-' + name, size, false, `收到 ${JSON.stringify(r.bring)}（要 ${JSON.stringify(exp)}）、存檔 ${JSON.stringify(r.stored)}、小鍵 ${JSON.stringify(r.bk)}、網址 ${r.url}、吐司 ${JSON.stringify(r.toast)}`);
     }
-    record('P3-1', size, got.every(Boolean) && !errs(page).length, `?card= ${cases.length} 種寫法（" ' 中文 空白 +編碼 +沒編碼 %編碼 %沒編碼 & 大小寫 舊slug 不在卡池 王牌）全對 ${got.filter(Boolean).length}／${cases.length}；${errTxt(page)}`);
+    record('P3-1', size, got.every(Boolean) && !errs(page).length, `?card= ${cases.length} 種寫法（" ' 中文 空白 +編碼 +沒編碼 %編碼 %沒編碼 & 大小寫 舊slug 不在卡池 名盤）全對 ${got.filter(Boolean).length}／${cases.length}；${errTxt(page)}`);
     // 主站那行產生的連結
     const mOk = [];
     for (const id of MAIN_CASES) {
@@ -408,7 +408,9 @@ async function P5(w, h, size) {
   const r0 = newRun({ seedKey: 'p5-' + size, runNo: 1, ace: 'pearl' });
   const { ctx, page } = await fresh(w, h);
   try {
-    await seedLS(page, BASE7({ run: r0 }));
+    //   v8.2 S3（dev/v8/build/MAIN.md 第三輪；NOTES-U6）：一位只講一則「第一次」的話，盲選（第 2 位起）排在 lotHint 前；
+    //   這一項量的是 lotHint，所以盲選、委託先記成看過（順延本身 e2e-v8 U30／U34 量）；v143：打贏第 1 位回來那句（hpCarry）也排在它前面，同樣先記成看過（e2e-v12-h S01 量）
+    await seedLS(page, BASE7({ run: r0, seen: { night: true, apexPick: true, aceSwap: true, counterSell: true, unlockHint: true, v8blind: true, v8ask: true, hpCarry: true } }));
     await openTitle(page, Q());
     await contNight(page);
     await sleep(3500);
@@ -872,7 +874,7 @@ async function P1e(w, h, size) {
       const menu = await advanceUntil(page, () => !!document.querySelector('.lb-dq .lb-dqopt[data-i="0"]'), null, 25000);
       await sleep(400);
       await jsClick(page, '.lb-dq .lb-dqopt[data-i="0"]');
-      const duel = await waitScreen(page, 'duel', 20000);
+      const duel = await retryDuel(page) && await waitScreen(page, 'duel', 20000);
       await sleep(500);
       const b = await page.evaluate(() => { const R = window.__lab.run; return { eid: R.duelEnemy || (R.duel && R.duel.e.id), pos: R.pos, bins: R.shop.bins, deck: R.duel ? R.duel.e.deckIds.slice() : null }; });
       const pinOk = !!oldIds && !!a.rd && a.rd.pos === 3 && a.rd.id === eid && sameJ(a.rd.ids, oldIds) && !!b.deck && sameJ(b.deck.slice(0, oldIds.length), oldIds);
@@ -931,7 +933,7 @@ async function P1f(w, h, size) {
   } finally { await ctx.close(); }
 }
 async function P1g(w, h, size) {
-  const r = E.newRun(C, { seedKey: '20261110', runNo: 1, ace: 'hall', prologue: true, relics: [], want: [] });
+  const r = E.newRun(C, { seedKey: '20261110', runNo: 1, ace: 'hall', prologue: true, relics: [], want: [], v16: false });
   const shelf = {}; (C.gifts.hall || []).forEach(id => { shelf[id] = { at: '20261110#1', seen: false, own: true, src: 'gift' }; });
   shelf[ACE.hall] = { at: '20261110#1', seen: false, own: true, src: 'start' };
   const v6 = toOld(BASE7({ run: r, shelf, prologueDone: false, tutorialDone: false, runs: [], lastAce: 'hall', seen: {} })); v6.v = 6; delete v6.run.shop.lot; delete v6.run.want;
@@ -960,7 +962,7 @@ async function P1g(w, h, size) {
   } finally { await ctx.close(); }
 }
 async function P2(w, h, size) {
-  const r = E.newRun(C, { seedKey: '20261106', runNo: 3, ace: 'heresy', prologue: false }); E.choose(r, C, E.bargainPolicy(r, C)); E.jumpTo(r, C, 7); r.aceWon = true;
+  const r = E.newRun(C, { seedKey: '20261106', runNo: 3, ace: 'heresy', prologue: false, v16: false }); E.choose(r, C, E.bargainPolicy(r, C)); E.jumpTo(r, C, 7); r.aceWon = true;
   delete r.want; if (r.shop) delete r.shop.lot;
   const known = C.enemies.copycat.deck[0];
   const s = { v: 5, seen: { night: true, apexPick: true }, learned: {}, settings: { fastAnim: false, sound: false }, player: null, run: r,
@@ -978,7 +980,7 @@ async function P2(w, h, size) {
     const ok = oldN > 0 && m.v === 8 && slugHits(m.raw).length === 0 && m.cont && !!m.shelf[known] && !own(known) && C.gifts.hall.every(id => own(id, 'gift')) && C.gifts.heresy.every(id => own(id, 'gift')) &&
       own(boss1, 'boss') && own(bossRun, 'boss') && own(ACE.heresy) && Object.keys(m.shelf).every(k => k.includes('|')) && !errs(page).length;
     record('P2', size, ok, `v5（${oldN} 個舊 slug）→ v ${m.v}、剩 ${slugHits(m.raw).length}；認識 ${known} 沒擁有 ${!own(known)}；殿堂／異端送的 src gift ${C.gifts.hall.every(id => own(id, 'gift')) && C.gifts.heresy.every(id => own(id, 'gift'))}；` +
-      `藏家王牌 ${boss1}／${bossRun} src boss ${own(boss1, 'boss') && own(bossRun, 'boss')}；lastAce 那派 ${own(ACE.heresy)}；鍵全是 catalogId ${Object.keys(m.shelf).every(k => k.includes('|'))}；${errTxt(page)}`);
+      `藏家名盤 ${boss1}／${bossRun} src boss ${own(boss1, 'boss') && own(bossRun, 'boss')}；lastAce 那派 ${own(ACE.heresy)}；鍵全是 catalogId ${Object.keys(m.shelf).every(k => k.includes('|'))}；${errTxt(page)}`);
   } finally { await ctx.close(); }
 }
 async function P11(w, h, size) {
@@ -1075,10 +1077,11 @@ async function P13(w, h, size) {
     await page.evaluate(() => { document.querySelector('.lb-page .lb-scroll').scrollTop = 0; });
     const info = await page.evaluate(() => { const cv = document.querySelector('.lb-wall.known .lb-cv[data-cid]'); if (!cv) return false; cv.click(); return true; }) && await page.waitForSelector('#cardInfoMask', { timeout: 2500 }).then(() => true, () => false);
     record('P13', size, a.own === 120 && a.known === 120 && !!a.h && +a.h[1] === nKnown && b.own === nOwn && b.known === nKnown && b.more === 0 && c.known === 1 && c.own === nOwn && info && !errs(page).length,
-      `開頁 我的收藏 ${a.own}／認識過 ${a.known} 張（標題 ${a.h && a.h[1]}）→ 捲到底 ${b.own}／${b.known}（要 ${nOwn}／${nKnown}）→ 切王牌 認識 ${c.known}、收藏 ${c.own}；點封面開唱片資訊 ${info}；${errTxt(page)}`);
+      `開頁 我的收藏 ${a.own}／認識過 ${a.known} 張（標題 ${a.h && a.h[1]}）→ 捲到底 ${b.own}／${b.known}（要 ${nOwn}／${nKnown}）→ 切名盤 認識 ${c.known}、收藏 ${c.own}；點封面開唱片資訊 ${info}；${errTxt(page)}`);
   } finally { await ctx.close(); }
 }
 // P14 對決複本的封面（驗收）：媒體 404 時開打（存檔裡他那副牌的精選新卡沒有封面）→ 重新整理、媒體正常 → 繼續打（真點出牌）→ 他出那幾張時畫封面、不是專輯名字卡
+const PX1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
 async function P14(w, h, size) {
   const r = newRun({ seedKey: '20261107', runNo: 2, ace: 'pearl' }); E.jumpTo(r, C, 4);
   const eid = r.order[r.idx], pool = E.guestDef(r, C, eid, r.pos).deck.filter(c => C.cards[c.id].pool).map(c => c.id);
@@ -1087,6 +1090,8 @@ async function P14(w, h, size) {
   try {
     let block = true;
     await page.route(/cards-media\.json/, rt => block ? rt.fulfill({ status: 404, body: '' }) : rt.continue());
+    // 封面圖是外部網域的（下載失敗＝duel.js 換成名字卡，那是對的）：這條只看「資料接上了沒」，圖一律回一張 1×1，不受網路影響
+    await page.route(u => u.origin !== new URL(Q()).origin, rt => rt.request().resourceType() === 'image' ? rt.fulfill({ status: 200, contentType: 'image/png', body: PX1 }) : rt.fallback());
     await seedLS(page, BASE7({ run: r, seen: Object.assign(BASE7().seen, { lotHint: true, lotAll: true }) }));
     await openTitle(page, Q());
     await contNight(page); await sleep(500);
@@ -1106,7 +1111,7 @@ async function P14(w, h, size) {
       while (Date.now() - t0 < 8000) { if (await page.$('[data-tut="card-0"]')) { ok = true; break; } await sleep(200); }
       if (!ok) break;
       await jsClick(page, '[data-tut="card-0"]'); await sleep(350);
-      if (!(await jsClick(page, '[data-tut^="chip-0-"].top') || await jsClick(page, '[data-tut^="chip-0-"]'))) break;
+      if (!(await jsClick(page, '[data-tut^="chip-0-"].top') || await jsClick(page, '[data-tut^="chip-0-"]') || await jsClick(page, '.dl.v9open .v9o .v9go'))) break;   // 新牌桌（v9）：打開之後按「出這張」
       hands++; await sleep(2600);
     }
     const cv = await page.evaluate(() => window.__cv);

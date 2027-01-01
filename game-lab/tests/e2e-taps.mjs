@@ -196,7 +196,7 @@ async function runScreen(browser, w, h, screenName) {
       const t0 = Date.now();
       const lbl = await page.waitForFunction(() => { const e = document.querySelector('.ds-label.tap'); return e && e.textContent; }, null, { timeout: 300 }).then(hd => hd.jsonValue(), () => null);
       const dt = Date.now() - t0;
-      const want = S.hots.find(x => x.id === id).label;
+      const want = await page.evaluate(([id, on]) => { const E = window.DipLabEngine, r = window.__lab.run, U = ((window.DipLabContent.v16 || {}).ui || {}).wall || {}; return E.wallOf && (r ? E.wallOf(r) : U.name && on) ? { 'bin:picks': U.name, 'bin:feature': U.name2 }[id] || null : null; }, [id, !['0', 'false', 'off'].includes(process.env.LAB_V16 || '0')]) || S.hots.find(x => x.id === id).label;   // v16 起的牆：兩面牌子換過名字
       const minGold = Math.max(20, Math.round((clip.width + clip.height) * 0.5));
       gold.push(id.replace('bin:', '') + ' ' + before + '→' + during);
       if (during - before < minGold) bad5.push(id + ' 按下 50 ms 金色像素 ' + before + '→' + during + '（要多 ≥' + minGold + '）');

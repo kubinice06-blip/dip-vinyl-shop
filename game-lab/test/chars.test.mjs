@@ -29,7 +29,11 @@ const I = CH._internal;
 let pass = 0, fail = 0; const fails = [];
 function ok(cond, name, info) { if (cond) pass++; else { fail++; fails.push(name + (info !== undefined ? ' :: ' + (typeof info === 'string' ? info : JSON.stringify(info)) : '')); } }
 function eq(a, b, name) { const A = JSON.stringify(a), B = JSON.stringify(b); ok(A === B, name, A + ' !== ' + B); }
-async function section(name, fn) { const f0 = fail; try { await fn(); } catch (e) { fail++; fails.push(name + ' threw: ' + (e.stack || e)); } console.log((fail === f0 ? 'ok  ' : 'FAIL') + ' ' + name); }
+const ONLY = process.env.CHARS_ONLY ? process.env.CHARS_ONLY.split(',') : null;   // CHARS_ONLY=6,6c：只跑那幾段（分開平行跑比較快）
+const OLD = {'hair':['neat','bob','spike','long','sidepart','curtain','buzz','mohawk','bald','mullet','bun','ponytail','twintails','bangs','wavy','afro','curly'],'hat':['none','cap','capback','trucker','beanie','pompom','bucket','beret','fedora','tophat','bandana','phones','bigphones','neckphones','crown'],'glasses':['none','classic','round','square','browline','sunglasses','monocle'],'facial':['none','beard','mustache','goatee','stubble','sideburns'],'top':['tee','graphic','tank','stripe','hoodie','sweater','flannel','jacket','suit','apron'],'bottom':['pants','jeans','slim','shorts','skirt','longskirt','overalls'],'neck':['none','scarf','longscarf','bowtie','necklace'],'bag':['none','recordbag','tote','crossbag','backpack']};   // v160 之前就有的零件：一格都不能動（隨機人不算進來：新零件會換掉抽到的人）
+const oldOnly = s => { const o = Object.assign({}, s); Object.keys(OLD).forEach(f => { if (o[f] && !OLD[f].includes(o[f])) delete o[f]; }); return o; };   // v160 的新零件很多是細畫的（不是一格一格）
+const bare = s => { const o = Object.assign({}, s); Object.keys(CH.DEF20).forEach(k => delete o[k]); return CH.normalize(o); };   // 拿掉 v160 的表情、花紋、小東西（它們畫得比一格細）
+async function section(name, fn) { if (ONLY && !ONLY.includes(name.split(' ')[0])) return; const f0 = fail; try { await fn(); } catch (e) { fail++; fails.push(name + ' threw: ' + (e.stack || e)); } console.log((fail === f0 ? 'ok  ' : 'FAIL') + ' ' + name); }
 const CJK = /[㐀-鿿]/;
 const hex6 = h => { h = String(h).replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); return '#' + h.toLowerCase(); };
 
@@ -122,7 +126,7 @@ await section('3 NPC＝roguelike SPR（一格不差）', () => {
 
 await section('4 GBA 修飾不改臉：每格正中間＝原色，多出來的只有描邊', () => {
   const specs = CH.cast().map(id => CH.npc(id)).concat(Object.keys(I.LHEADS).map(h => CH.fromDipChar({ head: h, hair: 'o', shirt: 'c', pants: 'n', skin: 't' })));
-  for (let i = 0; i < 30; i++) specs.push(CH.random('gba' + i));
+  for (let i = 0; i < 30; i++) specs.push(oldOnly(bare(CH.random('gba' + i, { old: true }))));
   specs.forEach((s, si) => {
     for (const flip of [false, true]) {
       const P = CH.compose(s, 'idle', 0, { mode: 'sprite', plain: true, flip }), A = CH.compose(s, 'idle', 0, { flip });
@@ -308,13 +312,13 @@ await section('6c 側面 dir:side', () => {
   // 正面、背面逐格不變：每款零件 × 每個姿勢每格 × {正、翻、背、背翻、平面}＋全部 NPC＋40 個隨機人的摘要
   //   （= 側面施工前 bd44488d3 的 chars.js 算出來的；要動正面／背面時才重算這個數）
   { const base = CH.normalize({ hairColor: 'u', topColor: 'navy', bottomColor: 'denim', skin: 's' }), specs = [];
-    ['hair', 'hat', 'glasses', 'facial', 'top', 'bottom', 'neck', 'bag'].forEach(f => CH.parts[f].forEach(it => specs.push(Object.assign({}, base, { [f]: it.id }))));
-    CH.cast().forEach(id => specs.push(CH.npc(id))); for (let i = 0; i < 40; i++) specs.push(CH.random('front-lock' + i));
+    Object.keys(OLD).forEach(f => OLD[f].forEach(id => specs.push(Object.assign({}, base, { [f]: id }))));
+    CH.cast().filter(id => id !== 'student' && id !== 'writer').forEach(id => specs.push(CH.npc(id)));   // student＝v182、writer＝v183 才加的
     let h = 2166136261, n = 0;
     for (const s of specs) for (const p of Object.keys(CH.POSES)) for (let f = 0; f < CH.POSES[p]; f++) for (const o of [{}, { flip: true }, { back: true }, { back: true, flip: true }, { mode: 'sprite', plain: true }]) {
       for (const ch of hashData(CH.compose(s, p, f, o))) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); n++;
     }
-    eq([(h >>> 0).toString(16), n], ['6fac13c1', 11790], '正面＋背面逐格＝側面施工前（摘要）'); }
+    eq([(h >>> 0).toString(16), n], ['e1ade74a', 8190], '原有零件、NPC 正面＋背面逐格＝v159（摘要）'); }
   // 每件零件都有側面（67 件；光頭沒有頭髮可畫）、畫得出來、同類彼此不同、跟沒選不一樣
   const SD = I.SIDE, base = CH.normalize({ hairColor: 'u', topColor: 'navy', bottomColor: 'denim', skin: 's' });
   let n = 0;
@@ -325,7 +329,7 @@ await section('6c 側面 dir:side', () => {
       if (it.id !== 'none') {
         n++;
         const d = SD[kind][it.id];
-        ok(d && (kind === 'bottom' ? d.legs && d.legs.length === 2 : (d.sd || d.sdb || it.id === 'bald')), '有側面 ' + field + '.' + it.id);
+        ok(d && (kind === 'bottom' ? d.legs && d.legs.length === 2 : (d.sd || d.sdb || (d.as && d.as.length) || it.id === 'bald')), '有側面 ' + field + '.' + it.id);
       }
       for (const [p, f] of [['idle', 0], ['idle', 1], ['walk', 0], ['walk', 1]]) for (const o of [{ dir: 'side' }, { dir: 'side', flip: true }]) {
         const R = CH.compose(s, p, f, o); ok(R.w > 10 && R.h >= 38 && R.ax >= 0 && R.ax <= R.w && R.ay >= 0 && R.ay <= R.h, '側面畫得出來 ' + field + '.' + it.id + ' ' + p + f + JSON.stringify(o), [R.w, R.h, R.ax, R.ay]);
@@ -334,7 +338,7 @@ await section('6c 側面 dir:side', () => {
       ok(!seen[h], '側面 ' + field + '.' + it.id + ' 跟 ' + seen[h] + ' 一模一樣'); seen[h] = it.id;
     });
   });
-  eq(n, 67, '零件 67 件（髮 17、帽 14、眼鏡 6、鬍 5、上衣 10、下身 7、脖子 4、包 4）');
+  ok(n >= 150, '零件 ' + n + ' 件（v159 是 67）', n);
   ok(I.SIDE.head.boss, '傳說藏家的頭有側面');
   // 輪廓不出格、沒破洞、中線在欄 8、一隻眼：每位 NPC＋每款零件＋60 個隨機人，站與走兩格、朝右朝左
   const specs = CH.cast().map(id => CH.npc(id)); for (let i = 0; i < 60; i++) specs.push(CH.random('side' + i));
@@ -440,13 +444,13 @@ await section('8 render（沒有 DOM：逐列 fillRect）、anchor、svg', () =>
 
 await section('9 charedit.js 純邏輯', () => {
   const L = ED._logic;
-  eq(L.TABS.map(t => t.id), ['face', 'hair', 'hat', 'glasses', 'top', 'bottom', 'acc'], '7 個分頁');
+  eq(L.TABS.map(t => t.id), ['fit', 'face', 'hair', 'hat', 'glasses', 'top', 'bottom', 'acc'], '8 個分頁（衣櫃要給 cb.closet 才有）');
   L.TABS.forEach(t => ok(CJK.test(t.label), '分頁 label 繁中 ' + t.id));
   // spec 的每個欄位都在某一頁改得到
   const keys = new Set(); L.TABS.forEach(t => t.groups.forEach(g => keys.add(g.key)));
-  Object.keys(CH.DEFAULT).filter(k => !['bag2Color'].includes(k)).forEach(k => ok(keys.has(k), '欄位改得到 ' + k));
+  Object.keys(CH.DEFAULT).filter(k => !['bag2Color', 'art'].includes(k)).forEach(k => ok(keys.has(k), '欄位改得到 ' + k));
   // 每一段的清單都存在
-  L.TABS.forEach(t => t.groups.forEach(g => ok(Array.isArray(CH.parts[g.list]) && CH.parts[g.list].length > 0, '清單 ' + g.list)));
+  L.TABS.forEach(t => t.groups.filter(g => g.list).forEach(g => ok(Array.isArray(CH.parts[g.list]) && CH.parts[g.list].length > 0, '清單 ' + g.list)));
   // 條件出現
   eq(L.visibleGroups({ hat: 'none' }, 'hat').map(g => g.key), ['hat'], '沒戴帽子只有款式');
   eq(L.visibleGroups({ hat: 'tophat' }, 'hat').map(g => g.key), ['hat', 'hatColor', 'hat2Color'], '高禮帽有第二色');
@@ -508,10 +512,10 @@ if (process.env.NO_BROWSER || !pw || !(await up(BASE + 'game-lab/chars.js'))) {
           stage: (() => { const c = document.querySelector('.ce-cv'), d = c.getContext('2d').getImageData(c.width >> 1, c.height >> 1, 1, 1).data; return d[3]; })(), foot: document.querySelector('.ce-foot').getBoundingClientRect().bottom }));
         ok(m.sw <= w && m.sh <= h, '頁面不捲 ' + w + '×' + h, m);
         ok(m.foot <= h + 0.5, '完成鈕在畫面內 ' + w + '×' + h, m);
-        eq(m.tabs, 7, '7 個分頁');
+        eq(m.tabs, 8, '8 個分頁');
         ok(m.stage === 255, '舞台有畫');
         // 每個分頁點第 3 個款式、第 2 個色票
-        for (let t = 0; t < 7; t++) {
+        for (let t = 1; t < 8; t++) {
           await page.locator('.ce-tab').nth(t).click();
           const opts = page.locator('.ce-opt'); if (await opts.count() > 2) await opts.nth(2).click();
           const sws = page.locator('.ce-c'); if (await sws.count() > 1) await sws.nth(1).click();

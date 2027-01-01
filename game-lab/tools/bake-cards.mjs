@@ -7,16 +7,20 @@
 //   - apex_trial（頂點卡純輔助卡試做 ?apex=1，2026-11-15）：tier 照 seed（不是頂點卡就失敗）、星數照王牌烘（ACE_STATS：那軸 7、其他 1）、不強制推薦語、
 //     不強制試聽（Apple 索引沒有的＝主站「無來源」，previewUrl ''；42 張裡 21 張）；
 //     名單與能力在 content.js C.apexTrial（三派各 15 張，第 1 張＝ace_* 那張；這一組只列另外 42 張）。放在最後一組：新卡接在 cards.js 最後面
+//     deck-lists.json 的 _aux＝{卡片 id: 派}（三十張名盤，2026-12-30）：主站不是頂點卡、只在遊戲裡當名盤的那幾張（seed 沒有 tier）：照指定的派烘、
+//     多烘一個 aux: true（店主：主站的卡不升等；名盤本來就不比星。傳說藏家自己出的 7 星只挑沒有 aux 的）
 //   - 另外寫 bins.js（UMD：window.DipLabBins／module.exports）：bin_<key> → shops.dip.<key>＝{ key, label, zh, rule, pool, front }
 //     （FIXLIST 4／5，X／Y 契約：十大類＋tw＋new＋門口牆 feature／picks；label／zh／rule 在 deck-lists.json 的 _bins；
 //     front＝shops/dip.json 那一區看得到的封面，照道具順序，由 check-covers.mjs 的 sectionFronts 讀）；
-//     每張卡都要符合該區 rule（check-covers.mjs 的 ruleMisses，同一份）、front ⊂ pool、各區不重複、也不跟牌組／禮物／特價箱／王牌／掉牌重複，否則整份不寫。
+//     每張卡都要符合該區 rule（check-covers.mjs 的 ruleMisses，同一份）、front ⊂ pool、各區不重複、也不跟牌組／特價箱／王牌／掉牌重複，否則整份不寫
+//     （禮物 gift_* 可以同時在一個箱子裡：2026-12-10，見 buildBins）。
 //
 //   node game-lab/tools/bake-cards.mjs              # 解析 seed＋Apple 試聽索引＋Firestore 封面，驗證後寫 cards.js
 //   node game-lab/tools/bake-cards.mjs --no-verify  # 不逐一驗證封面／試聽網址（只在離線時用）
 //   node game-lab/tools/bake-cards.mjs --links-only # v2：只補四平台連結（appleUrl／spotifyUrl／bandcampUrl），其他欄位原封不動
-//   node game-lab/tools/bake-cards.mjs --covers-only # v2 fix：只套 LOCAL_COVER_SKIP（本機封面是錯的那幾張改用遠端 coverUrl）＋tools/cover-overrides.json＋重算 subs、tune，不打 Firestore、不重抓連結
+//   node game-lab/tools/bake-cards.mjs --covers-only # v2 fix：只套 LOCAL_COVER_SKIP（本機封面是錯的那幾張改用遠端 coverUrl）＋tools/cover-overrides.json＋重算 subs、tune、bin，重套 pitches.json 的推薦語，不打 Firestore、不重抓連結
 //     （--covers-only --no-verify＝完全不打網路；主站重建 data/mood/card-moods.json 之後用這條更新頻率）
+//   node game-lab/tools/bake-cards.mjs --add         # 只補新的：deck-lists.json 有、cards.js 還沒有的（或名盤身分改了的）才去抓封面／連結；其他卡照 cards.js 原樣一字不動，名單裡拿掉的就拿掉
 //   node game-lab/tools/bake-cards.mjs --pool-only   # 第 B 波：只烘精選新卡 cards-pool.js＋cards-media.json（不打網路、不碰 cards.js／bins.js；完整烘焙最後也跑這段）
 //
 // 精選新卡（第 B 波 SPEC-B §1.2–§1.4，2026-11-16）：tools/pool-list.json（make-pool-list.mjs 從 v5/pool5k 產；4,677 張＝精選 5,000 扣掉核心）→
@@ -85,6 +89,7 @@ const VERIFY = !ARGV.has('--no-verify');
 const LINKS_ONLY = ARGV.has('--links-only');
 const COVERS_ONLY = ARGV.has('--covers-only');
 const REUSE = LINKS_ONLY || COVERS_ONLY;      // 拿現有的 cards.js 當底
+const ADD = ARGV.has('--add');                // 只補新的（其他卡原樣）
 const POOL_ONLY = ARGV.has('--pool-only');    // 只烘精選新卡（cards-pool.js＋cards-media.json）
 const POOL_LIST = JSON.parse(fs.readFileSync(path.join(HERE, 'pool-list.json'), 'utf8'));
 // 本機封面（art/covers）是別的版本、看不出是哪張專輯的：不給 localCover，改用遠端 coverUrl（店主：封面要看得出專輯）
@@ -121,6 +126,7 @@ const TW = /台灣|^(交工|生祥|林生祥|草東|美秀|deca joins|宇宙人|
 const JP = /[぀-ヿ]|^(Fishmans|Cornelius|Melt-Banana|Keiji Haino|Ruins|Merzbow|Masonna|BOREDOMS|Boris|坂本龍一|細野晴臣|山下達郎|竹内まりや|大貫妙子|椎名林檎|宇多田|Anri|明田川|菊地|富樫|Masahiko|Ryuichi|Haruomi|Yellow Magic|Les Rallizes|灰野|Hiroshi Yoshimura|Midori Takada|吉田美奈子|松田聖子|久石譲|大野雄二)/i;
 const ZH = /^(王菲)/;
 const REGION_OVERRIDE = lists._region || {};
+const AUX = lists._aux || {};   // 主站不是頂點卡、只在遊戲裡當名盤的 {卡片 id: 派}
 const BIN_RULES = lists._bins || {};
 const OST_IDS = lists._ost || [];
 const OST_RE = /(original (motion picture )?(soundtrack|score))|soundtrack from|music from the (motion picture|film|original|soundtrack)|サウンドトラック|原聲帶|原聲專輯/i;
@@ -152,10 +158,11 @@ for (const [group, arr] of Object.entries(lists)) if (!group.startsWith('_')) fo
   if (!r) { problems.push('MISSING-IN-SEED ' + s + ' [' + group + ']'); continue; }
   const [artist, album, c, o, h, genres, year, , tier] = r;
   const id = catalogId(artist, album);
-  const aceTier = group.startsWith('ace_') ? group.slice(4) : group === APEX_TRIAL ? (tier || null) : (DISPLAY_GROUPS.has(group) && tier && ACE_OF[id] === tier) ? tier : null;
-  if (group === APEX_TRIAL && !tier) problems.push('APEX-TRIAL-NOT-APEX ' + s + '（seed 沒有 tier）');
+  const aceTier = group.startsWith('ace_') ? group.slice(4) : group === APEX_TRIAL ? (tier || AUX[id] || null) : (DISPLAY_GROUPS.has(group) && tier && ACE_OF[id] === tier) ? tier : null;
+  if (group === APEX_TRIAL && !tier && !AUX[id]) problems.push('APEX-TRIAL-NOT-APEX ' + s + '（seed 沒有 tier，_aux 也沒寫）');
+  if (AUX[id] && (tier || group !== APEX_TRIAL)) problems.push('AUX-MISMATCH ' + s + '（_aux 只給 apex_trial 裡 seed 沒有 tier 的）');
   if (tier && !aceTier) problems.push('APEX-AS-NORMAL ' + s + ' (' + tier + ') [' + group + ']');
-  if (aceTier && tier !== aceTier) problems.push('ACE-TIER-MISMATCH ' + s + ' seed=' + tier + ' group=' + aceTier);
+  if (aceTier && tier !== aceTier && !AUX[id]) problems.push('ACE-TIER-MISMATCH ' + s + ' seed=' + tier + ' group=' + aceTier);
   (groupsOf[id] = groupsOf[id] || []).includes(group) || groupsOf[id].push(group);
   if (cards[id]) continue;
   const st = aceTier ? ACE_STATS[aceTier] : [c, o, h];
@@ -167,6 +174,7 @@ for (const [group, arr] of Object.entries(lists)) if (!group.startsWith('_')) fo
   const tags = tagsOf(genres, year, region);
   cards[id] = { id, artist, album, year, genres: genres || [], region, c: st[0], o: st[1], h: st[2], tier: aceTier,
     coverUrl: null, localCover: null, previewUrl, tags, pitch: null, subs: subsOf(artist, album), tune: tuneOf(artist, album) };
+  if (AUX[id]) cards[id].aux = true;
   if (!cards[id].tune) problems.push('NO-TUNE ' + s + ' [' + group + ']（data/mood/card-moods.json 查不到；catalogId=' + catalogId(artist, album) + '）');
 }
 // 金邊池（店主私藏）：gold 標記
@@ -187,6 +195,7 @@ for (const id of Object.keys(REGION_OVERRIDE)) {
   if (!cards[id] && !POOL_IDS.has(id)) problems.push('REGION-OVERRIDE-FOR-UNKNOWN-CARD ' + id);
 }
 for (const id of OST_IDS) if (!cards[id]) problems.push('OST-FLAG-FOR-UNKNOWN-CARD ' + id);
+for (const id of Object.keys(AUX)) if (!cards[id] || cards[id].tier !== AUX[id]) problems.push('AUX-FOR-UNKNOWN-CARD ' + id);
 
 // ---- 箱子與門口牆（v4 FIXLIST 4／5，X／Y 契約）→ bins.js ----
 // rule 的判斷＝check-covers.mjs 的 ruleMisses（cat、rarity、first、regions、minYear、minTop、notGenres、ost、sub）
@@ -200,11 +209,13 @@ function buildBins() {
   const uses = {};         // id -> [{g, cat}]（只看「排他」組：牌組、禮物、特價箱、王牌、掉牌、箱子）
   for (const [g, arr] of Object.entries(lists)) {
     if (g.startsWith('_') || NOT_EXCLUSIVE.has(g)) continue;
-    const cat = BIN_GROUP(g) ? 'bin' : 'deck';
+    const cat = BIN_GROUP(g) ? 'bin' : /^gift_/.test(g) ? 'gift' : 'deck';
     for (const s of arr) { const id = idOf(s); if (id) (uses[id] = uses[id] || []).push({ g, cat }); }
   }
-  // 箱子的卡不准出現在別處（各區之間、牌組、禮物、特價箱、王牌、掉牌）；牌組之間的重複歸 check-content 管
-  for (const [id, u] of Object.entries(uses)) if (u.length > 1 && u.some(x => x.cat === 'bin')) probs.push('BIN-OVERLAP ' + id + ' [' + u.map(x => x.g).join(', ') + ']');
+  // 箱子的卡不准出現在別處（各區之間、牌組、特價箱、王牌、掉牌）；牌組之間的重複歸 check-content 管。
+  //   禮物（gift_*）可以同時在一個箱子裡（2026-12-10，v7 試玩回饋二：教學每一手出最高軸，冷門／硬蕊最高的核心卡都在箱子裡；
+  //   engine drawLot 本來就不上包包裡的，拿那一派開局的那一趟架上不會出現自己的禮物；別派照買）
+  for (const [id, u] of Object.entries(uses)) if (u.some(x => x.cat === 'bin') && u.filter(x => x.cat !== 'gift').length > 1) probs.push('BIN-OVERLAP ' + id + ' [' + u.map(x => x.g).join(', ') + ']');
   const fronts = sectionFronts(SHOP);
   for (const [g, arr] of Object.entries(lists)) {
     if (g.startsWith('_')) continue;
@@ -423,7 +434,7 @@ async function pool(items, n, fn) {
 }
 
 if (REUSE) {
-  // 只補連結／只修本機封面：拿現有的 cards.js（試聽、推薦語都不動；封面只重跑縮圖 rewrite）
+  // 只補連結／只修本機封面：拿現有的 cards.js（試聽不動；封面只重跑縮圖 rewrite；推薦語照 pitches.json 重套，見這一段最後）
   const { createRequire } = await import('module');
   const existing = createRequire(import.meta.url)(path.join(LAB, 'cards.js'));
   for (const k of Object.keys(cards)) delete cards[k];
@@ -437,31 +448,58 @@ if (REUSE) {
     cards[id] = Object.assign({}, v, { id, genres, tags: tagsOf(genres, v.year, v.region), coverUrl, subs: subsOf(v.artist, v.album), tune: tuneOf(v.artist, v.album) });
   }
   for (const [k, v] of Object.entries(cards)) if (!v.tune) problems.push('NO-TUNE ' + k + '（data/mood/card-moods.json 查不到；catalogId=' + catalogId(v.artist, v.album) + '）');
+  // 推薦語照 tools/pitches.json 重套（2026-12-10：換老闆四張時不用打網路整份重烘；pitches.json 沒有的那張照舊不動）、該有的組（王牌、禮物、特價箱、金邊）沒有就擋
+  for (const [id, p] of Object.entries(pitches)) { if (id.startsWith('_')) continue; if (!cards[id]) { problems.push('PITCH-FOR-UNKNOWN-CARD ' + id); continue; } cards[id].pitch = p.text; }
+  for (const id of Object.keys(cards)) if ((groupsOf[id] || []).some(needPitch) && !cards[id].pitch) problems.push('NO-PITCH ' + id);
+}
+// --add：cards.js 已經有、名盤身分也沒變的卡照原樣（KEPT；下面抓封面、驗證、抓連結都跳過）；剩下的才是這次要烘的
+const KEPT = new Set();
+if (ADD) {
+  const { createRequire } = await import('module');
+  const old = createRequire(import.meta.url)(path.join(LAB, 'cards.js'));
+  for (const id of Object.keys(cards)) if (old[id] && old[id].tier === cards[id].tier) { cards[id] = old[id]; KEPT.add(id); }
+  // 順序照舊檔（抽唱片照這個順序走，動了舊存檔會抽到別的）：拿掉的那一格給新的一般卡，其他新的接在最後
+  const fresh = Object.keys(cards).filter(id => !KEPT.has(id)), plain = fresh.filter(id => !cards[id].tier), now = Object.assign({}, cards);
+  const order = Object.keys(old).map(id => KEPT.has(id) ? id : plain.shift()).filter(Boolean);
+  for (const id of fresh) if (!order.includes(id)) order.push(id);
+  for (const id of Object.keys(cards)) delete cards[id];
+  for (const id of order) cards[id] = now[id];
+  console.log('--add：原樣', KEPT.size, '張；這次烘', Object.keys(cards).filter(id => !KEPT.has(id)).join('、') || '（沒有）', '；拿掉', Object.keys(old).filter(id => !cards[id]).join('、') || '（沒有）');
 }
 const ids = Object.keys(cards);
 // 箱子 bin（第 B 波 SPEC-B §1.4）：在 bin_<key> 組的卡＝那個 key（各區不重疊歸 buildBins 的 BIN-OVERLAP 擋）；不在箱子的不寫
 for (const id of ids) {
+  if (KEPT.has(id)) continue;
   const g = (groupsOf[id] || []).find(x => x.startsWith('bin_'));
   if (g) cards[id].bin = g.slice(4); else delete cards[id].bin;
 }
-const fsCovers = REUSE ? {} : await batchGetCovers(ids);
+const fsCovers = REUSE ? {} : await batchGetCovers(ids.filter(id => !KEPT.has(id)));
 if (!REUSE) for (const id of ids) {
+  if (KEPT.has(id)) continue;
   const c = cards[id];
   c.coverUrl = rewrite(fsCovers[id]) || null;
   const f = coverSlug(c.artist, c.album) + '.jpg';
   if (fs.existsSync(ROOT + 'art/covers/' + f) && !LOCAL_COVER_SKIP[id]) c.localCover = '../art/covers/' + f;
 }
 for (const id of Object.keys(LOCAL_COVER_SKIP)) {
-  if (!cards[id]) continue;
+  if (!cards[id] || KEPT.has(id)) continue;
   cards[id].localCover = null;
   if (!cards[id].coverUrl) problems.push('LOCAL-COVER-SKIPPED-BUT-NO-REMOTE ' + id);
 }
 // 封面覆寫：三條路都套（見檔頭）；卡池裡沒有的覆寫只提醒（卡移出卡池時不必同時刪覆寫）
 const OVERRIDDEN = new Set();
 for (const [id, o] of Object.entries(COVER_OVERRIDES)) {
+  if (KEPT.has(id)) continue;
   if (!cards[id]) { console.log('cover-override for a card not in the pool (ignored): ' + id); continue; }
   if (!o || !/^https:\/\//.test(String(o.coverUrl || ''))) { problems.push('BAD-COVER-OVERRIDE ' + id + '（coverUrl 要是 https 網址）'); continue; }
   cards[id].coverUrl = o.coverUrl; cards[id].localCover = null; OVERRIDDEN.add(id);
+}
+// 本機封面（v10；原圖抓回來放在 game-lab/covers/，tools/local-covers.json）：三條路都套，蓋過上面的覆寫；遠端網址不留（畫面一律用本機這張）
+for (const [id, o] of Object.entries(JSON.parse(fs.readFileSync(path.join(HERE, 'local-covers.json'), 'utf8')))) {
+  if (id.startsWith('_')) continue;
+  if (!cards[id]) { console.log('local-cover for a card not in the pool (ignored): ' + id); continue; }
+  if (!o || !fs.existsSync(path.join(HERE, '..', 'covers', String(o.file || '-')))) { problems.push('LOCAL-COVER-FILE-MISSING ' + id); continue; }
+  cards[id].localCover = './covers/' + o.file; cards[id].coverUrl = null; OVERRIDDEN.delete(id);
 }
 
 const report = { coversOk: 0, coverFallback: [], coverFail: [], previewOk: 0, previewFail: [], caaSwapped: [], overridden: 0 };
@@ -477,7 +515,7 @@ if (LINKS_ONLY) {
     if (res.ok) report.coversOk++; else report.coverFail.push(id + ' ' + cards[id].coverUrl + ' → ' + res.status + ' ' + (res.ct || ''));
   });
 } else if (VERIFY) {
-  await pool(ids, 6, async id => {
+  await pool(ids.filter(id => !KEPT.has(id)), 6, async id => {
     const c = cards[id];
     if (OVERRIDDEN.has(id)) {   // 覆寫的封面：不換 Apple、打不開就失敗（不退回 iTunes）
       const res = await probeOverride(c.coverUrl);
@@ -577,12 +615,12 @@ async function bakeLinks(cards, ids) {
   });
   console.log('links: apple', stat.apple + '/' + ids.length, ' spotify', stat.spotify, ' bandcamp', stat.bandcamp);
 }
-if (!COVERS_ONLY) await bakeLinks(cards, ids);
-console.log('link overrides:', applyLinkOverrides(cards), '(LINK_OVERRIDES)');
+if (!COVERS_ONLY) await bakeLinks(cards, ids.filter(id => !KEPT.has(id)));
+if (!ADD) console.log('link overrides:', applyLinkOverrides(cards), '(LINK_OVERRIDES)');
 
 // ---- 寫檔 ----
-const FIELDS = ['id', 'artist', 'album', 'year', 'genres', 'region', 'c', 'o', 'h', 'tier', 'coverUrl', 'localCover', 'previewUrl', 'tags', 'pitch', 'gold', 'appleUrl', 'spotifyUrl', 'bandcampUrl', 'subs', 'tune', 'bin'];
-const OPTIONAL = new Set(['gold', 'appleUrl', 'spotifyUrl', 'bandcampUrl', 'subs', 'bin']);
+const FIELDS = ['id', 'artist', 'album', 'year', 'genres', 'region', 'c', 'o', 'h', 'tier', 'aux', 'coverUrl', 'localCover', 'previewUrl', 'tags', 'pitch', 'gold', 'appleUrl', 'spotifyUrl', 'bandcampUrl', 'subs', 'tune', 'bin'];
+const OPTIONAL = new Set(['aux', 'gold', 'appleUrl', 'spotifyUrl', 'bandcampUrl', 'subs', 'bin']);
 const lines = ids.map(id => {
   const c = cards[id]; const o = {};
   for (const k of FIELDS) if (!OPTIONAL.has(k) || (Array.isArray(c[k]) ? c[k].length : c[k])) o[k] = c[k];
@@ -642,9 +680,9 @@ if (problems.length) {
   console.log('wrote cards.js:', ids.length, 'cards');
   console.log('wrote bins.js:', Object.keys(BINS.dip).length, 'sections,', Object.values(BINS.dip).reduce((n, v) => n + v.pool.length, 0), 'slots');
   // 完整烘焙：最後也烘精選新卡（同一支程式、同一個 v 規則）；--covers-only／--links-only 不碰 pool 檔
-  if (!REUSE && !bakePool()) process.exitCode = 1;
+  if (!REUSE && !ADD && !bakePool()) process.exitCode = 1;
 }
-console.log('covers verified:', VERIFY ? report.coversOk + '/' + ids.length : 'skipped', ' previews verified:', VERIFY ? report.previewOk : 'skipped');
+console.log('covers verified:', VERIFY ? report.coversOk + '/' + (ids.length - KEPT.size) : 'skipped', ' previews verified:', VERIFY ? report.previewOk : 'skipped');
 console.log('local covers:', ids.filter(id => cards[id].localCover).length, ' gold:', ids.filter(id => cards[id].gold).length);
 if (report.caaSwapped.length) console.log('CAA/archive.org → Apple 300px:', report.caaSwapped.length, 'cards');
 console.log('cover overrides:', OVERRIDDEN.size, '(tools/cover-overrides.json)');

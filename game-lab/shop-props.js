@@ -707,7 +707,7 @@
         P.r(bx, y0, 1, y1 - y0, o.seam || '#4f301b');
       }
       // 走道與唱盤區磨得比較亮（很淡）；地板往下延伸時（shop.js fitExt：L.extFrom＝原本的底），碰到原本底邊的那幾塊跟著往下接
-      var wb = L.extFrom || y1;
+      var wb = L.core || L.extFrom || y1;   // core＝店面加大之前的底（v160）
       P.a(0.07, function () { (o.worn || [[48, 96, 48, 226], [186, 210, 26, 112], [40, 270, 212, 52]]).forEach(function (r) { P.r(r[0], r[1], r[2], r[1] + r[3] >= wb ? y1 - r[1] : r[3], '#f4dcb8'); }); });
       shadowRect(P, 0, y0, Wd, 2, 0.4);
     }
@@ -777,6 +777,22 @@
     P.r(x + 1, y + h - 5, w - 2, 5, C.tealD); P.r(x + 1, y + h - 5, w - 2, 1, shade(C.teal, 0.1));
     P.r(x + 8, y + 27, 12, 6, '#1d1712'); P.ptext('OPEN', x + 8, y + 28, '#f2c540');
   }
+  // 本店的門（style:'old'，店主 2026-12-28「室內靠門口的地方可以配合改變」）：跟起始畫面那扇一樣的木頭玻璃門，玻璃看出去是雨夜；掛著的「營業中」從裡面看是背面
+  var ODOOR = { c: '#7a4c26', l: '#a06a38', d: '#54321a', dd: '#2e1a0e' };
+  function oldNight(P, x, y, w, h, s) {
+    var q = ['#26314f', '#2c395b', '#334268', '#3a4a72']; for (var j = 0; j < h; j++) P.r(x, y + j, w, 1, q[Math.min(3, Math.floor(j / h * 4))]);
+    for (var k = 0; k < w * h / 26; k++) { var a = x + Math.floor(hash(k, s, 2) * w), b = y + Math.floor(hash(k, s, 5) * (h - 2)); P.a(0.5, function () { P.r(a, b, 1, 2, '#a9bcd8'); }); }
+  }
+  // 單開（店主「應該要是單邊開的門才對」）：外面看門軸在左、把手在右，裡面看就反過來：把手在左、門軸在右
+  function oldDoorPanel(P, x, y, w, h) {
+    var W = ODOOR;
+    P.r(x, y, w, h, W.c); P.r(x, y, 1, h, W.l); P.r(x, y, w, 1, W.l); P.r(x + w - 1, y, 1, h, W.d);
+    P.r(x + 4, y + 3, w - 7, 35, W.dd); oldNight(P, x + 5, y + 4, w - 9, 33, 3); P.r(x + 5, y + 4, w - 9, 1, '#1b2338');
+    P.a(0.45, function () { P.r(x + 5, y + 26, w - 9, 11, '#c98a3e'); }); P.a(0.2, function () { for (var k = 0; k < 9; k++) P.r(x + 6 + k, y + 22 - k, 1, 2, '#ffffff'); });
+    P.r(x + 4, y + 41, w - 7, 13, W.dd); P.r(x + 5, y + 42, w - 9, 11, W.d); P.r(x + 6, y + 43, w - 10, 10, W.c); P.r(x + 6, y + 43, w - 10, 1, W.l);
+    P.r(x + 1, y + 26, 2, 10, '#e8c35a'); P.r(x + 2, y + 26, 1, 10, '#a87b2c');
+    P.r(x + 14, y + 6, 1, 3, W.dd); P.r(x + 9, y + 9, 11, 15, W.dd); P.r(x + 10, y + 10, 9, 13, '#efdcae'); P.r(x + 10, y + 22, 9, 1, '#cdb67f');
+  }
   // 你家的門（style:'home'，v5 第六項第三期）：胡桃木四片凸板門、黃銅門把與貓眼、掛一塊 HOME 小木牌；沒有 OPEN 牌、門外不畫排隊的影子
   var HDOOR = { c: '#8a5632', l: '#a86d43', d: '#6a3f22', dd: '#4c2b16' };
   function homeDoorPanel(P, x, y, w, h) {
@@ -801,22 +817,26 @@
     layer: 'wall', dyn: true,
     box: function (o) { return [o.x, o.y, o.w, o.h]; },
     draw: function (P, o, S) {
-      var x = o.x, y = o.y, w = o.w, h = o.h, st = (S.state && S.state.door) || o.state || 'closed', home = o.style === 'home';
-      var trim = home ? '#efe6d2' : '#f4f0e6';
-      P.r(x - 3, y - 3, w + 6, h + 3, trim); P.r(x - 3, y - 3, w + 6, 1, '#ffffff'); P.r(x + w + 2, y - 3, 1, h + 3, home ? '#cbbfa6' : '#cdc6b6');
-      P.r(x - 1, y - 1, w + 2, h + 1, home ? '#9d8a6a' : '#bdb5a2');
+      var x = o.x, y = o.y, w = o.w, h = o.h, st = (S.state && S.state.door) || o.state || 'closed', home = o.style === 'home', old = o.style === 'old';
+      var trim = old ? ODOOR.c : home ? '#efe6d2' : '#f4f0e6';
+      P.r(x - 3, y - 3, w + 6, h + 3, trim); P.r(x - 3, y - 3, w + 6, 1, old ? ODOOR.l : '#ffffff'); P.r(x + w + 2, y - 3, 1, h + 3, old ? ODOOR.d : home ? '#cbbfa6' : '#cdc6b6');
+      P.r(x - 1, y - 1, w + 2, h + 1, old ? ODOOR.dd : home ? '#9d8a6a' : '#bdb5a2');
       if (home && st !== 'open' && st !== 'ajar') { homeDoorPanel(P, x, y, w, h); return; }
       if (st === 'open' || st === 'ajar') {
         doorStreet(P, x, y, w, h);
         if (S.drawOutside) S.drawOutside(P, [x, y, w, h]);
-        if (st === 'open') { P.r(x - 1, y, 3, h + 6, C.tealD); P.r(x - 1, y, 1, h + 6, C.tealL); }
+        if (old) {   // 單片往店裡開，門軸在右：全開＝貼著右邊一條門邊；半開＝右邊一片斜的，靠這邊的門邊比較高
+          var ow = st === 'open' ? 4 : 13, ox = x + w - ow + 1; P.r(ox, y, ow, h + (st === 'open' ? 6 : 4), ODOOR.c); P.r(ox, y, 1, h + (st === 'open' ? 6 : 4), ODOOR.l); P.r(ox + ow - 1, y, 1, h + 2, ODOOR.dd);
+          if (st !== 'open') { P.r(ox + 3, y + 4, 8, 35, ODOOR.dd); oldNight(P, ox + 4, y + 5, 6, 33, 4); P.r(ox + 3, y + 42, 8, 14, ODOOR.d); P.r(ox + 1, y + 27, 1, 10, '#e8c35a'); }
+        }
+        else if (st === 'open') { P.r(x - 1, y, 3, h + 6, C.tealD); P.r(x - 1, y, 1, h + 6, C.tealL); }
         else {   // 半開：門板往內轉，只看得到一條窄的門板（斜的，下緣靠前）
           var pw = 9; P.r(x, y, pw, h + 4, C.tealD); P.r(x, y, 1, h + 4, C.tealL); P.r(x + pw - 1, y, 1, h + 4, C.tealDD);
           P.r(x + 2, y + 9, pw - 4, 12, '#a99b7c'); P.r(x + pw - 3, y + 31, 2, 3, C.chrome);
         }
         return;
       }
-      doorPanel(P, x, y, w, h);
+      if (old) oldDoorPanel(P, x, y, w, h); else doorPanel(P, x, y, w, h);
       // 門外有人在等：門縫下面兩塊影子
       if (S.outsideCount && S.outsideCount() > 0) P.a(0.55, function () { P.r(x + 6, y + h - 1, 6, 1, '#1d1712'); P.r(x + 15, y + h - 1, 6, 1, '#1d1712'); });
     }
@@ -839,21 +859,28 @@
     var tw = pxW(o.plate), w = tw + 6, lw = ledgeW(o);
     return { x: o.x + Math.floor((lw - w) / 2), y: o.y - 23, w: w, h: 9, tw: tw };
   }
+  // v16 牆上的頂點名盤（stage.wall 每格給 S.state.wall；沒有＝照資料畫，一格不差）：PICKS 那一排＝這一趟真的在賣的十張、金框金名牌，賣掉的空著、掛一張小牌；FEATURE 那四張換回木框
+  function ledgeLive(o, S) { var w = S && S.state && S.state.wall, k = o.bin && o.bin.key; return (w && k && w[k]) || null; }
   defO('ledge', {
     layer: 'wall',
+    skey: function (o, S) { var L = ledgeLive(o, S); return L ? [L.plate || '', L.gold ? 1 : 0, (L.cards || []).join('~'), (L.sold || []).map(function (x) { return x ? 1 : 0; }).join('')].join('|') : ''; },
     box: function (o) {
       var lw = ledgeW(o), rows = Math.max(1, o.rows || 1), pl = ledgePlate(o);
       var x0 = o.x, x1 = o.x + lw, y0 = o.y - 13, y1 = o.y + (rows - 1) * 16 + 5;
       if (pl) { x0 = Math.min(x0, pl.x); x1 = Math.max(x1, pl.x + pl.w); y0 = Math.min(y0, pl.y); }
       return [x0, y0, x1 - x0, y1 - y0];
     },
-    draw: function (P, o) {
+    draw: function (P, o0, S) {
+      var L = ledgeLive(o0, S), o = L ? Object.assign({}, o0, { cards: L.cards || o0.cards, plate: L.plate || o0.plate, frame: L.gold ? 'gold' : '' }) : o0, sold = (L && L.sold) || [];
       var gold = o.frame === 'gold', lw = ledgeW(o), rows = Math.max(1, o.rows || 1);
       ledgeCells(o).forEach(function (c) {
         shadowRect(P, c.x + 1, c.y + 1, c.w, c.h, 0.18);
         if (gold) { P.r(c.x - 1, c.y - 1, c.w + 2, c.h + 1, '#8a6a1c'); P.r(c.x - 1, c.y - 1, c.w + 2, 1, '#f2c540'); P.r(c.x - 1, c.y - 1, 1, c.h + 1, '#e0b43a'); }
         else P.r(c.x - 1, c.y - 1, c.w + 2, c.h + 1, '#2a201a');
-        if (c.id) P.cover(c.id, c.x, c.y, c.w, c.h);   // v4：牆上每格都由資料指定（check-shops 擋空格）；沒有就留一個空的展示架，不再隨機抽卡
+        if (sold[c.i]) {                                                    // 賣掉了：空的架子，中間一張小牌
+          P.r(c.x, c.y, c.w, c.h, '#3a2c22'); P.r(c.x + 2, c.y + c.h - 2, c.w - 4, 1, '#4a3a2e');
+          P.r(c.x + 2, c.y + 3, c.w - 4, 5, '#f3ecd9'); P.r(c.x + 2, c.y + 7, c.w - 4, 1, '#d6ccb4'); P.r(c.x + 4, c.y + 5, c.w - 8, 1, '#6b4a1a');
+        } else if (c.id) P.cover(c.id, c.x, c.y, c.w, c.h);   // v4：牆上每格都由資料指定（check-shops 擋空格）；沒有就留一個空的展示架，不再隨機抽卡
         else { P.r(c.x, c.y, c.w, c.h, '#3a2c22'); P.r(c.x + 2, c.y + c.h - 2, c.w - 4, 1, '#4a3a2e'); }
       });
       for (var r = 0; r < rows; r++) {
@@ -952,11 +979,11 @@
       poster(x + 80, y + 12, 15, 22, '#1d1d22', function (px, py) { P.ell(px + 7.5, py + 7, 4.5, 4.5, '#d63d33'); P.ell(px + 7.5, py + 7, 1.5, 1.5, '#1d1d22'); P.r(px + 2, py + 14, 11, 1, '#f3eee2'); P.r(px + 2, py + 16, 9, 1, '#bdb8ad'); P.r(px + 2, py + 18, 11, 1, '#f0c43c'); });
       poster(x + 31, y + 19, 10, 13, '#ebe6da', function (px, py) { P.r(px + 1, py + 1, 8, 6, '#3f6fa6'); P.r(px + 1, py + 8, 8, 1, '#3a3a3a'); P.r(px + 1, py + 10, 5, 1, '#3a3a3a'); });
       P.a(0.10, function () { for (var g = 0; g < 18; g++) { P.p(x + 8 + g, y + 30 - g, '#ffffff'); P.p(x + 66 + g, y + 40 - g, '#ffffff'); } });
-      var F = '#24252b', FL = '#3c3e46';
+      var old = o.style === 'old', F = old ? ODOOR.c : '#24252b', FL = old ? ODOOR.l : '#3c3e46';   // old＝老店面的木窗框（跟門同一套）
       P.r(x - 2, y - 2, w + 4, 2, F); P.r(x - 2, y, 2, h, F); P.r(x + w, y, 2, h, F);
       [25, 51, 76].forEach(function (m) { P.r(x + m, y, 2, h, F); P.r(x + m, y, 1, h, FL); });
       P.r(x, y + 10, w, 2, F); P.r(x, y + 10, w, 1, FL);
-      P.r(x - 4, y + h, w + 8, 3, '#efe9dc'); P.r(x - 4, y + h, w + 8, 1, '#ffffff'); shadowRect(P, x - 3, y + h + 3, w + 6, 1, 0.25);
+      P.r(x - 4, y + h, w + 8, 3, old ? ODOOR.c : '#efe9dc'); P.r(x - 4, y + h, w + 8, 1, old ? ODOOR.l : '#ffffff'); shadowRect(P, x - 3, y + h + 3, w + 6, 1, 0.25);
     }
   });
 
@@ -1115,23 +1142,155 @@
     }
   });
 
+  // ================================================================ 盆栽
+  // v9 盆栽養成（SPEC v9 §4；設計 dev/v9/design/P1.md §4.1、兩份評審的補正）：dip.json 櫃檯下方右牆邊那一小盆（id 'plant'）會長大。
+  //   狀態＝S.state.plant（stage.js 每格跟 ui.js 要；plant-core.js look() 加畫面當下的東西）：
+  //     { st 0–5, g 這一階長了幾格, wet 土濕不濕, buds 'coh…' 每顆花苞的顏色, bob 葉子往下點 1 格,
+  //       tap 現在點得到（只有來客畫面）, label 名牌的字, emote 'drop'｜'pips'｜null, float 泡泡往上浮幾格, amp 浮動的幅度, pips 幾顆水珠,
+  //       can 澆水壺 0–1｜null, spark 亮點, win 'coh…' 窗邊那一大盆開的五朵（分株搬過去的；沒有＝''）, winN 現在畫幾朵（null＝全部；分株那一下一朵一朵點出來） }
+  //   窗邊那一大盆（id 'plant-big'）：只讀 win／winN——照原本的畫法畫完，再多畫那五朵（P11）。沒有 win＝原本那一段，一格不差。
+  //   沒有狀態（開關關著、新帳號還沒解鎖、窗邊那盆、你家那兩盆、算佔地用的空 state）＝plantPlain：原本那一段，一格不差。
+  //   腳下範圍（foot）永遠用原本的寬 8、深 4：長大、換大盆都不改走路的路線。
+  var PLANT = (function () {
+    var S1_LEAVES = [[-4, -14, 4, 3], [4, -15, 4, 3], [0, -19, 4, 3], [-1, -11, 4, 3]];
+    var S1_STEMS = [[0, -7, -3, -13], [0, -7, 3, -14], [0, -7, 0, -18]];
+    var S2_LEAVES = [[-5, -14, 4, 3], [5, -15, 4, 3], [-1, -11, 4, 3], [1, -19, 4, 3], [-4, -23, 4, 3], [4, -25, 4, 3]];
+    var S2_STEMS = [[0, -7, -4, -13], [0, -7, 4, -14], [0, -7, 1, -18], [0, -7, -3, -22], [1, -18, 4, -24]];
+    var S3_LEAVES = [[-8, -15, 5, 3.5], [5, -16, 4.5, 3.5], [-1, -13, 4, 3], [-11, -22, 4, 3], [-5, -21, 5, 4], [4, -22, 5, 4], [6, -27, 4, 3], [-7, -27, 4, 3], [-1, -27, 5, 3]];
+    var S3_STEMS = [[0, -8, -7, -14], [0, -8, 4, -15], [0, -8, -4, -20], [0, -8, 4, -21], [0, -8, -1, -26], [-4, -20, -10, -22], [4, -21, 6, -26], [-4, -20, -7, -26]];
+    return {
+      GREEN: { stem: '#2d5a2c', dk: '#2b6236', a: '#3f8a4a', b: '#468f45', hi: '#63ad5e' },
+      POT: { body: '#b5653a', rim: '#d07f50', sh: '#8e4b29' },
+      SOIL: { dry: '#b08a5c', wet: '#3d2616' },
+      BEAD: '#d8f1ff', CORE: '#ffe9a0', SPARK: '#fff6c9',
+      FLOWER: { c: { p: '#4f8fe0', l: '#b4d4fb', d: '#1f5fae' }, o: { p: '#a06ddb', l: '#dcc3f7', d: '#6a3fa0' }, h: { p: '#e8404f', l: '#ffb0a8', d: '#c11628' } },   // 經典藍、冷門紫、硬蕊紅
+      // 每一階：pot＝[寬, 高]；stems＝[x0, y0, x1, y1]（相對盆底中心，y 往上是負的）；leaves＝[cx, cy, rx, ry]；more＝這一階長了 1 格之後多的那一片葉（P3）
+      STAGES: [
+        { pot: [8, 7], stems: [[0, -7, 0, -11]], leaves: [[-2, -11, 2.4, 1.7], [2, -12.5, 2.4, 1.7]] },   // 0 小芽
+        { pot: [8, 7], stems: S1_STEMS, leaves: S1_LEAVES },                                              // 1 小苗＝原本那一盆
+        { pot: [8, 7], stems: S2_STEMS, leaves: S2_LEAVES, more: { stems: [[1, -18, 5, -20]], leaves: [[6, -20, 4, 3]] } },   // 2 長葉
+        { pot: [10, 8], stems: S3_STEMS, leaves: S3_LEAVES },                                             // 3 茂盛（一位一顆花苞）
+        { pot: [10, 8], stems: S3_STEMS, leaves: S3_LEAVES },                                             // 4 花苞（一位開一朵）
+        { pot: [10, 8], stems: S3_STEMS, leaves: S3_LEAVES }                                              // 5 開花了
+      ],
+      TIPS: [[-12, -24], [-4, -28], [4, -27], [7, -19], [-3, -17]],   // 花苞／花的五個位置（冒出來的順序）
+      BIG_TIPS: [[-7, -42], [5, -46], [-1, -51], [9, -34], [-10, -31]],   // 窗邊那一大盆：分株搬過去之後開的五朵（相對它自己的盆底中心；P1 §4.1）
+      HEIGHT: [14, 22, 28, 30, 30, 30],                                // 每一階從盆底到最高那一格
+      // 頭上的水滴泡泡 16×19（P5：放大）；剛澆完的三顆水珠；澆水壺 13×9（朝右下倒）
+      DROP: ['....kkkkkkkk....', '..kkwwwwwwwwkk..', '.kwwwwwwwwwwwwk.', 'kwwwwwwbbwwwwwwk', 'kwwwwwwbbwwwwwwk', 'kwwwwwbbbbwwwwwk', 'kwwwwwbLbbwwwwwk', 'kwwwwbbLbbbwwwwk', 'kwwwwbLLbbbwwwwk',
+        'kwwwbbLbbbbbwwwk', 'kwwwbbbbbbbbwwwk', 'kwwwbbbbbbbbwwwk', 'kwwwwbbbbbbwwwwk', 'kwwwwwbbbbwwwwwk', '.kwwwwwwwwwwwwk.', '..kkwwwwwwwwkk..', '....kkkwwkkk....', '......kwwk......', '.......kk.......'],
+      DROP_W: 16, DROP_H: 19,
+      EM_PAL: { k: '#111111', w: '#fffbe9', b: '#2f8fd8', L: '#bfe6ff' },
+      CAN: ['...kkkkk.....', '..kcccccck...', 'kk.kCCcccdkk.', 'k.kkCccccdddk', 'k..kCcccddk.k', 'kk.kCccccdk..', '..kkCccccdk..', '...kcccccdk..', '...kkkkkkk...'],
+      CAN_PAL: { k: '#1c2a31', c: '#7fa3b5', C: '#c3dde8', d: '#4f7384' },
+      PAY: [264, 224]                                                  // 客人結帳站的位置：有人停在這裡，水滴泡泡讓到盆的右上
+    };
+  })();
+  function plantView(o, S) { var v = o.id === 'plant' && S && S.state ? S.state.plant : null; return v && typeof v === 'object' && Number.isInteger(v.st) ? v : null; }
+  function plantStage(v) { return PLANT.STAGES[Math.max(0, Math.min(5, v.st | 0))]; }
+  // 窗邊那一大盆現在開幾朵、什麼顏色：{ cols:'coh…'（五格）, n }｜null（還沒分株過、開關關著、算佔地用的空 state）
+  function plantWin(o, S) {
+    var v = o.id === 'plant-big' && S && S.state ? S.state.plant : null, cols = v && typeof v === 'object' ? String(v.win || '') : '';
+    if (!/^[coh]{5}$/.test(cols)) return null;
+    var n = v.winN == null ? 5 : Math.max(0, Math.min(5, v.winN | 0));
+    return { cols: cols, n: n };
+  }
+  // 原本的畫法（大盆、小盆兩張表）：沒有狀態時走這裡，一格不差
+  function plantPlain(P, o) {
+    var x = o.x, fy = o.y, big = o.size === 'big';
+    var pw = big ? 11 : 8, ph = big ? 9 : 7;
+    P.a(0.4, function () { P.ell(x, fy, pw * 0.7, 2, '#1b0e05'); });
+    P.r(x - pw / 2 | 0, fy - ph, pw, ph, '#b5653a'); P.r(x - pw / 2 | 0, fy - ph, pw, 2, '#d07f50'); P.r((x - pw / 2 | 0) + pw - 2, fy - ph + 2, 2, ph - 2, '#8e4b29');
+    var leaves = big ? [[-7, -40, 6, 4], [5, -43, 6, 5], [-1, -48, 5, 4], [-9, -30, 6, 4], [8, -32, 6, 4], [0, -36, 6, 5], [-5, -21, 5, 4], [6, -22, 5, 3], [1, -26, 5, 4], [-10, -46, 4, 3], [10, -42, 4, 3]]
+                     : [[-4, -14, 4, 3], [4, -15, 4, 3], [0, -19, 4, 3], [-1, -11, 4, 3]];
+    var stems = big ? [[0, -ph, -7, -38], [0, -ph, 5, -41], [0, -ph, -1, -46], [0, -ph, 8, -30], [0, -ph, -9, -28]] : [[0, -ph, -3, -13], [0, -ph, 3, -14], [0, -ph, 0, -18]];
+    stems.forEach(function (s) { P.line(x + s[0], fy + s[1], x + s[2], fy + s[3], '#2d5a2c'); });
+    leaves.forEach(function (l, i) {
+      P.ell(x + l[0], fy + l[1], l[2], l[3], '#2b6236');
+      P.ell(x + l[0] - 0.5, fy + l[1] - 0.5, l[2] - 1.2, l[3] - 1, i % 2 ? '#3f8a4a' : '#468f45');
+      P.r(x + l[0] - (l[2] / 2 | 0), fy + l[1] - 1, l[2] - 1, 1, '#63ad5e');
+      P.p(x + l[0], fy + l[1], '#2b6236');
+    });
+  }
+  function plantFlower(P, cx, cy, F) {
+    P.r(cx - 1, cy - 2, 3, 5, F.p); P.r(cx - 2, cy - 1, 5, 3, F.p);
+    P.p(cx, cy - 1, F.l); P.p(cx - 1, cy, F.l); P.p(cx + 1, cy, F.l); P.p(cx, cy + 1, F.l);
+    P.p(cx, cy, PLANT.CORE);
+    P.p(cx - 2, cy + 1, F.d); P.p(cx + 2, cy + 1, F.d); P.p(cx - 1, cy + 2, F.d); P.p(cx + 1, cy + 2, F.d);
+  }
+  function plantBud(P, cx, cy, F) { P.r(cx - 1, cy - 2, 3, 3, F.p); P.p(cx, cy - 3, F.p); P.p(cx - 1, cy - 2, F.l); P.p(cx, cy - 1, F.l); P.r(cx - 1, cy + 1, 3, 1, PLANT.GREEN.stem); P.p(cx, cy + 2, PLANT.GREEN.stem); }
+  // 有狀態的那一盆（店裡那一張、特寫小卡那一張都走這裡；ui.js 用 DipPropsO.plant.draw 換一個放大倍率畫）
+  function plantGrown(P, o, v) {
+    var x = o.x, fy = o.y, D = plantStage(v), G = PLANT.GREEN, pw = D.pot[0], ph = D.pot[1], x0 = x - pw / 2 | 0, bob = v.bob ? 1 : 0;
+    var stems = D.stems, leaves = D.leaves;
+    if (D.more && v.g >= 1) { stems = stems.concat(D.more.stems); leaves = leaves.concat(D.more.leaves); }
+    P.a(0.4, function () { P.ell(x, fy, pw * 0.7, 2, '#1b0e05'); });
+    P.r(x0, fy - ph, pw, ph, PLANT.POT.body); P.r(x0, fy - ph, pw, 2, PLANT.POT.rim); P.r(x0 + pw - 2, fy - ph + 2, 2, ph - 2, PLANT.POT.sh);
+    P.r(x0 + 1, fy - ph, pw - 2, 1, v.wet ? PLANT.SOIL.wet : PLANT.SOIL.dry);   // 土：乾的淺、濕的深
+    stems.forEach(function (s) { P.line(x + s[0], fy + s[1], x + s[2], fy + s[3] + bob, G.stem); });
+    leaves.forEach(function (l, i) {
+      var cy = fy + l[1] + bob;
+      P.ell(x + l[0], cy, l[2], l[3], G.dk);
+      P.ell(x + l[0] - 0.5, cy - 0.5, l[2] - 1.2, l[3] - 1, i % 2 ? G.a : G.b);
+      P.r(x + l[0] - (l[2] / 2 | 0), cy - 1, Math.max(1, l[2] - 1 | 0), 1, G.hi);
+      P.p(x + l[0], cy, G.dk);
+    });
+    // 花苞一位一顆、花一位一朵：第 3 階前 g 個位置是花苞；第 4 階前 g 個開成花、其餘花苞；第 5 階五朵全開。顏色照 buds 每一格
+    var st = v.st | 0, nb = st === 3 ? Math.min(5, v.g | 0) : st >= 4 ? 5 : 0, nf = st === 4 ? Math.min(5, v.g | 0) : st >= 5 ? 5 : 0, cols = String(v.buds || '');
+    for (var i = 0; i < nb; i++) {
+      var t = PLANT.TIPS[i], F = PLANT.FLOWER[cols.charAt(i)] || PLANT.FLOWER.c;
+      if (i < nf) plantFlower(P, x + t[0], fy + t[1] + bob, F); else plantBud(P, x + t[0], fy + t[1] + 1 + bob, F);
+    }
+    if (v.wet) { for (var j = 0, n = Math.min(3, leaves.length); j < n; j++) { var l2 = leaves[(j * 2 + 1) % leaves.length]; P.p(x + l2[0] + 1, fy + l2[1] - 1 + bob, PLANT.BEAD); } }   // 澆過：葉面兩三顆水珠
+  }
+  // 畫出來的外框（盆、莖、葉、花；不含地上的影子）：[x, y, w, h] 美術格——熱點那一塊（P5：不加邊）
+  function plantBox(o, v) {
+    var T = { ctx: null, k: 1, cx: 0, cy: 0, meas: [1e9, 1e9, -1e9, -1e9], cover: null, used: null, pool: [] }, M = Object.create(DS.OPainter(T));
+    M.a = function () {};
+    plantGrown(M, o, Object.assign({}, v, { bob: 0, wet: false }));
+    var m = T.meas, bx = Math.floor(m[0]), by = Math.floor(m[1]);
+    return [bx, by, Math.ceil(m[2]) - bx, Math.ceil(m[3]) - by];
+  }
+  // 頭上水滴泡泡的左上角（不含浮動）：平常在盆的正上方；有人停在結帳位置就讓到右上、貼著右牆（P5）
+  function plantDropAt(o, v, S) {
+    var W = (S && S.W) || 292, top = o.y - PLANT.HEIGHT[Math.max(0, Math.min(5, v.st | 0))], side = !!(S && typeof S.standing === 'function' && S.standing(PLANT.PAY[0], PLANT.PAY[1], 14, 8));
+    return [side ? Math.min(W - PLANT.DROP_W, o.x) : Math.min(W - PLANT.DROP_W, o.x - PLANT.DROP_W / 2), top - PLANT.DROP_H - 1, side];
+  }
+  // 打光之後才畫的那一層：水滴泡泡、剛澆完的三顆水珠、澆水壺與落下的水、亮點
+  function plantTop(P, o, v, S) {
+    var x = o.x, fy = o.y, h = PLANT.HEIGHT[Math.max(0, Math.min(5, v.st | 0))];
+    if (v.emote === 'drop') { var b = plantDropAt(o, v, S); P.rows(PLANT.DROP, b[0], b[1] - (v.float | 0), PLANT.EM_PAL, 1); }
+    if (v.emote === 'pips') {   // 剛澆完：三顆水珠＝還夠幾位
+      var n = v.pips == null ? 3 : v.pips, tot = Math.max(3, n), w = 5 * tot + 2, ey = fy - h - 11, ex = Math.min(((S && S.W) || 292) - w, x - (w >> 1));
+      P.r(ex, ey + 2, w, 7, '#111111'); P.r(ex + 1, ey + 3, w - 2, 5, '#fffbe9');
+      for (var i = 0; i < tot; i++) { var c = i < n ? '#2f8fd8' : '#cfc8b4'; P.r(ex + 2 + i * 5, ey + 4, 3, 3, c); if (i < n) P.p(ex + 2 + i * 5, ey + 4, '#bfe6ff'); }
+    }
+    if (v.can != null) {        // 澆水：壺在左上，三滴水依序往下掉
+      var cx = x - 16, cy = fy - h - 12, k = +v.can || 0;
+      P.rows(PLANT.CAN, cx, cy, PLANT.CAN_PAL, 1);
+      for (var j = 0; j < 3; j++) { var q = k * 3 - j * 0.6; if (q < 0 || q > 1.6) continue; P.r(x - 3 + j * 2, cy + 6 + Math.round(q * 6), 1, 2, '#8fd0ff'); }
+    }
+    if (v.spark) [[-6, -h + 2], [5, -h + 5], [-1, -h - 2], [8, -h + 10]].forEach(function (s) { P.p(x + s[0], fy + s[1], PLANT.SPARK); P.p(x + s[0] + 1, fy + s[1] - 1, PLANT.SPARK); });
+  }
   defO('plant', {
     foot: function (o) { var pw = o.size === 'big' ? 11 : 8; return [o.x - pw / 2 | 0, o.y - 4, pw, 4]; },
-    draw: function (P, o) {
-      var x = o.x, fy = o.y, big = o.size === 'big';
-      var pw = big ? 11 : 8, ph = big ? 9 : 7;
-      P.a(0.4, function () { P.ell(x, fy, pw * 0.7, 2, '#1b0e05'); });
-      P.r(x - pw / 2 | 0, fy - ph, pw, ph, '#b5653a'); P.r(x - pw / 2 | 0, fy - ph, pw, 2, '#d07f50'); P.r((x - pw / 2 | 0) + pw - 2, fy - ph + 2, 2, ph - 2, '#8e4b29');
-      var leaves = big ? [[-7, -40, 6, 4], [5, -43, 6, 5], [-1, -48, 5, 4], [-9, -30, 6, 4], [8, -32, 6, 4], [0, -36, 6, 5], [-5, -21, 5, 4], [6, -22, 5, 3], [1, -26, 5, 4], [-10, -46, 4, 3], [10, -42, 4, 3]]
-                       : [[-4, -14, 4, 3], [4, -15, 4, 3], [0, -19, 4, 3], [-1, -11, 4, 3]];
-      var stems = big ? [[0, -ph, -7, -38], [0, -ph, 5, -41], [0, -ph, -1, -46], [0, -ph, 8, -30], [0, -ph, -9, -28]] : [[0, -ph, -3, -13], [0, -ph, 3, -14], [0, -ph, 0, -18]];
-      stems.forEach(function (s) { P.line(x + s[0], fy + s[1], x + s[2], fy + s[3], '#2d5a2c'); });
-      leaves.forEach(function (l, i) {
-        P.ell(x + l[0], fy + l[1], l[2], l[3], '#2b6236');
-        P.ell(x + l[0] - 0.5, fy + l[1] - 0.5, l[2] - 1.2, l[3] - 1, i % 2 ? '#3f8a4a' : '#468f45');
-        P.r(x + l[0] - (l[2] / 2 | 0), fy + l[1] - 1, l[2] - 1, 1, '#63ad5e');
-        P.p(x + l[0], fy + l[1], '#2b6236');
-      });
+    draw: function (P, o, S) {
+      var v = plantView(o, S); if (v) { plantGrown(P, o, v); return; }
+      plantPlain(P, o);
+      var w = plantWin(o, S);   // 窗邊那一大盆：分株搬過去的五朵，照原來每一朵的顏色（最上面那一朵比葉子高一列：快取跟著 skey 重量外框）
+      if (w) for (var i = 0; i < w.n; i++) { var t = PLANT.BIG_TIPS[i]; plantFlower(P, o.x + t[0], o.y + t[1], PLANT.FLOWER[w.cols.charAt(i)] || PLANT.FLOWER.c); }
+    },
+    glow: function (P, o, S) { var v = plantView(o, S); if (v) plantTop(P, o, v, S); },
+    // 畫法的鍵、熱點的鍵（shop.js syncKeyed：變了才重畫那一張快取／重建這一盆的熱點）。沒有狀態＝定值
+    skey: function (o, S) { var v = plantView(o, S); if (v) return [v.st, v.g | 0, v.wet ? 1 : 0, v.buds || '', v.bob ? 1 : 0].join('|'); var w = plantWin(o, S); return w ? 'W' + w.cols + w.n : ''; },
+    hkey: function (o, S) { var v = plantView(o, S); return v && v.tap ? [v.st, v.g | 0, v.emote === 'drop' ? (plantDropAt(o, v, S)[2] ? 'R' : 'C') + (v.amp | 0) : '-', v.label || ''].join('|') : ''; },
+    // 熱點（P5、P10）：只有 tap（來客畫面）才有，兩塊小的＝盆與葉畫出來的外框、頭上水滴泡泡的框（含它上下浮的那幾格）；
+    //   slopLast＝容錯那一圈排最後（附近有櫃檯、客人就讓給他們）。沒有 tap＝照舊是「擋住後面、自己不能點」
+    hots: function (o, S) {
+      var v = plantView(o, S); if (!v || !v.tap) return [];
+      var out = [{ id: 'plant', main: true, rect: plantBox(o, v), label: v.label || '', noLabel: !v.label, action: 'plant', slopLast: true, noSparkle: true }];
+      if (v.emote === 'drop') { var b = plantDropAt(o, v, S), amp = v.amp | 0; out.push({ id: 'plant-drop', main: true, rect: [b[0], b[1] - amp, PLANT.DROP_W, PLANT.DROP_H + amp], label: v.label || '', noLabel: !v.label, action: 'plant', slopLast: true, noSparkle: true }); }
+      return out;
     }
   });
 
@@ -1450,6 +1609,10 @@
     var top = o.y - o.h - o.d, nx = o.x + 4, nb = top + 8;
     return { top: top, lip: o.y - o.h, now: [nx - 2, nb - 19, 16, 20], cover: [nx, nb - 13, 12, 12], tt: [o.x + 20, top + 2], cat: [o.x + 54, top, 19, 12] };
   }
+  // v12 D-15：櫃檯那隻橘貓嚇一跳的樣子（弓背、豎尾巴；16×12，腳踩在睡覺那一格的底）
+  var CAT_PAL = { o: '#e08f3c', d: '#a35a1e', k: '#2a6a30', w: '#f6e4cf' }, CAT_UP = [
+    '.............oo.', '.............oo.', '.....ooooo...oo.', 'o..oooddoooo.oo.', 'ooooodoodooooo..', 'okokodoodoooo...',
+    'oooooooooooo....', '.wwo.oooooo.....', '.....oo..oo.....', '.....oo..oo.....', '.....oo..oo.....', '....ooo.ooo.....'];
   defO('counter', {
     dyn: true,
     box: function (o) { var g = counterGeo(o); return [o.x, g.top - 6, o.w, o.y - g.top + 6]; },
@@ -1490,6 +1653,18 @@
       P.r(rx, ry + 7, 12, 2, '#a59e8f');
       // 睡覺的橘貓（被點了會抬頭睜眼一下）
       var cx = x + 56, cy = top + 4, awake = S.state && S.state.poke && S.state.poke.cat > (S.rt || 0);
+      // v12 D-15：對決翻開很吵的硬蕊（stage.catHide）——嚇一跳弓背 0.3 秒 → 躲到櫃檯後面，只露耳朵跟眼睛 3 秒 → 回來繼續睡
+      var sc = S.state && S.state.scare != null ? (S.rt || 0) - S.state.scare : -1;
+      if (sc >= 0 && sc < 3.3) {
+        if (sc < 0.3) {
+          CAT_UP.forEach(function (row, yy) { for (var xx = 0; xx < row.length; xx++) { var cc = CAT_PAL[row[xx]]; if (cc) P.p(cx + xx, cy - 4 + yy, cc); } });
+        } else {
+          var wig = Math.floor(sc * 3) % 4 === 0 ? 1 : 0;
+          P.p(cx + 5, top - 4 + wig, '#e08f3c'); P.p(cx + 9, top - 4, '#e08f3c'); P.r(cx + 5, top - 3, 5, 1, '#e08f3c'); P.r(cx + 4, top - 2, 7, 2, '#e08f3c');
+          P.p(cx + 5, top - 2, '#2a6a30'); P.p(cx + 9, top - 2, '#2a6a30'); P.p(cx + 7, top - 1, '#a35a1e');
+        }
+        return;
+      }
       P.a(0.3, function () { P.ell(cx + 7, cy + 7, 8, 1.5, '#1b0e05'); });
       P.ell(cx + 7, cy + 4, 7.5, 3.6, '#a35a1e'); P.ell(cx + 7, cy + 3.6, 6.8, 3, '#e08f3c'); P.r(cx + 4, cy + 1, 1, 3, '#b8661f'); P.r(cx + 7, cy + 1, 1, 3, '#b8661f'); P.r(cx + 10, cy + 2, 1, 2, '#b8661f');
       var hy = awake ? -2 : 0;
@@ -1629,6 +1804,7 @@
   //   新圖示（店主 11-20 第 6 點：算命改翻籤、宵夜改飲料攤）：籤＝封套裡抽出一張籤紙；飲料＝冬瓜茶手搖杯（杯蓋、吸管）。stalls.js 市集模式的攤位格也用這兩張（MK_ICON）
   var MK_ICON = {
     fortune: ['....kkkk....', '....kwwk....', '....krrk....', '.kkkkwwkkkk.', '.kppkwwkppk.', '.kppkkkkppk.', '.kpkwwwwkpk.', '.kpkwkkwkpk.', '.kpkwwwwkpk.', '.kppkkkkppk.', '.kppppppppk.', '.kkkkkkkkkk.'],
+    appr: ['..kkkkk.....', '.kwwcwwk....', 'kwwkkkwck...', 'kwkkrkkwk...', 'kwkrwrkwk...', 'kwkkrkkwk...', 'kwwkkkwwk...', '.kwwwwwwkk..', '..kkkkkkukk.', '.......kuuk.', '........kuuk', '.........kk.'],   // v16 鑑定攤：放大鏡底下一張唱片
     snack: ['.......kk...', '......kk....', '..kkkkkkkk..', '.kwwwwkwwwk.', '.kkkkkkkkkk.', '..kttttttk..', '..kttwtttk..', '..kttttttk..', '...kttttk...', '...kttttk...', '...kkkkkk...', '............'],
     // 第 I 波 I-3b（newStalls）：唱片醫生＝一張唱片、紅圓標上白十字；轉蛋機＝玻璃罩裡幾顆蛋＋紅底座；熱美式＝冒煙的馬克杯；高粱＝白瓶紅標＋小酒杯（攤位格、島台、飲料攤的杯、來客條杯子共用）
     doctor: ['...kkkkkk...', '..kddddddk..', '.kddkkkkddk.', 'kddkrrrrkddk', 'kdkrrwwrrkdk', 'kdkrwwwwrkdk', 'kdkrwwwwrkdk', 'kdkrrwwrrkdk', 'kddkrrrrkddk', '.kddkkkkddk.', '..kddddddk..', '...kkkkkk...'],
@@ -1766,6 +1942,91 @@
       if (kind === 'omen' && at != null && rt - at >= 0.21 && rt - at < 0.8) spark(P, x + 5, y + 7, 'ring', '#ff6a6a');
     }
   }
+  // ================================================================ v8 盲選：新進那箱上的牛皮紙小包（dev/v8/SPEC.md §3、§6-3；stage.js blindTick 每格填 S.state.blind）
+  // 道具 blindPack（shops/dip.json；站立層、每格畫，排在那一箱後面、站在箱前的人前面；block:false 不擋路；box 0 寬＝不擋熱點，點小包＝點那一箱）
+  //   o.x／o.top＝小包左上（14×12 格）；o.crate＝哪一箱（不叫 bin：layout 裡 o.bin 一律是箱子物件 {key,label,stand}，shop.test 照這個數箱子）。S.state.blind＝{ bin, rm（減少動態：不晃） }；沒有、或不是這一箱＝不畫（v8 關＝永遠沒有）
+  //   牛皮紙底、深褐外框、白棉繩十字＋蝴蝶結、左邊三條手寫墨線（年代、箱子、屬性三個詞的樣子）、右下一個小吊牌；每 1.3 秒輕輕晃一格
+  function kraftPack(P, x, y) {
+    P.a(0.45, function () { P.r(x + 1, y + 12, 14, 1, '#1b0e05'); P.r(x + 14, y + 2, 1, 10, '#1b0e05'); });
+    P.r(x + 1, y, 12, 12, '#1d1712'); P.r(x, y + 1, 14, 10, '#1d1712');
+    P.r(x + 1, y + 1, 12, 10, '#d2a466');
+    P.r(x + 1, y + 1, 12, 1, '#ecca93'); P.r(x + 1, y + 1, 1, 10, '#e2bc83');
+    P.r(x + 12, y + 2, 1, 9, '#a8793f'); P.r(x + 2, y + 10, 11, 1, '#a8793f');
+    P.p(x + 4, y + 6, '#bf8f53'); P.p(x + 11, y + 3, '#bf8f53'); P.p(x + 6, y + 9, '#bf8f53');
+    P.r(x + 2, y + 2, 4, 1, '#3a2414'); P.p(x + 6, y + 3, '#3a2414');
+    P.r(x + 2, y + 4, 5, 1, '#3a2414');
+    P.r(x + 2, y + 8, 3, 1, '#3a2414'); P.p(x + 5, y + 7, '#3a2414'); P.p(x + 6, y + 8, '#3a2414');
+    for (var j = 1; j <= 10; j++) P.p(x + 9, y + j, j % 2 ? '#f6efe0' : '#d6303c');      // 紅白棉繩（直）
+    for (var i = 1; i <= 12; i++) if (i !== 9) P.p(x + i, y + 6, i % 2 ? '#d6303c' : '#f6efe0');   // 紅白棉繩（橫）
+    P.p(x + 8, y + 5, '#d6303c'); P.p(x + 10, y + 5, '#d6303c'); P.p(x + 7, y + 4, '#f6efe0'); P.p(x + 11, y + 4, '#f6efe0'); P.p(x + 9, y + 6, '#a81f2a');   // 蝴蝶結
+    P.p(x + 10, y + 7, '#f6efe0'); P.r(x + 10, y + 8, 4, 3, '#1d1712'); P.r(x + 11, y + 8, 2, 2, '#f2c540'); P.p(x + 11, y + 8, '#fff3c4');   // 小吊牌
+  }
+  defO('blindPack', {
+    dyn: true,
+    foot: function (o) { return [o.x, o.y - 1, 1, 1]; },
+    box: function (o) { return [o.x, o.y, 0, 0]; },
+    draw: function (P, o, S) {
+      var B = S && S.state && S.state.blind; if (!B || B.bub || (o.crate && B.bin && B.bin !== o.crate)) return;
+      var rt = S.rt || 0, up = !B.rm && Math.floor(rt / 0.65) % 2 === 1 ? 1 : 0, ty = o.top != null ? o.top : o.y - 12;
+      // v8.2 S2（NOTES-U5）：兩包（B.n 2）＝第二包在左後方、低一格，跟前面那包錯開晃（一眼看得出是兩包）
+      if (B.n > 1) kraftPack(P, o.x - 11, ty + 1 - (up ? 0 : !B.rm && Math.floor(rt / 0.65) % 4 === 0 ? 1 : 0));
+      kraftPack(P, o.x, ty - up);
+    }
+  });
+  // ================================================================ v16 店裡的「！」（dev/v16/SPEC.md §2；stage.js bangTick 每格填 S.state.bang）
+  //   道具 bang（shops/dip.json 最後一個：y 比店高還大＝熱點排最前面；box 0 寬＝不擋別人）。米白底黑框的小泡泡，每 0.9 秒跳一下（減少動態＝不跳）；電話在響＝櫃檯右後方擺一台
+  var BANG_W = 13, BANG_H = 16;
+  function bangBub(P, x, y) {   // x, y＝尖角下面那一格
+    var l = x - 6, t = y - BANG_H;
+    P.a(0.35, function () { P.r(l + 1, t + 13, 13, 1, '#1b0e05'); });
+    P.r(l + 1, t, 11, 13, '#111111'); P.r(l, t + 1, 13, 11, '#111111');
+    P.r(l + 1, t + 1, 11, 11, '#fffbe9');
+    P.r(x - 2, t + 12, 5, 1, '#fffbe9'); P.r(x - 3, t + 12, 1, 2, '#111111'); P.r(x + 3, t + 12, 1, 2, '#111111');
+    P.r(x - 1, t + 13, 3, 1, '#fffbe9'); P.p(x - 2, t + 14, '#111111'); P.p(x + 2, t + 14, '#111111'); P.p(x - 2, t + 13, '#111111'); P.p(x + 2, t + 13, '#111111');
+    P.r(x - 1, t + 14, 3, 1, '#111111'); P.p(x, t + 14, '#fffbe9'); P.p(x, t + 15, '#111111');
+    P.r(x - 1, t + 2, 3, 5, '#111111'); P.r(x - 1, t + 7, 3, 1, '#111111'); P.r(x - 1, t + 9, 3, 2, '#111111');
+  }
+  // v17：泡泡裡放小圖（icons17.js；補給、留下來的人、櫃子、木箱、店貓）：22×22 的框、18×18 的圖
+  function picBub(P, x, y, k) {
+    var l = x - 11, t = y - 26, I = window.DipLabIcons, cv = I && I.canvas ? I.canvas(k) : null;
+    P.a(0.35, function () { P.r(l + 1, t + 22, 22, 1, '#1b0e05'); });
+    P.r(l + 1, t, 20, 22, '#111111'); P.r(l, t + 1, 22, 20, '#111111'); P.r(l + 1, t + 1, 20, 20, '#fffbe9');
+    P.r(x - 2, t + 21, 5, 1, '#fffbe9'); P.r(x - 3, t + 21, 1, 2, '#111111'); P.r(x + 3, t + 21, 1, 2, '#111111'); P.r(x - 1, t + 22, 3, 1, '#fffbe9');
+    P.p(x - 2, t + 22, '#111111'); P.p(x + 2, t + 22, '#111111'); P.p(x - 2, t + 23, '#111111'); P.p(x + 2, t + 23, '#111111'); P.r(x - 1, t + 23, 3, 1, '#fffbe9'); P.p(x - 1, t + 24, '#111111'); P.p(x + 1, t + 24, '#111111'); P.p(x, t + 24, '#fffbe9'); P.p(x, t + 25, '#111111');
+    if (cv) P.img(cv, l + 2, t + 2, 18, 18); else if (I && I.paint) I.paint(k, function (c, a, b, w, h) { P.r(l + 2 + a * 0.75, t + 2 + b * 0.75, w * 0.75, h * 0.75, c); });
+  }
+  function bangPhone(P, x, y, rt, rm) {   // 轉盤電話 13×10：x, y＝左上；響＝左右抖、兩邊兩條線
+    var on = !rm && Math.floor(rt / 0.9) % 2 === 0, dx = on ? (Math.floor(rt / 0.06) % 2 ? 1 : 0) : 0;
+    P.a(0.4, function () { P.r(x, y + 10, 13, 1, '#1b0e05'); });
+    P.r(x + 1 + dx, y, 11, 3, '#111111'); P.r(x + dx, y + 1, 3, 3, '#111111'); P.r(x + 10 + dx, y + 1, 3, 3, '#111111'); P.r(x + 2 + dx, y, 9, 1, '#4d4d55');
+    P.r(x + 3, y + 3, 7, 2, '#1d1d22'); P.r(x + 1, y + 5, 11, 5, '#1d1d22'); P.r(x + 2, y + 4, 9, 1, '#1d1d22'); P.r(x + 1, y + 5, 11, 1, '#3d3d44');
+    P.r(x + 5, y + 5, 3, 4, '#efe8d6'); P.r(x + 4, y + 6, 5, 2, '#efe8d6'); P.p(x + 6, y + 6, '#1d1d22'); P.p(x + 6, y + 7, '#1d1d22');
+    if (on || rm) { P.p(x - 2, y + 1, '#fffbe9'); P.p(x - 3, y, '#fffbe9'); P.p(x + 14, y + 1, '#fffbe9'); P.p(x + 15, y, '#fffbe9'); }
+  }
+  var BANG_PHONE = [269, 158];
+  function bangUp(B, rt, i) { if (B.rm) return 0; var q = (rt + i * 0.23) % 1.5; return q < 0.1 ? 1 : q < 0.22 ? 3 : q < 0.32 ? 2 : q < 0.4 ? 0 : q < 0.48 ? 1 : 0; }
+  defO('bang', {
+    foot: function (o) { return [o.x, o.y - 1, 1, 1]; },
+    box: function (o) { return [o.x, o.y, 0, 0]; },
+    draw: function () {},
+    glow: function (P, o, S) {
+      var B = S.state && S.state.bang; if (!B) return;
+      B.list.forEach(function (b) { if (b.ic === 'phone' && !b.off) { bangPhone(P, BANG_PHONE[0], BANG_PHONE[1], S.rt || 0, B.rm); if (P.cut) P.cut(); } });
+      B.list.forEach(function (b, i) { if (!b.off) { (b.pic ? picBub : bangBub)(P, b.x, b.y - bangUp(B, S.rt || 0, i), b.pic); if (P.cut) P.cut(); } });
+    },
+    hkey: function (o, S) { var B = S && S.state && S.state.bang; return B ? B.list.map(function (b) { return [b.id, b.x, b.y, b.action, b.label, b.off ? 1 : 0].join(','); }).join('|') : ''; },
+    hots: function (o, S) {
+      var B = S && S.state && S.state.bang; if (!B) return [];
+      // v17：站在店裡的人拆成兩塊——泡泡（pri 10）一定贏過身體（pri 9）：四個人站在一起，前面那位的身體不會蓋掉後面那位的泡泡；泡泡收掉的只剩身體；身體一樣大、照腳底前後排（一樣大＝排後面的贏＝站前面的贏）
+      var out = [], men = [];
+      B.list.forEach(function (b) {
+        var w = b.pic ? 28 : 23, l = b.x - (b.pic ? 14 : 11), t = b.y - (b.pic ? 30 : BANG_H + 4), one = function (id, rect, pri) { return { id: id, main: true, rect: rect, label: b.label, noLabel: true, action: b.action, pri: pri, noSparkle: true }; };
+        if (b.man) men.push({ y: b.y, h: one(b.off ? b.id : b.id + ':body', [b.x - 14, b.y - 2, 28, 50], 9) });
+        if (!b.man || !b.off) out.push(one(b.id, [l, t, w, b.y - t + (b.man ? 2 : b.pic ? 6 : 2)], 10));
+      });
+      return men.sort(function (a, b) { return a.y - b.y; }).map(function (m) { return m.h; }).concat(out);
+    }
+  });
   defO('duelfx', {
     layer: 'fx',
     draw: function (P, o, S) {
@@ -1820,5 +2081,6 @@
 
   window.DipPropsO = { ATTR: ATTR, disc7: disc7, flatDisc: flatDisc, spark: spark, note: noteGlyph, flag: flag, phones: phones, binGeo: binGeo, duelDeckGeo: duelDeckGeo, counterGeo: counterGeo,
     EMBLEM: EMBLEM, signEmblem: signEmblem, counterSign: counterSign, sleeveBack: sleeveBack,
-    MK_ICON: MK_ICON, GACHA_ROWS: GACHA_ROWS, isleDraw: isleDraw };   // GACHA_ROWS：I-3b 小物攤面板的轉蛋機   // 第 I 波 I-3a：市集新圖示（籤、飲料；stalls.js 攤位格、ui.js 來客條共用）、島台小道具
+    MK_ICON: MK_ICON, GACHA_ROWS: GACHA_ROWS, isleDraw: isleDraw,
+    plant: { draw: plantGrown, box: plantBox, win: plantWin, PLANT: PLANT } };   // v9 盆栽：特寫小卡用同一份畫法（ui.js plantCloseup）   // GACHA_ROWS：I-3b 小物攤面板的轉蛋機   // 第 I 波 I-3a：市集新圖示（籤、飲料；stalls.js 攤位格、ui.js 來客條共用）、島台小道具
 })();
