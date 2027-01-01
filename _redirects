@@ -10,7 +10,7 @@
 /history       /   200
 /album-search  /   200
 
-# 品味對決（店主 2027-01-01：「我是要換到 /pvp」）：網址 /pvp/，檔案在 game-lab/（相對路徑照原樣，存檔共用）
+# 品味生死鬥（店主 2027-01-01：「我是要換到 /pvp」）：網址 /pvp/，檔案在 game-lab/（相對路徑照原樣，存檔共用）
 /pvp           /pvp/            301
 /pvp.html      /pvp/            301
 /pvp/*         /game-lab/:splat 200

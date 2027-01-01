@@ -937,7 +937,7 @@
     if (V9B) root.classList.add('v9b');
     root.dataset.phase = 'choose';
     root.setAttribute('role', 'application');
-    root.setAttribute('aria-label', '品味對決');
+    root.setAttribute('aria-label', '品味生死鬥');
     root.innerHTML = `
       <section class="dl-e" data-tut="e-hud">
         <div class="nmrow"><b class="nm" data-tut="e-name"></b><span class="ttl" data-tut="e-title" hidden></span>
