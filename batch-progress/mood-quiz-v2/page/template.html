@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>心情選歌新版試玩</title>
-<meta name="claude:search" content="測心情的心理測驗小遊戲。唱盤一邊轉一邊問三題，看玩的人在哪一題停最久、有沒有改答案，唱針就跳在那一題，再往下問兩題，最後說出現在的心情，配一張唱片。旁邊兩個分頁可以直接改題目跟內文，打字就存。黑底星空、像素字。">
+<meta name="claude:search" content="測心情的心理測驗小遊戲。唱盤慢慢轉，選三題，再往其中一題多聊兩題，最後說出現在的心情，配一張唱片。旁邊兩個分頁可以直接改題目跟內文，打字就存。黑底星空、像素字。">
 <style>
 /*CSS*/
 
@@ -179,7 +179,7 @@ const SEEN = [];
 const REDO = 'closet 1230'; if (store.get('mt-redo', '') !== REDO) { const id = REDO.split(' ')[0], L = store.get('mt-dq', []).filter(x => x !== id && DG.ids.includes(x)); store.set('mt-dq', [id, ...(L.length > 1 ? L : shuf(DG.ids.filter(x => x !== id)))]); store.set('mt-redo', REDO); }
 /*GAME*/
 const tail = at => `<div class="two"${at}><button type="button" class="flag" data-do="more">再玩一次</button><button type="button" class="flag" data-do="fix">改這一份</button></div>`;
-const over = () => `<div id="said"><p role="status">${S.said === 'yes' ? '好，記下來了。' : '好，你藏得很好。'}</p></div>`;
+const over = () => `<div id="said"><p role="status">${S.said === 'yes' ? '好，記下來了。' : '好，這次沒猜中。'}</p></div>`;
 const act = () => fix(cur().id), more = () => ({});
 const digRe = () => { if (S?.at === 'done') digPut(0); else if (S?.at === 'ask' && !$('ask1').hidden) { const c = nowq(); $('q').textContent = c.q; for (const b of $('opts').children) { const o = b.dataset.o; b.lastElementChild.textContent = c.o[o]; if (c.s[o]) b.firstElementChild.textContent = c.s[o]; } } };
 /* 有中、不像我：一筆一筆記下來，寫的人才知道哪一份要改 */
@@ -196,7 +196,7 @@ function find() {      // 分數接近的裡面，先給還沒看過的
   const order = [...top.filter(c => !seen.includes(c.x.id)), ...top.filter(c => seen.includes(c.x.id))], out = []; let love = store.get('mt-love1', 0) ? 1 : 0;      // 同一局三張最多一張講感情，也不連兩局都先給感情
   const calm = order.filter(c => !c.love), hot = order.filter(c => c.love); if (love && calm.length) out.push(calm.shift()); else { const c = order[0]; out.push(c); (c.love ? hot : calm).shift(); }
   if (!out[0].love && hot.length) calm.splice(1, 0, hot.shift()); C = [...out, ...calm, ...hot].map(c => c.x); store.set('mt-love1', out[0].love ? 1 : 0); }
-const show = id => { for (const k of ['open', 'ask1', 'skip', 'res2', 'res']) $(k).hidden = k !== id; $('one').hidden = DIG || id !== 'ask1'; $('nav').hidden = id !== 'ask1'; if (DIG) $('back').hidden = true; $('snd').hidden = !DIG; $('deck').hidden = !DIG || id === 'res2'; $('stage').classList.toggle('asking', id !== 'open'); if (DIG) roll(); const el = $(id); if (!el) return; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
+const show = id => { for (const k of ['open', 'ask1', 'skip', 'pile', 'res2', 'res']) $(k).hidden = k !== id; $('one').hidden = DIG || id !== 'ask1'; $('nav').hidden = id !== 'ask1'; if (DIG) $('back').hidden = true; $('snd').hidden = !DIG; $('deck').hidden = !DIG || id === 'res2' || id === 'pile'; $('stage').classList.toggle('asking', id !== 'open'); if (DIG) roll(); const el = $(id); if (!el) return; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 function ask() { const q = Q3[A.length]; busy = false; $('step').textContent = `${A.length + 1} / 3`; $('back').hidden = !A.length; $('tag').hidden = true; $('q').textContent = q.q; $('opts').className = ''; $('opts').innerHTML = shuf(q.o.map((t, i) => `<button type="button" data-o="${i}">${esc(t)}</button>`)).join(''); back($('one').firstElementChild, lit()); show('ask1'); }
 function start() { A = []; R = null; S = null; still(); clearTimeout(wait); if (DIG) return front(); if (MIX) deal(); else Q3 = SET[NEW ? 0 : G]; ask(); }
 function pick() { const L = [['d', '跳針版', DIG], ['h', '新寫法', NEW], ['m', '混著抽', MIX]]; $('pick').innerHTML = L.map(([g, t, on]) => `<button type="button" class="mx" data-g="${g}" aria-pressed="${on}">${t}</button>`).join('') + SET.map((_, i) => `<button type="button" data-g="${i}" aria-label="第${NUM[i]}組" aria-pressed="${!DIG && !MIX && !NEW && i === G}">${NUM[i]}</button>`).join(''); }
