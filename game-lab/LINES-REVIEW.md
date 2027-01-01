@@ -3245,16 +3245,16 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・runMain | {t}：{list} | 本規格新寫 | `v9.tal.ui.fac.runMain` |
 | （畫面字）・runSub | 副修：{t} | 本規格新寫 | `v9.tal.ui.fac.runSub` |
 | （畫面字）・boom | 爆音 | 本規格新寫 | `v9.tal.ui.fac.hit.boom` |
-| （畫面字）・dodge | 不算 | 本規格新寫 | `v9.tal.ui.fac.hit.dodge` |
+| （畫面字）・dodge | 抵銷 | 本規格新寫 | `v9.tal.ui.fac.hit.dodge` |
 | （畫面字）・cut | 少扣 | 本規格新寫 | `v9.tal.ui.fac.hit.cut` |
 | （畫面字）・boom | 爆音！ | 本規格新寫 | `v9.tal.ui.fac.hit.big.boom` |
-| （畫面字）・dodge | 不算！ | 本規格新寫 | `v9.tal.ui.fac.hit.big.dodge` |
+| （畫面字）・dodge | 抵銷！ | 本規格新寫 | `v9.tal.ui.fac.hit.big.dodge` |
 | （畫面字）・flip | 唱反調！ | 本規格新寫 | `v9.tal.ui.fac.hit.big.flip` |
 | （畫面字）・boom | 爆音 ×{n} | 本規格新寫 | `v9.tal.ui.fac.hit.chip.boom` |
 | （畫面字）・boomUp | 爆音 ×{n} +{m} | 本規格新寫 | `v9.tal.ui.fac.hit.chip.boomUp` |
 | （畫面字）・cut | 少扣 {n} | 本規格新寫 | `v9.tal.ui.fac.hit.chip.cut` |
-| （畫面字）・save | 不算 {n} 次 | 本規格新寫 | `v9.tal.ui.fac.hit.chip.save` |
-| （畫面字）・save0 | 不算 | 本規格新寫 | `v9.tal.ui.fac.hit.chip.save0` |
+| （畫面字）・save | 抵銷 {n} 次 | 本規格新寫 | `v9.tal.ui.fac.hit.chip.save` |
+| （畫面字）・save0 | 抵銷 | 本規格新寫 | `v9.tal.ui.fac.hit.chip.save0` |
 | （畫面字）・flipRule | {b}剋{a}，反轉！ | 本規格新寫 | `v9.tal.ui.fac.hit.flipRule` |
 | （畫面字）・zero | 抵銷，不扣。 | 本規格新寫 | `v9.tal.ui.fac.hit.zero` |
 | （畫面字）・sure | 他一定出 | 本規格新寫 | `v9.tal.ui.fac.hit.sure` |
