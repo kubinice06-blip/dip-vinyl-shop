@@ -461,6 +461,9 @@ async function runSize(browser, w, h) {
       // (a2) 審查 A-10：包包 6 張（至少留 5 張＝最多賣 1 張）、$0：賣光也湊不到這張 → 只寫「錢不夠 $n」，不叫你去櫃檯
       await reset(page, { mode: 'night', money: 0, bag: KP + 1, relics: 2, v9 });
       const s2 = await page.evaluate(() => { const C = window.DipLabContent, E = window.DipLabEngine, r = window.H.run, id = r.shop.bins.hiphop[0];
+        // 背包裡賣得比這張貴的換成賣不了幾塊的（試驗頁塞進來的是照卡池順序，卡池一改就變）
+        { const pr = E.priceOf(C, C.cards[id]), q = b => { const x = E.sellQuote(r, C, b); return x.ok ? x.earn : 0; }, no = new Set(r.bag.concat(...Object.values(r.shop.bins)));
+          for (let k = 0; k < r.bag.length; k++) if (q(r.bag[k]) >= pr) for (const c of Object.values(C.cards)) { if (no.has(c.id) || c.tier) continue; const b0 = r.bag[k]; r.bag[k] = c.id; if (q(c.id) > 0 && q(c.id) < pr) { no.add(c.id); break; } r.bag[k] = b0; } }
         const mx = Math.max(...r.bag.map(b => { const q = E.sellQuote(r, C, b); return q.ok ? q.earn : 0; }));
         return { price: E.priceOf(C, C.cards[id]), mx }; });
       await openAndWait(page, 'bin:hiphop');

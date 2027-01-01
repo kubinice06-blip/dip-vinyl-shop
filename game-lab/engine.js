@@ -5069,6 +5069,23 @@
     if (typeof x === 'string' && cardOf(content, x) && !G.includes(x)) G.push(x);
     return G;
   }
+  // 老闆送的那五張換過名單（店主 2027-01-01 自己挑的開局五張）：序章還沒打完的存檔，背包裡是舊的那五張，教學劇本要的是新的 → 一張換一張、原位換（第 n 張換第 n 張；兩份名單都有的不動）
+  //   只換序章還沒打完的；序章打完的一趟照原本那幾張玩到底。正在打的那一場由畫面收掉、從第 1 手重來（ui.js resumeRun）。回 true＝換了
+  function regift(run, content) {
+    if (!run || run.prologue !== 'pending' || !Array.isArray(run.gifts) || !Array.isArray(run.bag)) return false;
+    const G = giftsOf(content, run.ace), to = {}; run.gifts.forEach((id, k) => { if (!G.includes(id) && G[k] && !run.gifts.includes(G[k]) && !run.bag.includes(G[k])) to[id] = G[k]; });
+    const lost = Object.keys(to); if (!lost.length) return false;
+    const next = lost.map(id => to[id]), bag0 = run.bag.slice(), at = id => to[id] || id;
+    run.bag = run.bag.map(at); run.gifts = run.gifts.map(at);
+    if (lineupOn(run) || wearOn(run) || deckOn(run)) {
+      luBagSync(run, content, bag0);
+      if (condOn(run)) { for (const id of next) condGift(run, content, id); run.cond.out = run.cond.out.filter(id => !lost.includes(id)); }
+    }
+    const SH = run.shop;
+    if (SH) { if (SH.bins) for (const k of Object.keys(SH.bins)) if (Array.isArray(SH.bins[k])) SH.bins[k] = SH.bins[k].filter(id => !next.includes(id)); if (Array.isArray(SH.bargain)) SH.bargain = SH.bargain.filter(id => !next.includes(id)); }
+    if (run.tag) tagSync(run);
+    return true;
+  }
   function tierOfApex(content, id) { const c = typeof id === 'string' ? cardOf(content, id) : null; return c && TIERS.includes(c.tier) ? c.tier : null; }
   // 頂點卡：三派預設（content.aces）＋試做名單（content.apexTrial）；照 TIERS、名單順序、不重複；卡要存在、tier 要對
   function apexCards(content, tier) {
@@ -6810,7 +6827,7 @@
       switch (E.k) {
         case 'sell': if (!gain(E.id)) { act('no'); break; } for (let q = 0; q < 4; q++) { const F = evOf(r, content).find(x => x.i === i); if (!F || F.st === 2) break; if (F.face === 0 || (F.face === 1 && h('cut' + q) < 0.4)) act('cut'); else break; } act('buy') || act('no'); break;
         case 'call': { const id = soft(E.ids); if (id && !m.includes(id)) act('pick', { cardId: id }); else act('no'); break; }
-        case 'swap': { const id = soft(E.m); if (id && power(cardOf(content, E.id)) >= power(cardOf(content, id))) act('pick', { cardId: id }); else act('no'); break; }
+        case 'swap': { const id = soft(E.m); if (id && power(cardOf(content, E.id)) >= power(cardOf(content, id))) act('pick', { cardId: id }) || act('no'); else act('no'); break; }   // 同一晚前一件小事剛把它賣掉＝換不成，不換
         case 'skip': for (let q = 0; q < 3; q++) { if (h('skip' + q) < K * 0.7) { act('hit'); break; } act('miss'); } break;
         case 'cat': for (let q = 0; q < 3; q++) if (!(h('cat' + q) < Math.max(K, 0.6))) { act('scare'); break; } else act('pet'); break;
         case 'corner': case 'song': case 'odd': { const e = r.ev16.L[i]; act('pick', { cardId: h('q' + i) < (E.k === 'corner' ? Math.max(K, 0.8) : K * 0.8) ? e.id : e.o.find(x => x !== e.id) }); break; }
@@ -12635,7 +12652,7 @@
     canSwapAce, swapAce,   // v10 同一派換另一張王牌
     TIER_BEATS, unlockChain, tierOfApex, apexCards, unlockedTiers, ownedApex, nextUnlock, unlockMigrate, unlockTiersOf, ownedApexOf, aceChoices, bossCardFor, fixUnlock,
     aceGiveOn, bossGiveFor, takeGive,   // 給片：打贏傳說藏家送一張名盤
-    APEX_OPS, APEX_TIMINGS, APEX_TAU, apexList, apexAceId, abilityOf, canApex, apexWhy, apexLook, healOf, activateApex, ace9, tutOf, flipOf, DEBUFF_OPS, assistCfg, giftsOf, aceLvOf, growAt, aceGrowView, fixAceXp, aceLvsOf, aceGain, setAceLv,
+    APEX_OPS, APEX_TIMINGS, APEX_TAU, apexList, apexAceId, abilityOf, canApex, apexWhy, apexLook, healOf, activateApex, ace9, tutOf, flipOf, DEBUFF_OPS, assistCfg, giftsOf, regift, aceLvOf, growAt, aceGrowView, fixAceXp, aceLvsOf, aceGain, setAceLv,
     WAVEC, wcCfg, floorAt, wcTh, wcPool, lootRow, chestRow, stallSession, stallResume, stallUnlocked, stallLadder, cPolicy, gigPrice, gigKeepN, stallFrom, slipAce, draftPlan, expLevel,
     deadWeight, isCheckpoint, sellCore, setCtx, lexpBase, fixWaveC, wcFound,
     FORTUNE_SLIPS, FAIR_FREE, FAIR_KINDS, fairCfg, fairOn, isMarket, marketView, fortunesOf, studioOffer, fixMarket, fairValue, stallLeave,   // 第 I 波 I-3a 市集

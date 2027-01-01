@@ -132,7 +132,7 @@ async function resume(b, tier, S) {                       // 第二段
     await jsClick(page, '[data-a=cont]'); await sleep(2600); const x0 = await look(page); await shot('1接起來');
     if (mid && !(x0.duel && x0.pos === r0.pos && x0.n === r0.duel.n && x0.used === !!r0.duel.p.aceUsed)) bad.push(`正在打的那一場沒接上（第 ${x0.pos} 位第 ${x0.n} 手、用過名盤 ${x0.used}；存檔是第 ${r0.pos} 位第 ${r0.duel.n} 手、${!!r0.duel.p.aceUsed}）`);
     if (S.skip && !(x0.duel && x0.n === r0.duel.n && !x0.tut && await page.evaluate(() => window.__lab.rawDuel().e.hp) === r0.duel.e.hp)) bad.push(`按過跳過教學的存檔沒有照舊接上（接起來是第 ${x0.n} 手；存檔是第 ${r0.duel.n} 手、他 ${r0.duel.e.hp}）`);
-    const tut0 = !S.skip && r0.prologue === 'pending' && r0.duel && r0.duel.script ? await page.evaluate(([t, sc, max]) => { const T = window.DipLabEngine.tutOf(window.DipLabContent, t), k = x => JSON.stringify([x.plays.map(p => p.id + p.attr), x.hints]); return { same: max === T.hp && k(sc) === k(T.script[t]) }; }, [tier, r0.duel.script, r0.duel.e.max]) : null; let tutN = 0;
+    const tut0 = !S.skip && r0.prologue === 'pending' && r0.duel && r0.duel.script ? await page.evaluate(([t, sc, max]) => { const T = window.DipLabEngine.tutOf(window.DipLabContent, t), k = x => JSON.stringify([x.plays.map(p => p.id + p.attr), x.hints, x.hand]); return { same: max === T.hp && k(sc) === k(T.script[t]) }; }, [tier, r0.duel.script, r0.duel.e.max]) : null; let tutN = 0;
     if (tut0 && !(x0.duel && x0.n === (tut0.same ? r0.duel.n : 1))) bad.push(`教學打到第 ${r0.duel.n} 手的存檔，劇本或他的聲望${tut0.same ? '一樣' : '改過'}，接起來是第 ${x0.n} 手`);
     let end = null;
     while (Date.now() - t0 < 200000) {

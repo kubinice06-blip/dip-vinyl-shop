@@ -115,7 +115,10 @@ section('1–4 三派 × 特價箱抽得到的每一種挑法 × 自己挑的每
         // ---- 第 6 手：台上沒有一張「剋他」；要點的那張寫「難剋」
         const w5 = R4.words(), r5 = row(d4), g5 = toDo(R4), w = R4.want(g5.s), m5 = w && r5[w.i];
         eq([d4.n, g5.s && g5.s.id], [6, 's6a'], '第 6 手第一步', at);
-        ok(!r5.some(y => y.tag === 'win'), '第 6 手台上沒有「剋他」', [at, '第 4 手 ' + x.id, r5.filter(y => y.tag === 'win')]);
+        // 冷門流例外（店主 2027-01-01 挑的第 5 張《Awakening》冷門 4，只差 1 星）：那一張會寫「剋」，點到它老闆說「別張等一下教」，第 7 手就能出；其他都不准寫「剋」
+        const w6 = r5.filter(y => y.tag === 'win'), g5id = t === 'pearl' ? C.assist.gift5.pearl : null;
+        ok(w6.every(y => y.id === g5id), '第 6 手台上沒有「剋他」（冷門流的第 5 張除外）', [at, '第 4 手 ' + x.id, w6]);
+        for (const y of w6) eq(R4.why({ i: y.i, attr: y.attr }), 'later', '第 6 手點那張「剋」：老闆說別張等一下教', at);
         ok(!!m5 && m5.tag === 'hard' && m5.attr === 'o' && w5.includes('hard') && picks.includes(m5.id), '第 6 手要點的那張（特價箱挑的）寫「難剋」', [at, '第 4 手 ' + x.id, m5]);
         wrongs(R4, g5.s, d4, at);
         eq(g5.s && R4.textOf(g5.s), '這次是真正的百大專輯，5 顆星。點這張。', '第 6 手他那張幾顆星', at);
