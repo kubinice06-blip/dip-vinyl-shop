@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜/pvp 換成新遊戲（v198）
+
+- 店主：「我是要換到https://dipvinyl.tw/pvp耶 現在這個首頁沒地方進入啊」。首頁與每頁導覽列的「品味生死鬥」本來就連 `/pvp.html`，那一頁還是舊選單；現在直接開新遊戲。
+- **怎麼接**：`_redirects` 把 `/pvp`、`/pvp.html` 轉到 `/pvp/`，`/pvp/*` 用 200 接到 `/game-lab/*`。網址停在 `/pvp/`，遊戲檔不搬、相對路徑照原樣、存檔共用；`/game-lab/` 照樣打得開。導覽列沒改。
+- 遊戲標題左上角加一顆小房子回網站首頁（整頁都是遊戲，沒有網站導覽列）。
+- 遊戲頁的標題、說明、分享預覽換成正式的（`og-pvp-v2.png`「品味對決」），拿掉 noindex，正規網址寫 `/pvp/`。
+- **舊的**：原本 `/pvp` 選單（單場對決、無止盡品味試煉、教學關卡、地圖收合條）不再有入口；`battle.html`、`roguelike.html` 沒刪，直接打網址還能玩，進度都在。要接回來：舊 `pvp.html` 在 git `4b1331d49`。
+- 主要檔案：`_redirects`、`pvp.html`（只剩本機用的轉址）、`game-lab/{index.html,ui.js,style.css}`、`og-pvp-v2.png`、`scripts/pages-build.sh`。
+- 驗證：check-content、lint-copy 通過；標題 7/7（兩種尺寸）、開場 26/26、點按 7/7；預覽站用真瀏覽器從首頁點「品味生死鬥」→ `/pvp/` 開場、捏人、進店，再按小房子回首頁，0 報錯、0 壞檔。
+
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜遊戲新版上正式站（v197）
 
 - 店主：「把目前這個版本放上正式站」。PR #657 合進 `main`，dipvinyl.tw/game-lab/ 從 v111 那版換成現在這版（整包輪流、片況、開打前畫面、店內互動、三十張名盤、三棵天賦樹、甩出唱片的動畫……逐版內容見下面各筆）。
