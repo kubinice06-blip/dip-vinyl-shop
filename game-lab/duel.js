@@ -1846,7 +1846,7 @@
     }
     function openApex9() {
       const v = S.v, c = v && v.aceCard; if (!c || !gate({ kind: 'apex', op: 'open' })) return false;
-      const f9 = Fx(); if (S.v.apex && S.v.apex.why == null && f9 && f9.music && f9.music.preload) try { f9.music.preload([songCard(c)]); } catch (_) {}   // 打開看的時候先抓，按下去歌名跟歌一起出來
+      const f9 = Fx(); if (S.v.apex && S.v.apex.why == null && f9 && f9.music && f9.music.preload) try { f9.music.preload([songCard(c)], { cue: true }); } catch (_) {}   // 打開看的時候先抓，按下去歌名跟歌一起出來
       if (cut10(c)) window.DipLabCutin.preload();
       ensureApexEls();
       const had = !!S.sel;

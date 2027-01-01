@@ -460,6 +460,7 @@
     const cur = M.cur; M.cur = null; if (!cur) return;
     M.out = { g: cur.g, at: nowMs(), ms: fadeMs, ambient: cur.ambient, id: cur.card ? cur.card.id : null };   // e2e：剛淡出的那一首（看音量是慢慢降的）
     clearTimeout(cur.maxT);
+    if (cur.yt) { ytOut(cur, fadeMs); return; }
     try { const t = cur.ctx.currentTime, d = Math.max(0.02, fadeMs / 1000); cur.g.gain.cancelScheduledValues(t); cur.g.gain.setValueAtTime(cur.g.gain.value, t); cur.g.gain.linearRampToValueAtTime(0.0001, t + d); cur.src.stop(t + d + 0.05); } catch (_) {}
   }
   // ---- 對決音樂（2026-12-24；店主「對戰時的音樂怎辦…我怕太硬蕊的音樂嚇跑人」；2026-12-26 起預設開；規則寫在 duel.js「對決音樂」）
@@ -497,11 +498,106 @@
   }
   function roomTone(k, ms) {
     const F = ROOM.F[k]; if (!F) return; ROOM.tone = k;
+    if (M.cur && M.cur.yt) { M.cur.k = F[1]; ytFade(M.cur, ytVol(M.cur), ms == null ? 600 : ms); return; }   // 嵌入的影片接不了濾波：只調大小聲
     const cur = M.cur, q = cur && cur.rm; if (!q) return;
     try {
       const t = cur.ctx.currentTime, d = Math.max(0.03, (ms == null ? 600 : ms) / 1000), hold = p => { const v = p.value; p.cancelScheduledValues(t); p.setValueAtTime(v, t); };
       hold(q.lp.frequency); q.lp.frequency.exponentialRampToValueAtTime(Math.min(F[0], cur.ctx.sampleRate / 2 - 100), t + d); hold(q.lg.gain); q.lg.gain.linearRampToValueAtTime(q.k * F[1], t + d);
     } catch (_) {}
+  }
+  // ---- YouTube（店主 2027-01-01「沒有找到試聽片段的 去yt找」）：Apple 沒有的那幾首，card.yt＝{ id: 影片, at: 從第幾秒開始 }，放 30 秒
+  //   只用 YouTube 自己的嵌入播放器（跟主站 dip-player.js 同一種做法）；第一次要用才載入；載不到、被擋＝安靜收場（回 false），不擋遊戲
+  //   正在放的時候 M.cur＝{ yt: true, … }：換歌、停止、靜音、切背景、音量都走原本那幾支，裡面分出來
+  //   iPhone：第一次要在手指點下去的當下叫它播才有聲音，所以挑名盤、打開名盤的時候先備好（warm）；程式也改不了影片音量，淡出縮到很短
+  const YT = { api: null, pl: null, ready: null, ok: false, gen: 0, busy: null, LEN: 30000, WAIT: 7000 };
+  const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const ytOf = card => card && card.yt && card.yt.id && !FAKE() ? card.yt : null;
+  const later = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]);
+  function ytApi() {
+    if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
+    if (YT.api) return YT.api;
+    return YT.api = new Promise(res => {
+      const prev = window.onYouTubeIframeAPIReady, s = document.createElement('script');
+      window.onYouTubeIframeAPIReady = () => { if (typeof prev === 'function') try { prev(); } catch (_) {} res(window.YT || null); };
+      s.src = 'https://www.youtube.com/iframe_api'; s.async = true; s.onerror = () => { s.remove(); YT.api = null; res(null); }; document.head.appendChild(s);
+    });
+  }
+  // 備好播放器（重複叫沒關係）；失敗下次再試
+  function ytWarm(id) {
+    if (YT.ok) return Promise.resolve(YT.pl);
+    if (YT.ready) return YT.ready;
+    const p = YT.ready = later(ytApi(), 8000).then(api => {
+      if (!api || !api.Player) return null;
+      // 播放器要有真的 200×200 的面：外面那層 1px 裁掉，不進版面、點不到
+      const box = document.createElement('div'), el = document.createElement('div'); box.className = 'lb-yt'; box.setAttribute('aria-hidden', 'true'); box.setAttribute('inert', '');
+      box.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;z-index:-1';
+      box.appendChild(el); document.body.appendChild(box);
+      return later(new Promise(res => {
+        try { YT.pl = new api.Player(el, { width: 200, height: 200, videoId: id, playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, origin: location.origin }, events: { onReady: () => { YT.ok = true; res(YT.pl); }, onStateChange: e => ytState(e && e.data), onError: () => ytState('err') } }); } catch (_) { res(null); }
+      }), 8000).then(pl => { if (!pl) { box.remove(); YT.pl = null; YT.ok = false; } return pl; });
+    });
+    p.then(pl => { if (!pl && YT.ready === p) YT.ready = null; });
+    return p;
+  }
+  // 先載好停著（對決裡點開名盤那一頁）：靜音播到有畫面就停；按下去接著播，歌跟動畫一起出來，動畫也不會被載入卡住
+  function ytCue(y) {
+    const k = y.id + '@' + (y.at || 0); if (!YT.ok || YT.busy || YT.cued === k || YT.cueing === k || (M.cur && M.cur.yt) || S.hidden) return;
+    YT.gen++; clearInterval(YT.fade); YT.cued = null; YT.cueing = k;
+    try { YT.pl.mute(); YT.pl.loadVideoById({ videoId: y.id, startSeconds: y.at || 0 }); YT.pl.playVideo(); } catch (_) { YT.cueing = null; }
+  }
+  function ytState(s) {
+    if (YT.cueing && (s === 1 || s === 'err')) { if (s === 1) { YT.cued = YT.cueing; try { YT.pl.pauseVideo(); } catch (_) {} } YT.cueing = null; return; }
+    if (YT.busy && (s === 1 || s === 'err')) { const f = YT.busy; YT.busy = null; f(s === 1); return; }
+    // 放到一半自己停了（影片結束、被別的 App 搶走）：當成放完。換影片的空檔也會報一次停，等一下再看
+    const me = M.cur; if (!me || !me.yt || (s !== 0 && s !== 2 && s !== 'err')) return;
+    setTimeout(() => { let n = -1; try { n = YT.pl.getPlayerState(); } catch (_) {} if (M.cur === me && n !== 1 && n !== 3) ytEnd(me, 0); }, 300);
+  }
+  const ytVol = me => Math.round(100 * M.vol * (ROOM.on ? me.k : 1));
+  function ytFade(me, to, ms, done) {
+    clearInterval(YT.fade); const from = me.v, t0 = nowMs(), set = v => { me.v = v; try { YT.pl.setVolume(Math.round(v)); } catch (_) {} };
+    if (!(ms > 60)) { set(to); if (done) done(); return; }
+    YT.fade = setInterval(() => { const q = Math.min(1, (nowMs() - t0) / ms); set(from + (to - from) * q); if (q >= 1) { clearInterval(YT.fade); if (done) done(); } }, 80);
+  }
+  // 淡出後停（接著又放別支影片＝號碼換了，不去停它）
+  function ytOut(me, ms) { clearTimeout(me.endT); const g = YT.gen; ytFade(me, 0, IOS ? Math.min(ms, 200) : ms, () => { if (g === YT.gen) try { YT.pl.pauseVideo(); } catch (_) {} }); }
+  function ytEnd(me, ms) {
+    if (M.cur !== me) return; clearTimeout(me.maxT); M.cur = null; ytOut(me, ms); armIdle(ms);
+    M.endCbs.forEach(cb => { try { cb(me.card); } catch (e) { console.error(e); } });
+  }
+  // 叫它播（要在手指點下去的那一刻直接呼叫到這裡：播放器已經備好時中間不能有等待）→ Promise<有沒有開始>
+  function ytStart(y) {
+    const g = ++YT.gen; clearInterval(YT.fade); if (YT.busy) { const f = YT.busy; YT.busy = null; f(false); }
+    const p = new Promise(res => { YT.busy = res; setTimeout(() => { if (YT.busy === res) { YT.busy = null; res(false); } }, YT.WAIT); });
+    const k = y.id + '@' + (y.at || 0), hot = YT.cued === k; YT.cued = YT.cueing = null;
+    try { YT.pl.unMute(); YT.pl.setVolume(0); if (!hot) YT.pl.loadVideoById({ videoId: y.id, startSeconds: y.at || 0 }); YT.pl.playVideo(); } catch (_) { const f = YT.busy; YT.busy = null; if (f) f(false); }
+    return p.then(ok => { if (!ok ? g === YT.gen : g !== YT.gen && !YT.busy && !(M.cur && M.cur.yt)) try { YT.pl.pauseVideo(); } catch (_) {} return ok; });   // 沒播成；或途中被取消、晚到的那一聲＝停掉
+  }
+  function ytPlay(card, y, opts, tok, ambient, why) {
+    const fadeMs = opts.fadeMs != null ? opts.fadeMs : 1500;
+    M.loading++;
+    return new Promise(resolve => {
+      let done = false;
+      const fin = (ok, r) => { if (done) return; done = true; M.loading = Math.max(0, M.loading - 1); M.pend.delete(tok); if (!ok) why.r = r; resolve(ok); };
+      M.pend.set(tok, { card, ambient, giveUpMs: opts.giveUpMs || 0, kill: r => { if (YT.owner === tok && !(M.cur && M.cur.yt)) try { YT.gen++; if (YT.ok) YT.pl.pauseVideo(); } catch (_) {} fin(false, r); } });
+      const go = () => {
+        if (done) return;
+        // 上一支影片還在放：同一個播放器，直接換掉
+        if (M.cur && M.cur.yt) { clearTimeout(M.cur.maxT); clearTimeout(M.cur.endT); M.cur = null; }
+        YT.owner = tok;
+        ytStart(y).then(ok => {
+          if (done) return;
+          if (!ok || tok !== M.token || !soundOn() || S.hidden) { if (ok) try { YT.pl.pauseVideo(); } catch (_) {} fin(false, tok !== M.token ? 'stale' : S.hidden ? 'hidden' : ok ? 'silent' : 'fetch'); emitMusic(); return; }
+          fadeOutCur(IOS ? Math.min(fadeMs, 400) : fadeMs);
+          const tn = typeof opts.tone === 'function' ? opts.tone() : opts.tone; if (ROOM.on && tn) ROOM.tone = tn;
+          const me = { yt: true, ctx: { state: 'running' }, card, v: 0, k: (ROOM.F[ROOM.tone] || ROOM.F.near)[1], ambient, giveUpMs: opts.giveUpMs || 0, at: nowMs(), maxT: 0 };
+          me.endT = setTimeout(() => ytEnd(me, 1200), YT.LEN - 1200);
+          if (opts.maxMs) me.maxT = setTimeout(() => { if (M.cur === me) { fadeOutCur(1200); armIdle(1200); } }, Math.max(0, opts.maxMs - 1200));
+          M.cur = me; M.card = card; M.cardAmb = ambient; ytFade(me, ytVol(me), fadeMs);
+          sfx('scratch'); emitMusic(); fin(true);
+        });
+      };
+      if (YT.ok) go(); else ytWarm(y.id).then(pl => { if (pl) go(); else fin(false, tok !== M.token ? 'stale' : 'fetch'); });
+    });
   }
   const music = {
     // 對決音樂：room(true/false) 進出對決；roomOn()；tone(聽感, 毫秒) 換現在這首與之後的；level(true)＝不在對決裡也每首調成差不多大聲
@@ -524,14 +620,16 @@
       const tok = newTok(); why.tok = tok;
       const F = FAKE(); if (F && Array.isArray(F.calls)) F.calls.push({ id: card ? card.id : null, t: Date.now(), fadeMs, maxMs: opts.maxMs || 0, exclusive: !!opts.exclusive, session: ambient ? 'ambient' : 'playback', sound: soundOn() });
       if (!card) { why.r = 'nosrc'; return Promise.resolve(false); }
-      if (!soundOn() || !card.previewUrl || S.hidden) {
-        if (!card.previewUrl) { why.r = 'nosrc'; return Promise.resolve(false); }
+      const y = ytOf(card);
+      if (!soundOn() || !(card.previewUrl || y) || S.hidden) {
+        if (!(card.previewUrl || y)) { why.r = 'nosrc'; return Promise.resolve(false); }
         M.card = card; M.cardAmb = ambient; S.resumeCard = card; S.resumeSess = ambient ? 'ambient' : null; S.resumeGiveUp = opts.giveUpMs || 0; why.r = S.hidden && soundOn() ? 'hidden' : 'silent'; emitMusic(); return Promise.resolve(false);
       }
       if (M.card && M.card.id === card.id && M.cur && !opts.maxMs) return Promise.resolve(true);
       // 舊 iOS 的循環靜音 <audio> 只能在手勢裡開：玩家點的那一下（play 呼叫當下）就開
       if (!ambient) { try { if (!navigator.audioSession && S.silentEl && S.silentEl.paused) { const p = S.silentEl.play(); if (p && p.catch) p.catch(() => {}); } } catch (_) {} }
       if (opts.exclusive) fadeOutCur(Math.min(fadeMs, M.cur && M.cur.ambient ? BGM_OUT_MS : 400));
+      if (y) return ytPlay(card, y, opts, tok, ambient, why);
       M.loading++;
       return new Promise(resolve => {
         let done = false;
@@ -582,8 +680,9 @@
       newTok(); fadeOutCur(BGM_OUT_MS);   // v6-6：⏸ 關聲音也淡出（約 0.8 秒），不是一刀切
     },
     // 預抓（最多 3 首；只在有聲時抓，避免靜音玩家白下載）：只抓原始檔，換歌時再解碼（約 0.1 s）
-    preload(cards) {
+    preload(cards, o) {
       if (!soundOn()) return;
+      const y1 = (cards || []).map(ytOf).find(Boolean); if (y1) ytWarm(y1.id).then(pl => { if (pl && o && o.cue) ytCue(y1); });   // cue＝馬上就要放的那一首，先載好
       (cards || []).filter(c => c && c.previewUrl).slice(0, 3).forEach(c => { fetchBytes(c.previewUrl).catch(() => {}); });
     },
     current() { return M.card; },
@@ -601,6 +700,7 @@
       v = Math.max(0, Math.min(1, +v)); if (!isFinite(v)) return M.vol;
       M.vol = v;
       const cur = M.cur;
+      if (cur && cur.yt) ytFade(cur, ytVol(cur), 300);
       if (cur && cur.g && cur.ctx) { try { const t = cur.ctx.currentTime; cur.g.gain.cancelScheduledValues(t); cur.g.gain.setValueAtTime(Math.max(0.0001, cur.g.gain.value), t); cur.g.gain.linearRampToValueAtTime(Math.max(0.0001, v), t + 0.3); } catch (_) {} tailFade(cur); }
       return v;
     },
@@ -628,7 +728,7 @@
     _end() { if (!FAKE()) return false; const cur = M.cur; if (!cur || !cur.src || typeof cur.src.onended !== 'function') return false; cur.src.onended(); return true; },
     _lru() { return { max: M.lruMax, size: M.cache.size, keys: Array.from(M.cache.keys()) }; },
     // e2e（v6-6 淡入淡出）：正在放那首的音量（GainNode 當下的值）、剛淡出那首的音量與淡出毫秒、context 狀態
-    _gain() { const c = M.cur, o = M.out; return { cur: c ? c.g.gain.value : null, curId: c && c.card ? c.card.id : null, out: o ? o.g.gain.value : null, outMs: o ? o.ms : null, outId: o ? o.id : null, outAgo: o ? nowMs() - o.at : null, ctx: S.own ? S.own.state : null }; },
+    _gain() { const c = M.cur, o = M.out; return { cur: c ? c.yt ? c.v / 100 : c.g.gain.value : null, curId: c && c.card ? c.card.id : null, out: o && o.g ? o.g.gain.value : null, outMs: o ? o.ms : null, outId: o ? o.id : null, outAgo: o ? nowMs() - o.at : null, ctx: S.own ? S.own.state : null }; },
   };
 
   // ---------------------------------------------------------------- 切背景／回前景（B13）
