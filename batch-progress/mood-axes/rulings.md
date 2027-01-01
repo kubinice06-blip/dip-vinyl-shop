@@ -300,3 +300,11 @@
 - **主線審稿**：220 筆逐張看，撤 10：Khanate 4 張（10-23 主線裁定：極慢 doom 嗡鳴往下壓＝靜，比照 Sunn O)))）、Future《Pluto》《Honest》與 Travis Scott《Astroworld》（10-23 店主例延伸：主流 trap 聲響冷硬不往暖）、Exists《Exist》（代理不認識、子曲風疑誤標）、Alcest《Souvenirs》、Bob Marley《Survival》（拿不準，維持）。
 - **結果**：210 張換格（全池 1%）。最多：平靜→冷冽 25（glitch、拼貼、合成器脈動、前衛即興：Oval、OMD《Dazzle Ships》、YMO《BGM》、Paul Bley、Leo Smith）、暴躁→沸騰 25（旋律大副歌的搖滾：Pearl Jam《Ten》、U2、Smashing Pumpkins、MCR、King Gnu、張惠妹《阿密特》）、冷冽→雀躍 20（合成流行旋律清楚：Pet Shop Boys、Soft Cell、OMD 首張、Mylène Farmer）、放鬆→恍惚 17（大編制配樂與 quiet storm 的包覆：Isley Brothers、Roxy Music《Avalon》、《魔法公主》）、頹靡→暴躁 15（Bowie《"Heroes"》《Blackstar》、Pink Floyd《The Wall》、Elend、Yellow Swans）、雀躍→沸騰 14（大編制交響與協奏曲判重）。The Field《From Here We Go Sublime》改沸騰（四拍脈動推進＝躁），取代 10-29 Mew 一節「留恍惚」的判斷。
 - **八格**：放鬆 5,080、平靜 683、恍惚 1,687、頹靡 1,572、雀躍 6,046、冷冽 1,836、沸騰 2,122、暴躁 2,868。錨點 104/104 同格。
+
+## 2027-01-01｜店主點閃靈《失竊千年》：不是暴躁、硬蕊也不該 5
+
+- **店主**：「這張怎麼可能是硬蕊5 這是相對好入耳的民謠版 也不是暴躁」。
+- **成因**：頻率是 score-rest 低信心猜的（「東方樂器與金屬混編」），沒看簡介寫的「抽掉黑死金屬，改用民謠」。硬蕊 11-02 已判 2，11-04 音量下限看到金屬標籤又拉到 4；遊戲裡的客人牌會把主打軸壓成目標星，所以畫面是 5。
+- **改**：《失竊千年》(3.8, 1.4, −0.8) → (2.6, −0.3, 0.4) 放鬆，比照 Nirvana《MTV Unplugged》；《武德殿不插電演唱會實況》(3.3, −0.3, −0.2) → (2.6, −0.4, 0.3) 放鬆，同一批歌同一把尺；Elend《Weeping Nights》回 (2.4, 1, −1) 頹靡（男聲全抽掉，「嘶吼」不成立）。
+- **掃過的範圍**：11-04 調高的 576 張逐張看片名；全部金屬類 822 張逐張看；重類或重團、簡介提到原聲／民謠／不插電的 229 張。其餘沒有同樣的錯。
+- 硬蕊連帶調回 Airbridge《Paradise Moves》、The Astronauts《Peter Pan Hits the Suburbs》，見 `batch-progress/rerate-20270101-acoustic/`。

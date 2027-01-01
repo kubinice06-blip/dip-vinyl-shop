@@ -3531,7 +3531,7 @@ export function legacyProblems(C) {
 }
 
 // ================================================================================================
-// 卡池（第 B 波 SPEC-B §1.2–§1.5）：核心 379（cards.js）＋精選新卡（cards-pool.js 展開，pool: true）
+// 卡池（第 B 波 SPEC-B §1.2–§1.5）：核心 380（cards.js）＋精選新卡（cards-pool.js 展開，pool: true）
 export function poolProblems(C) {
   const bad = [];
   const ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };

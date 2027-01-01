@@ -10011,7 +10011,7 @@
     out.broke.sort((a, b) => st[b].pk - st[a].pk || st[b].pw - st[a].pw);
     for (const id of out.broke) {
       const pl = plusOf(run, id), L = Object.assign({ id, pos: run.pos }, st[id]);
-      if (pl && pl.keep) { L.plus = Object.assign({}, pl); if (ATTRS.includes(pl.press)) { L.plus[pl.press] = (pl[pl.press] | 0) - Math.max(1, (fairCfg(content).doctor || {}).star | 0); delete L.plus.press; } }   // 保留星數的戰利品：壓的那顆星拿掉、他打出來的星數留著
+      if (pl && pl.keep) { L.plus = Object.assign({}, pl); if (ATTRS.includes(pl.press)) { L.plus[pl.press] = (pl[pl.press] | 0) - Math.max(1, (fairCfg(content).doctor || {}).star | 0); delete L.plus.press; } if (!ATTRS.some(a => L.plus[a])) delete L.plus; }   // 保留星數的戰利品：壓的那顆星拿掉、他打出來的星數留著（剛好歸零＝不用記）
       if ((run.entered || []).includes(id) && (C.free.includes(id) || !((run.stats && run.stats.bought) || []).includes(id))) L.free = 1;   // 本來不是買的
       const before = run.bag.slice(); run.bag.splice(run.bag.indexOf(id), 1);
       for (const f of ['gifts', 'seeds', 'found', 'sellNext']) if (Array.isArray(run[f])) run[f] = run[f].filter(x => x !== id);   // 買回來＝買的（賣得掉、不算送的）

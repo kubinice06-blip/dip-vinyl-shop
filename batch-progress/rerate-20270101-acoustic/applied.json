@@ -1,0 +1,66 @@
+{
+ "hard": [
+  {
+   "key": "閃靈|失竊千年",
+   "docId": "閃靈|失竊千年",
+   "old": {
+    "classic": 3,
+    "obscurity": 3,
+    "accessibility": 4
+   },
+   "new": 2,
+   "oldRarity": "uncommon",
+   "newRarity": "common",
+   "why": "《高砂軍》《武德》的民謠改編版，抽掉黑死金屬；11-02 已判 2，11-04 音量下限只看金屬標籤誤調到 4"
+  },
+  {
+   "key": "Airbridge|Paradise Moves",
+   "docId": "airbridge|paradise moves",
+   "old": {
+    "classic": 2,
+    "obscurity": 5,
+    "accessibility": 3
+   },
+   "new": 2,
+   "oldRarity": "rare",
+   "newRarity": "common",
+   "why": "諾里奇的前衛搖滾團，不是 NWOBHM；11-04 音量下限被掛錯的金屬標籤誤導"
+  },
+  {
+   "key": "The Astronauts|Peter Pan Hits the Suburbs",
+   "docId": "the astronauts|peter pan hits the suburbs",
+   "old": {
+    "classic": 4,
+    "obscurity": 4,
+    "accessibility": 3
+   },
+   "new": 2,
+   "oldRarity": "uncommon",
+   "newRarity": "rare",
+   "why": "快龐克、民謠、合成器流行、ska 混雜，不是整張失真；下限只在整張大部分如此時套"
+  }
+ ],
+ "mood": [
+  {
+   "key": "閃靈|失竊千年",
+   "x": 2.6,
+   "y": -0.3,
+   "z": 0.4,
+   "why": "店主「這是相對好入耳的民謠版，也不是暴躁」：旋律清楚、原聲編制，比照 Nirvana 不插電，放鬆"
+  },
+  {
+   "key": "閃靈|武德殿不插電演唱會實況",
+   "x": 2.6,
+   "y": -0.4,
+   "z": 0.3,
+   "why": "同一批歌的不插電現場，跟《失竊千年》同一把尺，放鬆"
+  },
+  {
+   "key": "Elend|Weeping Nights",
+   "x": 2.4,
+   "y": 1,
+   "z": -1,
+   "why": "這一版把前作男聲（嘶吼）全部抽掉，只剩女高音與弦樂，10-29 以嘶吼判暴躁的理由不成立，回頹靡"
+  }
+ ]
+}
