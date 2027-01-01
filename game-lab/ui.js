@@ -4600,6 +4600,9 @@
     var draw = function () { var on = t22SndOn(); b.setAttribute('aria-label', '聲音'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = '<svg viewBox="0 0 12 10" width="24" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 3h2v4H0zM2 2h1v6H2zM3 1h1v8H3zM4 0h1v10H4z' + (on ? 'M6 3h1v4H6zM8 2h1v6H8zM10 1h1v8h-1z' : 'M6 3h1v1H6zM7 4h1v2H7zM8 4h1v2H8zM9 3h1v1H9zM6 6h1v1H6zM9 6h1v1H9z') + '"/></svg>'; };
     draw(); b.addEventListener('click', function (e) { stopEv(e); if (UI.going) return; var on = !t22SndOn(), f = FX(); save.settings.sound = on; persist(); if (f && f.unlockFromGesture) try { if (f.init) f.init(); f.unlockFromGesture(on); } catch (err) { console.error(err); } draw(); if (on) sfx('tick'); });
     UI.top.insertBefore(b, hb);
+    // 左上角回網站首頁（/pvp/ 整頁都是遊戲，沒有網站的導覽列）；正在打的那一趟有存檔，回來照樣「繼續試煉」
+    var hm = el('a', 'ti home', '<svg viewBox="0 0 11 10" width="22" height="20" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h1v1H5zM4 1h3v1H4zM3 2h5v1H3zM2 3h7v1H2zM1 4h9v1H1zM2 5h7v5H7V7H4v3H2z"/></svg>'); hm.href = '/'; hm.setAttribute('data-a', 'home'); hm.setAttribute('aria-label', '回 dip vinyl 首頁');
+    UI.top.insertBefore(hm, UI.top.firstChild);
   }
   // 門口那張畫：輪到的那位也站在門口、小黑板寫最遠第幾位（玻璃是霧面的，看不到店裡）
   function t22Mount(X, box, r, hasRun) {
