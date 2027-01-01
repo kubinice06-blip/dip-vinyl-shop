@@ -3362,6 +3362,8 @@
       }
       mark();
       roomForSheet(s);                   // 三張＋名號＋說明那行＋「就這張」：舞台讓出放得下的高，不用在面板裡捲（V01）。說明那行先填好再量（矮螢幕它沒有最小高，空著量＝0；V5-play-7）
+      var refit = function () { if (!done && s.isConnected && s.scrollHeight > s.clientHeight + 1) roomForSheet(s); };   // 字型晚到、換一張說明多一行：放不下就再讓一次
+      if (D.fonts && D.fonts.ready) D.fonts.ready.then(refit, function () {});
       var done = false;
       s.addEventListener('click', function (e) {
         if (done) return;
@@ -3371,7 +3373,7 @@
           if (e.target.closest('[data-a=i]')) { sfx('tick'); info(t.getAttribute('data-cid'), { from: UI.screen }); return; }   // 小 i＝唱片資訊，不動選好的那張
           if (open.indexOf(tier) < 0) { sfx('tick'); mark(tier); return; }      // 鎖住的派：不選，說明怎麼解鎖
           if (tier === sel) { mark(); playSel(); return; }
-          sel = tier; sfx('select'); mark(); playSel();
+          sel = tier; sfx('select'); mark(); refit(); playSel();
           return;
         }
         if (e.target.closest && e.target.closest('[data-a=ok]')) { done = true; sfx('select'); UI.takeRects = coverRects(s, '.lb-ct.sel .lb-cv'); closeSheet(s); ctx.acePicked = true; res(sel); }
@@ -3998,7 +4000,7 @@
       }
       renderGrid(); mark(); fit(); mark();
       var re = function () { if (s.isConnected && !done) { fit(); mark(); } else W.removeEventListener('resize', re); }; W.addEventListener('resize', re);
-      var play = function () { var c = card(sel), f = FX(); if (o.start && !UI.auto && c && c.previewUrl && soundOn() && f && f.music) try { f.music.play(c, { fadeMs: 600 }); } catch (e) { console.error(e); } };
+      var play = function () { var c = card(sel), f = FX(); if (o.start && !UI.auto && c && soundOn() && f && f.music) try { if (c.previewUrl) f.music.play(c, { fadeMs: 600 }); else f.music.stop({ fadeMs: 600 }); } catch (e) { console.error(e); } };   // 沒有片段的（自己壓的、沒上串流的）＝停掉，不要繼續放上一張的歌
       // 按住封面＝唱片資訊（放開的那一下不算「選」）
       var lp = null, swallow = false, lpOff = function () { if (lp) { clearTimeout(lp.h); lp = null; } };
       grid.addEventListener('pointerdown', function (e) {

@@ -144,7 +144,13 @@
       n++;
     }
     C.mediaReady = true;
+    C.aceSongs();
     return n;
+  };
+  // 名盤的試聽＝名曲那一首（店主 2027-01-01「讓名盤名曲的試聽片段對應到」）：abil 寫了 play 的，卡上的試聽直接換掉，所有畫面都播這一首。封面資料晚到會蓋回去，所以套完再換一次
+  C.aceSongs = function () {
+    var A = (((C.v9 || {}).ace || {}).abil) || {};
+    Object.keys(A).forEach(function (k) { if (A[k].play && C.cards[k]) C.cards[k].previewUrl = A[k].play; });
   };
   if (POOL) C.expandPool(POOL);
 
@@ -4717,31 +4723,31 @@
       "高柳昌行|eclipse-侵蝕": { id: 'takayanagi-erode', name: '侵蝕', text: '拿走他手上最大的一張，這場不還他，再扣 3 聲望。', short: '拿走 1 張', timing: 'hand', op: 'deckCut', params: { n: 1, hit: 3 }, hold: null },
       "swans|filth": { id: 'filth-expose', name: '對還是錯', src: "Right Wrong", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/27/95/51/2795515f-97b4-cdc3-4f1a-4e90fcd03034/mzaf_5783600331847922704.plus.aac.p.m4a', text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
       // v188 六張新的（規格 dev/v10/SPEC-six.md）
-      "miles davis|kind of blue": { id: 'kob-so-what', name: '那又怎樣', src: "So What", text: '下一次他扣你，少扣 3 點。播到擋下那一次為止。', short: '少扣 3 點', timing: 'hand', op: 'guard', params: { stay: true, max: 3 }, hold: null, fact: '開場曲〈So What〉＝那又怎樣。' },
+      "miles davis|kind of blue": { id: 'kob-so-what', name: '那又怎樣', src: "So What", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/79/c0/14/79c01421-eb80-cc91-f85d-d5d19e0df7ba/mzaf_13543626106591155064.plus.aac.p.m4a', text: '下一次他扣你，少扣 3 點。播到擋下那一次為止。', short: '少扣 3 點', timing: 'hand', op: 'guard', params: { stay: true, max: 3 }, hold: null, fact: '開場曲〈So What〉＝那又怎樣。' },
       "張雨生|口是心非": { id: 'chang-two-faced', name: '口是心非', song: true, text: '這一手平手也算你剋中，你的星數全扣他。', short: '平手也算', timing: 'hand', op: 'tieHit', params: {}, hold: null, fact: '同名曲〈口是心非〉：他嘴上說的跟實際出的不一樣，你也有兩種屬性能贏他。' },
-      "beyond|再見理想": { id: 'beyond-selffund', name: '再見理想', song: true, text: '從背包自己挑一張換上台，這一手多 2 星。', short: '自己挑', timing: 'hand', op: 'fetch', params: { star: 2 }, hold: null, fact: '出道前自己出錢錄、以卡帶發行。' },
+      "beyond|再見理想": { id: 'beyond-selffund', name: '再見理想', song: true, play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5d/f6/5c/5df65c79-1dcd-8421-09b5-4b7afb27340e/mzaf_2218767005554643779.plus.aac.p.m4a', text: '從背包自己挑一張換上台，這一手多 2 星。', short: '自己挑', timing: 'hand', op: 'fetch', params: { star: 2 }, hold: null, fact: '出道前自己出錢錄、以卡帶發行。' },
       "生活向上委員会|生活向上委員会ニューヨーク支部": { id: 'seikatsu-ny', name: '紐約支部', text: '同屬性的兩張一起出，星數相加，最多 7 星。', short: '兩張一起', timing: 'hand', op: 'duo', params: { cap: 7 }, hold: null, fact: '梅津和時、原田依幸 1975 年在紐約跟當地樂手一起錄下的一張。' },
       "discharge|hear nothing see nothing say nothing": { id: 'hnsnsn-hear-nothing', name: '人間煉獄', src: "A Hell on Earth", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2a/b8/12/2ab81237-a1bd-7556-40e2-1484cdac9be2/mzaf_16444574885620765581.plus.aac.p.m4a', text: '下一次剋中，不管出哪一種，都爆音，扣兩倍。', short: '剋中兩倍', timing: 'hand', op: 'boom', params: { stay: true }, hold: null },
       "零與聲音解放組織|z.s.l.o.": { id: 'zslo-zero', name: '無意識鋼鐵位移', src: "Out of Conscious-Steel-Displacements", cut: "Out of|Conscious-Steel-|Displacements", text: '他這一手的唱片，只剩 1 星。', short: '他剩 1 星', timing: 'hand', op: 'eOne', params: {}, hold: null },
       // 三十張名盤的另外 18 張（店主 2026-12-30「這10張定案」；名單與故事 dev/v10/LIST-30.md、規則 RULINGS 605 起）。經典＝撐得久、冷門＝讓他落空或借別人的、硬蕊＝拆他的、豁出去
-      "michael jackson|thriller": { id: 'thriller-no1', name: '顫慄', src: "Thriller", text: '每贏一手，補回 3 聲望。輸一手就停。', short: '贏就補回', timing: 'hand', op: 'streak', params: { n: 3 }, hold: null },
+      "michael jackson|thriller": { id: 'thriller-no1', name: '顫慄', src: "Thriller", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b1/18/ca/b118ca81-9ce7-f47a-6824-1aaf7b2cf57e/mzaf_11826442121511520055.plus.aac.p.m4a', text: '每贏一手，補回 3 聲望。輸一手就停。', short: '贏就補回', timing: 'hand', op: 'streak', params: { n: 3 }, hold: null },
       "guru|jazzmatazz, vol. 1": { id: 'jazzmatazz-live', name: '看看你自己', src: "Take a Look (at Yourself)", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5a/3e/70/5a3e705d-875a-211e-8e31-0fb7e3a4d840/mzaf_13632384379495760257.plus.aac.p.m4a', text: '這一手不扣你，改由台上另一張掉一級片況。', short: '不扣你', timing: 'hand', op: 'stand', params: {}, hold: null },
       "濁水溪公社|台客的復仇": { id: 'taike-revenge', name: '農村出事情', song: true, text: '聲望每少 2，這一手就多 1 星，最多 4 星。', short: '越慘越強', timing: 'hand', op: 'revenge', params: { per: 2, cap: 4 }, hold: null },
       "robert johnson|king of the delta blues singers": { id: 'delta-crossroads', name: '十字路口的藍調', src: "Cross Road Blues", text: '先拿 6 聲望，打贏後還 3。', short: '先拿 6', timing: 'hand', op: 'loan', params: { n: 6, back: 3 }, hold: null },
       "kraftwerk|trans-europe express": { id: 'tee-depart', name: '櫥窗假人', src: "Showroom Dummies", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e0/46/65/e046657a-a723-9441-a88a-b46842cbdfa3/mzaf_11482944227171836863.plus.aac.p.m4a', text: '接下來三手，他每次最多扣你 2。', short: '最多扣 2', timing: 'hand', op: 'capIn', params: { n: 2, k: 3 }, hold: null },
       "buena vista social club|buena vista social club": { id: 'bvsc-comeback', name: 'Chan Chan', song: true, text: '接下來每一手補回 1 聲望，補到這場打完。', short: '每手補 1', timing: 'hand', op: 'regen', params: { n: 1 }, hold: null },
-      "black renaissance|body, mind and spirit": { id: 'blackren-unsigned', name: '魔法儀式', src: "Magic Ritual", text: '從他出過的唱片挑一張，拿來出這一手。', short: '拿他一張', timing: 'hand', op: 'steal', params: {}, hold: null },
+      "black renaissance|body, mind and spirit": { id: 'blackren-unsigned', name: '魔法儀式', src: "Magic Ritual", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/b1/44/acb144d1-9fda-8721-afff-e46d0e0312f4/mzaf_8703914943445493713.plus.aac.p.m4a', text: '從他出過的唱片挑一張，拿來出這一手。', short: '拿他一張', timing: 'hand', op: 'steal', params: {}, hold: null },
       "陳達|民族樂手陳達和他的歌": { id: 'chenda-improvise', name: '思想起', song: true, text: '等他翻開，再換成對你最好的屬性。', short: '翻開再選', timing: 'hand', op: 'improv', params: {}, hold: null },
       "fraction|moon blood": { id: 'fraction-200', name: '颱風眼', src: "Eye of the Hurricane", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/ba/80/af/ba80af79-ce96-61f6-a1be-5f70671686d6/mzaf_15194306678460895055.plus.aac.p.m4a', text: '接下來兩手，他都扣不到你。', short: '扣不到你', timing: 'hand', op: 'ghost', params: { k: 2 }, hold: null },
-      "ukandanz|yetchalal": { id: 'ukandanz-guest', name: '阿迪斯是我家', src: "Addis Abèba Bété", cut: "Addis Abèba|Bété", text: '店裡抽三張，借一張出這一手，多 2 星。', short: '借一張', timing: 'hand', op: 'guest', params: { n: 3, star: 2 }, hold: null },
-      "charles dodge|earth's magnetic field": { id: 'dodge-flip', name: '地球磁場', src: "Earth's Magnetic Field", text: '這一手相剋反過來：被剋變剋中。', short: '相剋反轉', timing: 'hand', op: 'rev', params: {}, hold: null },
+      "ukandanz|yetchalal": { id: 'ukandanz-guest', name: '阿迪斯是我家', src: "Addis Abèba Bété", cut: "Addis Abèba|Bété", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/5e/d7/21/5ed721cd-b8a3-f959-d1b4-7d51777e7b59/mzaf_9409417529081803151.plus.aac.p.m4a', text: '店裡抽三張，借一張出這一手，多 2 星。', short: '借一張', timing: 'hand', op: 'guest', params: { n: 3, star: 2 }, hold: null },
+      "charles dodge|earth's magnetic field": { id: 'dodge-flip', name: '地球磁場', src: "Earth's Magnetic Field", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/Music4/v4/b5/be/03/b5be03ab-6149-92f7-0814-d28c26f6c9ba/mzaf_5200030235261677404.plus.aac.p.m4a', text: '這一手相剋反過來：被剋變剋中。', short: '相剋反轉', timing: 'hand', op: 'rev', params: {}, hold: null },
       "otha turner & the rising star fife & drum band|everybody hollerin' goat": { id: 'otha-tough', name: '酥油和母鴨', src: "Short'nin' / Henduck", cut: "Short'nin'|Henduck", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e3/09/f3/e309f375-8979-1efd-1249-28adc9cd3977/mzaf_15853780025037452487.plus.aac.p.m4a', text: '這一手，唱片的片況每掉一級，就多 1 星。', short: '越舊越強', timing: 'hand', op: 'aged', params: {}, hold: null },
       "非常階段|蔵六の奇病": { id: 'hijokaidan-smash', name: '磔磔', src: "磔磔（京都）1981.4.19", cut: "磔磔", text: '砸壞台上一張，照它星數的兩倍扣他。', short: '砸壞一張', timing: 'hand', op: 'smash', params: { mult: 2 }, hold: null },
       "peter brötzmann|machine gun": { id: 'brotzmann-spray', name: '機關槍', src: "Machine Gun", text: '台上一起播，剋得到的每張扣他 4。都掉一級片況。', short: '一起播', timing: 'hand', op: 'sweep', params: { n: 4, all: true }, hold: null },
-      "ryoji ikeda|+--": { id: 'ikeda-sign', name: '正負號', src: "+/-", text: '先付 2 聲望，接下來兩手，他說完就標出真假。', short: '標出真假', timing: 'hand', op: 'mark', params: { k: 2, pay: 2 }, hold: null },
-      "pierre henry|variations pour une porte et un soupir": { id: 'henry-shut', name: '發燒', src: "Fièvre 1・2", text: '先付 1 聲望，挑一種屬性，他接下來兩手不准出。', short: '封一種', timing: 'hand', op: 'shut', params: { k: 2, pay: 1 }, hold: null },
-      "death grips|exmilitary": { id: 'deathgrips-guillotine', name: '斷頭台', src: "Guillotine", text: '賭他在唬你。賭對，他聲望只剩 1；賭錯，扣你 1。', short: '賭他在唬', timing: 'hand', op: 'bet', params: { cost: 1, left: 1 }, hold: null },
-      "jonathan nott|ligeti: atmosphères - lontano": { id: 'ligeti-no-beat', name: '幻影', src: "Apparitions", text: '先付 3 聲望，他停一手，你照出，出什麼都剋中。', short: '他停一手', timing: 'hand', op: 'rest', params: { pay: 3 }, hold: null },
+      "ryoji ikeda|+--": { id: 'ikeda-sign', name: '正負號', src: "+/-", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/f2/1a/0b/f21a0b20-12ae-5ad8-9b3d-c23721d103eb/mzaf_5964845677293071068.plus.aac.p.m4a', text: '先付 2 聲望，接下來兩手，他說完就標出真假。', short: '標出真假', timing: 'hand', op: 'mark', params: { k: 2, pay: 2 }, hold: null },
+      "pierre henry|variations pour une porte et un soupir": { id: 'henry-shut', name: '發燒', src: "Fièvre 1・2", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/29/e9/c229e9c4-7a89-3bdb-c1c2-6803abc6988d/mzaf_4072606905866081051.plus.aac.p.m4a', text: '先付 1 聲望，挑一種屬性，他接下來兩手不准出。', short: '封一種', timing: 'hand', op: 'shut', params: { k: 2, pay: 1 }, hold: null },
+      "death grips|exmilitary": { id: 'deathgrips-guillotine', name: '斷頭台', src: "Guillotine", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c2/65/23/c26523c9-005b-0eae-c1b2-dc98edd2cfd3/mzaf_3355491568053404651.plus.aac.p.m4a', text: '賭他在唬你。賭對，他聲望只剩 1；賭錯，扣你 1。', short: '賭他在唬', timing: 'hand', op: 'bet', params: { cost: 1, left: 1 }, hold: null },
+      "jonathan nott|ligeti: atmosphères - lontano": { id: 'ligeti-no-beat', name: '幻影', src: "Apparitions", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/c3/f1/38/c3f13871-f847-b15d-f6be-bea010c2231c/mzaf_14988733137488293865.plus.aac.p.m4a', text: '先付 3 聲望，他停一手，你照出，出什麼都剋中。', short: '他停一手', timing: 'hand', op: 'rest', params: { pay: 3 }, hold: null },
       "les rallizes dénudés|'77 live": { id: 'rallizes-denuded', name: '赤裸裸', text: '掀開他真的要出的唱片。', short: '看他出哪張', timing: 'hand', op: 'reveal', params: { open: true }, hold: null },
       "einstürzende neubauten|kollaps": { id: 'neubauten-collapse', name: '鋸腦', src: "Hirnsäge", play: 'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1e/bc/f2/1ebcf223-1d2c-74cd-1920-5dab20467933/mzaf_8471569884070117421.plus.aac.p.m4a', text: '拿走他手上最大的兩張，每張再扣他 2 聲望。', short: '拿走 2 張', timing: 'hand', op: 'deckCut', params: { n: 2, each: 2 }, hold: null }
     },
@@ -4909,7 +4915,7 @@
       real: '他真的要出', realTail: '這張', realAria: '他真的要出{t}，{a} {n} 星', ban: '不准出', banAria: '{a}這一手不准出', cut: '拿走了',
       backAce: '7 星',        // 他帶的那張照舊 7 星比星：封套、牌桌、紀錄上寫星數，不跟你的「王牌」叫同一個名字
       // 挑一張送你（序章、跳過教學、換派）：封面下寫派名＋short，說明三行——是什麼、會做什麼、挑了就定下初始流派
-      pick: '名盤絕招', once: '一場一次', pickAb: '{text}',   // 第一次挑流派那一頁：標＋歌名〈原文〉＋一場一次，下一行寫會做什麼（店主 2027-01-01「從這裡就要寫出絕招歌名了」）
+      pick: '名曲', once: '一場一次', pickAb: '{text}',   // 第一次挑流派那一頁：標＋歌名〈原文〉＋一場一次，下一行寫會做什麼（店主 2027-01-01：這裡就要寫出歌名；標叫「名曲」，不寫絕招）
       flip: '看穿他，翻到 B 面，再播一次。', flipOpen: '自己看穿他，翻到 B 面，再播一次。',   // flipOpen＝會掀開他那張的王牌（Filth、’77 Live）：王牌掀開的那一手不算你看穿的
       swapTitle: '「帶哪一張？」', swapGo: '帶這張', swapSame: '還是帶這張',
       two: { bag: '換名盤', swap: '換一張名盤', swapSub: '帶《{album}》' },   // 第 1 位開打前：背包頁、點老闆
@@ -5078,7 +5084,7 @@
       cost: '{n} 點', lack: '還差 {n} 點', rowLock: 'Lv {n} 開放',       // 格子上還沒買的價錢、說明卡點數不夠那行（橘）、等級沒到的那一排（整排只寫這一行）
       nextTitle: '下一趟',                                              // 「下一趟」摘要：每排一行
       sumFav: '本命＝{bin}', sumFavNone: '本命：還沒挑',
-      sumRow: { find: '一直有：{line}', kit: '隨身：{line}' },
+      sumRow: { find: '每場都有：{line}', kit: '隨身：{line}' },
       sumOff: '{row}：沒開', sumNeedFav: '{row}：先挑本命',
       sum: { keep: '櫃檯{bin}箱多擺 {n} 張', peek: '打贏多 {n} 張{bin}唱片可以挑', blind: '盲選一定有一包{bin}', cash: '開局多帶 ${n}', swap: '每輪一次，櫃檯配件換一批' },   // 配件＝relic
       bestTitle: '本命履歷', best: '{bin}：最遠走到第 {n} 位', bestNone: '挑了本命打一趟，這裡就記一行。',   // 履歷：每個本命箱一行（只是紀錄）
@@ -5131,5 +5137,6 @@
   //   （後面這則是有東西給你，不是教你怎麼玩）。原本還有 ace2（老闆在店裡送你第二張名盤）：2026-12-30 起名盤改成打贏傳說藏家當場給，拿掉
   C.quiet = { on: true, keep: ['night', 'condFound'], night: 1 };
 
+  C.aceSongs();
   return C;
 });
