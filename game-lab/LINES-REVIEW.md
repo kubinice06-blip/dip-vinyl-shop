@@ -3043,7 +3043,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・banAria | {a}這一手不准出 | 本規格新寫 | `v9.ace.ui.banAria` |
 | （畫面字）・cut | 拿走了 | 本規格新寫 | `v9.ace.ui.cut` |
 | （畫面字）・backAce | 7 星 | 本規格新寫 | `v9.ace.ui.backAce` |
-| （畫面字）・pick | 名盤絕招 | 本規格新寫 | `v9.ace.ui.pick` |
+| （畫面字）・pick | 名曲 | 本規格新寫 | `v9.ace.ui.pick` |
 | （畫面字）・once | 一場一次 | 本規格新寫 | `v9.ace.ui.once` |
 | （畫面字）・pickAb | {text} | 本規格新寫 | `v9.ace.ui.pickAb` |
 | （畫面字）・flip | 看穿他，翻到 B 面，再播一次。 | 本規格新寫 | `v9.ace.ui.flip` |
@@ -3187,7 +3187,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・nextTitle | 下一趟 | 本規格新寫 | `v9.tal.ui.nextTitle` |
 | （畫面字）・sumFav | 本命＝{bin} | 本規格新寫 | `v9.tal.ui.sumFav` |
 | （畫面字）・sumFavNone | 本命：還沒挑 | 本規格新寫 | `v9.tal.ui.sumFavNone` |
-| （畫面字）・find | 一直有：{line} | 本規格新寫 | `v9.tal.ui.sumRow.find` |
+| （畫面字）・find | 每場都有：{line} | 本規格新寫 | `v9.tal.ui.sumRow.find` |
 | （畫面字）・kit | 隨身：{line} | 本規格新寫 | `v9.tal.ui.sumRow.kit` |
 | （畫面字）・sumOff | {row}：沒開 | 本規格新寫 | `v9.tal.ui.sumOff` |
 | （畫面字）・sumNeedFav | {row}：先挑本命 | 本規格新寫 | `v9.tal.ui.sumNeedFav` |
