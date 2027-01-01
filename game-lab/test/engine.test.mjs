@@ -11575,14 +11575,14 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
     ok(V.rows[0].bins.every(b => b.mix.c + b.mix.o + b.mix.h === b.n && b.zh === BINS[b.id].zh), 'boardView：每一箱三色各幾張（最高那一色）、中文名字');
     eq(V.rows[1].nodes.map(N => [N.id, N.cost, N.n === undefined ? null : N.n, N.own, N.on, N.can, N.why]), [['keep', 1, 2, true, false, 'use', null], ['peek', 1, 1, true, true, null, null], ['blind', 1, null, false, false, null, 'points']], 'boardView：每一格的狀態與原因（買了沒、在用、可以買／改用、為什麼不能買）');
     eq([V.rows[1].active, V.rows[1].on, V.rows[2].active, V.rows[2].on, V.next], [true, 'peek', true, 'swap', { fav: 'jazz', find: 'peek', kit: 'swap' }], 'boardView：每一排在用哪一格、下一趟會帶什麼');
-    eq(V.lines, ['本命＝爵士', '一直有：打贏多 1 張爵士可挑', '隨身：每輪免費換一批配件'], 'boardView：「下一趟」摘要每排一行');
+    eq(V.lines, ['本命＝爵士', '每場都有：打贏多 1 張爵士可挑', '隨身：每輪免費換一批配件'], 'boardView：「下一趟」摘要每排一行');
     const V2 = EN.boardView(KS, car(2), own);
     eq([V2.rows[0].why, V2.rows[1].why, V2.rows[1].nodes.map(N => N.why), V2.rows[2].why, V2.rows[2].nodes.map(N => [N.can, N.why]), V2.lines], ['none', 'fav', ['fav', 'fav', 'fav'], 'lv', [[null, 'lv'], [null, 'lv']], ['本命：還沒挑', '怎麼找：先挑本命', '隨身：沒開']], 'boardView（Lv2、還沒挑本命）：怎麼找寫「先挑本命」、隨身等級沒到');
     eq(EN.boardView(KS, car(1), own).rows.map(R => R.open), [false, false, false], 'boardView（Lv1）：三排都還沒開');
     eq([EN.boardView(KS, car(9, { spent: { money: 3, pay: 3, rare: 1 } }), own).refund, EN.boardView(KS, car(21, { spent: { plea: 1 } }), own).plea, EN.boardView(KS, car(21), own).plea], [8, { own: true, cost: 15, open: true, lv: 20, can: null }, { own: false, cost: 15, open: true, lv: 20, can: 'buy' }], 'boardView：舊七條退回來幾點、備用說情那一格');
-    eq(EN.boardView(KS, car(9, { board: { fav: 'jazz', own: { keep: true, cash: true }, on: { find: 'keep', kit: 'cash' }, best: { jazz: 12, tw: 7 } } }), own).lines, ['本命＝爵士', '一直有：櫃檯爵士箱多擺 2 張', '隨身：開局多帶 $1,500'], '摘要句：老闆幫你留、預支（錢有千分位）');
+    eq(EN.boardView(KS, car(9, { board: { fav: 'jazz', own: { keep: true, cash: true }, on: { find: 'keep', kit: 'cash' }, best: { jazz: 12, tw: 7 } } }), own).lines, ['本命＝爵士', '每場都有：櫃檯爵士箱多擺 2 張', '隨身：開局多帶 $1,500'], '摘要句：老闆幫你留、預支（錢有千分位）');
     eq(EN.boardView(KS, car(9, { board: { fav: 'jazz', own: { blind: true }, on: { find: 'blind' }, best: { jazz: 12, tw: 7 } } }), own).best, [{ bin: 'jazz', zh: '爵士', n: 12 }, { bin: 'tw', zh: '台灣', n: 7 }], 'boardView：履歷（打過的本命箱，照箱子的順序）');
-    eq(EN.boardLines(KS, { fav: 'hiphop', find: 'blind' }), ['本命＝嘻哈 R&B', '一直有：盲選必有一包嘻哈 R&B', '隨身：沒開'], 'boardLines：盲選有底');
+    eq(EN.boardLines(KS, { fav: 'hiphop', find: 'blind' }), ['本命＝嘻哈 R&B', '每場都有：盲選必有一包嘻哈 R&B', '隨身：沒開'], 'boardLines：盲選有底');
     ok(EN.boardSum(KOFF, { fav: 'jazz' }).length === 0 && EN.boardLines(KOFF, { fav: 'jazz' }).length === 0, '關著：摘要是空的'); }
 
   // ---- 5 開局：o.board 拍進快照；空的不寫；這一趟照開局拍的快照 ----
@@ -11613,7 +11613,7 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
       c = EN.boardBuy(KS, c, 'peek').career; c = EN.boardUse(KS, c, 'kit', null).career; c = EN.boardFav(KS, c, 'rock').career; c = EN.careerRespec(KS, c).career;
       ok(J(run) === S0 && J(run.v9.tal.board) === J({ fav: 'jazz', find: 'keep', kit: 'cash' }) && J(EN.talentArgs(KS, c).board) === J({ fav: 'rock' }), '進行中的那一趟不受改板子影響（買、換、換本命、全部重配都只改存檔；下一趟開局才算）');
       eq(newR('tal-b', EN.talentArgs(KS, c)).v9.tal.board, { fav: 'rock' }, '下一趟開局：照改過的板子（全部重配之後只剩本命）');
-      eq(EN.boardRun(run, KS), { board: { fav: 'jazz', find: 'keep', kit: 'cash' }, sum: EN.boardSum(KS, { fav: 'jazz', find: 'keep', kit: 'cash' }), lines: ['本命＝爵士', '一直有：櫃檯爵士箱多擺 2 張', '隨身：開局多帶 $1,500'] }, 'boardRun：這一趟我帶了什麼');
+      eq(EN.boardRun(run, KS), { board: { fav: 'jazz', find: 'keep', kit: 'cash' }, sum: EN.boardSum(KS, { fav: 'jazz', find: 'keep', kit: 'cash' }), lines: ['本命＝爵士', '每場都有：櫃檯爵士箱多擺 2 張', '隨身：開局多帶 $1,500'] }, 'boardRun：這一趟我帶了什麼');
       ok(EN.boardRun(z, KS) === null && EN.boardRun(newR('tal-b', { v9: false }), KS) === null, 'boardRun：這一趟沒帶板子＝null'); }
     // 進行到一半的舊的一趟（沒有 run.v9、舊天賦已經加在身上）：照它開局時的規則打完
     { const old = newR('tal-old', { v9: false, talent: { atk: 2, money: 1, plea: 1 } }), ref = newR('tal-old', { talent: { atk: 2, money: 1, plea: 1 } }, KOFF);

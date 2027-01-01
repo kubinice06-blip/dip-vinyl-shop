@@ -5103,8 +5103,8 @@
         auto: '每趟一次', plea: '輸了可多回店裡一次', gotPts: '拿到 {n} 點', gotHits: '剋中 {n} 次', runMain: '{t}：{list}', runSub: '副修：{t}',
           // 對決畫面（duel.js；2026-12-30）：結果框小籤 boom／dodge／cut（其他的用那一格的名字）、big＝蓋在封面上的章、chip＝「你」那一列的小牌子（{n}＝幾倍、幾點、幾次；{m}＝再多扣幾）、
           //   flipRule＝唱反調那一手的規則句、zero＝整個不算那一手的大字、sure＝嚇住之後他舉的那張（接「這張」）、start＝餘音（上一位扣過頭的，開場先扣）、heal＝回聲望那一行
-          hit: { boom: '爆音', dodge: '不算', cut: '少扣', big: { boom: '爆音！', dodge: '不算！', flip: '唱反調！' },
-            chip: { boom: '爆音 ×{n}', boomUp: '爆音 ×{n} +{m}', cut: '少扣 {n}', save: '不算 {n} 次', save0: '不算' },
+          hit: { boom: '爆音', dodge: '抵銷', cut: '少扣', big: { boom: '爆音！', dodge: '抵銷！', flip: '唱反調！' },
+            chip: { boom: '爆音 ×{n}', boomUp: '爆音 ×{n} +{m}', cut: '少扣 {n}', save: '抵銷 {n} 次', save0: '抵銷' },
             flipRule: '{b}剋{a}，反轉！', zero: '抵銷，不扣。', sure: '他一定出', start: '餘音：他先扣 {n}', heal: '{t}：補 {n} 聲望' },
           win: { heal: '{t} +{n}', grow: '{t}：聲望上限 +{n}', over: '{t}：下一位先扣 {n}', save: '{t}：留 {n} 次給下一位' },   // 打贏的小結算那一行（settle.js trNote；{t}＝那一格的名字）   // 共用頁的備用說情；一趟結束那三條
         node: {

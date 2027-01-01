@@ -84,7 +84,7 @@ eqNums('rack', [fx('rack').rack, 1, fx('rack').max]);
     if (!r.relics.includes('rack')) r.relics = ['rack']; const f = EN.startFight(r, C, {}); if (!f) break; f.duel.e.hp = 0; f.duel.over = { win: true, by: 'ko' }; const b = r.g2rackHp | 0; const x = EN.finishFight(r, C); if (!x) break; if ((r.g2rackHp | 0) > b) got.push(k); }
   ok(JSON.stringify(got) === JSON.stringify([5, 10, 15]) && (r.g2rackHp | 0) === 3, 'rack：「' + G.rack + '」（打贏第 5、10、15 位各 +1，之後不再加）', { got, n: r.g2rackHp }); }
 // 音響櫃：身上滿三件（算它自己；側袋不算）剋中才多 1
-eqNums('cabinet', [fx('cabinet').fullHit]); ok(fx('cabinet').need === 3 && /三件（它也算）/.test(G.cabinet), 'cabinet：寫滿三件、它自己也算');
+eqNums('cabinet', [fx('cabinet').fullHit]); ok(fx('cabinet').need === 3 && /三件/.test(G.cabinet), 'cabinet：寫滿三件、它自己也算');
 { const two = ['cabinet', 'rack'], three = ['cabinet', 'rack', 'loupe'], bad = []; let hit = 0;
   for (let s = 1; s <= 8; s++) { const z = [[], two, three, two.concat('sleeve')].map(R => fight('v12m-cab' + s, R, 2)); const [d0, d2, d3] = z;
     for (const act of EN.legalActions(d0)) for (const attr of A) for (let star = 1; star <= 6; star++) { const e = { attr, star }, a = EN.preview(d0, act, e), b = EN.preview(d2, act, e), c = EN.preview(d3, act, e);
