@@ -1,11 +1,11 @@
 {
- "產出日期": "2026-12-31",
+ "產出日期": "2027-01-01",
  "minNode": 20,
  "genres": [
   {
    "id": "rock",
    "zh": "搖滾",
-   "count": 5394,
+   "count": 5393,
    "children": [
     {
      "id": "jrock-asia",
@@ -154,17 +154,17 @@
     {
      "id": "indie-alt",
      "zh": "獨立另類",
-     "count": 1019,
+     "count": 1020,
      "children": [
       {
        "id": "indie-rock",
        "zh": "獨立搖滾",
-       "count": 498
+       "count": 499
       },
       {
        "id": "alt-rock",
        "zh": "另類搖滾與油漬",
-       "count": 474
+       "count": 475
       },
       {
        "id": "indie-pop",
@@ -206,17 +206,17 @@
     {
      "id": "metal",
      "zh": "金屬",
-     "count": 822,
+     "count": 818,
      "children": [
       {
        "id": "trad",
        "zh": "傳統重金屬",
-       "count": 261
+       "count": 259
       },
       {
        "id": "alt-metal",
        "zh": "另類與新金屬",
-       "count": 203
+       "count": 202
       },
       {
        "id": "doom",
@@ -241,24 +241,24 @@
       {
        "id": "black",
        "zh": "黑金屬",
-       "count": 106
+       "count": 105
       }
      ]
     },
     {
      "id": "psych-prog",
      "zh": "迷幻前衛",
-     "count": 766,
+     "count": 768,
      "children": [
       {
        "id": "prog",
        "zh": "前衛搖滾",
-       "count": 379
+       "count": 380
       },
       {
        "id": "psych",
        "zh": "迷幻搖滾",
-       "count": 335
+       "count": 336
       },
       {
        "id": "art-rock",
@@ -268,12 +268,12 @@
       {
        "id": "symphonic",
        "zh": "交響前衛",
-       "count": 69
+       "count": 70
       },
       {
        "id": "krautrock",
        "zh": "Krautrock",
-       "count": 57
+       "count": 58
       },
       {
        "id": "space-rock",
@@ -1484,7 +1484,7 @@
   {
    "id": "folk",
    "zh": "民謠",
-   "count": 1306,
+   "count": 1307,
    "children": [
     {
      "id": "songwriter",
@@ -1536,12 +1536,12 @@
     {
      "id": "psych-folk",
      "zh": "迷幻與怪奇民謠",
-     "count": 222,
+     "count": 223,
      "children": [
       {
        "id": "british",
        "zh": "英倫迷幻",
-       "count": 89
+       "count": 90
       },
       {
        "id": "freak",
@@ -1551,7 +1551,7 @@
       {
        "id": "prog",
        "zh": "前衛民謠",
-       "count": 36
+       "count": 37
       },
       {
        "id": "dark",
@@ -1563,17 +1563,17 @@
     {
      "id": "folk-rock",
      "zh": "民謠搖滾",
-     "count": 213,
+     "count": 214,
      "children": [
       {
        "id": "psych",
        "zh": "迷幻與前衛",
-       "count": 71
+       "count": 72
       },
       {
        "id": "british",
        "zh": "英倫",
-       "count": 36
+       "count": 37
       },
       {
        "id": "americana",

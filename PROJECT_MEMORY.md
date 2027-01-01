@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+### 2027-01-01｜dip-vinyl-shop｜4 張撞名樂團掛錯的金屬標籤改正（含 KV）
+
+- 店主：「可以 改吧」（核准寫 KV）。同名樂團的標籤混進來，子類別又是金屬先判，整張就掉進金屬。
+- Heron《Heron》→民謠搖滾／迷幻民謠（主類別順序改民謠在前）、Tsunami《Deep End》→獨立搖滾、SOFT《Passing Tone》→迷幻搖滾、Airbridge《Paradise Moves》→前衛搖滾。分數與頻率沒動。
+- **重建子類別前一定要先從 KV 拉標籤**（`build-genre-tree.mjs --pull`）：本機快取不進版控、會過期，這次差點把別人改好的 3 張弄回去、漏掉 5 張。
+- 主要檔案：`seed_cards.json`、`card-subgenres.json`、`genre-tree.json`、`data/genre-reps.json`、`batch-progress/band-name-tags-20270101/`（KV 舊值、新值、工具、還沒改的清單）
+- 驗證：KV 四筆讀回一致；重建後 23,280 張只有這 4 張變；mood gate 通過。
+
 ### 2027-01-01｜dip-vinyl-shop｜閃靈《失竊千年》硬蕊 4→2、暴躁改放鬆，同樣原因的一起改（共 5 張）
 
 - 店主：「這張怎麼可能是硬蕊5 這是相對好入耳的民謠版 也不是暴躁」
