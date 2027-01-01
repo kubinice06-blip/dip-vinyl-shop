@@ -233,7 +233,9 @@
  },
  "cover6:eric dolphy|iron man": {
   "verdict": "reject",
-  "reason": "五首曲目與 1968 年原專輯完全相同，再版被標成合輯。｜反方：曲目就是原 5 首，但這個 ID 的可播市場是 0（疑已下架），台灣放不出來。"
+  "reason": "主線審（01-01）：《Musical Prophet》，五首只有四首",
+  "rules": "main-0101",
+  "id": "6IiRmL4wduqepo62ryPXvx"
  },
  "cover6:arthur alexander|arthur alexander": {
   "verdict": "accept",
@@ -993,9 +995,9 @@
  },
  "cover6:orhan gencebay|batsın bu dünya": {
   "verdict": "reject",
-  "reason": "主線審（12-28 複核改退）：1976 年 Kervan 原盤十首裡只有三首在這版上",
-  "rules": "main-1228",
-  "id": "0qjPdFv8f4zU1zJbMJlM5f"
+  "reason": "主線審（01-01）：維持 12-23、12-28 的裁定，1976 年 Kervan 原盤曲目與這版大多不同",
+  "rules": "main-0101",
+  "id": "024qBV22D1S3S3qRlPIBSh"
  },
  "cover6:joe bataan|riot!": {
   "verdict": "accept",
@@ -1197,9 +1199,9 @@
  },
  "cover6:adonis|no way back": {
   "verdict": "reject",
-  "reason": "主線審（12-28 複核改退）：2018 年單軌，只有人聲版，少了 B 面",
-  "rules": "main-1228",
-  "id": "2VNvQnGB9tXRpLV2aOVrmX"
+  "reason": "主線審（01-01）：2019 年 The Advent 混音",
+  "rules": "main-0101",
+  "id": "6A8wdRm4pSMEjTiKSOlbby"
  },
  "cover6:fela kuti|alagbon close": {
   "verdict": "accept",
@@ -1230,8 +1232,10 @@
   "reason": "前 12 首就是 1992 年原盤曲序，30 週年版只多了卡拉 OK 軌。｜反方：前 12 軌就是 1992 原盤曲序，30 週年版加收 5 軌，而且 UPC 相符。"
  },
  "cover6:蔡琴|蔡琴老歌": {
-  "verdict": "reject",
-  "reason": "reject：這是 2003 年 32 首的老歌合輯，開頭是〈不了情〉，不是 1985 年飛碟那張 10 首（〈癡癡的等〉等）的專輯。"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：〈癡癡的等〉那張，10 軌全合，簡介點名 6 首全在",
+  "rules": "main-0101",
+  "id": "5oKRFtU4nUrzQqhkADQ24H"
  },
  "cover6:江蕙|半醉半清醒": {
   "verdict": "accept",
@@ -2233,7 +2237,9 @@
  },
  "cover6:あがた森魚|日本少年": {
   "verdict": "reject",
-  "reason": "reject：《日本少年2000系》是 1999 年重新製作的另一張專輯，不是 1976 年原盤《日本少年》，卡片身分備註也已排除。"
+  "reason": "主線審（01-01）：1999 年重製版",
+  "rules": "main-0101",
+  "id": "5P1bEYr2UUFsFg9WodN1DE"
  },
  "cover6:조동진|조동진 1집 (행복한 사람)": {
   "verdict": "accept",
@@ -3616,9 +3622,9 @@
  },
  "retro:cover6:miklós rózsa|ben-hur": {
   "verdict": "reject",
-  "reason": "主線審（12-28 複核改退）：電影原始配樂 88 軌，卡片是 1959 年唱片版，不是同一套編排",
-  "rules": "main-1228",
-  "id": "0Af32Z3u4AiTppyBuUvjYe"
+  "reason": "主線審（01-01）：別的選輯",
+  "rules": "main-0101",
+  "id": "1Xt1BvVEAog1d8EeJdRVjH"
  },
  "retro:cover6:mark korven|the witch": {
   "verdict": "accept",
@@ -3942,9 +3948,9 @@
  },
  "retro:cover6:rodgers & hammerstein|the king and i": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：電影原聲，卡片是 1951 百老匯卡司",
-  "rules": "main-1228",
-  "id": "5EFwxguMRkFvuy1PJbZN9b"
+  "reason": "主線審（01-01）：電影原聲，卡片是百老匯原卡司",
+  "rules": "main-0101",
+  "id": "3xHKTAZfmBwKObyXfaXNUM"
  },
  "retro:cover6:arne deforce|xenakis: complete cello works": {
   "verdict": "accept",
@@ -5345,8 +5351,10 @@
   "reason": "reject：只收 5 首的節選 EP，2001 年完整原聲帶的曲目多得多，不是同一張專輯。"
  },
  "retro:cover6:stephen cleobury|nine lessons and carols": {
-  "verdict": "reject",
-  "reason": "reject：卡片是 2018 年的滿百年雙 CD（含 1958–2017 年廣播存檔），這張是 2012 年發行的另一份錄音。"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：2018 年百年雙 CD，37 軌，前 30 軌全合",
+  "rules": "main-0101",
+  "id": "4yV1aBST6ku59wniskGAIk"
  },
  "retro:cover6:gustavo dudamel|fiesta": {
   "verdict": "accept",
@@ -5724,9 +5732,9 @@
  },
  "cover6:this heat|repeat": {
   "verdict": "reject",
-  "reason": "主線審（12-28 複核改退）：只有〈Repeat〉一軌，少了另外兩首",
-  "rules": "main-1228",
-  "id": "1UnaSjjyr9RuiU0MzbLbdd"
+  "reason": "主線審（01-01）：不相干",
+  "rules": "main-0101",
+  "id": "0N7a42FPYsQ2ihZ68PNw1N"
  },
  "cover6:this heat|made available: john peel sessions": {
   "verdict": "accept",
@@ -5929,8 +5937,10 @@
   "reason": "1965 年 Verve 原專輯 6 軌完整，Spotify 標成合輯但曲目就是原盤；沒有市場的 ID 交給管線換成現行版。｜反方：6 軌與 1965 年 Verve 原盤相同，標成合輯只是平台分類。"
  },
  "cover6:nat king cole|love is the thing": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 版只有 10 軌、曲序打亂，少了〈The End of a Love Affair〉〈Love Letters〉卻多一首同名曲，是借名合輯，不是 1957 年 12 軌原專輯。"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌與 Apple 版全合，含簡介點名的 4 首",
+  "rules": "main-0101",
+  "id": "0M74fKKEBEFUSmiGbjIkps"
  },
  "cover6:wardell gray|wardell gray memorial, vol. 1": {
   "verdict": "accept",
@@ -5984,7 +5994,9 @@
  },
  "cover6:manu dibango|gone clear": {
   "verdict": "reject",
-  "reason": "reject：Complete Kingston Sessions 把《Gone Clear》與《Ambassador》兩張併成一張，屬二合一套裝，卡片身分已明言排除。"
+  "reason": "主線審（01-01）：兩張併成一張",
+  "rules": "main-0101",
+  "id": "2DTqR31j9GAyHoWK2smUAt"
  },
  "cover6:cirkus|one": {
   "verdict": "accept",
@@ -6185,7 +6197,9 @@
  },
  "cover6:青山|青山之歌": {
   "verdict": "reject",
-  "reason": "reject：Spotify 是後來出的精選輯《今夜雨濛濛（國語懷念精選3）》，不是 1969 年崑崙唱片的《青山之歌》。"
+  "reason": "主線審（01-01）：1971 年《酒醒夢已殘》，卡片是 1969 年麗歌那張",
+  "rules": "main-0101",
+  "id": "7ekLu5PQx3WVkUZarVgvJg"
  },
  "cover6:gilberto gil|gilberto gil": {
   "verdict": "accept",
@@ -8272,7 +8286,9 @@
  },
  "cover6:charles webster|remixed on the 24th of july": {
   "verdict": "reject",
-  "reason": "reject：Spotify 是 2001 年原創專輯《Born on the 24th of July》，卡片是 2003 年的混音專輯。"
+  "reason": "主線審（01-01）：2001 年原創專輯，卡片是混音盤",
+  "rules": "main-0101",
+  "id": "5sU8Zc8UWil9KVDrU4mW0s"
  },
  "cover6:artur schnabel|the complete schubert recordings": {
   "verdict": "accept",
@@ -8498,7 +8514,9 @@
  },
  "cover6:青山テルマ|diary": {
   "verdict": "reject",
-  "reason": "reject：Spotify 是 2017 年《10TH DIARY》，不是 2008 年首張《DIARY》。"
+  "reason": "主線審（01-01）：2017 年《10TH DIARY》",
+  "rules": "main-0101",
+  "id": "05bqcLWRG6m4k0GBKK7kQh"
  },
  "cover6:marcelle meyer|ravel: piano works": {
   "verdict": "accept",
@@ -8985,11 +9003,6 @@
   "reason": "reject：Spotify 是 2004 年首張同名專輯，不是 2009 年的《Tonight》。",
   "movedBy": "rv-items sp new id 71tXyeDDc0rhbhvae7fEsf"
  },
- "prev:cover6:the persuaders|thin line between love and hate:7HjAR4jDMTMfq82XLngp98": {
-  "verdict": "reject",
-  "reason": "前 10 首依序就是 1971 年 Atco 原專輯，後兩首是加收的單曲，屬加曲再版。｜反方：這是 Collectables 2005 年的 Golden Classics 精選系列，12 軌、曲序打散，還夾了 Thigh Spy、Peace in the Valley of Love 等疑似非原盤的單曲，無法確認是 1971 年原專輯。",
-  "movedBy": "rv-items sp new id 7cS1EFHVl78TJm5Xarwflm"
- },
  "prev:cover6:quartetto italiano|beethoven: complete string quartets:2bVTRnhmEa0fjZdYCihJOe": {
   "verdict": "reject",
   "reason": "reject：Spotify 只是《晚期弦樂四重奏》選集，也看不出演奏者，不是卡片的全集。",
@@ -9222,9 +9235,9 @@
  },
  "cover6:édith piaf|édith piaf": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：二十三首精選，沒查到 1953 年那八首是否全在",
-  "rules": "main-1228",
-  "id": "5wgjfKINA5OFslTkEbTo7g"
+  "reason": "主線審（01-01）：41 首精選",
+  "rules": "main-0101",
+  "id": "1i609e8uRlNxG9y5NzfSFA"
  },
  "cover6:simon rattle|mahler: symphony no. 2 resurrection": {
   "verdict": "reject",
@@ -9412,7 +9425,9 @@
  },
  "cover6:glenn branca|the ascension": {
   "verdict": "reject",
-  "reason": "reject：《The Ascension: The Sequel》是 2010 年的續作新專輯，曲目全不同，不是 1981 年原作。"
+  "reason": "主線審（01-01）：2010 年續作",
+  "rules": "main-0101",
+  "id": "1xOjcsiHHA8VAsc77TJF4Q"
  },
  "cover6:älgarnas trädgård|framtiden är ett svävande skepp, förankrat i forntiden": {
   "verdict": "accept",
@@ -9557,10 +9572,10 @@
   "reason": "同一張 1975 年羅馬尼亞 Phoenix 的《Cantafabule》，盤名拼法差一字母。｜反方：Transsylvania Phoenix 就是羅馬尼亞的 Phoenix，這是 1975 年《Cantafabule》原盤的完整曲目，卡片拼法差一個字母。"
  },
  "cover6:the persuaders|thin line between love and hate": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：現場版",
-  "rules": "main-1228",
-  "id": "7cS1EFHVl78TJm5Xarwflm"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：首張加兩首，12 軌秒數與 Apple 版全合",
+  "rules": "main-0101",
+  "id": "7HjAR4jDMTMfq82XLngp98"
  },
  "cover6:eric dolphy|at the five spot, volume 1": {
   "verdict": "accept",
@@ -10292,9 +10307,9 @@
  },
  "cover6:五木ひろし|五木ひろし全曲集": {
   "verdict": "reject",
-  "reason": "主線審（12-31）：2019 年版，卡片是 2015 年版",
-  "rules": "main-1231",
-  "id": "0splmnq5bF7AfKcQWcBTh0"
+  "reason": "主線審（01-01）：2021 年版",
+  "rules": "main-0101",
+  "id": "30tAG8z5RxIUs99Ql8KxZY"
  },
  "cover6:grumiaux trio|mozart: complete string quintets": {
   "verdict": "reject",
@@ -10491,8 +10506,10 @@
   "reason": "reject：Spotify 是 1999 年精選合輯，不是《Introducing... Carl Perkins》。"
  },
  "cover6:rocío dúrcal|canta a juan gabriel, vol. 2": {
-  "verdict": "reject",
-  "reason": "reject：Spotify 是 2018 年《Frente a Frente Vol. 2》合輯，不是《Canta a Juan Gabriel Vol. 2》。"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌全合",
+  "rules": "main-0101",
+  "id": "2iKOnJ1SbEWkqLibxvGEEN"
  },
  "cover6:sam mangwana|sam mangwana et l'african all stars": {
   "verdict": "reject",
@@ -11574,7 +11591,9 @@
  },
  "cover6:林子祥|活色生香": {
   "verdict": "reject",
-  "reason": "reject：「EMI精選王系列」是跨年代的精選輯，不是 1981 年原專輯。"
+  "reason": "主線審（01-01）：精選輯",
+  "rules": "main-0101",
+  "id": "2xkBAnexAkY8gf5zd9tjOq"
  },
  "cover6:伊福部昭|ゴジラ": {
   "verdict": "reject",
@@ -13845,10 +13864,10 @@
   "reason": "同為2023年與The Alchemist合作的專輯，15首相符。｜反方：2023 年同一張專輯 15 首，只是署名少列 The Alchemist。"
  },
  "cover6:菅野よう子、シートベルツ|cowboy bebop": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：第三張原聲帶 Blue，卡片是第一張",
-  "rules": "main-1228",
-  "id": "4MhCKW36bndX2VMQ8qYMv1"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：第一張原聲帶，17 軌全合",
+  "rules": "main-0101",
+  "id": "1XoE7ZirQ3gjxq8HIzTJU9"
  },
  "cover6:r. d. burman|teesri manzil": {
   "verdict": "accept",
@@ -14469,10 +14488,10 @@
   "reason": "藝人、專輯名與 2025 年份全部相符。｜反方：藝人、盤名、2025 年與 10 首曲目都相符。"
  },
  "retro:cover6:arvo pärt|tabula rasa": {
-  "verdict": "reject",
-  "reason": "主線審（12-29）：2012 年別人的錄音，不是 ECM 原盤",
-  "rules": "main-1229",
-  "id": "1NiyqXNZGyPkHdM4gBy9ii"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1984 年 ECM 原盤，5 軌曲序相同、兩軌波昂現場秒數全合",
+  "rules": "main-0101",
+  "id": "3D3dLscRKfP5b9zIr0FED9"
  },
  "retro:cover6:max richter|recomposed: the four seasons": {
   "verdict": "reject",
@@ -15092,8 +15111,9 @@
  },
  "cover6:black merda|black merda": {
   "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：另一張合輯",
-  "rules": "main-1225"
+  "reason": "主線審（01-01）：兩張合一",
+  "rules": "main-0101",
+  "id": "3F69X2jCvAXMQ97rexrZQW"
  },
  "cover6:rorschach|remain sedate": {
   "verdict": "reject",
@@ -15905,9 +15925,10 @@
   "rules": "main-1225"
  },
  "cover6:mance lipscomb|texas sharecropper and songster": {
-  "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
-  "rules": "main-1225"
+  "verdict": "reject",
+  "reason": "主線審（01-01）：選輯",
+  "rules": "main-0101",
+  "id": "0ar4h251HhXYclMnSEMIxT"
  },
  "cover6:mary halvorson|reverse blue": {
   "verdict": "accept",
@@ -16735,9 +16756,10 @@
   "rules": "main-1225"
  },
  "cover6:mongo santamaría|mongo": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1959 年原盤 12 首全在",
+  "rules": "main-0101",
+  "id": "78CXHLaurGAbMI4meikErD"
  },
  "cover6:mr. fox|the gipsy": {
   "verdict": "accept",
@@ -16832,9 +16854,9 @@
  },
  "cover6:koerner, ray & glover|blues, rags & hollers + lots more blues, rags & hollers": {
   "verdict": "reject",
-  "reason": "主線審（12-31）：只有第一張，卡片是兩張合一",
-  "rules": "main-1231",
-  "id": "09JqIPTesvufvyRFcMoJuM"
+  "reason": "主線審（01-01）：只有第一張，卡片是兩張合一",
+  "rules": "main-0101",
+  "id": "42gDlePKKmt0cJT6m6gDjs"
  },
  "cover6:kuba więcek trio|multitasking": {
   "verdict": "accept",
@@ -17539,8 +17561,9 @@
  },
  "cover6:tony williams|spring": {
   "verdict": "accept",
-  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
-  "rules": "main-1225"
+  "reason": "主線審（01-01）：5 軌全合，Spotify 藝人名寫 Anthony Williams",
+  "rules": "main-0101",
+  "id": "7IikPqlk47jXyUaXYJmM10"
  },
  "cover6:toots and the maytals|reggae got soul": {
   "verdict": "reject",
@@ -18805,9 +18828,10 @@
   "rules": "main-1225"
  },
  "cover6:арсенал|второе дыхание": {
-  "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：Spotify 用英文盤名，7 軌全合",
+  "rules": "main-0101",
+  "id": "6ZzhQxCJJy627nZWXti4Pk"
  },
  "cover6:архангельск|portrait": {
   "verdict": "reject",
@@ -21082,8 +21106,9 @@
  },
  "cover6:t-bone walker|i get so weary": {
   "verdict": "reject",
-  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
-  "rules": "main-1225"
+  "reason": "主線審（01-01）：選輯",
+  "rules": "main-0101",
+  "id": "5rfeg1fDsMkksQwFLseF2P"
  },
  "cover6:the contemporary jazz quintet|introducing kenny cox and the contemporary jazz quintet": {
   "verdict": "accept",
@@ -22821,9 +22846,9 @@
  },
  "cover6:santa esmeralda|don't let me be misunderstood": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：盤名自己寫著重錄",
-  "rules": "main-1228",
-  "id": "22zkXPpxWp6AUgoTdUGchd"
+  "reason": "主線審（01-01）：2011 年的兩軌單曲，不是整張專輯",
+  "rules": "main-0101",
+  "id": "0WnNgZd2HH4wbI9Kt1tWNe"
  },
  "retro:cover6:santa esmeralda|don't let me be misunderstood": {
   "verdict": "reject",
@@ -23133,9 +23158,9 @@
  },
  "cover6:venetian snares|winnipeg is a frozen shithole": {
   "verdict": "reject",
-  "reason": "主線審（12-27）：只有三軌的 Vol.1",
-  "rules": "main-1227",
-  "id": "73NWZsUWr0aGROmAWHeECw"
+  "reason": "主線審（01-01）：只有 Vol.2",
+  "rules": "main-0101",
+  "id": "4XaVHiJEpasuFv0eBUEYQo"
  },
  "retro:cover6:venetian snares|winnipeg is a frozen shithole": {
   "verdict": "reject",
@@ -23223,9 +23248,9 @@
  },
  "retro:cover6:rachel podger|vivaldi: la stravaganza": {
   "verdict": "reject",
-  "reason": "主線審（12-28 複核改退）：只有第一集，卡片是全套十二首",
-  "rules": "main-1228",
-  "id": "3rhUrzvhxFj6IVLmOKoY0h"
+  "reason": "主線審（01-01）：只有第二集",
+  "rules": "main-0101",
+  "id": "5aUd07IyIVDPUehDc601qw"
  },
  "cover6:rafael kubelík|mahler: symphony no. 1": {
   "verdict": "accept",
@@ -24113,21 +24138,21 @@
  },
  "cover6:joe tex|i gotcha": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：1991 年精選輯",
-  "rules": "main-1228",
-  "id": "6w7e8alx3ww4ENWRplMtkI"
+  "reason": "主線審（01-01）：精選輯",
+  "rules": "main-0101",
+  "id": "6jSqwOyBf7KIosDM8nU24O"
  },
  "cover6:石原裕次郎|石原裕次郎のすべて": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的精選輯",
-  "rules": "main-1228",
-  "id": "1tghuWMgRd1IMezbcDGkID"
+  "reason": "主線審（01-01）：別的精選輯",
+  "rules": "main-0101",
+  "id": "3JFcNzkbiFrJw2gSq0Ty2P"
  },
  "cover6:北島三郎|北島三郎全曲集": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：是 2023 年版全曲集，卡片是 2011 年版",
-  "rules": "main-1228",
-  "id": "6hmBaDlxMkP7b68Ioc9ugZ"
+  "reason": "主線審（01-01）：2022 年版",
+  "rules": "main-0101",
+  "id": "02U8QD49XafOj9gYDxC5Yq"
  },
  "cover6:森進一|森進一全曲集": {
   "verdict": "reject",
@@ -24305,9 +24330,9 @@
  },
  "cover6:little richard|little richard": {
   "verdict": "reject",
-  "reason": "主線審（12-31）：2010 年混合精選，這個 ID 以前退過",
-  "rules": "main-1231",
-  "id": "5uYlMIICdP4Z23bMgB3Egc"
+  "reason": "主線審（01-01）：2010 年 20 首選輯，版本不同",
+  "rules": "main-0101",
+  "id": "1zEZgPMVDgjWohymyKFeBl"
  },
  "cover6:daniel barenboim, itzhak perlman & yo-yo ma|beethoven: triple concerto / choral fantasy": {
   "verdict": "reject",
@@ -24389,9 +24414,9 @@
  },
  "retro:cover6:jános starker|kodály: sonata for solo cello": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：1987 年 Delos 發行的那次錄音，卡片是 1950 年 Period",
-  "rules": "main-1229",
-  "id": "413dWYsWF9JJLHrhqZMwKN"
+  "reason": "主線審（01-01）：2023 年重製發行，無法確認是 1950 年那次錄音",
+  "rules": "main-0101",
+  "id": "0p5UQkcO7A4zAKqERpbpfe"
  },
  "retro:cover6:gennady rozhdestvensky|schnittke: symphony no. 1": {
   "verdict": "accept",
@@ -24413,9 +24438,9 @@
  },
  "retro:cover6:osmo vänskä|sibelius: kullervo": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：是小提琴協奏曲",
-  "rules": "main-1229",
-  "id": "6I0GCSp5tfBr4jizdLNT6s"
+  "reason": "主線審（01-01）：2020 明尼蘇達版，卡片是 2001 拉赫第版",
+  "rules": "main-0101",
+  "id": "6l9zJg5LFbt2WRK0YPdGys"
  },
  "retro:cover6:jennifer higdon|blue cathedral": {
   "verdict": "accept",
@@ -24672,15 +24697,15 @@
  },
  "cover6:j dilla|rebirth of detroit": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：純伴奏版",
-  "rules": "main-1228",
-  "id": "4iNnCX8yBHJ3j4lNOGMAz2"
+  "reason": "主線審（01-01）：純伴奏版",
+  "rules": "main-0101",
+  "id": "34XA7JzFu8WTU0DoukpHs9"
  },
  "cover6:koncz zsuzsa|jelbeszéd": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：2023 年新版 15 軌，不是 1973 年原盤",
-  "rules": "main-1228",
-  "id": "48HleDArhDABzFKZ2AG7hF"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：全集版第五張，12 軌全合",
+  "rules": "main-0101",
+  "id": "1REG6HA0RoWXZWKVFPMgYh"
  },
  "cover6:dexter gordon|the squirrel": {
   "verdict": "accept",
@@ -24725,10 +24750,10 @@
   "id": "3VNbZBanbK8AxnJ1fyZNfn"
  },
  "cover6:various artists|the big chill (original motion picture soundtrack)": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：別的電影原聲帶",
-  "rules": "main-1228",
-  "id": "7wIvILO6pAlr0jl46GLXLf"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：原盤 10 軌全合",
+  "rules": "main-0101",
+  "id": "7FpuzqLwNLcdJdoOz0Oq9m"
  },
  "cover6:松山千春|起承転結": {
   "verdict": "reject",
@@ -24755,10 +24780,10 @@
   "id": "0f3bqMJtKdDEXaMuBo9aiP"
  },
  "cover6:cab calloway|the early years 1930-1934": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：只有四片裡的 D 片",
-  "rules": "main-1228",
-  "id": "4auz5FJpLcc1W3MPFCxBLQ"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：94 軌，前 30 軌全合",
+  "rules": "main-0101",
+  "id": "2EtnBdOSLOpVn6oiCxZvKy"
  },
  "cover6:various artists|easy rider": {
   "verdict": "reject",
@@ -25050,9 +25075,9 @@
  },
  "retro:cover6:salvatore accardo|paganini: violin concertos": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：別套錄音，秒數全不合",
-  "rules": "main-1229",
-  "id": "1g3HzSsU9staoFZd4FWaWr"
+  "reason": "主線審（01-01）：只有第三、四號",
+  "rules": "main-0101",
+  "id": "79ZrtUOBPFwsEJb32IWlq0"
  },
  "retro:cover6:anne-sophie mutter|beethoven: violin concerto (karajan)": {
   "verdict": "accept",
@@ -25061,10 +25086,10 @@
   "id": "2mGui9Kkdq2lym2QxrdrL3"
  },
  "retro:cover6:itzhak perlman|mendelssohn / bruch: violin concertos": {
-  "verdict": "reject",
-  "reason": "主線審（12-29）：1984 年 Haitink 版，卡片是 Previn 版",
-  "rules": "main-1229",
-  "id": "3tWpOBlh7gbhmpqTYkAJor"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1973 年 Previn 版，6 軌秒數全合",
+  "rules": "main-0101",
+  "id": "2ArZDvMPhtmgugU45xGCLc"
  },
  "retro:cover6:bruno walter|brahms: symphony no. 4": {
   "verdict": "accept",
@@ -25079,10 +25104,10 @@
   "id": "074A7vmiiDADokK4T8b0Zu"
  },
  "retro:cover6:renata tebaldi|puccini: madama butterfly": {
-  "verdict": "reject",
-  "reason": "主線審（12-29）：1967 年 Barbirolli 版，卡片是 1958 年 Tebaldi／Serafin",
-  "rules": "main-1229",
-  "id": "6Mt85BLADvOj4YO7hF0mIT"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1958 年全劇，42 軌，前 30 軌全合",
+  "rules": "main-0101",
+  "id": "22AHWpKUvPg0fd23IVTsKh"
  },
  "retro:cover6:enrico caruso|the complete recordings": {
   "verdict": "reject",
@@ -25116,15 +25141,15 @@
  },
  "retro:cover6:mstislav rostropovich|shostakovich: cello concerto no. 1": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：小澤 1987 版，卡片是 1959 費城版",
-  "rules": "main-1228",
-  "id": "2evtZGKw0gnAuYq45POiB9"
+  "reason": "主線審（01-01）：別人的版本",
+  "rules": "main-0101",
+  "id": "4KkAHZmgwJuLl9jYzjXMYp"
  },
  "retro:cover6:kremerata baltica|weinberg: chamber symphonies": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：是蕭士塔高維契",
-  "rules": "main-1228",
-  "id": "2otmB4TCD2MGE3Y9iw0Snx"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：20 軌全合",
+  "rules": "main-0101",
+  "id": "1OLT5m8Q8CYllskactPDOl"
  },
  "retro:cover6:yevgeny mravinsky|shostakovich: symphony no. 8": {
   "verdict": "accept",
@@ -25157,10 +25182,10 @@
   "id": "7mxqUPUhPp3zhPSPvBOcgm"
  },
  "retro:cover6:james ehnes|bartók: violin concertos": {
-  "verdict": "reject",
-  "reason": "主線審（12-28）：別的協奏曲",
-  "rules": "main-1228",
-  "id": "6f5MGpjGMWPJ3cM1QQyUzv"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：8 軌全合",
+  "rules": "main-0101",
+  "id": "4SDmuvSCEbVexbcvtMTK6O"
  },
  "retro:cover6:jean-guihen queyras|ligeti: concertos": {
   "verdict": "accept",
@@ -25903,9 +25928,9 @@
  },
  "cover6:various artists|woodstock: music from the original soundtrack and more": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：別的電影原聲帶",
-  "rules": "main-1228",
-  "id": "3R6Z3Hp8EMdhgkA5t89NiL"
+  "reason": "主線審（01-01）：不相干的合輯",
+  "rules": "main-0101",
+  "id": "2TiwdJY4jWdh4Ga5Nv0S1M"
  },
  "prev-unsure:cover6:various artists|reservoir dogs: music from the original motion picture soundtrack+++": {
   "verdict": "reject",
@@ -26015,9 +26040,9 @@
  },
  "retro:cover6:ennio morricone|once upon a time in america": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：單曲",
-  "rules": "main-1228",
-  "id": "0L5ml4YmPtzDX9QYVSUDKs"
+  "reason": "主線審（01-01）：別的版本，秒數不合",
+  "rules": "main-0101",
+  "id": "6JnFVkRT2w0LfiDRF9Q3hR"
  },
  "cover6:abdullah ibrahim|water from an ancient well": {
   "verdict": "accept",
@@ -26261,9 +26286,9 @@
  },
  "cover6:elmore james|the sky is crying": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：另一張選輯，曲目不同",
-  "rules": "main-1228",
-  "id": "27CHMleND1r3MAWKvQfSi4"
+  "reason": "主線審（01-01）：另一張選輯",
+  "rules": "main-0101",
+  "id": "04c932ZDWrJTCdBLfUCgUj"
  },
  "retro:cover6:elmore james|the sky is crying": {
   "verdict": "reject",
@@ -27862,9 +27887,9 @@
  },
  "retro:cover6:robert casadesus|mozart: piano concertos 17 & 23": {
   "verdict": "reject",
-  "reason": "主線審（12-28）：另一次錄音，秒數不合",
-  "rules": "main-1228",
-  "id": "2lJH3qVEqnhOkwXqYogxlA"
+  "reason": "主線審（01-01）：另一次錄音",
+  "rules": "main-0101",
+  "id": "30uFcDoXbTKyENgicd3HEa"
  },
  "retro:cover6:guiomar novaes|chopin: nocturnes": {
   "verdict": "accept",
@@ -29023,10 +29048,10 @@
   "id": "3wUJ5shNntdvnXOlAG8b4d"
  },
  "retro:cover6:wanda landowska|bach: goldberg variations": {
-  "verdict": "reject",
-  "reason": "主線審（12-29）：Gould 的錄音",
-  "rules": "main-1229",
-  "id": "1aCpHSQE5ghxibsQ5gkBe0"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：盤名寫 1933，但每軌秒數等於 RCA 的 1945 年錄音（BMG 1992 版），與 EMI 的 1933 年版不合",
+  "rules": "main-0101",
+  "id": "6Au5eZN9zc8NO4nhIdO8bw"
  },
  "retro:cover6:trevor pinnock|bach: harpsichord concertos": {
   "verdict": "accept",
@@ -29210,9 +29235,9 @@
  },
  "retro:cover6:yehudi menuhin|elgar: violin concerto (1932)": {
   "verdict": "reject",
-  "reason": "主線審（12-31）：孟德爾頌協奏曲，別張",
-  "rules": "main-1231",
-  "id": "0Oopx6trV1Sq7oYRFJfG7u"
+  "reason": "主線審（01-01）：秒數不合，不是 1932 年那次錄音",
+  "rules": "main-0101",
+  "id": "6vUyuW7EosCiA6gpqxdmgE"
  },
  "retro:cover6:herbert von karajan|sibelius: symphonies 4-7": {
   "verdict": "accept",
@@ -29222,9 +29247,9 @@
  },
  "retro:cover6:wilhelm furtwängler|bruckner: symphony no. 8 (1944)": {
   "verdict": "reject",
-  "reason": "主線審（12-29）：是第三號",
-  "rules": "main-1229",
-  "id": "7nxqpEbwiCvO5hlBhtf8sl"
+  "reason": "主線審（01-01）：合集裡的第八號秒數不合，不是 1944 年那場",
+  "rules": "main-0101",
+  "id": "4OUfh4X9Ih5eHmbHqGV5jh"
  },
  "retro:cover6:mstislav rostropovich|prokofiev: romeo and juliet": {
   "verdict": "accept",
@@ -29285,10 +29310,10 @@
   "id": "6fQWn6AMg9PYShzE7b7awn"
  },
  "retro:cover6:barbara hannigan|abrahamsen: let me tell you": {
-  "verdict": "reject",
-  "reason": "主線審（12-29）：不相干的專輯",
-  "rules": "main-1229",
-  "id": "4wplnJsF9wNTS6k790jQ4H"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：7 軌全合",
+  "rules": "main-0101",
+  "id": "18y8OYW6E1XbgvwVk7EaKt"
  },
  "retro:cover6:herbert von karajan|tchaikovsky / dvořák: serenades for strings": {
   "verdict": "accept",
@@ -29309,10 +29334,10 @@
   "id": "2jCEyDKXlwC5Fi1rmvfzjh"
  },
  "retro:cover6:musica antiqua köln|bach: musical offering": {
-  "verdict": "reject",
-  "reason": "主線審（12-29）：選輯",
-  "rules": "main-1229",
-  "id": "5JGCHtq4Sz86hM8YO0LjMx"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1979 年 Archiv 錄音，23 軌、20 軌秒數合",
+  "rules": "main-0101",
+  "id": "53UkuLftGM8T8TpISQHzZo"
  },
  "retro:cover6:趙季平|farewell my concubine": {
   "verdict": "accept",
@@ -31528,10 +31553,10 @@
   "reason": "reject：「國語懷念精選1」是後來出的精選輯，選片時已確認不是 1969 年麗歌唱片的青山原盤。"
  },
  "cover6:вагиф мустафазаде|джазовые композиции": {
-  "verdict": "reject",
-  "reason": "主線審（12-31）：1975 年《Севиль》，沒有簡介點名的〈Чернобровая〉",
-  "rules": "main-1231",
-  "id": "0PtcQWcwl2w6YW776NxNDe"
+  "verdict": "accept",
+  "reason": "主線審（01-01）：Melodiya 重發，18 軌與 Apple 版全合，簡介點名的〈Чернобровая〉在內",
+  "rules": "main-0101",
+  "id": "6Waf2bs2O9YproWTjjAne9"
  },
  "prev-unsure:cover6:metró|metro": {
   "verdict": "reject",
@@ -31916,5 +31941,862 @@
   "reason": "主線審（12-31）：同一張 7 軌，七個樂章秒數都合",
   "rules": "main-1231",
   "id": "5EWUBPIbc8WqufMOXdj1FP"
+ },
+ "retro:cover6:philip glass|koyaanisqatsi": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1998 年版，8 軌秒數全合",
+  "rules": "main-0101",
+  "id": "3vTNx2Uc4o8KhMuiQUI8qS"
+ },
+ "prev-unsure:cover6:adonis|no way back+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28 複核改退）：2018 年單軌，只有人聲版，少了 B 面",
+  "rules": "main-1228",
+  "id": "2VNvQnGB9tXRpLV2aOVrmX"
+ },
+ "prev-unsure:cover6:the persuaders|thin line between love and hate+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：現場版",
+  "rules": "main-1228",
+  "id": "7cS1EFHVl78TJm5Xarwflm"
+ },
+ "retro:cover6:václav luks|zelenka: missa votiva": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：20 軌全合",
+  "rules": "main-0101",
+  "id": "3upg8GTIgS1c8lTij8Kb5U"
+ },
+ "retro:cover6:marc-andré hamelin|haydn: piano sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：2007 年第一集，28 軌全合",
+  "rules": "main-0101",
+  "id": "0XA0w6InNl0d58mNVuAZlj"
+ },
+ "prev-unsure:retro:cover6:salvatore accardo|paganini: violin concertos+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：別套錄音，秒數全不合",
+  "rules": "main-1229",
+  "id": "1g3HzSsU9staoFZd4FWaWr"
+ },
+ "retro:cover6:george szell|dvořák: symphony no. 8": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：6 軌秒數全合",
+  "rules": "main-0101",
+  "id": "2HI1NMlbbcgDmC4Phr8EQW"
+ },
+ "prev-unsure:retro:cover6:kremerata baltica|weinberg: chamber symphonies": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：是蕭士塔高維契",
+  "rules": "main-1228",
+  "id": "2otmB4TCD2MGE3Y9iw0Snx"
+ },
+ "prev-unsure:retro:cover6:james ehnes|bartók: violin concertos": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的協奏曲",
+  "rules": "main-1228",
+  "id": "6f5MGpjGMWPJ3cM1QQyUzv"
+ },
+ "retro:cover6:andris nelsons|shostakovich: under stalin's shadow": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：2015 年第十號，秒數全合",
+  "rules": "main-0101",
+  "id": "3VURrPnUxslaPIyIQk9Qwh"
+ },
+ "retro:cover6:orlando consort|machaut: the dart of love": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：13 軌全合",
+  "rules": "main-0101",
+  "id": "1MjdqPor0pHYfFMGbM031A"
+ },
+ "cover6:the idan raichel project|mi'ma'amakim": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：13 軌全合",
+  "rules": "main-0101",
+  "id": "42RyLm7LUigpTuTAs9Z95R"
+ },
+ "prev-unsure:cover6:koerner, ray & glover|blues, rags & hollers + lots more blues, rags & hollers+": {
+  "verdict": "reject",
+  "reason": "主線審（12-31）：只有第一張，卡片是兩張合一",
+  "rules": "main-1231",
+  "id": "09JqIPTesvufvyRFcMoJuM"
+ },
+ "cover6:e.t. mensah & the tempos|all for you": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：RetroAfric 選輯，20 軌全合",
+  "rules": "main-0101",
+  "id": "0Yo9mXSl3r5r6EtlEsJVRN"
+ },
+ "prev-unsure:cover6:various artists|the big chill (original motion picture soundtrack)+++++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影原聲帶",
+  "rules": "main-1228",
+  "id": "7wIvILO6pAlr0jl46GLXLf"
+ },
+ "cover6:ムーンライダーズ|カメラ=万年筆": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：豪華版，含原盤全部曲目",
+  "rules": "main-0101",
+  "id": "2iJJQii7sdW0eyuZPLJdhE"
+ },
+ "prev-unsure:cover6:nat king cole|love is the thing": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 版只有 10 軌、曲序打亂，少了〈The End of a Love Affair〉〈Love Letters〉卻多一首同名曲，是借名合輯，不是 1957 年 12 軌原專輯。"
+ },
+ "cover6:brother jack mcduff|screamin'": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：6 軌全合",
+  "rules": "main-0101",
+  "id": "1Ydl1lVhB7q2e44l8TtBNY"
+ },
+ "prev-unsure:cover6:santa esmeralda|don't let me be misunderstood+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：盤名自己寫著重錄",
+  "rules": "main-1228",
+  "id": "22zkXPpxWp6AUgoTdUGchd"
+ },
+ "cover6:周杰倫|八度空間": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌全合",
+  "rules": "main-0101",
+  "id": "73TuSaNd471d1A8k5sqax1"
+ },
+ "cover6:jay mcshann|blues from kansas city": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：21 軌全合",
+  "rules": "main-0101",
+  "id": "3DbWnWblPutPeYpjRxxBxl"
+ },
+ "prev-unsure:cover6:little richard|little richard+": {
+  "verdict": "reject",
+  "reason": "主線審（12-31）：2010 年混合精選，這個 ID 以前退過",
+  "rules": "main-1231",
+  "id": "5uYlMIICdP4Z23bMgB3Egc"
+ },
+ "cover6:michel legrand|les demoiselles de rochefort": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：23 軌全合",
+  "rules": "main-0101",
+  "id": "3LVSvbwZ01FFHFqRbNeGaL"
+ },
+ "retro:cover6:dietrich fischer-dieskau & gerald moore|schubert: schwanengesang": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：23 軌全合",
+  "rules": "main-0101",
+  "id": "4qsEdD3EvSgN24sA62OLx0"
+ },
+ "retro:cover6:domus|fauré: piano quartets": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：8 軌全合",
+  "rules": "main-0101",
+  "id": "5TGFDsX78ZGxwv0EyFlaiI"
+ },
+ "retro:cover6:otto klemperer|mendelssohn: a midsummer night's dream": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌全合",
+  "rules": "main-0101",
+  "id": "1nzzPoFpdkYw64qtyLCOjx"
+ },
+ "prev-unsure:retro:cover6:barbara hannigan|abrahamsen: let me tell you": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：不相干的專輯",
+  "rules": "main-1229",
+  "id": "4wplnJsF9wNTS6k790jQ4H"
+ },
+ "prev-unsure:cover6:manu dibango|gone clear": {
+  "verdict": "reject",
+  "reason": "reject：Complete Kingston Sessions 把《Gone Clear》與《Ambassador》兩張併成一張，屬二合一套裝，卡片身分已明言排除。"
+ },
+ "cover6:derek bailey|ballads": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：14 軌全合",
+  "rules": "main-0101",
+  "id": "1caDbotOnZ54l7W31qpAtX"
+ },
+ "prev-unsure:cover6:orhan gencebay|batsın bu dünya+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28 複核改退）：1976 年 Kervan 原盤十首裡只有三首在這版上",
+  "rules": "main-1228",
+  "id": "0qjPdFv8f4zU1zJbMJlM5f"
+ },
+ "prev-unsure:cover6:koncz zsuzsa|jelbeszéd+++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：2023 年新版 15 軌，不是 1973 年原盤",
+  "rules": "main-1228",
+  "id": "48HleDArhDABzFKZ2AG7hF"
+ },
+ "cover6:various artists|don't think i've forgotten: cambodia's lost rock and roll": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：22 軌全合",
+  "rules": "main-0101",
+  "id": "7KGMF5eyEOrO1EVGYbvdVk"
+ },
+ "cover6:カーネーション|gong show": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：12 軌全合",
+  "rules": "main-0101",
+  "id": "3vouwD7q6PSO8u1RyMWPHS"
+ },
+ "cover6:豊住芳三郎|メッセージ・トゥ・シカゴ": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：3 軌全合",
+  "rules": "main-0101",
+  "id": "6WGxtEB6LIsds12os30VvB"
+ },
+ "cover6:瀬川洋|pierrot": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌秒數全合",
+  "rules": "main-0101",
+  "id": "2Pf9JOdPDv6uaw8g3ucLYM"
+ },
+ "cover6:なぎらけんいち|街の風になって": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：14 軌全合",
+  "rules": "main-0101",
+  "id": "54ae8f6m4KsYEM2NFyyl1m"
+ },
+ "cover6:ひがしのひとし|マクシム": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌全合",
+  "rules": "main-0101",
+  "id": "5nZw5eB3XU07W631Hx66hQ"
+ },
+ "cover6:ひがしのひとし|はじめてのシャンソン": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：12 軌全合",
+  "rules": "main-0101",
+  "id": "5v9V2QdOrEQa8Pim7bD9Lk"
+ },
+ "cover6:董事長樂團|一條命": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌全合",
+  "rules": "main-0101",
+  "id": "2Oc5TCk7Dt1ctWvsfhMWLU"
+ },
+ "cover6:부활|remember": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：第二張，7 軌全合",
+  "rules": "main-0101",
+  "id": "4VUeCStFLiSivpzPxXQscx"
+ },
+ "cover6:謝雷|往日的舊夢": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：海山版，12 軌全合",
+  "rules": "main-0101",
+  "id": "15sxDL65wcS1pfTCVYfwU1"
+ },
+ "cover6:謝雷|歡唱": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：海山版，11 軌全合",
+  "rules": "main-0101",
+  "id": "7whJgYTnGzzekZQQHzEAMl"
+ },
+ "cover6:閃靈|醒靈寺大決戰": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：演唱會實錄，15 軌全合",
+  "rules": "main-0101",
+  "id": "3U1B75JfHncucW5RlzEWw5"
+ },
+ "retro:cover6:arthur rubinstein|chopin: nocturnes": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：秒數不合，是別次錄音",
+  "rules": "main-0101",
+  "id": "3qA7EXt6SD4jkFgZh7eWvr"
+ },
+ "prev-unsure:retro:cover6:rodgers & hammerstein|the king and i+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：電影原聲，卡片是 1951 百老匯卡司",
+  "rules": "main-1228",
+  "id": "5EFwxguMRkFvuy1PJbZN9b"
+ },
+ "prev-unsure:cover6:j dilla|rebirth of detroit+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：純伴奏版",
+  "rules": "main-1228",
+  "id": "4iNnCX8yBHJ3j4lNOGMAz2"
+ },
+ "prev-unsure:retro:cover6:stephen cleobury|nine lessons and carols": {
+  "verdict": "reject",
+  "reason": "reject：卡片是 2018 年的滿百年雙 CD（含 1958–2017 年廣播存檔），這張是 2012 年發行的另一份錄音。"
+ },
+ "prev-unsure:retro:cover6:arvo pärt|tabula rasa+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：2012 年別人的錄音，不是 ECM 原盤",
+  "rules": "main-1229",
+  "id": "1NiyqXNZGyPkHdM4gBy9ii"
+ },
+ "prev-unsure:cover6:tony williams|spring": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:keith jarrett, gary peacock, jack dejohnette|the cure": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：8 軌全合",
+  "rules": "main-0101",
+  "id": "4TFAfEx0k896Far2wypeh9"
+ },
+ "cover6:jimmy giuffre 3|1961": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：20 軌全合",
+  "rules": "main-0101",
+  "id": "4EjAwetGTd02wpbCzBIuUf"
+ },
+ "cover6:dizzy gillespie|pleyel 53": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：16 軌全合",
+  "rules": "main-0101",
+  "id": "5UB75ieKmGdIs0JPjqtoLR"
+ },
+ "cover6:電気グルーヴ|人間と動物": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：9 軌全合，Spotify 用英文盤名、年份標錯",
+  "rules": "main-0101",
+  "id": "3cVavGsTwFLL29TmFwWGmp"
+ },
+ "cover6:funkadelic|hardcore jollies": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：多張合輯的一片",
+  "rules": "main-0101",
+  "id": "1yGhTyexwkE3QJrwIxRXkD"
+ },
+ "retro:cover6:robert casadesus|mozart: piano concertos 23 & 24": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：36 軌選輯，只有一部分是這張",
+  "rules": "main-0101",
+  "id": "3Jg2CBFsQYOWNJDbZLUpyz"
+ },
+ "retro:cover6:emil gilels|beethoven: piano concertos (szell)": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：Gilels／Szell 全集，Apple 版 12 軌秒數全在內",
+  "rules": "main-0101",
+  "id": "5iOeFlSe0ZCamTK0Nttk7d"
+ },
+ "prev-unsure:retro:cover6:itzhak perlman|mendelssohn / bruch: violin concertos++++": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：1984 年 Haitink 版，卡片是 Previn 版",
+  "rules": "main-1229",
+  "id": "3tWpOBlh7gbhmpqTYkAJor"
+ },
+ "prev-unsure:retro:cover6:yehudi menuhin|elgar: violin concerto (1932)++": {
+  "verdict": "reject",
+  "reason": "主線審（12-31）：孟德爾頌協奏曲，別張",
+  "rules": "main-1231",
+  "id": "0Oopx6trV1Sq7oYRFJfG7u"
+ },
+ "retro:cover6:georg solti|r. strauss: salome": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：26 軌，曲目相同",
+  "rules": "main-0101",
+  "id": "2DrMbyzKHsyqVSynpHcslR"
+ },
+ "prev-unsure:retro:cover6:jános starker|kodály: sonata for solo cello+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：1987 年 Delos 發行的那次錄音，卡片是 1950 年 Period",
+  "rules": "main-1229",
+  "id": "413dWYsWF9JJLHrhqZMwKN"
+ },
+ "cover6:李雙澤|敬！李雙澤 唱自己的歌": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：23 軌全合",
+  "rules": "main-0101",
+  "id": "3Gijdj6rc7A3hbTPPcRNCB"
+ },
+ "cover6:muzsikás|the prisoner's song": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌秒數全合，盤名寫法不同",
+  "rules": "main-0101",
+  "id": "7nkGx8OsVkYAK0HZMdnRnB"
+ },
+ "prev-unsure:cover6:charles webster|remixed on the 24th of july": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2001 年原創專輯《Born on the 24th of July》，卡片是 2003 年的混音專輯。"
+ },
+ "cover6:林憶蓮|都市觸覺 part i city rhythm": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：16 軌全合",
+  "rules": "main-0101",
+  "id": "5xzjZkj9nR6G4GyD5Vov4R"
+ },
+ "cover6:speed, glue & shinki|eve": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：7 軌曲目相同",
+  "rules": "main-0101",
+  "id": "0JCT3oofvpqhclLj2vcpjm"
+ },
+ "prev-unsure:cover6:菅野よう子、シートベルツ|cowboy bebop++": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：第三張原聲帶 Blue，卡片是第一張",
+  "rules": "main-1228",
+  "id": "4MhCKW36bndX2VMQ8qYMv1"
+ },
+ "prev-unsure:cover6:rocío dúrcal|canta a juan gabriel, vol. 2": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2018 年《Frente a Frente Vol. 2》合輯，不是《Canta a Juan Gabriel Vol. 2》。"
+ },
+ "retro:cover6:andrew lloyd webber|cats": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：倫敦原卡司，23 軌全合",
+  "rules": "main-0101",
+  "id": "6UXNWj0fnzaRt9TQ7UhVGR"
+ },
+ "prev-unsure:cover6:蔡琴|蔡琴老歌": {
+  "verdict": "reject",
+  "reason": "reject：這是 2003 年 32 首的老歌合輯，開頭是〈不了情〉，不是 1985 年飛碟那張 10 首（〈癡癡的等〉等）的專輯。"
+ },
+ "cover6:dorival caymmi|caymmi visita tom": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：9 軌全合",
+  "rules": "main-0101",
+  "id": "293mlZ9t69UffbWwyMrn3r"
+ },
+ "cover6:al di meola, john mclaughlin & paco de lucía|passion, grace & fire": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：6 軌全合",
+  "rules": "main-0101",
+  "id": "75HDvusn0rk3hjuaupeEMk"
+ },
+ "cover6:คาราบาว|เวลคัมทูไทยแลนด์": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌全合",
+  "rules": "main-0101",
+  "id": "7KwyI80hXMh7u7DrSCeH17"
+ },
+ "prev-unsure:cover6:арсенал|второе дыхание": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "prev-unsure:cover6:вагиф мустафазаде|джазовые композиции": {
+  "verdict": "reject",
+  "reason": "主線審（12-31）：1975 年《Севиль》，沒有簡介點名的〈Чернобровая〉",
+  "rules": "main-1231",
+  "id": "0PtcQWcwl2w6YW776NxNDe"
+ },
+ "prev-unsure:cover6:black merda|black merda": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：另一張合輯",
+  "rules": "main-1225"
+ },
+ "cover6:kenso|sparta": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：8 軌全合，盤名寫片假名",
+  "rules": "main-0101",
+  "id": "7FGkbYcrVfYvjlhoHrSyoG"
+ },
+ "cover6:sadayasu fujii|prelude to a kiss": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：4 軌全合",
+  "rules": "main-0101",
+  "id": "7nOHKxW8HycJGsC7L5SAbT"
+ },
+ "prev-unsure:cover6:this heat|repeat+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28 複核改退）：只有〈Repeat〉一軌，少了另外兩首",
+  "rules": "main-1228",
+  "id": "1UnaSjjyr9RuiU0MzbLbdd"
+ },
+ "cover6:한영애|바라본다": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：9 軌全合",
+  "rules": "main-0101",
+  "id": "7vij1hhXHNJywJKABT0Usy"
+ },
+ "cover6:변진섭|변진섭2": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：第二張，11 軌全合",
+  "rules": "main-0101",
+  "id": "3UNeVPJHYDmNJe7SPNuv2T"
+ },
+ "cover6:知名定男|赤花": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：10 軌秒數全合，Spotify 用羅馬字",
+  "rules": "main-0101",
+  "id": "5UvBlGUOs7XMmXg4x7gE4F"
+ },
+ "cover6:梅艷芳|心債": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：12 軌全合，Spotify 藝人標 Various Artists",
+  "rules": "main-0101",
+  "id": "6mw2CqQzluh5reFW7DcKkz"
+ },
+ "cover6:psyche \\ bfc|elements 1989-1990": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：13 軌全合",
+  "rules": "main-0101",
+  "id": "1Bb0ser2obQ8dLRfNAiO7U"
+ },
+ "cover6:閃靈|演武": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：演唱會實錄，8 軌全合",
+  "rules": "main-0101",
+  "id": "04zqqUzRloamOWl47CmS2B"
+ },
+ "prev-unsure:cover6:あがた森魚|日本少年": {
+  "verdict": "reject",
+  "reason": "reject：《日本少年2000系》是 1999 年重新製作的另一張專輯，不是 1976 年原盤《日本少年》，卡片身分備註也已排除。"
+ },
+ "prev-unsure:cover6:joe tex|i gotcha+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：1991 年精選輯",
+  "rules": "main-1228",
+  "id": "6w7e8alx3ww4ENWRplMtkI"
+ },
+ "retro:cover6:basil poledouris|conan the barbarian": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：管風琴改編",
+  "rules": "main-0101",
+  "id": "7FIcNeKy11tUZlhdqUduzP"
+ },
+ "prev-unsure:cover6:青山|青山之歌": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是後來出的精選輯《今夜雨濛濛（國語懷念精選3）》，不是 1969 年崑崙唱片的《青山之歌》。"
+ },
+ "prev-unsure:retro:cover6:ennio morricone|once upon a time in america": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：單曲",
+  "rules": "main-1228",
+  "id": "0L5ml4YmPtzDX9QYVSUDKs"
+ },
+ "prev-unsure:retro:cover6:musica antiqua köln|bach: musical offering": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：選輯",
+  "rules": "main-1229",
+  "id": "5JGCHtq4Sz86hM8YO0LjMx"
+ },
+ "prev-unsure:cover6:elmore james|the sky is crying": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：另一張選輯，曲目不同",
+  "rules": "main-1228",
+  "id": "27CHMleND1r3MAWKvQfSi4"
+ },
+ "prev-unsure:cover6:eric dolphy|iron man": {
+  "verdict": "reject",
+  "reason": "五首曲目與 1968 年原專輯完全相同，再版被標成合輯。｜反方：曲目就是原 5 首，但這個 ID 的可播市場是 0（疑已下架），台灣放不出來。"
+ },
+ "retro:cover6:小澤征爾 seiji ozawa|ravel: l'enfant et les sortilèges": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：2015 年，29 軌",
+  "rules": "main-0101",
+  "id": "3xpvhRryGCqaGGmfamdge3"
+ },
+ "retro:cover6:igor levit|rzewski: the people united will never be defeated!": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：38 軌，前 30 軌全合",
+  "rules": "main-0101",
+  "id": "4pHar6YiC1aVptgFOJ6RPV"
+ },
+ "prev-unsure:cover6:mance lipscomb|texas sharecropper and songster": {
+  "verdict": "accept",
+  "reason": "主線審（12-25，無反方代理）：讀專輯頁核對曲目、藝人與年份，是同一張",
+  "rules": "main-1225"
+ },
+ "cover6:島倉千代子|すみだ川 - 東海林太郎を歌う": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：精選輯",
+  "rules": "main-0101",
+  "id": "0Yqi05yvNffPXNRUDKo75G"
+ },
+ "retro:cover6:marc-andré hamelin|medtner: piano sonatas": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：39 軌，前 30 軌全合",
+  "rules": "main-0101",
+  "id": "7L1LvII4HMqSQHsUrtNP0w"
+ },
+ "cover6:y cyrff|llawenydd heb ddiwedd": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：全集，不是單張",
+  "rules": "main-0101",
+  "id": "78A6RvGQ50Iuo4U6PgHIBl"
+ },
+ "retro:cover6:mstislav rostropovich|dvořák: cello concerto (karajan)": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：Karajan 版，12 軌，曲目相同、9 軌秒數合",
+  "rules": "main-0101",
+  "id": "2EERtu4u3V9tBz31Zj8xOt"
+ },
+ "prev-unsure:retro:cover6:wilhelm furtwängler|bruckner: symphony no. 8 (1944)": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：是第三號",
+  "rules": "main-1229",
+  "id": "7nxqpEbwiCvO5hlBhtf8sl"
+ },
+ "prev-unsure:cover6:mongo santamaría|mongo": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "prev-unsure:cover6:édith piaf|édith piaf+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：二十三首精選，沒查到 1953 年那八首是否全在",
+  "rules": "main-1228",
+  "id": "5wgjfKINA5OFslTkEbTo7g"
+ },
+ "retro:cover6:antal doráti|stravinsky: the firebird (mercury 1959)": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：22 軌，16 軌秒數合",
+  "rules": "main-0101",
+  "id": "7rpLCqpbihYa6B1mOUGNhl"
+ },
+ "prev-unsure:retro:cover6:renata tebaldi|puccini: madama butterfly+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：1967 年 Barbirolli 版，卡片是 1958 年 Tebaldi／Serafin",
+  "rules": "main-1229",
+  "id": "6Mt85BLADvOj4YO7hF0mIT"
+ },
+ "cover6:中原めいこ|mint": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：精選輯",
+  "rules": "main-0101",
+  "id": "3XJANzfHbt5iwGKq3wyYX3"
+ },
+ "retro:cover6:lerner & loewe|brigadoon": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：2017 年卡司",
+  "rules": "main-0101",
+  "id": "66HWaOQZ6pKa2q5ghPrekF"
+ },
+ "prev-unsure:retro:cover6:wanda landowska|bach: goldberg variations": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：Gould 的錄音",
+  "rules": "main-1229",
+  "id": "1aCpHSQE5ghxibsQ5gkBe0"
+ },
+ "cover6:鄧麗君 teresa teng|島國之情歌第一集": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：精選輯",
+  "rules": "main-0101",
+  "id": "6Y2ByXf3szZCro8GucjaU2"
+ },
+ "retro:cover6:georges prêtre|massenet: werther": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：Casadesus／里爾的 Naxos 版",
+  "rules": "main-0101",
+  "id": "2stcZLG1KR3jR8OCz0169h"
+ },
+ "prev-unsure:cover6:石原裕次郎|石原裕次郎のすべて": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的精選輯",
+  "rules": "main-1228",
+  "id": "1tghuWMgRd1IMezbcDGkID"
+ },
+ "prev-unsure:cover6:北島三郎|北島三郎全曲集": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：是 2023 年版全曲集，卡片是 2011 年版",
+  "rules": "main-1228",
+  "id": "6hmBaDlxMkP7b68Ioc9ugZ"
+ },
+ "cover6:りんけんバンド|ありがとう": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：精選輯",
+  "rules": "main-0101",
+  "id": "2bFvfuvwsmcLE4z21yTCiY"
+ },
+ "retro:cover6:christophe rousset|rameau: pièces de clavecin": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1991 年，46 軌",
+  "rules": "main-0101",
+  "id": "5zRj1mlPEeH5mxK46kXL06"
+ },
+ "retro:cover6:渡辺岳夫|機動戦士ガンダム オリジナル・サウンドトラック": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：2003 年 TV 版總集，卡片是 1979 年原聲帶",
+  "rules": "main-0101",
+  "id": "60g2cCQovmO2phFOXuucCR"
+ },
+ "cover6:joe tex|hold what you've got": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：精選輯",
+  "rules": "main-0101",
+  "id": "25CUJO08rkvZV9rIIP4L4B"
+ },
+ "retro:cover6:marc-andré hamelin|godowsky: studies on chopin's études": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：54 軌，前 30 軌全合",
+  "rules": "main-0101",
+  "id": "1GKtQZjHGPQUe03B4uYgs4"
+ },
+ "cover6:sidney bechet all stars|ambiance bechet": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：別的選輯",
+  "rules": "main-0101",
+  "id": "5UNekgYHlsYNEPA6rAI2nv"
+ },
+ "cover6:earl king|sexual telepathy": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：別張",
+  "rules": "main-0101",
+  "id": "63G489EK2GtLaH5UHr3lvd"
+ },
+ "cover6:薬師丸ひろ子|古今集": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：精選輯",
+  "rules": "main-0101",
+  "id": "3jzqhDFbWzs3vhwclLiEyC"
+ },
+ "retro:cover6:herbert von karajan|mascagni: cavalleria rusticana / leoncavallo: pagliacci": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：別的錄音",
+  "rules": "main-0101",
+  "id": "5pyOETa7IICYwrB0qBtH6Z"
+ },
+ "cover6:ijahman|haile i hymn (chapter one)": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：別張",
+  "rules": "main-0101",
+  "id": "7o60pN99aOY9CfPLM44NLk"
+ },
+ "prev-unsure:retro:cover6:robert casadesus|mozart: piano concertos 17 & 23": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：另一次錄音，秒數不合",
+  "rules": "main-1228",
+  "id": "2lJH3qVEqnhOkwXqYogxlA"
+ },
+ "cover6:mississippi john hurt|folk songs and blues": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：另一批錄音",
+  "rules": "main-0101",
+  "id": "5cwghugVHA8qva7hYvMPVJ"
+ },
+ "prev-unsure:cover6:t-bone walker|i get so weary": {
+  "verdict": "reject",
+  "reason": "主線審（12-25，無反方代理）：不是同一張、只收一部分，或無法確認",
+  "rules": "main-1225"
+ },
+ "cover6:菊地雅章|end for the beginning": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：原盤 5 軌秒數全合，曲名是日文",
+  "rules": "main-0101",
+  "id": "3qXhDRHGsc2BPUv7L3hZuI"
+ },
+ "prev-unsure:cover6:林子祥|活色生香": {
+  "verdict": "reject",
+  "reason": "reject：「EMI精選王系列」是跨年代的精選輯，不是 1981 年原專輯。"
+ },
+ "cover6:ken boothe|mr. rock steady": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：別張",
+  "rules": "main-0101",
+  "id": "22Z75fqczGxDv6pNwfVEsB"
+ },
+ "cover6:c.c.c.c.|amplified crystal": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：不相干",
+  "rules": "main-0101",
+  "id": "1aznrMsGvk9UdcOsYdQNlh"
+ },
+ "prev-unsure:cover6:cab calloway|the early years 1930-1934+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：只有四片裡的 D 片",
+  "rules": "main-1228",
+  "id": "4auz5FJpLcc1W3MPFCxBLQ"
+ },
+ "retro:cover6:the tallis scholars|byrd: the three masses": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1984 年，93 軌，前 30 軌全合",
+  "rules": "main-0101",
+  "id": "2MZP6i1vy8Cj469778Yezk"
+ },
+ "retro:cover6:william christie|lully: atys": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：1987 年，74 軌，曲目相同",
+  "rules": "main-0101",
+  "id": "2zXarYBGc4FPVECGrwYwFq"
+ },
+ "retro:cover6:montserrat caballé|donizetti: lucrezia borgia": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：1965 年現場，卡片是錄音室版",
+  "rules": "main-0101",
+  "id": "2Bm2MPF4cN5Da5RNqBTbO3"
+ },
+ "prev-unsure:retro:cover6:rachel podger|vivaldi: la stravaganza": {
+  "verdict": "reject",
+  "reason": "主線審（12-28 複核改退）：只有第一集，卡片是全套十二首",
+  "rules": "main-1228",
+  "id": "3rhUrzvhxFj6IVLmOKoY0h"
+ },
+ "retro:cover6:alan silvestri|back to the future: original motion picture score": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：三部曲選輯，只有五首",
+  "rules": "main-0101",
+  "id": "2UtweRAj4D5VEB2OQs4gTp"
+ },
+ "retro:cover6:小澤征爾 seiji ozawa|takemitsu: november steps": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：別次錄音",
+  "rules": "main-0101",
+  "id": "3rsqbXPciVlTgswJvleyXR"
+ },
+ "prev-unsure:cover6:various artists|woodstock: music from the original soundtrack and more": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：別的電影原聲帶",
+  "rules": "main-1228",
+  "id": "3R6Z3Hp8EMdhgkA5t89NiL"
+ },
+ "cover6:django reinhardt|django reinhardt on vogue – complete edition (1934–1951)": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：14 首選輯",
+  "rules": "main-0101",
+  "id": "5yhbUBKJTxNrdpUZzvTIPd"
+ },
+ "prev-unsure:retro:cover6:miklós rózsa|ben-hur+": {
+  "verdict": "reject",
+  "reason": "主線審（12-28 複核改退）：電影原始配樂 88 軌，卡片是 1959 年唱片版，不是同一套編排",
+  "rules": "main-1228",
+  "id": "0Af32Z3u4AiTppyBuUvjYe"
+ },
+ "prev-unsure:cover6:青山テルマ|diary": {
+  "verdict": "reject",
+  "reason": "reject：Spotify 是 2017 年《10TH DIARY》，不是 2008 年首張《DIARY》。"
+ },
+ "cover6:petula clark|downtown": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：別張",
+  "rules": "main-0101",
+  "id": "5SGq02LLdHPmdyEuBy1nkX"
+ },
+ "prev-unsure:cover6:venetian snares|winnipeg is a frozen shithole": {
+  "verdict": "reject",
+  "reason": "主線審（12-27）：只有三軌的 Vol.1",
+  "rules": "main-1227",
+  "id": "73NWZsUWr0aGROmAWHeECw"
+ },
+ "prev-unsure:retro:cover6:mstislav rostropovich|shostakovich: cello concerto no. 1": {
+  "verdict": "reject",
+  "reason": "主線審（12-28）：小澤 1987 版，卡片是 1959 費城版",
+  "rules": "main-1228",
+  "id": "2evtZGKw0gnAuYq45POiB9"
+ },
+ "prev-unsure:cover6:glenn branca|the ascension": {
+  "verdict": "reject",
+  "reason": "reject：《The Ascension: The Sequel》是 2010 年的續作新專輯，曲目全不同，不是 1981 年原作。"
+ },
+ "retro:cover6:yevgeny mravinsky|shostakovich: symphony no. 11 the year 1905": {
+  "verdict": "reject",
+  "reason": "主線審（01-01）：秒數不合，是別次錄音",
+  "rules": "main-0101",
+  "id": "6rRf9eT4WdjmFkjxd3mqIs"
+ },
+ "prev-unsure:retro:cover6:osmo vänskä|sibelius: kullervo+": {
+  "verdict": "reject",
+  "reason": "主線審（12-29）：是小提琴協奏曲",
+  "rules": "main-1229",
+  "id": "6I0GCSp5tfBr4jizdLNT6s"
+ },
+ "prev-unsure:cover6:五木ひろし|五木ひろし全曲集+": {
+  "verdict": "reject",
+  "reason": "主線審（12-31）：2019 年版，卡片是 2015 年版",
+  "rules": "main-1231",
+  "id": "0splmnq5bF7AfKcQWcBTh0"
+ },
+ "cover6:horace tapscott with the pan-afrikan peoples arkestra|live at i.u.c.c.": {
+  "verdict": "accept",
+  "reason": "主線審（01-01）：Soul Jazz 重發，盤名與 8 軌曲目相同",
+  "rules": "main-0101",
+  "id": "3LmpxJ2lNBXTW43rfZWmOt"
+ },
+ "prev-unsure:cover6:the persuaders|thin line between love and hate++": {
+  "verdict": "reject",
+  "reason": "前 10 首依序就是 1971 年 Atco 原專輯，後兩首是加收的單曲，屬加曲再版。｜反方：這是 Collectables 2005 年的 Golden Classics 精選系列，12 軌、曲序打散，還夾了 Thigh Spy、Peace in the Valley of Love 等疑似非原盤的單曲，無法確認是 1971 年原專輯。",
+  "movedBy": "rv-items sp new id 7cS1EFHVl78TJm5Xarwflm"
  }
 }
