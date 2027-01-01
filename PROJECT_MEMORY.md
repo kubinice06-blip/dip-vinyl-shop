@@ -18,10 +18,10 @@
 - 模擬（一般玩家各 60 趟、上限 40 位）：三張普通中位數 26、三張傳奇 31。
 - 主要檔案：`COLLECTION_PLAN.md` 第五期。驗證：只改文件，網站沒有變動。
 
-## 2027-01-01｜dip-vinyl-shop（雲端分支）｜最有名的 500 張：第 51–350 張簡介上線
+## 2027-01-01｜dip-vinyl-shop（雲端分支）｜最有名的 500 張：第 51–400 張簡介上線
 
 - 店主：「好可以 然後分批修改」。照前 50 張通過的做法（從原稿改、第一句單獨念就懂、榜單數字最多一個、聽感要有樂評依據）分批做，每批 50 張，主線逐張讀過才上線。
-- 51–100（`rows/b02.json`）、101–150（`rows/b03.json`＋`b03b.json`）、151–200（`rows/b04.json`）、201–250（`rows/b05.json`）、251–300（`rows/b06.json`）、301–350（`rows/b07.json`）已上線。主線改的張數與年份待查的卡記在 `notes.md`「分批上線」。
+- 51–100（`rows/b02.json`）、101–150（`rows/b03.json`＋`b03b.json`）、151–200（`rows/b04.json`）、201–250（`rows/b05.json`）、251–300（`rows/b06.json`）、301–350（`rows/b07.json`）、351–400（`rows/b08.json`）已上線。主線改的張數與年份待查的卡記在 `notes.md`「分批上線」。
 - 主要檔案：`batch-progress/desc-top500-20261231/`（`out/g03` 起、`rows/`、`tools/ship.sh`、`tools/page.py`、`page/index.html` 對照頁）、`batch-progress/desc-plain-20261224/kv-before-top-b0*.json`（還原用）、5 份 onboarding manifest。
 - 驗證：機器檢查沒有硬傷；KV 回讀與前台逐張比對。
 
