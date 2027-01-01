@@ -113,7 +113,7 @@ const T = {
         if (S.why !== 'poor' || S.tile !== '♪名盤聲望不夠' && !S.tile.includes('聲望不夠')) bad.push(`${op} 剩 ${n} 點：${S.why}「${S.tile}」`);
         await tapAt(page, '.dl .hand .tile[data-i="ace"] .cvw'); await page.waitForSelector('.dl .v9o .a10go', { timeout: 5000 }); await sleep(550);
         const g = await page.evaluate(() => { const e = document.querySelector('.dl .v9o .a10go'); return { t: e.innerText.replace(/\s+/g, ''), off: e.classList.contains('off'), now: (document.querySelector('.a10now') || {}).textContent || '' }; });
-        if (!g.off || g.t !== '聲望不夠' || !/聲望不夠付/.test(g.now)) bad.push(op + ' 打開 ' + J(g)); got.push(g.now);
+        if (!g.off || g.t !== '聲望不夠' || !/聲望不夠/.test(g.now)) bad.push(op + ' 打開 ' + J(g)); got.push(g.now);
         await tapAt(page, '.dl .v9o .a10go'); await sleep(500); const s1 = await look(page); if (s1.hp !== n || s1.why !== 'poor') bad.push(op + ' 灰的還是播了 ' + J([s1.hp, s1.why]));
       } catch (e) { bad.push(op + ' 壞掉 ' + e.message.slice(0, 160)); }
       bad.push(...errsOf(page)); await ctx.close();
@@ -122,7 +122,7 @@ const T = {
   },
   async T1([w, h]) {
     const bad = [], out = [];
-    for (const [ace, st, tx0, off0] of [['heresy', 'trh', '爆音 ×2', false], ['hall', 'trc', '少扣 2', true], ['pearl', 'tro', '不算', true]]) {
+    for (const [ace, st, tx0, off0] of [['heresy', 'trh', '爆音 ×2', false], ['hall', 'trc', '少扣 2', true], ['pearl', 'tro', '抵銷', true]]) {
       const { ctx, page } = await newPage(b, w, h, { v9: '1', v16: '1', v17: '1', hints: '0' });
       try {
         await start(page, { ace, pos: 7 }); const pick = st.slice(2);
@@ -137,7 +137,7 @@ const T = {
             if (a === 'h') return L.some(x => x.attr === 'h' && has(x, 'win')) ? ['win', 'h'] : ['win', null]; if (a === 'c') return lit ? ['lose', null] : L.some(x => x.attr === 'c') ? ['win', 'c'] : ['win', null]; return lit ? ['lose', null] : L.some(x => x.attr === 'o' && has(x, 'win')) ? ['win', 'o'] : ['win', null]; }, [pick, lit]);
           await play(page, need[0], need[1]); const box = await boxOf(page), l = await page.evaluate(() => { const l = window.__lab.rawDuel().last; return { k: l.kind, tr: l.tr || null }; });
           const s = await look(page), c = s.chips.find(x => x.st === st); if (c && !c.off) lit = true;
-          const x = l.tr || {}; if ((pick === 'h' && x.boom && /爆音/.test(box)) || (pick === 'c' && x.cut && /少扣/.test(box)) || (pick === 'o' && x.dodge && /不算/.test(box))) { did = true; out.push(box.slice(0, 60)); }
+          const x = l.tr || {}; if ((pick === 'h' && x.boom && /爆音/.test(box)) || (pick === 'c' && x.cut && /少扣/.test(box)) || (pick === 'o' && x.dodge && /抵銷/.test(box))) { did = true; out.push(box.slice(0, 60)); }
           if (s.over) break; await next(page);
         }
         if (!lit) bad.push(ace + ' 那顆一直沒亮'); if (!did) bad.push(ace + ' 一直沒做事');

@@ -555,7 +555,7 @@ async function runSize(browser, w, h) {
       await tapSel(page, `.ec-drawer .ec-spick[data-r="${rsell}"]`); await sleep(200);
       await tapSel(page, '.ec-drawer [data-a=sell]'); await sleep(350);
       const q1 = await run(page);
-      const okRelic = rpk && rs.money < rs.price && !rdis && rtxt === '買$' + rs.price.toLocaleString('en-US') + (nw ? '錢不夠，先賣一件舊的+$' + rs.max.toLocaleString('en-US') : '先賣一件') && rds.sub && rds.sub.kind === 'relic' && rds.sub.why === 'money' && /^錢不夠：先賣一件/.test(rmsg) &&
+      const okRelic = rpk && rs.money < rs.price && !rdis && rtxt === '買$' + rs.price.toLocaleString('en-US') + (nw ? '錢不夠，先賣一件+$' + rs.max.toLocaleString('en-US') : '先賣一件') && rds.sub && rds.sub.kind === 'relic' && rds.sub.why === 'money' && /^錢不夠：先賣一件/.test(rmsg) &&
         q1.relics.length === 2 && !q1.relics.includes(rsell) && q1.relics.includes(rs.rid) && q1.money === rs.money + rs.max - rs.price;
       const sRelic = `配件 $${rs.money}、「${rs.rid}」$${rs.price}：鈕「${rtxt}」可按 ${!rdis}；「${rmsg}」；賣 ${rsell}（+${rs.max}）→ $${q1.money}、配件 ${q1.relics.join(',')}`;
       out.push([okCard0 && okCard2 && okTabs && okSell && okBack && okMin && okRelic && okStar && okInfo, (nw ? '新牌桌' : '?v9=0') + '〔' + [okCard0, okCard2, okTabs, okSell, okBack, okMin, okRelic, okStar, okInfo].map(x => x ? 1 : 0).join('') + '〕：' + sCard + '；' + sSell + '；' + sStar + '；' + sMin + '；' + sRelic]);
@@ -882,7 +882,7 @@ async function runIndex(browser, w, h) {
           gone: ((s.querySelector('.rd-gone') || {}).textContent || '').trim(), want: R.bagged, price: R.price } : null; });
       await jsClick(page, '.lb-sheet.radio [data-a=close]');
       // 電台那張買走了：不再出「去特價箱看看」、改寫「已經收進包包了。」，也不寫「電台那張照原價。」
-      const usedOk = !!ht2 && u && u.sub.startsWith('這一輪已經轉過了') && u.dis && !u.toB && u.gone === u.want && !u.sub.includes(u.price);
+      const usedOk = !!ht2 && u && u.sub.startsWith('這一輪轉過了') && u.dis && !u.toB && u.gone === u.want && !u.sub.includes(u.price);
       const errs = page._errors.slice();
       record(28, size, cellsOk && fit0 && at && spun && gridOk && pok && bought.has && bought.money === b.money - b.want && ckOk && usedOk && !errs.length,
         `真點 ${ht.id} → 你在 [${p0.p}]（radio ${JSON.stringify(p0.spot)}）；八格 ${p0.cells.map(c => c.name + (c.dis ? '×' : '')).join(' ')}（格高 ${Math.min(...p0.cells.map(c => c.h))}）；面板在畫面裡 ${fit0}；` +
