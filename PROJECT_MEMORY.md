@@ -8,7 +8,7 @@
 - 遊戲頁的標題、說明、分享預覽換成正式的（`og-pvp-v2.png`「品味對決」），拿掉 noindex，正規網址寫 `/pvp/`。
 - **舊的**：原本 `/pvp` 選單（單場對決、無止盡品味試煉、教學關卡、地圖收合條）不再有入口；`battle.html`、`roguelike.html` 沒刪，直接打網址還能玩，進度都在。要接回來：舊 `pvp.html` 在 git `4b1331d49`。
 - 主要檔案：`_redirects`、`pvp.html`（只剩本機用的轉址）、`game-lab/{index.html,ui.js,style.css}`、`og-pvp-v2.png`、`scripts/pages-build.sh`。
-- 驗證：@@V@@
+- 驗證：check-content、lint-copy 通過；標題 7/7（兩種尺寸）、開場 26/26、點按 7/7；預覽站用真瀏覽器從首頁點「品味生死鬥」→ `/pvp/` 開場、捏人、進店，再按小房子回首頁，0 報錯、0 壞檔。
 
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜遊戲新版上正式站（v197）
 
