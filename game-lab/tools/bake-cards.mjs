@@ -624,6 +624,8 @@ function bandcampMatches(url, artist, album) {
 }
 // 平台連結逐張覆寫：{卡片 id: {appleUrl?, spotifyUrl?, bandcampUrl?}}；'' ＝不給那個鈕（唱片資訊退回搜尋連結）
 const LINK_OVERRIDES = {
+  // 2027-01-01：Spotify 那張是另一張選輯（The History of Elmore James），曲目不同；主站早就撤了
+  "elmore james|the sky is crying": { spotifyUrl: '' },
   // 審查 11-13：/bandcamp-search 回的 themilesdavisquintet.bandcamp.com 是第三方的 50 週年 K2 CD 再版頁，不是原版、也不是唱片公司官方
   "miles davis|cookin' with the miles davis quintet": { bandcampUrl: '' },
   // 2026-12-24 Bandcamp 連結稽核（batch-progress/genre-reps/bandcamp-links.json）：搜回來的 orbita86 是另一個人，不是 Orbital
