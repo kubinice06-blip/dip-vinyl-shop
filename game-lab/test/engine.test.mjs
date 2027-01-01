@@ -14028,21 +14028,29 @@ section('91 每次開局現場生成的客人：同一個編號永遠同一個�
   ok(J(Object.keys(K.enemies)) === J(Object.keys(C0TR.enemies)) && !Object.keys(K.enemies).some(k => /^g-/.test(k)), '客人清單（Object.keys）還是原本那幾位');
   ok(K.enemies['g-nope'] === undefined && K.enemies['nope'] === undefined && K.lines['nope'] === undefined, '亂寫的編號＝沒有這個人');
   // 兩趟接著排
-  const A = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), A2 = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), B = walk(mk('g91', 2, { s: 77, n: 12, e: 4 }), 4);
+  const A = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), A2 = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), B = walk(mk('g91', 2, { s: 77, n: 12, e: 4, b: 4 }), 4);
   const pick = (L, f) => J(L.map(f)), nb = L => L.filter(x => x.pos % 5 !== 0);
   ok(pick(A, x => [x.id, x.hp, x.atk, x.def, x.deck]) === pick(A2, x => [x.id, x.hp, x.atk, x.def, x.deck]), '同一個種子＝同一份名單、同一副唱片');
   ok(new Set(nb(A).map(x => x.name)).size === 16 && new Set(nb(B).map(x => x.name)).size === 16, '同一趟四輪，十六位不同名');
   ok(!nb(A).some(x => nb(B).some(y => y.name === x.name)), '接著開的一趟，沒有一位見過');
-  ok(A.filter(x => x.pos % 5 === 0).every((x, i) => x.id === 'boss' && J(x.deck) !== J(B.filter(y => y.pos % 5 === 0)[i].deck)), '傳說藏家是同一位、唱片不同');
+  ok(A.filter(x => x.pos % 5 === 0).every((x, i) => x.e.boss && x.name !== B.filter(y => y.pos % 5 === 0)[i].name && J(x.deck) !== J(B.filter(y => y.pos % 5 === 0)[i].deck)), '傳說藏家也換人、唱片不同');
+  ok(new Set(A.filter(x => x.pos % 5 === 0).map(x => x.name)).size === 4, '同一趟四位傳說藏家不同位', A.filter(x => x.pos % 5 === 0).map(x => x.name));
   for (const L of [A, B]) for (let q = 0; q < 4; q++) { const R = L.slice(q * 5, q * 5 + 5); ok(new Set(R.slice(0, 3).map(x => x.main)).size === 3, '第 ' + (q + 1) + ' 輪三位一般客人三派各一', R.map(x => x.main)); ok(!R[2].e.elite && !!R[3].e.elite, '第 4 位是達人'); ok(R[3].hp >= Math.max(R[0].hp, R[1].hp) && R[4].hp >= 26, '達人、傳說藏家不會比同一輪前兩位弱', R.map(x => x.hp)); }
   { const avg = q => nb(A).concat(nb(B)).filter(x => Math.ceil(x.pos / 5) === q).reduce((a, x, _, L) => a + (x.hp + 2 * x.atk + 2 * x.def) / L.length, 0); ok(avg(1) < avg(2) && avg(2) < avg(3) && avg(3) < avg(4), '一輪比一輪強', [1, 2, 3, 4].map(avg)); }
-  for (const x of A.concat(B)) { ok(x.deck.length === (x.id === 'boss' ? 6 : 7) && new Set(x.deck).size === x.deck.length && x.deck.every(id => CARDS[id] || EN.poolCard && EN.poolCard(id, K) || id), x.name + ' 的唱片張數對、不重複', x.deck); }
+  for (const x of A.concat(B)) { ok(x.deck.length === (x.e.boss ? 6 : 7) && new Set(x.deck).size === x.deck.length && x.deck.every(id => CARDS[id] || EN.poolCard && EN.poolCard(id, K) || id), x.name + ' 的唱片張數對、不重複', x.deck); }
   // 每一種人 × 每一派都生得出來、台詞齊、話不缺
   { const G = C0TR.guests, GG = require('../guests.js'), bad = []; for (const cls of ['normal', 'elite']) for (const k of GG.keys(cls)) for (const m of ['c', 'o', 'h']) for (let i = 0; i < 3; i++) { const id = G.idOf(k, m, i * 2, G.h32(k + m + i)), e = K.enemies[id], L = K.lines[id];
       if (!e || e !== K.enemies[id] || e.main !== m || !e.name || e.name.length > 8 || !e.love || !L || !L.line || !L.intro || !L.win || !(L.lose || []).length || !(K.v16.taunt[id] || []).length || !K.v16.upSay[id] || !K.v16.staySay[id] || !K.v17.ui.stay.say[id] || !EN.stayKind(K, id) || !K.v20.like[id] || !!e.elite !== (cls === 'elite')) bad.push(id); }
     ok(!bad.length, '每一種人名字、台詞、愛聽什麼、留下來做什麼都有', bad.slice(0, 5));
     const names = [...GG.keys('normal'), ...GG.keys('elite')].map(k => (GG.N[k] || GG.T[k] || [C0TR.enemies[k].name])[0]); ok(new Set(names).size === names.length, '名字沒有撞的');
     for (const s of [1, 2, 3]) { const n = GG.keys('normal').length, L = []; for (let k = 0; k < n * 3; k++) L.push(G.roleAt('normal', s, k)); ok(new Set(L.slice(0, n)).size === n, '整份名單用完才重來'); let near = 0; L.forEach((x, i) => { if (L.slice(Math.max(0, i - 11), i).includes(x)) near++; }); ok(!near, '重洗之後，最近十一位不會又出現', near); } }
+  // 傳說藏家二十位：數字只看第幾場、不看是誰；每輪換人、二十位輪完才重來；沒打贏過的第一位是高帽先生
+  { const G = C0TR.guests, GG = require('../guests.js'), ks = GG.keys('boss'), num = {}, bad = []; ok(ks.length === 20 && new Set(ks.map(k => GG.B[k][0])).size === 20, '二十位、名字不撞');
+    for (const k of ks) { const e = K.enemies[G.idOf(k, 'c', 0, 1)], L = K.lines[e.id]; if (!e.boss || !e.name || e.name.length > 7 || !e.love || !e.enter || !e.stamp || !L.win || !(L.lose || []).length || (L.give || []).length < 2 || !L.stampSub || (K.v16.taunt[e.id] || []).length < 2 || !K.v16.upSay[e.id] || !K.v16.staySay[e.id] || EN.stayKind(K, e.id)) bad.push(k); }
+    ok(!bad.length, '每一位台詞都齊', bad);
+    for (let b = 0; b < 20; b++) { const r = mk('g91b' + (b % 3), 1, { s: 9, n: 0, e: 0, b }); for (const q of [1, 3]) { if (q > 1) EN.jumpTo(r, K, q * 5 - 4); const g = EN.roundGuests(r, K)[4], d = EN.guestDef(r, K, g.id, g.pos), st = d.deck.map(c => Math.max(...EN.ATTRS.map(a => c[a]))).sort().join(''); (num[q] = num[q] || { v: new Set(), who: new Set() }).v.add([d.hp, d.atk, d.def, st].join('/')); num[q].who.add(g.id.split('-')[1]); if (K.enemies[g.id].main !== g.main) bad.push(g.id); } }
+    ok(!bad.length && [1, 3].every(q => num[q].v.size === 1) && num[1].who.size === 20, '同一場，二十位聲望、品味、底氣、唱片星數都一樣', [1, 3].map(q => [...num[q].v]));
+    for (const s of [1, 2, 3]) { const L = []; for (let k = 0; k < 20; k++) L.push(G.bossAt(s, k, true)); ok(L[0] === 'oldear' && new Set(L).size === 20, '沒打贏過＝先遇到高帽先生，二十位一樣不重複', L); } ok(J([0, 1, 2, 3].map(k => G.bossAt(1, k))) !== J([0, 1, 2, 3].map(k => G.bossAt(2, k))), '換一個種子，順序不同'); }
   // 讀檔
   { const r = mk('g91save', 1, { s: 5, n: 3, e: 1 }), x = cl(r); EN.fixLineup(x, K, {}); ok(J(x.order) === J(r.order) && J(x.gen) === J(r.gen), '存檔讀回來名單一樣'); x.gen = { s: 'x' }; EN.fixLineup(x, K, {}); ok(!('gen' in x), '壞掉的 gen 拿掉'); }
   { const o = mk('g91old', 1), ord = J(o.order), d0 = J(EN.guestDef(o, K, o.order[0], 1)); o.gen = { s: 5, n: 0, e: 0 }; ok(J(EN.guestDef(o, K, o.order[0], 1)) === d0 && J(o.order) === ord, '改版前開的那一趟：手上這一輪照舊'); EN.jumpTo(o, K, 6); ok(o.order.slice(0, 4).every(id => /^g-/.test(id)), '下一輪起換成生成的', o.order); }

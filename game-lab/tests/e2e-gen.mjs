@@ -10,12 +10,14 @@ import { launch, newPage, record, results, sleep, SEED, jsClick, waitScreen, see
 const b = await launch(), rec = (n, ok, d) => record(n, '390x664', !!ok, typeof d === 'string' ? d : JSON.stringify(d));
 const U = x => `${URL0}?debug=1&fast=1&apex=1${x || ''}`, mk = async () => { const { ctx, page } = await newPage(b, 390, 664, { v9: '1', v16: '1', v17: '1', hints: '0', dpr: 1 }); page.setDefaultTimeout(20000); return { ctx, page }; };
 const who = p => p.evaluate(() => { const r = window.__lab.run, C = window.DipLabContent; return { ids: r.order.slice(), names: r.order.map(id => C.enemies[id].name), look: JSON.stringify(r.order.map(id => C.enemies[id].avatar)), gen: r.gen || null }; });
+const window0 = x => /^g-[a-z]+-[coh]0-/.test(x.ids[4]) && !/^g-oldear-/.test(x.ids[4]);
 const start = async (page, q) => { await openTitle(page, U(q)); await jsClick(page, '[data-a=skip]'); await sleep(500); if (await page.evaluate(() => window.__lab.screen() === 'title')) await jsClick(page, '[data-a=skip]').catch(() => {}); await waitScreen(page, 'night'); await sleep(400); return who(page); };
-const first = async page => { await openTitle(page, U()); await seedRun(page, { v7: '1', v9: '1', ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: 2, v16: '1', v17: '1' }); };
+const first = async page => { await openTitle(page, U()); await seedRun(page, { v7: '1', v9: '1', ace: 'hall', runNo: 2, autoNext: false, seedKey: SEED, pos: 2, v16: '1', v17: '1', seen: { bossGift: 1 } }); };
 const A = await mk(); await first(A.page); const L = []; for (let i = 0; i < 4; i++) L.push(await start(A.page));
 const nm = L.flatMap(x => x.names.slice(0, 4));
-rec('連開四趟都是沒見過的人', new Set(nm).size === 16 && L.every(x => x.ids.slice(0, 4).every(id => /^g-/.test(id)) && x.ids[4] === 'boss'), L.map(x => x.names));
+rec('連開四趟都是沒見過的人', new Set(nm).size === 16 && L.every(x => x.ids.slice(0, 4).every(id => /^g-/.test(id)) && window0(x)), L.map(x => x.names));
 await openTitle(A.page, U()); await jsClick(A.page, '[data-a=cont]'); await waitScreen(A.page, 'night'); const re = await who(A.page);
+rec('傳說藏家每趟換一位', new Set(L.map(x => x.names[4])).size === 4, L.map(x => x.names[4]));
 rec('重新整理＝同一批人、同一個長相', JSON.stringify(re) === JSON.stringify(L[3]), re.names);
 const B = await mk(); await first(B.page); const o = await start(B.page); rec('另一個存檔＝另一份名單', JSON.stringify(o.names) !== JSON.stringify(L[0].names), o.names);
 const off = await start(B.page, '&gen=0'); rec('?gen=0＝原本那幾位', !off.gen && off.ids.every(id => !/^g-/.test(id)), off.ids);

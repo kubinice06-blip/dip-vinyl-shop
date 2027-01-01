@@ -5151,8 +5151,8 @@
 
   // ---------------- 每次開局現場生成的客人（店主 2027-01-01「我要無限對手組合 每次開局都不一樣」；guests.js、engine genRound、guestDef）
   //   elite＝達人比同一輪的一般客人多幾點聲望、第 atkFrom 位起多幾點品味；boss.over＝傳說藏家至少比同一輪的一般客人多幾點聲望；varyFrom＝第幾位起數字有小差別（guests.js VARY）
-  //   love＝客人資訊、開打前畫面寫的那一行
-  C.gen = { on: true, elite: { hp: 3, atk: 1, atkFrom: 9 }, boss: { over: 2 }, varyFrom: 3, love: '愛聽：{x}' };
+  //   love＝客人資訊、開打前畫面寫的那一行；only＝傳說藏家的
+  C.gen = { on: true, elite: { hp: 3, atk: 1, atkFrom: 9 }, boss: { over: 2 }, varyFrom: 3, love: '愛聽：{x}', only: '只收：{x}' };
 
   C.aceSongs();
   return C;

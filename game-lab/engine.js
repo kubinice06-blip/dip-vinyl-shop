@@ -4830,7 +4830,7 @@
   }
   const kinHit = (c, F) => F.some(f => isPlain(f) && (!f.y0 || (Number.isInteger(c.year) && c.year >= f.y0)) && (!f.g || (Array.isArray(c.genres) ? c.genres : []).some(g => f.g.includes(g))) && (!f.r || f.r.includes(c.region)) && (!f.t || f.t.includes(c.tune)) && (!f.b || f.b.includes(c.bin)) && (!f.y1 || (Number.isInteger(c.year) && c.year <= f.y1)));
   function deckV7(content, D, K, base, id, tag, M, cls, d, fl, kin, fresh) {   // fresh＝現場生成客人的一趟（run.gen）：第 1–5 位也整副從卡池抽，不先拿手挑的那副
-    const KF = Array.isArray(kin) && kin.length && cls !== 'boss' ? kin : null;
+    const KF = Array.isArray(kin) && kin.length && (cls !== 'boss' || fresh) ? kin : null;   // 傳說藏家原本什麼都收；現場生成的一趟每一位收的不一樣
     const n = base.length, P = !API._noCache && POOL_INFO ? poolInfo(content) : null;
     const key = P ? 'v7\u0001' + id + '\u0001' + tag + '\u0001' + M + '\u0001' + cls + '\u0001' + fl + '\u0001' + K.minPool + '\u0001' + JSON.stringify(D) + '\u0001' + base.map(c => c.id).join('\u0002') + (KF ? '\u0001kin' + JSON.stringify(KF) : '') + (fresh ? '\u0001fresh' : '') : null;
     if (P) { const hit = P.memo.get(key); if (hit !== undefined) return hit; }
@@ -4993,7 +4993,9 @@
     for (let i = 0; i < PER_ROUND - 2; i++) { const k = g.n + (r - 1) * (PER_ROUND - 2) + i; out.push(G.idOf(G.roleAt('normal', g.s, k), m[i % 3], kinds[i % 6], G.h32(at + '|n' + k))); }
     const k = g.e + r - 1, k0 = Math.floor(hash01(tag + '#mainrot') * 3) % 3;
     out.push(G.idOf(G.roleAt('elite', g.s, k), ATTRS[(k0 + r) % 3], kinds[0] % 2, G.h32(at + '|e' + k)));
-    return out.concat(content.boss || 'boss');
+    // 傳說藏家：二十位照名單輪，一輪換一位（g.b＝從第幾位接著排；g.f＝還沒打贏過傳說藏家，第一位一定是原本那位）。數字不看是誰、只看第幾場
+    const B = G.bossAt ? G.bossAt(g.s, (g.b | 0) + r - 1, !!g.f) : null;
+    return out.concat(B ? G.idOf(B, ATTRS[(k0 + r + 1) % 3], 0, G.h32(at + '|b')) : content.boss || 'boss');
   }
   // 數字：達人比同一輪的一般客人強一點、傳說藏家不會比同一輪的一般客人弱；一般客人各有一點不同（E.vary，總強度差不多）
   function genAdd(run, content, id, pos, d) {
@@ -5232,7 +5234,7 @@
       bag: seeds.concat(gifts), seeds: seeds.slice(), gifts: gifts.slice(), entered: [], drops: [], kept: null,
       relics: (o.relics || []).filter((id, k, a) => relicOk(content, id) && a.indexOf(id) === k).slice(0, CFG.relicMax),
       pos: 1, round: 1, order: roundOrder(content, seedKey, runNo, 1, null, o.gen), idx: 0, mainFrom: 1,
-      ...(genOn(content, o.gen) ? { gen: { s: o.gen.s, n: o.gen.n, e: o.gen.e } } : {}),   // 這一趟的客人現場生成（genRound）；沒給＝不多這個鍵
+      ...(genOn(content, o.gen) ? { gen: Object.assign({ s: o.gen.s, n: o.gen.n, e: o.gen.e, b: o.gen.b | 0 }, o.gen.f ? { f: 1 } : {}) } : {}),   // 這一趟的客人現場生成（genRound）；沒給＝不多這個鍵
       prologue: prologue ? 'pending' : null,
       retryLeft: T.retry, pending: null, duel: null, duelEnemy: null, over: null,
       hp: T.youHp, maxHp: T.youHp, hpIn: T.youHp, level: 1, xp: 0, atk: 0, def: 0, levelUps: 0, picks: [],
