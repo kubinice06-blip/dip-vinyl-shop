@@ -9491,7 +9491,7 @@
       var col = (T.colors || {})[c.tune];
       h += '<div class="dl-row">' + coverHTML(c, { badge: false }) + '<div class="dl-tx"><div class="ar">' + esc(c.artist) + '</div><div class="al">' + esc(c.album) + '</div>' +
         '<div class="dl-mt">' + starsHTML(c) + (col ? '<span class="dl-tn"><i style="--tn:' + esc(col) + '" aria-hidden="true"></i>' + esc((T.names || {})[c.tune] || '') + '</span>' : '') + '</div></div>' +
-        '<div class="dl-act"><button type="button" class="dl-play" data-a="dplay" aria-label="播放試聽"' + (c.previewUrl ? '' : ' disabled') + '>▶</button>' +
+        '<div class="dl-act"><button type="button" class="dl-play" data-a="dplay" aria-label="播放試聽"' + (c.previewUrl || c.yt ? '' : ' disabled') + '>▶</button>' +
         (d.took ? '<span class="dl-done">' + (gd12() ? esc(D7.tomorrow).replace(/^(.*?，)(.{4})(.+)$/, '<i class="ph12">$1</i><i class="ph12">$2</i><i class="ph12">$3</i>') : esc(D7.tomorrow)) + '</span>' : '<button type="button" class="lb-btn pri dl-take" data-a="dtake">' + esc(D7.take) + '</button>' + (FLU('nextBring') ? '<small class="dl-next">' + esc(FLU('nextBring')) + '</small>' : '')) + '</div></div>';
     } else h += '<p class="dl-none">' + esc(D7.none) + '</p>';
     var n = d.stamps, k = Math.min(7, n), cells = '';
@@ -10340,7 +10340,7 @@
       playAlbum: function (o) {
         if (!UI.tune) return Promise.resolve(false);   // 控制台已經收掉（例如建星圖途中按 ↩）：星圖晚到的試聽不准出聲、不開聲音、不上唱盤
         var c = tuneCardOf(o), my = ++tok, fx = FX();
-        if (!c || !c.previewUrl || !fx || !fx.music) { emit({ status: 'error', code: 'NO-PREVIEW', artist: o && o.artist, album: o && o.album }); return Promise.resolve(false); }
+        if (!c || !(c.previewUrl || c.yt) || !fx || !fx.music) { emit({ status: 'error', code: 'NO-PREVIEW', artist: o && o.artist, album: o && o.album }); return Promise.resolve(false); }
         if (!soundOn()) { soundUp(); }
         emit({ status: 'loading', artist: c.artist, album: c.album, id: c.id });
         return Promise.resolve(fx.music.play(c, { fadeMs: 600, exclusive: true })).then(function (ok) {

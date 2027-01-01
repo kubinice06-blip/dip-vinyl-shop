@@ -1,5 +1,15 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop｜遊戲試聽跟主站對齊：補 15 張、換 23 張；主站另補 15 張 YouTube（game-lab v205）
+
+- 店主截圖 Slum Village《Fan-Tas-Tic, Volume 1》在遊戲裡顯示「這張沒有試聽」：「這怎麼可能沒有試聽？」。主站 12-23 就有〈Players〉；遊戲用自己烘好的一份，主站後來補的試聽沒有跟過去。
+- 對 5,056 張：49 張的資料跟主站不同，全部對齊：15 張原本沒聲音、23 張換歌，另 11 張是指定了名曲片段的名盤，播的不變。補的有 Gould 1955《郭德堡》、鄧麗君《淡淡幽情》、《Moanin'》、Napalm Death《Scum》、《Trout Mask Replica》等；換的多半是主站已換主打、或主站判定配錯盤已撤下的。現在遊戲裡沒有一張是空的。
+- 主站、遊戲都沒有的，另外找到 YouTube（標題對得上盤名、年份）：灰野敬二《滲有無》、嘉手苅林昌 1965、モア、Derek Bailey、Gorilla Biscuits demo、1976 不插電、Alton Ellis、Zorn《Cobra》1987、James Moody With Strings、Jochum 布魯克納第五號；遊戲名盤已經在用的 5 支也放進主站。
+- 新指令 `node game-lab/tools/bake-cards.mjs --previews-only`（加 `--check` 只檢查）；`check-content.mjs` 會檢查遊戲試聽有沒有落後主站。逐張指定寫 `game-lab/tools/preview-overrides.json`。烘焙的鍵改用 `dip-player.js` 那一支正規化，俄文、泰文卡才對得到。
+- 沒改：Boult《謎語》、Colin Davis《安魂曲》、Schwarzkopf《Wolf: Lieder》、Brötzmann《Solo》在遊戲裡播的仍是別的錄音，找不到能確認的對的來源；前三張主站固定的 YouTube 清單看標示也不是卡片那一版。
+- 主要檔案：`game-lab/{cards.js,cards-pool.js,cards-media.json,content.js,ui.js,index.html}`、`game-lab/tools/{bake-cards,check-content}.mjs`、`game-lab/tools/preview-overrides.json`、`game-lab/test/engine.test.mjs`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/yt-*.json`。
+- 驗證：22 條新換的 Apple 音檔都讀得到；check-content、check-covers、lint-copy 過；單元測試除第 29 節一件（改之前的版本也是同一個數字）外全過，第 30、35 節的黃金比對改成先換回舊試聽網址；e2e-yt、e2e-pool（390×664 全部 45 項）、e2e-trivia 過；主站播放器測試 26／26。YouTube 影片只確認公開、可嵌入，實際出聲沒在這台機器上測（YouTube 擋測試機）。
+
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v204：說明文字全部精煉；唱片櫃規劃書補「對戰收的唱片也進唱片櫃」
 
 - 店主：「用字避免奇怪的ai感 像我一樣精煉」，看過四句範例回「Ok」。照「初始流派，其他兩派於日後解鎖。」的寫法，把名曲、天賦、市集、配件、標籤、補給、規則頁、樂歷的說明約 360 句改短（裁定 663）。冷門流的「不算」統一叫「抵銷」。

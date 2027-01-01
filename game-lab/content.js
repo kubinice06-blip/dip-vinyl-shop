@@ -141,6 +141,7 @@
       if (!c || !c.pool) continue;
       c.coverUrl = coverOf(row[0]) || null;
       c.previewUrl = previewOf(row[1]);
+      if (row[2]) c.yt = { id: row[2][0], at: row[2][1] | 0 }; else delete c.yt;   // Apple 沒有對的那一版：放 YouTube（fx.js）
       n++;
     }
     C.mediaReady = true;
@@ -150,7 +151,7 @@
   // 名盤的試聽＝名曲那一首（店主 2027-01-01「讓名盤名曲的試聽片段對應到」）：abil 寫了 play 的，卡上的試聽直接換掉，所有畫面都播這一首。封面資料晚到會蓋回去，所以套完再換一次
   C.aceSongs = function () {
     var A = (((C.v9 || {}).ace || {}).abil) || {};
-    Object.keys(A).forEach(function (k) { if (A[k].play && C.cards[k]) C.cards[k].previewUrl = A[k].play; if (A[k].yt && C.cards[k]) C.cards[k].yt = A[k].yt; });   // yt（店主 2027-01-01「沒有找到試聽片段的 去yt找」）：Apple 沒有的，放 YouTube 那支影片；at＝從第幾秒開始
+    Object.keys(A).forEach(function (k) { if (A[k].play && C.cards[k]) { C.cards[k].previewUrl = A[k].play; delete C.cards[k].yt; } if (A[k].yt && C.cards[k]) C.cards[k].yt = A[k].yt; });   // yt（店主 2027-01-01「沒有找到試聽片段的 去yt找」）：Apple 沒有的，放 YouTube 那支影片；at＝從第幾秒開始
   };
   if (POOL) C.expandPool(POOL);
 
