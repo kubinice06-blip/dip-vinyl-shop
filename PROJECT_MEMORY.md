@@ -1,5 +1,10 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜挑流派那句改成店主寫的，用字要精煉（v203）
+
+- 店主「初始流派，其他兩派於日後解鎖。／用字避免奇怪的ai感 像我一樣精煉」：`game-lab/content.js` 的 `firstPickNote` 照他的原句；同一件事的另外兩句一起縮短：「{流派}尚未解鎖。」「打贏傳說藏家，解鎖{流派}。」以後的字都照這個標準（RULINGS 662）。
+- 驗證：check-content、lint-copy 過；393×793 主畫面 App、375×548 截圖沒有溢出；v12p、proA、taps、U42 見 PR。
+
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜六張 Apple 沒有試聽的名盤改放 YouTube（v202）
 
 - 店主「沒有找到試聽片段的 去yt找」：《侵蝕》《ニューヨーク支部》《Z.S.L.O.》《台客的復仇》《蔵六の奇病》《Machine Gun》在遊戲裡放 YouTube，從名曲那一段開始、30 秒。影片與起點的依據寫在 RULINGS 661；《Z.S.L.O.》查不到第八首的起點，放的是專輯中段。
