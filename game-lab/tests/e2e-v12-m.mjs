@@ -52,6 +52,7 @@ async function market(page, after, o = {}) {
 }
 async function tap(page, sel) { const p = await hitPoint(page, sel); if (!p) throw new Error('點不到 ' + sel); await page.touchscreen.tap(p.x, p.y); await sleep(260); }
 async function enter(page, k) {
+  for (let p = null, n = 0, i = 0; i < 40 && n < 8; i++) { const t = await page.evaluate(k => { const e = document.querySelector(`.st-mt[data-k=${k}]`); return e ? Math.round(e.getBoundingClientRect().top) : null; }, k); n = t != null && t === p ? n + 1 : 0; p = t; await sleep(70); }   // 直接跳進市集，版面還在定位：停住了再點
   for (let i = 0; i < 4; i++) { await tap(page, `.st-mt[data-k=${k}]`); if (await page.waitForSelector(`.lb-sheet.stall.st-k-${k}`, { timeout: 2500 }).then(() => true, () => false)) { await sleep(500); return; } }
   throw new Error('進不去 ' + k);
 }

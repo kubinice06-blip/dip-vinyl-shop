@@ -30,6 +30,9 @@
   // 精選新卡（第 B 波 SPEC-B §1.3；cards-pool.js，bake-cards.mjs --pool-only 產生）：沒有＝只有核心 379 張（dev harness 不載；正式頁沒載到 C.poolLoaded false → ui.js 整份唯讀）
   var pool = node ? (function () { try { return require('./cards-pool.js'); } catch (_) { return null; } })() : (root.DipLabPool || null);
   var content = factory(cards || {}, bins || {}, pool);
+  // 每次開局現場生成的客人（guests.js；2027-01-01）：把 C.enemies、台詞表包一層，查得到 'g-…' 的編號。沒載到＝照原本那幾位
+  var guests = node ? (function () { try { return require('./guests.js'); } catch (_) { return null; } })() : (root.DipLabGuests || null);
+  if (guests) guests.install(content); else content.gen.on = false;
   if (node) {
     // Node（sim、tests、tools）：封面／試聽也套上（瀏覽器由 ui.js 在標題畫好後 fetch cards-media.json 再套）
     try { content.attachMedia(require('./cards-media.json')); } catch (_) {}
@@ -5139,6 +5142,11 @@
   //   night＝打完序章第一次回到店裡，只講一句（原本三句，留 C.v9.duel.ui.shop.night 的第幾句）；condFound＝播壞的那張幫你找回來了
   //   （後面這則是有東西給你，不是教你怎麼玩）。原本還有 ace2（老闆在店裡送你第二張名盤）：2026-12-30 起名盤改成打贏傳說藏家當場給，拿掉
   C.quiet = { on: true, keep: ['night', 'condFound'], night: 1 };
+
+  // ---------------- 每次開局現場生成的客人（店主 2027-01-01「我要無限對手組合 每次開局都不一樣」；guests.js、engine genRound、guestDef）
+  //   elite＝達人比同一輪的一般客人多幾點聲望、第 atkFrom 位起多幾點品味；boss.over＝傳說藏家至少比同一輪的一般客人多幾點聲望；varyFrom＝第幾位起數字有小差別（guests.js VARY）
+  //   love＝客人資訊、開打前畫面寫的那一行
+  C.gen = { on: true, elite: { hp: 3, atk: 1, atkFrom: 9 }, boss: { over: 2 }, varyFrom: 3, love: '愛聽：{x}' };
 
   C.aceSongs();
   return C;
