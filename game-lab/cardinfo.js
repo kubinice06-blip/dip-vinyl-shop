@@ -49,7 +49,7 @@
   function toOrigCard(c) {
     return { id: c.id, artist: c.artist || '', album: c.album || '', year: c.year || '', coverUrl: c.coverUrl || c.localCover || '',   // 本機那 9 張只有 168 見方，這裡畫 200：有遠端的先用遠端，載不到退回本機（下面 onerror）
       coverLocal: c.coverUrl && c.localCover ? c.localCover : '',
-      classic: c.c | 0, obscurity: c.o | 0, accessibility: c.h | 0, ace: c.tier || null, gold: !!c.gold, previewUrl: c.previewUrl || '', previewResolved: true,
+      classic: c.c | 0, obscurity: c.o | 0, accessibility: c.h | 0, ace: c.tier || null, gold: !!c.gold, previewUrl: c.previewUrl || '', yt: c.yt || null, previewResolved: true,
       junk: !!c.junk, pitch: c.pitch || '', _attr: c._attr || null, painted: !!c.painted,
       appleUrl: c.appleUrl || '', spotifyUrl: c.spotifyUrl || '', bandcampUrl: c.bandcampUrl || '', tune: c.tune || null };
   }
@@ -187,7 +187,7 @@
     b.setAttribute('aria-label', playing ? '停止試聽' : '播放試聽');
   }
   function playCard(c, fromTap) {
-    var f = FX(); if (!f || !f.music || !c || !c.previewUrl) return;
+    var f = FX(); if (!f || !f.music || !c || !(c.previewUrl || c.yt)) return;
     var b = S.mask && S.mask.querySelector('.lb-mini-player');
     if (fromTap && !f.soundOn()) {
       try { f.unlockFromGesture(true); } catch (_) {}
@@ -268,7 +268,7 @@
       (aceTag ? '<div class="acerow">' + aceTag + '</div>' : '') +
       (o.painted || opts.plain || X10 ? '' : '<div class="stats' + (apx ? ' apxdim' : '') + '">' + starsHTML(o, act, cd && cd.card.cnd) + '</div>') + (cd ? W.DipLabCond.line(o.id, cd.run, cd.fr) : '') + v8HTML(o, opts) +
       (apx ? (X10 ? '' : '<div class="apxns">' + esc(apxU.noStar || '') + '</div>') + apexHTML(apx, X10) : opts.plain ? '' : aceEncOf(o, opts)) +
-      (o.previewUrl ? '<button class="lb-mini-player muted" type="button" aria-pressed="false" aria-label="播放試聽"><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span></button>' : '<div class="lb-mini-none">（這張沒有試聽）</div>') +
+      (o.previewUrl || o.yt ? '<button class="lb-mini-player muted" type="button" aria-pressed="false" aria-label="播放試聽"><span class="note n1">♪</span><span class="note n2">♫</span><span class="note n3">♪</span></button>' : '<div class="lb-mini-none">（這張沒有試聽）</div>') +
       (o.pitch && !(X10 && X10.story) ? '<div class="pitch">' + esc(o.pitch) + '</div>' : '') +
       '<div class="intro wait">介紹載入中…</div>' +
       streamingBtnsHtml(o) +
@@ -313,7 +313,7 @@
     if (f && f.onSound) S.offSound = f.onSound(function () { syncPlayer(); });
     syncPlayer();
     // 原版：開了就放這張（只有已經開聲音的人才會出聲）
-    if (o.previewUrl && f && f.soundOn && f.soundOn()) playCard(card, false);
+    if ((o.previewUrl || o.yt) && f && f.soundOn && f.soundOn()) playCard(card, false);
     // 簡介：載不到就寫灰字，框留著（B07）
     var intro = m.querySelector('.intro');
     fetchDesc(card).then(function (d) {
