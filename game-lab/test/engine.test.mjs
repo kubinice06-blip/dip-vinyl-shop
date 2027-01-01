@@ -3394,6 +3394,21 @@ section('28 第 B 波升版的舊 run（驗收 F1）：待說情／打到一半�
   eq(EN.guestDef(bad, C0G, 'label', 4).deck.map(c => c.id), EN.guestDef(mk(), C0G, 'label', 4).deck.map(c => c.id), 'unknown ids → ignored (normal deck)');
   const other = mk(); other.retryDeck = { pos: 3, id: 'label', ids: OLD };
   eq(EN.guestDef(other, C0G, 'label', 4).deck.map(c => c.id), EN.guestDef(mk(), C0G, 'label', 4).deck.map(c => c.id), 'another pos → ignored');
+  // (e) 老闆送的五張換過名單（regift；店主 2027-01-01）：序章沒打完的存檔一張換一張、原位換，特價箱挑的不動；再換一次不動；打完的、本來就是新名單的不動
+  const OLDG = { hall: ['david bowie|low', 'daft punk|random access memories', '陳建年|大地', 'ornette coleman|this is our music', 'can|ege bamyasi'],
+    pearl: ['charles brackeen|rhythm x', 'bark psychosis|hex', '黃小楨|賞味期限', 'ryoji ikeda|1000 fragments', 'beverly glenn-copeland|...keyboard fantasies...'],
+    heresy: ['the velvet underground|white light-white heat', 'melt-banana|speak squeak creak', 'pharoah sanders|tauhid', '傷心欲絕|我愛您', 'scott walker|tilt'] };
+  for (const t of ['hall', 'pearl', 'heresy']) {
+    const nw = EN.giftsOf(C0TR, t), pk = C0TR.bargain.pool.slice(0, 3), z = EN.newRun(C0TR, { seedKey: 'regift', runNo: 1, ace: t, prologue: true }), was = JSON.stringify(z);
+    ok(EN.regift(z, C0TR) === false && JSON.stringify(z) === was, '新名單的存檔：不動', t);
+    z.bag = OLDG[t].concat(pk); z.gifts = OLDG[t].slice(); z.shop.bargainPicked = true;
+    const dn = JSON.parse(JSON.stringify(z)); dn.prologue = 'done'; const d0 = JSON.stringify(dn); ok(EN.regift(dn, C0TR) === false && JSON.stringify(dn) === d0, '序章打完的：照原本那幾張玩', t);
+    ok(EN.regift(z, C0TR) === true, '舊名單：換了', t); eq(z.bag, nw.concat(pk), '原位一張換一張，特價箱挑的不動'); eq(z.gifts, nw, 'run.gifts 跟著換');
+    ok(!Object.values(z.shop.bins).some(L => Array.isArray(L) && L.some(id => z.bag.includes(id))), '換來的不再擺在箱子裡', t);
+    const a1 = JSON.stringify(z); ok(EN.regift(z, C0TR) === false && JSON.stringify(z) === a1, '再讀一次：不動', t);
+    const fx = JSON.parse(a1); EN.fixLineup(fx, C0TR); eq(fx.bag, z.bag, '讀檔整理過背包一樣');
+    const fd = EN.startFight(z, C0TR, { tutorial: true }).duel; ok(nw.slice(0, 4).every(id => fd.p.hand.some(c => c.id === id)), '教學第 1 手：劇本要的四張都在台上', fd.p.hand.map(c => c.id));
+  }
 });
 
 // ============================================================================================================================

@@ -5323,8 +5323,9 @@
   }
   // 教學打到一半存的檔，劇本後來改過（v142 → v143：他的聲望、第 4 手都換了）：照舊的接下去，第 6 手打完他還剩 1，老闆卻說「他歸零了」 → 這一場從第 1 手重來（挑的三張、流派都留著）。
   //   只看新牌桌、王牌是輔助牌的那一趟（run.v9、ability.v10）；?v9=0、?apex=0 開的那一趟、已經按過跳過教學的（v142 按了跳過，劇本還留在存檔裡）照舊接，打到一半的不清掉
+  function tutLive(r) { var d = r.duel, sc = d && d.script; return !!(r.v9 && sc && !d.over && r.prologue === 'pending' && r.tut !== false && !save.tutorialDone && d.p && d.p.ability && d.p.ability.v10); }
   function tutStale(r) {
-    var d = r.duel, sc = d && d.script, on = r.v9 && sc && !d.over && r.prologue === 'pending' && r.tut !== false && !save.tutorialDone && d.p && d.p.ability && d.p.ability.v10;
+    var d = r.duel, sc = d && d.script, on = tutLive(r);
     var T = on && E.tutOf ? E.tutOf(C, r.ace) : null, S0 = T && T.v10 && T.script && T.script[r.ace];
     if (!S0) return false;
     var key = function (x) { return JSON.stringify([(x.plays || []).map(function (p) { return [p.id, p.attr, p.say || '', !!p.keep, !!p.pull]; }), x.hints || []]); };
@@ -5346,6 +5347,11 @@
     var r = save.run;
     if (!r) return go('title');
     if (tallyDue(r)) return go('reward');                             // v15：小結算還沒看過（重新整理）：先回到那一頁
+    // 老闆送的五張換過名單（2027-01-01）：序章沒打完的存檔換成現在那五張；教學打到一半的收掉、從第 1 手重來。按過跳過教學、正在自己打的那一場不動
+    if ((!r.duel || tutLive(r)) && E.regift && E.regift(r, C)) {
+      if (r.duel) { r.duel = null; r.duelEnemy = null; noIntro = true; }
+      giftsFor(r.ace).forEach(function (id) { shelfOwn(id, 'gift'); }); persist();
+    }
     var step = E.nextStep(r);
     if (step === 'reward') return r.pending.prologue ? epilogueFlow(true) : go('reward');
     if (step === 'level') return go('reward');                        // 升級三選一還沒選完（重新整理）：回到領獎那個鏡頭開升級面板
