@@ -269,6 +269,7 @@ Last.fm listeners 只當報警。補充三條口徑（重評線定案）：
   - 失真吉他為主的龐克、流行龐克、車庫搖滾、傳統／另類金屬、音牆型 shoegaze、噪音搖滾 → **至少 3**（blink-182 是 3 的錨點）。
   - hardcore、thrash、crust／d-beat、death、black、grind、powerviolence、sludge 這類極速／嘶吼／極重 → **至少 4**。
   - noise、harsh noise、極端反結構 → 5（照舊）。
+  - **套下限前先確認兩件事（2027-01-01，店主點閃靈《失竊千年》）**：這張是不是不插電、民謠、清唱版（重的團也會出輕的專輯）；標籤是不是同名樂團掛錯的（Airbridge 是前衛搖滾，卻掛著重金屬）。下限看的是這張專輯的聲音，不是標籤。
   - 全池套用見 `batch-progress/rerate-20261104-loud/`。
 
 **交件前自檢**：整批三軸分布印出來看——經典度 3 超過七成、冷門度 5 超過三成（非私壓專題）、
@@ -478,6 +479,7 @@ node scripts/spotify-link.mjs <manifest.json> --write            # 寫 KV；在 
      Apple 之後配上的卡，`pv-apply` 會自動把它從 YouTube 索引拿掉、`"youtube"` 狀態行也拿掉（Apple 優先）。
      改藝人名時 YouTube 索引的鍵也要跟著改：`inventory.mjs` → `yt-resolve.mjs --only=<新名>` → `yt-build.mjs`（索引鍵出自解析列，只重跑 yt-build 改不了名）。
      三盲鼠等店主 `disabled` 的卡轉成 `"youtube"` 後，原值留在 `yt-status-prev.json`，Apple 管線（gapset、pv-apply）照它把這些卡仍當 disabled。
+- **主站試聽改過（Apple 或 YouTube 索引）就跑一次 `node game-lab/tools/bake-cards.mjs --previews-only`**，有換到就把 `game-lab/index.html` 的 `?v=` 加一：遊戲的試聽是另外烘好的，不會自己跟上（2027-01-01《Fan-Tas-Tic, Volume 1》）。
 - 驗證器兩條都認：`album_overrides` 有文件就比對文件，否則回讀靜態地圖／狀態檔（`"youtube"` 視同已處理 unavailable／disabled）。
 - 查過但無可靠來源：`previewStatus=unavailable`，不留 URL。
 - 明確不提供試聽：`previewStatus=disabled`，不留 URL。

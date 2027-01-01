@@ -8,6 +8,8 @@
 //   v5 店面改版（店主 11-13）：POP 改 CITY POP、門口長櫃拆 INDIE ROCK／INDIE POP；這三區看子曲風（卡的 subs，規則 sub），不看第一個曲風。
 //   2026-12-22 主站主類別更正 → 51 張換曲風／箱子：#29、#30、#31、#35 的黃金用同一支 engine.js（沒改）配新卡池重算；每一例走到的位（POS）跟舊的一樣，舊卡池配同一支引擎＝舊黃金全過。
 //   2026-12-30 三十張名盤：二手店老闆牌單裡的 Otha Turner 換成同樣星數的 Thomas Mapfumo（C.movedIds；曲風、箱子不同）→ #29、#30、#31、#35、#78 的黃金與 #68 的 13 箱張數配新卡池重算；每一例走到的位（POS）跟舊的一樣，舊卡池（2b53e4795 的整包）配同一支引擎＝舊黃金全過。
+//   2027-01-01 閃靈《失竊千年》硬蕊更正 4→2（民謠版；留在卡池），吉他手牌單那一格換成同星數 3/3/4 的 Iceage《You're Nothing》→ #30、#31、#35、#78 的黃金與 #27、#68 的張數配新卡池重算（只有碰到吉他手的那幾例變；每一例走到的位 POS 跟舊的一樣，舊卡池配同一支引擎＝舊黃金全過）；#28 用換回去的拷貝（GTR0）比舊黃金。
+//     #29 的黃金一併重算：a0cefec77 合併主站年份更正（237 張）之後就沒跟上（合併前那一版＝舊黃金全過）。
 //   第 I 波 I-0（SPEC-I §7）：舊段落的 C 關掉第一位升級（firstNeed 0），黃金照舊；#29–#31 的黃金改在 I0OFF(content) 上比、出貨 content 上比變體彼此一致；新規則在 #32。
 //   活店第二階段切磋（SPEC-H §12.1 LE1–LE10、LE12）：#34；#34 一律用 on:true 的拷貝（出貨 content p2b 收尾已打開；LE1 的「關著」用 on:false 的拷貝）；欄位一律 run.spar（規格的 run.enc）。
 import { createRequire } from 'module';
@@ -113,7 +115,7 @@ const STUB = {
   "nocturnal emissions|fruiting body": [4, 5, 4], "eivind aarset|électronique noire": [4, 5, 3], "yezda urfa|boris": [4, 5, 3], "roberto goyeneche|cantor de mi barrio": [3, 4, 2],
   "amália rodrigues|gostava de ser quem era": [4, 5, 2], "king sunny adé|aura": [3, 4, 2],
   "washington phillips|the key to the kingdom": [4, 5, 4], "thomas mapfumo & the blacks unlimited|gwindingwi rine shumba": [4, 5, 3],
-  "血肉果汁機 flesh juicer|golden太子bro": [3, 3, 4], "血肉果汁機 flesh juicer|深海童話": [3, 3, 4], "閃靈|失竊千年": [3, 3, 4], "血肉果汁機 flesh juicer|血肉宮建宮蓋廟演唱會": [2, 3, 4],
+  "血肉果汁機 flesh juicer|golden太子bro": [3, 3, 4], "血肉果汁機 flesh juicer|深海童話": [3, 3, 4], "閃靈|失竊千年": [3, 3, 2], "iceage|you're nothing": [3, 3, 4], "血肉果汁機 flesh juicer|血肉宮建宮蓋廟演唱會": [2, 3, 4],
   "閃靈|永劫輪迴": [4, 3, 4], "閃靈|醒靈寺大決戰": [3, 4, 4], "林強|驚蟄": [4, 4, 3], "venetian snares|making orange things": [4, 4, 5],
   "nurse with wound|homotopy to marie": [4, 4, 5], "ryoji ikeda|mort aux vaches": [3, 4, 5], "harry roesli gang|philosophy gang": [5, 5, 3],
   "c.o.b.|moyshe mcstiff and the tartan lancers of the sacred heart": [4, 5, 3], "pholas dactylus|concerto delle menti": [4, 5, 4],
@@ -3050,12 +3052,12 @@ section('27 第 B 波 WP2（SPEC-B §1、§2.2、§3、§4.3／4.5、§5.2、§6
   // (a) 卡池（資料面；check-content poolProblems 也守）
   { const CJ = require(path.join(HERE, '../cards.js')), LEG = require(path.join(HERE, '../tools/legacy-ids.json'));
     const ids = Object.keys(C0.cards);
-    eq(ids.length, 5056, 'C.cards has 5,056 cards');   // 2026-12-30 三十張名盤：核心 368 → 379（新進來的十張＋頂替 Otha Turner 的 Thomas Mapfumo）
+    eq(ids.length, 5057, 'C.cards has 5,057 cards');   // 2027-01-01 379 → 380（吉他手換上 Iceage，《失竊千年》留著）； 2026-12-30 三十張名盤：核心 368 → 379（新進來的十張＋頂替 Otha Turner 的 Thomas Mapfumo）
     eq(ids.filter(id => { const c = C0.cards[id]; return !(c && c.id === id && id === C0.catalogId(c.artist, c.album)); }), [], 'every key === card.id === catalogId(artist, album)');
     const core = ids.filter(id => !C0.cards[id].pool), pool = ids.filter(id => C0.cards[id].pool === true);
-    eq([core.length, pool.length], [379, 4677], 'core 379 + pool:true 4,677');
+    eq([core.length, pool.length], [380, 4677], 'core 380 + pool:true 4,677');
     eq(pool.filter(id => { const c = C0.cards[id]; return !(c.bin && C0.bins[c.bin] && c.tune && !c.tier); }), [], 'pool cards: bin (a real bin), tune, no tier');
-    eq(Object.keys(CJ).length, 379, "require('cards.js') is still only the core 379 (A4)"); ok(C0.cards !== CJ, 'C.cards is a new object, not the cards.js export');
+    eq(Object.keys(CJ).length, 380, "require('cards.js') is still only the core 380 (A4)"); ok(C0.cards !== CJ, 'C.cards is a new object, not the cards.js export');
     ok(C0.poolLoaded === true, 'C.poolLoaded');
     eq(sortObj(C0.legacyIds()), sortObj(LEG), 'C.legacyIds() = tools/legacy-ids.json'); eq(Object.keys(LEG).length, 368, 'legacy-ids 368');
     let sub = [], tot = 0; const seen = new Set(), dup = [];
@@ -3346,13 +3348,15 @@ section('27 第 B 波 WP2（SPEC-B §1、§2.2、§3、§4.3／4.5、§5.2、§6
 
 section('28 第 B 波升版的舊 run（驗收 F1）：待說情／打到一半的對決 → 說情重打＝原本那副牌（legacyView 舊卡池 → oldDeckIds 跟 main 6aafd0e7d 的 guestDef 逐張相同；pinOldDeck 釘 run.retryDeck、換位就拿掉）', () => {
   const L = C0.legacyIds();
+  // GTR0（2027-01-01）：吉他手牌單與《失竊千年》的硬蕊換回改之前的＝舊黃金照比
+  const GTR0 = c => { const a = "iceage|you're nothing", b = '閃靈|失竊千年', cards = Object.assign({}, c.cards, { [b]: Object.assign({}, c.cards[b], { h: 4 }) }); delete cards[a]; return Object.assign({}, c, { cards, enemies: Object.assign({}, c.enemies, { broke: Object.assign({}, c.enemies.broke, { deck: c.enemies.broke.deck.map(x => x === a ? b : x) }) }) }); }, C0G = GTR0(C0);
   // (a) 20 seed × 3 王牌 × 9 個位數：舊碼（main 6aafd0e7d，323 張、舊 slug）guestDef 選出的牌（換成 catalogId）串起來的 fnv1a32
   let h = '', moved = 0;
   for (let s = 1; s <= 20; s++) for (const ace of ['hall', 'exile', 'heresy']) for (const pos of [1, 2, 3, 4, 5, 8, 15, 23, 40]) {
-    const r = EN.newRun(C0, { seedKey: '202611' + String(s).padStart(2, '0'), runNo: 2, ace, prologue: false }); EN.jumpTo(r, C0, pos);
-    const id = r.order[r.idx], ids = EN.oldDeckIds(r, C0, L, id, pos) || [];
+    const r = EN.newRun(C0G, { seedKey: '202611' + String(s).padStart(2, '0'), runNo: 2, ace, prologue: false }); EN.jumpTo(r, C0G, pos);
+    const id = r.order[r.idx], ids = EN.oldDeckIds(r, C0G, L, id, pos) || [];
     h += id + ':' + ids.join(',') + ';';
-    if (EN.guestDef(r, C0, id, pos).deck.map(c => c.id).join(',') !== ids.join(',')) moved++;
+    if (EN.guestDef(r, C0G, id, pos).deck.map(c => c.id).join(',') !== ids.join(',')) moved++;
   }
   for (const k of Object.keys(C0.movedIds)) h = h.split(C0.movedIds[k]).join(k);   // 2026-12-30：Otha Turner 改當名盤，牌單裡同一格換成 Thomas Mapfumo（星數一樣）；換回舊名字＝舊黃金
   eq(EN.fnv1a32(h), 1220471490, 'oldDeckIds = main guestDef (540 decks, fnv of the joined lists; C.movedIds put back)');
@@ -3442,7 +3446,7 @@ section('29 第 C 波（SPEC-C §11.1）：全關＝舊行為、戰利品列、�
       reached.push(o.pos); s += JSON.stringify(o) + '\n';
     }
     eq(reached, [37, 29, 41, 3, 18, 51], 'off: reached the same positions as before wave C');
-    eq(EN.fnv1a32(s), 2914260690, 'off: run JSON (minus wave C fields) = engine before wave C (fnv of 6 runs)');
+    eq(EN.fnv1a32(s), 3410025566, 'off: run JSON (minus wave C fields) = engine before wave C (fnv of 6 runs)');
     eq(EN.trialGuest(C, 31, 'normal').hp, 12, 'off: no guest hp step'); }
 
   // ---- 2／3 戰利品列 ----
@@ -3795,6 +3799,14 @@ section('29 第 C 波（SPEC-C §11.1）：全關＝舊行為、戰利品列、�
   EN.setCtx(null);
 });
 
+// 2027-01-01 遊戲試聽跟主站對齊（bake-cards.mjs --previews-only）：試聽網址跟著卡片存進 run，黃金是對齊以前錄的，比之前換回原本的網址；數字與每一步照樣逐字比
+//   以後又換了核心卡的試聽、這幾節變紅：先確認 cards.js 真的只差試聽，再到這裡補一列 [現在的, 錄黃金時的]
+const OLDPV = (() => { const A = '"previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/', P = s => A + s + '.plus.aac.p.m4a"', T = [
+  [P('AudioPreview125/v4/e0/45/d2/e045d2f9-34e3-6305-7c7c-8039495490ad/mzaf_8658018132206267480'), P('AudioPreview125/v4/a1/15/60/a11560b1-df05-4e20-2418-7711e9edcbc4/mzaf_8050058074162840334')],   // Melt-Banana
+  [P('AudioPreview125/v4/a6/b9/00/a6b90066-cf46-6f04-903b-0e1bb1555b2b/mzaf_13828594994305805283'), P('AudioPreview221/v4/50/33/f0/5033f07a-28ac-3076-7f33-4a4a3118cc7d/mzaf_18067700633182504824')],   // I Musici
+  ['"previewUrl":"","yt":{"id":"eLjU7AqbLq0","at":30}', P('AudioPreview211/v4/05/60/fd/0560fd77-b4cb-fce3-8184-a67fb6cdfea3/mzaf_12378664382897087483')],   // Nocturnal Emissions
+  ['"previewUrl":"","yt":{"id":"q7plLE9f57s","at":30}', P('AudioPreview126/v4/d6/5c/0a/d65c0a3b-9348-501f-5569-200d184a49ff/mzaf_9812306832392268542')]];   // Zorn
+  return s => T.reduce((t, [n, o]) => t.split(n).join(o), s); })();
 // ---------------- 第 D 波 棒一：樂歷（SPEC-D §2、§4.1、§4.3、§3.1；§10.1 的 1／2／3／7） ----------------
 // smart 流程打到第 maxPos 位（決策序列也記）；黃金＝改之前的 engine／content 跑的（scratchpad v5/wave-d/build1/golden.cjs，HEAD 9ca4e47bb）
 function driveD(content, o, maxPos) {
@@ -3817,7 +3829,7 @@ section('30 第 D 波棒一 樂歷（SPEC-D §2）：Lv8 前／關樂歷＝逐�
   const K = RWOFF(MKOFF(LUOFF(C0))), X = EN.careerCfg(K), xpAt = lv => EN.careerXpAt(K, lv), car = (lv, spent, o) => Object.assign({ key: 'k', xp: xpAt(lv), spent: spent || {} }, o || {});
   // ---- 1 沒給新參數／Lv8 前／關樂歷＝逐字現況（smart 決策序列＋run JSON 到第 20 位；黃金＝改之前的引擎） ----
   //   第 I 波 I-0：黃金在 K0（關掉第一位升級＝I-0 以前）上比；K（出貨）上每個變體都＝沒給參數那一份
-  { const GOLD = [1220588242, 4268527768, 2645265117, 1789767872], POS = [12, 21, 21, 21], K0 = I0OFF(K), ON = [];
+  { const GOLD = [1220588242, 181306473, 3974130835, 1789767872], POS = [12, 21, 21, 21], K0 = I0OFF(K), ON = [];
     const seeds = EN.seedPolicy(K, Object.keys(K.cards).sort().filter(id => EN.canSeed(K, id)).slice(0, 300));
     const CASES = [{ seedKey: 'dgold1', runNo: 1, ace: 'hall' }, { seedKey: 'dgold2', runNo: 2, ace: 'pearl', prologue: false, seeds, safety: true, bestFar: 12 },
       { seedKey: 'dgold3', runNo: 3, ace: 'heresy', prologue: false, relics: ['dustcover', 'stylus'] }, { seedKey: 'dgold4', runNo: 4, ace: 'hall', prologue: false, from: 10 }];
@@ -3827,7 +3839,7 @@ section('30 第 D 波棒一 樂歷（SPEC-D §2）：Lv8 前／關樂歷＝逐�
     eq(extras.slice(1, 4), [{}, {}, {}], 'talentArgs: Lv7 nothing／Lv7 locked power／off → {}');
     extras.forEach((ex, j) => CASES.forEach((o, i) => {
       const { run, seq } = driveD(noEnc(K0), Object.assign({}, o, ex), 20);   // 第 I 波：I-0 第一位升級關＋翻面關（黃金是改版前跑的）
-      ok(EN.fnv1a32(JSON.stringify(run) + '|' + JSON.stringify(seq)) === GOLD[i] && run.pos === POS[i], 'no career args (variant ' + j + ') = engine before wave D, case ' + o.seedKey, { pos: run.pos });
+      ok(EN.fnv1a32(OLDPV(JSON.stringify(run)) + '|' + JSON.stringify(seq)) === GOLD[i] && run.pos === POS[i], 'no career args (variant ' + j + ') = engine before wave D, case ' + o.seedKey, { pos: run.pos });
       const on = driveD(K, Object.assign({}, o, ex), 20), h = EN.fnv1a32(JSON.stringify(on.run) + '|' + JSON.stringify(on.seq));
       if (!j) ON[i] = h; else ok(h === ON[i], 'I-0 on: no career args (variant ' + j + ') = variant 0, case ' + o.seedKey);
     }));
@@ -4046,7 +4058,7 @@ section('31 第 D 波棒二 三流派（SPEC-D §3.3–§3.5、§6-3；§10.1 �
   const K = RWOFF(MKOFF(LUOFF(C0))), F = K.factions;   // 第 I 波 I-2 開旗標後：上場制關的拷貝（黃金是上場制以前跑的）
   // ---- 1 旗標關＝逐字現況：沒給 fac／fac:false／content 沒有 factions（或 on:false）＝改之前的引擎（smart＋thoughtful 每手決策序列＋run JSON 到第 20 位；黃金＝棒二改之前 HEAD 的 engine／content，
   //      build2/tools/golden2.cjs）；有 fac 的 run 才多 run.fac ----
-  { const GOLD = [608239148, 2982250521, 2539474679, 2326797225, 1228527791], POS = [21, 21, 21, 15, 21];
+  { const GOLD = [608239148, 2982250521, 2539474679, 3743220064, 351105876], POS = [21, 21, 21, 15, 21];
     const CASES = [[{ seedKey: 'dfo1', runNo: 1, ace: 'pearl' }, {}], [{ seedKey: 'dfo2', runNo: 2, ace: 'heresy', prologue: false, talent: { atk: 1, def: 1 } }, {}],
       [{ seedKey: 'dfo3', runNo: 3, ace: 'hall', prologue: false, from: 20 }, {}], [{ seedKey: 'dfo4', runNo: 2, ace: 'pearl', prologue: false }, { apex: true }],
       [{ seedKey: 'dfo5', runNo: 2, ace: 'heresy', prologue: false }, { apex: true }]];
@@ -5377,7 +5389,7 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
   // 2026-12-23 兩句唱片介紹改了事實（老闆四張裡的《...Keyboard Fantasies...》《Speak Squeak Creak》；RULINGS 118 起那一輪）：介紹跟著卡片存進 run，比之前換回錄黃金時的那句
   const OLDP = s => [['「八六年他自己出的卡帶。快三十年後，日本一位唱片行老闆寫信來問還有沒有貨。」', '「八六年他自己出的卡帶。快三十年後，京都一家唱片行寫信來問還有沒有貨。」'],
     ['「芝加哥一間地下室錄的。最後一首沒有名字，是前面二十四首一起放。」', '「東京的地下室，三分鐘裡塞了十首歌。」']].reduce((t, [n, o]) => t.split(n).join(o), s);
-  const H = (run, seq) => EN.fnv1a32(OLDP(OLDC(OLDW(JSON.stringify(run)))) + '|' + JSON.stringify(seq));
+  const H = (run, seq) => EN.fnv1a32(OLDPV(OLDP(OLDC(OLDW(JSON.stringify(run))))) + '|' + JSON.stringify(seq));
 
   // ---- 1 逐字現況（§10.1-1）：旗標關、沒開過試煉（第 0 階）＝棒三改之前的引擎（黃金＝main e6f39ee62 的 engine／content，build3/tools/golden3.cjs，到第 30 位）；
   //      變體（tier 0、只給 facTal 沒有 fac、fac:false＋facTal、階表清空）都要一樣。?fac=1 沒有樹（facTal 空）＋拿掉棒三調法＝棒三改之前的 ?fac=1 ----
@@ -5388,8 +5400,8 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
       [{ seedKey: 'dfo7', runNo: 2, ace: 'pearl', prologue: false, fac: false }, {}],
       [{ seedKey: 'dfo8', runNo: 5, ace: 'heresy', prologue: false }, {}], [{ seedKey: 'dfo9', runNo: 6, ace: 'hall', prologue: false }, {}],
       [{ seedKey: 'dfo10', runNo: 7, ace: 'pearl', prologue: false }, {}]];
-    const GOLD = [1794932615, 1692952676, 1026817591, 2363953906, 3504440446, 2276411752, 3173721168, 1478015873, 379443766, 2376625160], POS = [31, 30, 31, 15, 8, 31, 24, 31, 31, 31];
-    const FGOLD = [2428713715, 2888461008, 57011020, 2284420510, 129534551, 3577909009, 662914922, 3488001656, 3595541586, 323325858], FPOS = [31, 31, 22, 31, 15, 31, 24, 31, 31, 30];
+    const GOLD = [1794932615, 1692952676, 1026817591, 3792051841, 1793049032, 2276411752, 3241383892, 1717610791, 379443766, 2688639409], POS = [31, 30, 31, 15, 8, 31, 24, 31, 31, 31];
+    const FGOLD = [2428713715, 2888461008, 57011020, 4051612607, 1788154890, 3577909009, 1181788783, 1475721785, 3595541586, 2280978839], FPOS = [31, 31, 22, 31, 15, 31, 24, 31, 31, 30];
     const NOT = Object.assign({}, K, { trial: Object.assign({}, K.trial, { tiers: [] }) });
     const VAR = [[K, {}], [K, { tier: 0 }], [K, { facTal: { a1: 1, a2: 1, a3: 3, b1: 1, b2: 1, b3: 1 } }], [K, { fac: false, facTal: { a1: 1, b2: 1 } }], [NOT, {}]];
     VAR.forEach(([content, ex], j) => CASES.forEach(([o, fo], i) => {
@@ -11604,7 +11616,7 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
     ok(EN.favHit(r, KS, jazz1) && !EN.favHit(r, KS, rock1) && !EN.favHit(r, KS, apex1) && !EN.favHit(r, KS, aceH) && !EN.favHit(r, KS, 'nope') && !EN.favHit(r, KS, null), 'favHit：本命箱的唱片才是；別箱、頂點卡、名盤、查不到的都不是');
     ok(IX.by.jazz.every(id => EN.favHit(r, KS, id)) && Object.keys(IX.of).every(id => !CARDS[id].tier && !Object.values(KS.aces).includes(id)) && Object.keys(CARDS).filter(id => CARDS[id].tier).every(id => EN.favBinOf(KS, id) === null), 'favIndex：頂點卡與名盤不屬於任何箱');
     ok(BINS13.every(b => (IX.by[b] || []).length >= 40 && BINS[b].all.every(id => IX.of[id] === b) && BINS[b].pool.every(id => IX.of[id] === b)), '13 箱：每一箱的進貨來源（pool／all）都是那一箱的本命唱片');
-    eq(BINS13.map(b => IX.by[b].length), [986, 267, 1007, 679, 367, 369, 46, 286, 260, 282, 159, 105, 108], '13 箱各幾張（T2 2-2 的表；12-22 主類別更正、12-30 藍調的 Otha Turner 換成世界音樂的 Thomas Mapfumo 之後重算）');
+    eq(BINS13.map(b => IX.by[b].length), [986, 267, 1008, 679, 367, 369, 46, 286, 260, 282, 159, 105, 108], '13 箱各幾張（T2 2-2 的表；12-22 主類別更正、12-30 藍調的 Otha Turner 換成世界音樂的 Thomas Mapfumo、01-01 搖滾多一張 Iceage 之後重算）');
     // 這一趟照開局拍的快照：之後改存檔、改 content 都不影響
     { const K2 = withTal(t => { t.nodes.keep.n = 4; t.rules.keep = false; }), w = cl(r);
       EN.shelve(w, K2); eq(w.shop.bins.jazz.length, 5, '進行中的那一趟：content 之後改了數字／關了那一格，這一趟照開局的快照（多擺 2 張）');
@@ -12972,7 +12984,7 @@ section('78 v15 打贏他，你要哪一樣（店主 2026-12-24「讓對手與�
       while (!r.over && n++ < 400 && r.pos < 17) { const st = EN.nextStep(r); if (st === 'prologue' || st === 'fight') { if (EN.canBargainPick(r)) EN.choose(r, KRT, EN.bargainPolicy(r, KRT)); if (EN.canShop(r)) EN.condPolicy(r, KRT); add(r); const f = EN.startFight(r, KRT, {}); if (!f) break; f.duel.p.hp = f.duel.p.max = 60; for (let g = 0; g < 200 && !f.duel.over; g++) EN.resolveTurn(f.duel, EN.policies.thoughtful(f.duel, RG, mem, KRT)); add(EN.finishFight(r, KRT)); } else { const c = EN.cPolicy(r, KRT, { preferRelic: false }) || EN.runPolicy(r, KRT); if (!c || !EN.choose(r, KRT, c).ok) break; } add(r); }
       return [H, r.pos, n]; };
     const G = [trace({ seedKey: 'w78-g1', runNo: 2, ace: 'hall', prologue: false, v15: false }), trace({ seedKey: 'w78-g2', runNo: 1, ace: 'pearl', prologue: true, firstRun: true, v15: false }), trace({ seedKey: 'w78-g3', runNo: 3, ace: 'heresy', prologue: false, v15: false, cond: false })];
-    if (process.env.GOLD78) console.log('GOLD78', S(G)); eq(G, [[2719451993,17,79],[4175563651,17,82],[265523078,17,82]], '沒有這一套：跟 v146 逐字一樣（GOLD78=1＝印出來；換卡池那天用上一版的引擎重算）'); }
+    if (process.env.GOLD78) console.log('GOLD78', S(G)); eq(G, [[208959178,17,79],[4175563651,17,82],[265523078,17,82]], '沒有這一套：跟 v146 逐字一樣（GOLD78=1＝印出來；換卡池那天用上一版的引擎重算）'); }
 
   // ---- 整趟亂走：真的打，左右亂挑，每一位都有、每一次都對得上 ----
   { const T = { runs: 0, wins: 0, got: {}, bad: [] }; for (const ace of TIERS) for (let s = 0; s < (QUICK ? 1 : 3); s++) { const r = newR('w78-walk' + s, { ace, firstRun: s === 0, runNo: s + 1 }), RG = EN.makeRng(EN.fnv1a32(ace + s)), mem = {}; T.runs++; let n = 0;
@@ -13983,6 +13995,39 @@ section('90 給片：打贏傳說藏家一定送一張還沒有的名盤（先�
   { const r = mk('g90off', 'hall', {}, KO); ok(EN.ownedApexOf(r, KO).length === 10, '關著＝那一派十張一開始都能挑'); toBoss(r, 5, KO); const o = end(r, KO, true); ok(o.aceWon === K.aces.heresy && !('aceGive' in o) && !r.give9, '關著＝打贏照舊只有他那張'); }
 });
 // @90-end
+
+// @91（店主 2027-01-01「我要無限對手組合 每次開局都不一樣」；guests.js、content C.gen、engine genRound）
+section('91 每次開局現場生成的客人：同一個編號永遠同一個人、同一趟不重名、兩趟遇到的人都不同、三派都有、唱片夠而且現抽、越後面越強、存檔讀回來一樣；沒給 gen＝跟原本逐字相同', () => {
+  EN.setCtx(null);
+  const J = x => JSON.stringify(x), cl = x => JSON.parse(J(x)), K = Object.assign({}, C0TR, { cards: CARDS, bins: BINS });
+  Object.defineProperty(K, 'guests', { value: C0TR.guests, enumerable: false });
+  const T3 = ['hall', 'pearl', 'heresy'], mk = (s, no, gen) => EN.newRun(K, Object.assign({ seedKey: s, runNo: no, ace: T3[no % 3], prologue: false }, gen ? { gen } : {}));
+  const walk = (r, rounds) => { const o = []; for (let q = 1; q <= rounds; q++) { if (q > 1) EN.jumpTo(r, K, q * 5 - 4); EN.roundGuests(r, K).forEach(g => { const d = EN.guestDef(r, K, g.id, g.pos), e = K.enemies[g.id]; o.push({ pos: g.pos, id: g.id, name: e.name, e, main: g.main, hp: d.hp, atk: d.atk, def: d.def, deck: d.deck.map(c => c.id) }); }); } return o; };
+  // 沒給 gen：不多欄位、名單是原本那幾位
+  { const r = mk('g91off', 1); ok(!('gen' in r) && r.order.every(id => !/^g-/.test(id)), '沒給 gen＝原本那幾位、不多欄位', r.order); }
+  ok(J(Object.keys(K.enemies)) === J(Object.keys(C0TR.enemies)) && !Object.keys(K.enemies).some(k => /^g-/.test(k)), '客人清單（Object.keys）還是原本那幾位');
+  ok(K.enemies['g-nope'] === undefined && K.enemies['nope'] === undefined && K.lines['nope'] === undefined, '亂寫的編號＝沒有這個人');
+  // 兩趟接著排
+  const A = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), A2 = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), B = walk(mk('g91', 2, { s: 77, n: 12, e: 4 }), 4);
+  const pick = (L, f) => J(L.map(f)), nb = L => L.filter(x => x.pos % 5 !== 0);
+  ok(pick(A, x => [x.id, x.hp, x.atk, x.def, x.deck]) === pick(A2, x => [x.id, x.hp, x.atk, x.def, x.deck]), '同一個種子＝同一份名單、同一副唱片');
+  ok(new Set(nb(A).map(x => x.name)).size === 16 && new Set(nb(B).map(x => x.name)).size === 16, '同一趟四輪，十六位不同名');
+  ok(!nb(A).some(x => nb(B).some(y => y.name === x.name)), '接著開的一趟，沒有一位見過');
+  ok(A.filter(x => x.pos % 5 === 0).every((x, i) => x.id === 'boss' && J(x.deck) !== J(B.filter(y => y.pos % 5 === 0)[i].deck)), '傳說藏家是同一位、唱片不同');
+  for (const L of [A, B]) for (let q = 0; q < 4; q++) { const R = L.slice(q * 5, q * 5 + 5); ok(new Set(R.slice(0, 3).map(x => x.main)).size === 3, '第 ' + (q + 1) + ' 輪三位一般客人三派各一', R.map(x => x.main)); ok(!R[2].e.elite && !!R[3].e.elite, '第 4 位是達人'); ok(R[3].hp >= Math.max(R[0].hp, R[1].hp) && R[4].hp >= 26, '達人、傳說藏家不會比同一輪前兩位弱', R.map(x => x.hp)); }
+  { const avg = q => nb(A).concat(nb(B)).filter(x => Math.ceil(x.pos / 5) === q).reduce((a, x, _, L) => a + (x.hp + 2 * x.atk + 2 * x.def) / L.length, 0); ok(avg(1) < avg(2) && avg(2) < avg(3) && avg(3) < avg(4), '一輪比一輪強', [1, 2, 3, 4].map(avg)); }
+  for (const x of A.concat(B)) { ok(x.deck.length === (x.id === 'boss' ? 6 : 7) && new Set(x.deck).size === x.deck.length && x.deck.every(id => CARDS[id] || EN.poolCard && EN.poolCard(id, K) || id), x.name + ' 的唱片張數對、不重複', x.deck); }
+  // 每一種人 × 每一派都生得出來、台詞齊、話不缺
+  { const G = C0TR.guests, GG = require('../guests.js'), bad = []; for (const cls of ['normal', 'elite']) for (const k of GG.keys(cls)) for (const m of ['c', 'o', 'h']) for (let i = 0; i < 3; i++) { const id = G.idOf(k, m, i * 2, G.h32(k + m + i)), e = K.enemies[id], L = K.lines[id];
+      if (!e || e !== K.enemies[id] || e.main !== m || !e.name || e.name.length > 8 || !e.love || !L || !L.line || !L.intro || !L.win || !(L.lose || []).length || !(K.v16.taunt[id] || []).length || !K.v16.upSay[id] || !K.v16.staySay[id] || !K.v17.ui.stay.say[id] || !EN.stayKind(K, id) || !K.v20.like[id] || !!e.elite !== (cls === 'elite')) bad.push(id); }
+    ok(!bad.length, '每一種人名字、台詞、愛聽什麼、留下來做什麼都有', bad.slice(0, 5));
+    const names = [...GG.keys('normal'), ...GG.keys('elite')].map(k => (GG.N[k] || GG.T[k] || [C0TR.enemies[k].name])[0]); ok(new Set(names).size === names.length, '名字沒有撞的');
+    for (const s of [1, 2, 3]) { const n = GG.keys('normal').length, L = []; for (let k = 0; k < n * 3; k++) L.push(G.roleAt('normal', s, k)); ok(new Set(L.slice(0, n)).size === n, '整份名單用完才重來'); let near = 0; L.forEach((x, i) => { if (L.slice(Math.max(0, i - 11), i).includes(x)) near++; }); ok(!near, '重洗之後，最近十一位不會又出現', near); } }
+  // 讀檔
+  { const r = mk('g91save', 1, { s: 5, n: 3, e: 1 }), x = cl(r); EN.fixLineup(x, K, {}); ok(J(x.order) === J(r.order) && J(x.gen) === J(r.gen), '存檔讀回來名單一樣'); x.gen = { s: 'x' }; EN.fixLineup(x, K, {}); ok(!('gen' in x), '壞掉的 gen 拿掉'); }
+  { const o = mk('g91old', 1), ord = J(o.order), d0 = J(EN.guestDef(o, K, o.order[0], 1)); o.gen = { s: 5, n: 0, e: 0 }; ok(J(EN.guestDef(o, K, o.order[0], 1)) === d0 && J(o.order) === ord, '改版前開的那一趟：手上這一輪照舊'); EN.jumpTo(o, K, 6); ok(o.order.slice(0, 4).every(id => /^g-/.test(id)), '下一輪起換成生成的', o.order); }
+});
+// @91-end
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 if (fail) { console.log(fails.join('\n')); process.exit(1); }

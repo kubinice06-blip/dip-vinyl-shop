@@ -71,6 +71,7 @@
   - 失真吉他為主的龐克、流行龐克、車庫、傳統／另類金屬、音牆型 shoegaze、噪音搖滾 → 至少 3（blink-182 是 3）。
   - hardcore、thrash、crust／d-beat、death、black、grind、powerviolence、sludge → 至少 4。
   - noise、harsh noise、極端反結構 → 5。
+  - **套下限前先確認兩件事（2027-01-01，店主點閃靈《失竊千年》）**：這張是不是不插電、民謠、清唱版（重的團也會出輕的專輯）；標籤是不是同名樂團掛錯的（Airbridge 是前衛搖滾，卻掛著重金屬）。下限看的是這張專輯的聲音，不是標籤。
 
 ## 稀有度（不必手算，套用時重算）
 

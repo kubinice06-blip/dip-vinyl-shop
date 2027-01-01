@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>心情選歌</title>
-<meta name="claude:search" content="測心情的心理測驗小遊戲。唱盤一邊轉一邊問三題，看玩的人在哪一題停最久、有沒有改答案，唱針就跳在那一題，再往下問兩題，最後說出現在的心情，配一張唱片。玩完可以複製結果傳給朋友。黑底星空、像素字、會動的唱盤。">
+<meta name="claude:search" content="測心情的心理測驗小遊戲。唱盤慢慢轉，選三題，再往其中一題多聊兩題，最後說出現在的心情，配一張唱片。玩完可以複製結果傳給朋友。黑底星空、像素字、會動的唱盤。">
 <style>
 /*CSS*/
 
@@ -37,14 +37,14 @@ for (const k in DG.b) DG.b[k].end.forEach((e, i) => { e.k = k; e.n = i; });
 
 /*GAME*/
 
-const show = id => { for (const k of ['open', 'ask1', 'skip', 'res2']) $(k).hidden = k !== id; $('deck').hidden = id === 'res2'; $('stage').classList.toggle('asking', id !== 'open'); roll(); const el = $(id); if (!el) return; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
+const show = id => { for (const k of ['open', 'ask1', 'skip', 'pile', 'res2']) $(k).hidden = k !== id; $('deck').hidden = id === 'res2'; $('stage').classList.toggle('asking', id !== 'open'); roll(); const el = $(id); if (!el) return; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tap(b); });
 
 /* ── 這一頁存不了他們按的，所以把結果做成一段字，讓他自己貼回去給叫他來玩的人。玩好幾次會一起列出來 ── */
 const LOG = [], more = () => ({ log: LOG }), vote = ok => { if (ok || S.g === 2) LOG.push({ e: cur(), ok, no: S.g === 2 ? cur(1) : null, also: sum().slice(S.g).map(x => DG.b[x.k].end[x.i].mood) }); };
 const says = x => x.ok ? x.no ? `有中（第一次猜「${x.no.mood}」，不像我）` : '有中' : `不像我（猜了兩次，「${x.no.mood}」也不像）`;
 const text = () => (LOG.length > 1 ? `心情選歌，我玩了${CN(LOG.length)}次\n\n` : '心情選歌\n') + LOG.map((x, i) => `${LOG.length > 1 ? `第${NUM9[i] || CN(i + 1)}次\n` : ''}你現在的心情：${x.e.mood}，也有一點${x.also.join('、')}\n${x.e.say}\n${x.e.a}《${x.e.b}》\n${says(x)}`).join('\n\n');
-const over = () => `<div id="said"><p role="status">${S.said === 'yes' ? '抓到了。' : '好，你藏得很好。'}</p><p>叫你來玩的人想知道準不準。</p><button type="button" class="go" data-do="copy">複製結果，傳給他</button></div>`;
+const over = () => `<div id="said"><p role="status">${S.said === 'yes' ? '有中就好。' : '好，這次沒猜中。'}</p><p>叫你來玩的人想知道準不準。</p><button type="button" class="go" data-do="copy">複製結果，傳給他</button></div>`;
 const tail = at => `<div class="go2"${at}><button type="button" data-do="more">再玩一次，換三題</button></div>`;
 async function act(b) {
   if (b.dataset.do !== 'copy') return; let ok = false; try { await navigator.clipboard.writeText(text()); ok = true; } catch (e) {}

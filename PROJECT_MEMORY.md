@@ -1,5 +1,84 @@
 # dip vinyl 專案備忘錄
 
+### 2027-01-01｜dip-vinyl-shop｜心情選歌：結算畫在同一張唱片的音軌上，音符拿掉
+
+- 店主：**「音符不要 結算用同一張唱片在上面的音軌結算」**。三疊唱片跟音符都拿掉。
+- 唱片本來就有三圈，一圈一個心情。五題一題一題加，分數越高那一圈畫得越長；加完最長的那圈剛好畫滿、亮著，唱針放上去，另外兩圈暗下去。「不像我」就把唱針移到第二長的那一圈。六秒，點一下跳過。
+- 解答裡從封面後面滑出來的唱片，就是剛剛結算完的那張。
+- 算分、題目、解答都沒動。**只在試玩頁跟給朋友的那一頁，網站沒有動。**
+- 主要檔案：`batch-progress/mood-quiz-v2/page/`（`game.js`、`game.css`、`game.html`、`template.html`、`friend.html`）、`MOOD_QUIZ_PLAN.md` §0。
+- 驗證：兩頁的瀏覽器測試全部重跑都過；另外查 800 局，音軌的長度跟分數一樣、亮的是最高分那一圈、唱針也放在那一圈。
+
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v207：客人每次開局現場生成，每一趟都不一樣
+
+- 店主：「我要無限對手組合 每次開局都不一樣」。
+- **生成器**：新檔 `game-lab/guests.js`。一位客人＝身分（一般 52 種、達人 16 種，原本八位也在裡面）× 愛聽什麼（25 種）× 主打哪派，唱片從整個卡池現抽，長相、數字各有小差別。全部寫在客人編號裡，存檔只多 `save.gen`（種子、排到第幾位）與 `run.gen`。
+- **不重複**：身分洗一遍照順序來，下一趟接著排，用完才重洗。同一輪三位一般客人三派各一；傳說藏家永遠是同一位，唱片每次不同。
+- **強度**：跟 v206 相當。達人聲望 +3、第 9 位起品味 +1；傳說藏家聲望至少比同一輪一般客人多 2（原本第 2 輪反而比較少）。
+- **畫面**：稱號改成「愛聽：…」；衣櫃「打贏…」改寫哪一類人。
+- **舊存檔**：手上這一輪照舊，下一輪起換。網址 `?gen=0` 關、`?gen=數字` 固定；沒給 `run.gen` 跟原本一樣。
+- 主要檔案：`guests.js`、`content.js`（C.gen）、`engine.js`（genRound、genAdd、stayKind）、`ui.js`（genNext、genOld）、`tools/lint-copy.mjs`、`test/engine.test.mjs` 第 91 節、`tests/e2e-gen.mjs`、RULINGS 664–666。
+- 驗證：引擎第 1–60、91 節全過，check-content、lint-copy 過，新畫面測試 8/8（連開四趟 16 位沒有重複），五種手機尺寸看過；引擎 61–91 節 4,558 件、九支單元測試全過；33 組畫面測試 31 組一次全過，v16 第 5 項單獨重跑 2 次全過（當時機器太忙），v12m 第 13 項是測試直接跳進市集、版面還在定位就點（v206 也會），測試改成等停住再點，重跑 3 次全過。
+
+### 2027-01-01｜dip-vinyl-shop｜心情選歌：笑臉跟跳來跳去的小唱片拿掉，改用光表示
+
+- 店主：**「不要笑臉 不要跳來跳去 不好看」**（講的是上一筆加的唱盤的臉、結算的小唱片）。
+- 臉、小唱片、按「有中」散開的音符、會彈的字都拿掉。三疊唱片留著，改成慢慢落下來停好；加完以後最高的那一疊亮著，另外兩疊暗下去。「不像我」就換第二高的亮。心情的大字一個字一個字亮起來。
+- 算分、題目、解答都沒動。**只在試玩頁跟給朋友的那一頁，網站沒有動。**
+- 主要檔案：`batch-progress/mood-quiz-v2/page/`（`game.js`、`game.css`、`game.html`）、`MOOD_QUIZ_PLAN.md` §0。
+- 驗證：兩頁的瀏覽器測試全部重跑都過。
+
+### 2027-01-01｜dip-vinyl-shop｜心情選歌：評分結算加回來，演成三疊唱片，唱盤多一張臉
+
+- 店主：**「現在又太無聊 原本的評分結算還是可以保留 然後可以增加動畫更加趣味」**。上一筆拿掉太多；「算兩倍」、秒數、震動、緊張的效果還是不要。
+- **結算**：三個心情三疊唱片，一題一個顏色，一分一張掉下來，小唱片跳到領先的那一疊上面。五秒半，點一下跳過。「不像我」的時候小唱片搖搖頭，跳到第二高的。解答最下面留一份長條跟幾分。
+- **玩的時候**：唱盤中間有臉（睡覺、看選項、眨眼、笑），選了音符飛進唱片、那一圈畫上顏色，配很輕的叮。
+- 算分、題目、解答都沒動。**只在試玩頁跟給朋友的那一頁，網站沒有動。**
+- 主要檔案：`batch-progress/mood-quiz-v2/page/`（`game.js`、`game.css`、`game.html`、`template.html`、`friend.html`）、`MOOD_QUIZ_PLAN.md` §0。
+- 驗證：兩頁的瀏覽器測試全部重跑都過；另外查 800 局，疊起來的張數跟分數一樣、小唱片都站對、最高的一疊也沒有超出畫面。
+
+### 2027-01-01｜dip-vinyl-shop｜心情選歌：不講分數、不計時給人看，震動跟緊張的效果都拿掉
+
+- 店主：**「提示不要明講什麼分數兩倍 這種事情玩家不用知道 不要震動 不要做讓玩家緊張的效果」**。
+- **字**：計分板、幾分、算兩倍、「你想了 7 秒」、「跳針了」、「有一點可疑」、「怎麼看出來的」整塊都拿掉。中間那頁只說「想多聊一下第二題。」「慢慢選，沒有標準答案。」；解答多一行「也有一點 X、Y」。「追問」改「第四題」，開頭改「現在是什麼心情？」。
+- **效果**：手機震動、唱盤搖晃、唱針一直跳、喀喀聲、亮圈一直閃、解答前三秒的開票都拿掉，唱盤只慢慢轉。
+- 算分、計時、挑題都照舊在後面做，題目、解答、唱片沒動。**只在試玩頁跟給朋友的那一頁，網站沒有動。**
+- 主要檔案：`batch-progress/mood-quiz-v2/page/`（`game.js`、`game.css`、`game.html`、`template.html`、`friend.html`）、`MOOD_QUIZ_PLAN.md` §0。
+- 驗證：兩頁的瀏覽器測試全部重跑都過，另外加查畫面上沒有分數、秒數這些字，唱盤連看三秒沒有閃也沒有跳。
+
+### 2027-01-01｜dip-vinyl-shop｜4 張撞名樂團掛錯的金屬標籤改正（含 KV）
+
+- 店主：「可以 改吧」（核准寫 KV）。同名樂團的標籤混進來，子類別又是金屬先判，整張就掉進金屬。
+- Heron《Heron》→民謠搖滾／迷幻民謠（主類別順序改民謠在前）、Tsunami《Deep End》→獨立搖滾、SOFT《Passing Tone》→迷幻搖滾、Airbridge《Paradise Moves》→前衛搖滾。分數與頻率沒動。
+- **重建子類別前一定要先從 KV 拉標籤**（`build-genre-tree.mjs --pull`）：本機快取不進版控、會過期，這次差點把別人改好的 3 張弄回去、漏掉 5 張。
+- 主要檔案：`seed_cards.json`、`card-subgenres.json`、`genre-tree.json`、`data/genre-reps.json`、`batch-progress/band-name-tags-20270101/`（KV 舊值、新值、工具、還沒改的清單）
+- 驗證：KV 四筆讀回一致；重建後 23,280 張只有這 4 張變；mood gate 通過。
+
+### 2027-01-01｜dip-vinyl-shop｜閃靈《失竊千年》硬蕊 4→2、暴躁改放鬆，同樣原因的一起改（共 5 張）
+
+- 店主：「這張怎麼可能是硬蕊5 這是相對好入耳的民謠版 也不是暴躁」
+- **原因**：硬蕊 11-02 已判 2，11-04「金屬至少 4」那輪只看標籤又拉到 4；遊戲裡客人的牌會把主打軸壓成目標星，所以畫面上是 5。頻率當初是低信心猜的，沒看簡介寫的「抽掉黑死金屬，改用民謠」。
+- **改硬蕊（3 張）**：閃靈《失竊千年》4→2（獨特→普通）；Airbridge《Paradise Moves》3→2（前衛搖滾，金屬標籤是掛錯的；流亡頂點不動，稀有→普通）；The Astronauts《Peter Pan Hits the Suburbs》3→2（獨特→稀有）。
+- **改頻率（3 張）**：《失竊千年》暴躁→放鬆；閃靈《武德殿不插電演唱會實況》冷冽→放鬆；Elend《Weeping Nights》暴躁→頹靡（那版把男聲全抽掉了）。
+- **掃過**：11-04 調高的 576 張、金屬類 822 張逐張看片名；重類或重團、簡介提到原聲／民謠／不插電的 229 張。其餘沒有同樣的錯。
+- **遊戲（?v=206）**：《失竊千年》跟著改成 3/3/2、放鬆，卡片留著；「地下樂團吉他手」牌組那一格換成星數一樣（3/3/4、暴躁）的 Iceage《You're Nothing》，對戰強度不變。核心卡 379 → 380，`pool-index.json` 重產。
+- **順手修**：播壞的唱片扣掉醫生壓的星、剛好歸零時會多記一筆空的（星數沒差，讀檔會清掉），`engine.js` 源頭不再記。測試第 29 節的固定答案從 a0cefec77（合併年份更正）之後就沒跟上，一併重算。
+- **工具現況**：`bake-cards.mjs` 正式跑會被擋，Satie《Vexations》主站已改名，另兩張沒有試聽（Nocturnal Emissions《Fruiting Body》、John Zorn《Cobra》）；這次在副本裡略過這三張、只取新的一列。
+- **規則補上**：`RULES.md` 陷阱 7「看團不看這張」；`ALBUM_ONBOARDING.md` §0.8.1 與 `RUBRIC.md`「套下限前先確認是不是不插電版、標籤是不是同名樂團掛錯」。
+- **沒動**：同名樂團掛錯金屬標籤的還有 Heron《Heron》（英國民謠，掛黑金屬）、Tsunami《Deep End》（獨立搖滾）、SOFT《Passing Tone》（迷幻 jam）、Airbridge；分數與頻率沒受影響，標籤要改 KV，等店主說可以。
+- 主要檔案：`seed_cards.json`、`data/mood/{overrides,card-moods}.json`、`onboarding-manifest-{c77,c80,c91}-20260910.json`、`game-lab/{cards,content,engine}.js`、`game-lab/{index.html,pool-index.json}`、`game-lab/tools/deck-lists.json`、`game-lab/test/engine.test.mjs`、`batch-progress/rerate-20270101-acoustic/`。
+- 驗證：情緒錨點 104/104；三份 manifest 的星數與卡池一致；Firestore `card_catalog` 三張讀回一致；遊戲引擎 90 節全過（舊卡池配新引擎＝舊答案全過，新答案只有碰到吉他手的變、走到的位都一樣），其餘 9 支測試與內容檢查全過；模擬手機看過專輯頁（經典 3、冷門 3、硬蕊 2、放鬆）與遊戲。
+
+## 2027-01-01｜dip-vinyl-shop｜遊戲試聽跟主站對齊：補 15 張、換 23 張；主站另補 15 張 YouTube（game-lab v205）
+
+- 店主截圖 Slum Village《Fan-Tas-Tic, Volume 1》在遊戲裡顯示「這張沒有試聽」：「這怎麼可能沒有試聽？」。主站 12-23 就有〈Players〉；遊戲用自己烘好的一份，主站後來補的試聽沒有跟過去。
+- 對 5,056 張：49 張的資料跟主站不同，全部對齊：15 張原本沒聲音、23 張換歌，另 11 張是指定了名曲片段的名盤，播的不變。補的有 Gould 1955《郭德堡》、鄧麗君《淡淡幽情》、《Moanin'》、Napalm Death《Scum》、《Trout Mask Replica》等；換的多半是主站已換主打、或主站判定配錯盤已撤下的。現在遊戲裡沒有一張是空的。
+- 主站、遊戲都沒有的，另外找到 YouTube（標題對得上盤名、年份）：灰野敬二《滲有無》、嘉手苅林昌 1965、モア、Derek Bailey、Gorilla Biscuits demo、1976 不插電、Alton Ellis、Zorn《Cobra》1987、James Moody With Strings、Jochum 布魯克納第五號；遊戲名盤已經在用的 5 支也放進主站。
+- 新指令 `node game-lab/tools/bake-cards.mjs --previews-only`（加 `--check` 只檢查）；`check-content.mjs` 會檢查遊戲試聽有沒有落後主站。逐張指定寫 `game-lab/tools/preview-overrides.json`。烘焙的鍵改用 `dip-player.js` 那一支正規化，俄文、泰文卡才對得到。
+- 沒改：Boult《謎語》、Colin Davis《安魂曲》、Schwarzkopf《Wolf: Lieder》、Brötzmann《Solo》在遊戲裡播的仍是別的錄音，找不到能確認的對的來源；前三張主站固定的 YouTube 清單看標示也不是卡片那一版。
+- 主要檔案：`game-lab/{cards.js,cards-pool.js,cards-media.json,content.js,ui.js,index.html}`、`game-lab/tools/{bake-cards,check-content}.mjs`、`game-lab/tools/preview-overrides.json`、`game-lab/test/engine.test.mjs`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/yt-*.json`。
+- 驗證：22 條新換的 Apple 音檔都讀得到；check-content、check-covers、lint-copy 過；單元測試除第 29 節一件（改之前的版本也是同一個數字）外全過，第 30、35 節的黃金比對改成先換回舊試聽網址；e2e-yt、e2e-pool（390×664 全部 45 項）、e2e-trivia 過；主站播放器測試 26／26。YouTube 影片只確認公開、可嵌入，實際出聲沒在這台機器上測（YouTube 擋測試機）。
+
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v204：說明文字全部精煉；唱片櫃規劃書補「對戰收的唱片也進唱片櫃」
 
 - 店主：「用字避免奇怪的ai感 像我一樣精煉」，看過四句範例回「Ok」。照「初始流派，其他兩派於日後解鎖。」的寫法，把名曲、天賦、市集、配件、標籤、補給、規則頁、樂歷的說明約 360 句改短（裁定 663）。冷門流的「不算」統一叫「抵銷」。

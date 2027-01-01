@@ -30,6 +30,9 @@
   // 精選新卡（第 B 波 SPEC-B §1.3；cards-pool.js，bake-cards.mjs --pool-only 產生）：沒有＝只有核心 379 張（dev harness 不載；正式頁沒載到 C.poolLoaded false → ui.js 整份唯讀）
   var pool = node ? (function () { try { return require('./cards-pool.js'); } catch (_) { return null; } })() : (root.DipLabPool || null);
   var content = factory(cards || {}, bins || {}, pool);
+  // 每次開局現場生成的客人（guests.js；2027-01-01）：把 C.enemies、台詞表包一層，查得到 'g-…' 的編號。沒載到＝照原本那幾位
+  var guests = node ? (function () { try { return require('./guests.js'); } catch (_) { return null; } })() : (root.DipLabGuests || null);
+  if (guests) guests.install(content); else content.gen.on = false;
   if (node) {
     // Node（sim、tests、tools）：封面／試聽也套上（瀏覽器由 ui.js 在標題畫好後 fetch cards-media.json 再套）
     try { content.attachMedia(require('./cards-media.json')); } catch (_) {}
@@ -69,7 +72,9 @@
     'robert johnson|king of the delta blues singers': 1, 'kraftwerk|trans-europe express': 1, 'buena vista social club|buena vista social club': 1,
     '陳達|民族樂手陳達和他的歌': 1, 'fraction|moon blood': 1, 'ukandanz|yetchalal': 1, "charles dodge|earth's magnetic field": 1,
     'pierre henry|variations pour une porte et un soupir': 1, 'death grips|exmilitary': 1, 'jonathan nott|ligeti: atmosphères - lontano': 1,
-    'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba': 1 };
+    'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba': 1,
+    // 2027-01-01 吉他手牌單：閃靈《失竊千年》硬蕊更正成 2，換成硬蕊最高的這張（星數同原本 3/3/4）
+    "iceage|you're nothing": 1 };
   // 一般唱片改當名盤的（Otha Turner 從二手店老闆的牌單改成冷門流的名盤）：舊存檔裡的一律換成同樣星數的那一張，只換一次（ui.js moveIds、存檔的 moved9）
   C.movedIds = { "otha turner & the rising star fife & drum band|everybody hollerin' goat": 'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba' };
   var legacyMap = null;
@@ -141,6 +146,7 @@
       if (!c || !c.pool) continue;
       c.coverUrl = coverOf(row[0]) || null;
       c.previewUrl = previewOf(row[1]);
+      if (row[2]) c.yt = { id: row[2][0], at: row[2][1] | 0 }; else delete c.yt;   // Apple 沒有對的那一版：放 YouTube（fx.js）
       n++;
     }
     C.mediaReady = true;
@@ -150,7 +156,7 @@
   // 名盤的試聽＝名曲那一首（店主 2027-01-01「讓名盤名曲的試聽片段對應到」）：abil 寫了 play 的，卡上的試聽直接換掉，所有畫面都播這一首。封面資料晚到會蓋回去，所以套完再換一次
   C.aceSongs = function () {
     var A = (((C.v9 || {}).ace || {}).abil) || {};
-    Object.keys(A).forEach(function (k) { if (A[k].play && C.cards[k]) C.cards[k].previewUrl = A[k].play; if (A[k].yt && C.cards[k]) C.cards[k].yt = A[k].yt; });   // yt（店主 2027-01-01「沒有找到試聽片段的 去yt找」）：Apple 沒有的，放 YouTube 那支影片；at＝從第幾秒開始
+    Object.keys(A).forEach(function (k) { if (A[k].play && C.cards[k]) { C.cards[k].previewUrl = A[k].play; delete C.cards[k].yt; } if (A[k].yt && C.cards[k]) C.cards[k].yt = A[k].yt; });   // yt（店主 2027-01-01「沒有找到試聽片段的 去yt找」）：Apple 沒有的，放 YouTube 那支影片；at＝從第幾秒開始
   };
   if (POOL) C.expandPool(POOL);
 
@@ -824,7 +830,7 @@
       id: 'broke', name: '地下樂團吉他手', spr: null,
       avatar: { head: 'cap', hair: 'u', shirt: 'r', pants: 'd', skin: 's' },
       honesty: 'sometimes', hp: 25, taste: 'och', tune: 'charge',
-      deck: ["血肉果汁機 flesh juicer|golden太子bro", "血肉果汁機 flesh juicer|深海童話", "閃靈|失竊千年",
+      deck: ["血肉果汁機 flesh juicer|golden太子bro", "血肉果汁機 flesh juicer|深海童話", "iceage|you're nothing",
         "血肉果汁機 flesh juicer|血肉宮建宮蓋廟演唱會", "閃靈|永劫輪迴", "閃靈|醒靈寺大決戰", "林強|驚蟄"],
       voice: { freq: 494, wave: 'square' }
     },
@@ -5136,6 +5142,11 @@
   //   night＝打完序章第一次回到店裡，只講一句（原本三句，留 C.v9.duel.ui.shop.night 的第幾句）；condFound＝播壞的那張幫你找回來了
   //   （後面這則是有東西給你，不是教你怎麼玩）。原本還有 ace2（老闆在店裡送你第二張名盤）：2026-12-30 起名盤改成打贏傳說藏家當場給，拿掉
   C.quiet = { on: true, keep: ['night', 'condFound'], night: 1 };
+
+  // ---------------- 每次開局現場生成的客人（店主 2027-01-01「我要無限對手組合 每次開局都不一樣」；guests.js、engine genRound、guestDef）
+  //   elite＝達人比同一輪的一般客人多幾點聲望、第 atkFrom 位起多幾點品味；boss.over＝傳說藏家至少比同一輪的一般客人多幾點聲望；varyFrom＝第幾位起數字有小差別（guests.js VARY）
+  //   love＝客人資訊、開打前畫面寫的那一行
+  C.gen = { on: true, elite: { hp: 3, atk: 1, atkFrom: 9 }, boss: { over: 2 }, varyFrom: 3, love: '愛聽：{x}' };
 
   C.aceSongs();
   return C;

@@ -193,7 +193,7 @@ H5-1 只動聲望：**你 10 → 9** 壓通關率（約 −7 點），客人聲�
 | `index.html` | 載入順序：dip-character → dip-player（只借聲音偏好）→ chars → cards → cards-pool → bins → content → engine → fx → shop → shop-props → stage → cardinfo → duel → tutorial → charedit → econ → ui；資源 `?v=81`（第 B 波＋併入讀牌加難 #480）；`cards-media.json` 標題畫好後才抓 |
 | `engine.js` | 規則（純函式、可重現）：對決、提示與唬人、六手、無限試煉（位數曲線、升級、中繼點）、經濟（`choose`）、策略（sim／autoplay 用） |
 | `content.js` | 文案與資料：劇本 `C.script`、規則卡、提示句、結果句、客人與牌單、禮物、特價箱、配件、經濟、教學、店內字 |
-| `cards-pool.js`、`cards-media.json` | 第 B 波精選新卡 4,677 張（照欄存的邏輯＋名字，同步載）與它們的封面／試聽（延後載；`?v=poolVersion`、版本不合不套）；`tools/bake-cards.mjs --pool-only` 產生。卡片 id 一律 catalogId（`藝人|專輯` 小寫）；舊 slug 對照在 `tools/legacy-ids.json`（存檔 v6→v7 遷移、主站舊連結） |
+| `cards-pool.js`、`cards-media.json` | 第 B 波精選新卡 4,677 張（照欄存的邏輯＋名字，同步載）與它們的封面／試聽（延後載；`?v=poolVersion`、版本不合不套）；`tools/bake-cards.mjs --pool-only` 產生。試聽落後主站時跑 `--previews-only`（只動試聽，核心卡也一起；`--check` 只檢查）。卡片 id 一律 catalogId（`藝人|專輯` 小寫）；舊 slug 對照在 `tools/legacy-ids.json`（存檔 v6→v7 遷移、主站舊連結） |
 | `cards.js`、`bins.js` | 核心卡池（379 張；`require('./cards.js')` 永遠只有核心，整池讀 `content.js` 的 `C.cards`＝5,056 張）與 16 區（十大類的 POP 改 CITY POP＋INDIE ROCK／INDIE POP＋TW＋NEW＋FEATURE＋PICKS）的卡池與店裡畫的封面（`tools/bake-cards.mjs` 產生，不要手改；封面覆寫在 `tools/cover-overrides.json`） |
 | `ui.js`、`style.css` | 外殼：頂欄＋常駐舞台＋面板、標題、逐句執行器與序章面板、來客（第 n 位、聲望那顆）、進退場、挑唱片（掉落旁白）、升級三選一、打倒藏家、老闆說情、結算（一趟留一張）、挑種子、唱片櫃（我的收藏／認識過）、規則卡、⏸、店內熱點、存檔 v7（第 B 波：v6→v7 卡片 id 換 catalogId、`.bak6` 備份、遷移失敗／卡池沒載到唯讀；v5、v4 遷移）、一檔貨介面、今日推薦集點卡（獨立鍵 `.daily`）、主站帶卡（`?card=`；傳奇帶不進來，主線 M2） |
 | `recap.js` | 上一手詳情／這場紀錄面板（`DipLabRecap`：duel.log 一筆組回 clash 形狀 → `clashText`；對決中掛在盤面上、打完在 modal 裡；11-17） |

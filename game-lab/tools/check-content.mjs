@@ -56,12 +56,14 @@ import fs from 'fs';
 import path from 'path';
 import { createRequire } from 'module';
 import { fileURLToPath, pathToFileURL } from 'url';
+import { spawnSync } from 'child_process';
 import { poolIndexProblems, catalogId } from './build-pool-index.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LAB = path.resolve(HERE, '..');
 const ROOT = path.resolve(LAB, '..');
 const require = createRequire(import.meta.url);
+const ytOk = c => !!c.yt && /^[\w-]{11}$/.test(c.yt.id) && Number.isInteger(c.yt.at) && c.yt.at >= 0;   // Apple 沒有對的那一版：放 YouTube（fx.js）
 const TIERS = ['hall', 'pearl', 'heresy'];
 const ATTRS = ['c', 'o', 'h'];
 const ZH = { c: '經典', o: '冷門', h: '硬蕊' };
@@ -493,7 +495,7 @@ export function contentProblems(C, E) {
     ok(id === catalogId(c.artist, c.album), id + ': 卡片 id 要等於主站 catalogId(藝人, 專輯)＝' + catalogId(c.artist, c.album) + '（第 B 波 SPEC-B §1.1；重烘 bake-cards.mjs）');
     for (const k of ATTRS) ok(Number.isInteger(c[k]) && c[k] >= 1 && c[k] <= 7, id + ': 星數 ' + k + '=' + c[k]);
     ok(c.coverUrl || c.localCover, id + ': 沒有封面');
-    ok(typeof c.previewUrl === 'string' && (/^https:\/\//.test(c.previewUrl) || (c.previewUrl === '' && (APEX_ONLY.has(id) || ACE10_ONLY.has(id)))), id + ': 沒有試聽');
+    ok(typeof c.previewUrl === 'string' && (/^https:\/\//.test(c.previewUrl) || (c.previewUrl === '' && (ytOk(c) || APEX_ONLY.has(id) || ACE10_ONLY.has(id)))), id + ': 沒有試聽');
     ok(['tw', 'jp', 'zh', 'xx'].includes(c.region), id + ': region ' + c.region);
     ok(Array.isArray(c.tags) && Array.isArray(c.genres), id + ': tags/genres');
     ok(c.tier == null || TIERS.includes(c.tier), id + ': tier ' + c.tier);
@@ -3531,13 +3533,16 @@ export function legacyProblems(C) {
 }
 
 // ================================================================================================
-// 卡池（第 B 波 SPEC-B §1.2–§1.5）：核心 379（cards.js）＋精選新卡（cards-pool.js 展開，pool: true）
+// 卡池（第 B 波 SPEC-B §1.2–§1.5）：核心 380（cards.js）＋精選新卡（cards-pool.js 展開，pool: true）
 export function poolProblems(C) {
   const bad = [];
   const ok = (cond, msg) => { if (!cond) bad.push(msg); return !!cond; };
   const CARDS = C.cards || {};
   const core = require(path.join(LAB, 'cards.js'));
   let pool = null; try { pool = require(path.join(LAB, 'cards-pool.js')); } catch (e) { return ['cards-pool.js 載不到（node game-lab/tools/bake-cards.mjs --pool-only）：' + e.message]; }
+  // 遊戲的試聽是烘好的一份，主站補了不會自己跟上（店主 2027-01-01《Fan-Tas-Tic, Volume 1》）：落後就在這裡亮
+  { const r = spawnSync(process.execPath, [path.join(HERE, 'bake-cards.mjs'), '--previews-only', '--check'], { encoding: 'utf8' });
+    ok(r.status === 0, '試聽落後主站，跑 node game-lab/tools/bake-cards.mjs --previews-only 再把 index.html 的 ?v= 加一：\n' + String(r.stdout || r.stderr).split('\n').slice(0, 12).join('\n')); }
   ok(core !== CARDS, 'C.cards 要是新物件（不改 cards.js 的匯出）');
   ok(!Object.values(core).some(c => c && c.pool), 'cards.js（核心）不該有 pool: true 的卡');
   ok(C.poolLoaded === true, 'C.poolLoaded 要是 true（cards-pool.js 的列數＝n）');
@@ -3551,7 +3556,7 @@ export function poolProblems(C) {
     ok(!c.tier, id + '：新卡不該有 tier');
     ok(c.bin && C.bins && C.bins[c.bin], id + '：新卡要有 bin（而且是 C.bins 的一區）：' + c.bin);
     ok(c.tune, id + '：新卡要有 tune');
-    if (!c.coverUrl || !/^https:\/\//.test(c.previewUrl || '')) noMedia++;
+    if (!c.coverUrl || !(/^https:\/\//.test(c.previewUrl || '') || ytOk(c))) noMedia++;
   }
   ok(!noMedia, noMedia + ' 張新卡沒有封面或試聽（cards-media.json 沒套上：版本不合或檔案壞了；重烘 --pool-only）');
   // 每箱 all（C.deriveAll）⊇ pool、互斥；合計＝有 bin 的卡
@@ -3568,9 +3573,9 @@ export function poolProblems(C) {
     let media = null; try { media = JSON.parse(fs.readFileSync(path.join(LAB, 'cards-media.json'), 'utf8')); } catch (e) { bad.push('cards-media.json 讀不到：' + e.message); }
     if (media) {
       ok(media.v === pool.v, 'cards-media.json 的 v（' + media.v + '）＝cards-pool.js 的 v（' + pool.v + '）');
-      const before = JSON.stringify(pids.map(id => [CARDS[id].coverUrl, CARDS[id].previewUrl]));
+      const before = JSON.stringify(pids.map(id => [CARDS[id].coverUrl, CARDS[id].previewUrl, CARDS[id].yt]));
       ok(C.attachMedia(media) === pool.n, 'C.attachMedia(cards-media.json) 要回 ' + pool.n);
-      ok(JSON.stringify(pids.map(id => [CARDS[id].coverUrl, CARDS[id].previewUrl])) === before, 'C.attachMedia 要冪等（套兩次一樣）');
+      ok(JSON.stringify(pids.map(id => [CARDS[id].coverUrl, CARDS[id].previewUrl, CARDS[id].yt])) === before, 'C.attachMedia 要冪等（套兩次一樣）');
       ok(C.attachMedia(Object.assign({}, media, { v: 'x' + media.v })) === 0, 'C.attachMedia 版本不合要回 0、不套');
     }
   } else bad.push('content.js 沒有 C.attachMedia');

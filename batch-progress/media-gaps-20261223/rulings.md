@@ -1872,3 +1872,10 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - **Nat King Cole《Love Is the Thing》**：只有 10 軌，原盤 12 軌，但 10 首都與 Apple 版同一段錄音，收。
 - **試聽放錯版本 2 張，已換**（`pv-fix-0101.json`）：あがた森魚《日本少年》原本放 1999 年重製版，換成 1976 年原盤的〈ヂパング・ボーイ〉；Prêtre《Werther》原本放別的指揮與歌手，換成 1969 年巴黎管弦樂團那套的〈Pourquoi me réveiller〉。
 - 缺口 3,530 → **3,448**。
+
+## 2027-01-01 遊戲試聽對齊主站、YouTube 手動補 15 張
+
+- 收的條件：影片標題寫明藝人、盤名，年份或廠號對得上，不是別場現場。1976《Late Summer of 1976》、Abbado 馬勒第六號（遊戲用）本來就是現場專輯，收現場。
+- Zorn《Cobra》收標 1987 的〈Allegro〉，不收 2002 年 Tzadik 那一場。
+- 不收：Schwarzkopf 與 Moore 1967 年的 Wolf 單曲影片（分不出是專輯還是那年的告別音樂會）；Boult 與倫敦愛樂的〈Nimrod〉（沒寫年份，他錄過不只一次）；Brötzmann《Solo》沒找到。
+- 遊戲名盤有指定名曲片段的，以那一段為準，主站的 YouTube 不蓋過去。
