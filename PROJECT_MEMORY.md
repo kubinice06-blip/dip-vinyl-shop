@@ -1,5 +1,13 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop｜遊戲唱片資訊的 Spotify、Bandcamp 連結改成跟主站即時拿（game-lab v208）
+
+- 店主：「杏里的coool有上Spotify啊」。主站這張 10 月就有正確連結；遊戲的精選新卡 4,677 張從來沒放平台連結，Spotify 鈕一律灰的。算下來主站已有、遊戲是灰的共 4,540 張（精選新卡 4,510、核心 30）。
+- `cardinfo.js` 打開唱片時問正式站 `/spotify-search`、`/bandcamp-search`（Bandcamp 用主站同一支 `dip-bandcamp.js` 擋錯頁），拿到就點亮；問不到照 `cards.js` 烘的那一份。以後主站補連結，遊戲不用重烘。
+- 拿掉 Elmore James《The Sky Is Crying》烘在遊戲裡的錯連結（另一張選輯），寫進 `bake-cards.mjs` 的 LINK_OVERRIDES。
+- 主要檔案：`game-lab/{cardinfo.js,cards.js,index.html}`、`game-lab/tools/bake-cards.mjs`。
+- 驗證：瀏覽器實開杏里《Coool》與隨機 5 張精選新卡，Spotify 都從灰變可點，斷線時核心卡仍用原本的連結；check-content、lint-copy、e2e-yt、e2e-ace30、e2e-pool（P1、P7、P10b、P1c）過；e2e-v12-p 第一次 1 項沒走到（機器忙），重跑 54／54。
+
 ### 2027-01-01｜dip-vinyl-shop｜心情選歌：結算畫在同一張唱片的音軌上，音符拿掉
 
 - 店主：**「音符不要 結算用同一張唱片在上面的音軌結算」**。三疊唱片跟音符都拿掉。
