@@ -112,6 +112,32 @@
     score: ['電影配樂師', 'critic', ['你輸的時候，我幫你配一段弦樂。', '畫面先走，聲音隨後就到。'], '片子還沒剪完，我先聽。', '上片尾名單。', '……這段要剪掉。', { top: 'turtle', topColor: 'k', hat: 'beret' }],
     digger: ['挖片獵人', 'label', ['我翻過的箱子，排起來可以到高雄。', '看一眼側標，我就知道是哪一版。'], '哪一箱是今天剛到的？', '撿到了。', '……我漏看一箱。', { bag: 'discpack', hat: 'capback', top: 'flannel', wrist: 'gloves' }]
   };
+
+  // ---- 傳說藏家二十位（店主 2027-01-01「傳說藏家每五場就要換一個 先設計20個不同又有特色的傳說藏家 每次玩順序會換 但強度一樣隨場數增加」；RULINGS 678）
+  //   [名字, 收什麼（畫面寫「只收：…」）, 從卡池挑哪些（null＝什麼都收）, 進門那句, 蓋章那句, 嗆你的兩句, 你開挑戰, 你先不打, 他贏了, 他輸了, 送你名盤的兩句, 長相, 聲音]
+  //   數字（聲望、品味、底氣、唱片星數）二十位一樣，只看第幾場。高帽先生＝原本那位，台詞照舊；沒打贏過傳說藏家的人一定先遇到他（第一次送名盤那句是他的）。
+  var BOSS = {
+    oldear: ['高帽先生', '什麼都收', null, '讓我看看你的品味有幾兩重。', '三十年的耳朵，不會騙人。', null, null, null, null, null, null, null, null],
+    mono: ['單聲道夫人', '很老的唱片', [{ y1: 1965 }], '左邊右邊？我只要中間。', '一支喇叭，就夠了。', ['你兩支喇叭，在吵架嗎？', '立體聲，是後來的人想太多。'], '好，音量我只轉一格。', '去吧，唱片又不會老。', '關掉一邊，你會聽得更清楚。', '……原來兩邊聲音不一樣。', ['……這張要用一支喇叭聽。答應我。', '……我耳朵不行了，你替它聽。'], { hair: 'bun', hairColor: 'e', glasses: 'cateye', neck: 'pearls', top: 'suit', topColor: 'wine', bottom: 'longskirt', bottomColor: 'wine', shoes: 'mary', skin: 'v', hat: 'none' }, 330],
+    obi: ['側標女王', '日本音樂', [{ r: ['jp'] }], '側標還在嗎？不在就不用談了。', '側標在，人就在。', ['你撕側標的時候，手不會抖嗎？', '我家的冷氣，是開給側標吹的。'], '好，手先洗乾淨。', '慢慢來，不要折到。', '折到的，我不收。', '……我的側標，破了一角。', ['……側標不要拿下來。拜託。', '……這張我戴手套才敢拿。給你。'], { hair: 'bangs', hairColor: 'k', eyes: 'dot', hat: 'crown', hatColor: 'y', neckColor: 'r', neck: 'longscarf', top: 'turtle', topColor: 'k', bottom: 'longskirt', bottomColor: 'r', wrist: 'gloves', skin: 'v' }, 440],
+    sealed: ['未拆先生', '兩千年後的唱片', [{ y0: 2000 }], '我的唱片，一張都沒拆過。', '沒聽過的，最好聽。', ['今天破例，我拆給你看。', '你的封套上有指紋，我看得到。'], '好，我今天拆兩張。', '去吧，我也還沒拆。', '好了，包回去。', '……原來裡面長這樣。', ['……這張我沒拆。你拆吧。', '……幫我聽聽看，是什麼聲音。'], { hair: 'bald', hat: 'none', glasses: 'square', top: 'suit', topColor: 'sky', top2Color: 'w', bottom: 'pants', bottomColor: 'sky', wrist: 'gloves', neck: 'tie', neckColor: 'navy', shoes: 'plain', shoesColor: 'k', skin: 's' }, 247],
+    cellar: ['地下室館長', '很吵跟很暗的搖滾', [{ g: ['rock'], t: ['charge', 'decay', 'crisp'] }], '樓下收不到訊號，我很久沒上來了。', '地下三樓，有八千張。', ['開小聲？我家沒有那個鈕。', '你聽過水管一起震的聲音嗎？'], '好，耳塞你自己帶。', '去吧，我眼睛還沒適應光。', '鐵門拉下來了，晚安。', '……樓上的人，也不差嘛。', ['……拿上去吧，它也該看看太陽。', '……樓下太潮了，放你那裡比較好。'], { hair: 'long', hairColor: 'k', facial: 'big', facialColor: 'k', hat: 'none', neck: 'chain', top: 'leather', topColor: 'k', bottom: 'slim', bottomColor: 'k', shoes: 'boots', skin: 'v', eyes: 'tired' }, 110],
+    twice: ['雙份小姐', '嘻哈', [{ g: ['hiphop'] }], '每一張我都買兩張，一張放，一張等。', '兩張，才叫開始。', ['你只有一張？壞了怎麼辦？', '左手一張，右手一張，你呢？'], '好，我兩張一起放。', '去吧，我先對個拍。', '倒回去，再輸一次。', '……兩張都跳針。', ['……這個我也有兩張。分你。', '……這樣我們一人一張了。'], { hair: 'afro', hairColor: 'k', hat: 'neckphones', neck: 'chain', top: 'track', topColor: 'mustard', bottom: 'baggy', bottomColor: 'navy', bag: 'recordbag', shoes: 'high', skin: 'u' }, 392],
+    captain: ['遠洋船長', '世界音樂', [{ g: ['world'] }, { r: ['africa', 'latin', 'asia'] }], '我在每個港口，都只買一張。', '四十個港口，沒有重複。', ['你聽過船艙裡的回音嗎？', '會暈船的，現在可以先下去。'], '好，浪來了別抱怨。', '去吧，船還沒要開。', '收錨，開船。', '……我靠岸了。', ['……這張陪我過了三個海。給你。', '……船上放不下了，你收著。'], { hair: 'neat', hairColor: 'e', facial: 'beard', facialColor: 'e', hat: 'cap', hatColor: 'navy', top: 'jacket', topColor: 'navy', bottom: 'pants', bottomColor: 'khaki', bag: 'none', skin: 'rose' }, 131],
+    disco: ['舞廳老闆娘', '七零年代', [{ y0: 1970, y1: 1979 }], '燈關掉，球打開。', '舞廳收了，唱片沒收。', ['你站著聽？難怪聽不懂。', '我看腳，就知道你聽什麼。'], '好，鞋子換一雙。', '去吧，我先暖個身。', '最後一支舞，跳完回家。', '……我的腳跟不上了。', ['……打烊那晚最後放的，就是這張。', '……拿去放，記得要跳。'], { hair: 'curly', hairColor: 'auburn', hat: 'none', glasses: 'star', glassesColor: 'pink', top: 'sequin', topColor: 'p', bottom: 'bell', bottomColor: 'p', shoes: 'platform', skin: 'honey', neck: 'none' }, 523],
+    bargain: ['十元先生', '流行歌', [{ g: ['pop'] }], '這裡最便宜的是哪一箱？', '沒有一張超過十塊錢。', ['你花了多少？我替你心疼。', '大家丟掉的，我都撿回來了。'], '好，再加十塊。', '去吧，我先翻特價箱。', '找你五塊。', '……好，我出二十。', ['……這張不算錢。你別跟人家講。', '……十塊買的，我聽了十年。'], { hair: 'buzz', hairColor: 'd', hat: 'straw', top: 'hawaii', topColor: 'mustard', bottom: 'shorts', bottomColor: 'khaki', shoes: 'slip', bag: 'waist', neck: 'towel', skin: 't' }, 294],
+    maestro: ['退休指揮', '古典', [{ g: ['classical'] }], '坐直，要開始了。', '九十個人，都看我的手。', ['你的第二樂章，太急了。', '咳嗽的人，請先出去。'], '好，從第一小節再來。', '去吧，中場休息。', '全體起立。', '……我漏了一拍。', ['……總譜我背起來了，唱片給你。', '……這一場，我聽過現場。送你。'], { hair: 'wavy', hairColor: 'e', hat: 'none', top: 'tux', topColor: 'k', neck: 'bowtie', bottom: 'pants', bottomColor: 'k', hold: 'sticks', glasses: 'none', skin: 's' }, 196],
+    count: ['失眠伯爵', '安靜的電子跟氛圍', [{ g: ['electronic'], t: ['still', 'calm', 'decay', 'languid'] }], '我七年沒睡了，放點什麼吧。', '天亮以前，都是我的。', ['你打哈欠，我會羨慕。', '我數唱片，數到第四千張。'], '好，反正我也睡不著。', '去吧，夜還很長。', '你先睡吧。', '……我好像，睏了。', ['……聽完這張還醒著，再來找我。', '……我睡不著的時候，都放這張。'], { hair: 'slick', hairColor: 'k', hat: 'none', top: 'suit', topColor: 'wine', bag: 'cape', bagColor: 'k', neck: 'bowtie', bottom: 'pants', bottomColor: 'k', eyes: 'tired', skin: 'v' }, 165],
+    field: ['錄音獵人', '民謠跟藍調', [{ g: ['folk', 'blues'] }], '噓，我在錄。', '一支麥克風，走了八千公里。', ['你剛剛吞口水，我錄到了。', '在門口唱的，才是真的。'], '好，這段我也錄。', '去吧，我錄一下雨聲。', '好，這一段我留著。', '……電池沒了。', ['……唱這首的人不在了。你替他放。', '……我走了三天路，才買到這張。'], { hair: 'neat', hairColor: 'u', hat: 'bucket', hatColor: 'khaki', facial: 'stubble', top: 'vest', topColor: 'khaki', hold: 'mic', bag: 'backpack', bagColor: 'moss', bottom: 'shorts', bottomColor: 'moss', shoes: 'boots', shoesColor: 'u', skin: 'honey' }, 220],
+    synth: ['合成器博士', '電子', [{ g: ['electronic'] }], '插頭借我。全部的插頭。', '四百個旋鈕，我都認得。', ['你的聲音，是三角波。', '我轉一下，你就走音了。'], '好，我再接一條線。', '去吧，機器還要暖機。', '關機。', '……線接反了。', ['……這張的聲音，我調了二十年。', '……機器會壞，唱片不會。給你。'], { hair: 'spike', hairColor: 'e', hat: 'none', glasses: 'goggles', top: 'longtee', topColor: 'cream', wrist: 'gloves', bottom: 'pants', bottomColor: 'char', shoes: 'rain', shoesColor: 'k', skin: 'rose' }, 659],
+    tea: ['大稻埕頭家', '台灣音樂', [{ r: ['tw'] }], '坐，茶先泡，唱片慢慢放。', '阿公傳下來的，一張都沒賣。', ['這首，以前整條街都會唱。', '你急什麼，茶還燙。'], '好，這泡我換好茶。', '去吧，茶我幫你溫著。', '茶涼了，慢走。', '……少年人，有料。', ['……阿公的唱片，今天交給你。', '……帶回去，放給家裡的人聽。'], { hair: 'slick', hairColor: 'e', hat: 'bowler', hatColor: 'd', facial: 'mustache', facialColor: 'e', top: 'longtee', topColor: 'navy', bottom: 'pants', bottomColor: 'k', hold: 'tea', skin: 't', shoesColor: 'k' }, 175],
+    punk: ['老龐克', '八零年代', [{ y0: 1980, y1: 1989 }], '門票？我自己印的。', '三個和弦，吵了四十年。', ['你的袖子太完整了。', '音準？我們以前沒有在管。'], '好，音箱轉到底。', '去吧，我先把靴子綁好。', '散場，路上小心。', '……好啦，你比較吵。', ['……封面是我自己印的。拿去。', '……別供起來，放到爛為止。'], { hair: 'mohawk', hairColor: 'r', hat: 'none', neck: 'chain', ear: 'none', top: 'leather', topColor: 'k', bottom: 'kilt', bottomColor: 'r', shoes: 'boots', wrist: 'tattoo', skin: 's' }, 277],
+    bside: ['B 面偵探', '九零年代', [{ y0: 1990, y1: 1999 }], '案子，都在 B 面。', '翻過來，才有線索。', ['你只聽第一首，我有證據。', '昨晚九點，你在放什麼？'], '好，這條我記下來。', '去吧，不要離開這條巷子。', '結案。', '……我查錯面了。', ['……證物一號。交給你保管。', '……線索在最後一首，自己聽。'], { hair: 'neat', hairColor: 'choco', hat: 'fedora', hatColor: 'd', neck: 'scarf', neckColor: 'r', top: 'jacket', topColor: 'khaki', bottom: 'pants', bottomColor: 'd', hold: 'coffee', skin: 's' }, 208],
+    kid: ['十二歲藏家', '這幾年的新歌', [{ y0: 2020 }], '我媽在外面等，快一點。', '才收三年，已經六千張。', ['這個我幼稚園就聽過了。', '輸了不可以哭喔。'], '好啊，你自己說的喔。', '那我先吃糖。', '我要回去寫功課了。', '……我要跟我媽說。', ['……這張我有兩張啦，給你。', '……用零用錢買的喔，不可以弄丟。'], { hair: 'bowl', hairColor: 'k', hat: 'propel', hatColor: 'r', top: 'stripe', topColor: 'sky', bottom: 'shorts', bottomColor: 'denim', hold: 'lolly', bag: 'backpack', bagColor: 'r', shoes: 'sneak', marks: 'freck', skin: 's' }, 784],
+    hermit: ['山上的隱士', '安靜的音樂', [{ t: ['calm', 'still'] }], '下山一趟，要走六小時。', '一年聽一張，不急。', ['你太快了，連呼吸都太快。', '山上沒有電，我用手搖。'], '好，我多坐一會兒。', '去吧，我看一下雨。', '起霧了，我回去了。', '……又要從頭聽起了。', ['……這張我聽了一年。換你。', '……山上太安靜了，它該熱鬧一下。'], { hair: 'bald', hat: 'none', facial: 'big', facialColor: 'e', top: 'longtee', topColor: 'u', bag: 'cape', bagColor: 'moss', bottom: 'pants', bottomColor: 'd', shoes: 'sandal', wrist: 'beads', skin: 'honey' }, 123],
+    three: ['凌晨三點先生', '爵士', [{ g: ['jazz'] }], '現在幾點？喔，還早。', '好的，都在打烊以後。', ['音符不重要，中間的空白才重要。', '你在數拍子，我在數你。'], '好，再倒一杯。', '去吧，天還沒亮。', '打烊了，燈我來關。', '……再來一輪，我請。', ['……最後一桌的客人，才拿得到這張。', '……回去把燈關掉，再放。'], { hair: 'neat', hairColor: 'k', hat: 'fedora', hatColor: 'k', glasses: 'sunglasses', top: 'suit', topColor: 'b', neck: 'tie', bottom: 'pants', bottomColor: 'b', hold: 'horn', skin: 'u' }, 156],
+    nobody: ['沒有名字的人', '噪音跟前衛', 'buyer', '……', '沒有人看過這張臉。', ['……你先。', '……不要問我是誰。'], '……隨便你。', '……我等。', '……走了。', '……被你看到了。', ['……這張，也沒有名字。', '……不要說是我給的。'], { hair: 'bald', hat: 'helmet', hatColor: 'k', glasses: 'vushade', top: 'longtee', topColor: 'k', bag: 'cape', bagColor: 'char', bottom: 'pants', bottomColor: 'k', shoes: 'boots', shoesColor: 'k', wrist: 'gloves', skin: 'v' }, 98]
+  };
   // 原本那八位也在名單裡：名字、長相、台詞照他自己的，愛聽什麼照他原本的（C.guestKin），唱片改成現場抽
   var OWN = { copycat: '獨立流行', already: '氛圍跟電子', needle: '爵士跟古典', skip: '很老的民謠藍調', broke: '台灣日本的搖滾', buyer: '噪音跟前衛', label: '日本地下跟台灣獨立', critic: '迷幻跟前衛' };
 
@@ -128,7 +154,7 @@
   };
   var LIKE = { already: '「這件好看，哪裡買的？」', label: '「衣服自己畫的？借我拍一張。」' };   // 原本那句只有他自己講得通的，換一句
   // 哪一類人（衣櫃「打贏…拿到的」）
-  var FAM = { copycat: '文青', already: '念書的人', needle: '手巧的人', skip: '做生意的人', broke: '玩音樂的人', buyer: '怪人', label: '做唱片的人', critic: '講唱片的人' };
+  var FAM = { copycat: '文青', already: '念書的人', needle: '手巧的人', skip: '做生意的人', broke: '玩音樂的人', buyer: '怪人', label: '做唱片的人', critic: '講唱片的人', boss: '高帽先生' };
   // 數字的小差別（第 3 位起；總強度差不多）：[聲望, 品味, 底氣]
   var VARY = [[0, 0, 0], [0, 0, 0], [3, 0, 0], [-3, 1, 0], [-4, 0, 1]];
 
@@ -154,7 +180,7 @@
   function pick(id, k, a) { return a[Math.floor(u(id, k) * a.length) % a.length]; }
   var RE = /^g-([a-z]+)-([coh])([0-5])-([0-9a-z]+)$/;
   function isGen(id) { return typeof id === 'string' && RE.test(id); }
-  function keys(cls) { return Object.keys(cls === 'elite' ? T : N).concat(cls === 'elite' ? ['label', 'critic'] : ['copycat', 'already', 'needle', 'skip', 'broke', 'buyer']); }
+  function keys(cls) { if (cls === 'boss') return Object.keys(BOSS); return Object.keys(cls === 'elite' ? T : N).concat(cls === 'elite' ? ['label', 'critic'] : ['copycat', 'already', 'needle', 'skip', 'broke', 'buyer']); }
   function idOf(role, main, kind, n) { return 'g-' + role + '-' + main + kind + '-' + (n >>> 0).toString(36); }
 
   // 第 k 位（從 0 數）是哪一種人：全部洗一遍照順序來，用完重洗；重洗後的頭幾位避開上一遍的最後幾位
@@ -168,12 +194,16 @@
     function full(c0) { var q = perm(0); for (var i = 1; i <= c0; i++) { var t = q.slice(n - gap), r = perm(i); q = r.filter(function (x) { return t.indexOf(x) < 0; }).concat(r.filter(function (x) { return t.indexOf(x) >= 0; })); } return q; }
   }
 
+  // 第 k 位傳說藏家；first＝名單第一位換成原本那位（高帽先生）
+  function bossAt(s, k, first) { if (!first) return roleAt('boss', s, k); if (k === 0) return 'oldear'; var x = roleAt('boss', s, k); return x === 'oldear' ? roleAt('boss', s, 0) : x; }
+
   function install(C) {
     var base = C.enemies, memo = {};
     function make(id) {
       if (memo[id]) return memo[id];
       var m = RE.exec(id); if (!m) return null;
       var role = m[1], main = m[2], own = !!OWN[role], R = N[role] || T[role], elite = !!T[role] || (own && !!(base[role] || {}).elite);
+      if (BOSS[role]) return memo[id] = makeBoss(id, role, main);
       if (!own && !R) { var ks = Object.keys(N); role = ks[h32(id) % ks.length]; R = N[role]; }                   // 以後拿掉的身分：舊存檔裡的換一個，同一個編號永遠換到同一個
       var fam = own ? role : R[1], B = base[fam], tk = Object.keys(TASTE).filter(function (k) { return TASTE[k].m.indexOf(main) >= 0; }), t = own ? null : TASTE[pick(id, 'taste', tk)];
       var kind = own ? null : elite ? KINDS[+m[3] % 2] : KINDS[+m[3]];
@@ -196,6 +226,19 @@
       var K = C0.like[fam]; e.like = K && !own && LIKE[fam] ? Object.assign({}, K, { say: LIKE[fam] }) : K;
       return memo[id] = e;
     }
+    function makeBoss(id, role, main) {
+      var R = BOSS[role], b0 = base[C.boss || 'boss'], gold = role === 'oldear', L0 = C0.lines[b0.id] || {}, av = gold ? b0.avatar : undefined;
+      var e = { id: id, gen: true, boss: true, key: role, fam: gold ? b0.id : 'boss-' + role, main: main, love: R[1], all: !R[2], kin: typeof R[2] === 'string' ? C0.guestKin[R[2]] : R[2], stay: null, name: R[0], spr: gold ? b0.spr : null,
+        honesty: b0.honesty, hp: b0.hp, taste: main + 'coh'.replace(main, ''), tune: null, deck: b0.deck, shape: null, vary: null, voice: R[12] ? { freq: R[12], wave: role === 'synth' ? 'square' : 'sine' } : b0.voice };
+      Object.defineProperty(e, 'avatar', { enumerable: true, configurable: true, get: function () {
+        if (av !== undefined) return av; var CH = W && W.DipLabChars; if (!CH || !CH.random) return null;
+        try { av = CH.random('boss-' + role, { base: Object.assign(calm('boss-' + role), { eyes: 'dot', marks: '', ear: 'none', facial: 'none', glasses: 'none', neck: 'none' }, R[11]) }); } catch (x) { av = null; } return av;
+      } });
+      e.enter = R[3]; e.stamp = R[4];
+      e.lines = gold ? L0 : { line: R[3], intro: R[3], stampSub: R[4], lose: [R[9]], win: R[8], give: R[10], own: L0.own };
+      e.taunt = gold ? C0.taunt[b0.id] : R[5]; e.up = gold ? C0.up[b0.id] : R[6]; e.wait = gold ? C0.wait[b0.id] : R[7]; e.like = C0.like[b0.id];
+      return e;
+    }
     var v16 = C.v16 || {}, stay = (((C.v17 || {}).ui || {}).stay) || {}, v20 = C.v20 || {};
     var C0 = { guestKin: C.guestKin || {}, lines: C.lines || {}, taunt: v16.taunt || {}, up: v16.upSay || {}, wait: v16.staySay || {}, say: stay.say || {}, like: v20.like || {} };
     function wrap(o, k) { return new Proxy(o, { get: function (t, p) { if (p in t || !isGen(p)) return t[p]; var e = make(p); return e ? (k ? e[k] : e) : undefined; } }); }
@@ -203,8 +246,8 @@
     if (v16.taunt) { v16.taunt = wrap(C0.taunt, 'taunt'); v16.upSay = wrap(C0.up, 'up'); v16.staySay = wrap(C0.wait, 'wait'); }
     if (stay.say) stay.say = wrap(C0.say, 'say');
     if (v20.like) v20.like = wrap(C0.like, 'like');
-    Object.defineProperty(C, 'guests', { value: { roleAt: roleAt, idOf: idOf, h32: h32 }, enumerable: false });   // engine genRound 用
+    Object.defineProperty(C, 'guests', { value: { roleAt: roleAt, bossAt: bossAt, idOf: idOf, h32: h32 }, enumerable: false });   // engine genRound 用
     return C;
   }
-  return { install: install, isGen: isGen, roleAt: roleAt, idOf: idOf, h32: h32, keys: keys, KINDS: KINDS, FAM: FAM, TASTE: TASTE, N: N, T: T, OWN: OWN, UP: UP, STAY: STAY, SAY: SAY, LIKE: LIKE, VARY: VARY };
+  return { B: BOSS, bossAt: bossAt, install: install, isGen: isGen, roleAt: roleAt, idOf: idOf, h32: h32, keys: keys, KINDS: KINDS, FAM: FAM, TASTE: TASTE, N: N, T: T, OWN: OWN, UP: UP, STAY: STAY, SAY: SAY, LIKE: LIKE, VARY: VARY };
 });

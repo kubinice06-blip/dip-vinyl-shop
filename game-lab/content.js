@@ -75,9 +75,9 @@
     'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba': 1,
     // 2027-01-01 吉他手牌單：閃靈《失竊千年》硬蕊更正成 2，換成硬蕊最高的這張（星數同原本 3/3/4）
     "iceage|you're nothing": 1,
-    // 2027-01-01 店主挑的開局五張，從精選卡池升進核心的七張；客人牌組讓位、補上同星數的三張
+    // 2027-01-01 店主挑的開局五張，從精選卡池升進核心的八張（冷門流第 5 張當天重挑成 Jim O'Rourke《Eureka》）；客人牌組讓位、補上同星數的三張
     '甜梅號|金光之鄉': 1, 'eric dolphy|other aspects': 1, 'kenny wheeler|gnu high': 1, '百合花 lilium|萬事美妙': 1, '坂本龍一|b-2 unit': 1,
-    'ornette coleman|at the "golden circle" stockholm, volume two': 1, 'don cherry|eternal rhythm': 1,
+    'ornette coleman|at the "golden circle" stockholm, volume two': 1, 'don cherry|eternal rhythm': 1, "jim o'rourke|eureka": 1,
     '阿飛西雅|失語的鱷魚社會': 1, 'mississippi fred mcdowell|long way from home': 1, 'sun ra|the heliocentric worlds of sun ra, volume 2': 1 };
   // 一般唱片改當名盤的（Otha Turner 從二手店老闆的牌單改成冷門流的名盤）：舊存檔裡的一律換成同樣星數的那一張，只換一次（ui.js moveIds、存檔的 moved9）
   C.movedIds = { "otha turner & the rising star fife & drum band|everybody hollerin' goat": 'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba' };
@@ -2752,7 +2752,7 @@
       "零與聲音解放組織|z.s.l.o.": { id: 'zslo-cut', name: '往零推', text: '往零推一格：他最大的一張沒了。', timing: 'hand', op: 'deckCut', params: { n: 1 }, hold: null,
         grade: 'debuff（沒出貨）', fact: '團名的「零」（C.apexTrial 原典故；林其蔚等人 1990 年代初組成的台灣噪音先驅）：把他帶的往零推一張。' }
     },
-    gift5: { hall: "can|ege bamyasi", pearl: "佐藤博|awakening", heresy: "don cherry|eternal rhythm" },
+    gift5: { hall: "can|ege bamyasi", pearl: "jim o'rourke|eureka", heresy: "don cherry|eternal rhythm" },
     // 打贏回幾（輔助牌模式）：一般 1、菁英 3 照第 2 段；傳說藏家 3→2（會讀的少 1.6 點：沒有 7 星那一下＋第 5 張讓會讀的 n8000 +1.24，壓回 −0.39；新手第 1–5 位不受影響：藏家是每輪最後一位）。
     //   量測 design.md 段落 11（W2）；退回＝null（照 C.trial：一般 1、菁英／藏家 3）
     winHeal: { normal: 1, elite: 3, boss: 2 },
@@ -5151,8 +5151,8 @@
 
   // ---------------- 每次開局現場生成的客人（店主 2027-01-01「我要無限對手組合 每次開局都不一樣」；guests.js、engine genRound、guestDef）
   //   elite＝達人比同一輪的一般客人多幾點聲望、第 atkFrom 位起多幾點品味；boss.over＝傳說藏家至少比同一輪的一般客人多幾點聲望；varyFrom＝第幾位起數字有小差別（guests.js VARY）
-  //   love＝客人資訊、開打前畫面寫的那一行
-  C.gen = { on: true, elite: { hp: 3, atk: 1, atkFrom: 9 }, boss: { over: 2 }, varyFrom: 3, love: '愛聽：{x}' };
+  //   love＝客人資訊、開打前畫面寫的那一行；only＝傳說藏家的
+  C.gen = { on: true, elite: { hp: 3, atk: 1, atkFrom: 9 }, boss: { over: 2 }, varyFrom: 3, love: '愛聽：{x}', only: '只收：{x}' };
 
   C.aceSongs();
   return C;

@@ -9,6 +9,7 @@
 //   2026-12-22 主站主類別更正 → 51 張換曲風／箱子：#29、#30、#31、#35 的黃金用同一支 engine.js（沒改）配新卡池重算；每一例走到的位（POS）跟舊的一樣，舊卡池配同一支引擎＝舊黃金全過。
 //   2026-12-30 三十張名盤：二手店老闆牌單裡的 Otha Turner 換成同樣星數的 Thomas Mapfumo（C.movedIds；曲風、箱子不同）→ #29、#30、#31、#35、#78 的黃金與 #68 的 13 箱張數配新卡池重算；每一例走到的位（POS）跟舊的一樣，舊卡池（2b53e4795 的整包）配同一支引擎＝舊黃金全過。
 //   2027-01-01 閃靈《失竊千年》硬蕊更正 4→2（民謠版；留在卡池），吉他手牌單那一格換成同星數 3/3/4 的 Iceage《You're Nothing》→ #30、#31、#35、#78 的黃金與 #27、#68 的張數配新卡池重算（只有碰到吉他手的那幾例變；每一例走到的位 POS 跟舊的一樣，舊卡池配同一支引擎＝舊黃金全過）；#28 用換回去的拷貝（GTR0）比舊黃金。
+//   2027-01-01 冷門流第 5 張重挑成《Eureka》（精選升上核心一張）：#27 張數、#29、#30、#31、#35、#78 黃金重算，engine.js 一字沒改。
 //   2027-01-01 店主自己挑開局五張（C.gifts、assist.gift5；文青同好、地下廠牌主理人、傳說藏家各換一張同星數的）：開局背包不一樣，走法跟著變 → #29、#30、#31、#35、#78 的黃金與位（POS）、#27、#68 的張數配新名單重算（engine.js 一字沒改；同一例的每個變體算出來都一樣）；#28 用換回去的拷貝比舊黃金；#60 換一個走得夠久的種子；#65 有本機封面也算有封面。
 //     #29 的黃金一併重算：a0cefec77 合併主站年份更正（237 張）之後就沒跟上（合併前那一版＝舊黃金全過）。
 //   第 I 波 I-0（SPEC-I §7）：舊段落的 C 關掉第一位升級（firstNeed 0），黃金照舊；#29–#31 的黃金改在 I0OFF(content) 上比、出貨 content 上比變體彼此一致；新規則在 #32。
@@ -3053,12 +3054,12 @@ section('27 第 B 波 WP2（SPEC-B §1、§2.2、§3、§4.3／4.5、§5.2、§6
   // (a) 卡池（資料面；check-content poolProblems 也守）
   { const CJ = require(path.join(HERE, '../cards.js')), LEG = require(path.join(HERE, '../tools/legacy-ids.json'));
     const ids = Object.keys(C0.cards);
-    eq(ids.length, 5057, 'C.cards has 5,057 cards');   // 2027-01-01 380 → 390（店主挑的開局五張，七張從精選升上來＋三張頂替客人的牌單）；379 → 380（吉他手換上 Iceage，《失竊千年》留著）； 2026-12-30 三十張名盤：核心 368 → 379（新進來的十張＋頂替 Otha Turner 的 Thomas Mapfumo）
+    eq(ids.length, 5057, 'C.cards has 5,057 cards');   // 2027-01-01 390 → 391（冷門流第 5 張重挑成《Eureka》）；380 → 390（店主挑的開局五張，七張從精選升上來＋三張頂替客人的牌單）；379 → 380（吉他手換上 Iceage，《失竊千年》留著）； 2026-12-30 三十張名盤：核心 368 → 379（新進來的十張＋頂替 Otha Turner 的 Thomas Mapfumo）
     eq(ids.filter(id => { const c = C0.cards[id]; return !(c && c.id === id && id === C0.catalogId(c.artist, c.album)); }), [], 'every key === card.id === catalogId(artist, album)');
     const core = ids.filter(id => !C0.cards[id].pool), pool = ids.filter(id => C0.cards[id].pool === true);
-    eq([core.length, pool.length], [390, 4667], 'core 390 + pool:true 4,667');
+    eq([core.length, pool.length], [391, 4666], 'core 391 + pool:true 4,666');
     eq(pool.filter(id => { const c = C0.cards[id]; return !(c.bin && C0.bins[c.bin] && c.tune && !c.tier); }), [], 'pool cards: bin (a real bin), tune, no tier');
-    eq(Object.keys(CJ).length, 390, "require('cards.js') is still only the core 390 (A4)"); ok(C0.cards !== CJ, 'C.cards is a new object, not the cards.js export');
+    eq(Object.keys(CJ).length, 391, "require('cards.js') is still only the core 391 (A4)"); ok(C0.cards !== CJ, 'C.cards is a new object, not the cards.js export');
     ok(C0.poolLoaded === true, 'C.poolLoaded');
     eq(sortObj(C0.legacyIds()), sortObj(LEG), 'C.legacyIds() = tools/legacy-ids.json'); eq(Object.keys(LEG).length, 368, 'legacy-ids 368');
     let sub = [], tot = 0; const seen = new Set(), dup = [];
@@ -3464,8 +3465,8 @@ section('29 第 C 波（SPEC-C §11.1）：全關＝舊行為、戰利品列、�
       for (const k of WCK) delete o[k];
       reached.push(o.pos); s += JSON.stringify(o) + '\n';
     }
-    eq(reached, [37, 27, 49, 24, 15, 37], 'off: reached the same positions as before wave C');
-    eq(EN.fnv1a32(s), 3493420373, 'off: run JSON (minus wave C fields) = engine before wave C (fnv of 6 runs)');
+    eq(reached, [37, 27, 41, 3, 15, 37], 'off: reached the same positions as before wave C');
+    eq(EN.fnv1a32(s), 3440605190, 'off: run JSON (minus wave C fields) = engine before wave C (fnv of 6 runs)');
     eq(EN.trialGuest(C, 31, 'normal').hp, 12, 'off: no guest hp step'); }
 
   // ---- 2／3 戰利品列 ----
@@ -3848,7 +3849,7 @@ section('30 第 D 波棒一 樂歷（SPEC-D §2）：Lv8 前／關樂歷＝逐�
   const K = RWOFF(MKOFF(LUOFF(C0))), X = EN.careerCfg(K), xpAt = lv => EN.careerXpAt(K, lv), car = (lv, spent, o) => Object.assign({ key: 'k', xp: xpAt(lv), spent: spent || {} }, o || {});
   // ---- 1 沒給新參數／Lv8 前／關樂歷＝逐字現況（smart 決策序列＋run JSON 到第 20 位；黃金＝改之前的引擎） ----
   //   第 I 波 I-0：黃金在 K0（關掉第一位升級＝I-0 以前）上比；K（出貨）上每個變體都＝沒給參數那一份
-  { const GOLD = [2218139579, 1337026429, 2631125250, 2330985268], POS = [5, 21, 21, 21], K0 = I0OFF(K), ON = [];
+  { const GOLD = [1050057924, 1302624531, 3999060338, 3858700679], POS = [21, 21, 21, 21], K0 = I0OFF(K), ON = [];
     const seeds = EN.seedPolicy(K, Object.keys(K.cards).sort().filter(id => EN.canSeed(K, id)).slice(0, 300));
     const CASES = [{ seedKey: 'dgold1', runNo: 1, ace: 'hall' }, { seedKey: 'dgold2', runNo: 2, ace: 'pearl', prologue: false, seeds, safety: true, bestFar: 12 },
       { seedKey: 'dgold3', runNo: 3, ace: 'heresy', prologue: false, relics: ['dustcover', 'stylus'] }, { seedKey: 'dgold4', runNo: 4, ace: 'hall', prologue: false, from: 10 }];
@@ -4077,7 +4078,7 @@ section('31 第 D 波棒二 三流派（SPEC-D §3.3–§3.5、§6-3；§10.1 �
   const K = RWOFF(MKOFF(LUOFF(C0))), F = K.factions;   // 第 I 波 I-2 開旗標後：上場制關的拷貝（黃金是上場制以前跑的）
   // ---- 1 旗標關＝逐字現況：沒給 fac／fac:false／content 沒有 factions（或 on:false）＝改之前的引擎（smart＋thoughtful 每手決策序列＋run JSON 到第 20 位；黃金＝棒二改之前 HEAD 的 engine／content，
   //      build2/tools/golden2.cjs）；有 fac 的 run 才多 run.fac ----
-  { const GOLD = [304035517, 3653129190, 693792791, 776601725, 3313807954], POS = [21, 21, 21, 21, 21];
+  { const GOLD = [264490412, 3566576102, 2219359608, 920392956, 1363773155], POS = [21, 21, 21, 15, 19];
     const CASES = [[{ seedKey: 'dfo1', runNo: 1, ace: 'pearl' }, {}], [{ seedKey: 'dfo2', runNo: 2, ace: 'heresy', prologue: false, talent: { atk: 1, def: 1 } }, {}],
       [{ seedKey: 'dfo3', runNo: 3, ace: 'hall', prologue: false, from: 20 }, {}], [{ seedKey: 'dfo4', runNo: 2, ace: 'pearl', prologue: false }, { apex: true }],
       [{ seedKey: 'dfo5', runNo: 2, ace: 'heresy', prologue: false }, { apex: true }]];
@@ -5419,8 +5420,8 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
       [{ seedKey: 'dfo7', runNo: 2, ace: 'pearl', prologue: false, fac: false }, {}],
       [{ seedKey: 'dfo8', runNo: 5, ace: 'heresy', prologue: false }, {}], [{ seedKey: 'dfo9', runNo: 6, ace: 'hall', prologue: false }, {}],
       [{ seedKey: 'dfo10', runNo: 7, ace: 'pearl', prologue: false }, {}]];
-    const GOLD = [804395974, 3250525945, 2096115202, 2545282614, 1351021598, 3121041375, 3676940678, 2620598263, 2154364791, 3294856397], POS = [9, 31, 31, 31, 8, 31, 10, 31, 31, 31];
-    const FGOLD = [1732643725, 1060102031, 2725417891, 218060222, 2170245877, 4018784899, 1298905158, 515894275, 456652293, 1560860504], FPOS = [31, 31, 31, 31, 15, 31, 25, 31, 31, 31];
+    const GOLD = [3691504537, 3160243454, 3231308505, 508607524, 1953334410, 371067464, 1794863105, 3347252449, 2926179119, 87698980], POS = [31, 26, 31, 8, 8, 31, 24, 31, 5, 31];
+    const FGOLD = [1127217668, 553588109, 1245735330, 2474587512, 3777522025, 1355193036, 245508238, 1075679209, 1969939731, 1463508630], FPOS = [31, 31, 22, 25, 30, 31, 24, 31, 5, 30];
     const NOT = Object.assign({}, K, { trial: Object.assign({}, K.trial, { tiers: [] }) });
     const VAR = [[K, {}], [K, { tier: 0 }], [K, { facTal: { a1: 1, a2: 1, a3: 3, b1: 1, b2: 1, b3: 1 } }], [K, { fac: false, facTal: { a1: 1, b2: 1 } }], [NOT, {}]];
     VAR.forEach(([content, ex], j) => CASES.forEach(([o, fo], i) => {
@@ -13003,7 +13004,7 @@ section('78 v15 打贏他，你要哪一樣（店主 2026-12-24「讓對手與�
       while (!r.over && n++ < 400 && r.pos < 17) { const st = EN.nextStep(r); if (st === 'prologue' || st === 'fight') { if (EN.canBargainPick(r)) EN.choose(r, KRT, EN.bargainPolicy(r, KRT)); if (EN.canShop(r)) EN.condPolicy(r, KRT); add(r); const f = EN.startFight(r, KRT, {}); if (!f) break; f.duel.p.hp = f.duel.p.max = 60; for (let g = 0; g < 200 && !f.duel.over; g++) EN.resolveTurn(f.duel, EN.policies.thoughtful(f.duel, RG, mem, KRT)); add(EN.finishFight(r, KRT)); } else { const c = EN.cPolicy(r, KRT, { preferRelic: false }) || EN.runPolicy(r, KRT); if (!c || !EN.choose(r, KRT, c).ok) break; } add(r); }
       return [H, r.pos, n]; };
     const G = [trace({ seedKey: 'w78-g1', runNo: 2, ace: 'hall', prologue: false, v15: false }), trace({ seedKey: 'w78-g2', runNo: 1, ace: 'pearl', prologue: true, firstRun: true, v15: false }), trace({ seedKey: 'w78-g3', runNo: 3, ace: 'heresy', prologue: false, v15: false, cond: false })];
-    if (process.env.GOLD78) console.log('GOLD78', S(G)); eq(G, [[3833940930,17,79],[3054948385,17,81],[2284109908,17,82]], '沒有這一套：跟 v146 逐字一樣（GOLD78=1＝印出來；換卡池那天用上一版的引擎重算）'); }
+    if (process.env.GOLD78) console.log('GOLD78', S(G)); eq(G, [[3705300668,17,79],[2925950229,17,85],[127617136,17,82]], '沒有這一套：跟 v146 逐字一樣（GOLD78=1＝印出來；換卡池那天用上一版的引擎重算）'); }
 
   // ---- 整趟亂走：真的打，左右亂挑，每一位都有、每一次都對得上 ----
   { const T = { runs: 0, wins: 0, got: {}, bad: [] }; for (const ace of TIERS) for (let s = 0; s < (QUICK ? 1 : 3); s++) { const r = newR('w78-walk' + s, { ace, firstRun: s === 0, runNo: s + 1 }), RG = EN.makeRng(EN.fnv1a32(ace + s)), mem = {}; T.runs++; let n = 0;
@@ -14027,21 +14028,29 @@ section('91 每次開局現場生成的客人：同一個編號永遠同一個�
   ok(J(Object.keys(K.enemies)) === J(Object.keys(C0TR.enemies)) && !Object.keys(K.enemies).some(k => /^g-/.test(k)), '客人清單（Object.keys）還是原本那幾位');
   ok(K.enemies['g-nope'] === undefined && K.enemies['nope'] === undefined && K.lines['nope'] === undefined, '亂寫的編號＝沒有這個人');
   // 兩趟接著排
-  const A = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), A2 = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), B = walk(mk('g91', 2, { s: 77, n: 12, e: 4 }), 4);
+  const A = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), A2 = walk(mk('g91', 1, { s: 77, n: 0, e: 0 }), 4), B = walk(mk('g91', 2, { s: 77, n: 12, e: 4, b: 4 }), 4);
   const pick = (L, f) => J(L.map(f)), nb = L => L.filter(x => x.pos % 5 !== 0);
   ok(pick(A, x => [x.id, x.hp, x.atk, x.def, x.deck]) === pick(A2, x => [x.id, x.hp, x.atk, x.def, x.deck]), '同一個種子＝同一份名單、同一副唱片');
   ok(new Set(nb(A).map(x => x.name)).size === 16 && new Set(nb(B).map(x => x.name)).size === 16, '同一趟四輪，十六位不同名');
   ok(!nb(A).some(x => nb(B).some(y => y.name === x.name)), '接著開的一趟，沒有一位見過');
-  ok(A.filter(x => x.pos % 5 === 0).every((x, i) => x.id === 'boss' && J(x.deck) !== J(B.filter(y => y.pos % 5 === 0)[i].deck)), '傳說藏家是同一位、唱片不同');
+  ok(A.filter(x => x.pos % 5 === 0).every((x, i) => x.e.boss && x.name !== B.filter(y => y.pos % 5 === 0)[i].name && J(x.deck) !== J(B.filter(y => y.pos % 5 === 0)[i].deck)), '傳說藏家也換人、唱片不同');
+  ok(new Set(A.filter(x => x.pos % 5 === 0).map(x => x.name)).size === 4, '同一趟四位傳說藏家不同位', A.filter(x => x.pos % 5 === 0).map(x => x.name));
   for (const L of [A, B]) for (let q = 0; q < 4; q++) { const R = L.slice(q * 5, q * 5 + 5); ok(new Set(R.slice(0, 3).map(x => x.main)).size === 3, '第 ' + (q + 1) + ' 輪三位一般客人三派各一', R.map(x => x.main)); ok(!R[2].e.elite && !!R[3].e.elite, '第 4 位是達人'); ok(R[3].hp >= Math.max(R[0].hp, R[1].hp) && R[4].hp >= 26, '達人、傳說藏家不會比同一輪前兩位弱', R.map(x => x.hp)); }
   { const avg = q => nb(A).concat(nb(B)).filter(x => Math.ceil(x.pos / 5) === q).reduce((a, x, _, L) => a + (x.hp + 2 * x.atk + 2 * x.def) / L.length, 0); ok(avg(1) < avg(2) && avg(2) < avg(3) && avg(3) < avg(4), '一輪比一輪強', [1, 2, 3, 4].map(avg)); }
-  for (const x of A.concat(B)) { ok(x.deck.length === (x.id === 'boss' ? 6 : 7) && new Set(x.deck).size === x.deck.length && x.deck.every(id => CARDS[id] || EN.poolCard && EN.poolCard(id, K) || id), x.name + ' 的唱片張數對、不重複', x.deck); }
+  for (const x of A.concat(B)) { ok(x.deck.length === (x.e.boss ? 6 : 7) && new Set(x.deck).size === x.deck.length && x.deck.every(id => CARDS[id] || EN.poolCard && EN.poolCard(id, K) || id), x.name + ' 的唱片張數對、不重複', x.deck); }
   // 每一種人 × 每一派都生得出來、台詞齊、話不缺
   { const G = C0TR.guests, GG = require('../guests.js'), bad = []; for (const cls of ['normal', 'elite']) for (const k of GG.keys(cls)) for (const m of ['c', 'o', 'h']) for (let i = 0; i < 3; i++) { const id = G.idOf(k, m, i * 2, G.h32(k + m + i)), e = K.enemies[id], L = K.lines[id];
       if (!e || e !== K.enemies[id] || e.main !== m || !e.name || e.name.length > 8 || !e.love || !L || !L.line || !L.intro || !L.win || !(L.lose || []).length || !(K.v16.taunt[id] || []).length || !K.v16.upSay[id] || !K.v16.staySay[id] || !K.v17.ui.stay.say[id] || !EN.stayKind(K, id) || !K.v20.like[id] || !!e.elite !== (cls === 'elite')) bad.push(id); }
     ok(!bad.length, '每一種人名字、台詞、愛聽什麼、留下來做什麼都有', bad.slice(0, 5));
     const names = [...GG.keys('normal'), ...GG.keys('elite')].map(k => (GG.N[k] || GG.T[k] || [C0TR.enemies[k].name])[0]); ok(new Set(names).size === names.length, '名字沒有撞的');
     for (const s of [1, 2, 3]) { const n = GG.keys('normal').length, L = []; for (let k = 0; k < n * 3; k++) L.push(G.roleAt('normal', s, k)); ok(new Set(L.slice(0, n)).size === n, '整份名單用完才重來'); let near = 0; L.forEach((x, i) => { if (L.slice(Math.max(0, i - 11), i).includes(x)) near++; }); ok(!near, '重洗之後，最近十一位不會又出現', near); } }
+  // 傳說藏家二十位：數字只看第幾場、不看是誰；每輪換人、二十位輪完才重來；沒打贏過的第一位是高帽先生
+  { const G = C0TR.guests, GG = require('../guests.js'), ks = GG.keys('boss'), num = {}, bad = []; ok(ks.length === 20 && new Set(ks.map(k => GG.B[k][0])).size === 20, '二十位、名字不撞');
+    for (const k of ks) { const e = K.enemies[G.idOf(k, 'c', 0, 1)], L = K.lines[e.id]; if (!e.boss || !e.name || e.name.length > 7 || !e.love || !e.enter || !e.stamp || !L.win || !(L.lose || []).length || (L.give || []).length < 2 || !L.stampSub || (K.v16.taunt[e.id] || []).length < 2 || !K.v16.upSay[e.id] || !K.v16.staySay[e.id] || EN.stayKind(K, e.id)) bad.push(k); }
+    ok(!bad.length, '每一位台詞都齊', bad);
+    for (let b = 0; b < 20; b++) { const r = mk('g91b' + (b % 3), 1, { s: 9, n: 0, e: 0, b }); for (const q of [1, 3]) { if (q > 1) EN.jumpTo(r, K, q * 5 - 4); const g = EN.roundGuests(r, K)[4], d = EN.guestDef(r, K, g.id, g.pos), st = d.deck.map(c => Math.max(...EN.ATTRS.map(a => c[a]))).sort().join(''); (num[q] = num[q] || { v: new Set(), who: new Set() }).v.add([d.hp, d.atk, d.def, st].join('/')); num[q].who.add(g.id.split('-')[1]); if (K.enemies[g.id].main !== g.main) bad.push(g.id); } }
+    ok(!bad.length && [1, 3].every(q => num[q].v.size === 1) && num[1].who.size === 20, '同一場，二十位聲望、品味、底氣、唱片星數都一樣', [1, 3].map(q => [...num[q].v]));
+    for (const s of [1, 2, 3]) { const L = []; for (let k = 0; k < 20; k++) L.push(G.bossAt(s, k, true)); ok(L[0] === 'oldear' && new Set(L).size === 20, '沒打贏過＝先遇到高帽先生，二十位一樣不重複', L); } ok(J([0, 1, 2, 3].map(k => G.bossAt(1, k))) !== J([0, 1, 2, 3].map(k => G.bossAt(2, k))), '換一個種子，順序不同'); }
   // 讀檔
   { const r = mk('g91save', 1, { s: 5, n: 3, e: 1 }), x = cl(r); EN.fixLineup(x, K, {}); ok(J(x.order) === J(r.order) && J(x.gen) === J(r.gen), '存檔讀回來名單一樣'); x.gen = { s: 'x' }; EN.fixLineup(x, K, {}); ok(!('gen' in x), '壞掉的 gen 拿掉'); }
   { const o = mk('g91old', 1), ord = J(o.order), d0 = J(EN.guestDef(o, K, o.order[0], 1)); o.gen = { s: 5, n: 0, e: 0 }; ok(J(EN.guestDef(o, K, o.order[0], 1)) === d0 && J(o.order) === ord, '改版前開的那一趟：手上這一輪照舊'); EN.jumpTo(o, K, 6); ok(o.order.slice(0, 4).every(id => /^g-/.test(id)), '下一輪起換成生成的', o.order); }

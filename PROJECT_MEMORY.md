@@ -1,5 +1,24 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v211：傳說藏家二十位
+
+- 每打完一位傳說藏家就換下一位，二十位輪完才重來；每個人的順序不一樣，同一個人下一趟接著往下排（RULINGS 678–681）。
+- 強度只看第幾場，二十位同一套數字；不同的是名字、只收哪類唱片、台詞、長相、聲音。
+- 還沒打贏過傳說藏家的人，第一位固定高帽先生。改版前開打的那一趟，這一輪照舊，下一輪才換人。
+- 開打前畫面多「傳說藏家」籤與「只收：…」。
+- v210（冷門流第 5 張，見下一條）沒有單獨上線，跟這版一起。
+- 主要檔案：`game-lab/{guests,engine,ui,content}.js`、`test/engine.test.mjs`（第 91 節）、`tests/e2e-gen.mjs`、`index.html`（?v=211）。
+- 驗證（v210、v211 一起跑）：引擎 91 節 3,081,152 項 0 失敗；教學走法 326,379 項 0 失敗；畫面測試 35 組全過，其中兩項先沒過、查完改測試：`e2e-wear` #1（卡池換了一張，固定種子那一手只扣 2 點，輕的停頓本來就短，門檻照輕重分）、`e2e-v17` #18（自動玩不會洗片，那個種子把唱片播壞打不贏；v209 與這版各跑十個種子都是九贏一輸，難度沒變，改用打得贏的種子）。二十位抽十二位逐位看開打前畫面（390×664、360×640）：名字、「只收：…」都在，不捲動。
+
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v210：冷門流第 5 張換成《Eureka》
+
+- 店主不要教學第 6 手出現「剋」，重挑第 5 張：佐藤博《Awakening》→ Jim O'Rourke《Eureka》（經典 4、冷門 3、硬蕊 2）。《Awakening》照樣在 CITY POP 箱買得到（RULINGS 676；672 作廢）。
+- 這一格以後要換，星數限「經典 5、冷門 1–4」或「經典 4、冷門 3」。
+- 序章沒打完的存檔讀檔時自動換成新的；打完的照原本玩。
+- 核心 391＋精選 4,666，總數 5,057 不變。重烤 `cards.js` 會動到 Satie《Vexations》等舊卡，這次只加《Eureka》一行（677）。
+- 主要檔案：`game-lab/{content,cards,cards-pool,bins}.js`、`cards-media.json`、`covers/orourke-eureka.jpg`、`tools/{deck-lists,pool-list,pitches,local-covers}.json`、`test/{engine,v12-t}.test.mjs`、`index.html`（?v=210）。
+- 驗證：見下一筆提交。
+
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v209：店主自己挑的開局五張
 
 - 店主在挑片網頁把三派開局五張逐格選完（RULINGS 667）：

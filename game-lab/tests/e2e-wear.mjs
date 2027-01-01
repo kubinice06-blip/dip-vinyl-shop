@@ -86,7 +86,7 @@ for (const [W, H] of SIZES) {
     await toDuel(page); const out = [];
     for (const win of [true, false]) {
       await rig(page, win); const i = await at(page, 'NM+'), a = await throwIt(page, i), wr = await C(page, () => window.__wr), k = times(wr.L), e = await engOf(page, a.id);
-      const ok = a.ok && (win ? a.h.toE > a.h.toP : a.h.toP > a.h.toE) && J(a.h.wear) === J({ from: 'NM+', g: 'NM' }) && k.first === 'NM+' && k.fin === 'NM' && a.h.stk === 'NM' && !a.h.line && a.h.n === 0 && a.h.fs >= 15 && a.h.in && e.cnd.g === 'NM' && e.q.g === 'NM' && k.flip - k.on >= 300 && k.end - k.flip <= 320 && k.ok - k.on <= 1100;
+      const ok = a.ok && (win ? a.h.toE > a.h.toP : a.h.toP > a.h.toE) && J(a.h.wear) === J({ from: 'NM+', g: 'NM' }) && k.first === 'NM+' && k.fin === 'NM' && a.h.stk === 'NM' && !a.h.line && a.h.n === 0 && a.h.fs >= 15 && a.h.in && e.cnd.g === 'NM' && e.q.g === 'NM' && k.flip - k.on >= (Math.max(a.h.toE, a.h.toP) >= 3 ? 300 : 240) /* 扣 1–2 點的輕一下，停頓本來就短（reveal9 的 lv） */ && k.end - k.flip <= 320 && k.ok - k.on <= 1100;
       out.push({ win, ok, 翻: k, wear: a.h.wear, 貼紙: a.h.stk, 引擎: e.cnd.g }); if (win) await shot(page, 1); await nextHand(page, W, H);
     }
     rec(1, out.every(x => x.ok) && !errs(page).length, out.every(x => x.ok) ? out.map(x => `${x.win ? '贏' : '輸'}：NM+ → NM；結果框出來 ${x.翻.flip - x.翻.on} ms 後翻、翻 ${x.翻.end - x.翻.flip} ms、▼ 在翻完後 ${x.翻.ok - x.翻.end} ms`).join('｜') : { out, e: errs(page) });
