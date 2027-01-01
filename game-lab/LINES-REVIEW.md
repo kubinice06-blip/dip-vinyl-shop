@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3891（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3892（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -3043,7 +3043,8 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・banAria | {a}這一手不准出 | 本規格新寫 | `v9.ace.ui.banAria` |
 | （畫面字）・cut | 拿走了 | 本規格新寫 | `v9.ace.ui.cut` |
 | （畫面字）・backAce | 7 星 | 本規格新寫 | `v9.ace.ui.backAce` |
-| （畫面字）・pick | 這張是你的名盤，一場幫你一次。 | 本規格新寫 | `v9.ace.ui.pick` |
+| （畫面字）・pick | 名盤絕招 | 本規格新寫 | `v9.ace.ui.pick` |
+| （畫面字）・once | 一場一次 | 本規格新寫 | `v9.ace.ui.once` |
 | （畫面字）・pickAb | {text} | 本規格新寫 | `v9.ace.ui.pickAb` |
 | （畫面字）・flip | 看穿他，翻到 B 面，再播一次。 | 本規格新寫 | `v9.ace.ui.flip` |
 | （畫面字）・flipOpen | 自己看穿他，翻到 B 面，再播一次。 | 本規格新寫 | `v9.ace.ui.flipOpen` |
@@ -3064,7 +3065,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・give.other | 下一趟開局選{fac}，就能帶這張。 | 本規格新寫 | `v9.ace.ui.give.other` |
 | （畫面字）・give.take | 收下 | 本規格新寫 | `v9.ace.ui.give.take` |
 | （畫面字）・give.lock | 還沒拿到。打贏傳說藏家，他會送一張。 | 本規格新寫 | `v9.ace.ui.give.lock` |
-| （畫面字）・give.always | 一直有 | 本規格新寫 | `v9.ace.ui.give.always` |
+| （畫面字）・give.always | {fac}加成 | 本規格新寫 | `v9.ace.ui.give.always` |
 | （畫面字）・swapTier | 換別派，老闆送的唱片也跟著換。 | 本規格新寫 | `v9.ace.ui.swapTier` |
 | （畫面字）・rule | 名盤不用出，一場播一次；看穿他，翻到 B 面再播一次。 | 本規格新寫 | `v9.ace.ui.rule` |
 | （畫面字）・ruleSpar | 名盤不用出，一場播一次。 | 本規格新寫 | `v9.ace.ui.ruleSpar` |
@@ -3218,11 +3219,11 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・hall | 經典 | 本規格新寫 | `v9.tal.ui.fac.axis.hall` |
 | （畫面字）・pearl | 冷門 | 本規格新寫 | `v9.tal.ui.fac.axis.pearl` |
 | （畫面字）・0 | 出硬蕊剋中就爆音 | 本規格新寫 | `v9.tal.ui.fac.root.heresy.0` |
-| （畫面字）・1 | 那一手扣{mul}倍 | 本規格新寫 | `v9.tal.ui.fac.root.heresy.1` |
+| （畫面字）・1 | 扣他{mul}倍 | 本規格新寫 | `v9.tal.ui.fac.root.heresy.1` |
 | （畫面字）・0 | 出過一次經典 | 本規格新寫 | `v9.tal.ui.fac.root.hall.0` |
-| （畫面字）・1 | 這場每次被扣，少扣 {cut} | 本規格新寫 | `v9.tal.ui.fac.root.hall.1` |
-| （畫面字）・0 | 出冷門剋中，存一次 | 本規格新寫 | `v9.tal.ui.fac.root.pearl.0` |
-| （畫面字）・1 | 下次他扣你，不算 | 本規格新寫 | `v9.tal.ui.fac.root.pearl.1` |
+| （畫面字）・1 | 這場每次被扣都少扣 {cut} | 本規格新寫 | `v9.tal.ui.fac.root.hall.1` |
+| （畫面字）・0 | 出冷門剋中他一次 | 本規格新寫 | `v9.tal.ui.fac.root.pearl.0` |
+| （畫面字）・1 | 下一次他扣你不算 | 本規格新寫 | `v9.tal.ui.fac.root.pearl.1` |
 | （畫面字）・tier | 第{k}層・樂歷 Lv {n} | 本規格新寫 | `v9.tal.ui.fac.tier` |
 | （畫面字）・one | 二選一 | 本規格新寫 | `v9.tal.ui.fac.one` |
 | （畫面字）・0 | 一 | 本規格新寫 | `v9.tal.ui.fac.kth.0` |
@@ -3336,7 +3337,7 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | （畫面字）・cut | 連出冷門，第二手少 {less} 星 | 本規格新寫 | `v9.tal.ui.fac.pay.cut` |
 | （畫面字）・flip | 用了這場就不再存 | 本規格新寫 | `v9.tal.ui.fac.pay.flip` |
 | （畫面字）・title | 副修 | 本規格新寫 | `v9.tal.ui.fac.sub.title` |
-| （畫面字）・what | 開局多選一派，拿它一直有的 | 本規格新寫 | `v9.tal.ui.fac.sub.what` |
+| （畫面字）・what | 開局多選一派，也拿它的加成 | 本規格新寫 | `v9.tal.ui.fac.sub.what` |
 | （畫面字）・none | 不選 | 本規格新寫 | `v9.tal.ui.fac.sub.none` |
 | （畫面字）・lock | 樂歷 Lv {n} | 本規格新寫 | `v9.tal.ui.fac.sub.lock` |
 | （畫面字）・rows | 用到第{k}層 | 本規格新寫 | `v9.tal.ui.fac.sub.rows` |

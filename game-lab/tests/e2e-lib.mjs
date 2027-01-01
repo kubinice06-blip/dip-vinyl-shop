@@ -94,6 +94,7 @@ async function serveFromDisk(ctx) {
 export async function newPage(browser, w, h, opts = {}) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: opts.dpr || 1, hasTouch: true, isMobile: true });
   if (process.env.LAB_ROOT) await serveFromDisk(ctx);
+  if (process.env.LAB_APP === '1') await ctx.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));   // LAB_APP=1：當成 iPhone 主畫面開的 App（整個畫面往下讓 28px，ui.js SAPP）
   const v9q = opts.v9 != null ? String(opts.v9) : V9_DEFAULT;                 // v9：見檔頭 V9_DEFAULT
   if (!V9_KEEP(v9q)) await ctx.addInitScript(v => {
     try {

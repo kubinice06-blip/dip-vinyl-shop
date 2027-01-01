@@ -62,6 +62,10 @@ html,body{margin:0;height:100%;background:var(--bg);overscroll-behavior:none;}
 body{color:var(--ink);font-family:var(--mono);font-size:13px;line-height:1.5;letter-spacing:.03em;overflow:hidden;
   -webkit-text-size-adjust:100%;text-size-adjust:100%;}
 #app{position:relative;max-width:430px;margin:0 auto;height:100vh;height:100svh;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;}
+/* iPhone 主畫面 App（ui.js SAPP）：上面 28px 讓給 iOS 那條毛玻璃；全螢幕的幾層也一起讓。門口那張畫＝上面接著夜空，不留白條 */
+html.sapp #app{margin-top:28px;height:calc(100vh - 28px);height:calc(100svh - 28px);}
+html.sapp .ce-veil,html.sapp .drawmask{padding-top:28px;box-sizing:border-box;} html.sapp .ce-veil .ce{height:calc(100dvh - 28px);} html.sapp .lb-modal{padding-top:38px;}
+html.sapp:has(.t22-bg):not(:has(.lb-page)),html.sapp:has(.t22-bg):not(:has(.lb-page)) body{background:#12142b;}
 button{font-family:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;font-size:inherit;letter-spacing:inherit;-webkit-appearance:none;appearance:none;border-radius:0;touch-action:manipulation;}
 button:disabled{cursor:default;}
 img{display:block;}
@@ -774,7 +778,7 @@ body.stage-wait .lb-panel.title .lb-btn{pointer-events:none;opacity:.55;}   /* �
 .lb-dqopt .sub.f12{font-size:12px;letter-spacing:.03em;}
 .lb-dqopt.ask{border-color:#f0a35e;}.lb-dqopt.ask .sub{color:#ffb878;font-weight:700;}   /* v143：這一顆要按兩次（「到這裡就好」），第一下之後 */
 .lb-top .ti.skip{transition:opacity .15s;}.lb-top .ti.skip.off{opacity:.3;}   /* v143：正在挑選項，⏩ 沒有作用 */
-html.v9c #app:has(#panel>.lb-sheet:not(.tutintro)) .lb-top .ti.skip,html.v9c #app:has(.ec-drawer) .lb-top .ti.skip{opacity:.3;}   /* 挑帶來的唱片、特價三張：同一件事（老闆在講相剋那幾頁，⏩ 有作用） */
+html.v9c #app:has(#panel>.lb-sheet:not(.tutintro)) .lb-top .ti.skip,html.v9c #app:has(.ec-drawer) .lb-top .ti.skip{opacity:0;pointer-events:none;}   /* 挑帶來的唱片、特價三張：同一件事（老闆在講相剋那幾頁，⏩ 有作用） */
 .lb-dqnote{margin:0 0 1px;font-size:12px;line-height:1.4;letter-spacing:.02em;color:#ffb27a;}
 .lb-dqnote.why{color:rgba(255,255,255,.86);}
 /* v143 審查：輸了的選單在矮螢幕放不下時，照順序收（ui.js squeezeMenu）；三顆都還是 44 高 */
@@ -2167,10 +2171,12 @@ html.v9c .drawcard .v8line.first{color:var(--ink);}   /* 紅只給硬蕊 */
 .lb-ct .acex .al.one.ab10{font-size:12px;line-height:17px;color:#333;white-space:nowrap;}
 .lb-sheet.acepick .note.detail.ten{margin-top:8px;font-size:13px;line-height:1.55;color:#333;}
 .lb-sheet.acepick .note.detail.ten .wh{display:block;font-size:14px;line-height:1.5;color:var(--ink);}
-.lb-sheet.acepick .note.detail.ten .ab{display:block;}
+.lb-sheet.acepick .note.detail.ten .ab{display:block;margin-top:3px;font-size:14px;line-height:1.5;color:var(--ink);}
+.lb9{flex:none;padding:0 5px;border:1.5px solid currentColor;font:700 12px/17px var(--zh);white-space:nowrap;}
+.sg9{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;color:var(--ink);}.sg9 .lb9{color:var(--gold-ink);}.sg9 .nm{flex:none;font:900 17px/23px var(--zh);}.sg9 .or{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;margin-left:-4px;font:400 13px/20px var(--zh);color:var(--cream-ink);}.sg9 .one{flex:none;margin-left:auto;font-size:12px;color:var(--gray2);}
 .lb-sheet.acepick .note.detail.ten .ab b{color:var(--cream-ink,#5a4a10);}
 .lb-sheet.acepick .note.detail.ten .aw9{display:flex;align-items:flex-start;gap:7px;margin-top:5px;color:var(--ink);}
-.aw9>b{flex:none;padding:0 5px;border:1.5px solid var(--ink);font:700 12px/17px var(--zh);}.aw9>span{flex:1;min-width:0;text-wrap:balance;}.aw9 .nw{white-space:nowrap;}
+.aw9>span{flex:1;min-width:0;text-wrap:balance;}.aw9 .nw{white-space:nowrap;}
 .lb-sheet.acepick .note.detail.ten .fp{display:flex;align-items:center;margin-top:3px;font-size:12px;color:var(--gray2);}
 /* 老闆送的那五張：一頁看得完（封面小一點，名字與星數同一行、一句話最多兩行） */
 .lb-recs.five{gap:7px;}

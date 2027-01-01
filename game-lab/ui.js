@@ -50,6 +50,8 @@
   // v6 試玩捷徑（店主 11-28）：預覽站（*.pages.dev）或本機網址帶 ?try=1 才有左上角「試玩」小鈕（?try=0 關）；正式站 dipvinyl.tw 帶 ?try=1 也看不到、不動存檔（tryKit）
   var TRY = QS['try'] !== '0' && (function () { try { var h = W.location.hostname || ''; return /\.pages\.dev$/i.test(h) || (QS['try'] === '1' && !/(^|\.)dipvinyl\.tw$/i.test(h)); } catch (_) { return false; } })();
   var FAST = QS.fast === '1';
+  // 從 iPhone 主畫面開的 App（店主 2027-01-01 截圖「上面那一排糊糊的點不到」）：iOS 在狀態列下緣多蓋一條毛玻璃，標題列整排糊掉；只有這個模式整個畫面往下讓一截（style.css html.sapp），瀏覽器照舊。同 dip-tune.js .tune-app
+  var SAPP = 0; try { if (W.navigator.standalone === true) { SAPP = 28; W.__dipSapp = SAPP; D.documentElement.classList.add('sapp'); } } catch (_) {}
   var ZH = { c: '經典', o: '冷門', h: '硬蕊' }, ZH1 = { c: '經', o: '冷', h: '硬' };
   var ATTRS = ['c', 'o', 'h'];
   var TIERS = ['hall', 'pearl', 'heresy'];
@@ -2726,7 +2728,7 @@
     var SQ = ['sq1', 'sq2', 'sq3', 'sq4'];
     function squeezeMenu(o) {
       if (!T10 || !UI.stage || typeof UI.stage.camCssH !== 'function') return;
-      var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight, sn = o.noteShort && qs('.lb-dqnote.worn', menu);
+      var vh = rwVh(), sn = o.noteShort && qs('.lb-dqnote.worn', menu);
       SQ.forEach(function (k) { dq.classList.remove(k); });
       SQ.some(function (k) {
         var need = naturalH(dq) + 20, h = 0; try { h = UI.stage.camCssH('full', { panelMin: need + 10, screen: 'scene' }) || 0; } catch (e) { console.error(e); }
@@ -3102,7 +3104,7 @@
   }
   // 面板內容比 reward 鏡頭留的高：量出來要多高，舞台就收到放得下（最多讓到可視高的 72%）；放不下整間店就收成對決那條（人都還在畫面裡）
   function roomForSheet(s) {
-    var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight;
+    var vh = rwVh();
     var nat = Math.ceil(naturalH(s) + 4), need = Math.min(Math.round(vh * 0.72), Math.max(260, nat));
     if (UI.camName === 'full' && floorRoom(need)) return;
     UI.sheetNeed = need; floorSoon();               // 地板讓到 0 還不夠：鏡頭收；地板不能再把讓出來的高補回去（不然面板還是一樣矮）
@@ -3322,7 +3324,7 @@
             '<button type="button" class="p12i" data-a="i" aria-label="' + esc(P12U('aceInfo', { album: c.album })) + '"><i aria-hidden="true">i</i></button></div>' +
             '<button type="button" class="acex"' + (lk ? ' aria-disabled="true"' : '') + '><span class="tt"><span class="' + ax + '">' + esc(C.aceTitle[t]) + '</span>' + (NB[t] && !lk ? '<span class="nbtag ' + t + '">' + esc(NB[t]) + '</span>' : '') + '</span>' +
             '<span class="wh"><span class="ar1">' + esc(c.artist) + '</span><span class="al1">' + esc('《' + c.album + '》') + '</span></span>' +
-            (lk ? '<span class="al one lockt">' + lockIcon(11) + esc(TU('aceLocked')) + '</span>' : '<span class="al one ab10">' + esc(ab10(t).short || '') + '</span>') + '</button></div>';
+            (lk ? '<span class="al one lockt">' + lockIcon(11) + esc(TU('aceLocked')) + '</span>' : '<span class="al one ab10">' + esc(ab10(t).name || ab10(t).short || '') + '</span>') + '</button></div>';
           return tileHTML(c, { sel: t === sel, cls: lk ? 'locked' : '', stars: false, text: false, badge: false, data: 'data-tier="' + t + '"' + (lk ? ' data-locked="1"' : ''),      // 名號寫在下面那行，封面角不再蓋標（V13：異端標蓋住 SWANS）
             extra: (lk ? '<span class="lockov" aria-hidden="true">' + lockIcon(22) + '</span>' : '') +
               (NB[t] && !lk ? '<span class="nbtag ' + t + '">' + esc(NB[t]) + '</span>' : '') +
@@ -3348,8 +3350,8 @@
         var gl = (C.aceGloss || {})[sel];   // 括號裡白話講這軸 7 星是什麼（店主 11-12）
         if (ten) {                                      // v10：是什麼、會做什麼、挑了就定下初始流派
           var A10 = ab10(sel);
-          det.innerHTML = '<b class="wh">' + esc(AT('pick')) + '</b><span class="ab">' + esc(AT('pickAb', { name: '\u0001', text: aceDoes(A10) })).replace('\u0001', '<b>' + esc(A10.name || '') + '</b>') + '</span>' +
-            (aceAlways(sel) ? '<span class="aw9"><b>' + esc(GV('always')) + '</b><span>' + t9Nw(aceAlways(sel)) + '</span></span>' : '') +
+          det.innerHTML = '<span class="sg9"><b class="lb9">' + esc(AT('pick')) + '</b><b class="nm">' + esc(A10.name || '') + '</b>' + srcTx(A10) + '<span class="one">' + esc(AT('once')) + '</span></span><span class="ab">' + esc(AT('pickAb', { name: '\u0001', text: aceDoes(A10) })).replace('\u0001', '<b>' + esc(A10.name || '') + '</b>') + '</span>' +
+            (aceAlways(sel) ? '<span class="aw9"><b class="lb9 ' + ax + '">' + esc(GV('always', { fac: C.aceTitle[sel] || '' })) + '</b><span>' + t9Nw(aceAlways(sel)) + '</span></span>' : '') +
             (fresh ? '<span class="lockt fp">' + lockIcon(11) + esc(TU('firstPickNote')) + '</span>' : '');
           return;
         }
@@ -3449,7 +3451,7 @@
       //   讓不出來、面板捲 13 px＝跟 apexPickPanel 的 fit() 一樣收成對決那條（面板照內容高）
       function fit() {
         roomForSheet(s);
-        var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight, nat = Math.ceil(naturalH(s) + 4);
+        var vh = rwVh(), nat = Math.ceil(naturalH(s) + 4);
         if (UI.camName !== 'strip' && vh - 32 - nat < 240) cam('strip', 'reward', 380, null, nat);
       }
       function pick(t, quiet) {
@@ -3749,7 +3751,7 @@
     var A = ace10() && c && c.tier && !c.wall ? aceAbOf(c.id, 1) : null;
     return A ? { flow: (C.aceTitle || {})[c.tier] || '', a: (C.aceAxis || {})[c.tier] || 'c', tx: A.short || A.name || '', story: aceStory(c.id) } : null;
   }
-  // 每一派「一直有」的那兩句（點天賦的那一套開著才有）：回一行「出硬蕊剋中就爆音，那一手扣兩倍」
+  // 每一派的流派加成那兩句（點天賦的那一套開著才有）：回一行「出硬蕊剋中就爆音，扣他兩倍」
   function aceAlways(t) {
     var V = t9View(t), L = ((talUi().fac || {}).root || {})[t] || []; if (!V) return '';
     return L.map(function (x) { return fill(x, t9X(V.base)); }).join('，');
@@ -3887,7 +3889,7 @@
       //   說明三行、換派灰字一行的高在 CSS 先留好（點別張、切分頁不長高）；萬一還是比面板高（字型沒載到、字很長），再量一次讓高（審查 11-16：原本只在打開時量一次）
       function fit() {
         roomForSheet(s);
-        var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight, nat = Math.ceil(naturalH(s) + 4);
+        var vh = rwVh(), nat = Math.ceil(naturalH(s) + 4);
         if (UI.camName !== 'strip' && vh - 32 - nat < 240) cam('strip', 'reward', 380, null, nat);
       }
       function refit() { if (s.parentNode && s.scrollHeight > s.clientHeight + 1) fit(); }
@@ -3951,7 +3953,7 @@
       if (okb) try { okb.focus({ preventScroll: true }); } catch (_) {}
       function rootRow() {                                // 這一派一直有什麼＋（開局）去點天賦
         var V = t9View(tier), tx = aceAlways(tier), go = o.start && V && V.rows.some(function (R) { return R.open; });
-        rt.hidden = !tx; rt.innerHTML = tx ? '<b>' + esc(GV('always')) + '</b><span>' + t9Nw(tx) + '</span>' + (go ? '<button type="button" class="lb-btn sm" data-a="tal">' + esc(TL('tab')) + (t9Can(V) ? '<i class="cx-dot" aria-hidden="true"></i>' : '') + '</button>' : '') : '';
+        rt.hidden = !tx; rt.innerHTML = tx ? '<b>' + esc(GV('always', { fac: C.aceTitle[tier] || '' })) + '</b><span>' + t9Nw(tx) + '</span>' + (go ? '<button type="button" class="lb-btn sm" data-a="tal">' + esc(TL('tab')) + (t9Can(V) ? '<i class="cx-dot" aria-hidden="true"></i>' : '') + '</button>' : '') : '';
       }
       function renderGrid() {
         var L = ids(tier); grid.classList.toggle('n6', L.length > 10);                                            // 舊存檔多一張以前帶過的（'77 Live）：一排六張
@@ -5670,7 +5672,7 @@
   }
   // 盤面最終高度：螢幕高 − 頂欄 − 橫條（舞台 strip 鏡頭的 CSS 高）
   function stripCssH() {
-    var st = UI.stage, vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight;
+    var st = UI.stage, vh = rwVh();
     if (!st) return vh < 600 ? 84 : 120;
     try {
       if (typeof st.camCssH === 'function') { var hh = st.camCssH('strip'); if (hh > 40) return hh; }   // strip 的 grow：高螢幕橫條往上長（整合版面 c）
@@ -6417,7 +6419,7 @@
   }
   // 領獎那個鏡頭：面板最多多高／要這麼高鏡頭停下來實際多高／開過去（結算頁、送名盤那一頁共用）
   function rwH(need) { var h = 0; try { h = UI.stage.camCssH(UI.rwS ? 'rewardS' : 'reward', { panelMin: need, screen: 'reward' }) || 0; } catch (_) {} return h; }
-  function rwVh() { return W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight; }
+  function rwVh() { return (W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight) - SAPP; }
   function rwMax() {                                                      // 整間店那個鏡頭縮到最矮時，面板有多高（375×548 約 309、393×671 約 422）
     var vh = rwVh(), h = 0;
     for (var pm = Math.round(vh * 0.72); pm > 260; pm -= 6) { h = rwH(pm); if (h && vh - 32 - h >= pm - 3) return Math.floor(vh - 32 - h); }
@@ -6568,7 +6570,7 @@
   };
   // 領獎面板（舊的挑唱片、戰利品列、寶箱）：面板量出來要多高，舞台就收到放得下（最多讓到可視高的 72%）：收這張的鈕不被底下那條蓋住
   function fitRewardSheet(s) {
-    var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight;
+    var vh = rwVh();
     var needOf = function () { return Math.min(Math.round(vh * 0.72), Math.max(260, Math.ceil(naturalH(s) + 4))); }, needR;
     s.classList.remove('fit1', 'fit2', 'fit3'); needR = needOf();
     // v143（新牌桌）：店面收到最矮（鏡頭有下限，375×548 約 207）還是放不下＝先收「點封面…」那行灰字，再把封面縮一點，最後才不寫藝人；「收這張」不能被底下那條蓋住
@@ -8047,7 +8049,7 @@
   //   nightFits＝來客畫面這一塊現在擺不擺得下（量不到＝當作擺得下）
   function nightFits(box) {
     var st = UI.stage; if (!st || typeof st.camCssH !== 'function') return true;
-    var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight, nat = naturalH(box), sh = 0;
+    var vh = rwVh(), nat = naturalH(box), sh = 0;
     try { sh = st.camCssH(box.mini20 ? 'night' : 'night0', { screen: 'map', panelMin: Math.max(170, Math.ceil(nat + 6)) }); } catch (e) { console.error(e); return true; }
     return !(sh > 0) || 32 + sh + nat <= vh + 0.5;
   }
@@ -8767,7 +8769,7 @@
     var k = html.indexOf('</div>'), hd = k >= 0 && /^<div class="hd">/.test(html);
     // 修正棒 11-22（審查：375×548 多一行 16 px → 面板超過橫條門檻、店景收成 79 px）：矮螢幕（< 600）改寫在標題列右邊（換掉「包包 n 張」那格、一行省略），
     //   全句放讀屏字；高的照舊標題下一行全句
-    var vh = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight;
+    var vh = rwVh();
     if (hd && vh < 600 && WR('gotShort')) {
       var chip = '<span class="sub lb-worn s' + (dk ? ' dk' : '') + '" data-tut="worn" role="note" aria-label="' + esc(full.join('。')) + '">' + esc(dk ? dk.s : w.map(function (x) { return WR('gotShort', { album: card(x.id).album, n: x.n | 0 }); }).join('、')) + '</span>';
       var h0 = html.slice(0, k), re = /<span class="sub">[^<]*<\/span>/;
@@ -12007,7 +12009,7 @@
         liveNode: function () { var o = careerLiveOf(save.run); if (!o) return null; var d = el('div', '', o.html).firstChild; careerLiveBind(d, o); return d; },   // v12：市集回攤位時重算樂歷那行
         nine: function () { return ace10(); },                     // v12：新牌桌那一邊（?v9=0＝false＝舊畫面一個字都不動）
         stg: stg, stgP: stgP, cam: cam, sheet: function (html, cls) { return sheet(html, cls); }, closeSheet: closeSheet, room: roomForSheet,
-        naturalH: naturalH, vh: function () { return W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight; },
+        naturalH: naturalH, vh: function () { return rwVh(); },
         say: function (id, t, ms) { stageSay(id, t, id === 'o' ? 'owner' : null, ms); }, toast: toast, sfx: function (n, o) { sfx(n, o); },
         // v12（MERGED 37）：「從哪裡開始？」的說明。新開的這一趟是新牌桌才給；shut＝選的這一階打贏本來就會開下一階（從太後面開局不算，要先講）
         cp12: function () { if (!rx9()) return null; var T = trialNow(); return { shut: T.open > 0 && T.pick === T.open && T.open < trialTiersNow().length }; },
@@ -12549,7 +12551,7 @@
   function svhFallback() {
     var ok = false; try { ok = !!(W.CSS && CSS.supports && CSS.supports('height', '100svh')); } catch (_) {}
     if (ok) return;
-    var fit = function () { var a = app(); if (!a) return; var h = W.visualViewport ? Math.min(W.innerHeight, W.visualViewport.height) : W.innerHeight; if (h > 0) a.style.height = Math.round(h) + 'px'; };
+    var fit = function () { var a = app(); if (!a) return; var h = rwVh(); if (h > 0) a.style.height = Math.round(h) + 'px'; };
     fit(); W.addEventListener('resize', fit); if (W.visualViewport) W.visualViewport.addEventListener('resize', fit);
   }
   function configTut() {
