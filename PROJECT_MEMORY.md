@@ -1,10 +1,10 @@
 # dip vinyl 專案備忘錄
 
-## 2027-01-01｜dip-vinyl-shop（雲端分支）｜最有名的 500 張：第 51–150 張簡介上線
+## 2027-01-01｜dip-vinyl-shop（雲端分支）｜最有名的 500 張：第 51–250 張簡介上線
 
 - 店主：「好可以 然後分批修改」。照前 50 張通過的做法（從原稿改、第一句單獨念就懂、榜單數字最多一個、聽感要有樂評依據）分批做，每批 50 張，主線逐張讀過才上線。
-- 51–100（`rows/b02.json`）、101–150（`rows/b03.json`＋`b03b.json`）已上線。主線改的張數與年份待查的卡記在 `notes.md`「分批上線」。
-- 主要檔案：`batch-progress/desc-top500-20261231/`（`out/g03`–`g06`、`rows/`、`tools/ship.sh`、`tools/page.py`、`page/index.html` 對照頁）、`batch-progress/desc-plain-20261224/kv-before-top-b0*.json`（還原用）、5 份 onboarding manifest。
+- 51–100（`rows/b02.json`）、101–150（`rows/b03.json`＋`b03b.json`）、151–200（`rows/b04.json`）、201–250（`rows/b05.json`）已上線。主線改的張數與年份待查的卡記在 `notes.md`「分批上線」。
+- 主要檔案：`batch-progress/desc-top500-20261231/`（`out/g03` 起、`rows/`、`tools/ship.sh`、`tools/page.py`、`page/index.html` 對照頁）、`batch-progress/desc-plain-20261224/kv-before-top-b0*.json`（還原用）、5 份 onboarding manifest。
 - 驗證：機器檢查沒有硬傷；KV 回讀與前台逐張比對。
 
 ### 2026-12-31｜dip-vinyl-shop｜最有名的 500 張：前 50 張簡介改完上線
