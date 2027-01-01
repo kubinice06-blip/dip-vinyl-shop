@@ -148,7 +148,7 @@ for (const [W, H] of SIZES) {
     await waitScreen(page, 'night'); await sleep(700); await C(page, () => { window.DipLabUI.openRules(); }); await sleep(900);
     let q = await C(page, () => ({ t: document.body.innerText.replace(/\s+/g, ' '), n: [...document.querySelectorAll('.cndlad .cnd')].map(x => x.dataset.g).join(' '), sc: document.scrollingElement.scrollHeight - innerHeight }));
     if (!q.n) { await C(page, () => { const e = [...document.querySelectorAll('button')].find(x => /規則|怎麼玩|\?/.test(x.innerText) && x.getBoundingClientRect().width > 2); if (e) e.click(); }); await sleep(900); q = await C(page, () => ({ t: document.body.innerText.replace(/\s+/g, ' '), n: [...document.querySelectorAll('.cndlad .cnd')].map(x => x.dataset.g).join(' '), sc: document.scrollingElement.scrollHeight - innerHeight })); }
-    rec(9, /VG 起最高的少 1 星，FAIR 再出就壞/.test(q.t) && /片況/.test(q.t) && q.n === 'NEW NM+ NM VG+ VG FAIR' && !/聽膩/.test(q.t) && q.sc <= 1 && !errs(page).length, { 階梯: q.n, 有片況: /片況/.test(q.t), 有聽膩: /聽膩/.test(q.t), 捲: q.sc, 錯: errs(page) });
+    rec(9, /VG 起少 1 星，FAIR 再出就壞/.test(q.t) && /片況/.test(q.t) && q.n === 'NEW NM+ NM VG+ VG FAIR' && !/聽膩/.test(q.t) && q.sc <= 1 && !errs(page).length, { 階梯: q.n, 有片況: /片況/.test(q.t), 有聽膩: /聽膩/.test(q.t), 捲: q.sc, 錯: errs(page) });
   } finally { await ctx.close(); } }
 
   if (want(13)) { for (const [nm, v9, patch] of [['聽膩的一趟', '1', 'if (r.cond) throw new Error("這一趟不該有片況"); r.wear = r.wear || {}; r.bag.forEach((id, k) => { r.wear[id] = { n: k % 3 ? 0 : 1, g: k % 2 ? 4 : 0 }; });'], ['?v9=0', '0', '']]) { const { ctx, page } = await open(W, H, { patch, cond: false }, v9 === '0' ? '&v9=0' : '', v9); try {
@@ -230,7 +230,7 @@ for (const [W, H] of SIZES) {
     let btn = null; for (let k = 0; k < 4 && !btn; k++) { if (at) await page.touchscreen.tap(at[0], at[1]); await sleep(1400); btn = await C(page, () => { const e = document.querySelector('[data-a=owash]'); return e && e.innerText.replace(/\s+/g, ' ').trim(); }); }
     await sleep(500); await tap(page, '[data-a=owash]'); await until(page, () => document.querySelector('.ec-wnone')); await sleep(900);
     const q = await C(page, () => { const D = document.querySelector('.ec-drawer'); return D && { tx: D.innerText.replace(/\s+/g, ' '), six: [...D.querySelectorAll('.cndlad .cnd')].map(x => x.textContent.trim()).join(' '), over: D.scrollHeight - D.clientHeight }; }); await tap(page, '.ec-foot button'); const cl = await until(page, () => !document.querySelector('.ec-drawer')); await look(page, '還不用洗');
-    rec(20, btn === '洗片 還不用洗' && q && /一張 \$400/.test(q.tx) && /再來洗不動/.test(q.tx) && /出到 VG 就有雜音/.test(q.tx) && q.six === 'NEW NM+ NM VG+ VG FAIR' && q.over <= 1 && cl && !errs(page).length, { 選單: btn, 頁: q, 關得掉: !!cl, 錯: errs(page) });
+    rec(20, btn === '洗片 還不用洗' && q && /一張 \$400/.test(q.tx) && /之後洗不動/.test(q.tx) && /出到 VG 就有雜音/.test(q.tx) && q.six === 'NEW NM+ NM VG+ VG FAIR' && q.over <= 1 && cl && !errs(page).length, { 選單: btn, 頁: q, 關得掉: !!cl, 錯: errs(page) });
   } finally { await ctx.close(); } }
 
   if (want(21)) { const { ctx, page } = await open(W, H, { pos: 9, patch: 'r.shop.bargainPicked = true;' }), out = []; try {
@@ -475,7 +475,7 @@ for (const [W, H] of SIZES) {
       } finally { await ctx.close(); } }
     { const { ctx, page } = await open(W, H, { pos: 3, level: 3, seen: { tip_v8tag: false }, patch: 'r.shop.bargainPicked = true;' }); try {   // 領獎第一次看到唱片籤
         await toDuel(page); await sleep(900); await C(page, () => { window.__lab.run.duel.p.plays = {}; window.__lab.forceWin(); }); await L39(page); let q = null;
-        for (let i = 0; i < 3 && !q; i++) { await tap(page, '.lt-c', i).catch(() => {}); await sleep(1000); q = await C(page, () => { const t = [...document.querySelectorAll('.tut-bub')].find(e => e.offsetWidth && /打起來/.test(e.innerText)); if (!t) return null; const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), Y = []; let tx = ''; while (w.nextNode()) { const n = w.currentNode; for (let i = 0; i < n.data.length; i++) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const b = g.getBoundingClientRect(); if (!b.width || !/這種小籤|打起來不一樣/.test(n.data)) continue; tx += n.data[i]; if (!Y.some(y => Math.abs(y - b.top) < 6)) Y.push(b.top); } } return [tx, Y.length]; }); }
+        for (let i = 0; i < 3 && !q; i++) { await tap(page, '.lt-c', i).catch(() => {}); await sleep(1000); q = await C(page, () => { const t = [...document.querySelectorAll('.tut-bub')].find(e => e.offsetWidth && /小籤/.test(e.innerText)); if (!t) return null; const w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), Y = []; let tx = ''; while (w.nextNode()) { const n = w.currentNode; for (let i = 0; i < n.data.length; i++) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); const b = g.getBoundingClientRect(); if (!b.width || !/有小籤的|有特殊效果/.test(n.data)) continue; tx += n.data[i]; if (!Y.some(y => Math.abs(y - b.top) < 6)) Y.push(b.top); } } return [tx, Y.length]; }); }
         o.唱片籤那句 = q; if (!q || q[1] !== 1 || errs(page).length) ok = false;
       } finally { await ctx.close(); } }
     if (W <= 375) { const { ctx, page } = await open(W, H, { relics: ['sleeve'], patch: 'r.shop.bargainPicked = true;' }); try {   // 台上六張

@@ -2903,13 +2903,13 @@ export function ace10Problems(C, E) {
     const num = '一兩三四五'.split('');
     if (x.op === 'heal') ok(P.back ? x.text.includes(P.n + ' 到 ' + P.cap + ' 聲望') && P.cap > P.n : x.text.includes(P.n + ' 聲望'), w + '：text 的數字要＝params（' + JSON.stringify(P) + '）');
     if (x.op === 'deckCut') ok(x.text.includes(num[P.n - 1] + '張') && x.short === '拿走 ' + P.n + ' 張', w + '：text／short 的張數要＝params.n（' + P.n + '）');
-    if (x.op === 'deckCut') ok(P.each ? x.text.includes('每張再扣他 ' + P.each + ' 聲望') : P.hit ? x.text.includes('扣 ' + P.hit + ' 聲望') : !/聲望/.test(x.text), w + '：text 寫的扣幾聲望要＝params.hit／each（' + (P.hit | 0) + '／' + (P.each | 0) + '）');
-    ok(P.pay ? x.text.startsWith('先付 ' + P.pay + ' 聲望，') : !/付/.test(x.text), w + '：text 開頭要寫「先付幾聲望」（跟 params.pay ' + (P.pay | 0) + ' 一樣）');
+    if (x.op === 'deckCut') ok(P.each ? x.text.includes('每張再扣 ' + P.each + ' 聲望') : P.hit ? x.text.includes('扣 ' + P.hit + ' 聲望') : !/聲望/.test(x.text), w + '：text 寫的扣幾聲望要＝params.hit／each（' + (P.hit | 0) + '／' + (P.each | 0) + '）');
+    ok(P.pay ? x.text.startsWith('付 ' + P.pay + ' 聲望，') : !/付/.test(x.text), w + '：text 開頭要寫「付幾聲望」（跟 params.pay ' + (P.pay | 0) + ' 一樣）');
     if (x.op === 'crit') ok(P.mult === 2 && x.text.includes('兩倍'), w + '：text 的倍數要＝params.mult');
     if (x.op === 'duo' && P.cap) ok(x.text.includes('最多 ' + P.cap + ' 星'), w + '：text 要寫最多幾星（' + P.cap + '）');
-    const say9 = { boom: () => ['爆音', '兩倍'], streak: () => ['補回 ' + P.n + ' 聲望'], revenge: () => ['每少 ' + P.per, '最多 ' + P.cap + ' 星'], loan: () => ['先拿 ' + P.n + ' 聲望', '還 ' + P.back], capIn: () => ['接下來' + num[P.k - 1] + '手', '最多扣你 ' + P.n],
-      regen: () => ['補回 ' + P.n + ' 聲望'], ghost: () => ['接下來' + num[P.k - 1] + '手'], mark: () => ['接下來' + num[P.k - 1] + '手'], shut: () => ['接下來' + num[P.k - 1] + '手'], guest: () => ['抽' + num[P.n - 1] + '張'].concat(P.star ? ['多 ' + P.star + ' 星'] : []),
-      smash: () => ['兩倍'], sweep: () => ['每張扣他 ' + P.n].concat(P.all ? ['都掉一級'] : []), bet: () => [P.left ? '只剩 ' + P.left : '砍半', '扣你 ' + P.cost] }[x.op];
+    const say9 = { boom: () => ['爆音', '兩倍'], streak: () => ['補回 ' + P.n + ' 聲望'], revenge: () => ['每少 ' + P.per, '最多 ' + P.cap + ' 星'], loan: () => ['先拿 ' + P.n + ' 聲望', '還 ' + P.back], capIn: () => [num[P.k - 1] + '手內', '最多扣你 ' + P.n],
+      regen: () => ['補回 ' + P.n + ' 聲望'], ghost: () => [num[P.k - 1] + '手內'], mark: () => [num[P.k - 1] + '手內'], shut: () => [num[P.k - 1] + '手內'], guest: () => ['抽' + num[P.n - 1] + '張'].concat(P.star ? ['多 ' + P.star + ' 星'] : []),
+      smash: () => ['兩倍'], sweep: () => ['每張扣 ' + P.n].concat(P.all ? ['全降一級'] : []), bet: () => [P.left ? '只剩 ' + P.left : '砍半', '扣你 ' + P.cost] }[x.op];
     if (say9) for (const q of say9()) ok(x.text.includes(q), w + '：text 要寫「' + q + '」（跟 params ' + JSON.stringify(P) + ' 一樣）');
     if (x.op === 'smash') ok(P.mult === 2, w + '：text 寫兩倍，params.mult 要是 2');
     if (x.op === 'loan') ok(P.back < P.n, w + '：還的要比拿的少'); if (x.op === 'capIn') ok(x.short === '最多扣 ' + P.n, w + '：short 的數字要＝params.n');
