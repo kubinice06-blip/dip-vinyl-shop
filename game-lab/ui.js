@@ -1727,7 +1727,7 @@
   function sprHTML(key, size) { var v = v2svg(key, size || 96, 'full'); if (v) return v; var rows = sprRowsOf(key); return rows ? pix(rows, size || 96) : ''; }
   function headHTML(key, size) { var v = v2svg(key, size || 30, 'bust'); if (v) return v; var rows = sprRowsOf(key); return rows ? pix(rows.slice(0, 10), size || 30) : ''; }   // 頭＋肩
   function enemySpr(en) {
-    if (en && en.id === 'copycat' && v16r(save && save.run, 'up')) { var c = copySpec(en); if (c) return c; }   // v160 文青同好：每次都跟你穿一樣的上衣
+    if (en && (en.id === 'copycat' || en.key === 'copycat') && v16r(save && save.run, 'up')) { var c = copySpec(en); if (c) return c; }   // v160 文青同好：每次都跟你穿一樣的上衣
     return en ? (en.avatar || en.spr || 'e0') : 'e0';
   }
   // ---- v160 你身上穿什麼（C.v20；dev/v20/SPEC.md）：客人認得、文青同好照抄上衣、第一次打贏拿到他的東西
@@ -1739,15 +1739,17 @@
     var o = Object.assign({}, him); ['top', 'topColor', 'top2Color', 'pat', 'patColor', 'art'].forEach(function (k) { delete o[k]; if (me[k] != null) o[k] = me[k]; }); return CH.normalize(o);
   }
   // 他看你一眼：{ ok 穿到他喜歡的, key, say }。key 同一趟只講一次（穿到他喜歡的、印著他也帶的那張＝每一位都講）
+  //   現場生成的客人（guests.js）：照他是哪一類人（en.fam）
+  function famOf(id) { var en = C.enemies[id]; return en && en.fam || id; }
   function lookOf(r, id) {
     var V = V20(), s = V && mySpec(), CH = W.DipLabChars, X = W.DipLabCloset; if (!s) return null;
-    var L = V.like[id], O = V.odd, cov = s.art && X ? X.artId(s.art) : null, own = !!s.art && !cov, k = CH.LOCKS && CH.LOCKS[id];
+    var L = V.like[id], O = V.odd, cov = s.art && X ? X.artId(s.art) : null, own = !!s.art && !cov, k = CH.LOCKS && CH.LOCKS[famOf(id)];
     var ok = !!L && Object.keys(L.on).some(function (q) { return q === 'art' ? own : L.on[q].indexOf(s[q]) >= 0; }), key = null, say = '';
     if (cov && card(cov) && E.carries && E.carries(r, C, cov)) { key = 'cover:' + cov; say = fill(O.cover, { t: card(cov).album }); }
     else if (k && s[k.slot] === k.id) { key = 'own'; say = O.own; }
     else if (ok) { key = 'like'; say = L.say; }
     else {
-      var odd = id === 'copycat' ? 'copy' : own ? 'art' : s.hold === 'horn' ? 'horn' : s.hat === 'helmet' ? 'helmet' : s.hat === 'none' && s.hair === 'mohawk' ? 'mohawk' : s.hat === 'none' && s.hair === 'afro' ? 'afro' : s.eyes === 'tired' ? 'tired' : s.eyes === 'shut' ? 'shut' : null;
+      var odd = id === 'copycat' || (C.enemies[id] || {}).key === 'copycat' ? 'copy' : own ? 'art' : s.hold === 'horn' ? 'horn' : s.hat === 'helmet' ? 'helmet' : s.hat === 'none' && s.hair === 'mohawk' ? 'mohawk' : s.hat === 'none' && s.hair === 'afro' ? 'afro' : s.eyes === 'tired' ? 'tired' : s.eyes === 'shut' ? 'shut' : null;
       if (odd && (Array.isArray(r.lookSaid) ? r.lookSaid : []).indexOf(odd) < 0) { key = odd; say = O[odd]; }
     }
     return { ok: ok, key: key, say: say };
@@ -1761,7 +1763,7 @@
     persist(); return fresh ? x.say : '';
   }
   // 第一次打贏他：他的東西收進衣櫃（一直留著，不跟著這一趟）
-  function gotFrom(id) { var CH = W.DipLabChars, k = CH && CH.LOCKS && CH.LOCKS[id], c = k && closetOf(); if (!k || c.got[id]) return null; c.got[id] = 1; return { slot: k.slot, id: k.id }; }
+  function gotFrom(id) { id = famOf(id); var CH = W.DipLabChars, k = CH && CH.LOCKS && CH.LOCKS[id], c = k && closetOf(); if (!k || c.got[id]) return null; c.got[id] = 1; return { slot: k.slot, id: k.id }; }
   function got20View(g) {
     var CH = W.DipLabChars, s = mySpec(), L = CH && CH.LOCKS, k = L && Object.keys(L).filter(function (q) { return L[q].slot === g.slot && L[q].id === g.id; })[0]; if (!k || !s) return null;
     var n = Object.assign({}, s); n[g.slot] = g.id; if (g.slot === 'top') { delete n.art; delete n.pat; } if (g.slot === 'ear') n.hat = 'none';
@@ -2269,7 +2271,7 @@
   function closetOf() { var c = save.closet; if (!c || typeof c !== 'object') c = save.closet = {}; if (!c.got || typeof c.got !== 'object') c.got = {}; if (!Array.isArray(c.arts)) c.arts = []; return c; }
   function closetNow() {
     var c = closetOf(), r = save.run, seen = {};
-    return { got: c.got, caps: !!(E.v21Cfg && E.v21Cfg(C)), arts: c.arts.slice(0, 6), who: function (id) { return (C.enemies[id] || {}).name || ''; }, onArts: function (a) { closetOf().arts = a.slice(0, 6); persist(); },
+    return { got: c.got, caps: !!(E.v21Cfg && E.v21Cfg(C)), arts: c.arts.slice(0, 6), who: function (id) { var F = W.DipLabGuests && W.DipLabGuests.FAM; return (genUp() && F && F[id]) || (C.enemies[id] || {}).name || ''; }, onArts: function (a) { closetOf().arts = a.slice(0, 6); persist(); },
       covers: r && !r.over && r.bag ? r.bag.filter(function (id) { return !seen[id] && (seen[id] = 1); }).map(function (id) { var x = card(id) || {}; return { id: id, t: x.album || '', a: x.artist || '', src: coverAbs(x) }; }) : [] };
   }
   function openCharEdit(o) {
@@ -4899,6 +4901,21 @@
     var ks = Object.keys(Q); while (ks.length > 40) delete Q[ks.shift()];
     return n;
   }
+  // ---- 每次開局現場生成的客人（guests.js、C.gen；店主 2027-01-01「我要無限對手組合 每次開局都不一樣」）----
+  //   save.gen＝{ s 這個存檔的種子, n／e 一般客人／達人排到名單第幾位 }：新的一趟從上一趟排完的地方接著排＝連著開幾趟都是沒見過的人。?gen=0＝照原本那 8 位；?gen=數字、?seed=…、指定種子的試玩＝固定
+  function genUp() { return !!(C && C.gen && C.gen.on && C.guests && QS.gen !== '0'); }
+  function loveTx(en) { return en && en.gen && en.love && C.gen ? fill(C.gen.love, { x: en.love }) : ''; }
+  function genNext(k, no, fixed) {
+    if (!genUp()) return null;
+    if (QS.gen != null && /^\d+$/.test(QS.gen)) return { s: +QS.gen | 0, n: 0, e: 0 };
+    if (fixed) return { s: E.fnv1a32(k + '#' + no) | 0, n: 0, e: 0 };
+    var G = save.gen, last = save.run && save.run.gen ? save.run.round : save.runs.length ? E.roundOf(Math.max(1, save.runs[save.runs.length - 1].reached | 0)) : 1;
+    if (!E.genOk(G) || G.n > 4000) G = save.gen = { s: Math.floor(Math.random() * 2147483647), n: 0, e: 0 };
+    else { G.n += 3 * Math.max(1, last | 0); G.e += Math.max(1, last | 0); }
+    return { s: G.s, n: G.n, e: G.e };
+  }
+  // 改版前開的那一趟：手上這一輪打完，下一輪起換成現場生成的客人
+  function genOld(r, s) { if (!r.gen && r.v17 && s && genUp()) { if (!E.genOk(s.gen)) s.gen = { s: Math.floor(Math.random() * 2147483647), n: 0, e: 0 }; r.gen = { s: s.gen.s, n: s.gen.n, e: s.gen.e }; } }
   function createRun(o) {
     var k = o.seedKey || seedKey();                     // o.seedKey、o.runNo：試玩面板「v7」那一段指定這一趟的種子與第幾趟（色背與全關對照要同一位客人、翻面那一顆要換種子找局面）；平常沒給＝今天的、往下數
     // 種子（第二趟起；序章那一趟不挑）：只收擁有、不是頂點卡的（引擎再擋一次）；主站帶來的那張（save.bring）不用擁有，這一趟可以當種子
@@ -4938,6 +4955,7 @@
     if (o.v18 != null) nro.v18 = o.v18; else if (V18Q === '0') nro.v18 = false;
     if (o.v17 != null) nro.v17 = o.v17; else if (V17Q != null) nro.v17 = V17Q === '0' ? false : V17Q;   // v17（?v17=0；沒帶不加這欄＝照 C.v17）
     if (save.cat17 > 0) nro.cat = save.cat17;                                                          // 店貓跟你多熟：跟著存檔走，換一趟也記得
+    var gen0 = o.gen === false ? null : genNext(k, nro.runNo, !!(o.seedKey || UI.seedOverride || QS.seed)); if (gen0) nro.gen = gen0;   // 每次開局現場生成的客人
     if (UI.fac) nro.fac = true;                        // 第 D 波棒二（?fac=1；CONTRACT §1）：存進 run.fac（序章那場引擎自己不給；之後續玩照 run，不看網址）。旗標關時不加這欄
     // 第 D 波棒三（build3/CONTRACT §3）：派樹（?fac=1 才給；關樂歷＝{}）。沒點過樹＝{}（＝棒二的 ?fac=1）
     if (UI.fac && E.treeArgs && careerOk()) { try { nro.facTal = E.treeArgs(C, save.career, o.ace) || {}; } catch (e) { console.error(e); } }
@@ -7870,7 +7888,7 @@
       UI.out17 = true; L.slice(0, 4).forEach(function (e, j) { later(function () { stgP('walk', 's' + j, guestRoute('out'), 60).then(function () { hideActor('s' + j); }); }, 500 + j * 420); });
       setTimeout(function () { UI.out17 = false; stay17(); }, 6000 / speed()); return null;
     }
-    if (!E.STAY_K || !E.STAY_K[id] || L.length > 3) return null;
+    if (!E.stayKind || !E.stayKind(C, id) || L.length > 3) return null;
     UI.sat17 = L.length; return stgP('walk', 'f', ['stay' + (L.length + 1)], 54);
   }
   // 點到的是不是 v17 的東西 → true＝開了
@@ -8515,7 +8533,7 @@
   function luN() { return Math.max(1, ((E.luCfg ? E.luCfg(C) : C.lineup) || {}).n | 0 || 5); }
   function luMode() { return ((E.luCfg ? E.luCfg(C) : C.lineup) || {}).benchMode || 'worn'; }
   // 讀檔整理（SPEC-I §10 fixRun；validRun 之前）：上場鍵型別錯的修、不在包包的拿掉；開關關著＝這些鍵整組拿掉（退回現況）
-  function fixRun(r, s) { if (r && typeof r === 'object' && !Array.isArray(r) && Array.isArray(r.bag) && E.fixLineup) { try { if (E.dupSync) E.dupSync(C, r); E.fixLineup(r, C, { v16: V16Q == null ? true : V16Q, v17: V17Q == null ? true : V17Q, v18: V18Q == null ? true : V18Q, cat: ((s || save || {}).cat17 | 0) }); } catch (e) { console.error(e); } } }   // v16＝改版前開的那一趟也換成現在的畫面（engine move16；?v16=0 不換）
+  function fixRun(r, s) { if (r && typeof r === 'object' && !Array.isArray(r) && Array.isArray(r.bag) && E.fixLineup) { try { if (E.dupSync) E.dupSync(C, r); E.fixLineup(r, C, { v16: V16Q == null ? true : V16Q, v17: V17Q == null ? true : V17Q, v18: V18Q == null ? true : V18Q, cat: ((s || save || {}).cat17 | 0) }); genOld(r, s || save); } catch (e) { console.error(e); } } }   // v16＝改版前開的那一趟也換成現在的畫面（engine move16；?v16=0 不換）
   // 一張唱片的耐聽：left＝還剩幾格、n＝聽膩幾層
   function wearOf(r, id) {
     var W0 = (E.wearCfg ? E.wearCfg(C) : C.wear) || {}, G = Math.max(1, W0.grooves | 0), mx = Math.max(0, W0.maxLayers | 0);
@@ -9084,7 +9102,7 @@
     // 名字後面的籤、名字下面那行：達人／傳說藏家跟名字一樣就不寫；藏家寫他帶哪張、打贏解鎖哪一派（跟點頭像那張小卡同一套字）
     var tags = [], line = '', bc = P.cls === 'boss' && r.bossCard ? card(r.bossCard) : null;
     if (P.cls === 'elite') tags.push(TU('elite'));
-    if (P.title) line = TU('titleLine', { t: titleTx(P.title) });
+    if (P.title) line = TU('titleLine', { t: titleTx(P.title) }); else if (loveTx(en)) line = loveTx(en);
     if (P.cls === 'elite' && V16U('elite')) line = V16U('elite');
     if (bc) { var bt = E.tierOfApex ? E.tierOfApex(C, bc.id) : null, ch = choicesOf(r); line = [TU('bossCarry', { album: bc.album }), bt && r.unlock && ch.tiers.indexOf(bt) < 0 ? TU('bossUnlock', tierVars(bt)) : ''].filter(Boolean).join('，'); }
     var O = { name: en.name || '', spr: enemySpr(en), tags: tags.filter(function (t) { return t && t !== en.name; }), line: line, ace: en.boss && !giveOn() && r.bossCard && !isOwned(r.bossCard) ? r.bossCard : null, give: en.boss ? giveOf(r) : null };
@@ -9200,6 +9218,7 @@
   }
   // 客人的常聽頻率（v5 第六項第二期）：「常聽 ● 暴躁」（C.enemies[id].tune；顏色、名字照 C.tunes）。只上色、不進規則
   function guestTuneHTML(en) {
+    if (loveTx(en)) return '<div class="bl tn">' + esc(loveTx(en)) + '</div>';   // 現場生成的客人：愛聽什麼（他那副唱片就是照這個挑的）
     var T = C.tunes || {}, k = en && en.tune, col = T.colors && T.colors[k];
     if (!col) return '';
     return '<div class="bl tn" data-tune="' + esc(k) + '"><b>' + esc(T.guest || '') + '</b><i style="--tn:' + esc(col) + '" aria-hidden="true"></i>' + esc((T.names || {})[k] || '') + '</div>';
