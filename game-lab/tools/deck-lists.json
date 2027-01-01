@@ -1,5 +1,5 @@
 {
- "_doc": "keep_pool＝店主 11-13 殿堂禮物換成有名的之後、原本那兩張留在卡池（不再是禮物）；2026-12-10（v7 試玩回饋二：教學每一手出最高軸）再換下來的 Miles Davis《Cookin'》、Brian Eno《Ambient 1》、Magma《MDK》也留在這裡。gift_*＝老闆送的四張：2026-12-10 起可以同時在箱子裡（陳建年《大地》在 bin_tw、Ornette Coleman《This Is Our Music》在 bin_jazz、Ryoji Ikeda《1000 Fragments》在 bin_elec；engine drawLot 本來就不上包包裡的，bake-cards／check-covers 的箱子互斥不算禮物）。v4 牌組／箱子清單（SPEC-v4 §2.2.1、§4；FIXLIST 4／5 改成店主網站的十大類＋TW＋NEW＋門口牆 FEATURE／PICKS；v5 店面改版（店主 11-13）：POP 改 CITY POP、門口長櫃拆 INDIE ROCK／INDIE POP、BLUES 搬到窗下矮櫃，三個新區用子曲風規則 sub）。每張以 seed_cards.json 原字串 \"artist|album\" 列出；bake-cards.mjs 跳過 _ 開頭的鍵。_region＝卡片區域覆寫 {cardId: tw|jp|zh|xx}；_bins＝每一區 {label（名牌英文）, zh（點了掛的中文全名）, rule（上架規則，見 tools/check-covers.mjs ruleMisses）}；bin_<key>＝那一區的卡池（正面封面在 shops/dip.json，烘焙時讀進 bins.js 的 front）。 apex_trial＝頂點卡純輔助卡試做（?apex=1，2026-11-15）的 42 張頂點卡（三派各 15 張扣掉 ace_* 那 3 張；名單與能力在 content.js C.apexTrial）：tier 照 seed、星數照王牌烘（那軸 7、其他 1）、不用推薦語；engine trialPool 濾掉 tier，不進客人牌組、箱子、收音機。 bargain＝特價箱（2026-11-16 店主：每張最高星 ≤3、三軸加起來 ≤5；12 張，經／冷／硬三條各 4 張，峰值並列算兩色；名單同 content.js C.bargain.pool）；放在最後一組：新卡接在 cards.js 最後面。bargain_v4＝換下來的舊特價箱 9 張（舊存檔的包包、這一輪的特價箱可能還有，卡要留在 cards.js；content.js C.bargain.retired 照特價算價、不上架）。 三十張名盤（2026-12-30）：apex_trial 再加 11 張；_aux＝其中 7 張主站不是頂點卡、只在遊戲裡當名盤的 {卡片 id: 派}（主站卡池不動、不升等；烘成 aux: true）。Otha Turner 原本在 skip（二手店老闆），改當名盤，那一格換 Thomas Mapfumo《Gwindingwi Rine Shumba》（一樣 4/5/3；舊存檔裡的一般卡照 content.js C.movedIds 換過去）。",
+ "_doc": "keep_pool＝店主 11-13 殿堂禮物換成有名的之後、原本那兩張留在卡池（不再是禮物）；2026-12-10（v7 試玩回饋二：教學每一手出最高軸）再換下來的 Miles Davis《Cookin'》、Brian Eno《Ambient 1》、Magma《MDK》也留在這裡。gift_*＝老闆送的四張：2026-12-10 起可以同時在箱子裡（陳建年《大地》在 bin_tw、Ornette Coleman《This Is Our Music》在 bin_jazz、Ryoji Ikeda《1000 Fragments》在 bin_elec；engine drawLot 本來就不上包包裡的，bake-cards／check-covers 的箱子互斥不算禮物）。v4 牌組／箱子清單（SPEC-v4 §2.2.1、§4；FIXLIST 4／5 改成店主網站的十大類＋TW＋NEW＋門口牆 FEATURE／PICKS；v5 店面改版（店主 11-13）：POP 改 CITY POP、門口長櫃拆 INDIE ROCK／INDIE POP、BLUES 搬到窗下矮櫃，三個新區用子曲風規則 sub）。每張以 seed_cards.json 原字串 \"artist|album\" 列出；bake-cards.mjs 跳過 _ 開頭的鍵。_region＝卡片區域覆寫 {cardId: tw|jp|zh|xx}；_bins＝每一區 {label（名牌英文）, zh（點了掛的中文全名）, rule（上架規則，見 tools/check-covers.mjs ruleMisses）}；bin_<key>＝那一區的卡池（正面封面在 shops/dip.json，烘焙時讀進 bins.js 的 front）。 apex_trial＝頂點卡純輔助卡試做（?apex=1，2026-11-15）的 42 張頂點卡（三派各 15 張扣掉 ace_* 那 3 張；名單與能力在 content.js C.apexTrial）：tier 照 seed、星數照王牌烘（那軸 7、其他 1）、不用推薦語；engine trialPool 濾掉 tier，不進客人牌組、箱子、收音機。 bargain＝特價箱（2026-11-16 店主：每張最高星 ≤3、三軸加起來 ≤5；12 張，經／冷／硬三條各 4 張，峰值並列算兩色；名單同 content.js C.bargain.pool）；放在最後一組：新卡接在 cards.js 最後面。bargain_v4＝換下來的舊特價箱 9 張（舊存檔的包包、這一輪的特價箱可能還有，卡要留在 cards.js；content.js C.bargain.retired 照特價算價、不上架）。 三十張名盤（2026-12-30）：apex_trial 再加 11 張；_aux＝其中 7 張主站不是頂點卡、只在遊戲裡當名盤的 {卡片 id: 派}（主站卡池不動、不升等；烘成 aux: true）。Otha Turner 原本在 skip（二手店老闆），改當名盤，那一格換 Thomas Mapfumo《Gwindingwi Rine Shumba》（一樣 4/5/3；舊存檔裡的一般卡照 content.js C.movedIds 換過去）。 2027-01-01 開局五張全部由店主自己挑（gift_*＝前四張，第 5 張在 content.js assist.gift5：Can《Ege Bamyasi》、佐藤博《Awakening》、Don Cherry《Eternal Rhythm》，都在箱子裡）。換下來的也進箱子（Low、Hex、White Light/White Heat、Tauhid、Rhythm X→FEATURE；賞味期限、我愛您→TW；Keyboard Fantasies→ELEC；Speak Squeak Creak 在 listen；Tilt 留 keep_pool）。客人牌組讓出三張，換同星數的：文青同好《角度》→阿飛西雅《失語的鱷魚社會》、地下廠牌主理人《End for the Beginning》→Fred McDowell《Long Way from Home》、傳說藏家《The Oz Tapes》→Sun Ra《Heliocentric Worlds Vol. 2》。",
  "_region": {
   "吉田美奈子|monochrome": "jp",
   "松田聖子|風立ちぬ": "jp",
@@ -36,7 +36,10 @@
   "非常階段|蔵六の奇病": "jp",
   "零與聲音解放組織|z.s.l.o.": "tw",
   "生活向上委員会|生活向上委員会ニューヨーク支部": "jp",
-  "陳達|民族樂手陳達和他的歌": "tw"
+  "陳達|民族樂手陳達和他的歌": "tw",
+  "甜梅號|金光之鄉": "tw",
+  "百合花 lilium|萬事美妙": "tw",
+  "阿飛西雅|失語的鱷魚社會": "tw"
  },
  "_aux": {
   "陳達|民族樂手陳達和他的歌": "pearl",
@@ -259,30 +262,29 @@
   "Swans|Filth"
  ],
  "gift_hall": [
-  "David Bowie|Low",
+  "王菲|浮躁",
   "Daft Punk|Random Access Memories",
-  "陳建年|大地",
-  "Ornette Coleman|This Is Our Music"
+  "甜梅號|金光之鄉",
+  "Eric Dolphy|Other Aspects"
  ],
  "keep_pool": [
   "Scott Walker|Tilt",
-  "Beverly Glenn-Copeland|...Keyboard Fantasies...",
   "Miles Davis|Cookin' with the Miles Davis Quintet",
   "Brian Eno|Ambient 1: Music for Airports",
   "Magma|Mëkanïk Dëstruktïw Kömmandöh",
   "閃靈|失竊千年"
  ],
  "gift_pearl": [
-  "Charles Brackeen|Rhythm X",
-  "Bark Psychosis|Hex",
-  "黃小楨|賞味期限",
-  "Ryoji Ikeda|1000 Fragments"
+  "菊地雅章|End for the Beginning",
+  "Kenny Wheeler|Gnu High",
+  "百合花 Lilium|萬事美妙",
+  "三上寛・古澤良治郎|職業"
  ],
  "gift_heresy": [
-  "The Velvet Underground|White Light/White Heat",
-  "Melt-Banana|Speak Squeak Creak",
-  "Pharoah Sanders|Tauhid",
-  "傷心欲絕|我愛您"
+  "坂本龍一|B-2 Unit",
+  "裸のラリーズ|The Oz Tapes",
+  "Ornette Coleman|At the \"Golden Circle\" Stockholm, Volume Two",
+  "大象體操 Elephant Gym|角度"
  ],
  "bargain_v4": [
   "Blur|The Great Escape",
@@ -313,7 +315,7 @@
   "Billie Eilish|WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?",
   "Low|Double Negative",
   "Sophie|Oil of Every Pearl's Un-Insides",
-  "大象體操 Elephant Gym|角度"
+  "阿飛西雅|失語的鱷魚社會"
  ],
  "already": [
   "Don Slepian|Sea of Bliss",
@@ -363,7 +365,7 @@
  "label": [
   "廢五金|廢五金",
   "明田川荘之|Yamazaki Blues",
-  "菊地雅章|End for the Beginning",
+  "Mississippi Fred McDowell|Long Way from Home",
   "Keiji Haino|Watashi Dake?",
   "Harry Roesli Gang|Philosophy Gang",
   "C.O.B.|Moyshe McStiff and the Tartan Lancers of the Sacred Heart",
@@ -384,7 +386,7 @@
   "Luis Russell|The Luis Russell Story 1929-1934",
   "Raw Material|Time Is...",
   "Alexander von Schlippenbach|Globe Unity",
-  "裸のラリーズ|The Oz Tapes"
+  "Sun Ra|The Heliocentric Worlds of Sun Ra, Volume 2"
  ],
  "bin_jazz": [
   "John Coltrane|Blue Train",
@@ -398,7 +400,9 @@
   "McCoy Tyner|Extensions",
   "Ornette Coleman|This Is Our Music",
   "Freddie Hubbard|Red Clay",
-  "Fela Kuti|Zombie"
+  "Fela Kuti|Zombie",
+  "Eric Dolphy|Other Aspects",
+  "菊地雅章|End for the Beginning"
  ],
  "bin_tw": [
   "林生祥|種樹",
@@ -412,7 +416,12 @@
   "落日飛車 Sunset Rollercoaster|Cassa Nova",
   "陳建年|大地",
   "陳明章|戀戀風塵 電影原聲帶",
-  "宇宙人|地球漫步"
+  "宇宙人|地球漫步",
+  "甜梅號|金光之鄉",
+  "百合花 Lilium|萬事美妙",
+  "大象體操 Elephant Gym|角度",
+  "黃小楨|賞味期限",
+  "傷心欲絕|我愛您"
  ],
  "bin_rock": [
   "The Rolling Stones|Some Girls",
@@ -439,7 +448,8 @@
   "Cliff Martinez|Drive: Original Motion Picture Soundtrack",
   "John Carpenter|Christine",
   "The Chemical Brothers|Push the Button",
-  "Orbital|Blue Album"
+  "Orbital|Blue Album",
+  "Beverly Glenn-Copeland|...Keyboard Fantasies..."
  ],
  "bin_soul": [
   "Stevie Wonder|Innervisions",
@@ -606,7 +616,17 @@
   "Tangerine Dream|Zeit",
   "Coil|Love's Secret Domain",
   "Jóhann Jóhannsson|Sicario: Original Motion Picture Soundtrack",
-  "血肉果汁機 Flesh Juicer|GIGO"
+  "血肉果汁機 Flesh Juicer|GIGO",
+  "Kenny Wheeler|Gnu High",
+  "坂本龍一|B-2 Unit",
+  "裸のラリーズ|The Oz Tapes",
+  "Ornette Coleman|At the \"Golden Circle\" Stockholm, Volume Two",
+  "Don Cherry|Eternal Rhythm",
+  "David Bowie|Low",
+  "Bark Psychosis|Hex",
+  "The Velvet Underground|White Light/White Heat",
+  "Pharoah Sanders|Tauhid",
+  "Charles Brackeen|Rhythm X"
  ],
  "bin_picks": [
   "The Band|Music from Big Pink",
