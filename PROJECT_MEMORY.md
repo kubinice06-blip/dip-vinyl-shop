@@ -10,7 +10,7 @@
 - 文青同好、地下廠牌主理人、傳說藏家各換一張同星數的唱片（668）；換下來的舊片照樣在箱子裡買得到（669）。
 - 卡池總數 5,057 不變（核心 390＋精選 4,667）。`bake --pool-only` 被 9 筆舊資料擋住（主站改過分類／改過名），這次繞過，下次整包重烘前要先修（670）。
 - 冷門流教學第 6 手，《Awakening》會寫「剋」（只差 1 星）：老闆擋一下、下一手能出，七手照樣打完；`test/v12-t.test.mjs` 的條件跟著改（672）。
-- 主要檔案：`game-lab/{content,cards,cards-pool,bins}.js`、`cards-media.json`、`tools/{deck-lists,pool-list,pitches,local-covers}.json`、`covers/` 13 張、`test/engine.test.mjs`、`test/tutorial.test.mjs`、`index.html`（?v=209）、`dev/v9/build/RULINGS.md` 667–672。
+- 主要檔案：`game-lab/{content,cards,cards-pool,bins}.js`、`cards-media.json`、`tools/{deck-lists,pool-list,pitches,local-covers}.json`、`covers/` 13 張、`test/engine.test.mjs`、`test/tutorial.test.mjs`、`index.html`（?v=209）、`dev/v9/build/RULINGS.md` 667–673、`engine.js`（只有測試用的自動玩家一行）。
 - 驗證：check-content、check-covers、check-shops、lint-copy 通過；教學單元測試 649,819、v12-d 104,201、chars 43,527、crowd 53,566、hit 451、plant 187、shop 3,770 項全過；舊版教學打到一半的存檔接新版，兩派都正常。引擎全套與 35 組畫面測試見下一筆提交。
 
 ## 2027-01-01｜dip-vinyl-shop｜遊戲唱片資訊的 Spotify、Bandcamp 連結改成跟主站即時拿（game-lab v208）
