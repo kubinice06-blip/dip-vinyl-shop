@@ -69,7 +69,9 @@
     'robert johnson|king of the delta blues singers': 1, 'kraftwerk|trans-europe express': 1, 'buena vista social club|buena vista social club': 1,
     '陳達|民族樂手陳達和他的歌': 1, 'fraction|moon blood': 1, 'ukandanz|yetchalal': 1, "charles dodge|earth's magnetic field": 1,
     'pierre henry|variations pour une porte et un soupir': 1, 'death grips|exmilitary': 1, 'jonathan nott|ligeti: atmosphères - lontano': 1,
-    'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba': 1 };
+    'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba': 1,
+    // 2027-01-01 吉他手牌單：閃靈《失竊千年》硬蕊更正成 2，換成硬蕊最高的這張（星數同原本 3/3/4）
+    "iceage|you're nothing": 1 };
   // 一般唱片改當名盤的（Otha Turner 從二手店老闆的牌單改成冷門流的名盤）：舊存檔裡的一律換成同樣星數的那一張，只換一次（ui.js moveIds、存檔的 moved9）
   C.movedIds = { "otha turner & the rising star fife & drum band|everybody hollerin' goat": 'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba' };
   var legacyMap = null;
@@ -825,7 +827,7 @@
       id: 'broke', name: '地下樂團吉他手', spr: null,
       avatar: { head: 'cap', hair: 'u', shirt: 'r', pants: 'd', skin: 's' },
       honesty: 'sometimes', hp: 25, taste: 'och', tune: 'charge',
-      deck: ["血肉果汁機 flesh juicer|golden太子bro", "血肉果汁機 flesh juicer|深海童話", "閃靈|失竊千年",
+      deck: ["血肉果汁機 flesh juicer|golden太子bro", "血肉果汁機 flesh juicer|深海童話", "iceage|you're nothing",
         "血肉果汁機 flesh juicer|血肉宮建宮蓋廟演唱會", "閃靈|永劫輪迴", "閃靈|醒靈寺大決戰", "林強|驚蟄"],
       voice: { freq: 494, wave: 'square' }
     },

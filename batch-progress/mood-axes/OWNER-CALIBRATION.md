@@ -2,7 +2,7 @@
 
 店主試聽點選（owner-review/picks.json）、overrides 的 why 含「店主」、Celtic Frost《Monotheist》。含「比照店主例」延伸改判的少數卡。重判一律不動這些卡。
 
-- **放鬆**（1）：Gonzalo Rubalcaba《Paseo》
+- **放鬆**（2）：Gonzalo Rubalcaba《Paseo》、閃靈《失竊千年》（2027-01-01，店主只說不是暴躁，放鬆是主線判的）
 - **平靜**（1）：Jonny Greenwood《There Will Be Blood》
 - **恍惚**（2）：Lankum《False Lankum》、Slowdive《Just for a Day》
 - **頹靡**（12）：Akira Yamaoka《SILENT HILL 3 ORIGINAL SOUNDTRACKS》、Bohren & der Club of Gore《Gore Motel》、Boris《Altar》、Coil《Gold Is the Metal (With the Broadest Shoulders)》、Earth《Earth 2: Special Low Frequency Version》、Harold Budd《Abandoned Cities》、Jóhann Jóhannsson《Arrival (OST)》、Low《Double Negative》、Nico《Desertshore》、Scott Walker《The Drift》、Sigur Rós《Von》、Slint《Spiderland》

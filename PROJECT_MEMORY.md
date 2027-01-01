@@ -1,5 +1,20 @@
 # dip vinyl 專案備忘錄
 
+### 2027-01-01｜dip-vinyl-shop｜閃靈《失竊千年》硬蕊 4→2、暴躁改放鬆，同樣原因的一起改（共 5 張）
+
+- 店主：「這張怎麼可能是硬蕊5 這是相對好入耳的民謠版 也不是暴躁」
+- **原因**：硬蕊 11-02 已判 2，11-04「金屬至少 4」那輪只看標籤又拉到 4；遊戲裡客人的牌會把主打軸壓成目標星，所以畫面上是 5。頻率當初是低信心猜的，沒看簡介寫的「抽掉黑死金屬，改用民謠」。
+- **改硬蕊（3 張）**：閃靈《失竊千年》4→2（獨特→普通）；Airbridge《Paradise Moves》3→2（前衛搖滾，金屬標籤是掛錯的；流亡頂點不動，稀有→普通）；The Astronauts《Peter Pan Hits the Suburbs》3→2（獨特→稀有）。
+- **改頻率（3 張）**：《失竊千年》暴躁→放鬆；閃靈《武德殿不插電演唱會實況》冷冽→放鬆；Elend《Weeping Nights》暴躁→頹靡（那版把男聲全抽掉了）。
+- **掃過**：11-04 調高的 576 張、金屬類 822 張逐張看片名；重類或重團、簡介提到原聲／民謠／不插電的 229 張。其餘沒有同樣的錯。
+- **遊戲（?v=206）**：《失竊千年》跟著改成 3/3/2、放鬆，卡片留著；「地下樂團吉他手」牌組那一格換成星數一樣（3/3/4、暴躁）的 Iceage《You're Nothing》，對戰強度不變。核心卡 379 → 380，`pool-index.json` 重產。
+- **順手修**：播壞的唱片扣掉醫生壓的星、剛好歸零時會多記一筆空的（星數沒差，讀檔會清掉），`engine.js` 源頭不再記。測試第 29 節的固定答案從 a0cefec77（合併年份更正）之後就沒跟上，一併重算。
+- **工具現況**：`bake-cards.mjs` 正式跑會被擋，Satie《Vexations》主站已改名，另兩張沒有試聽（Nocturnal Emissions《Fruiting Body》、John Zorn《Cobra》）；這次在副本裡略過這三張、只取新的一列。
+- **規則補上**：`RULES.md` 陷阱 7「看團不看這張」；`ALBUM_ONBOARDING.md` §0.8.1 與 `RUBRIC.md`「套下限前先確認是不是不插電版、標籤是不是同名樂團掛錯」。
+- **沒動**：同名樂團掛錯金屬標籤的還有 Heron《Heron》（英國民謠，掛黑金屬）、Tsunami《Deep End》（獨立搖滾）、SOFT《Passing Tone》（迷幻 jam）、Airbridge；分數與頻率沒受影響，標籤要改 KV，等店主說可以。
+- 主要檔案：`seed_cards.json`、`data/mood/{overrides,card-moods}.json`、`onboarding-manifest-{c77,c80,c91}-20260910.json`、`game-lab/{cards,content,engine}.js`、`game-lab/{index.html,pool-index.json}`、`game-lab/tools/deck-lists.json`、`game-lab/test/engine.test.mjs`、`batch-progress/rerate-20270101-acoustic/`。
+- 驗證：情緒錨點 104/104；三份 manifest 的星數與卡池一致；Firestore `card_catalog` 三張讀回一致；遊戲引擎 90 節全過（舊卡池配新引擎＝舊答案全過，新答案只有碰到吉他手的變、走到的位都一樣），其餘 9 支測試與內容檢查全過；模擬手機看過專輯頁（經典 3、冷門 3、硬蕊 2、放鬆）與遊戲。
+
 ## 2027-01-01｜dip-vinyl-shop｜遊戲試聽跟主站對齊：補 15 張、換 23 張；主站另補 15 張 YouTube（game-lab v205）
 
 - 店主截圖 Slum Village《Fan-Tas-Tic, Volume 1》在遊戲裡顯示「這張沒有試聽」：「這怎麼可能沒有試聽？」。主站 12-23 就有〈Players〉；遊戲用自己烘好的一份，主站後來補的試聽沒有跟過去。
