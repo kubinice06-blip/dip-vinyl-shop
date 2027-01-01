@@ -1,13 +1,5 @@
 # dip vinyl 專案備忘錄
 
-## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v204：說明文字全部精煉；唱片櫃規劃書補「對戰收的唱片也進唱片櫃」
-
-- 店主：「用字避免奇怪的ai感 像我一樣精煉」，看過四句範例回「Ok」。照「初始流派，其他兩派於日後解鎖。」的寫法，把名曲、天賦、市集、配件、標籤、補給、規則頁、樂歷的說明約 360 句改短（裁定 663）。冷門流的「不算」統一叫「抵銷」。
-- 沒動：店主原句、劇情對白、教學、規則卡六行、客人與老闆說的話。
-- 店主：「對戰過程中收的唱片也會進入玩家的唱片櫃」。現況：/pvp 的收藏只存在手機的 `dipGameLab_v1`，跟網站的 `collections/{uid}/cards` 沒接。規劃書第五期加第 9 點（雙向），遊戲還沒動，等唱片櫃第二期做好再接。
-- 主要檔案：`game-lab/content.js`、`game-lab/index.html`（`?v=204`）、`game-lab/tools/check-content.mjs`、`game-lab/LINES-REVIEW.md`、`game-lab/tests/`、`game-lab/test/`、`game-lab/dev/v9/build/RULINGS.md`、`COLLECTION_PLAN.md`。
-- 驗證：check-content、lint-copy 過；單元測試除第 29 節一件（改字前的版本就有，v203 也一樣）全過；畫面測試 33 組全過（中間沒過的是測試還在找舊字，或機器太忙逾時，改完重跑都過）。
-
 ### 2027-01-01｜dip-vinyl-shop｜閃靈《失竊千年》硬蕊 4→2、暴躁改放鬆，同樣原因的一起改（共 5 張）
 
 - 店主：「這張怎麼可能是硬蕊5 這是相對好入耳的民謠版 也不是暴躁」
@@ -15,13 +7,31 @@
 - **改硬蕊（3 張）**：閃靈《失竊千年》4→2（獨特→普通）；Airbridge《Paradise Moves》3→2（前衛搖滾，金屬標籤是掛錯的；流亡頂點不動，稀有→普通）；The Astronauts《Peter Pan Hits the Suburbs》3→2（獨特→稀有）。
 - **改頻率（3 張）**：《失竊千年》暴躁→放鬆；閃靈《武德殿不插電演唱會實況》冷冽→放鬆；Elend《Weeping Nights》暴躁→頹靡（那版把男聲全抽掉了）。
 - **掃過**：11-04 調高的 576 張、金屬類 822 張逐張看片名；重類或重團、簡介提到原聲／民謠／不插電的 229 張。其餘沒有同樣的錯。
-- **遊戲（?v=205）**：《失竊千年》跟著改成 3/3/2、放鬆，卡片留著；「地下樂團吉他手」牌組那一格換成星數一樣（3/3/4、暴躁）的 Iceage《You're Nothing》，對戰強度不變。核心卡 379 → 380，`pool-index.json` 重產。
+- **遊戲（?v=206）**：《失竊千年》跟著改成 3/3/2、放鬆，卡片留著；「地下樂團吉他手」牌組那一格換成星數一樣（3/3/4、暴躁）的 Iceage《You're Nothing》，對戰強度不變。核心卡 379 → 380，`pool-index.json` 重產。
 - **順手修**：播壞的唱片扣掉醫生壓的星、剛好歸零時會多記一筆空的（星數沒差，讀檔會清掉），`engine.js` 源頭不再記。測試第 29 節的固定答案從 a0cefec77（合併年份更正）之後就沒跟上，一併重算。
 - **工具現況**：`bake-cards.mjs` 正式跑會被擋，Satie《Vexations》主站已改名，另兩張沒有試聽（Nocturnal Emissions《Fruiting Body》、John Zorn《Cobra》）；這次在副本裡略過這三張、只取新的一列。
 - **規則補上**：`RULES.md` 陷阱 7「看團不看這張」；`ALBUM_ONBOARDING.md` §0.8.1 與 `RUBRIC.md`「套下限前先確認是不是不插電版、標籤是不是同名樂團掛錯」。
 - **沒動**：同名樂團掛錯金屬標籤的還有 Heron《Heron》（英國民謠，掛黑金屬）、Tsunami《Deep End》（獨立搖滾）、SOFT《Passing Tone》（迷幻 jam）、Airbridge；分數與頻率沒受影響，標籤要改 KV，等店主說可以。
 - 主要檔案：`seed_cards.json`、`data/mood/{overrides,card-moods}.json`、`onboarding-manifest-{c77,c80,c91}-20260910.json`、`game-lab/{cards,content,engine}.js`、`game-lab/{index.html,pool-index.json}`、`game-lab/tools/deck-lists.json`、`game-lab/test/engine.test.mjs`、`batch-progress/rerate-20270101-acoustic/`。
 - 驗證：情緒錨點 104/104；三份 manifest 的星數與卡池一致；Firestore `card_catalog` 三張讀回一致；遊戲引擎 90 節全過（舊卡池配新引擎＝舊答案全過，新答案只有碰到吉他手的變、走到的位都一樣），其餘 9 支測試與內容檢查全過；模擬手機看過專輯頁（經典 3、冷門 3、硬蕊 2、放鬆）與遊戲。
+
+## 2027-01-01｜dip-vinyl-shop｜遊戲試聽跟主站對齊：補 15 張、換 23 張；主站另補 15 張 YouTube（game-lab v205）
+
+- 店主截圖 Slum Village《Fan-Tas-Tic, Volume 1》在遊戲裡顯示「這張沒有試聽」：「這怎麼可能沒有試聽？」。主站 12-23 就有〈Players〉；遊戲用自己烘好的一份，主站後來補的試聽沒有跟過去。
+- 對 5,056 張：49 張的資料跟主站不同，全部對齊：15 張原本沒聲音、23 張換歌，另 11 張是指定了名曲片段的名盤，播的不變。補的有 Gould 1955《郭德堡》、鄧麗君《淡淡幽情》、《Moanin'》、Napalm Death《Scum》、《Trout Mask Replica》等；換的多半是主站已換主打、或主站判定配錯盤已撤下的。現在遊戲裡沒有一張是空的。
+- 主站、遊戲都沒有的，另外找到 YouTube（標題對得上盤名、年份）：灰野敬二《滲有無》、嘉手苅林昌 1965、モア、Derek Bailey、Gorilla Biscuits demo、1976 不插電、Alton Ellis、Zorn《Cobra》1987、James Moody With Strings、Jochum 布魯克納第五號；遊戲名盤已經在用的 5 支也放進主站。
+- 新指令 `node game-lab/tools/bake-cards.mjs --previews-only`（加 `--check` 只檢查）；`check-content.mjs` 會檢查遊戲試聽有沒有落後主站。逐張指定寫 `game-lab/tools/preview-overrides.json`。烘焙的鍵改用 `dip-player.js` 那一支正規化，俄文、泰文卡才對得到。
+- 沒改：Boult《謎語》、Colin Davis《安魂曲》、Schwarzkopf《Wolf: Lieder》、Brötzmann《Solo》在遊戲裡播的仍是別的錄音，找不到能確認的對的來源；前三張主站固定的 YouTube 清單看標示也不是卡片那一版。
+- 主要檔案：`game-lab/{cards.js,cards-pool.js,cards-media.json,content.js,ui.js,index.html}`、`game-lab/tools/{bake-cards,check-content}.mjs`、`game-lab/tools/preview-overrides.json`、`game-lab/test/engine.test.mjs`、`data/youtube-preview-runtime-v1.json`、`card-preview-status.js`、`batch-progress/media-gaps-20261223/yt-*.json`。
+- 驗證：22 條新換的 Apple 音檔都讀得到；check-content、check-covers、lint-copy 過；單元測試除第 29 節一件（改之前的版本也是同一個數字）外全過，第 30、35 節的黃金比對改成先換回舊試聽網址；e2e-yt、e2e-pool（390×664 全部 45 項）、e2e-trivia 過；主站播放器測試 26／26。YouTube 影片只確認公開、可嵌入，實際出聲沒在這台機器上測（YouTube 擋測試機）。
+
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v204：說明文字全部精煉；唱片櫃規劃書補「對戰收的唱片也進唱片櫃」
+
+- 店主：「用字避免奇怪的ai感 像我一樣精煉」，看過四句範例回「Ok」。照「初始流派，其他兩派於日後解鎖。」的寫法，把名曲、天賦、市集、配件、標籤、補給、規則頁、樂歷的說明約 360 句改短（裁定 663）。冷門流的「不算」統一叫「抵銷」。
+- 沒動：店主原句、劇情對白、教學、規則卡六行、客人與老闆說的話。
+- 店主：「對戰過程中收的唱片也會進入玩家的唱片櫃」。現況：/pvp 的收藏只存在手機的 `dipGameLab_v1`，跟網站的 `collections/{uid}/cards` 沒接。規劃書第五期加第 9 點（雙向），遊戲還沒動，等唱片櫃第二期做好再接。
+- 主要檔案：`game-lab/content.js`、`game-lab/index.html`（`?v=204`）、`game-lab/tools/check-content.mjs`、`game-lab/LINES-REVIEW.md`、`game-lab/tests/`、`game-lab/test/`、`game-lab/dev/v9/build/RULINGS.md`、`COLLECTION_PLAN.md`。
+- 驗證：check-content、lint-copy 過；單元測試除第 29 節一件（改字前的版本就有，v203 也一樣）全過；畫面測試 33 組全過（中間沒過的是測試還在找舊字，或機器太忙逾時，改完重跑都過）。
 
 ### 2027-01-01｜dip-vinyl-shop｜心情選歌 144 份解答全部重寫，不再指著人講「你」
 

@@ -3799,6 +3799,14 @@ section('29 第 C 波（SPEC-C §11.1）：全關＝舊行為、戰利品列、�
   EN.setCtx(null);
 });
 
+// 2027-01-01 遊戲試聽跟主站對齊（bake-cards.mjs --previews-only）：試聽網址跟著卡片存進 run，黃金是對齊以前錄的，比之前換回原本的網址；數字與每一步照樣逐字比
+//   以後又換了核心卡的試聽、這幾節變紅：先確認 cards.js 真的只差試聽，再到這裡補一列 [現在的, 錄黃金時的]
+const OLDPV = (() => { const A = '"previewUrl":"https://audio-ssl.itunes.apple.com/itunes-assets/', P = s => A + s + '.plus.aac.p.m4a"', T = [
+  [P('AudioPreview125/v4/e0/45/d2/e045d2f9-34e3-6305-7c7c-8039495490ad/mzaf_8658018132206267480'), P('AudioPreview125/v4/a1/15/60/a11560b1-df05-4e20-2418-7711e9edcbc4/mzaf_8050058074162840334')],   // Melt-Banana
+  [P('AudioPreview125/v4/a6/b9/00/a6b90066-cf46-6f04-903b-0e1bb1555b2b/mzaf_13828594994305805283'), P('AudioPreview221/v4/50/33/f0/5033f07a-28ac-3076-7f33-4a4a3118cc7d/mzaf_18067700633182504824')],   // I Musici
+  ['"previewUrl":"","yt":{"id":"eLjU7AqbLq0","at":30}', P('AudioPreview211/v4/05/60/fd/0560fd77-b4cb-fce3-8184-a67fb6cdfea3/mzaf_12378664382897087483')],   // Nocturnal Emissions
+  ['"previewUrl":"","yt":{"id":"q7plLE9f57s","at":30}', P('AudioPreview126/v4/d6/5c/0a/d65c0a3b-9348-501f-5569-200d184a49ff/mzaf_9812306832392268542')]];   // Zorn
+  return s => T.reduce((t, [n, o]) => t.split(n).join(o), s); })();
 // ---------------- 第 D 波 棒一：樂歷（SPEC-D §2、§4.1、§4.3、§3.1；§10.1 的 1／2／3／7） ----------------
 // smart 流程打到第 maxPos 位（決策序列也記）；黃金＝改之前的 engine／content 跑的（scratchpad v5/wave-d/build1/golden.cjs，HEAD 9ca4e47bb）
 function driveD(content, o, maxPos) {
@@ -3831,7 +3839,7 @@ section('30 第 D 波棒一 樂歷（SPEC-D §2）：Lv8 前／關樂歷＝逐�
     eq(extras.slice(1, 4), [{}, {}, {}], 'talentArgs: Lv7 nothing／Lv7 locked power／off → {}');
     extras.forEach((ex, j) => CASES.forEach((o, i) => {
       const { run, seq } = driveD(noEnc(K0), Object.assign({}, o, ex), 20);   // 第 I 波：I-0 第一位升級關＋翻面關（黃金是改版前跑的）
-      ok(EN.fnv1a32(JSON.stringify(run) + '|' + JSON.stringify(seq)) === GOLD[i] && run.pos === POS[i], 'no career args (variant ' + j + ') = engine before wave D, case ' + o.seedKey, { pos: run.pos });
+      ok(EN.fnv1a32(OLDPV(JSON.stringify(run)) + '|' + JSON.stringify(seq)) === GOLD[i] && run.pos === POS[i], 'no career args (variant ' + j + ') = engine before wave D, case ' + o.seedKey, { pos: run.pos });
       const on = driveD(K, Object.assign({}, o, ex), 20), h = EN.fnv1a32(JSON.stringify(on.run) + '|' + JSON.stringify(on.seq));
       if (!j) ON[i] = h; else ok(h === ON[i], 'I-0 on: no career args (variant ' + j + ') = variant 0, case ' + o.seedKey);
     }));
@@ -5381,7 +5389,7 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
   // 2026-12-23 兩句唱片介紹改了事實（老闆四張裡的《...Keyboard Fantasies...》《Speak Squeak Creak》；RULINGS 118 起那一輪）：介紹跟著卡片存進 run，比之前換回錄黃金時的那句
   const OLDP = s => [['「八六年他自己出的卡帶。快三十年後，日本一位唱片行老闆寫信來問還有沒有貨。」', '「八六年他自己出的卡帶。快三十年後，京都一家唱片行寫信來問還有沒有貨。」'],
     ['「芝加哥一間地下室錄的。最後一首沒有名字，是前面二十四首一起放。」', '「東京的地下室，三分鐘裡塞了十首歌。」']].reduce((t, [n, o]) => t.split(n).join(o), s);
-  const H = (run, seq) => EN.fnv1a32(OLDP(OLDC(OLDW(JSON.stringify(run)))) + '|' + JSON.stringify(seq));
+  const H = (run, seq) => EN.fnv1a32(OLDPV(OLDP(OLDC(OLDW(JSON.stringify(run))))) + '|' + JSON.stringify(seq));
 
   // ---- 1 逐字現況（§10.1-1）：旗標關、沒開過試煉（第 0 階）＝棒三改之前的引擎（黃金＝main e6f39ee62 的 engine／content，build3/tools/golden3.cjs，到第 30 位）；
   //      變體（tier 0、只給 facTal 沒有 fac、fac:false＋facTal、階表清空）都要一樣。?fac=1 沒有樹（facTal 空）＋拿掉棒三調法＝棒三改之前的 ?fac=1 ----

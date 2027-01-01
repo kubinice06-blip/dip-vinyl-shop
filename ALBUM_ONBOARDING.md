@@ -479,6 +479,7 @@ node scripts/spotify-link.mjs <manifest.json> --write            # 寫 KV；在 
      Apple 之後配上的卡，`pv-apply` 會自動把它從 YouTube 索引拿掉、`"youtube"` 狀態行也拿掉（Apple 優先）。
      改藝人名時 YouTube 索引的鍵也要跟著改：`inventory.mjs` → `yt-resolve.mjs --only=<新名>` → `yt-build.mjs`（索引鍵出自解析列，只重跑 yt-build 改不了名）。
      三盲鼠等店主 `disabled` 的卡轉成 `"youtube"` 後，原值留在 `yt-status-prev.json`，Apple 管線（gapset、pv-apply）照它把這些卡仍當 disabled。
+- **主站試聽改過（Apple 或 YouTube 索引）就跑一次 `node game-lab/tools/bake-cards.mjs --previews-only`**，有換到就把 `game-lab/index.html` 的 `?v=` 加一：遊戲的試聽是另外烘好的，不會自己跟上（2027-01-01《Fan-Tas-Tic, Volume 1》）。
 - 驗證器兩條都認：`album_overrides` 有文件就比對文件，否則回讀靜態地圖／狀態檔（`"youtube"` 視同已處理 unavailable／disabled）。
 - 查過但無可靠來源：`previewStatus=unavailable`，不留 URL。
 - 明確不提供試聽：`previewStatus=disabled`，不留 URL。

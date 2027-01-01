@@ -22,13 +22,17 @@
 //     （--covers-only --no-verify＝完全不打網路；主站重建 data/mood/card-moods.json 之後用這條更新頻率）
 //   node game-lab/tools/bake-cards.mjs --add         # 只補新的：deck-lists.json 有、cards.js 還沒有的（或名盤身分改了的）才去抓封面／連結；其他卡照 cards.js 原樣一字不動，名單裡拿掉的就拿掉
 //   node game-lab/tools/bake-cards.mjs --pool-only   # 第 B 波：只烘精選新卡 cards-pool.js＋cards-media.json（不打網路、不碰 cards.js／bins.js；完整烘焙最後也跑這段）
+//   node game-lab/tools/bake-cards.mjs --previews-only         # 只把試聽跟主站對齊（不打網路、其他欄位一字不動）：cards.js 的 previewUrl／yt＋cards-media.json 的試聽碼
+//   node game-lab/tools/bake-cards.mjs --previews-only --check # 只檢查有沒有落後主站，有就列出來、exit 1，不寫檔
+//     主站改過 data/apple-audio-runtime-v1.json 或 data/youtube-preview-runtime-v1.json 就要跑一次：遊戲用的是烘好的那一份，不會自己跟上（店主 2027-01-01《Fan-Tas-Tic, Volume 1》「這怎麼可能沒有試聽？」）
+//     順序：tools/preview-overrides.json 指定的 → 主站 Apple → 主站 YouTube（有指到某一支影片的）→ 都沒有就維持原樣
 //
 // 精選新卡（第 B 波 SPEC-B §1.2–§1.4，2026-11-16）：tools/pool-list.json（make-pool-list.mjs 從 v5/pool5k 產；4,677 張＝精選 5,000 扣掉核心）→
 //   cards-pool.js（同步；UMD window.DipLabPool／module.exports）＝邏輯＋名字，照欄存（每欄一個陣列、第 i 張＝各欄第 i 個；順序＝pool-list.json）：
 //     { v, n, G:[曲風], K:[箱 key], T:[頻率], R:['jp','tw','xx','zh'], A:[藝人（同藝人只寫一次）],
 //       art:[藝人索引跟上一張的差（第一張跟 0 比）], alb:[專輯], year:[年], c:[經典], o:[冷門], h:[硬蕊], bin:[箱索引], tune:[頻率索引], gen:[[曲風索引…]], reg:[地區索引] }
 //     照欄存不照列存（SPEC-B §1.3 原本是 rows 一列一張）：數字欄跟專輯名分開壓得比較好，gzip 97.7 → 82 KB（首屏硬門檻 740 KB；rulings W1b-1）
-//   cards-media.json（標題畫好後才 fetch）＝{ v, rows:[[封面碼, 試聽碼], …] }，順序同 rows：
+//   cards-media.json（標題畫好後才 fetch）＝{ v, rows:[[封面碼, 試聽碼], …] }，順序同 rows（放 YouTube 的那幾張：[封面碼, '', [影片, 第幾秒]]）：
 //     封面碼 c<mbid>＝CAA release front-250、g<mbid>＝release-group front-250、C<mbid>/<n>＝release <n>-250.jpg、a<d><path>＝is<d>-ssl.mzstatic.com 300x300bb、
 //     s<hex>＝i.scdn.co ab67616d00001e02<hex>、u<網址>＝原樣；試聽碼＝去掉 https://audio-ssl.itunes.apple.com/itunes-assets/（https:// 開頭＝原樣）。
 //     解碼在 content.js C.attachMedia（兩邊同一套；這裡每張都驗「編了再解＝原網址」）。
@@ -91,6 +95,7 @@ const COVERS_ONLY = ARGV.has('--covers-only');
 const REUSE = LINKS_ONLY || COVERS_ONLY;      // 拿現有的 cards.js 當底
 const ADD = ARGV.has('--add');                // 只補新的（其他卡原樣）
 const POOL_ONLY = ARGV.has('--pool-only');    // 只烘精選新卡（cards-pool.js＋cards-media.json）
+const PREVIEWS_ONLY = ARGV.has('--previews-only');   // 只把試聽跟主站對齊
 const POOL_LIST = JSON.parse(fs.readFileSync(path.join(HERE, 'pool-list.json'), 'utf8'));
 // 本機封面（art/covers）是別的版本、看不出是哪張專輯的：不給 localCover，改用遠端 coverUrl（店主：封面要看得出專輯）
 //   art/covers 那張檔案本身也要在主站換掉（不在 game-lab 範圍）
@@ -101,6 +106,8 @@ const WORKER = 'https://dip-vinyl-worker.kubinice06.workers.dev';
 
 const seed = JSON.parse(fs.readFileSync(ROOT + 'seed_cards.json', 'utf8'));
 const apple = JSON.parse(fs.readFileSync(ROOT + 'data/apple-audio-runtime-v1.json', 'utf8')).entries;
+const ytMap = JSON.parse(fs.readFileSync(ROOT + 'data/youtube-preview-runtime-v1.json', 'utf8')).entries;
+const PREVIEW_OVERRIDES = JSON.parse(fs.readFileSync(path.join(HERE, 'preview-overrides.json'), 'utf8'));
 const lists = JSON.parse(fs.readFileSync(path.join(HERE, 'deck-lists.json'), 'utf8'));
 const pitches = fs.existsSync(path.join(HERE, 'pitches.json')) ? JSON.parse(fs.readFileSync(path.join(HERE, 'pitches.json'), 'utf8')) : {};
 const COVER_OVERRIDES = fs.existsSync(path.join(HERE, 'cover-overrides.json')) ? JSON.parse(fs.readFileSync(path.join(HERE, 'cover-overrides.json'), 'utf8')) : {};
@@ -119,7 +126,16 @@ const cellOf = (x, y, z) => (x >= MT.x ? (y >= MT.y ? (z >= MT.z ? 'boil' : 'cha
 const tuneOf = (artist, album) => { const m = MOOD_BY_HASH.get(fnv(catalogId(artist, album))); return m ? cellOf(m[0], m[1], m[2]) : null; };
 
 // Apple 索引的鍵：與 dip-player 同一套正規化
-const norm = v => String(v || '').normalize('NFKD').toLowerCase().replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9㐀-鿿぀-ヿᄀ-ᇿ㄰-㆏가-힯]+/g, '');
+//   直接拿 dip-player.js 那一支來用：自己抄一份會漏字（2027-01-01 前這裡沒有俄文、泰文，那幾張一直對不到主站）
+const norm = (0, eval)('(' + fs.readFileSync(ROOT + 'dip-player.js', 'utf8').match(/function normalizePreviewText\([\s\S]*?\n  \}/)[0] + ')');
+// 一張卡的試聽 → { url, yt }；主站沒有就回 null。YouTube 從第 30 秒放（短片從頭）；要指定秒數寫 preview-overrides.json
+const previewFor = (artist, album) => {
+  const o = PREVIEW_OVERRIDES[catalogId(artist, album)], k = norm(artist) + '\u0000' + norm(album), a = apple[k], y = ytMap[k];
+  if (o && o.yt) return { url: '', yt: { id: o.yt.id, at: o.yt.at | 0 } };
+  if (a && a[2]) return { url: a[2], yt: null };
+  if (y && y[1]) return { url: '', yt: { id: y[1], at: y[2] > 70 ? 30 : 0 } };
+  return null;
+};
 const ACE_STATS = { hall: [7, 1, 1], pearl: [1, 7, 1], heresy: [1, 1, 7] };
 // v4：補齊 §4.5 用到的台灣／日本藝人；王菲改 zh（SPEC-v4 §2.2.1）。正規式抓不到的寫進 deck-lists.json 的 _region。
 const TW = /台灣|^(交工|生祥|林生祥|草東|美秀|deca joins|宇宙人|傷心欲絕|老王|濁水溪|陳珊妮|雷光夏|黃小楨|廢五金|林強|陳綺貞|張懸|閃靈|落日飛車|周杰倫|擊沉女孩|甜約翰|拍謝少年|血肉果汁機|Sorry Youth|DSPS|Elephant Gym|大象體操|五月天|伍佰|蔡琴|江蕙|陳建年|陳明章)/i;
@@ -139,6 +155,44 @@ const coverSlug = (a, b) => (a + '-' + b).toLowerCase().replace(/[^a-z0-9]+/g, '
 // 卡片 id＝主站 catalogId（index.html cardIdOf、build-pool-index.mjs、content.js C.catalogId 同一條）
 const catalogId = (a, b) => (a + '|' + b).toLowerCase().replace(/\//g, '-').trim();
 
+if (PREVIEWS_ONLY) process.exit(syncPreviews(ARGV.has('--check')));
+// --previews-only：現成的 cards.js、cards-pool.js、cards-media.json 只動試聽。pool-list.json 擋住 --pool-only 的問題（舊名、換箱）跟這裡無關
+function syncPreviews(check) {
+  const PB = 'https://audio-ssl.itunes.apple.com/itunes-assets/', code = u => u.startsWith(PB) ? u.slice(PB.length) : u;
+  const F = f => path.join(LAB, f), read = f => fs.readFileSync(F(f), 'utf8'), same = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null);
+  const log = [], kept = [];
+  const pick = (id, artist, album, url, yt) => {
+    const p = previewFor(artist, album);
+    if (!p) { kept.push(id + (url || yt ? '（主站沒有，維持現在這一首）' : '（沒有試聽）')); return null; }
+    if (p.url === url && same(p.yt, yt)) return null;
+    log.push((url || yt ? '換 ' : '補 ') + id + ' → ' + (p.yt ? 'YouTube ' + p.yt.id + '@' + p.yt.at : 'Apple')); return p;
+  };
+  const core = read('cards.js').split('\n').map(line => {
+    const m = /^    ("(?:[^"\\]|\\.)*"): (\{.*\})(,?)$/.exec(line); if (!m) return line;
+    const c = JSON.parse(m[2]), p = pick(c.id, c.artist, c.album, c.previewUrl, c.yt); if (!p) return line;
+    const o = {}; for (const k of Object.keys(c)) { if (k === 'yt') continue; o[k] = k === 'previewUrl' ? p.url : c[k]; if (k === 'previewUrl' && p.yt) o.yt = p.yt; }
+    return '    ' + m[1] + ': ' + JSON.stringify(o) + m[3];
+  }).join('\n');
+  // 精選新卡：cards-pool.js 的名字、cards-media.json 的列，同順序；v＝兩份內容的雜湊（跟 bakePool 同一條），兩邊一起換
+  const poolJs = read('cards-pool.js'), media = read('cards-media.json');
+  const pm = /return \{"v":"([0-9a-f]{8})",([\s\S]*)\};\n\}\);\n$/.exec(poolJs), mm = /^\{"v":"([0-9a-f]{8})",\n([\s\S]*)\}\n$/.exec(media);
+  const hash = (a, b) => crypto.createHash('sha1').update(a + '\n' + b).digest('hex').slice(0, 8);
+  if (!pm || !mm || pm[1] !== mm[1] || hash(pm[2], mm[2]) !== pm[1]) { console.log('cards-pool.js／cards-media.json 的 v 對不上內容，先重烘 --pool-only'); return 1; }
+  const P = JSON.parse('{' + pm[2] + '}'), rows = JSON.parse('{' + mm[2] + '}').rows; let ai = 0;
+  rows.forEach((r, i) => {
+    ai += P.art[i]; const artist = P.A[ai], album = P.alb[i], yt = r[2] ? { id: r[2][0], at: r[2][1] } : null;
+    const p = pick(catalogId(artist, album), artist, album, r[1] ? (/^https:/.test(r[1]) ? r[1] : PB + r[1]) : '', yt);
+    if (p) rows[i] = p.yt ? [r[0], '', [p.yt.id, p.yt.at]] : [r[0], code(p.url)];
+  });
+  const body = '"rows":[\n' + rows.map(r => JSON.stringify(r)).join(',\n') + '\n]', v = hash(pm[2], body);
+  for (const x of log) console.log('  ' + x);
+  console.log('試聽：' + log.length + ' 張跟主站不同' + (check ? '' : '，已對齊') + '；主站沒有的 ' + kept.length + ' 張：' + kept.join('、'));
+  if (check) return log.length ? 1 : 0;
+  fs.writeFileSync(F('cards.js'), core);
+  fs.writeFileSync(F('cards-pool.js'), poolJs.replace('{"v":"' + pm[1] + '",', () => '{"v":"' + v + '",'));
+  fs.writeFileSync(F('cards-media.json'), '{"v":"' + v + '",\n' + body + '}\n');
+  return 0;
+}
 const problems = [];
 const cards = {};          // id -> card（依 deck-lists.json 第一次出現的順序）
 const groupsOf = {};       // id -> [group]
@@ -167,13 +221,13 @@ for (const [group, arr] of Object.entries(lists)) if (!group.startsWith('_')) fo
   if (cards[id]) continue;
   const st = aceTier ? ACE_STATS[aceTier] : [c, o, h];
   const ap = apple[norm(artist) + '\u0000' + norm(album)] || [];
-  const previewUrl = ap[2] || '';
+  const pv = previewFor(artist, album) || { url: '', yt: null }, previewUrl = pv.url;
   if (ap[1]) appleIdOf[id] = { id: ap[1], cc: ap[0] };
-  if (!previewUrl && group !== APEX_TRIAL) problems.push('NO-PREVIEW ' + s + ' [' + group + ']');   // apex_trial：主站沒有固定試聽的照「無來源」烘（previewUrl ''；畫面本來就會跳過沒有試聽的卡）
+  if (!previewUrl && !pv.yt && group !== APEX_TRIAL) problems.push('NO-PREVIEW ' + s + ' [' + group + ']');   // apex_trial：主站沒有固定試聽的照「無來源」烘（previewUrl ''；畫面本來就會跳過沒有試聽的卡）
   const region = REGION_OVERRIDE[id] || (TW.test(artist) ? 'tw' : JP.test(artist) ? 'jp' : ZH.test(artist) ? 'zh' : 'xx');
   const tags = tagsOf(genres, year, region);
   cards[id] = { id, artist, album, year, genres: genres || [], region, c: st[0], o: st[1], h: st[2], tier: aceTier,
-    coverUrl: null, localCover: null, previewUrl, tags, pitch: null, subs: subsOf(artist, album), tune: tuneOf(artist, album) };
+    coverUrl: null, localCover: null, previewUrl, yt: pv.yt, tags, pitch: null, subs: subsOf(artist, album), tune: tuneOf(artist, album) };
   if (AUX[id]) cards[id].aux = true;
   if (!cards[id].tune) problems.push('NO-TUNE ' + s + ' [' + group + ']（data/mood/card-moods.json 查不到；catalogId=' + catalogId(artist, album) + '）');
 }
@@ -305,7 +359,7 @@ function bakePool() {
   for (const r of seed) { const k = r[0] + '\u0000' + r[1]; if (!seedExact.has(k)) seedExact.set(k, r); }
   const seen = new Set(), out = [];
   for (const row of rows) {
-    const [a, b, bin, region0, thumb0, preview] = row;
+    const [a, b, bin, region0, thumb0, preview0] = row;
     const tag = a + '|' + b;
     const r = seedExact.get(a + '\u0000' + b);
     if (!r) { probs.push('MISSING-IN-SEED ' + tag + '（pool-list.json 的藝人＋專輯要等於 seed_cards.json 原字串）'); continue; }
@@ -326,12 +380,13 @@ function bakePool() {
     const rar = rarityOf(card);
     if (bin === 'feature' ? !['epic', 'legendary'].includes(rar) : !['common', 'rare', 'uncommon'].includes(rar)) probs.push('POOL-RARITY ' + bin + ' ' + id + ' ' + rar);
     const thumb = rewrite(thumb0);
+    const pv = previewFor(artist, album) || { url: preview0, yt: null }, preview = pv.url;   // 跟主站走；主站沒有才用名單裡的
     let host = ''; try { const U = new URL(thumb); host = U.protocol === 'https:' ? U.hostname : ''; } catch (_) { host = ''; }
     if (!COVER_HOST.test(host)) probs.push('POOL-COVER-HOST ' + id + ' ' + thumb);
-    if (!/^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(String(preview || ''))) probs.push('POOL-PREVIEW ' + id + ' ' + preview);
+    if (!pv.yt && !/^https:\/\/audio-ssl\.itunes\.apple\.com\//.test(String(preview || ''))) probs.push('POOL-PREVIEW ' + id + ' ' + preview);
     const cc = coverCode(thumb), pc = previewCode(preview);
     if (coverOf(cc) !== thumb || previewOf(pc) !== preview) probs.push('POOL-MEDIA-CODE ' + id + '（編碼再解碼對不上：' + thumb + '）');
-    out.push({ artist, album, year, c, o, h, bin, tune, genres: genres || [], region, cc, pc });
+    out.push({ artist, album, year, c, o, h, bin, tune, genres: genres || [], region, cc, pc, yt: pv.yt });
   }
   if (probs.length) {
     console.log('POOL PROBLEMS (' + probs.length + '):'); probs.slice(0, 200).forEach(p => console.log('  ' + p));
@@ -346,7 +401,7 @@ function bakePool() {
   const R = ['jp', 'tw', 'xx', 'zh'];
   const A = [...new Set(out.map(x => x.artist))];
   const ai = new Map(A.map((a, i) => [a, i]));
-  const mrow = out.map(x => [x.cc, x.pc]);
+  const mrow = out.map(x => x.yt ? [x.cc, '', [x.yt.id, x.yt.at]] : [x.cc, x.pc]);
   const J = v => JSON.stringify(v);
   const lines = a => '[\n' + a.map(J).join(',\n') + '\n]';
   const art = out.map((x, i) => ai.get(x.artist) - (i ? ai.get(out[i - 1].artist) : 0));
@@ -619,8 +674,8 @@ if (!COVERS_ONLY) await bakeLinks(cards, ids.filter(id => !KEPT.has(id)));
 if (!ADD) console.log('link overrides:', applyLinkOverrides(cards), '(LINK_OVERRIDES)');
 
 // ---- 寫檔 ----
-const FIELDS = ['id', 'artist', 'album', 'year', 'genres', 'region', 'c', 'o', 'h', 'tier', 'aux', 'coverUrl', 'localCover', 'previewUrl', 'tags', 'pitch', 'gold', 'appleUrl', 'spotifyUrl', 'bandcampUrl', 'subs', 'tune', 'bin'];
-const OPTIONAL = new Set(['aux', 'gold', 'appleUrl', 'spotifyUrl', 'bandcampUrl', 'subs', 'bin']);
+const FIELDS = ['id', 'artist', 'album', 'year', 'genres', 'region', 'c', 'o', 'h', 'tier', 'aux', 'coverUrl', 'localCover', 'previewUrl', 'yt', 'tags', 'pitch', 'gold', 'appleUrl', 'spotifyUrl', 'bandcampUrl', 'subs', 'tune', 'bin'];
+const OPTIONAL = new Set(['aux', 'yt', 'gold', 'appleUrl', 'spotifyUrl', 'bandcampUrl', 'subs', 'bin']);
 const lines = ids.map(id => {
   const c = cards[id]; const o = {};
   for (const k of FIELDS) if (!OPTIONAL.has(k) || (Array.isArray(c[k]) ? c[k].length : c[k])) o[k] = c[k];
