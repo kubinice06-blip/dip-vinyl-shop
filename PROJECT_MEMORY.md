@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v210：冷門流第 5 張換成《Eureka》
+
+- 店主不要教學第 6 手出現「剋」，重挑第 5 張：佐藤博《Awakening》→ Jim O'Rourke《Eureka》（經典 4、冷門 3、硬蕊 2）。《Awakening》照樣在 CITY POP 箱買得到（RULINGS 676；672 作廢）。
+- 這一格以後要換，星數限「經典 5、冷門 1–4」或「經典 4、冷門 3」。
+- 序章沒打完的存檔讀檔時自動換成新的；打完的照原本玩。
+- 核心 391＋精選 4,666，總數 5,057 不變。重烤 `cards.js` 會動到 Satie《Vexations》等舊卡，這次只加《Eureka》一行（677）。
+- 主要檔案：`game-lab/{content,cards,cards-pool,bins}.js`、`cards-media.json`、`covers/orourke-eureka.jpg`、`tools/{deck-lists,pool-list,pitches,local-covers}.json`、`test/{engine,v12-t}.test.mjs`、`index.html`（?v=210）。
+- 驗證：見下一筆提交。
+
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v209：店主自己挑的開局五張
 
 - 店主在挑片網頁把三派開局五張逐格選完（RULINGS 667）：

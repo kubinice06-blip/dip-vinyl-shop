@@ -9,6 +9,7 @@
 //   2026-12-22 主站主類別更正 → 51 張換曲風／箱子：#29、#30、#31、#35 的黃金用同一支 engine.js（沒改）配新卡池重算；每一例走到的位（POS）跟舊的一樣，舊卡池配同一支引擎＝舊黃金全過。
 //   2026-12-30 三十張名盤：二手店老闆牌單裡的 Otha Turner 換成同樣星數的 Thomas Mapfumo（C.movedIds；曲風、箱子不同）→ #29、#30、#31、#35、#78 的黃金與 #68 的 13 箱張數配新卡池重算；每一例走到的位（POS）跟舊的一樣，舊卡池（2b53e4795 的整包）配同一支引擎＝舊黃金全過。
 //   2027-01-01 閃靈《失竊千年》硬蕊更正 4→2（民謠版；留在卡池），吉他手牌單那一格換成同星數 3/3/4 的 Iceage《You're Nothing》→ #30、#31、#35、#78 的黃金與 #27、#68 的張數配新卡池重算（只有碰到吉他手的那幾例變；每一例走到的位 POS 跟舊的一樣，舊卡池配同一支引擎＝舊黃金全過）；#28 用換回去的拷貝（GTR0）比舊黃金。
+//   2027-01-01 冷門流第 5 張重挑成《Eureka》（精選升上核心一張）：#27 張數、#29、#30、#31、#35、#78 黃金重算，engine.js 一字沒改。
 //   2027-01-01 店主自己挑開局五張（C.gifts、assist.gift5；文青同好、地下廠牌主理人、傳說藏家各換一張同星數的）：開局背包不一樣，走法跟著變 → #29、#30、#31、#35、#78 的黃金與位（POS）、#27、#68 的張數配新名單重算（engine.js 一字沒改；同一例的每個變體算出來都一樣）；#28 用換回去的拷貝比舊黃金；#60 換一個走得夠久的種子；#65 有本機封面也算有封面。
 //     #29 的黃金一併重算：a0cefec77 合併主站年份更正（237 張）之後就沒跟上（合併前那一版＝舊黃金全過）。
 //   第 I 波 I-0（SPEC-I §7）：舊段落的 C 關掉第一位升級（firstNeed 0），黃金照舊；#29–#31 的黃金改在 I0OFF(content) 上比、出貨 content 上比變體彼此一致；新規則在 #32。
@@ -3053,12 +3054,12 @@ section('27 第 B 波 WP2（SPEC-B §1、§2.2、§3、§4.3／4.5、§5.2、§6
   // (a) 卡池（資料面；check-content poolProblems 也守）
   { const CJ = require(path.join(HERE, '../cards.js')), LEG = require(path.join(HERE, '../tools/legacy-ids.json'));
     const ids = Object.keys(C0.cards);
-    eq(ids.length, 5057, 'C.cards has 5,057 cards');   // 2027-01-01 380 → 390（店主挑的開局五張，七張從精選升上來＋三張頂替客人的牌單）；379 → 380（吉他手換上 Iceage，《失竊千年》留著）； 2026-12-30 三十張名盤：核心 368 → 379（新進來的十張＋頂替 Otha Turner 的 Thomas Mapfumo）
+    eq(ids.length, 5057, 'C.cards has 5,057 cards');   // 2027-01-01 390 → 391（冷門流第 5 張重挑成《Eureka》）；380 → 390（店主挑的開局五張，七張從精選升上來＋三張頂替客人的牌單）；379 → 380（吉他手換上 Iceage，《失竊千年》留著）； 2026-12-30 三十張名盤：核心 368 → 379（新進來的十張＋頂替 Otha Turner 的 Thomas Mapfumo）
     eq(ids.filter(id => { const c = C0.cards[id]; return !(c && c.id === id && id === C0.catalogId(c.artist, c.album)); }), [], 'every key === card.id === catalogId(artist, album)');
     const core = ids.filter(id => !C0.cards[id].pool), pool = ids.filter(id => C0.cards[id].pool === true);
-    eq([core.length, pool.length], [390, 4667], 'core 390 + pool:true 4,667');
+    eq([core.length, pool.length], [391, 4666], 'core 391 + pool:true 4,666');
     eq(pool.filter(id => { const c = C0.cards[id]; return !(c.bin && C0.bins[c.bin] && c.tune && !c.tier); }), [], 'pool cards: bin (a real bin), tune, no tier');
-    eq(Object.keys(CJ).length, 390, "require('cards.js') is still only the core 390 (A4)"); ok(C0.cards !== CJ, 'C.cards is a new object, not the cards.js export');
+    eq(Object.keys(CJ).length, 391, "require('cards.js') is still only the core 391 (A4)"); ok(C0.cards !== CJ, 'C.cards is a new object, not the cards.js export');
     ok(C0.poolLoaded === true, 'C.poolLoaded');
     eq(sortObj(C0.legacyIds()), sortObj(LEG), 'C.legacyIds() = tools/legacy-ids.json'); eq(Object.keys(LEG).length, 368, 'legacy-ids 368');
     let sub = [], tot = 0; const seen = new Set(), dup = [];
@@ -3464,8 +3465,8 @@ section('29 第 C 波（SPEC-C §11.1）：全關＝舊行為、戰利品列、�
       for (const k of WCK) delete o[k];
       reached.push(o.pos); s += JSON.stringify(o) + '\n';
     }
-    eq(reached, [37, 27, 49, 24, 15, 37], 'off: reached the same positions as before wave C');
-    eq(EN.fnv1a32(s), 3493420373, 'off: run JSON (minus wave C fields) = engine before wave C (fnv of 6 runs)');
+    eq(reached, [37, 27, 41, 3, 15, 37], 'off: reached the same positions as before wave C');
+    eq(EN.fnv1a32(s), 3440605190, 'off: run JSON (minus wave C fields) = engine before wave C (fnv of 6 runs)');
     eq(EN.trialGuest(C, 31, 'normal').hp, 12, 'off: no guest hp step'); }
 
   // ---- 2／3 戰利品列 ----
@@ -3848,7 +3849,7 @@ section('30 第 D 波棒一 樂歷（SPEC-D §2）：Lv8 前／關樂歷＝逐�
   const K = RWOFF(MKOFF(LUOFF(C0))), X = EN.careerCfg(K), xpAt = lv => EN.careerXpAt(K, lv), car = (lv, spent, o) => Object.assign({ key: 'k', xp: xpAt(lv), spent: spent || {} }, o || {});
   // ---- 1 沒給新參數／Lv8 前／關樂歷＝逐字現況（smart 決策序列＋run JSON 到第 20 位；黃金＝改之前的引擎） ----
   //   第 I 波 I-0：黃金在 K0（關掉第一位升級＝I-0 以前）上比；K（出貨）上每個變體都＝沒給參數那一份
-  { const GOLD = [2218139579, 1337026429, 2631125250, 2330985268], POS = [5, 21, 21, 21], K0 = I0OFF(K), ON = [];
+  { const GOLD = [1050057924, 1302624531, 3999060338, 3858700679], POS = [21, 21, 21, 21], K0 = I0OFF(K), ON = [];
     const seeds = EN.seedPolicy(K, Object.keys(K.cards).sort().filter(id => EN.canSeed(K, id)).slice(0, 300));
     const CASES = [{ seedKey: 'dgold1', runNo: 1, ace: 'hall' }, { seedKey: 'dgold2', runNo: 2, ace: 'pearl', prologue: false, seeds, safety: true, bestFar: 12 },
       { seedKey: 'dgold3', runNo: 3, ace: 'heresy', prologue: false, relics: ['dustcover', 'stylus'] }, { seedKey: 'dgold4', runNo: 4, ace: 'hall', prologue: false, from: 10 }];
@@ -4077,7 +4078,7 @@ section('31 第 D 波棒二 三流派（SPEC-D §3.3–§3.5、§6-3；§10.1 �
   const K = RWOFF(MKOFF(LUOFF(C0))), F = K.factions;   // 第 I 波 I-2 開旗標後：上場制關的拷貝（黃金是上場制以前跑的）
   // ---- 1 旗標關＝逐字現況：沒給 fac／fac:false／content 沒有 factions（或 on:false）＝改之前的引擎（smart＋thoughtful 每手決策序列＋run JSON 到第 20 位；黃金＝棒二改之前 HEAD 的 engine／content，
   //      build2/tools/golden2.cjs）；有 fac 的 run 才多 run.fac ----
-  { const GOLD = [304035517, 3653129190, 693792791, 776601725, 3313807954], POS = [21, 21, 21, 21, 21];
+  { const GOLD = [264490412, 3566576102, 2219359608, 920392956, 1363773155], POS = [21, 21, 21, 15, 19];
     const CASES = [[{ seedKey: 'dfo1', runNo: 1, ace: 'pearl' }, {}], [{ seedKey: 'dfo2', runNo: 2, ace: 'heresy', prologue: false, talent: { atk: 1, def: 1 } }, {}],
       [{ seedKey: 'dfo3', runNo: 3, ace: 'hall', prologue: false, from: 20 }, {}], [{ seedKey: 'dfo4', runNo: 2, ace: 'pearl', prologue: false }, { apex: true }],
       [{ seedKey: 'dfo5', runNo: 2, ace: 'heresy', prologue: false }, { apex: true }]];
@@ -5419,8 +5420,8 @@ section('35 第 D 波棒三 派樹＋試煉階級（SPEC-D §3.6–§3.7、§5�
       [{ seedKey: 'dfo7', runNo: 2, ace: 'pearl', prologue: false, fac: false }, {}],
       [{ seedKey: 'dfo8', runNo: 5, ace: 'heresy', prologue: false }, {}], [{ seedKey: 'dfo9', runNo: 6, ace: 'hall', prologue: false }, {}],
       [{ seedKey: 'dfo10', runNo: 7, ace: 'pearl', prologue: false }, {}]];
-    const GOLD = [804395974, 3250525945, 2096115202, 2545282614, 1351021598, 3121041375, 3676940678, 2620598263, 2154364791, 3294856397], POS = [9, 31, 31, 31, 8, 31, 10, 31, 31, 31];
-    const FGOLD = [1732643725, 1060102031, 2725417891, 218060222, 2170245877, 4018784899, 1298905158, 515894275, 456652293, 1560860504], FPOS = [31, 31, 31, 31, 15, 31, 25, 31, 31, 31];
+    const GOLD = [3691504537, 3160243454, 3231308505, 508607524, 1953334410, 371067464, 1794863105, 3347252449, 2926179119, 87698980], POS = [31, 26, 31, 8, 8, 31, 24, 31, 5, 31];
+    const FGOLD = [1127217668, 553588109, 1245735330, 2474587512, 3777522025, 1355193036, 245508238, 1075679209, 1969939731, 1463508630], FPOS = [31, 31, 22, 25, 30, 31, 24, 31, 5, 30];
     const NOT = Object.assign({}, K, { trial: Object.assign({}, K.trial, { tiers: [] }) });
     const VAR = [[K, {}], [K, { tier: 0 }], [K, { facTal: { a1: 1, a2: 1, a3: 3, b1: 1, b2: 1, b3: 1 } }], [K, { fac: false, facTal: { a1: 1, b2: 1 } }], [NOT, {}]];
     VAR.forEach(([content, ex], j) => CASES.forEach(([o, fo], i) => {
@@ -13003,7 +13004,7 @@ section('78 v15 打贏他，你要哪一樣（店主 2026-12-24「讓對手與�
       while (!r.over && n++ < 400 && r.pos < 17) { const st = EN.nextStep(r); if (st === 'prologue' || st === 'fight') { if (EN.canBargainPick(r)) EN.choose(r, KRT, EN.bargainPolicy(r, KRT)); if (EN.canShop(r)) EN.condPolicy(r, KRT); add(r); const f = EN.startFight(r, KRT, {}); if (!f) break; f.duel.p.hp = f.duel.p.max = 60; for (let g = 0; g < 200 && !f.duel.over; g++) EN.resolveTurn(f.duel, EN.policies.thoughtful(f.duel, RG, mem, KRT)); add(EN.finishFight(r, KRT)); } else { const c = EN.cPolicy(r, KRT, { preferRelic: false }) || EN.runPolicy(r, KRT); if (!c || !EN.choose(r, KRT, c).ok) break; } add(r); }
       return [H, r.pos, n]; };
     const G = [trace({ seedKey: 'w78-g1', runNo: 2, ace: 'hall', prologue: false, v15: false }), trace({ seedKey: 'w78-g2', runNo: 1, ace: 'pearl', prologue: true, firstRun: true, v15: false }), trace({ seedKey: 'w78-g3', runNo: 3, ace: 'heresy', prologue: false, v15: false, cond: false })];
-    if (process.env.GOLD78) console.log('GOLD78', S(G)); eq(G, [[3833940930,17,79],[3054948385,17,81],[2284109908,17,82]], '沒有這一套：跟 v146 逐字一樣（GOLD78=1＝印出來；換卡池那天用上一版的引擎重算）'); }
+    if (process.env.GOLD78) console.log('GOLD78', S(G)); eq(G, [[3705300668,17,79],[2925950229,17,85],[127617136,17,82]], '沒有這一套：跟 v146 逐字一樣（GOLD78=1＝印出來；換卡池那天用上一版的引擎重算）'); }
 
   // ---- 整趟亂走：真的打，左右亂挑，每一位都有、每一次都對得上 ----
   { const T = { runs: 0, wins: 0, got: {}, bad: [] }; for (const ace of TIERS) for (let s = 0; s < (QUICK ? 1 : 3); s++) { const r = newR('w78-walk' + s, { ace, firstRun: s === 0, runNo: s + 1 }), RG = EN.makeRng(EN.fnv1a32(ace + s)), mem = {}; T.runs++; let n = 0;
