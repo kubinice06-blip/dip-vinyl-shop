@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜遊戲招牌改成「品味生死鬥」（v199）
+
+- 店主附柑仔蜜字樣：「把招牌改成品味生死鬥」。店門口招牌的大字換成這五個字（取自他的截圖，沒有字型檔），兩側「黑膠」「唱片」、細線、dip vinyl 不動。
+- 遊戲名跟著統一成「品味生死鬥」：頂欄、規則頁標題、網頁標題、分享預覽（用回原本的 `og-pvp.png`，`og-pvp-v2.png` 刪掉）。老闆原句「不如來一場品味對決如何？」是對白，不動。
+- 主要檔案：`game-lab/{title-dip.png,title.js,index.html,content.js,ui.js,duel.js}`、`game-lab/dev/v22/sketch/photo/{sign5.py,kam5.png}`（重打招牌用）、`pvp.html`、`scripts/pages-build.sh`。
+- 驗證：底圖只動到招牌那五個字；check-content、lint-copy、標題測試（兩種尺寸）、點按、開場通過。
+
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜/pvp 換成新遊戲（v198）
 
 - 店主：「我是要換到https://dipvinyl.tw/pvp耶 現在這個首頁沒地方進入啊」。首頁與每頁導覽列的「品味生死鬥」本來就連 `/pvp.html`，那一頁還是舊選單；現在直接開新遊戲。

@@ -12,7 +12,7 @@
   'use strict';
   var W = window, D = document, AW = 292;
   // feet＝站在門前的人腳底那一列；door／sign／cat＝[x, y, 寬, 高]；tube＝日光燈；drip＝冷氣滴水 [x, 從, 到]
-  var FACE = { dip: { img: 'title-dip.png?a=7', h: 700, feet: 466, me: 158, foe: 126, door: [140, 326, 37, 83], sign: [56, 238, 183, 48], cat: [80, 422], tube: [126, 286, 41, 2], glass: [[85, 309, 24, 12], [111, 309, 25, 12], [142, 309, 33, 12], [182, 309, 27, 12]], drip: [214, 287, 452] } };
+  var FACE = { dip: { img: 'title-dip.png?a=8', h: 700, feet: 466, me: 158, foe: 126, door: [140, 326, 37, 83], sign: [56, 238, 183, 48], cat: [80, 422], tube: [126, 286, 41, 2], glass: [[85, 309, 24, 12], [111, 309, 25, 12], [142, 309, 33, 12], [182, 309, 27, 12]], drip: [214, 287, 452] } };
 
   function mount(host, o) {
     o = o || {};
@@ -36,7 +36,7 @@
     function scene() {
       r(0, 0, AW, H, '#12142b');
       if (ok) { g.drawImage(im, 0, OY); return; }
-      if (im.bad) { r(F.sign[0], F.sign[1] + OY, F.sign[2], F.sign[3], '#f7ecd0'); g.fillStyle = '#14513e'; g.font = '900 24px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('品味對決', F.sign[0] + F.sign[2] / 2, F.sign[1] + OY + F.sign[3] / 2); }   // 底圖抓不到：至少有招牌
+      if (im.bad) { r(F.sign[0], F.sign[1] + OY, F.sign[2], F.sign[3], '#f7ecd0'); g.fillStyle = '#14513e'; g.font = '900 24px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('品味生死鬥', F.sign[0] + F.sign[2] / 2, F.sign[1] + OY + F.sign[3] / 2); }   // 底圖抓不到：至少有招牌
     }
     // 燈：日光燈偶爾閃一下，窗上的光慢慢亮暗
     function lights() {

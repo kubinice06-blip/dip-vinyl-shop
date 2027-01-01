@@ -2075,9 +2075,9 @@
     // v9 新牌桌的一趟：頁尾第 1 行（點專輯再點屬性出牌…）是舊牌桌的出法，照做不會出牌，不放（修正・不擋路 1；新牌桌的說法是新字，沒有上）
     if (v9L) foot.shift();
     // v12 S-16：新牌桌＝六行、「為什麼這樣剋」照舊，底下換成 rx12HTML（一行一件、左邊兩三個字的小標、還沒遇到的不寫）。切磋、?v9=0 照下面原本那幾段
-    if (rx9()) return '<div class="lb-rules a10 r12"><h1>' + esc(R.title || '品味對決・規則') + '</h1>' + triSVG() +
+    if (rx9()) return '<div class="lb-rules a10 r12"><h1>' + esc(R.title || '品味生死鬥・規則') + '</h1>' + triSVG() +
       '<ol class="rl">' + lines + '</ol>' + (R.why ? '<p class="rwhy">' + whyHTML(R.why) + '</p>' : '') + rx12HTML() + '</div>';
-    return '<div class="lb-rules' + (ace10() ? ' a10' : '') + '"><h1>' + esc(R.title || '品味對決・規則') + '</h1>' + triSVG() +
+    return '<div class="lb-rules' + (ace10() ? ' a10' : '') + '"><h1>' + esc(R.title || '品味生死鬥・規則') + '</h1>' + triSVG() +
       '<ol class="rl">' + lines + '</ol>' +
       // v7（PLAN §1-k、裁定 21）：六行（店主鎖的）一字不動，正下方補一句色背的規則。有色背（a1）而且他只出得了手上的（a2）的一趟才寫；切磋、序章那一場＝不寫
       //   蓋一張（12-10 回饋七；快照 backs.hide 1 的一趟）：換成 ruleBacksHide（多講「剛拿的那張蓋著」）；hide 0／改版前開的一趟照舊句
