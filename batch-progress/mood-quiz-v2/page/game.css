@@ -49,6 +49,22 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--hot);outline-
 .lead{font:400 16px/1.5 var(--px);color:var(--dim)}
 #mood{font:400 clamp(44px,13vw,64px)/1.2 var(--px);color:var(--hot);overflow-wrap:anywhere}
 #also{margin-top:4px}
+#mood span{display:inline-block}
+.note{position:fixed;left:0;top:0;z-index:9;pointer-events:none;font:400 26px/1 var(--px)}
+/* 結算：三疊唱片，還有留在解答最下面的那一份 */
+#pile{display:grid;justify-items:center;text-align:center;font-family:var(--px);cursor:pointer}
+#beat{min-height:1.6em;font:400 21px/1.6 var(--px);color:#fff3c8}
+#stack{width:min(100%,360px,56svh);aspect-ratio:120/124;image-rendering:pixelated}
+#names{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,360px,56svh);margin-top:10px;list-style:none;font:400 16px/1.35 var(--px);color:var(--dim)}
+#names span{display:grid;place-content:center;min-height:2.7em;padding:0 3px;text-wrap:balance}
+#names b{font-weight:400;color:#f1ebd6}
+#names .win,#names .win b,#sum .win{color:var(--hot)}
+#names .no,#sum .no{opacity:.5}#names .no span,#sum .no span{text-decoration:line-through}
+#sum{margin-top:34px}
+#sum ol{display:grid;gap:8px;margin-top:10px;list-style:none}
+#sum li{display:grid;grid-template-columns:6.3em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font:400 16px/1.4 var(--px);color:var(--dim)}
+#sum i{display:flex;height:12px}#sum u{border-right:2px solid var(--bg)}
+#sum b{font-weight:400;text-align:right;white-space:nowrap}
 #say2{margin-top:14px;font:400 clamp(22px,6vw,28px)/1.45 var(--px);color:#fff3c8;text-wrap:balance}
 #txt2{margin-top:14px;font:400 17px/1.9 var(--sans);color:#f1ebd6;text-wrap:pretty}
 #rec2{display:grid;gap:18px;margin-top:30px;padding-top:28px;border-top:2px solid var(--line)}
@@ -69,5 +85,8 @@ summary::before{content:'＋';color:var(--hot)}
 @media(hover:hover){#opts button:hover,.go2 button:hover{border-color:#fff3c8}}
 @media(min-width:900px){#game{min-height:min(calc(100svh - 52px),740px)}.play{max-width:none}#ask1{max-width:540px;margin-inline:auto}}
 @media(prefers-reduced-motion:no-preference){.in{animation:in .3s steps(5)}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+#opts.dig button{animation:in .26s calc(var(--j)*60ms) steps(5) backwards}
+#names .on span,#names .win b{animation:pop .36s steps(6)}@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.18)}}
+.seq #mood span{animation:drop .5s calc(.35s + var(--c)*90ms) steps(8) backwards}@keyframes drop{0%{opacity:0;transform:translateY(-26px)}60%{opacity:1;transform:translateY(5px)}80%{transform:translateY(-3px)}}
 .seq>*{animation:up .45s steps(6) both;animation-delay:calc(var(--i,0)*1s)}@keyframes up{from{opacity:0;transform:translateY(12px)}}
 .seq .disc{animation:out .7s 2.5s steps(9) both}@keyframes out{from{transform:none}}}
