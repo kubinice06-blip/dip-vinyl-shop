@@ -882,7 +882,7 @@ async function runIndex(browser, w, h) {
           gone: ((s.querySelector('.rd-gone') || {}).textContent || '').trim(), want: R.bagged, price: R.price } : null; });
       await jsClick(page, '.lb-sheet.radio [data-a=close]');
       // 電台那張買走了：不再出「去特價箱看看」、改寫「已經收進包包了。」，也不寫「電台那張照原價。」
-      const usedOk = !!ht2 && u && u.sub.startsWith('這一輪已經轉過了') && u.dis && !u.toB && u.gone === u.want && !u.sub.includes(u.price);
+      const usedOk = !!ht2 && u && u.sub.startsWith('這一輪轉過了') && u.dis && !u.toB && u.gone === u.want && !u.sub.includes(u.price);
       const errs = page._errors.slice();
       record(28, size, cellsOk && fit0 && at && spun && gridOk && pok && bought.has && bought.money === b.money - b.want && ckOk && usedOk && !errs.length,
         `真點 ${ht.id} → 你在 [${p0.p}]（radio ${JSON.stringify(p0.spot)}）；八格 ${p0.cells.map(c => c.name + (c.dis ? '×' : '')).join(' ')}（格高 ${Math.min(...p0.cells.map(c => c.h))}）；面板在畫面裡 ${fit0}；` +

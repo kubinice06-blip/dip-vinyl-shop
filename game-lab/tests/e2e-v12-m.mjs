@@ -138,7 +138,7 @@ for (const [w, h] of SIZES) {
       // 門票、公關片各一句
       await enter(page, 'gig'); const gg = await body(page); await tap(page, '.lb-sheet.stall .st-foot [data-a=back]'); await sleep(500);
       await enter(page, 'promo'); const pp = await body(page), promoA = await audit(page); await tap(page, '.lb-sheet.stall .st-foot [data-a=back]'); await sleep(500);
-      record(2, sz, /聽現場長樂歷/.test(gg) && /不進背包/.test(pp) && !promoA.length, '門票、公關片各寫一句做什麼用 ' + promoA.join());
+      record(2, sz, /聽現場長樂歷/.test(gg) && /收進唱片櫃/.test(pp) && !promoA.length, '門票、公關片各寫一句做什麼用 ' + promoA.join());
       // 唱片醫生：一張帶「首版」籤、一張聽膩（有片況＝有雜音的那級，照這一趟的等級表算：v15 的 3 是 VG+，沒有雜音，不會排第一張）；錢剩 $500＝付不起也看得到會怎樣
       await ev(page, () => { const r = window.__lab.run, C = window.DipLabContent, b = r.bag.filter(id => !C.cards[id].tier); if (r.cond) r.cond.c[b[0]] = { h: r.cond.k.grades.find(g => g.k === 'VG').at, w: 0 }; else { r.wear = r.wear || {}; r.wear[b[0]] = { n: 1, g: 2 }; } r.tag = r.tag || {}; r.tag[b[2]] = 'first'; r.fresh = [b[2], b[3]]; window.__lab.money(500); });
       await enter(page, 'doctor');
@@ -186,7 +186,7 @@ for (const [w, h] of SIZES) {
       await sleep(700); await tap(page, '.st-mleave'); if (!(await ev(page, () => !!document.querySelector('.st-ask')))) await tap(page, '.st-mleave'); await sleep(300);
       const ask = await ev(page, () => (document.querySelector('.st-ask') || {}).innerText || '');
       const left0 = (await S(page)).left; await tap(page, '[data-a=leaveTea]'); await page.waitForSelector('.lb-sheet.stall.st-k-snack', { timeout: 4000 }); await sleep(500);
-      record(3, sz, /聲望 5\/\d+，先去喝杯茶/.test(ask) && left0 === 3, `聲望不到六成就收攤＝先問「${ask.split('\n')[0]}」；「去喝茶」＝進飲料攤`);
+      record(3, sz, /聲望 5\/\d+，先喝杯茶/.test(ask) && left0 === 3, `聲望不到六成就收攤＝先問「${ask.split('\n')[0]}」；「去喝茶」＝進飲料攤`);
       await tap(page, '.lb-sheet.stall .st-cup'); await sleep(900); const hp = (await S(page)).hp;
       record(3, sz, hp === 5 + tea, `喝了聲望 5→${hp}`);
       // 第二趟（同一個存檔）不再講
@@ -210,7 +210,7 @@ for (const [w, h] of SIZES) {
       const pop = () => ev(page, () => { const p = document.querySelector('.v8pop'); return p ? [p.querySelector('.tx').textContent, (p.querySelector('.wy12') || {}).textContent || '', !!document.querySelector('.v8ask.ring12')] : ['', '', null]; });
       const p1 = await pop(); await tap(page, '.v8pop .tx'); await tap(page, '.v8pop .tx'); const p3 = await pop();
       const inis = await ev(page, () => window.DipLabContent.shop12.ask.ini), old = await ev(page, () => window.DipLabContent.v8.ui.askBy);
-      record(4, sz, p1[2] === false && p1[1] === `找到交給老闆：錢退你，再挑一張換成${A.tag}。這一輪內有效。` && p3[0] === inis[A.who].replace('{ini}', A.ini), `點那一條＝圈收掉；泡泡下面寫「${p1[1]}」；第三段「${p3[0]}」`);
+      record(4, sz, p1[2] === false && p1[1] === `找到交給老闆：退錢，再挑一張換成${A.tag}。限這一輪。` && p3[0] === inis[A.who].replace('{ini}', A.ini), `點那一條＝圈收掉；泡泡下面寫「${p1[1]}」；第三段「${p3[0]}」`);
       record(4, sz, Object.keys(old).every(k => inis[k] && inis[k].includes('「{ini}」') && !/樂手/.test(inis[k])) && Object.keys(old).every(k => /樂手/.test(old[k].ini)), '六位熟客第三句都拿掉「樂手」（C.v8.ui 那一份＝?v9=0 的字，沒動）');
       // 主線試玩：他剛說在哪一箱，卡還開著就去點那一箱＝收掉、直接開那一箱（原本那一下只收卡，要點第二次）；點櫃檯也一樣（v143）；點唱盤台（一點就開打）＝只收卡
       const bin = await ev(page, () => window.DipLabEngine.askView(window.__lab.run, window.DipLabContent).bin);
@@ -337,10 +337,10 @@ for (const [w, h] of SIZES) {
       record(7, sz, good(a) && a.keys === 'open,tags,deck,lose', `第一趟第 1 位：${a.k.join('、')}`);
       record(7, sz, good(b) && b.keys === 'open,tags,may,deck,heal,lose,atk,def', `打贏第 1 位之後：${b.k.join('、')}`);
       record(7, sz, good(c) && c.keys === 'open,tags,may,deck,wear,heal,lose,atk,def' && c.tx.wear.startsWith('出 5 次少 1 星'), `有黃點：多「聽膩」「${c.tx.wear}」`);
-      record(7, sz, good(d) && d.keys === 'open,tags,may,deck,swap,wear,heal,lose,atk,def,relic' && d.tx.tags === '剋剋得到難剋差太多星平手比星數被剋你被扣' && d.tx.lose === '這一趟就結束；老闆說情，一趟能重打一次。' && d.tx.relic === '自動生效，最多帶三件。', `打完過一趟（十一行全開）：${d.k.join('、')}；左緣對齊 ${d.left.join()}、捲 ${d.sc}、底 ${d.bottom} ≤ ${h}`);
+      record(7, sz, good(d) && d.keys === 'open,tags,may,deck,swap,wear,heal,lose,atk,def,relic' && d.tx.tags === '剋剋得到難剋差太多星平手比星數被剋你被扣' && d.tx.lose === '這一趟結束；老闆說情，一趟可重打一次。' && d.tx.relic === '自動生效，最多帶三件。', `打完過一趟（十一行全開）：${d.k.join('、')}；左緣對齊 ${d.left.join()}、捲 ${d.sc}、底 ${d.bottom} ≤ ${h}`);
       // 打贏回幾：試煉 0／12 兩種，規則頁寫的＝引擎真的回的（一般、達人、藏家）
       const heal = await ev(page, () => { const E = window.DipLabEngine, C = window.DipLabContent, o = {}; for (const tier of [0, 12]) o[tier] = [1, 4, 5].map(pos => { const r = JSON.parse(JSON.stringify(window.__lab.run)); r.pending = null; r.duel = null; r.tier = tier; E.jumpTo(r, C, pos); r.pending = null; r.maxHp = 99; r.hp = 20; const f = E.startFight(r, C, {}); f.duel.p.hp = 20; f.duel.e.hp = 0; f.duel.over = { win: true, by: 'ko' }; E.finishFight(r, C); return r.hp - 20; }); return o; });
-      const t12 = await at(8, 'r.tier = 12;'), txt = (H, T) => H[0] ? T.startsWith(`打贏回 ${H[0]}；達人 ${H[1]}、藏家 ${H[2]}。`) : T.startsWith(`打贏達人 ${H[1]}、藏家 ${H[2]}，別人不回。`);
+      const t12 = await at(8, 'r.tier = 12;'), txt = (H, T) => H[0] ? T.startsWith(`打贏回 ${H[0]}，達人 ${H[1]}、藏家 ${H[2]}，`) : T.startsWith(`打贏達人回 ${H[1]}、藏家回 ${H[2]}，`);
       record(7, sz, txt(heal[0], d.tx.heal) && txt(heal[12], t12.tx.heal) && good(t12), `補聲望：「${d.tx.heal}」（引擎 ${heal[0].join('／')}）；試煉最高階「${t12.tx.heal}」（引擎 ${heal[12].join('／')}）`);
       record(7, sz, page._errors.length === 0, '主控台 0 錯誤 ' + page._errors.slice(0, 2).join(' | '));
     } catch (e) { record(7, sz, false, '中斷：' + e.message); }

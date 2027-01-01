@@ -9786,8 +9786,8 @@ section('61 v8 唱片籤／盲選／整新（SPEC §1、§2、§3、§5、§8；
       { const st = S => { const z = cl(base.d); z.p.enc.state = S; return z; }, z0 = cl(base.d); z0.p.enc = null;
         eq(['idle', 'wait', 'hit', 'next', 'carry', 'done'].map(S => EN.v8SignState(st(S), K8)).concat([EN.v8SignState(z0, K8)]), ['on', 'on', 'done', 'done', 'done', 'done', 'none'], 'v8SignState（對決）：idle／wait＝on、翻過（hit／next／carry／done）＝done、沒有翻面＝none');
         eq([EN.v8TagInfo(st('wait'), K8, 'sign'), EN.v8TagInfo(st('done'), K8, 'sign').line, EN.v8TagInfo(z0, K8, 'sign').line],
-          [{ k: 'sign', name: U8.tag.sign, fx: U8.fx.sign, line: line(U8.fx.sign), sign: 'on' }, line(U8.signDone), line(U8.signNone)], 'v8TagInfo 簽名：on＝「簽名：剋中直接讓名盤翻面。」、done＝signDone、none＝signNone');
-        ok(line(U8.fx.sign) === '簽名：剋中直接讓名盤翻面。', '出貨字：「簽名：剋中直接讓名盤翻面。」', line(U8.fx.sign));
+          [{ k: 'sign', name: U8.tag.sign, fx: U8.fx.sign, line: line(U8.fx.sign), sign: 'on' }, line(U8.signDone), line(U8.signNone)], 'v8TagInfo 簽名：on＝「簽名：剋中，名盤翻面。」、done＝signDone、none＝signNone');
+        ok(line(U8.fx.sign) === '簽名：剋中，名盤翻面。', '出貨字：「簽名：剋中，名盤翻面。」', line(U8.fx.sign));
         const T = base.d.v8.tag, fi = EN.v8TagInfo(base.d, K8, 'first'), mi = EN.v8TagInfo(base.d, K8, 'mint');
         ok(fi.line === '首版：剋中多扣 ' + T.first.hit + '，被剋多扣 ' + T.first.pen + '。' && mi.line === '近全新：被剋少扣 ' + T.mint.cut + '，剋中少扣 ' + T.mint.pen + '。' && !('sign' in fi) && EN.v8TagInfo(base.d, K8, 'gold') === null,
           'v8TagInfo 首版／近全新：數字照快照代入；不認得的籤＝null', { fi, mi });
@@ -10572,7 +10572,7 @@ section('65 v8.3（dev/v8/build/MAIN.md 第四輪 T2／T6；施工筆記 dev/v8/
       const srcs = [[st('wait'), KS, 'on'], [st('done'), KS, 'done'], [runDone, KS, 'done'], [rd, KS, 'on'], [runNone, noEnc(KS), 'none']];
       eq(srcs.map(([x, K]) => EN.v8SignState(x, K)), srcs.map(z => z[2]), '準備：對決 wait／done、包包吃得到上一場翻面、包包沒有、翻面關掉＝on／done／done／on／none');
       const P = srcs.map(([x, K]) => EN.v8TagInfo(x, K, 'sign', { plain: true }));
-      ok(P.every(i => i && J(i) === J({ k: 'sign', name: U.tag.sign, fx: U.fx.sign, line: line(U.fx.sign) })), 'T2：{plain:true}＝不管這場／上一場翻過沒、名盤會不會翻，一律通用效果句「簽名：剋中直接讓名盤翻面。」（沒有 sign 鍵）', P);
+      ok(P.every(i => i && J(i) === J({ k: 'sign', name: U.tag.sign, fx: U.fx.sign, line: line(U.fx.sign) })), 'T2：{plain:true}＝不管這場／上一場翻過沒、名盤會不會翻，一律通用效果句「簽名：剋中，名盤翻面。」（沒有 sign 鍵）', P);
       eq(srcs.map(([x, K]) => EN.v8TagInfo(x, K, 'sign').fx), [U.fx.sign, U.signDone, U.signDone, U.fx.sign, U.signNone], 'T2：不帶選項＝照舊（長按唱片資訊、對決用 signNone／signDone）');
       for (const k of ['first', 'mint']) for (const x of [d0, rd]) ok(J(EN.v8TagInfo(x, KS, k, { plain: true })) === J(EN.v8TagInfo(x, KS, k)) && /\d/.test(EN.v8TagInfo(x, KS, k, { plain: true }).fx), 'T2：首版／近全新 {plain:true}＝跟不帶一樣（數字照快照代：' + k + '）');
       ok(EN.v8TagInfo(rd, KS, 'gold', { plain: true }) === null && EN.v8TagInfo(rd, KS, 'sign', { plain: false }).fx === U.fx.sign, 'T2：不認得的籤＝null；plain 不是 true＝照舊');
@@ -11575,14 +11575,14 @@ section('68 v9 天賦（SPEC 第 3 節；content C.v9.tal）：check-content 白
     ok(V.rows[0].bins.every(b => b.mix.c + b.mix.o + b.mix.h === b.n && b.zh === BINS[b.id].zh), 'boardView：每一箱三色各幾張（最高那一色）、中文名字');
     eq(V.rows[1].nodes.map(N => [N.id, N.cost, N.n === undefined ? null : N.n, N.own, N.on, N.can, N.why]), [['keep', 1, 2, true, false, 'use', null], ['peek', 1, 1, true, true, null, null], ['blind', 1, null, false, false, null, 'points']], 'boardView：每一格的狀態與原因（買了沒、在用、可以買／改用、為什麼不能買）');
     eq([V.rows[1].active, V.rows[1].on, V.rows[2].active, V.rows[2].on, V.next], [true, 'peek', true, 'swap', { fav: 'jazz', find: 'peek', kit: 'swap' }], 'boardView：每一排在用哪一格、下一趟會帶什麼');
-    eq(V.lines, ['本命＝爵士', '一直有：打贏多 1 張爵士唱片可以挑', '隨身：每輪一次，櫃檯配件換一批'], 'boardView：「下一趟」摘要每排一行');
+    eq(V.lines, ['本命＝爵士', '一直有：打贏多 1 張爵士可挑', '隨身：每輪免費換一批配件'], 'boardView：「下一趟」摘要每排一行');
     const V2 = EN.boardView(KS, car(2), own);
     eq([V2.rows[0].why, V2.rows[1].why, V2.rows[1].nodes.map(N => N.why), V2.rows[2].why, V2.rows[2].nodes.map(N => [N.can, N.why]), V2.lines], ['none', 'fav', ['fav', 'fav', 'fav'], 'lv', [[null, 'lv'], [null, 'lv']], ['本命：還沒挑', '怎麼找：先挑本命', '隨身：沒開']], 'boardView（Lv2、還沒挑本命）：怎麼找寫「先挑本命」、隨身等級沒到');
     eq(EN.boardView(KS, car(1), own).rows.map(R => R.open), [false, false, false], 'boardView（Lv1）：三排都還沒開');
     eq([EN.boardView(KS, car(9, { spent: { money: 3, pay: 3, rare: 1 } }), own).refund, EN.boardView(KS, car(21, { spent: { plea: 1 } }), own).plea, EN.boardView(KS, car(21), own).plea], [8, { own: true, cost: 15, open: true, lv: 20, can: null }, { own: false, cost: 15, open: true, lv: 20, can: 'buy' }], 'boardView：舊七條退回來幾點、備用說情那一格');
     eq(EN.boardView(KS, car(9, { board: { fav: 'jazz', own: { keep: true, cash: true }, on: { find: 'keep', kit: 'cash' }, best: { jazz: 12, tw: 7 } } }), own).lines, ['本命＝爵士', '一直有：櫃檯爵士箱多擺 2 張', '隨身：開局多帶 $1,500'], '摘要句：老闆幫你留、預支（錢有千分位）');
     eq(EN.boardView(KS, car(9, { board: { fav: 'jazz', own: { blind: true }, on: { find: 'blind' }, best: { jazz: 12, tw: 7 } } }), own).best, [{ bin: 'jazz', zh: '爵士', n: 12 }, { bin: 'tw', zh: '台灣', n: 7 }], 'boardView：履歷（打過的本命箱，照箱子的順序）');
-    eq(EN.boardLines(KS, { fav: 'hiphop', find: 'blind' }), ['本命＝嘻哈 R&B', '一直有：盲選一定有一包嘻哈 R&B', '隨身：沒開'], 'boardLines：盲選有底');
+    eq(EN.boardLines(KS, { fav: 'hiphop', find: 'blind' }), ['本命＝嘻哈 R&B', '一直有：盲選必有一包嘻哈 R&B', '隨身：沒開'], 'boardLines：盲選有底');
     ok(EN.boardSum(KOFF, { fav: 'jazz' }).length === 0 && EN.boardLines(KOFF, { fav: 'jazz' }).length === 0, '關著：摘要是空的'); }
 
   // ---- 5 開局：o.board 拍進快照；空的不寫；這一趟照開局拍的快照 ----
@@ -12151,7 +12151,7 @@ section('71 v10 名盤融進牌桌（店主 2026-12-22；content C.v9.ace）：�
   // ---- 白名單、單一入口 ----
   eq(ace10Problems(C0V9, EN), [], '出貨 content：C.v9.ace 沒有問題');
   ok([a => { a.list.hall.pop(); }, a => { a.list.pearl[0] = a.list.hall[0]; }, a => { a.nope = 1; }, a => { a.openAt = 0; }, a => { a.flip.lvHit = [1]; }, a => { delete a.ui.go; }, a => { delete a.ui.now.usedOpen; }, a => { a.abil[A.list.hall[0]].op = 'plainHint'; },
-    a => { a.abil[A.list.pearl[1]].text = '拿走他手上最大的一張，這場不還他。'; }, a => { a.abil[A.list.pearl[1]].params.hit = 9; }, a => { delete a.tut.six.pearl; }, a => { a.tut.six.hall.hp = 25; }].every(f => ace10Problems(withAce(C0V9, f), EN).length > 0), 'ace10Problems 擋：少一張、別派的、不認得的鍵、範圍外、少字、別種能力、字跟數字對不上、教學缺一派、扣不倒');
+    a => { a.abil[A.list.pearl[1]].text = '拿走他最大的一張。'; }, a => { a.abil[A.list.pearl[1]].params.hit = 9; }, a => { delete a.tut.six.pearl; }, a => { a.tut.six.hall.hp = 25; }].every(f => ace10Problems(withAce(C0V9, f), EN).length > 0), 'ace10Problems 擋：少一張、別派的、不認得的鍵、範圍外、少字、別種能力、字跟數字對不上、教學缺一派、扣不倒');
   ok(EN.ace9(K) === A && EN.ace9(KO) === null && EN.ace9(V9OFF(K)) === null && EN.ace9(withAce(K, a => { delete a.on; })) === null, 'ace9：只有 v9 開著而且 ace.on 是 true 才有');
   ok(TIERS.every(t => A.list[t].length === 10 && A.list[t][0] === K.aces[t]) && A.keep.every(id => !TIERS.some(t => A.list[t].includes(id))), '每派十張、第一張＝挑派別那張；退出名單的另外列');
 

@@ -51,7 +51,7 @@ eqNums('cleaner', [fx('cleaner').sameHit]);
 cmp('cleaner', (a, b, act, e) => act.attr === e.attr && (a.kind === 'tie' || a.kind === 'mirrorWin') ? (plus(a, b, fx('cleaner').sameHit, 0) ? 'hit' : 'x') : same(a, b));
 // 三件加星：你出那一種屬性就 +1 星（＝那張原本就多一顆星算出來的結果）；王牌不加
 for (const [id, at] of [['boost_c', 'c'], ['boost_o', 'o'], ['boost_h', 'h']]) {
-  eqNums(id, [EN.CFG.boostStar]); ok(G[id].includes({ c: '經典', o: '冷門', h: '硬蕊' }[at]) && /名盤不算/.test(G[id]), id + '：寫的是' + at + '、名盤不算');
+  eqNums(id, [EN.CFG.boostStar]); ok(G[id].includes({ c: '經典', o: '冷門', h: '硬蕊' }[at]) && /名盤除外/.test(G[id]), id + '：寫的是' + at + '、名盤不算');
   cmp(id, (a, b, act, e, d0) => { if (isAce(act) || act.attr !== at) return same(a, b); const t = cl(d0); t.p.hand[act.i][at] += EN.CFG.boostStar; const w = EN.preview(t, act, e); return same(w, b) ? 'hit' : 'x'; });
 }
 // 監聽喇叭：他第一次唬（一場一次）扣他 2；每次被你看穿（唬又被你剋中）再扣 2，可以同一手

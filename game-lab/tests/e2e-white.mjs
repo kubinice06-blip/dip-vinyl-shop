@@ -34,7 +34,7 @@ async function boot(n, SZ, m) {
   }, m);
   await page.goto(Q('&try=1'), { waitUntil: 'commit' }); await page.waitForSelector('.lb-try-chip'); const tx = () => page.evaluate(() => document.querySelector('#panel').innerText), t0 = await tx(); await sleep(2500); const t1 = await tx();
   let log = ''; if (m === 'log') { await jsClick(page, '.lb-try-chip'); log = await page.evaluate(() => document.querySelector('.lb-try').innerText); }
-  record(n, SZ.join('x'), m === 'title' ? /這裡卡住了/.test(t1) && /重新整理/.test(t1) : /推門（有聲音）/.test(t1) && (m !== 'slow' || /推門中/.test(t0)) && (m !== 'log' || /頁面被關掉重開（停在 duel）/.test(log)), `${m} 一開始「${t0.slice(0, 8)}」`); await ctx.close();
+  record(n, SZ.join('x'), m === 'title' ? /卡住了/.test(t1) && /重新整理/.test(t1) : /推門（有聲音）/.test(t1) && (m !== 'slow' || /推門中/.test(t0)) && (m !== 'log' || /頁面被關掉重開（停在 duel）/.test(log)), `${m} 一開始「${t0.slice(0, 8)}」`); await ctx.close();
 }
 const S1 = [393, 671], S2 = [360, 640], jobs = [];
 if (want(1)) jobs.push(() => fight(1, S1, 'pause', 'wk1')); if (want(2)) jobs.push(() => fight(2, S2, 'idle', 'wk4')); if (want(3)) jobs.push(() => fight(3, S1, 'throw', 'wk7'));
