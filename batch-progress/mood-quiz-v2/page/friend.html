@@ -37,7 +37,7 @@ for (const k in DG.b) DG.b[k].end.forEach((e, i) => { e.k = k; e.n = i; });
 
 /*GAME*/
 
-const show = id => { for (const k of ['open', 'ask1', 'skip', 'res2']) $(k).hidden = k !== id; $('deck').hidden = id === 'res2'; $('stage').classList.toggle('asking', id !== 'open'); roll(); const el = $(id); if (!el) return; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
+const show = id => { for (const k of ['open', 'ask1', 'skip', 'pile', 'res2']) $(k).hidden = k !== id; $('deck').hidden = id === 'res2' || id === 'pile'; $('stage').classList.toggle('asking', id !== 'open'); roll(); const el = $(id); if (!el) return; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); };
 $('opts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) tap(b); });
 
 /* ── 這一頁存不了他們按的，所以把結果做成一段字，讓他自己貼回去給叫他來玩的人。玩好幾次會一起列出來 ── */
