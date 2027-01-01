@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-01｜dip-vinyl-shop（雲端分支）｜補 Spotify 連結 w92：新增 82 張，搜尋寫法改正
+
+- 店主：「繼續掃」。
+- 發現以前的搜尋寫法漏很多：20 張已知有連結的卡，舊寫法（指定盤名與藝人欄位）找到 5 張，直接打「藝人 盤名」找到 19 張。全部缺口改用新寫法重搜。
+- 第一批搜 384 張，審過寫入 **82 張**，其中 79 張以前搜過沒中。缺口 3,530 → **3,448**。還有 3,146 張要重搜，一天最多 600 次。
+- 試聽放錯版本 2 張已換：あがた森魚《日本少年》、Prêtre《Massenet: Werther》。
+- 主要檔案：`batch-progress/media-gaps-20261223/`（新增 `sp-plain.mjs`、`sp-plain-check.mjs`、`sp-plain-review.mjs`；`sp-apply.mjs` 可解封舊的整卡否決）、`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`。
+- 驗證：KV 讀回 82/82；`yt-player-test --quick` 26/26；`pv-check` 試聽連結 40/40。
+
 ## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜「名盤絕招」改「名曲」；名盤的試聽換成名曲那一首（v201）
 
 - 店主：「怎麼會是寫名盤絕招 不是說要避免這種用詞 改名曲」。挑流派那一頁的標改成「名曲」；「絕招、必殺、大招」加進 `tools/lint-copy.mjs` 禁用字；另一處「一直有」改「每場都有」。

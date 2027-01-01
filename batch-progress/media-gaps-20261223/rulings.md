@@ -1860,3 +1860,15 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - **《Silent Hill 2》（2024）** 改播簡介點名的〈Theme Of Laura II〉。
 - **新工具 `pv-song-desccheck.mjs`**：拿簡介點名的歌核對曲目表。核對時的 432 張裡，197 張有對到、195 張簡介沒點名、40 張點名的都不在；這 40 張逐張看過，只有 Ghostdance 配錯。Jazz Orkestar 是另外看年份差太多的卡時發現的。以後跑同一段錄音比對，審稿要加這一步。
 - 沒有試聽的卡 1,625 → **1,628**。
+
+## w92：關鍵字寫法錯了，改純文字重搜（2027-01-01）
+- **以前的搜尋寫法漏很多**。拿 20 張已知有連結的卡比：欄位式 `album:"盤名" artist:"藝人"` 找到 5 張，純文字「藝人 盤名」找到 19 張。之前「Apple 沒有的卡命中率 1.7%、不值得搜」是用欄位式得到的數字，**作廢**；用欄位式搜過的也要全部重搜。
+- **新工具**：`sp-plain.mjs`（一張 1 次額度，專輯與單曲結果都存前 10 名）→ `sp-plain-check.mjs <簡介檔>`（抓公開頁曲目，逐軌比歌名與秒數）→ `sp-plain-review.mjs <NNN> [決定.json] [--write]` 審稿。
+- **第一批 384 張**（都是 Apple 有的卡）：收 83、退 64（sp-213），寫入 **82 張**，讀回 82/82。這 82 張裡 79 張以前用欄位式搜過沒中。Derek Bailey《Ballads》曲目全合，但 Spotify 上已不能播，沒寫。
+- **`rejected.json` 改成可解封**：那份是整張卡不再配，但退的其實是某一張錯的；主線逐軌核過收下別張的，`sp-apply` 放行（這次解封 Koyaanisqatsi、Les Demoiselles de Rochefort、Cats 三張）。
+- **Landowska《郭德堡》**：Spotify 盤名寫 1933 年錄音，但每軌秒數與 BMG 1992 版（1945 年錄音）幾乎相同，與 EMI 的 1933 年版差很多，判定盤名標錯，收。
+- **The Persuaders**：以前兩方意見不一而退；這次 12 軌秒數與 Apple 版全合，前十首是原專輯，收。
+- **Orhan Gencebay《Batsın Bu Dünya》**：維持以前三次的裁定，不收。
+- **Nat King Cole《Love Is the Thing》**：只有 10 軌，原盤 12 軌，但 10 首都與 Apple 版同一段錄音，收。
+- **試聽放錯版本 2 張，已換**（`pv-fix-0101.json`）：あがた森魚《日本少年》原本放 1999 年重製版，換成 1976 年原盤的〈ヂパング・ボーイ〉；Prêtre《Werther》原本放別的指揮與歌手，換成 1969 年巴黎管弦樂團那套的〈Pourquoi me réveiller〉。
+- 缺口 3,530 → **3,448**。

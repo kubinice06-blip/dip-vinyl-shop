@@ -63,9 +63,10 @@ const plan = [];
 const skipped = [];
 const risky = [];
 const classicalPending = []; // 古典卡待出 retro 題（sp-classical-retro.mjs 讀）
+// 2027-01-01：rejected.json 是整張卡不再配，但當時退的只是某一張錯的；之後主線逐軌核過收下別張的（rules main-0xxx）放行
 for (const [key, L] of cands) {
   const card = inv.get(key);
-  if (!card || card.spotify === 'url' || rejected.has(key) || appliedBefore.has(key)) continue;
+  if (!card || card.spotify === 'url' || (rejected.has(key) && !/^main-0/.test((verdicts['retro:' + key]?.verdict === 'accept' ? verdicts['retro:' + key] : verdicts[key]?.verdict === 'accept' ? verdicts[key] : {}).rules || '')) || appliedBefore.has(key)) continue;
   L.sort((a, b) => rank(a) - rank(b));
   let done = false;
   for (const p of L) {
