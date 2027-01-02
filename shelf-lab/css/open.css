@@ -1,0 +1,87 @@
+/* 打開一張：這一組自己的樣式。側標是主角，其他退後。間距 12／16／24，一段與一段之間 28 */
+.op .lay-bd { scroll-padding-top: 68px; }
+.op-in { max-width: 592px; margin: 0 auto; padding: 16px var(--pad) 28px; } .op-s { margin-top: 28px; }
+
+/* ── 上緣 ── */
+.op-top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; height: 54px; padding: 0 4px 0 8px; background: #060609; border-bottom: 2px solid var(--px-low); color: var(--px-head); font-size: var(--t2); line-height: 24px; white-space: nowrap; }
+.op-top button { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; min-width: 44px; height: 44px; padding: 0 8px; } .op-nv { display: flex; margin-left: auto; } .op-nv button { padding: 0 10px; } .op-nv button:disabled { visibility: hidden; }      /* 窄手機只留箭頭；清單名字長一點的也是 */
+@media (max-width: 359px) { .op-nv span { display: none; } } @media (max-width: 389px) { .op-top.is-long .op-nv span { display: none; } }
+.op-top .px { color: #a3986f; } .op-bk .px { color: inherit; } .op-top :focus-visible { outline-offset: -4px !important; }
+
+/* ── 封套：側標包在左緣，封面照原圖 ── */
+.op-jk { --ob: 72px; --fr: #e9e2c8; position: relative; display: grid; grid-template-columns: var(--ob) minmax(0, 1fr); margin: 3px; outline: 3px solid var(--fr); background: #141210; touch-action: pan-y; }
+.op-cv { position: relative; display: block; width: 100%; } .op-cv .cv::after { display: none; } .op-cv .price-tag { left: 10px; bottom: 10px; } .op-cv:focus-visible { outline: 0 !important; } .op-cv:focus-visible::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 0 2px #141210, inset 0 0 0 6px #fff3c8, inset 0 0 0 8px #141210; }
+.op-ob { --in: 4px; position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 0; padding-right: 4px; background: linear-gradient(90deg, var(--obi) calc(100% - 4px), var(--obi-lo) 0 calc(100% - 2px), #141210 0); color: #141210; text-align: center; animation: op-wrap .34s .1s steps(10, end) backwards; }
+@keyframes op-wrap { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+.op-hd { flex: none; margin-right: -2px; padding: 5px 0 4px; background: var(--sp); color: var(--ink); font-size: var(--t1); line-height: 16px; white-space: nowrap; box-shadow: 0 2px #141210; }
+/* 直排兩行：右邊小字是日期，左邊大字是怎麼遇到的。字與字之間放開一點，不然「十二」的橫畫會連在一起 */
+.op-v { flex: 1; min-height: 0; writing-mode: vertical-rl; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 12px 0 10px; white-space: nowrap; }
+.op-d, .op-w { display: flex; justify-content: space-between; align-items: center; letter-spacing: 2px; } .op-d { font-size: var(--t1); line-height: 14px; } .op-w { font-size: var(--t4); line-height: 26px; } .op-w > span { display: flex; align-items: center; gap: 6px; } .op-w small { font-size: var(--t2); }
+.op-v i { writing-mode: horizontal-tb; flex: none; width: 22px; margin: 0 -4px; padding: 1px 0; background: #141210; color: var(--obi); font-size: var(--t1); line-height: 16px; letter-spacing: 0; } .op-w i { display: none; }
+/* 第 94 張：數字大、第與張小，三位數就縮一級 */
+.op-no { flex: none; display: flex; align-items: baseline; justify-content: center; gap: 2px; margin: 0 4px; padding: 5px 0 6px; box-shadow: 0 -2px #141210; font-size: var(--t4); line-height: 26px; white-space: nowrap; } .op-no small { font-size: var(--t1); } .op-no.is-3 { font-size: var(--t3); } .op-no.is-4 { gap: 0; font-size: var(--t2); }
+/* 頂點卡：頂端那條色帶換成燙箔，印等級 */
+.is-foil .op-hd { padding: 4px 0 3px; font-size: var(--t2); line-height: 20px; color: #141210; background: var(--silver-shine) 0 0/200% 100%; animation: silverShimmer 7.8s steps(40) infinite; } .is-foil.is-pearl .op-hd { background-image: var(--oil-text); } .is-foil.is-heresy .op-hd { background-image: var(--crimson-text); }
+.op-jk.is-ap { margin: 4px; outline: 0; } .op-jk.is-ap::before { content: ''; position: absolute; inset: -4px; padding: 4px; background: var(--silver-shine) 0 0/200% 100%; animation: silverShimmer 7.8s steps(40) infinite; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.op-jk.is-pearl::before { background-image: var(--oil-text); } .op-jk.is-heresy::before { background-image: var(--crimson-text); }
+.op-jk:is(.is-l, .is-r) .op-cv .cv { animation: op-sl .16s steps(4, end); } @keyframes op-sl { from { transform: translateX(var(--dx)); opacity: .4; } } .op-jk.is-l { --dx: -24px; } .op-jk.is-r { --dx: 24px; }
+
+/* ── 片名、藝人、欄位 ── */
+.op :is(.op-al, .op-ar, .op-note .read, .op-st, .op-ot, .op-rm) { background: var(--bk); box-shadow: -6px 0 var(--bk), 6px 0 var(--bk); }      /* 字後面墊實色，星點才不會落在字旁邊像標點 */
+.op-al { margin-top: 18px; font-size: var(--t4); line-height: 32px; color: var(--px-head); overflow-wrap: anywhere; }
+.op-ar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; font-size: var(--t2); line-height: 24px; color: var(--black); } .op-ar .lnk { gap: 10px; text-align: left; } .op-ar .px { color: var(--px-line); } .op-ar small { font-size: inherit; color: var(--gray); }
+.op-f { margin-top: 8px; } .op-f div { padding-left: 10px; }
+.op-sh { background: var(--silver-text) 0 0/200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: silverShimmer 7.8s steps(40) infinite; } .op-sh.is-pearl { background-image: var(--oil-text); } .op-sh.is-heresy { background-image: var(--crimson-text); }
+
+/* ── 一段一段 ── */
+.op .sec { min-height: 24px; margin-bottom: 8px; }
+.op-tx.is-cut { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.op-mo { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 4px 0 -12px; font: 400 var(--t2)/24px var(--mono); color: var(--black); } .op-mo[hidden] { display: none; } .op-mo > span { background: linear-gradient(90deg, #a5823f 50%, transparent 0) 0 100%/4px 2px repeat-x; } .op-mo .px { color: var(--px-line); }
+.op-none { background: var(--bk); font-size: var(--t2); line-height: 24px; color: var(--gray); }
+.op-st { margin-top: 16px; } .game-page .op-st .album-ratings { margin: 0; }
+.op .chs { gap: 12px; } .op-nl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; margin-top: 12px; }
+.op-me .inp textarea { height: 84px; overflow: hidden; } .op-n:empty { display: none; } .op-n { height: 16px; margin-top: 6px; text-align: right; font-size: var(--t1); line-height: 16px; color: var(--gray); }
+.op-buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 12px; margin: 2px; padding: 12px 12px 12px 16px; background: var(--px-card); } .op-buy b { font-size: var(--t4); line-height: 32px; color: var(--px-head); } .op-buy small { flex: 1 0 100%; font-size: var(--t1); line-height: 18px; color: var(--gray); }
+/* 店裡同曲風的：跟專輯頁同一排小卡，手機左右滑 */
+.op-mt .sec { margin-bottom: 0; } .op .shelf-near { margin-top: 0; } .op-mt :is(.rc-artist, .rc-album) { background: var(--bk); } .op-mt .rc-album { line-height: 22px; }
+/* 跟這張像的：手機一行一張，按＋就收 */
+.op-rows .lr { grid-template-columns: 44px minmax(0, 1fr) 48px; } .op-rows .lr-no { display: none; } .op-rows .lr:first-child { border-top: 2px solid var(--px-low); }
+.op-rows .op-tk { width: 44px; min-height: 44px; padding: 0; } .op-rows .op-tk span { display: none; } .op-tk.is-got { --pl: #3a3424; color: var(--gray); }
+.op-ot { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; font-size: var(--t2); color: var(--black); } .op-ot > span { color: var(--gray); }
+.op-rm { border-top: 2px solid var(--px-low); padding-top: 8px; } .op-rm button { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: var(--t2); color: var(--gray); }
+
+/* ── 放歌那一條：手機釘在底部、蓋掉導覽；桌機在片名下面 ── */
+.op .lay-ft { display: block; padding: 0 0 env(safe-area-inset-bottom); border-top: 0; background: #060609; } .op .lay-ft:has(.is-on) { background: #2b2f35; }
+.op-act { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; height: 78px; padding: 10px var(--pad) 12px; border-top: 2px solid var(--px-low); } .op-act .btn { min-height: 48px; padding: 0 14px; } .op-act .btn:disabled { padding: 0 12px; } .op-act .op-go span { overflow: hidden; } .op-act .op-go .px { color: #6b5f3c; }
+.op-act .is-sm span { font-size: var(--t1); } .op-act.is-on { display: block; padding: 0; border: 0; }
+.op .op-go.is-find, .op .tt-go.is-find { color: var(--px-dark); } .op .tt-go.is-find { background: #e9e2c8; box-shadow: 0 -2px #07080d, 0 2px #07080d, -2px 0 #07080d, 2px 0 #07080d, inset 0 2px #fff3c8, inset 0 -4px #b9ad85; } .op-act .is-find > span { background: none; }      /* 這一頁只有一顆主鈕，有沒有直連都是米白，字不一樣而已 */
+.op-tt .tt-k { position: absolute; } .op-tt .tt-k::before { inset: -5px -3px; } .op-win { position: absolute; padding: 0 5px; display: flex; flex-direction: column; justify-content: center; gap: 6px; } .op-win p { display: flex; justify-content: space-between; gap: 8px; font-size: var(--t1); line-height: 14px; white-space: nowrap; color: var(--px-hot); } .op-win p span { overflow: hidden; text-overflow: ellipsis; } .op-win p i { flex: none; color: #8d9478; } .op-win b { color: #ffb753; } .op-win .tt-bar { margin: 0; } .op-tt:is(.is-wait, .is-ask) .op-win p { color: #ffb753; }
+.op-tt .tt-go { flex: none; } .op-tt .tt-go span { overflow: visible; } .op-tt.tt .tt-go { font-size: var(--t2); } .op-tt.tt .tt-go.is-sm, .op-tt.tt .tt-go.is-sm span { font-size: var(--t1); } .op-fly { z-index: 350; } .is-on > .op-tt .c1 { z-index: 1; }
+
+/* 正在放：片名、外框、側標上那條書背色都換成金色，跟唱片櫃裡那張一樣 */
+.is-on .op-al { color: var(--px-hot); } .is-on .op-jk { --fr: var(--px-hot); } .is-on .op-jk.is-ap::before { animation: none; background: var(--px-hot); } .is-on .op-ob .op-hd { background: var(--px-hot); color: #141210; animation: none; }
+
+/* 藝人介紹 */
+.op-who .lay-bd { padding: 16px var(--pad) 24px; }
+@media (max-width: 899px) { .op:has(textarea:focus, .op-nl :focus) .lay-ft { display: none; } }      /* 打字的時候底部那排讓給鍵盤；輸入框旁邊的「加進去」也算在內 */
+@media (max-width: 379px) { .is-long .op-w { font-size: var(--t3); } }
+@media (max-width: 359px) {
+  .op-jk { --ob: 60px; } .op-v { gap: 6px; padding: 8px 0 6px; } .op-d, .op-w { letter-spacing: 1px; } .op-w, .is-long .op-w { font-size: var(--t2); line-height: 20px; } .op-w > span { gap: 4px; } .op-w small { font-size: var(--t1); } .op-d i { display: none; } .op-w i { display: block; margin: 0 -1px; } .op-hd { padding: 2px 0; } .is-foil .op-hd { padding: 1px 0; } .op-no { margin: 0 2px; padding: 2px 0 4px; } .op-no, .op-no.is-3 { font-size: var(--t3); line-height: 24px; } .op-no:is(.is-3, .is-4) { gap: 0; font-size: var(--t2); }
+  .op-buy .btn { flex: 1 0 auto; } .op-f { grid-template-columns: 1fr 1fr; } .op-f div:nth-child(odd) { border-left: 0; } .op-f div:nth-child(n + 3) { border-top: 2px solid var(--px-low); }
+}
+
+/* 平板、桌機：封套大了，側標的字距跟著放開 */
+@media (min-width: 600px) { .op-act { padding-inline: max(var(--pad), calc(50% - 296px)); } }
+@media (min-width: 600px) and (max-width: 899px), (min-width: 1100px) {
+  .op-jk { --ob: 80px; } .op-hd { padding: 7px 0 5px; } .is-foil .op-hd { padding: 5px 0 3px; } .op-v { gap: 12px; padding: 18px 0 14px; } .op-d, .op-w small { letter-spacing: 4px; } .op-w b { letter-spacing: 8px; } .op-no { margin: 0 6px; padding: 9px 0 10px; } .op-no, .op-no.is-3 { font-size: var(--t4); }
+}
+/* ── 桌機：左邊封套與欄位跟著走，右邊往下讀 ── */
+@media (min-width: 900px) {
+  .op-top { height: 58px; padding: 0 12px 0 20px; } .op-in { max-width: none; display: grid; grid-template-columns: minmax(0, 488fr) minmax(0, 528fr); column-gap: 40px; padding: 24px 32px 32px; } .op-nx, .op-mt { grid-column: 1 / -1; }
+  .op-r .op-al { margin-top: -2px; } .op-l .op-s { margin-top: 24px; } .op-r .op-s { margin-top: 24px; }
+  .op-act { height: 60px; margin: 8px 0 0; padding: 0; border: 0; grid-template-columns: auto minmax(0, 1fr); gap: 12px; } .op-act .btn { min-height: 56px; padding: 0 20px; } .op-f { margin-top: 18px; }
+  .op-nx .grid, .op .shelf-near { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 20px; } .op .shelf-near { margin-top: 0; } .op .shelf-near > .rc { display: block; } .op-mt .sec { margin-bottom: 8px; }
+  .op-nx .lp-al { position: relative; min-height: 44px; } .op-nx .lp-al a::after { content: ''; position: absolute; inset: 0; }      /* 片名整塊都點得到 */ .op-nx .lp-ft { height: auto; padding-top: 10px; } .op-nx .lp { padding-bottom: 0; } .op-nx .op-tk { min-height: 44px; flex: 1; padding: 0 8px; gap: 8px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) { .op-in { column-gap: 24px; } .op-nx .grid, .op .shelf-near { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 24px; } }
+@media (hover: hover) { .op-nx .lp-al a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .op-top button:hover { color: #fff; } }
