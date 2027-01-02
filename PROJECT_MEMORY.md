@@ -9,6 +9,47 @@
 - 主要檔案：`shelf-lab/`（元件說明 `js/README.txt`）、`COLLECTION_PLAN.md`、`_headers`（不給搜尋引擎收）。
 - 驗證：74 個畫面在 390、320、1440 寬都沒有程式錯誤、沒有左右溢出；主要流程手機與桌機各走一次都對。沒有在真的手機上試過。
 
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v211：傳說藏家二十位
+
+- 每打完一位傳說藏家就換下一位，二十位輪完才重來；每個人的順序不一樣，同一個人下一趟接著往下排（RULINGS 678–681）。
+- 強度只看第幾場，二十位同一套數字；不同的是名字、只收哪類唱片、台詞、長相、聲音。
+- 還沒打贏過傳說藏家的人，第一位固定高帽先生。改版前開打的那一趟，這一輪照舊，下一輪才換人。
+- 開打前畫面多「傳說藏家」籤與「只收：…」。
+- v210（冷門流第 5 張，見下一條）沒有單獨上線，跟這版一起。
+- 主要檔案：`game-lab/{guests,engine,ui,content}.js`、`test/engine.test.mjs`（第 91 節）、`tests/e2e-gen.mjs`、`index.html`（?v=211）。
+- 驗證（v210、v211 一起跑）：引擎 91 節 3,081,152 項 0 失敗；教學走法 326,379 項 0 失敗；畫面測試 35 組全過，其中兩項先沒過、查完改測試：`e2e-wear` #1（卡池換了一張，固定種子那一手只扣 2 點，輕的停頓本來就短，門檻照輕重分）、`e2e-v17` #18（自動玩不會洗片，那個種子把唱片播壞打不贏；v209 與這版各跑十個種子都是九贏一輸，難度沒變，改用打得贏的種子）。二十位抽十二位逐位看開打前畫面（390×664、360×640）：名字、「只收：…」都在，不捲動。
+
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v210：冷門流第 5 張換成《Eureka》
+
+- 店主不要教學第 6 手出現「剋」，重挑第 5 張：佐藤博《Awakening》→ Jim O'Rourke《Eureka》（經典 4、冷門 3、硬蕊 2）。《Awakening》照樣在 CITY POP 箱買得到（RULINGS 676；672 作廢）。
+- 這一格以後要換，星數限「經典 5、冷門 1–4」或「經典 4、冷門 3」。
+- 序章沒打完的存檔讀檔時自動換成新的；打完的照原本玩。
+- 核心 391＋精選 4,666，總數 5,057 不變。重烤 `cards.js` 會動到 Satie《Vexations》等舊卡，這次只加《Eureka》一行（677）。
+- 主要檔案：`game-lab/{content,cards,cards-pool,bins}.js`、`cards-media.json`、`covers/orourke-eureka.jpg`、`tools/{deck-lists,pool-list,pitches,local-covers}.json`、`test/{engine,v12-t}.test.mjs`、`index.html`（?v=210）。
+- 驗證：見下一筆提交。
+
+## 2027-01-01｜dip-vinyl-shop（分支 claude/v7-fun → main）｜品味生死鬥 v209：店主自己挑的開局五張
+
+- 店主在挑片網頁把三派開局五張逐格選完（RULINGS 667）：
+  - 經典流：王菲《浮躁》、Daft Punk《Random Access Memories》、甜梅號《金光之鄉》、Eric Dolphy《Other Aspects》、Can《Ege Bamyasi》
+  - 冷門流：菊地雅章《End for the Beginning》、Kenny Wheeler《Gnu High》、百合花《萬事美妙》、三上寛・古澤良治郎《職業》、佐藤博《Awakening》
+  - 硬蕊流：坂本龍一《B-2 Unit》、裸のラリーズ《The Oz Tapes》、Ornette Coleman《At the "Golden Circle" Stockholm, Volume Two》、大象體操《角度》、Don Cherry《Eternal Rhythm》
+- 教學的課表與台詞不動，第 5–7 手跟著換唱片。13 張補本機封面與短評。
+- 文青同好、地下廠牌主理人、傳說藏家各換一張同星數的唱片（668）；換下來的舊片照樣在箱子裡買得到（669）。
+- 卡池總數 5,057 不變（核心 390＋精選 4,667）。`bake --pool-only` 被 9 筆舊資料擋住（主站改過分類／改過名），這次繞過，下次整包重烘前要先修（670）。
+- 冷門流教學第 6 手，《Awakening》會寫「剋」（只差 1 星）：老闆擋一下、下一手能出，七手照樣打完；`test/v12-t.test.mjs` 的條件跟著改（672）。
+- 序章沒打完的舊存檔：讀檔時老闆送的五張換成新的、教學從第 1 手重來，不換會卡住（674）。
+- 主要檔案：`game-lab/{content,cards,cards-pool,bins}.js`、`cards-media.json`、`tools/{deck-lists,pool-list,pitches,local-covers}.json`、`covers/` 13 張、`test/engine.test.mjs`、`test/tutorial.test.mjs`、`index.html`（?v=209）、`dev/v9/build/RULINGS.md` 667–675、`engine.js`（regift、測試用的自動玩家一行）、`ui.js`、`tests/{e2e-oldsave,e2e-v9duel,e2e-econ}.mjs`。
+- 驗證：check-content、check-covers、check-shops、lint-copy 通過；教學單元測試 649,819、v12-d 104,201、chars 43,527、crowd 53,566、hit 451、plant 187、shop 3,770 項全過；舊版教學打到一半的存檔接新版，兩派都正常。引擎 91 節 3,082,878 項、v12-t 327,019 項全過；35 組畫面測試抓到舊存檔卡住一處（已修，三派舊存檔 54／54），另 3 項是測試寫死舊片、改完全過。
+
+## 2027-01-01｜dip-vinyl-shop｜遊戲唱片資訊的 Spotify、Bandcamp 連結改成跟主站即時拿（game-lab v208）
+
+- 店主：「杏里的coool有上Spotify啊」。主站這張 10 月就有正確連結；遊戲的精選新卡 4,677 張從來沒放平台連結，Spotify 鈕一律灰的。算下來主站已有、遊戲是灰的共 4,540 張（精選新卡 4,510、核心 30）。
+- `cardinfo.js` 打開唱片時問正式站 `/spotify-search`、`/bandcamp-search`（Bandcamp 用主站同一支 `dip-bandcamp.js` 擋錯頁），拿到就點亮；問不到照 `cards.js` 烘的那一份。以後主站補連結，遊戲不用重烘。
+- 拿掉 Elmore James《The Sky Is Crying》烘在遊戲裡的錯連結（另一張選輯），寫進 `bake-cards.mjs` 的 LINK_OVERRIDES。
+- 主要檔案：`game-lab/{cardinfo.js,cards.js,index.html}`、`game-lab/tools/bake-cards.mjs`。
+- 驗證：瀏覽器實開杏里《Coool》與隨機 5 張精選新卡，Spotify 都從灰變可點，斷線時核心卡仍用原本的連結；check-content、lint-copy、e2e-yt、e2e-ace30、e2e-pool（P1、P7、P10b、P1c）過；e2e-v12-p 第一次 1 項沒走到（機器忙），重跑 54／54。
+
 ### 2027-01-01｜dip-vinyl-shop｜心情選歌：結算畫在同一張唱片的音軌上，音符拿掉
 
 - 店主：**「音符不要 結算用同一張唱片在上面的音軌結算」**。三疊唱片跟音符都拿掉。

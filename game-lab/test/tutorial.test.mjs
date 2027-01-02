@@ -489,15 +489,15 @@ section('matches／chipOk：點那張認 id／blocked／ace；點屬性（丟）
   const ctx = R.context();
   const S = TUT.stepsFor(C, 'hall');
   const k1 = S.find(s => s.id === 'k1'), k2 = S.find(s => s.id === 'k2'), m2 = S.find(s => s.id === 'm2'), m3 = S.find(s => s.id === 'm3');
-  const kf = "陳建年|大地", low = "daft punk|random access memories";   // 店主 11-13：殿堂那組換成有名的（第 1 手 Random Access Memories）；店主 12-10：第 2 手換成冷門最高的《大地》（教學每一手出最高軸）
+  const kf = "甜梅號|金光之鄉", low = "daft punk|random access memories";   // 店主 11-13：殿堂那組換成有名的（第 1 手 Random Access Memories）；店主 12-10：第 2 手換成冷門最高的（教學每一手出最高軸；2027-01-01 店主挑的《金光之鄉》）
   const iKF = idxOf(duel, kf), iLow = idxOf(duel, low);
   ok(TUT.matches(m2, cardAct(duel, iLow), ctx), 'm2 點 Random Access Memories 的封面：放行');
   ok(!TUT.matches(m2, cardAct(duel, iKF), ctx), 'm2 點別張：擋');
   ok(!TUT.matches(m2, shotAct(duel, iLow, 'c'), ctx), 'm2 還沒浮起就丟：擋');
-  eq(E.topAttr(C.cards[kf]), 'o', '《大地》的 topAttr 是冷門（第 2 手出的就是最高軸）');
-  ok(TUT.matches(k1, cardAct(duel, iKF), ctx), 'k1 點《大地》的封面：放行');
-  ok(TUT.matches(k2, shotAct(duel, iKF, 'o'), ctx), 'k2 點《大地》的冷門：放行');
-  ok(!TUT.matches(k2, shotAct(duel, iKF, 'c'), ctx), 'k2 點《大地》的經典（不是手指指的那一顆）：擋');
+  eq(E.topAttr(C.cards[kf]), 'o', '《金光之鄉》的 topAttr 是冷門（第 2 手出的就是最高軸）');
+  ok(TUT.matches(k1, cardAct(duel, iKF), ctx), 'k1 點《金光之鄉》的封面：放行');
+  ok(TUT.matches(k2, shotAct(duel, iKF, 'o'), ctx), 'k2 點《金光之鄉》的冷門：放行');
+  ok(!TUT.matches(k2, shotAct(duel, iKF, 'c'), ctx), 'k2 點《金光之鄉》的經典（不是手指指的那一顆）：擋');
   ok(!TUT.matches(m3, shotAct(duel, iKF, 'c'), ctx), 'm3 丟別張：擋');
   ok(TUT.matches(m3, shotAct(duel, iLow, 'c'), ctx), 'm3 丟 Random Access Memories 的經典：放行');
   ok(TUT.matches({ allow: { ace: true } }, { kind: 'card', i: 'ace', attr: 'c', id: C.aces.hall }, ctx), 'allow.ace：點名盤封面');

@@ -587,7 +587,7 @@
     const word9 = k => { if (!k) return ''; const L = tutWords(); return L && L.indexOf(k) < 0 ? '' : W9(k); };
     const tag9 = w => (w ? { raise: w.tag !== undefined ? w.tag : w.raise, may: w.tagMay !== undefined ? w.tagMay : w.may } : null);   // view().words[i]／aceWord → 要畫的那兩個詞
     function tagOf9(act, which) { try { return (typeof E.v9Tag === 'function' && E.v9Tag(duel, act, which)) || null; } catch (_) { return null; } }
-    // 教學那一場（新牌桌）：劇本這一手要教的那張照要教的那一色標、打開也先選那一色（pearl 第 4 手 1000 Fragments 冷門 4／硬蕊 4 → 硬蕊，老闆說「出硬蕊。」；
+    // 教學那一場（新牌桌）：劇本這一手要教的那張照要教的那一色標、打開也先選那一色（pearl 第 4 手 《職業》冷門 4／硬蕊 4 → 硬蕊，老闆說「出硬蕊。」；
     //   第 5 手特價箱那張 → 冷門，老闆說「拿特價箱這張冷門」：舊牌桌在 commit 那步 preview('o') 也是同一件事），手牌上的詞跟著那一色現算（engine v9Tag）。
     //   tut.attrFor(id)＝這一手要教的那張、要教的那一色（別張、王牌、教學以外＝null）
     function tutAttr(c) {

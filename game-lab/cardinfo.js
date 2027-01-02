@@ -173,6 +173,30 @@
     ]).catch(function () { return ''; }).then(function (d) { clearTimeout(to); if (d) descCache[c.id] = d; return d; });
   }
 
+  // ---- 平台連結：打開時跟主站問同一個地方（/spotify-search、/bandcamp-search＋dip-bandcamp.js），主站補了連結這裡就有。
+  //   店主 2027-01-01「杏里的coool有上Spotify啊」：精選新卡 4,677 張本來沒烘連結，Spotify 鈕全是灰的。問不到＝照 cards.js 烘的那一份
+  var linkCache = {};
+  function fetchLinks(c) {
+    if (!c || !DESC_OK) return Promise.resolve({});
+    if (linkCache[c.id]) return linkCache[c.id];
+    var q = '?artist=' + encodeURIComponent(c.artist) + '&album=' + encodeURIComponent(c.album), miss = false;
+    var get = function (path) {
+      var ctl = W.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+      return fetch(WORKER + path + q, ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function () { miss = true; return {}; }).then(function (j) { clearTimeout(to); return j || {}; });
+    };
+    var put = function (k, re) { return function (u) { if (re.test(u || '')) out[k] = u; }; }, out = {};
+    var sp = get('/spotify-search').then(function (j) { put('spotify', /^https:\/\/open\.spotify\.com\/album\/[A-Za-z0-9]{22}/)(j.spotifyUrl); showLinks(c, out); });
+    var bc = W.DipBandcamp ? get('/bandcamp-search').then(function (j) { return W.DipBandcamp.check(c.artist, c.album, j); }).then(function (j) { put('bandcamp', /^https:\/\//)(j && j.bandcampUrl); showLinks(c, out); }, function () {}) : null;
+    return linkCache[c.id] = Promise.all([sp, bc]).then(function () { if (miss) delete linkCache[c.id]; return out; });   // 有一邊沒問到：下次打開再問
+  }
+  function showLinks(c, L) {
+    if (!S.mask || !S.card || S.card.id !== c.id) return;
+    Object.keys(L).forEach(function (k) {
+      var b = S.mask.querySelector('.streaming-btn[data-platform="' + k + '"]'); if (!b) return;
+      b.href = L[k]; b.target = '_blank'; b.rel = 'noopener'; b.removeAttribute('aria-disabled'); b.removeAttribute('tabindex');
+    });
+  }
+
   // ---- 像素唱機（狀態永遠跟 FX().music 的真實狀態走：B05／B13）
   function syncPlayer() {
     var m = S.mask; if (!m) return;
@@ -314,6 +338,7 @@
     syncPlayer();
     // 原版：開了就放這張（只有已經開聲音的人才會出聲）
     if ((o.previewUrl || o.yt) && f && f.soundOn && f.soundOn()) playCard(card, false);
+    fetchLinks(card).then(function (L) { showLinks(card, L); }).catch(function () {});
     // 簡介：載不到就寫灰字，框留著（B07）
     var intro = m.querySelector('.intro');
     fetchDesc(card).then(function (d) {

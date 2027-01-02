@@ -623,9 +623,10 @@ async function runSize(browser, w, h) {
     return [...document.querySelectorAll('.dl .v9o .v9tab')].map(t => {
       const ace = t.dataset.i === 'ace', c = ace ? (v.aceCard || v.ace) : v.hand[+t.dataset.i], tl = t.querySelector('.tl'), tc = t.querySelector('.v9tc'), im = tc.querySelector('.cv'), w = t.querySelector('.v9w, .rs');
       const tile = document.querySelector(`.dl .hand .tile[data-i="${t.dataset.i}"] .cv`), fs = [...t.querySelectorAll('.a, .n, .v9w, .rs, .noimg span')].map(e => parseFloat(getComputedStyle(e).fontSize));
-      const cur = t.classList.contains('cur'), a = ace ? null : cur ? sel.attr : E.topAttr(c);
+      const cur = t.classList.contains('cur'), ZA = window.DipLabContent.attrZh || { c: '經典', o: '冷門', h: '硬蕊' }, tie = ace ? null : ['c', 'o', 'h'].find(k => c[k] === c[E.topAttr(c)] && tl.textContent.startsWith(ZA[k])) || E.topAttr(c);   // 並列最高：寫剋得到他的那一種
+      const a = ace ? null : cur ? sel.attr : tie;
       return { i: t.dataset.i, cls: t.className, r: R(t), tl: R(tl), tx: T(tl), t: tl.textContent, bg: getComputedStyle(tl).backgroundColor, tc: R(tc), w: w ? R(w) : null, wt: w ? w.textContent : '', wx: w ? T(w) : null,
-        a, top: ace ? null : E.topAttr(c), src: im.src || '', tileSrc: tile ? tile.src || '' : null, nat: im.naturalWidth || 0, no: im.classList.contains('noimg'), album: c.album, local: !!c.localCover, fs: Math.min(...fs), z: t.contains(document.elementFromPoint(R(tc).l + R(tc).w / 2, R(tc).t + 6)) };
+        a, top: tie, src: im.src || '', tileSrc: tile ? tile.src || '' : null, nat: im.naturalWidth || 0, no: im.classList.contains('noimg'), album: c.album, local: !!c.localCover, fs: Math.min(...fs), z: t.contains(document.elementFromPoint(R(tc).l + R(tc).w / 2, R(tc).t + 6)) };
     });
   });
   const inBox = (x, b, e = 0.6) => x.l >= b.l - e && x.r <= b.r + e && x.t >= b.t - 2.5 && x.b <= b.b + 2.5;
@@ -690,8 +691,8 @@ async function runSize(browser, w, h) {
         const nm = await x.page.evaluate(() => [...document.querySelectorAll('.dl .v9o .v9tab .noimg > span')].map(e => { const a = e.getBoundingClientRect(), b = e.closest('.v9tc').getBoundingClientRect(); return { t: e.textContent, in: a.left >= b.left - 0.5 && a.right <= b.right + 0.5, one: a.height <= 15, fs: parseFloat(getComputedStyle(e).fontSize) }; }));
         // 有本機那張的：打開的大封面也退回本機（不是變成名稱卡）
         const li = t.findIndex(y => y.local); await tapAt(x.page, tabSel(t[li].i)); await sleep(700);
-        const big = await x.page.evaluate(() => { const e = document.querySelector('.dl .v9o .v9cv .cv'); return /\/art\/covers\//.test(e.src || '') && e.naturalWidth > 0; });
-        fb = { t, big, ok: big && t.every(y => y.local ? !y.no && /\/art\/covers\//.test(y.src) && y.nat > 0 : y.no) && t.some(y => y.local) && nm.length > 0 && nm.every(y => y.in && y.one && y.fs >= 12 && y.t.length > 0) && t.every(y => inBox(y.tx, y.tl)) && scrollOk(sc), nm };
+        const big = await x.page.evaluate(() => { const e = document.querySelector('.dl .v9o .v9cv .cv'); return /\/(art\/)?covers\//.test(e.src || '') && e.naturalWidth > 0; });
+        fb = { t, big, ok: big && t.every(y => y.local ? !y.no && /\/(art\/)?covers\//.test(y.src) && y.nat > 0 : y.no) && t.some(y => y.local) && nm.length > 0 && nm.every(y => y.in && y.one && y.fs >= 12 && y.t.length > 0) && t.every(y => inBox(y.tx, y.tl)) && scrollOk(sc), nm };
         await shot(x.page, 'open-o12-noimg');
       } finally { await x.ctx.close(); }
       record('O12', size, ok && k1 && k2 && grew && end && quick && fb && fb.ok && !errs(page).length,

@@ -7,7 +7,7 @@
 > 活店（SPEC-H 第一階段）：熟客、路人、老闆閒聊、周姐知識樣板在「活店・…」各節（「說話者」欄＝名字・句子 id・出場條件；兩個泡泡用「／」隔開；{x} 由畫面代入，卡片欄位填不出來的那句就不出）。周姐的藝人介紹摘句是主站已審的原文，最後附抽樣 30 句看語感。
 > 活店第二階段（切磋＝遭遇戰）：每位熟客的切磋句在「活店・切磋・<名字>」（說話者欄多標分類：嗆、接了、改天、沒理他、他輸了、他贏了、作廢、看你這一趟的切磋輸贏），邀請面板、對決頂欄、戰利品列的字在「活店・切磋・介面字」。
 
-統計：原句 45、拍板 0、店主 71、新 3892（同一句在有聲／安靜兩版序章只算一次）。
+統計：原句 45、拍板 0、店主 71、新 3906（同一句在有聲／安靜兩版序章只算一次）。
 
 ## 改過店主草稿的句子（等店主決定）
 
@@ -4981,34 +4981,37 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | Can《Ege Bamyasi》 | 「鼓手一個人就是一台機器。聽完你會想去學打鼓。」 | 本規格新寫 | `pitch#can|ege bamyasi` |
+| Charles Brackeen《Rhythm X》 | 「Ornette 的老班底幾乎都來了，主角卻是一個沒什麼人知道的薩克斯風手。」 | 本規格新寫 | `pitch#charles brackeen|rhythm x` |
+| Pharoah Sanders《Tauhid》 | 「前面很安靜。後面不要被嚇到。」 | 本規格新寫 | `pitch#pharoah sanders|tauhid` |
 | Einstürzende Neubauten《Halber Mensch》 | 「他們的樂器有一半是工地撿來的。」 | 本規格新寫 | `pitch#einstürzende neubauten|halber mensch` |
 | Hermeto Pascoal《Zabumbê-bum-á》 | 「巴西的老頭，連水壺都拿來吹。這張我不太借人。」 | 本規格新寫 | `pitch#hermeto pascoal|zabumbê-bum-á` |
 | 富樫雅彦《We Now Create - Music for Strings, Winds and Percussions》 | 「那個年代的日本，有人在錄這種東西。我手上就這一張。」 | 本規格新寫 | `pitch#富樫雅彦|we now create - music for strings, winds and percussions` |
+| Don Cherry《Eternal Rhythm》 | 「六八年柏林，九個人上台，敲的是印尼的鑼。他一聲小號，全團突然奏起進行曲。」 | 本規格新寫 | `pitch#don cherry|eternal rhythm` |
 
-## 推薦語・老闆四張・殿堂
+## 推薦語・店裡的箱子（ELEC）
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | Beverly Glenn-Copeland《...Keyboard Fantasies...》 | 「八六年他自己出的卡帶。快三十年後，日本一位唱片行老闆寫信來問還有沒有貨。」 | 本規格新寫 | `pitch#beverly glenn-copeland|...keyboard fantasies...` |
-| Daft Punk《Random Access Memories》 | 「兩個機器人這次找真的樂手進錄音室。〈Get Lucky〉那年走到哪都聽得到。」 | 本規格新寫 | `pitch#daft punk|random access memories` |
-| 陳建年《大地》 | 「那時候他白天當警察，下了班才寫歌。第一張就拿了金曲歌王，這是第二張。」 | 本規格新寫 | `pitch#陳建年|大地` |
-| Ornette Coleman《This Is Our Music》 | 「封面四個人直直盯著你，唱片名字就是回答：這是我們的音樂。整張只有一首不是他寫的。」 | 本規格新寫 | `pitch#ornette coleman|this is our music` |
+| Ryoji Ikeda《1000 Fragments》 | 「他的第一張。聲音切得很碎，拼不回一首歌，他就是要你聽那些碎片。」 | 本規格新寫 | `pitch#ryoji ikeda|1000 fragments` |
 
-## 推薦語・老闆四張・流亡
+## 推薦語・店裡的箱子（TW）
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
-| Charles Brackeen《Rhythm X》 | 「Ornette 的老班底幾乎都來了，主角卻是一個沒什麼人知道的薩克斯風手。」 | 本規格新寫 | `pitch#charles brackeen|rhythm x` |
 | 黃小楨《賞味期限》 | 「九〇年代末的台北，有人這樣唱過。」 | 本規格新寫 | `pitch#黃小楨|賞味期限` |
-| Ryoji Ikeda《1000 Fragments》 | 「他的第一張。聲音切得很碎，拼不回一首歌，他就是要你聽那些碎片。」 | 本規格新寫 | `pitch#ryoji ikeda|1000 fragments` |
+| 傷心欲絕《我愛您》 | 「錄音很粗，心很細。」 | 本規格新寫 | `pitch#傷心欲絕|我愛您` |
+| 陳建年《大地》 | 「那時候他白天當警察，下了班才寫歌。第一張就拿了金曲歌王，這是第二張。」 | 本規格新寫 | `pitch#陳建年|大地` |
 
 ## 推薦語・老闆四張・異端
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
-| 傷心欲絕《我愛您》 | 「錄音很粗，心很細。」 | 本規格新寫 | `pitch#傷心欲絕|我愛您` |
 | Melt-Banana《Speak Squeak Creak》 | 「芝加哥一間地下室錄的。最後一首沒有名字，是前面二十四首一起放。」 | 本規格新寫 | `pitch#melt-banana|speak squeak creak` |
-| Pharoah Sanders《Tauhid》 | 「前面很安靜。後面不要被嚇到。」 | 本規格新寫 | `pitch#pharoah sanders|tauhid` |
+| 坂本龍一《B-2 Unit》 | 「〈Riot in Lagos〉是在倫敦一間還沒裝修完的錄音室，幾個小時做出來的。」 | 本規格新寫 | `pitch#坂本龍一|b-2 unit` |
+| 裸のラリーズ《The Oz Tapes》 | 「七三年在東京一間小店錄的。帶子放了快五十年，才出成唱片。」 | 本規格新寫 | `pitch#裸のラリーズ|the oz tapes` |
+| Ornette Coleman《At the "Golden Circle" Stockholm, Volume Two》 | 「小提琴他自學了三年左右，第一次錄進唱片就是這場。拉得又刮又尖。」 | 本規格新寫 | `pitch#ornette coleman|at the "golden circle" stockholm, volume two` |
+| 大象體操 Elephant Gym《角度》 | 「兄妹倆加一個鼓手，旋律交給貝斯彈。這是他們第一張完整專輯。」 | 本規格新寫 | `pitch#大象體操 elephant gym|角度` |
 
 ## 推薦語・老闆四張・異端（2026-12-10 換下）
 
@@ -5058,12 +5061,48 @@ D §5 提示句草稿 15 句，13 句一字不差；這幾句改成含關鍵字�
 |---|---|---|---|
 | John Zorn《Cobra》 | 「照一套遊戲規則即興出來的。跟你們今晚在做的事，差不多。」 | 本規格新寫 | `pitch#john zorn|cobra` |
 
+## 推薦語・老闆四張・殿堂
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| Daft Punk《Random Access Memories》 | 「兩個機器人這次找真的樂手進錄音室。〈Get Lucky〉那年走到哪都聽得到。」 | 本規格新寫 | `pitch#daft punk|random access memories` |
+| 王菲《浮躁》 | 「有三首沒寫歌詞，她就咿啊哦地唱完。這張當年賣得比之前差。」 | 本規格新寫 | `pitch#王菲|浮躁` |
+| 甜梅號《金光之鄉》 | 「兩張 CD 九首，一句歌詞都沒有。隔年他們改了團名，甜梅號就到這張。」 | 本規格新寫 | `pitch#甜梅號|金光之鄉` |
+| Eric Dolphy《Other Aspects》 | 「六〇年和六四年錄的，帶子交給朋友保管。八七年才出成唱片。」 | 本規格新寫 | `pitch#eric dolphy|other aspects` |
+
 ## 推薦語・老闆四張・殿堂（2026-12-10 換下）
 
 | 說話者 | 句子 | 出處 | 位置 |
 |---|---|---|---|
 | Miles Davis《Cookin' with the Miles Davis Quintet》 | 「第一代五重奏：Coltrane、Red Garland、Paul Chambers、Philly Joe Jones。第一首〈My Funny Valentine〉，小號輕得像在耳邊說話。」 | 本規格新寫 | `pitch#miles davis|cookin' with the miles davis quintet` |
 | Brian Eno《Ambient 1: Music for Airports》 | 「他在機場等飛機時想到的。幾段長短不一的錄音帶一直繞，越聽越安靜。」 | 本規格新寫 | `pitch#brian eno|ambient 1: music for airports` |
+
+## 推薦語・店裡的箱子（JAZZ）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| Ornette Coleman《This Is Our Music》 | 「封面四個人直直盯著你，唱片名字就是回答：這是我們的音樂。整張只有一首不是他寫的。」 | 本規格新寫 | `pitch#ornette coleman|this is our music` |
+
+## 推薦語・老闆四張・流亡
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 菊地雅章《End for the Beginning》 | 「七三年的日本爵士，五個人錄了五首。〈Gin-Kai〉他三年前跟山本邦山錄過，這次重新來過。」 | 本規格新寫 | `pitch#菊地雅章|end for the beginning` |
+| Kenny Wheeler《Gnu High》 | 「Keith Jarrett 最後一次在別人的唱片裡伴奏，就是這張。」 | 本規格新寫 | `pitch#kenny wheeler|gnu high` |
+| 百合花 Lilium《萬事美妙》 | 「北管、金屬、台語歌全放在一起。專輯名字是他們自己發明的祝福話。」 | 本規格新寫 | `pitch#百合花 lilium|萬事美妙` |
+| 三上寛・古澤良治郎《職業》 | 「一把吉他、一套鼓，兩個人即興演完一場。七九年錄的，放了八年才出。」 | 本規格新寫 | `pitch#三上寛・古澤良治郎|職業` |
+
+## 推薦語・店裡的箱子（CITY POP）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| 佐藤博《Awakening》 | 「他在國外聽到一台鼓機，回東京就做了這張。伴奏大部分是他一個人錄的。」 | 本規格新寫 | `pitch#佐藤博|awakening` |
+
+## 推薦語・店裡的箱子（INDIE POP）
+
+| 說話者 | 句子 | 出處 | 位置 |
+|---|---|---|---|
+| Jim O'Rourke《Eureka》 | 「他本來是做噪音跟電腦音樂的。這張找來銅管跟弦樂，還翻唱 Burt Bacharach。」 | 本規格新寫 | `pitch#jim o'rourke|eureka` |
 
 ## 活店・周姐的藝人介紹摘句（抽樣 30 句；原文照抄主站已審的藝人介紹，不逐句審）
 

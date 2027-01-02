@@ -1625,7 +1625,7 @@
         return pre && pre.v12 ? pre.words() : null;        // 盤面剛掛上去、教學還沒開始
       },
       // 新牌桌：這一手要教的那張（劇本 script[tier].pick 的 {id, attr}；'blocked:o'＝engine.blockedChoice 那張、冷門）要教哪一色；別張、王牌＝null。
-      //   duel.js 拿來標那張（pearl 第 4 手 1000 Fragments 冷門 4／硬蕊 4 → 硬蕊；第 5 手特價箱那張 → 冷門，舊牌桌是 commit 那步 preview('o')），
+      //   duel.js 拿來標那張（pearl 第 4 手 《職業》冷門 4／硬蕊 4 → 硬蕊；第 5 手特價箱那張 → 冷門，舊牌桌是 commit 那步 preview('o')），
       //   手牌上的詞跟老闆接著說的「出硬蕊。」「拿特價箱這張冷門」對得上
       attrFor: function (id) {
         var R = S.runner, L = S.lesson;

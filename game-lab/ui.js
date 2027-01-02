@@ -2496,7 +2496,7 @@
   function voiceOf(who) {
     if (who === '老闆') return C.voices && C.voices.owner;
     if (who === '男子') return C.enemies.man.voice;
-    if (who === '藏家' || who === C.enemies.boss.name) return C.enemies.boss.voice;
+    if (isBossNm(who)) return bossEn().voice;
     return null;
   }
   function tlog(beat, ev, extra) {
@@ -2546,7 +2546,7 @@
       dq.classList.remove('mt');
       dq.classList.toggle('narr', !who);
       dq.classList.toggle('foe', who === '男子');
-      dq.classList.toggle('boss', who === '藏家' || who === (C.enemies.boss || {}).name);
+      dq.classList.toggle('boss', isBossNm(who));
     }
     function typeText(text, voice) {
       return new Promise(function (res) {
@@ -2606,7 +2606,7 @@
         var parts = String(s.stamp).split('：');
         // 長的一句在逗號換行（R-09：「三十年的耳朵，不／會騙人。」斷在字中間）
         var main = parts[0].length > 8 ? parts[0].replace('，', '，\n') : parts[0];
-        stg('stamp', main, parts[1] || '', st.beatWho === ((C.enemies.boss || {}).name || '傳說藏家') ? 'ink' : 'gold', 2400);
+        stg('stamp', main, parts[1] || '', isBossNm(st.beatWho) ? 'ink' : 'gold', 2400);
         sfx('readHit');
       }
     }
@@ -4904,18 +4904,23 @@
   // ---- 每次開局現場生成的客人（guests.js、C.gen；店主 2027-01-01「我要無限對手組合 每次開局都不一樣」）----
   //   save.gen＝{ s 這個存檔的種子, n／e 一般客人／達人排到名單第幾位 }：新的一趟從上一趟排完的地方接著排＝連著開幾趟都是沒見過的人。?gen=0＝照原本那 8 位；?gen=數字、?seed=…、指定種子的試玩＝固定
   function genUp() { return !!(C && C.gen && C.gen.on && C.guests && QS.gen !== '0'); }
-  function loveTx(en) { return en && en.gen && en.love && C.gen ? fill(C.gen.love, { x: en.love }) : ''; }
+  function loveTx(en) { return en && en.gen && en.love && C.gen ? en.boss ? en.all ? en.love : fill(C.gen.only, { x: en.love }) : fill(C.gen.love, { x: en.love }) : ''; }
+  // 這一輪的傳說藏家（現場生成的一趟每一輪不同位；原本的＝C.enemies.boss）、他的台詞
+  function bossEn(r) { r = r || save && save.run; var id = r && Array.isArray(r.order) ? r.order[r.order.length - 1] : null, en = id && C.enemies[id]; return en && en.boss ? en : C.enemies.boss || {}; }
+  function bossLn(r) { return C.lines[bossEn(r).id] || C.lines.boss || {}; }
+  function isBossNm(w) { return !!w && (w === '藏家' || w === (C.enemies.boss || {}).name || w === bossEn().name); }
   function genNext(k, no, fixed) {
     if (!genUp()) return null;
-    if (QS.gen != null && /^\d+$/.test(QS.gen)) return { s: +QS.gen | 0, n: 0, e: 0 };
-    if (fixed) return { s: E.fnv1a32(k + '#' + no) | 0, n: 0, e: 0 };
+    var f = save.seen.bossGift ? 0 : 1;                 // 還沒打贏過傳說藏家：第一位一定是高帽先生（第一次送名盤那句是他的），打贏以後才換著來
+    if (QS.gen != null && /^\d+$/.test(QS.gen)) return { s: +QS.gen | 0, n: 0, e: 0, b: 0, f: f };
+    if (fixed) return { s: E.fnv1a32(k + '#' + no) | 0, n: 0, e: 0, b: 0, f: f };
     var G = save.gen, last = save.run && save.run.gen ? save.run.round : save.runs.length ? E.roundOf(Math.max(1, save.runs[save.runs.length - 1].reached | 0)) : 1;
-    if (!E.genOk(G) || G.n > 4000) G = save.gen = { s: Math.floor(Math.random() * 2147483647), n: 0, e: 0 };
-    else { G.n += 3 * Math.max(1, last | 0); G.e += Math.max(1, last | 0); }
-    return { s: G.s, n: G.n, e: G.e };
+    if (!E.genOk(G) || G.n > 4000) G = save.gen = { s: Math.floor(Math.random() * 2147483647), n: 0, e: 0, b: 0 };
+    else { G.n += 3 * Math.max(1, last | 0); G.e += Math.max(1, last | 0); G.b = f ? 0 : (G.b | 0) + Math.max(1, last | 0); }
+    return { s: G.s, n: G.n, e: G.e, b: G.b | 0, f: f };
   }
   // 改版前開的那一趟：手上這一輪打完，下一輪起換成現場生成的客人
-  function genOld(r, s) { if (!r.gen && r.v17 && s && genUp()) { if (!E.genOk(s.gen)) s.gen = { s: Math.floor(Math.random() * 2147483647), n: 0, e: 0 }; r.gen = { s: s.gen.s, n: s.gen.n, e: s.gen.e }; } }
+  function genOld(r, s) { if (!r.gen && r.v17 && s && genUp()) { if (!E.genOk(s.gen)) s.gen = { s: Math.floor(Math.random() * 2147483647), n: 0, e: 0, b: 0 }; r.gen = { s: s.gen.s, n: s.gen.n, e: s.gen.e, b: s.gen.b | 0 }; } }
   function createRun(o) {
     var k = o.seedKey || seedKey();                     // o.seedKey、o.runNo：試玩面板「v7」那一段指定這一趟的種子與第幾趟（色背與全關對照要同一位客人、翻面那一顆要換種子找局面）；平常沒給＝今天的、往下數
     // 種子（第二趟起；序章那一趟不挑）：只收擁有、不是頂點卡的（引擎再擋一次）；主站帶來的那張（save.bring）不用擁有，這一趟可以當種子
@@ -5323,8 +5328,9 @@
   }
   // 教學打到一半存的檔，劇本後來改過（v142 → v143：他的聲望、第 4 手都換了）：照舊的接下去，第 6 手打完他還剩 1，老闆卻說「他歸零了」 → 這一場從第 1 手重來（挑的三張、流派都留著）。
   //   只看新牌桌、王牌是輔助牌的那一趟（run.v9、ability.v10）；?v9=0、?apex=0 開的那一趟、已經按過跳過教學的（v142 按了跳過，劇本還留在存檔裡）照舊接，打到一半的不清掉
+  function tutLive(r) { var d = r.duel, sc = d && d.script; return !!(r.v9 && sc && !d.over && r.prologue === 'pending' && r.tut !== false && !save.tutorialDone && d.p && d.p.ability && d.p.ability.v10); }
   function tutStale(r) {
-    var d = r.duel, sc = d && d.script, on = r.v9 && sc && !d.over && r.prologue === 'pending' && r.tut !== false && !save.tutorialDone && d.p && d.p.ability && d.p.ability.v10;
+    var d = r.duel, sc = d && d.script, on = tutLive(r);
     var T = on && E.tutOf ? E.tutOf(C, r.ace) : null, S0 = T && T.v10 && T.script && T.script[r.ace];
     if (!S0) return false;
     var key = function (x) { return JSON.stringify([(x.plays || []).map(function (p) { return [p.id, p.attr, p.say || '', !!p.keep, !!p.pull]; }), x.hints || []]); };
@@ -5346,6 +5352,11 @@
     var r = save.run;
     if (!r) return go('title');
     if (tallyDue(r)) return go('reward');                             // v15：小結算還沒看過（重新整理）：先回到那一頁
+    // 老闆送的五張換過名單（2027-01-01）：序章沒打完的存檔換成現在那五張；教學打到一半的收掉、從第 1 手重來。按過跳過教學、正在自己打的那一場不動
+    if ((!r.duel || tutLive(r)) && E.regift && E.regift(r, C)) {
+      if (r.duel) { r.duel = null; r.duelEnemy = null; noIntro = true; }
+      giftsFor(r.ace).forEach(function (id) { shelfOwn(id, 'gift'); }); persist();
+    }
     var step = E.nextStep(r);
     if (step === 'reward') return r.pending.prologue ? epilogueFlow(true) : go('reward');
     if (step === 'level') return go('reward');                        // 升級三選一還沒選完（重新整理）：回到領獎那個鏡頭開升級面板
@@ -5766,7 +5777,7 @@
       UI.going = false;
       if (!boss) return;
       var f = FX();
-      var intro = (f && f.bossIntro) ? Promise.resolve().then(function () { return f.bossIntro({ spriteHtml: sprHTML('boss', 72), title: en.name, sub: (C.lines.boss && C.lines.boss.stampSub) || '', tapToClose: true, once: !!ace10() }); }) : Promise.resolve();
+      var intro = (f && f.bossIntro) ? Promise.resolve().then(function () { return f.bossIntro({ spriteHtml: sprHTML(en.gen ? enemySpr(en) : 'boss', 72), title: en.name, sub: bossLn(r).stampSub || '', tapToClose: true, once: !!ace10() }); }) : Promise.resolve();
       intro.then(null, function (e) { console.error(e); }).then(function () { if (UI.screen === 'duel') duelHold(false); });
     };
     if (!enter && !quick) {
@@ -6208,8 +6219,8 @@
     afterDuelScene(out.enemyId, { o: 'counter' }, function (sc) {
       var dlg = Dialogue(sc, { flags: {}, stakeId: aceId });
       // 第一次打倒他＝「三十年前，我也是這樣拿到的。」；之後每一次換一句（lines.boss.give 輪著講）：同一句動人的話一字不差再來一次就淡了（v143 試玩）
-      var beats = C.script.bossDown || [], give = ace10() ? [].concat((C.lines.boss || {}).give || []) : [], nth = save.seen.bossGift | 0;
-      if (nth && give.length) beats = beats.map(function (b) { return b.ui === 'stake' ? Object.assign({}, b, { text: '「' + give[(nth - 1) % give.length] + '」' }) : b; });
+      var beats = C.script.bossDown || [], give = ace10() ? [].concat(bossLn().give || []) : [], nth = save.seen.bossGift | 0;
+      if (nth && give.length) beats = beats.map(function (b) { return b.ui === 'stake' ? Object.assign({}, b, { who: bossEn().name, text: '「' + give[(nth - 1) % give.length] + '」' }) : b; });
       dlg.run(beats, function (ui) {
         if (ui === 'stake' && card(aceId)) {
           save.seen.bossGift = nth + 1; persist();      // 這句點掉、面板打開才算講過：剛開始打字就重新整理（切出去被系統收掉），第一次那句不能就這樣永遠聽不到（審查 ui-6）
@@ -6242,9 +6253,11 @@
   }
   // ---- 傳說藏家進門（每輪第 5 位）
   function bossEnterFlow() {
-    go('scene', { p: 'duelP', f: 'out', fSpr: 'boss', o: 'counter', crowd: 'still', start: function (sc) {
+    var bn = bossEn(), beats = !bn.gen ? C.script.bossEnter : C.script.bossEnter.map(function (b) {   // 這一位進門講他自己那句、蓋他自己的章
+      var s = Object.assign({}, b.set); if (s.sprite) s.sprite = { f: '@guest' }; if (s.stamp) s.stamp = bn.stamp; return Object.assign({}, b, { set: s }, b.who ? { who: bn.name, text: '「' + bn.enter + '」' } : {}); });
+    go('scene', { p: 'duelP', f: 'out', fSpr: bn.gen ? enemySpr(bn) : 'boss', o: 'counter', crowd: 'still', start: function (sc) {
       var dlg = Dialogue(sc, {});
-      dlg.run(C.script.bossEnter, function (ui, b) {
+      dlg.run(beats, function (ui, b) {
         if (ui === 'duel' && v16r(save.run, 'up') && PR() && !UI.skipPre) { save.run.bossIn16 = save.run.pos; persist(); stg('clearStamps'); go('pre'); return new Promise(function () {}); }   // v16：講完到開打前畫面（按「先不打」他就站在唱盤台等）
         if (ui === 'duel') return dlg.menu([b.prompt || '▶ 品味對決']).then(function () { stg('clearStamps'); beginFight({ enter: true }); return new Promise(function () {}); });
         return Promise.resolve();
@@ -6346,7 +6359,7 @@
   }
   // 傳說藏家：解鎖新的一派記帳（樹關著的那一套，熟練度先蓋兩章）。他要送的那張名盤在下一頁（givePage）才拿出來，這一頁他先不說話；三十張都有了＝這一頁直接說
   function bossBook15(out) {
-    var un = out.aceUnlock && TIERS.indexOf(out.aceUnlock) >= 0 ? out.aceUnlock : null, own = (C.lines.boss || {}).own;
+    var un = out.aceUnlock && TIERS.indexOf(out.aceUnlock) >= 0 ? out.aceUnlock : null, own = bossLn().own;
     if (un) tlog('unlock', 'tier', { tier: un, card: out.aceWon });
     if (un && careerOk() && !trUI() && E.profFirst) { try { var pf = E.profFirst(C, save.career.prof, un); if (pf && pf.add > 0) { save.career.prof = pf.prof; if (flowT('profSay')) save.seen.profSay = un; } } catch (e) { console.error(e); } }
     return out.aceGive && giveOn() ? { give: out.aceGive } : { say: own ? '「' + own + '」' : '' };
@@ -6359,7 +6372,7 @@
     var g = r.give9 || {}, c = card(g.id); if (!c) { E.takeGive(r, C, false); persist(); return Promise.resolve(); }
     return new Promise(function (res) {
       var t = E.tierOfApex(C, g.id), was = t === r.ace ? card(aceIdOf(r)) : null, A = aceAbOf(g.id, 1) || {}, B = was ? aceAbOf(was.id, 1) || {} : {}, un = TIERS.indexOf(g.un) >= 0 && card(aceNth(g.un, 0)) ? g.un : null, ow = apexOwnedNow();
-      var nth = save.seen.bossGift | 0, L = [].concat((C.lines.boss || {}).give || []), say = nth && L.length ? '「' + L[(nth - 1) % L.length] + '」' : ((C.script.bossDown || [])[0] || {}).text || '', still = rm() || FAST;
+      var nth = save.seen.bossGift | 0, L = [].concat(bossLn(r).give || []), say = nth && L.length ? '「' + L[(nth - 1) % L.length] + '」' : ((C.script.bossDown || [])[0] || {}).text || '', still = rm() || FAST;
       var html = '<div class="hd"><h3>' + esc(GV('title')) + '</h3><span class="gv-n">' + esc(GV('n', { fac: (C.aceTitle || {})[t] || '', n: aceIds(t).filter(function (id) { return id === g.id || ow.indexOf(id) >= 0; }).length, all: aceIds(t).length })) + '</span></div>' +
         '<div class="gv-new"><div class="gv-r"><span class="cv">' + coverHTML(c, { badge: false }) + '<i class="bk" aria-hidden="true"><i></i></i></span><div class="t"><small>' + esc(c.artist) + '</small><b class="al">' + esc('《' + albTx(c) + '》') + '</b>' +
           '<p class="nmr"><b>' + esc(A.name || '') + '</b>' + srcTx(A) + '</p><p class="ab">' + t9Nw(A.text || '') + '</p></div></div>' + (aceStory(g.id) ? '<p class="st">' + esc(aceStory(g.id)) + '</p>' : '') + '</div>' +
@@ -9101,10 +9114,10 @@
     hideActor('q1'); hideActor('q2');
     // 名字後面的籤、名字下面那行：達人／傳說藏家跟名字一樣就不寫；藏家寫他帶哪張、打贏解鎖哪一派（跟點頭像那張小卡同一套字）
     var tags = [], line = '', bc = P.cls === 'boss' && r.bossCard ? card(r.bossCard) : null;
-    if (P.cls === 'elite') tags.push(TU('elite'));
+    if (P.cls === 'elite') tags.push(TU('elite')); else if (en.boss && en.gen) tags.push(TU('boss'));
     if (P.title) line = TU('titleLine', { t: titleTx(P.title) }); else if (loveTx(en)) line = loveTx(en);
     if (P.cls === 'elite' && V16U('elite')) line = V16U('elite');
-    if (bc) { var bt = E.tierOfApex ? E.tierOfApex(C, bc.id) : null, ch = choicesOf(r); line = [TU('bossCarry', { album: bc.album }), bt && r.unlock && ch.tiers.indexOf(bt) < 0 ? TU('bossUnlock', tierVars(bt)) : ''].filter(Boolean).join('，'); }
+    if (bc) { var bt = E.tierOfApex ? E.tierOfApex(C, bc.id) : null, ch = choicesOf(r); var ul = bt && r.unlock && ch.tiers.indexOf(bt) < 0 ? TU('bossUnlock', tierVars(bt)) : '', lv = loveTx(en); line = [lv, lv && ul ? '' : TU('bossCarry', { album: bc.album }), ul].filter(Boolean).join('，'); }
     var O = { name: en.name || '', spr: enemySpr(en), tags: tags.filter(function (t) { return t && t !== en.name; }), line: line, ace: en.boss && !giveOn() && r.bossCard && !isOwned(r.bossCard) ? r.bossCard : null, give: en.boss ? giveOf(r) : null };
     var eye0 = lookNow(r, P.id); if (r.look20 && r.look20.p === r.pos && r.look20.ok) P.look20 = V20().cash | 0;   // v160 他先看你一眼
     var box = el('div', 'lb-screen pre16', X.html(P, w, O)); panel.appendChild(box);

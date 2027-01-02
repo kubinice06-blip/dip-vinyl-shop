@@ -74,7 +74,11 @@
     'pierre henry|variations pour une porte et un soupir': 1, 'death grips|exmilitary': 1, 'jonathan nott|ligeti: atmosphères - lontano': 1,
     'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba': 1,
     // 2027-01-01 吉他手牌單：閃靈《失竊千年》硬蕊更正成 2，換成硬蕊最高的這張（星數同原本 3/3/4）
-    "iceage|you're nothing": 1 };
+    "iceage|you're nothing": 1,
+    // 2027-01-01 店主挑的開局五張，從精選卡池升進核心的八張（冷門流第 5 張當天重挑成 Jim O'Rourke《Eureka》）；客人牌組讓位、補上同星數的三張
+    '甜梅號|金光之鄉': 1, 'eric dolphy|other aspects': 1, 'kenny wheeler|gnu high': 1, '百合花 lilium|萬事美妙': 1, '坂本龍一|b-2 unit': 1,
+    'ornette coleman|at the "golden circle" stockholm, volume two': 1, 'don cherry|eternal rhythm': 1, "jim o'rourke|eureka": 1,
+    '阿飛西雅|失語的鱷魚社會': 1, 'mississippi fred mcdowell|long way from home': 1, 'sun ra|the heliocentric worlds of sun ra, volume 2': 1 };
   // 一般唱片改當名盤的（Otha Turner 從二手店老闆的牌單改成冷門流的名盤）：舊存檔裡的一律換成同樣星數的那一張，只換一次（ui.js moveIds、存檔的 moved9）
   C.movedIds = { "otha turner & the rising star fife & drum band|everybody hollerin' goat": 'thomas mapfumo & the blacks unlimited|gwindingwi rine shumba' };
   var legacyMap = null;
@@ -194,9 +198,11 @@
     //   換上陳建年《大地》（c3 o4 h2）、Ornette Coleman《This Is Our Music》（c3 o2 h4）；流亡換上 Ryoji Ikeda《1000 Fragments》（c3 o4 h4），
     //   傷心欲絕《我愛您》（c3 o4 h3）搬到異端、換下 Magma。換下的三張留在卡池（tools/deck-lists.json keep_pool）。
     //   新的三張同時也在箱子裡（tw／jazz／elec）：engine drawLot 不上包包裡的（dev/v7/ui/BUILD-2.md A 段裁定 A1）
-    hall:   ["david bowie|low", "daft punk|random access memories", "陳建年|大地", "ornette coleman|this is our music"],
-    pearl:  ["charles brackeen|rhythm x", "bark psychosis|hex", "黃小楨|賞味期限", "ryoji ikeda|1000 fragments"],
-    heresy: ["the velvet underground|white light-white heat", "melt-banana|speak squeak creak", "pharoah sanders|tauhid", "傷心欲絕|我愛您"]
+    // 2027-01-01 五張全部換成店主自己在選片單上挑的（第 5 張在下面 assist.gift5）：每一格的星數都照教學那一手要的挑過，舊的照樣在店裡買得到。
+    //   經典流 5/2/3、5/1/1、3/4/3、3/3/4；冷門流 3/5/3、5/3/3、4/4/2、3/4/4；硬蕊流 5/3/4、4/4/5、4/3/4、4/4/3
+    hall:   ["王菲|浮躁", "daft punk|random access memories", "甜梅號|金光之鄉", "eric dolphy|other aspects"],
+    pearl:  ["菊地雅章|end for the beginning", "kenny wheeler|gnu high", "百合花 lilium|萬事美妙", "三上寛・古澤良治郎|職業"],
+    heresy: ["坂本龍一|b-2 unit", "裸のラリーズ|the oz tapes", "ornette coleman|at the \"golden circle\" stockholm, volume two", "大象體操 elephant gym|角度"]
   };
   // 特價箱（店主 11-16：「三張特價，星星最高三，加起來不高於五」）：12 張，每張最高星 ≤3、三軸加起來 ≤5（check-content 驗）。
   //   「色」＝engine.bargainLane：峰值那軸，並列時取後面那軸（硬→冷→經）。全卡池符合的 402 張照 topAttr 分只有冷 1、硬 3（經 398），
@@ -800,7 +806,7 @@
       id: 'copycat', name: '文青同好', spr: 'e1', avatar: null,
       honesty: 'sometimes', hp: 25, taste: 'och', tune: 'languid',
       deck: ["beach house|teen dream", "weyes blood|titanic rising", "mitski|be the cowboy", "billie eilish|when we all fall asleep, where do we go?",
-        "low|double negative", "sophie|oil of every pearl's un-insides", "大象體操 elephant gym|角度"],
+        "low|double negative", "sophie|oil of every pearl's un-insides", "阿飛西雅|失語的鱷魚社會"],
       voice: { freq: 523, wave: 'square' }
     },
     already: {
@@ -845,7 +851,7 @@
     label: {
       id: 'label', name: '地下廠牌主理人', spr: 'e5', avatar: null,
       honesty: 'often', hp: 25, taste: 'ohc', tune: 'boil',
-      deck: ["廢五金|廢五金", "明田川荘之|yamazaki blues", "菊地雅章|end for the beginning", "keiji haino|watashi dake?",
+      deck: ["廢五金|廢五金", "明田川荘之|yamazaki blues", "mississippi fred mcdowell|long way from home", "keiji haino|watashi dake?",
         "harry roesli gang|philosophy gang", "c.o.b.|moyshe mcstiff and the tartan lancers of the sacred heart", "pholas dactylus|concerto delle menti"],
       elite: true, voice: { freq: 294, wave: 'sine' }
     },
@@ -860,7 +866,7 @@
       id: 'boss', name: '傳說藏家', spr: 'boss', avatar: null,
       honesty: 'veteran', hp: 28, taste: 'coh', tune: 'lift',
       deck: ["交工樂隊|我等就來唱山歌", "ganelin trio|ancora da capo", "luis russell|the luis russell story 1929-1934",
-        "raw material|time is...", "alexander von schlippenbach|globe unity", "裸のラリーズ|the oz tapes"],
+        "raw material|time is...", "alexander von schlippenbach|globe unity", "sun ra|the heliocentric worlds of sun ra, volume 2"],
       boss: true, voice: { freq: 147, wave: 'sine' }
     }
   };
@@ -1668,23 +1674,23 @@
   var TUT_HANDS = {
     // 店主 12-10（v7 試玩回饋二）：每一手都拿那張「最高的屬性」出（並列最高才可以挑；check-content 逐手驗）。三組前四手都是 3＋4＋…＝16 < 18，第 6 手王牌才倒。
     hall: {
-      // 第 1 手 Random Access Memories 經典 5（比星數 −3）、第 2 手 陳建年《大地》冷門 4（冷剋經 −4）、第 3 手 Low 經典 5（經剋硬 −5）、
-      //   第 4 手 This Is Our Music 硬蕊 4（硬剋冷 −4；他的冷門 4 沒高 2 星，剋得動）；前四手 16、第 6 手王牌 −5 → 21
-      hand: ["daft punk|random access memories", "陳建年|大地", "david bowie|low", "ornette coleman|this is our music"], draw: [], top: true,
-      pick: [{ id: "daft punk|random access memories", attr: 'c' }, { id: "陳建年|大地", attr: 'o' }, { id: "david bowie|low", attr: 'c' },
-        { id: "ornette coleman|this is our music", attr: 'h' }, 'blocked:o', 'ace']
+      // 第 1 手 Random Access Memories 經典 5（比星數 −3）、第 2 手 甜梅號《金光之鄉》冷門 4（冷剋經 −4）、第 3 手 王菲《浮躁》經典 5（經剋硬 −5）、
+      //   第 4 手 Other Aspects 硬蕊 4（硬剋冷 −4；他的冷門 4 沒高 2 星，剋得動）；前四手 16、第 6 手王牌 −5 → 21
+      hand: ["daft punk|random access memories", "甜梅號|金光之鄉", "王菲|浮躁", "eric dolphy|other aspects"], draw: [], top: true,
+      pick: [{ id: "daft punk|random access memories", attr: 'c' }, { id: "甜梅號|金光之鄉", attr: 'o' }, { id: "王菲|浮躁", attr: 'c' },
+        { id: "eric dolphy|other aspects", attr: 'h' }, 'blocked:o', 'ace']
     },
     pearl: {
-      // 第 1 手 Hex 經典 5（−3）、第 2 手 Rhythm X 冷門 5（−5）、第 3 手 賞味期限 經典 4（經典冷門並列 4；−4）、第 4 手 1000 Fragments 硬蕊 4（冷門硬蕊並列 4；−4）；前四手 16、王牌 −7 → 23
-      hand: ["bark psychosis|hex", "charles brackeen|rhythm x", "黃小楨|賞味期限", "ryoji ikeda|1000 fragments"], draw: [], top: true,
-      pick: [{ id: "bark psychosis|hex", attr: 'c' }, { id: "charles brackeen|rhythm x", attr: 'o' }, { id: "黃小楨|賞味期限", attr: 'c' },
-        { id: "ryoji ikeda|1000 fragments", attr: 'h' }, 'blocked:o', 'ace']
+      // 第 1 手 Gnu High 經典 5（−3）、第 2 手 End for the Beginning 冷門 5（−5）、第 3 手 萬事美妙 經典 4（經典冷門並列 4；−4）、第 4 手 職業 硬蕊 4（冷門硬蕊並列 4；−4）；前四手 16、王牌 −7 → 23
+      hand: ["kenny wheeler|gnu high", "菊地雅章|end for the beginning", "百合花 lilium|萬事美妙", "三上寛・古澤良治郎|職業"], draw: [], top: true,
+      pick: [{ id: "kenny wheeler|gnu high", attr: 'c' }, { id: "菊地雅章|end for the beginning", attr: 'o' }, { id: "百合花 lilium|萬事美妙", attr: 'c' },
+        { id: "三上寛・古澤良治郎|職業", attr: 'h' }, 'blocked:o', 'ace']
     },
     heresy: {
-      // 第 1 手 White Light/White Heat 經典 5（−3）、第 2 手 我愛您 冷門 4（−4）、第 3 手 Tauhid 經典 4（經典硬蕊並列 4；−4）、第 4 手 Speak Squeak Creak 硬蕊 5（−5）；前四手 16、王牌 −5 → 21
-      hand: ["the velvet underground|white light-white heat", "傷心欲絕|我愛您", "pharoah sanders|tauhid", "melt-banana|speak squeak creak"], draw: [], top: true,
-      pick: [{ id: "the velvet underground|white light-white heat", attr: 'c' }, { id: "傷心欲絕|我愛您", attr: 'o' }, { id: "pharoah sanders|tauhid", attr: 'c' },
-        { id: "melt-banana|speak squeak creak", attr: 'h' }, 'blocked:o', 'ace']
+      // 第 1 手 B-2 Unit 經典 5（−3）、第 2 手 角度 冷門 4（經典冷門並列 4）（−4）、第 3 手 Golden Circle 二集 經典 4（經典硬蕊並列 4；−4）、第 4 手 The Oz Tapes 硬蕊 5（−5）；前四手 16、王牌 −5 → 21
+      hand: ["坂本龍一|b-2 unit", "大象體操 elephant gym|角度", "ornette coleman|at the \"golden circle\" stockholm, volume two", "裸のラリーズ|the oz tapes"], draw: [], top: true,
+      pick: [{ id: "坂本龍一|b-2 unit", attr: 'c' }, { id: "大象體操 elephant gym|角度", attr: 'o' }, { id: "ornette coleman|at the \"golden circle\" stockholm, volume two", attr: 'c' },
+        { id: "裸のラリーズ|the oz tapes", attr: 'h' }, 'blocked:o', 'ace']
     }
   };
   var GAP5 = { kind: 'mirrorLose', blocked: 'gap' };
@@ -2746,7 +2752,7 @@
       "零與聲音解放組織|z.s.l.o.": { id: 'zslo-cut', name: '往零推', text: '往零推一格：他最大的一張沒了。', timing: 'hand', op: 'deckCut', params: { n: 1 }, hold: null,
         grade: 'debuff（沒出貨）', fact: '團名的「零」（C.apexTrial 原典故；林其蔚等人 1990 年代初組成的台灣噪音先驅）：把他帶的往零推一張。' }
     },
-    gift5: { hall: "can|ege bamyasi", pearl: "beverly glenn-copeland|...keyboard fantasies...", heresy: "scott walker|tilt" },
+    gift5: { hall: "can|ege bamyasi", pearl: "jim o'rourke|eureka", heresy: "don cherry|eternal rhythm" },
     // 打贏回幾（輔助牌模式）：一般 1、菁英 3 照第 2 段；傳說藏家 3→2（會讀的少 1.6 點：沒有 7 星那一下＋第 5 張讓會讀的 n8000 +1.24，壓回 −0.39；新手第 1–5 位不受影響：藏家是每輪最後一位）。
     //   量測 design.md 段落 11（W2）；退回＝null（照 C.trial：一般 1、菁英／藏家 3）
     winHeal: { normal: 1, elite: 3, boss: 2 },
@@ -4801,7 +4807,7 @@
     // 教學七手的新劇本（v12，2026-12-23：老闆教的每一句跟畫面上的標籤、手指、數字一致；第 4 手自己挑）。engine tutOf 把這一份疊在 C.tutorial 上：
     //   drop＝舊的每一步全部拿掉（C.tutorial.steps 不動：?v9=0、?apex=0 照舊）；他每手出什麼、你手上那四張照 C.tutorial.script，聲望與最後一手換掉、第 4 手後面插一手換屬性（店主 2026-12-29「三個相剋後 才教玩家換屬性 這樣才清楚」）
     //   七手：1 比星數 → 2 冷門剋經典 → 3 經典剋硬蕊 → 4 自己挑一張剋得到他的 → 5 經典那張寫「被剋」，改出硬蕊就變「剋他」 → 6 差 2 星以上剋不動 → 7 先播王牌、照樣出一張（三派各一套，沒有王牌就難、播了就通）
-    //     經典流：第 6 手剛被扣聲望 → OK Computer 補回來，再拿大地剋他（−4）
+    //     經典流：第 6 手剛被扣聲望 → OK Computer 補回來，再拿《金光之鄉》剋他（−4）
     //     冷門流：第 6 手那張百大專輯他再出一次 → Zodiac 之後台上五張都剋得動，隨你挑（扣大的那個星數 5）
     //     硬蕊流：他說經典（say），真的要出的是硬蕊 → Filth 掀開來看，再拿經典剋（−5）
     //   six[派]：swap＝第 5 手換屬性那一手（他出什麼、提示、你要打開哪張改出哪一種；pick.swap:true＝那張先照它最高的屬性標「被剋」，按了「或改出」才換）；其他是第 7 手：hp＝他開場聲望；play.pull＝那張還在他牌堆裡就先抽上來；play.lead＝他嘴巴說的是哪一張（硬蕊流：還是第 6 手那張百大專輯，台上「難剋」的照樣難剋，不會同一張忽然變「剋他」）；again＝你出過的照這個順序回到手上（不洗）；keep＋pick 'last'＝第 6 手剛出的那張馬上回到手上
@@ -4810,7 +4816,7 @@
     //     操作步的泡泡都放空的地方（bubble 'free'，多半是舞台那一塊）：不蓋台上那排的標籤、打開後底下那排、你的聲望；指哪裡有金框和手指
     //     字裡的 {p}＝你那張的星數、{e}＝他那張的、{d}＝這一手扣掉的、{hp}＝他現在的聲望（照這一手的結果代入，不寫死）
     //     allow.free 'win'＝自己挑：寫「剋他」的都收（打開後改出別種、還是「剋他」也收）；best＝那一派只收星數最多的那張
-    //       （冷門流：1000 Fragments 不在第 4 手出掉的話，第 6 手台上會多一張「剋他」，跟老闆要教的「難剋」打架）
+    //       （冷門流：《職業》不在第 4 手出掉的話，第 6 手台上會多一張「剋他」，跟老闆要教的「難剋」打架）
     //     when＝有才走的步：'lose' 台上有「被剋」／'nolose' 沒有（硬蕊流特價箱沒挑經典的時候）、'alt' 要教的那一色不是那張先選的那一色、'far' 差 2 星以上才靠王牌剋動／'near' 本來就剋得動
     //     target 的 t:…＝牌桌上沒有名字的那幾塊（兩條聲望、最左邊那張「被剋」、台上那一排、虛線那張、掀開的那張…）
     //     bubble／keep／look 也能照派寫（{ heresy: … }）；只框相剋圖（target 只有 'tri'）的那一句：泡泡放舞台、他說要出的那張封套也亮（tutorial.js stepsFor——圖就貼在封套底下、他那句話旁邊，泡泡貼著圖一定蓋到一樣）
@@ -4819,9 +4825,9 @@
     tut: {
       drop: ['m1', 'm2', 'm3', 'm4', 'm5', 'k0', 'k1', 'k2', 'k3', 'c0', 'c1', 'c2', 'c3', 'h0', 'h1', 'h2', 'h3', 'h4', 'b0', 'b1', 'b2', 'b3', 'b4', 'a1', 'a2', 'a3'],
       six: {
-        hall: { hp: 22, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true }, hint: 'o1', pick: { id: "david bowie|low", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 3, toP: 0 } }, play: { id: "katy perry|prism", attr: 'c' }, hint: 'c2', again: ["david bowie|low", "daft punk|random access memories", "陳建年|大地"], pick: { id: "陳建年|大地", attr: 'o' }, expect: { kind: 'counter', toE: 4, toP: 0 } },
-        pearl: { hp: 23, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true, keep: true }, hint: 'o1', pick: { id: "bark psychosis|hex", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 3, toP: 0 } }, play: { id: "eminem|the eminem show", attr: 'c', pull: true }, hint: 'c4', again: ["bark psychosis|hex"], keep: true, pick: 'last:o', expect: { kind: 'counter', toE: 5, toP: 0 } },
-        heresy: { hp: 23, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true, keep: true }, hint: 'o1', pick: { id: "the velvet underground|white light-white heat", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 4, toP: 0 } }, play: { id: "limp bizkit|results may vary", attr: 'h', say: 'c', pull: true, lead: "eminem|the eminem show" }, hint: 'c1', again: ["the velvet underground|white light-white heat"], pick: { id: "the velvet underground|white light-white heat", attr: 'c' }, expect: { kind: 'counter', toE: 5, toP: 0 } }
+        hall: { hp: 22, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true }, hint: 'o1', pick: { id: "王菲|浮躁", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 3, toP: 0 } }, play: { id: "katy perry|prism", attr: 'c' }, hint: 'c2', again: ["王菲|浮躁", "daft punk|random access memories", "甜梅號|金光之鄉"], pick: { id: "甜梅號|金光之鄉", attr: 'o' }, expect: { kind: 'counter', toE: 4, toP: 0 } },
+        pearl: { hp: 23, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true, keep: true }, hint: 'o1', pick: { id: "kenny wheeler|gnu high", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 3, toP: 0 } }, play: { id: "eminem|the eminem show", attr: 'c', pull: true }, hint: 'c4', again: ["kenny wheeler|gnu high"], keep: true, pick: 'last:o', expect: { kind: 'counter', toE: 5, toP: 0 } },
+        heresy: { hp: 23, swap: { play: { id: "老王樂隊|暮夜徐行", attr: 'o', pull: true, keep: true }, hint: 'o1', pick: { id: "坂本龍一|b-2 unit", attr: 'h', swap: true }, expect: { kind: 'counter', toE: 4, toP: 0 } }, play: { id: "limp bizkit|results may vary", attr: 'h', say: 'c', pull: true, lead: "eminem|the eminem show" }, hint: 'c1', again: ["坂本龍一|b-2 unit"], pick: { id: "坂本龍一|b-2 unit", attr: 'c' }, expect: { kind: 'counter', toE: 5, toP: 0 } }
       },
       words: [['tie'], ['tie', 'win'], ['tie', 'win'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose'], ['tie', 'win', 'lose', 'hard']],
       steps: [
@@ -5145,8 +5151,8 @@
 
   // ---------------- 每次開局現場生成的客人（店主 2027-01-01「我要無限對手組合 每次開局都不一樣」；guests.js、engine genRound、guestDef）
   //   elite＝達人比同一輪的一般客人多幾點聲望、第 atkFrom 位起多幾點品味；boss.over＝傳說藏家至少比同一輪的一般客人多幾點聲望；varyFrom＝第幾位起數字有小差別（guests.js VARY）
-  //   love＝客人資訊、開打前畫面寫的那一行
-  C.gen = { on: true, elite: { hp: 3, atk: 1, atkFrom: 9 }, boss: { over: 2 }, varyFrom: 3, love: '愛聽：{x}' };
+  //   love＝客人資訊、開打前畫面寫的那一行；only＝傳說藏家的
+  C.gen = { on: true, elite: { hp: 3, atk: 1, atkFrom: 9 }, boss: { over: 2 }, varyFrom: 3, love: '愛聽：{x}', only: '只收：{x}' };
 
   C.aceSongs();
   return C;
