@@ -9,7 +9,7 @@ const db = getFirestore(app), auth = getAuth(app), google = new GoogleAuthProvid
 window.SHELF.live.boot({
   db, fs: { doc, getDoc, getDocs, collection, increment, writeBatch, arrayUnion, arrayRemove, runTransaction },
   watch: f => onAuthStateChanged(auth, f), signIn: () => signInWithPopup(auth, google), signOut: () => signOut(auth),
-  user: async uid => data(await getDoc(ref(uid))),
+  user: async uid => { const s = await getDoc(ref(uid)); if (s.metadata.fromCache) throw new Error('offline'); return data(s); },      // 斷線時套件會拿這台排隊中的那幾個欄位當答案，那不算讀到
   // 會員基本資料，後台「會員管理」用。跟首頁 upsertUserProfile 同一組欄位
   profile: (u, had) => setDoc(ref(u.uid), { uid: u.uid, email: u.email || '', displayName: u.displayName || '', photoURL: u.photoURL || '', lastSeenAt: Date.now(), ...(had && had.createdAt ? {} : had ? { createdAt: Date.now() } : {}) }, { merge: true }).catch(() => {}),
   app: (uid, k) => setDoc(ref(uid), { shelfApp: k }, { merge: true }),      // 平常用哪個聽

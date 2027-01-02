@@ -34,9 +34,9 @@
     scanner/mass-observation-expanded soundonpapereditions/i-am-sitting-in-a-room-archival-recordings-1969-2019 soundpressing/supergrass-rocket-science-split-aa-side-7 tajblues/the-essential-taj-mahal thewailingsouls/the-wailing-souls
     tresorberlin/dream-sequence-x trsrecords/ini-kamoze-hail-mi-idrin-2 vannier/jean-claude-vannier-et-son-orchestre-de-mandolines vprecordsphysical/under-mi-sleng-teng wewantsounds/brigitte-fontaine-est-folle-special-edition
     workshopdelyon/th-tre-de-la-ville-27-octobre-1983-george-lewis
-    =sosuremusic/your-love =matsulimusic/witchdoctors-son =othermindsrecords/studies-for-player-piano
+    =sosuremusic/your-love =matsulimusic/witchdoctors-son =othermindsrecords/studies-for-player-piano =fleamarketlabel/the-wall =glitterboxrecordings/hallelujah-anyway
     =neverenoughrecords/yazoo-upstairs-at-erics =neverenoughrecords/japan-tin-drum =neverenoughrecords/tears-for-fears-songs-from-the-big-chair =neverenoughrecords/heaven-17-the-luxury-gap
-    =neverenoughrecords/talking-heads-remain-in-light =neverenoughrecords/orchestral-manoeuvres-in-the-dark-architecture-morality =betweenthesand/s-rgio-godinho-os-sobreviventes`.split(/\s+/));
+    =neverenoughrecords/talking-heads-remain-in-light =neverenoughrecords/orchestral-manoeuvres-in-the-dark-architecture-morality =betweenthesand/s-rgio-godinho-os-sobreviventes =captbeefheart/trout-mask-replica`.split(/\s+/));
   const WORD = /(?:^|-)(live|ao-vivo|remix|remixes|remixed|re-mixed|reworks|remakes|dub|instrumentals?|companion|outtakes|mnesia|sheet-music|orkestral|revisited|sequel|best-of|demos|karaoke)(?=-|$)/g;
   const PART = /(?:^|-)(?:(?:pt|part|vol|volume)-(\d+|[ivx]+)(?=-|$)|(ii|iii|iv)$)/g, NUM = [[], ['1', 'i', 'one'], ['2', 'ii', 'two'], ['3', 'iii', 'three'], ['4', 'iv', 'four'], ['5', 'v', 'five'], ['6', 'vi', 'six'], ['7', 'vii', 'seven'], ['8', 'viii', 'eight'], ['9', 'ix', 'nine'], ['10', 'x', 'ten']];
   const HAN = { live: /現場|演唱會|音樂會|實況|ライ[ブヴ]/, remix: /混音|リミックス/, instrumental: /伴奏|演奏版/ };      // 中文、日文片名的同一個字

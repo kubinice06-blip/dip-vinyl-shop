@@ -7,18 +7,19 @@
 // ── pool.bin ── 全部 little-endian，一欄放完再放下一欄（同一欄的值很像，壓縮起來小很多）
 //   0–3   'DSP1'
 //   4–7   uint32  n     幾張
-//   8–11  uint32  sig   簽章：從 2166136261 開始，照順序把每張的 hash、Spotify id 的雜湊、Bandcamp 網址的雜湊、Apple 專輯編號的雜湊（沒有直連的用空字串）各做一次 sig = (sig XOR 值) × 16777619（只留 32 位元）。連結改正了簽章也會變，瀏覽器記著的舊連結才會丟掉。
-//                       spotify.bin、apple.bin 也寫同一個值；兩邊不一樣代表瀏覽器拿到不同次部署的檔，第幾筆會對不上，不能用
-//   hash   Uint32×n     卡片代號（idOf）的 FNV-1a，由小到大；後面每一欄、spotify.bin、apple.bin 都照這個順序。短代碼＝hash.toString(36)
+//   8–11  uint32  sig   簽章：從 2166136261 開始，照順序把每張的 hash、Spotify id 的雜湊、Bandcamp 網址的雜湊、Apple「名稱/編號」的雜湊（沒有直連的用空字串）各做一次 sig = (sig XOR 值) × 16777619（只留 32 位元）。連結改正了簽章也會變，瀏覽器記著的舊連結才會丟掉。
+//                       spotify.bin、apple.txt 也寫同一個值；兩邊不一樣代表瀏覽器拿到不同次部署的檔，第幾筆會對不上，不能用
+//   hash   Uint32×n     卡片代號（idOf）的 FNV-1a，由小到大；後面每一欄、spotify.bin、apple.txt 都照這個順序。短代碼＝hash.toString(36)
 //   year   Uint8×n      0＝不知道，否則加 1899
 //   genres Uint16×n     bit0–9＝有沒有這個曲風（順序見 GENRES），bit10–13＝第一個曲風是第幾個；低 10 位元全 0＝沒有曲風
 //   stars  Uint16×n     classic | obscurity<<3 | accessibility<<6 | tier<<9（見 TIERS）| 心情格<<11（見 CELLS）| 有座標<<14
-//   flags  Uint8×n      1 台灣的 Apple Music 有這張（編號在 apple.bin）、2 有 Spotify、4 有 Bandcamp、8 沒有試聽、16 試聽是 YouTube、32 已經移出卡池（有人的唱片櫃裡還有，資料照給，但不推薦給人；來自 data/pool-removed-rows.json）
+//   flags  Uint8×n      1 台灣的 Apple Music 有這張（網址在 apple.txt）、2 有 Spotify、4 有 Bandcamp、8 沒有試聽、16 試聽是 YouTube、32 已經移出卡池（有人的唱片櫃裡還有，資料照給，但不推薦給人；來自 data/pool-removed-rows.json）
 //   pos    Uint8×n 三次  先全部的靜躁、再全部的輕重、再全部的冷暖；0–255＝0–100%，算法見 place
 //   tone   Uint8×n 三次  先全部的紅、再綠、再藍；只留 5 位元的精細度；三個都是 0＝不知道，真的全黑寫成 8,8,8
 //   ⚠ n 是奇數時 genres、stars 會落在奇數位址，new Uint16Array(buf, 位址, n) 會丟錯，要先 buf.slice(起, 迄) 再包
 // ── spotify.bin ── 'DSS1'、n、sig，接著每張 16 bytes：22 碼 id 當成 62 進位的數字（0-9 a-z A-Z），寫成 128 位元、高位在前；沒有的全 0
-// ── apple.bin ── 'DSA1'、n、sig，接著每張 5 bytes：台灣 Apple Music 的專輯編號，高位在前；沒有的全 0。網址是 https://music.apple.com/tw/album/<編號>
+// ── apple.txt ── 第一行「DSA1 n sig」，接著一張一行：台灣 Apple Music 的「名稱/編號」，沒有的空著。網址是 https://music.apple.com/tw/album/<那一行>。
+//   名稱要用台灣版的、不能省：iPhone 的 Apple Music 不跟轉址，名稱少了或不對會停在首頁（2026-10-01 店主實測，見 dip-player.js 的 appleAlbumUrl）
 // ── bandcamp.json ── { 短代碼: 網址 }，認短代碼不認第幾筆，所以不用簽章
 import fs from 'node:fs'; import path from 'node:path'; import vm from 'node:vm'; import zlib from 'node:zlib';
 import { readTw, direct } from './build-apple-tw.mjs';
@@ -56,11 +57,11 @@ export function buildShelf(root, outDir, say = console.log) {
   let out = 0; for (const row of rd('data/pool-removed-rows.json', x => Array.isArray(x) && x) || []) { const id = idOf(row[0], row[1]), h = fnv(id); if (!by.has(h) && !clash.has(h)) { by.set(h, { h, id, row, out: 32 }); out++; } }      // 撞到卡池的就讓卡池的
   const L = [...by.values()].sort((a, b) => a.h - b.h), n = L.length, mix = (s, v) => Math.imul(s ^ v, 16777619) >>> 0;
   const hit = (from, key) => { const v = key && from ? from[key] : null; try { return Array.isArray(v) ? v : typeof v === 'string' ? JSON.parse(v) : null; } catch { return null; } };
-  for (const c of L) { c.key = norm && norm(c.row[0]) + '\0' + norm(c.row[1]); c.a = hit(audio, c.key); c.ap = direct(c.a) && (tw ? tw(c.a[1]) ?? c.a[0] === 'TW' : true) ? String(c.a[1]) : ''; }      // ap：台灣有的專輯編號
+  for (const c of L) { c.key = norm && norm(c.row[0]) + '\0' + norm(c.row[1]); c.a = hit(audio, c.key); c.ap = direct(c.a) && (tw ? tw(c.a[1]) ?? c.a[0] === 'TW' : true) ? (tw?.slug?.[c.a[1]] || c.a[3]) + '/' + c.a[1] : ''; }      // ap：台灣有的「名稱/編號」
   const sig = L.reduce((s, c) => { const k = c.h.toString(36); return [ids[k], links[k], c.ap].reduce((t, v) => mix(t, fnv(String(v || ''))), mix(s, c.h)); }, 2166136261);
 
   const mood = new Map(); moods?._h.forEach((h, i) => { if (moods.cards[i]) mood.set(h, moods.cards[i]); });
-  const col = { hash: Buffer.alloc(n * 4), year: Buffer.alloc(n), genres: Buffer.alloc(n * 2), stars: Buffer.alloc(n * 2), flags: Buffer.alloc(n), pos: Buffer.alloc(n * 3), tone: Buffer.alloc(n * 3) }, sp = Buffer.alloc(n * 16), am = Buffer.alloc(n * 5), bc = {}, sum = { apple: 0, spotify: 0, bandcamp: 0, mute: 0, youtube: 0, pos: 0, tone: 0, year: 0 }, odd = new Set();
+  const col = { hash: Buffer.alloc(n * 4), year: Buffer.alloc(n), genres: Buffer.alloc(n * 2), stars: Buffer.alloc(n * 2), flags: Buffer.alloc(n), pos: Buffer.alloc(n * 3), tone: Buffer.alloc(n * 3) }, sp = Buffer.alloc(n * 16), am = Array(n).fill(''), bc = {}, sum = { apple: 0, spotify: 0, bandcamp: 0, mute: 0, youtube: 0, pos: 0, tone: 0, year: 0 }, odd = new Set();
   L.forEach(({ h, id, row, key, a, ap, out: bit = 0 }, i) => {
     const code = h.toString(36), y = hit(tube, key), off = ['unavailable', 'disabled'].includes(status[id]);
     col.hash.writeUInt32LE(h, i * 4);
@@ -70,7 +71,7 @@ export function buildShelf(root, outDir, say = console.log) {
     col.stars.writeUInt16LE(st(2) | st(3) << 3 | st(4) << 6 | t << 9 | (p ? CELLS.indexOf(p.cell) << 11 | 1 << 14 : 0), i * 2);
     if (p) { p.byte.forEach((v, k) => { col.pos[n * k + i] = v; }); sum.pos++; }
     const s16 = packId(ids[code]); if (s16) { s16.copy(sp, i * 16); sum.spotify++; } if (/^https:\/\//.test(links[code] || '')) { bc[code] = links[code]; sum.bandcamp++; }
-    if (ap) am.writeUIntBE(Number(ap), i * 5, 5);
+    am[i] = ap;
     // 試聽：名單上寫沒有的才算沒有。兩份索引都查不到、名單也沒寫的，播放器會當場去找，可能放得出來，先不說沒有
     const own = !!a && /^https:\/\//.test(String(a[2] || '')) && !off, yt = !!(y && (y[0] || y[1])), mute = !yt && off;
     col.flags[i] = (ap && ++sum.apple ? 1 : 0) | (s16 ? 2 : 0) | (bc[code] ? 4 : 0) | (mute && ++sum.mute ? 8 : 0) | (yt && !own && ++sum.youtube ? 16 : 0) | bit;
@@ -78,7 +79,7 @@ export function buildShelf(root, outDir, say = console.log) {
   });
   if (odd.size) say('⚠ 不認得的曲風，略過：' + [...odd].join('、'));
   const head = tag => { const b = Buffer.alloc(12); b.write(tag, 0, 'latin1'); b.writeUInt32LE(n, 4); b.writeUInt32LE(sig, 8); return b; };
-  const files = { 'pool.bin': Buffer.concat([head('DSP1'), col.hash, col.year, col.genres, col.stars, col.flags, col.pos, col.tone]), 'spotify.bin': Buffer.concat([head('DSS1'), sp]), 'apple.bin': Buffer.concat([head('DSA1'), am]), 'bandcamp.json': Buffer.from(JSON.stringify(bc)) };
+  const files = { 'pool.bin': Buffer.concat([head('DSP1'), col.hash, col.year, col.genres, col.stars, col.flags, col.pos, col.tone]), 'spotify.bin': Buffer.concat([head('DSS1'), sp]), 'apple.txt': Buffer.from([`DSA1 ${n} ${sig}`, ...am].join('\n')), 'bandcamp.json': Buffer.from(JSON.stringify(bc)) };
   fs.mkdirSync(outDir, { recursive: true }); for (const [f, b] of Object.entries(files)) fs.writeFileSync(path.join(outDir, f), b);
   if (miss.length) say('⚠ 少了這些來源，對應的欄位填 0：' + miss.join('、'));
   const kb = b => (b.length / 1024).toFixed(0), size = Object.entries(files).map(([f, b]) => `${f} ${kb(b)} KB（gzip ${kb(zlib.gzipSync(b))}）`).join('、');

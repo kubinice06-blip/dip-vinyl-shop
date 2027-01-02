@@ -8,10 +8,10 @@ const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^=
 
 // ── 讀檔：網頁上也是這樣讀 ──
 function read(dir) {
-  const ab = f => { const b = fs.readFileSync(path.join(dir, f)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); }, P = ab('pool.bin'), S = ab('spotify.bin'), M = ab('apple.bin'), tag = b => String.fromCharCode(...new Uint8Array(b, 0, 4)), [n, sig] = new Uint32Array(P, 4, 2);
+  const ab = f => { const b = fs.readFileSync(path.join(dir, f)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); }, P = ab('pool.bin'), S = ab('spotify.bin'), M = fs.readFileSync(path.join(dir, 'apple.txt'), 'utf8').split('\n'), h = M.shift().split(' '), tag = b => String.fromCharCode(...new Uint8Array(b, 0, 4)), [n, sig] = new Uint32Array(P, 4, 2);
   let at = 12; const col = (T, k = 1) => { const a = new T(P.slice(at, at + n * k * T.BYTES_PER_ELEMENT)); at += n * k * T.BYTES_PER_ELEMENT; return a; };
-  const o = { n, sig, tag: [tag(P), tag(S), tag(M)], sn: [...new Uint32Array(S, 4, 2), ...new Uint32Array(M, 4, 2)], am: new Uint8Array(M, 12), hash: col(Uint32Array), year: col(Uint8Array), genres: col(Uint16Array), stars: col(Uint16Array), flags: col(Uint8Array), pos: col(Uint8Array, 3), tone: col(Uint8Array, 3), sp: new Uint8Array(S, 12), bc: JSON.parse(fs.readFileSync(path.join(dir, 'bandcamp.json'), 'utf8')) };
-  eq(at, P.byteLength, 'pool.bin 長度不對'); eq(o.sp.length, n * 16, 'spotify.bin 長度不對'); eq(o.am.length, n * 5, 'apple.bin 長度不對'); return o;
+  const o = { n, sig, tag: [tag(P), tag(S), h[0]], sn: [...new Uint32Array(S, 4, 2), +h[1], +h[2]], am: M, hash: col(Uint32Array), year: col(Uint8Array), genres: col(Uint16Array), stars: col(Uint16Array), flags: col(Uint8Array), pos: col(Uint8Array, 3), tone: col(Uint8Array, 3), sp: new Uint8Array(S, 12), bc: JSON.parse(fs.readFileSync(path.join(dir, 'bandcamp.json'), 'utf8')) };
+  eq(at, P.byteLength, 'pool.bin 長度不對'); eq(o.sp.length, n * 16, 'spotify.bin 長度不對'); eq(o.am.length, n, 'apple.txt 行數不對'); return o;
 }
 const unpack = b => { let v = 0n, s = ''; for (const x of b) v = v << 8n | BigInt(x); if (!v) return ''; for (let i = 0; i < 22; i++) { s = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'[Number(v % 62n)] + s; v /= 62n; } return s; };
 const find = (d, h) => { let a = 0, b = d.n - 1; while (a <= b) { const m = a + b >> 1; if (d.hash[m] === h) return m; if (d.hash[m] < h) a = m + 1; else b = m - 1; } return -1; };
@@ -36,7 +36,7 @@ test('真的卡池：抽 300 張，每一欄都跟來源一樣', () => {
     eq(!!(s >> 14 & 1), !!m, id); eq(CELLS[s >> 11 & 7], BY[(m[0] >= M.thresholds.x ? '躁' : '靜') + (m[1] >= M.thresholds.y ? '重' : '輕') + (m[2] >= M.thresholds.z ? '暖' : '冷')], id);
     // 座標：同分的那一段百分位取中間，撥開最多 1.5，再加進位的誤差
     ['x', 'y', 'z'].forEach((k, j) => { const B = M.breaks[k], lo = B.filter(b => b < m[j]).length, hi = B.filter(b => b <= m[j]).length, mid = hi > lo ? (lo + hi - 1) / 2 : Math.min(lo, 100); assert.ok(Math.abs(d.pos[d.n * j + i] / 2.55 - mid) <= 1.8, `${id} 的 ${k}：${d.pos[d.n * j + i] / 2.55}，應該在 ${mid} 附近`); });
-    eq(!!(f & 1), !!(a && /^[A-Z]{2}$/.test(a[0]) && /^\d+$/.test(a[1]) && a[3] && (tw(a[1]) ?? a[0] === 'TW')), id + ' Apple'); eq(Buffer.from(d.am.subarray(i * 5, i * 5 + 5)).readUIntBE(0, 5), f & 1 ? Number(a[1]) : 0, id + ' Apple 編號'); eq(!!(f & 2), !!ids[code(c)], id); eq(!!(f & 4), !!links[code(c)], id);
+    eq(!!(f & 1), !!(a && /^[A-Z]{2}$/.test(a[0]) && /^\d+$/.test(a[1]) && a[3] && (tw(a[1]) ?? a[0] === 'TW')), id + ' Apple'); eq(d.am[i], f & 1 ? `${tw.slug[a[1]] || a[3]}/${a[1]}` : '', id + ' Apple 網址'); eq(!!(f & 2), !!ids[code(c)], id); eq(!!(f & 4), !!links[code(c)], id);
     eq(!!(f & 8), !y && no, id + ' 沒有試聽'); eq(!!(f & 16), !!y && (!a || no), id + ' YouTube');
     eq(unpack(d.sp.subarray(i * 16, i * 16 + 16)), ids[code(c)] || '', id + ' Spotify'); eq(d.bc[code(c)], links[code(c)], id);
     const t = [0, 1, 2].map(k => d.tone[d.n * k + i]), w = tones[code(c)]; if (!w) eq(t, [0, 0, 0], id); else { assert.ok(t.some(Boolean), id + ' 有顏色的不能是 0,0,0'); if (w !== '000000') t.forEach((v, k) => assert.ok(Math.abs(v - parseInt(w.slice(k * 2, k * 2 + 2), 16)) <= 5 || t.join() === '8,8,8', `${id} ${t} ${w}`)); }

@@ -59,7 +59,7 @@
   // ── 填一張唱片 ──
   const rate = (a, [c, o, h]) => (!o ? '' : EPIC[a] ? 'epic' : (n => (n >= 9 ? 'legendary' : n >= 8 ? 'epic' : n >= 7 ? 'uncommon' : n >= 6 ? 'rare' : 'common'))(c + h + (o >= 5 ? 1 : 0))), EPIC = { 'dollar brand': 1, 'abdullah ibrahim': 1 };      // 跟首頁 rarityFromRatings 同一條線
   function faces(x, url) { const u = Cover.clean(url); x.url = u; x.cover = Cover.thumb(u, 500); x.coverS = Cover.thumb(u, 300); }
-  const sid = s => 'https://open.spotify.com/album/' + s, aid = n => 'https://music.apple.com/tw/album/' + n;      // Apple 一律連台灣商店，有沒有看旗標 1
+  const sid = s => 'https://open.spotify.com/album/' + s, aid = s => 'https://music.apple.com/tw/album/' + s;      // Apple 一律連台灣商店，有沒有看旗標 1。名稱那一段不能省：iPhone 的 App 不跟轉址，少了會停在首頁
   // 卡池的事實、後台校正、卡上的旗標合在一起。等級：後台 > 卡上的旗標 > 卡池 > 照星等算
   function fit(x) {
     const f = factOf(x.id), o = ovs.get(x.doc) || {}, r = x.rec || {}, st = o.st || (window.DipPreviewStatus || {})[x.doc] || ''; x.known = !!f;
@@ -67,7 +67,7 @@
     const flag = ['hall', 'pearl', 'heresy'].find(k => r[k]), apex = o.t || flag || (f && f.t) || '';
     Object.assign(x, { year: (f && f.y) || x.year || 0, genres: f && f.g.length ? f.g : (r.mapGenres || []).filter(g => H.GENRE[g]), stars: s, apex: !!apex, tier: apex || rate((x.artist || '').toLowerCase().trim(), s), cell: (f && f.c) || '', pos: (f && f.p) || null, spine: (f && f.h) || x.spine || '',
       pv: o.u || '', preview: !(st === 'unavailable' || st === 'disabled') && !(f && f.f & 8) || !!o.u, tube: !!(f && f.f & 16), dir: f ? { apple: !!(f.f & 1), spotify: !!(f.f & 2), bandcamp: !!(f.f & 4) } : {} });
-    x.spotify = f && f.sp ? sid(f.sp) : ''; x.bandcamp = (f && f.bc) || ''; x.apple = f && f.ap > 0 ? aid(f.ap) : ''; return x;
+    x.spotify = f && f.sp ? sid(f.sp) : ''; x.bandcamp = (f && f.bc) || ''; x.apple = f && /.\/\d+$/.test(f.ap || '') ? aid(f.ap) : ''; return x;
   }
   const made = new Map();      // 代號 → 唱片物件。同一張永遠是同一個物件，正在放的、選起來的才認得
   function bare(artist, album) {      // 還沒收的一張
@@ -95,15 +95,15 @@
   }
 
   // ── 串流直連：一個平台一個檔，整櫃一次補齊；問到的都記下來 ──
-  const bin = (f, tag) => once(async () => { const [p, b] = await Promise.all([loadPool(), fetch(`/shelf/data/${f}.bin`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(f + ' ' + r.status))))]), d = new DataView(b); if (d.getUint32(0) !== tag || d.getUint32(8, true) !== p.sig) throw new Error(f + ' 檔跟卡池檔對不上'); return new Uint8Array(b, 12); });
-  const loadSp = bin('spotify', 0x44535331), loadAp = bin('apple', 0x44534131);
+  const loadSp = once(async () => { const [p, b] = await Promise.all([loadPool(), fetch('/shelf/data/spotify.bin').then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('spotify ' + r.status))))]), d = new DataView(b); if (d.getUint32(0) !== 0x44535331 || d.getUint32(8, true) !== p.sig) throw new Error('spotify 檔跟卡池檔對不上'); return new Uint8Array(b, 12); });
+  const loadAp = once(async () => { const [p, t] = await Promise.all([loadPool(), fetch('/shelf/data/apple.txt').then(r => (r.ok ? r.text() : Promise.reject(new Error('apple ' + r.status))))]), a = t.split('\n'); if (a.shift() !== `DSA1 ${p.n} ${p.sig}`) throw new Error('apple 檔跟卡池檔對不上'); return a; });
   const loadBc = once(() => json('/shelf/data/bandcamp.json')), B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
   function b62(a) { let n = 0n, s = ''; a.forEach(v => { n = n << 8n | BigInt(v); }); if (!n) return ''; while (n) { s = B62[Number(n % 62n)] + s; n /= 62n; } return s.padStart(22, '0'); }
   async function linkUp(list, app) {      // 回有沒有補到
     const a = list.filter(x => x.dir && x.dir[app] && !x[app] && facts.has(x.id)); if (!a.length) return 0; let n = 0;
     if (app === 'spotify') { const t = await loadSp(); a.forEach(x => { const i = at(x.id), s = i < 0 ? '' : b62(t.subarray(i * 16, i * 16 + 16)); if (s) { facts.get(x.id).sp = s; x.spotify = sid(s); n++; } }); }
     if (app === 'bandcamp') { const t = await loadBc(); a.forEach(x => { if (t[x.id]) { facts.get(x.id).bc = x.bandcamp = t[x.id]; n++; } }); }
-    if (app === 'apple') { const t = await loadAp(); a.forEach(x => { const i = at(x.id), s = i < 0 ? 0 : t.subarray(i * 5, i * 5 + 5).reduce((v, c) => v * 256 + c, 0); if (s) { facts.get(x.id).ap = s; x.apple = aid(s); n++; } }); }
+    if (app === 'apple') { const t = await loadAp(); a.forEach(x => { const i = at(x.id), s = i < 0 ? '' : t[i]; if (s) { facts.get(x.id).ap = s; x.apple = aid(s); n++; } }); }
     return n;
   }
   let linking = '';
