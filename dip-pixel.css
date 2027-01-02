@@ -41,11 +41,11 @@ body.game-page #dipAutoplaySlot .dip-autoplay-toggle { min-width: 44px; min-heig
 body.game-page #dipAutoplaySlot .dip-autoplay-toggle.is-muted { opacity: 1; background-image: var(--ic-mute); }
 
 /* ── 框：四角各缺一格。--pl 是框線色 ── */
-body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .quiz-desc-btn, .quiz-nav-btn, .quiz-option, .gt-chip, .gt-any, .gt-back, .gp-reshuffle-btn, .cd-share, .cd-whole, .cd-reel-btn, .cd-delete, .act, .chip) {
+body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .quiz-desc-btn, .quiz-nav-btn, .quiz-option, .gt-chip, .gt-any, .gt-back, .gp-reshuffle-btn, .cd-share, .cd-whole, .cd-reel-btn, .take-had, .take-more, .act, .chip) {
   --pl: var(--px-line); border: 0; border-radius: 0; background: var(--px-card); color: var(--black); font-weight: 400;
   box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl);
 }
-body.game-page :is(.quiz-collect-btn, .quiz-nav-btn.primary, .btn-cart, .btn-checkout, .act-main, .auth-btn-lg, .quiz-option.selected, .chip.on) {
+body.game-page :is(.take-in, .quiz-nav-btn.primary, .btn-cart, .btn-checkout, .act-main, .quiz-option.selected, .chip.on) {
   --pl: #e9e2c8; border: 0; border-radius: 0; background: #e9e2c8; color: var(--px-dark); font-weight: 400;
   box-shadow: 0 -2px var(--pl), 0 2px #b9ad85, -2px 0 var(--pl), 2px 0 var(--pl), inset 0 -3px #b9ad85;
 }
@@ -53,7 +53,7 @@ body.game-page :is(.quiz-result-reason, .history-item-detail, .aintro-box, .arti
   --pl: var(--px-line); border: 0; background: var(--px-card);
   box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl);
 }
-body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .quiz-collect-btn, .quiz-option, .quiz-nav-btn, .gt-chip, .gt-any, .gt-back, .act, .cd-share, .cd-whole, .cd-reel-btn, .btn-checkout):active { transform: translateY(2px); }
+body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .take-btn:not([aria-disabled]), .quiz-option, .quiz-nav-btn, .gt-chip, .gt-any, .gt-back, .act, .cd-share, .cd-whole, .cd-reel-btn, .btn-checkout):active { transform: translateY(2px); }
 
 /* ── 專輯頁 ── */
 body.game-page .quiz-result { padding: 18px 20px 24px; }
@@ -95,9 +95,22 @@ body.game-page :is(.gp-match-note, .shop-mood-line) { font-size: 1rem; }
 body.game-page .streaming-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 2px 24px; }
 body.game-page .streaming-btn { min-height: 44px; padding: 8px 6px; font-size: var(--t2); }
 body.game-page .streaming-btn[disabled] { --pl: #3a3424; color: #837a5f; }
-body.game-page :is(.quiz-collect-btn, .quiz-share-btn, .quiz-another-btn, .quiz-retry-btn, .quiz-result-cta) { width: calc(100% - 4px); margin: 0 2px 14px; padding: 12px; font-size: var(--t2); line-height: 24px; }
+body.game-page :is(.quiz-share-btn, .quiz-another-btn, .quiz-retry-btn, .quiz-result-cta) { width: calc(100% - 4px); margin: 0 2px 14px; padding: 12px; font-size: var(--t2); line-height: 24px; }
 body.game-page .quiz-retry-btn { --pl: #5f5439; color: var(--gray); }
-body.game-page .quiz-collect-btn:disabled { --pl: #5f5439; background: var(--px-card); color: var(--gray); box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); }
+/* 收進唱片櫃那一顆（版面在 site.css 的 .take） */
+body.game-page .take { gap: 14px; margin: 14px 2px 2px; }
+body.game-page .take.is-page { margin: 0 -20px 4px; padding: 12px 22px calc(14px + env(safe-area-inset-bottom)); background: #060609; }
+body.game-page .cd-info .take.is-page { margin: 8px calc(-1 * var(--pad)) 0; padding-inline: calc(var(--pad) + 2px); }
+body.game-page .take.is-stuck { box-shadow: 0 -2px var(--px-low); }
+body.game-page .take-btn { min-height: 48px; font-size: var(--t2); }
+body.game-page .take-btn[aria-disabled] { --pl: #5f5439; background: var(--px-card); color: var(--gray); box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); }
+body.game-page .take-had .px { color: var(--px-hot); }
+body.game-page .take-slot .me path:first-child { fill: var(--px-hot); }
+@media (min-width: 900px), (max-height: 480px) and (min-width: 600px) { body.game-page .take.is-page { margin: 0 2px 16px; padding: 0; background: none; box-shadow: none; } body.game-page .cd-info .take.is-page { margin: 16px 2px 0; padding: 0; } }
+body.game-page .take-obi b { font-size: var(--t4); } body.game-page .take-obi i { font-size: var(--t2); }
+@container take-cv (min-width: 480px) { body.game-page .take-obi i { font-size: var(--t3); } }
+@container take-cv (max-width: 332px) { body.game-page .take-obi b { font-size: var(--t2); } }
+@container take-cv (max-width: 264px) { body.game-page .take-obi i { font-size: var(--t1); } }
 
 /* 小標題後面那條線：虛線點 */
 body.game-page .sec-label { font-size: var(--t2); line-height: 24px; }
@@ -121,6 +134,9 @@ body.game-page .history-thumb-placeholder { background: var(--px-card); outline:
 body.game-page :is(.history-item-badge, .history-item-date, .history-item-artist) { font-size: var(--t1); }
 body.game-page .history-item-badge { border-color: var(--px-line); }
 body.game-page .history-item-album { font-size: var(--t2); font-weight: 400; color: var(--px-head); }
+body.game-page .history-item-detail { margin: 12px 2px 0; padding: 14px 14px 16px; }
+body.game-page .history-item-open { width: calc(100% - 4px); margin-inline: 2px; }
+body.game-page .history-item-reason + .streaming-btns { margin-top: 14px; }
 body.game-page .history-item-toggle { font-size: var(--t2); }
 
 /* ── 小視窗：藝人介紹、專輯介紹 ── */
@@ -154,8 +170,7 @@ body.game-page .cd-price { font-size: var(--t4); font-weight: 400; line-height: 
 body.game-page :is(.cd-bits, .cd-where, .cd-asof, .cd-twin) { font-size: var(--t2); line-height: 26px; }
 body.game-page .cd-stars .album-ratings { margin: 14px 0 0; }
 body.game-page .cd-play { font-size: var(--t2); color: var(--px-head); }
-body.game-page :is(.cd-whole, .cd-reel-btn, .cd-delete) { font-size: var(--t2); }
-body.game-page .cd-delete { --pl: #7d2b30; color: #ff8f8a; }
+body.game-page :is(.cd-whole, .cd-reel-btn) { font-size: var(--t2); }
 body.game-page .btn-cart, body.game-page .btn-checkout { font-size: var(--t2); }
 body.game-page .btn-checkout { width: calc(100% - 4px); margin: 20px 2px 6px; }
 @media (max-width: 899px) { body.game-page .btn-cart { border-top: 2px solid #060609; box-shadow: inset 0 -3px #b9ad85; } }
@@ -179,6 +194,7 @@ body.game-page .checkout-success ul { border-top: 2px solid var(--px-line); }
 body.game-page .checkout-success li { border-bottom: 2px solid var(--px-low); }
 
 /* ── 提示 ── */
+body.game-page .toast :is(a, button) { color: var(--px-hot); font-weight: 400; text-decoration: none; box-shadow: -2px 0 var(--px-low); }
 body.game-page .toast { background: var(--px-card); color: var(--px-head); font-size: var(--t2); box-shadow: 0 -2px #e9e2c8, 0 2px #e9e2c8, -2px 0 #e9e2c8, 2px 0 #e9e2c8; }
 body.game-page .dip-autoplay-hint { background: #e9e2c8; color: var(--px-dark); border: 0; font-family: var(--mono); box-shadow: 0 -2px #e9e2c8, 0 2px #e9e2c8, -2px 0 #e9e2c8, 2px 0 #e9e2c8; }
 body.game-page .dip-autoplay-hint::before { top: -6px; width: 8px; height: 4px; background: #e9e2c8; border: 0; transform: none; }
@@ -224,6 +240,6 @@ body.game-page .da-backbrand { bottom: 16px; color: var(--px-line) !important; f
 
 /* 滑鼠移上去 */
 @media (hover: hover) {
-  body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .quiz-desc-btn, .quiz-nav-btn:not(.primary), .gt-chip, .gt-any, .gt-back, .gp-reshuffle-btn, .gp-genre-btn, .quiz-option:not(.selected), .cd-share, .cd-whole, .cd-reel-btn, .act:not(.act-main)):hover { --pl: #fff3c8; background: #1b1812; color: var(--px-head); opacity: 1; }
-  body.game-page :is(.quiz-collect-btn:not(:disabled), .btn-cart, .btn-checkout:not(:disabled), .act-main, .quiz-nav-btn.primary):hover { --pl: #fff3c8; background: #fff3c8; color: var(--px-dark); opacity: 1; }
+  body.game-page :is(.streaming-btn, .quiz-result-cta, .quiz-another-btn, .quiz-retry-btn, .quiz-share-btn, .quiz-desc-btn, .quiz-nav-btn:not(.primary), .gt-chip, .gt-any, .gt-back, .gp-reshuffle-btn, .gp-genre-btn, .quiz-option:not(.selected), .cd-share, .cd-whole, .cd-reel-btn, .take-had, .take-more:not([aria-disabled]), .act:not(.act-main)):hover { --pl: #fff3c8; background: #1b1812; color: var(--px-head); opacity: 1; }
+  body.game-page :is(.take-in:not([aria-disabled]), .btn-cart, .btn-checkout:not(:disabled), .act-main, .quiz-nav-btn.primary):hover { --pl: #fff3c8; background: #fff3c8; color: var(--px-dark); opacity: 1; }
 }

@@ -125,7 +125,7 @@
 
   // ── 整份卡池的名字：抽券、跟這張像的才用得到 ──
   const seed = once(() => json('/seed_cards.json')); let names = null;
-  const nameOf = async code => { if (!names) { names = new Map(); (await seed()).forEach(r => names.set(ST.codeOf(r[0], r[1]), r)); } return names.get(code) || null; };
+  const nameOf = async code => { const a = names ? null : await seed(); if (!names) names = new Map(a.map(r => [ST.codeOf(r[0], r[1]), r])); return names.get(code) || null; };      // 檔案到了才建表：沒載到的下次還能再問，同時問兩張也不會有一張撲空
   // 跟這張像的：八格座標最近、曲風有搭到的，不含自己有的、同一個藝人最多一張。回 n 張還沒收的
   async function like(x, n = 6) {
     await loadPool(); const i = at(x.id); let p = x.pos, g = 0; if (i >= 0) g = pool.genres[i] & 1023; else if (x.genres) x.genres.forEach(k => { g |= 1 << TAG.indexOf(k); }); if (!p || !p.length) return [];
@@ -152,11 +152,11 @@
   const inApp = () => (/Line\//i.test(navigator.userAgent) ? 'LINE' : /Instagram/i.test(navigator.userAgent) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(navigator.userAgent) ? 'Facebook' : /Barcelona|Threads/i.test(navigator.userAgent) ? 'Threads' : '');      // Google 不准在這些 App 自己的瀏覽器裡登入
   let fire = null, wantIn = false, ready; const booted = new Promise(ok => { ready = ok; });
   async function boot(f) {      // fire.js 載好了會叫
-    fire = f; ST.connect({ db: f.db, fs: f.fs }); ready();
+    fire = f; off = false; ST.connect({ db: f.db, fs: f.fs }); ready();      // 晚了但還是載到了，就不算連不上
     f.watch(async u => {
       const was = ST.who; synced = false; ST.login(u ? u.uid : null); wr('dip_shelf_in', u ? 1 : 0); H.setWho(ST.who); fill(); if (!u) { wantIn = false; return H.emit('login', null); }
       const before = ST.guestLeft, asked1 = wantIn; wantIn = false; let m = null;
-      try { if (before) m = await ST.merge(); await ST.sync(); synced = true; } catch (e) { console.warn('[唱片櫃] 沒對到雲端', e); off = true; H.emit('offline'); }
+      try { if (before) m = await ST.merge(); await ST.sync(); synced = true; off = false; } catch (e) { console.warn('[唱片櫃] 沒對到雲端', e); off = true; H.emit('offline'); }
       if (ST.uid !== u.uid) return; fill(); H.emit('login', { asked: asked1 || was === 'guest' && !!before, before, added: m ? m.added : [], dup: m ? m.dup : [], left: m ? m.left : 0 }); void f.profile(u, ST.user);
     });
   }
@@ -177,7 +177,7 @@
       const me = ST.uid, now = await fire.user(me); if (!now) return null; ST.user = now; const t = kind === 'ticket' ? tickets()[0] : null; if (kind === 'gift' ? !gift() : !t) { H.emit('change'); return null; }
       const own = new Set(H.items.map(x => x.id)), g0 = GIFT.filter(a => !own.has(ST.codeOf(...a))), g = (g0.length ? g0 : GIFT)[Math.random() * (g0.length || GIFT.length) | 0], r = t ? await apex(t.tier) : { artist: g[0], album: g[1], tier: 'hall' };
       const x = bare(r.artist, r.album); await see([x]); if (!x.url) { const c = await json(`${WORKER}/spotify-search?artist=${encodeURIComponent(x.artist)}&album=${encodeURIComponent(x.album)}`).catch(() => null), u = Cover.safe(c && c.imageUrl); if (u) faces(x, u); }
-      const id = ST.draws.add({ type: 'special', artist: x.artist, album: x.album, cover: x.url || '' }), had = H.has(x), a = await ST.add({ artist: x.artist, album: x.album, coverUrl: x.url || '', genres: x.genres, [r.tier]: true }, { source: 'special', drawId: id });
+      const id = ST.draws.add({ type: 'special', artist: x.artist, album: x.album, cover: x.url || '' }), had = H.has(x), a = await ST.add({ artist: x.artist, album: x.album, coverUrl: x.url || '', genres: x.genres, [r.tier]: true }, { source: t ? 'special' : 'welcome', drawId: id });
       if (!['new', 'dup', 'same'].includes(a.state) || ST.uid !== me) return null;
       ST.user = await fire.spend(me, t).catch(e => { console.warn('[抽卡券] 沒扣到', e); return ST.user; }); if (!had) { const y = H.get(x.id); if (y) y.fresh = true; } fill(); return H.get(x.id);
     } catch (e) { console.warn('[抽卡券]', e); return null; } finally { drawing = false; }
@@ -189,9 +189,15 @@
 
   // ── 一開頁 ──
   ST.on(e => { if (e.type === 'change' && !e.quiet) fill(); });
-  H.live = { ST, WORKER, pool: loadPool, get bin() { return pool; }, factAt, fit, see, links, linkUp, of, bare, desc, like, seed, nameOf, save, drop, boot, booted, login, logout, inApp, gift, tickets, draw, get waiting() { return waiting(); }, get offline() { return off; }, readMany, json, loadShop, get shop() { return recs; }, get shopSure() { return sure; }, shopAt, fill, saveFacts,
+  H.live = { ST, WORKER, pool: loadPool, get bin() { return pool; }, factAt, fit, see, links, linkUp, of, bare, desc, like, seed, nameOf, save, drop, boot, booted, login, logout, retry, inApp, gift, tickets, draw, get waiting() { return waiting(); }, get offline() { return off; }, readMany, json, loadShop, get shop() { return recs; }, get shopSure() { return sure; }, shopAt, fill, saveFacts,
     open() { ST.peek(); H.setWho(ST.who); fill(); idle(() => loadShop().catch(() => {})); setTimeout(() => { if (!H.items.length) H.emit('change'); }, 1550); setTimeout(() => { if (!fire) { off = true; H.emit('offline'); H.emit('change'); } }, 15000); } };
   // 畫面上出現了哪些唱片：去問這幾張的後台校正、補沒有的封面
   const queue = new Set(); let qt = 0; H.on('painted', box => { box.querySelectorAll('article[data-id]').forEach(e => { const x = H.get(e.dataset.id); if (x) queue.add(x); }); clearTimeout(qt); qt = setTimeout(() => { const a = [...queue]; queue.clear(); void see(a); links(); }, 250); });
-  addEventListener('online', () => { if (off && ST.who === 'member') { off = false; void ST.sync().then(() => { synced = true; fill(); }).catch(() => { off = true; }); } });
+  // 再連一次，沒併完的也接著放進來。回連上了沒；登入的程式根本沒載到就回 null（要整頁重開）
+  async function retry() {
+    if (!fire) return null; const me = ST.uid, before = ST.guestLeft; let m = null; if (!me) { off = false; return true; }
+    try { if (before) m = await ST.merge(); await ST.sync(); synced = true; off = false; } catch (e) { off = true; } if (ST.uid !== me) return !off;
+    fill(); if (m && m.added.length + m.dup.length) H.emit('login', { asked: false, before, added: m.added, dup: m.dup, left: m.left }); return !off;
+  }
+  addEventListener('online', () => { if (off) void retry(); });
 })(window.SHELF);

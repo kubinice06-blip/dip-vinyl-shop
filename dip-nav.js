@@ -1,7 +1,7 @@
 /* 全站共用的導覽列與像素圖示（2026-12-23）。
  *
  * 圖示五張都是照店主提供的原圖逐格描出來的（找一張來聽、店內挖寶、品味生死鬥、你的收藏、放大鏡），
- * 原本寫死在 index.html；導覽列要在首頁以外的頁面（品味生死鬥、音樂地圖）一起出現，所以搬到這支共用。
+ * 原本寫死在 index.html；導覽列要在首頁以外的頁面（唱片櫃 /shelf/、找不到頁面）一起出現，所以搬到這支共用。
  * 改圖請照原圖重描，不要憑印象畫（前六版都不像，見 PROJECT_MEMORY）。
  *
  * 歌荒救星五個玩法的小圖示（tune／quiz／genre／artist／random）也放在這裡，首頁與店內挖寶頁用。
@@ -192,14 +192,14 @@
     ['records', '/records/', 'shopcrate', '店內挖寶'],
     ['pvp', '/pvp.html', 'battle', '品味生死鬥'],
     ['album-search', '/#album-search', 'lens', '搜尋專輯'],
-    ['collection', '/#collection', 'crate', '你的收藏'],
+    ['collection', '/shelf/', 'crate', '你的收藏'],
   ];
   function navHtml(active) {
     return ITEMS.map(([id, href, ico, name]) =>
       `<a class="nav-item${id === active ? ' on' : ''}" href="${href}" data-nav="${id}"${id === active ? ' aria-current="page"' : ''}><span class="nav-ico" data-hubico="${ico}"></span><span class="nav-name">${name}</span></a>`).join('');
   }
-  // 「你的收藏」三個子分頁（名稱與順序和 index.html 的 #mineHead 一致）
-  const MINE = [['collection', '/#collection', '我的唱片櫃'], ['history', '/#history', '我的抽卡紀錄'], ['music-map', '/music-map.html', '音樂地圖']];
+  // 「你的收藏」三個子分頁，都在 /shelf/ 這一頁裡切換
+  const MINE = [['collection', '/shelf/', '我的唱片櫃'], ['history', '/shelf/#history', '我的抽卡紀錄'], ['sky', '/shelf/#sky', '星圖']];
   const mineHtml = active => `<h1 class="view-title">你的收藏</h1><nav class="mine-tabs" aria-label="你的收藏">${MINE.map(([id, href, name]) =>
     `<a href="${href}"${id === active ? ' class="on" aria-current="page"' : ''}>${name}</a>`).join('')}</nav>`;
   // 購物車存在瀏覽器裡（index.html 的 dipCart_v1），這幾頁只看數量，點了回主站打開

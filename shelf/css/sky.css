@@ -6,6 +6,7 @@
 .sky { --st: clamp(280px, calc(100svh - 508px), 420px); }
 .sky-st { position: relative; height: var(--st); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline-offset: -6px !important; }
 .sky-st.is-drag { cursor: grabbing; }
+.sky-sv { position: absolute; inset: 0; width: 100%; height: 100%; shape-rendering: crispEdges; }      /* 沒有畫布的瀏覽器才有 */
 .sky-ax, .sky-ct, .sky-tip { position: absolute; left: 0; top: 0; padding: 0 3px; background: #060609; font-size: var(--t2); line-height: 20px; color: var(--px-head); pointer-events: none; white-space: nowrap; }
 .sky-ax.is-far { color: #a3986f; } .sky-ct { font-size: var(--t1); line-height: 16px; } .sky-tip { max-width: 260px; overflow: hidden; text-overflow: ellipsis; color: var(--px-head); }
 .sky-hd { position: absolute; z-index: 2; left: var(--pad); top: 8px; pointer-events: none; } .sky-hd p { width: fit-content; background: #060609; box-shadow: -6px 0 #060609, 6px 0 #060609; font-size: var(--t2); line-height: 24px; color: var(--gray); } .sky-hd b { color: var(--px-head); } .sky-hd .is-o { max-width: min(150px, calc(50vw - 36px)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--black); } .sky-hd .is-n { line-height: 28px; } .sky-hd .is-n b { margin-right: 6px; font-size: var(--t4); } .sky-hd .is-s { font-size: var(--t1); line-height: 16px; } .sky-hd .is-new b { color: var(--px-hot); } .sky-hd .lnk { pointer-events: auto; background-color: #060609; color: var(--black); }
@@ -21,9 +22,9 @@
 .sky-sl input { position: absolute; z-index: 2; inset: 0 auto 0 0; width: var(--w); margin: 0; opacity: 0; cursor: pointer; } .sky-sl:focus-within { outline: 2px solid #fff3c8; outline-offset: -2px; }
 .sky-at { flex: none; display: flex; flex-direction: column; justify-content: center; min-width: 64px; padding-right: 12px; text-align: right; } .sky-at small { font-size: var(--t1); line-height: 16px; color: var(--gray); } .sky-at b { font-size: var(--t2); line-height: 20px; color: var(--black); white-space: nowrap; }
 
-.sky-card { margin: 2px; background: var(--px-card); } .sky-c1 { display: flex; height: 84px; } .sky-cv1 { flex: none; width: 84px; } .sky-tx { flex: 1; min-width: 0; padding: 8px 0 0 12px; } .sky-tx > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sky-tx h3 { font-size: var(--t2); line-height: 24px; color: var(--px-head); } .sky-tx p { font-size: var(--t1); line-height: 18px; color: var(--gray); } .sky-m { display: flex; align-items: center; margin-top: 4px; } .sky-m b { margin-right: 12px; color: var(--black); } .sky-m em { color: var(--px-hot); }
+.sky-card { margin: 2px; background: var(--px-card); } .sky-c1 { display: flex; height: 84px; } .sky-cv1 { flex: none; width: 84px; } .sky-cv1 .cv-b { padding: 6px; font-size: var(--t1); line-height: 16px; } .sky-tx { flex: 1; min-width: 0; padding: 8px 0 0 12px; } .sky-tx > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .sky-tx h3 { font-size: var(--t2); line-height: 24px; color: var(--px-head); } .sky-tx p { font-size: var(--t1); line-height: 18px; color: var(--gray); } .sky-m { display: flex; align-items: center; margin-top: 4px; } .sky-m b { margin-right: 12px; color: var(--black); } .sky-m em { color: var(--px-hot); }
 .sky-x { flex: none; align-self: flex-start; display: grid; place-items: center; width: 44px; height: 44px; color: #a3986f; }
-.sky-c2 { display: flex; height: 50px; border-top: 2px solid var(--px-low); } .sky-c2 > * { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: var(--t2); white-space: nowrap; } .sky-pl { flex: 1; } .sky-go, #page .sky-go { flex: 1.25; background: #e9e2c8; color: var(--px-dark); box-shadow: inset 0 -3px #b9ad85; } .sky-go .px { color: #6b5f3c; } .sky-go.is-quiet, #page .sky-go.is-quiet { background: none; box-shadow: inset 2px 0 var(--px-low), inset -2px 0 var(--px-low); color: var(--black); } .sky-i { flex: none; width: 50px; color: #a3986f; }
+.sky-c2 { display: flex; height: 50px; border-top: 2px solid var(--px-low); } .sky-c2 > * { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: var(--t2); white-space: nowrap; } .sky-pl { flex: 1 1 auto; } .sky-go, #page .sky-go { background: #e9e2c8; color: var(--px-dark); box-shadow: inset 0 -3px #b9ad85; } .sky-go .px { color: #6b5f3c; } .sky-go.is-quiet, #page .sky-go.is-quiet { background: none; box-shadow: inset 2px 0 var(--px-low), inset -2px 0 var(--px-low); color: var(--black); } .sky-gw { flex: 1.25 1 auto; } .sky-gw > * { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; padding: 0 8px; } .sky-pl:disabled { color: #837a5f; cursor: default; } .sky-i { flex: none; width: 50px; color: #a3986f; }
 
 /* 八格燈條：手機直的一柱一柱，三顆一排；窄手機與桌機橫著一排 */
 .sky-l { display: flex; justify-content: space-between; margin: 0 -4px; }
@@ -35,15 +36,16 @@
 .sky-l.has-on button:not([aria-pressed="true"]) i { opacity: .32; } .sky-l :disabled { cursor: default; } .sky-l :disabled :is(b, span) { color: #837a5f; } .sky-l [aria-pressed="true"] span { color: var(--px-hot); }
 
 .sky-ft { margin-top: 20px; } .sky-no span { display: inline-block; } .sky-no { width: fit-content; margin-bottom: 12px; background: var(--bk); font-size: var(--t2); line-height: 24px; color: var(--gray); } .sky-ft .btn { width: calc(100% - 4px); }
-.sky-0 { padding-top: 16px; text-align: center; } .sky-0 p { margin-bottom: 20px; font-size: var(--t3); line-height: 32px; color: var(--px-head); } .sky-0 .btn + .btn { margin-top: 14px; }
-@media (max-width: 899px) { .is-empty .sky { --st: clamp(190px, calc(100svh - 440px), 460px); } }
+.sky-0 { padding-top: 16px; text-align: center; } .sky-0 p { margin-bottom: 20px; font-size: var(--t3); line-height: 32px; color: var(--px-head); } .sky-0 .btn + .btn { margin-top: 14px; } .sky-0 .is-s { margin-top: -12px; font-size: var(--t2); line-height: 24px; color: var(--gray); }
+@media (max-width: 899px) { .is-empty .sky { --st: clamp(160px, calc(100svh - 496px), 460px); } }
 .is-empty .sky-zm { display: none; }
 /* 分享圖的預覽：原圖 1080×1920，縮到放得進面板 */
 .sky-sh { padding: 16px var(--pad); text-align: center; } .sky-ph { display: grid; place-items: center; height: min(480px, calc(88svh - 220px)); aspect-ratio: 9 / 16; margin: 2px auto; background: #060609; color: var(--gray); font-size: var(--t2); box-shadow: 0 0 0 2px var(--px-line); } .sky-ph img { display: block; width: 100%; height: 100%; } .sky-sh p { margin-top: 14px; font-size: var(--t2); line-height: 24px; color: var(--gray); }
 
 /* 橫的：名字、一排燈、張數 */
 @media (min-width: 360px) and (max-width: 383px) { .sky-l { margin-inline: -12px; } }
-@media (max-width: 359px) { .sky-c2 > * { gap: 8px; } .sky-go .px { display: none; } .sky-go, #page .sky-go { flex: 1; } }
+@media (max-width: 359px) { .sky-c2 > * { gap: 8px; } .sky-go .px { display: none; } }
+@media (min-width: 900px) { .sky-c2 > * { gap: 8px; } .sky-go.is-long .px { display: none; } }      /* 去 Apple Music 聽：字長，桌機那一欄窄，箭頭讓位 */
 @media (max-width: 359px), (min-width: 900px) {
   .sky-l { display: block; margin: 0; background: var(--bk); box-shadow: -8px 0 var(--bk), 8px 0 var(--bk); } .sky .sky-lh { margin-bottom: 0; }
   .sky-l button { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; width: 100%; height: 44px; border-bottom: 2px solid var(--px-low); } .sky-l button:last-child { border-bottom: 0; }

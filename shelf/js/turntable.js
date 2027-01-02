@@ -24,9 +24,9 @@
 
   function board(cv, W, H) {
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; cv.style.width = W * 2 + 'px'; cv.style.height = H * 2 + 'px'; }
-    const x = cv.getContext('2d'), im = x.createImageData(W, H), b = new Uint32Array(im.data.buffer);
+    const x = cv.getContext('2d'), im = x && x.createImageData(W, H), b = im ? new Uint32Array(im.data.buffer) : new Uint32Array(W * H);      // 沒有畫布的瀏覽器：照樣放歌，只是看不到唱盤
     const put = (i, j, v) => { if (i >= 0 && j >= 0 && i < W && j < H) b[j * W + i] = v; }, get = (i, j) => (i >= 0 && j >= 0 && i < W && j < H ? b[j * W + i] : 0);
-    return { W, H, b, put, get, box: (i, j, w, h, v) => { for (let y = j; y < j + h; y++) for (let k = i; k < i + w; k++) put(k, y, v); }, flush: () => x.putImageData(im, 0, 0), clear: () => b.fill(0) };
+    return { W, H, b, put, get, box: (i, j, w, h, v) => { for (let y = j; y < j + h; y++) for (let k = i; k < i + w; k++) put(k, y, v); }, flush: () => { if (x) x.putImageData(im, 0, 0); }, clear: () => b.fill(0) };
   }
 
   // ── 機殼 ──

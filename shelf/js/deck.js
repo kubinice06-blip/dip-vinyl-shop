@@ -54,7 +54,7 @@
         const al = $('.tt-al', el); al.className = x ? 'tt-al' : 'tt-al tt-say'; $('.tt-win', el).classList.toggle('is-idle', !x); if (!x) al.textContent = '點一張封面，放 30 秒。';
         const loop = $('.k-loop', el); loop.setAttribute('aria-pressed', P.loop); $('.k-next', el).disabled = !x;
         const s = $('.k-stop', el); s.disabled = !x; const again = end ? '1' : ''; if (s.dataset.was !== again) { s.dataset.was = again; s.innerHTML = end ? `${px('play')}<span>再放</span>` : `${px('stop')}<span>停</span>`; if (end) { s.removeAttribute('data-stop'); s.dataset.again = ''; } else { s.dataset.stop = ''; s.removeAttribute('data-again'); } }
-        const go = $('.go-in', el), key = x ? x.id + H.state.app : ''; if (go.dataset.k !== key) { go.dataset.k = key; go.innerHTML = x ? H.goBtn(x, { cls: 'tt-k tt-go', long: this.kind === 'side', txt: this.kind === 'side' ? '' : H.link(x).long.replace('Apple Music', 'Apple').replace('YT Music', 'YT') }) : `<button type="button" class="tt-k tt-go" data-any>${px('deck')}<span>隨便放一張</span></button>`; this.snug(); }
+        const go = $('.go-in', el), key = x ? x.id + H.state.app + H.state.picked : ''; if (go.dataset.k !== key) { go.dataset.k = key; go.innerHTML = x ? H.goBtn(x, { cls: 'tt-k tt-go', long: this.kind === 'side', txt: this.kind === 'side' ? '' : H.link(x).long.replace('Apple Music', 'Apple').replace('YT Music', 'YT') }) : `<button type="button" class="tt-k tt-go" data-any>${px('deck')}<span>隨便放一張</span></button>`; this.snug(); }
       }
       this.tick();
     }

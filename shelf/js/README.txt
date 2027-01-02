@@ -24,6 +24,7 @@
   H.live.loadShop() / H.live.shop 店裡的清單 / H.live.shopSure 能不能線上訂問到了 / H.on('shop')
   身分：H.live.ST.who 'guest'｜'member'　ST.known 登入狀態確定了沒　H.live.waiting 還不知道櫃子裡有什麼（這時不要說「是空的」）　H.live.offline 連不上雲端
   H.live.login()／logout()　登入完走 H.on('login', r)：r null＝登出了；{ asked 是客人剛按的, before 登入前這台裝置有幾張, added:[資料庫代號…], dup:[…], left 沒併完剩幾張 }
+  H.live.retry()　連不上的時候再連一次，沒併完的也接著放進來。回連上了沒；登入的程式根本沒載到回 null（要整頁重開）
   H.on('inapp', 名字)  在 LINE、Instagram 裡面開的，Google 不准在那裡登入，要請客人用外部瀏覽器開
   H.on('offline')  連不上　H.on('nosave', { x, source, o, why })  收不進去：why 'full' 訪客滿了｜'nosave' 瀏覽器不讓存｜'error' 沒連上
   抽卡紀錄：H.live.ST.draws.list() → [{ id, type, artist, album, reason, at?, cover?, coverData?（舊的，存圖）, date? }]，新到舊；clear() 回清掉的那些，save(陣列) 放回去

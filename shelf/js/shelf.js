@@ -8,10 +8,10 @@
 
   // ── 工具表 ──
   const cell = (k, name, val, set) => `<button type="button" data-act="${k}" aria-haspopup="dialog" class="${set ? 'is-set' : ''}"><span>${name}</span><b>${val}${px('down')}</b></button>`;
-  const fieldsHtml = () => cell('sort', '排序', SORT[S.sort], S.sort !== 'new') + cell('filter', '篩選', H.nFilter() ? H.nFilter() + ' 項' : '全部', H.nFilter() > 0) + cell('app', '去聽', { apple: 'Apple', yt: 'YT' }[S.app] || APPS[S.app]);
+  const fieldsHtml = () => cell('sort', '排序', SORT[S.sort], S.sort !== 'new') + cell('filter', '篩選', H.nFilter() ? H.nFilter() + ' 項' : '全部', H.nFilter() > 0) + cell('app', '去聽', S.picked ? { apple: 'Apple', yt: 'YT' }[S.app] || APPS[S.app] : '選平台');
   function genreHtml() {      // 曲風照整個櫃子裡哪種最多排
     const all = {}; H.items.forEach(x => x.genres.forEach(g => { all[g] = (all[g] || 0) + 1; })); const c = H.count('genre', x => x.genres), a = H.items.filter(x => H.pass(x, 'genre')).length;
-    return [['', '全部', a], ...Object.keys(GENRE).filter(g => all[g]).sort((p, q) => all[q] - all[p]).map(g => [g, GENRE[g], c[g] || 0])].map(([k, t, m]) => `<button type="button" data-g="${k}" aria-pressed="${S.genre === k}" ${m || !k || S.genre === k ? '' : 'disabled'}>${t}<small>${m}</small></button>`).join('');
+    return [['', '全部', a], ...Object.keys(GENRE).filter(g => all[g]).sort((p, q) => all[q] - all[p]).map(g => [g, GENRE[g], c[g] || 0])].map(([k, t, m]) => `<button type="button" data-g="${k}" aria-pressed="${S.genre === k}" ${m || !k || S.genre === k ? '' : 'disabled'}>${t}${total() ? `<small>${m}</small>` : ''}</button>`).join('');
   }
   function build() {
     el.innerHTML = `<div class="sh"><aside class="sh-l"><div class="tt-side"></div><nav class="idx" aria-label="目錄"></nav></aside><div class="sh-r" data-edge><div data-slot="shelf-top"></div>
@@ -133,7 +133,7 @@
 
   function tools() {
     const g = $('.tb-gs', el), x = g.scrollLeft; g.innerHTML = genreHtml(); fit(); g.scrollLeft = x; $('.tb-f', el).innerHTML = fieldsHtml();
-    const q = $('.tb-q input', el); q.placeholder = `在 ${total()} 張裡找…`; if (document.activeElement !== q) q.value = S.q; $$('.tb-v', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.view === S.view));
+    const q = $('.tb-q input', el); q.placeholder = total() ? `在 ${total()} 張裡找…` : '在唱片櫃裡找…'; if (document.activeElement !== q) q.value = S.q; $$('.tb-v', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.view === S.view));
   }
   H.on('change', o => { if (!el || (o && o.quiet)) return; if (o && o.reset) n = STEP; H.keep(() => { tools(); recs(); }); });
   H.on('multi', o => { if (!el) return; if (o.mode) { H.keep(() => { $('.tb-f', el).innerHTML = fieldsHtml(); }); return recs(true); } $$('.recs [data-id]', el).forEach(a => { const y = H.multi.has(a.dataset.id); a.classList.toggle('is-sel', y); const b = $('.lp-play', a); if (b) b.setAttribute('aria-pressed', y); }); });

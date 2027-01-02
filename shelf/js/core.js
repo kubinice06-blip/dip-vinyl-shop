@@ -62,7 +62,7 @@
   const CELL = { calm: '#f2cf5b', lift: '#ff9a3c', boil: '#ff4d3a', languid: '#e8578f', still: '#5ee6f0', crisp: '#bfe8ff', charge: '#4f8dff', decay: '#9b6bff' };
   const SRC = {      // 短名給篩選，長的寫在側標上
     quiz: ['心情選歌', '心情選歌抽到的'], genre: ['類型挑片', '類型挑片抽到的'], artist: ['猜你喜歡', '猜你喜歡抽到的'], tune: ['頻率光譜', '頻率光譜抽到的'], random: ['直接來一張', '直接來一張抽到的'],
-    special: ['抽卡券', '用抽卡券抽到的'], battle: ['品味生死鬥', '品味生死鬥收的'], search: ['自己搜尋', '自己搜尋加的'], shop: ['店內挖寶', '從店內挖寶加的'], link: ['朋友的連結', '朋友的連結加的'], import: ['匯入', '匯入的'], own: ['自己填的', '自己加的'], want: ['想要清單', '從想要清單收的'],
+    special: ['抽卡券', '用抽卡券抽到的'], welcome: ['新手禮', '新手禮抽到的'], battle: ['卡牌對戰', '卡牌對戰收的'], rogue: ['品味試煉', '品味試煉收的'], search: ['自己搜尋', '自己搜尋加的'], shop: ['店內挖寶', '從店內挖寶加的'], link: ['朋友的連結', '朋友的連結加的'], import: ['匯入', '匯入的'], own: ['自己填的', '自己加的'], want: ['想要清單', '從想要清單收的'],
     next: ['跟某張像的', '逛唱片櫃時收的', '唱片櫃'],      // 第三個是側標上寫大的那幾個字
   };
   const APPS = { apple: 'Apple Music', spotify: 'Spotify', yt: 'YT Music', bandcamp: 'Bandcamp' }, APP1 = { apple: 'Apple', spotify: 'Spotify', yt: 'YT', bandcamp: 'Bandcamp' };
@@ -82,7 +82,7 @@
   const has = x => items.includes(get(x));
 
   const mem = k => { try { return localStorage.getItem('dip_shelf_' + k) || ''; } catch (e) { return ''; } }, memo = (k, v) => { try { localStorage.setItem('dip_shelf_' + k, v); } catch (e) { /* 不讓存就每次照預設 */ } };      // 習慣的平台、看封面還是清單、怎麼排，都記在這台裝置
-  const S = { app: 'spotify', view: 'grid', sort: 'new', q: '', genre: '', list: '', dec: new Set(), cell: new Set(), src: new Set(), tier: new Set(), shop: false };
+  const S = { app: 'spotify', picked: false, view: 'grid', sort: 'new', q: '', genre: '', list: '', dec: new Set(), cell: new Set(), src: new Set(), tier: new Set(), shop: false };
   const decOf = x => (!x.year ? '' : x.year < 1970 ? 1960 : Math.floor(x.year / 10) * 10);
   const DEC = { 1960: '1969 年以前', 1970: '1970 年代', 1980: '1980 年代', 1990: '1990 年代', 2000: '2000 年代', 2010: '2010 年代', 2020: '2020 年代' };      // 篩選與照年代排的段頭同一種寫法
   // 打好幾個字：每個字都要有，片名、藝人、備註都算。davis blue → Kind of Blue
@@ -90,7 +90,7 @@
   const match = (x, q) => { if (!q) return true; const w = words(q); return w.length ? w.every(k => x.key.includes(k) || norm(x.memo).includes(k)) : (x.artist + x.album).includes(q); };
   const TEST = {
     q: x => match(x, S.q), genre: x => !S.genre || x.genres.includes(S.genre), list: x => !S.list || x.lists.has(S.list),
-    dec: x => !S.dec.size || S.dec.has(String(decOf(x))), cell: x => !S.cell.size || S.cell.has(x.cell), src: x => !S.src.size || S.src.has(x.source), tier: x => !S.tier.size || S.tier.has(x.tier), shop: x => !S.shop || !!x.price,
+    dec: x => !S.dec.size || S.dec.has(String(decOf(x))), cell: x => !S.cell.size || S.cell.has(x.cell), src: x => !S.src.size || S.src.has(SRC[x.source] ? x.source : ''), tier: x => !S.tier.size || S.tier.has(x.tier), shop: x => !S.shop || !!x.price,
   };
   const pass = (x, skip) => Object.keys(TEST).every(k => k === skip || TEST[k](x));
   // count('genre', x => x.genres)：別的條件都算進去、自己這一項不算，每個選項剩幾張
@@ -100,7 +100,7 @@
   const filtered = () => !!(S.q || S.genre || S.list || nFilter());
   const clear = () => { S.q = S.genre = S.list = ''; ['dec', 'cell', 'src', 'tier'].forEach(k => S[k].clear());  S.shop = false; emit('change'); };
   const loosen = () => { const q = S.q; clear(); S.q = q; emit('change'); };      // 曲風、篩選、清單放回全部，搜尋的字留著
-  const facet = skip => [S.q && skip !== 'q' && `「${S.q}」`, S.genre && GENRE[S.genre], S.list, ...[...S.dec].map(k => DEC[k]), ...[...S.cell].map(k => NAMES[k]), ...[...S.src].map(k => SRC[k][0]), ...[...S.tier].map(k => TIER[k]), S.shop && '店裡有的'].filter(Boolean).join('、');
+  const facet = skip => [S.q && skip !== 'q' && `「${S.q}」`, S.genre && GENRE[S.genre], S.list, ...[...S.dec].map(k => DEC[k] || '沒寫年份'), ...[...S.cell].map(k => NAMES[k] || '還沒歸類'), ...[...S.src].map(k => (SRC[k] || ['沒記到的'])[0]), ...[...S.tier].map(k => TIER[k] || '還沒有等級'), S.shop && '店裡有的'].filter(Boolean).join('、');      // 空的鍵是「沒有這一項資料的」
 
   const coll = new Intl.Collator('zh-Hant-u-co-stroke'), isLat = x => /[A-Za-zÀ-ž]/.test(x.artist) && !/[\u3040-\u9fff]/.test(x.artist[0]);
   const abc = x => x.artist.normalize('NFD').replace(/^[^A-Za-z]*/, '').replace(/^The /, '');
@@ -143,11 +143,12 @@
   const FIND = { apple: 'https://music.apple.com/tw/search?term=', spotify: 'https://open.spotify.com/search/', yt: 'https://music.youtube.com/search?q=', bandcamp: 'https://bandcamp.com/search?q=' };
   const cut = (s, n = 22) => { const t = upto(s, n); return t === String(s) ? s : t.trim() + '⋯'; };
   /* Bandcamp 多半搜不到（規劃書 §2.1）：選了 Bandcamp、這張又沒有直連，就不送人去搜尋，改寫「看別的平台」，按了列出另外三個（other: true） */
-  const link = (x, app) => { const k = app || S.app, u = x[k], yes = !!u || !!(x.dir && x.dir[k]), other = !yes && k === 'bandcamp'; return { direct: yes, other, href: u || FIND[k] + encodeURIComponent(x.artist + ' ' + x.album), short: yes ? '去聽' : other ? '看別的平台' : `在 ${APP1[k]} 找`, long: yes ? `去 ${APPS[k]} 聽` : other ? '看別的平台' : `在 ${APPS[k]} 找` }; };
+  // 還沒選過平台（S.picked）就只寫「去聽」，按下去由 find.js 問
+  const link = (x, app) => { const k = app || S.app, ask = !app && !S.picked, u = x[k], yes = !!u || !!(x.dir && x.dir[k]), other = !yes && !ask && k === 'bandcamp'; return { direct: yes || ask, other, href: u || FIND[k] + encodeURIComponent(x.artist + ' ' + x.album), short: yes || ask ? '去聽' : other ? '看別的平台' : `在 ${APP1[k]} 找`, long: ask ? '去聽' : yes ? `去 ${APPS[k]} 聽` : other ? '看別的平台' : `在 ${APPS[k]} 找` }; };
   // 去聽的連結。o：{ cls, long:true 寫全名, txt 自己寫字 }
   const goBtn = (x, o = {}) => { const l = link(x), txt = `<span>${o.txt || (o.long ? l.long : l.short)}</span>`, name = `aria-label="${esc(l.long)}：${esc(x.album)}"`, cls = `class="${o.cls || 'go'}${l.direct ? '' : ' is-find'}"`; return l.other ? `<button type="button" ${cls} data-act="elsewhere" data-arg="${x.id}" aria-haspopup="dialog" ${name}>${txt}</button>` : `<a ${cls} href="${esc(l.href)}" target="_blank" rel="noopener" data-listen="${x.id}" ${S.app === 'apple' && l.direct && !x.apple ? `data-apple-artist="${esc(x.artist)}" data-apple-album="${esc(x.album)}"` : ''} ${name}>${txt}${l.direct ? px('out') : ''}</a>`; };
-  const goAct = x => { const l = link(x); return l.other ? { act: l.long, fn: () => run('elsewhere', x) } : { act: l.long, href: l.href }; };      // 同一件事放在提示條上
-  const setApp = k => { S.app = k; memo('app', k); emit('change'); api.live.links(); };
+  const goAct = x => { const l = link(x); return !S.picked ? { act: l.long, fn: () => run('listen', x) } : l.other ? { act: l.long, fn: () => run('elsewhere', x) } : { act: l.long, href: l.href }; };      // 同一件事放在提示條上
+  const setApp = k => { S.app = k; S.picked = true; memo('app', k); emit('change'); api.live.links(); };
 
   // ── 共用元件：都回一段 HTML，按鈕靠 data-play／data-open／data-listen／href="#畫面" 就會動 ──
   const APEX = { hall: 1, pearl: 1, heresy: 1 };
@@ -258,7 +259,7 @@ ${o.foot !== undefined ? o.foot : `${goBtn(x, { txt: link(x).direct ? '去聽' :
     return d ? t + d : e.dataset.keep ? q('data-keep', e.dataset.keep) : e.id ? '#' + CSS.escape(e.id) : e.getAttribute('href') ? t + q('href', e.getAttribute('href')) : '';
   };
   const seen = e => !!e && e !== document.body && e.isConnected && e.getClientRects().length > 0, topLay = () => layers[layers.length - 1];
-  const lost = () => { const e = document.activeElement; return !seen(e) || e === page0; };
+  const lost = () => { const e = document.activeElement; return !seen(e) || e === page0 || !!e.closest('.lay.out'); };      // 正在收掉的面板裡也算沒有：等一下整塊就不在了
   // 回到那一顆：元素還在就用它，換過了就照記號找。有面板開著只在面板裡找。找到才回 true
   function refocus(e, t) { const l = topLay(), ok = x => seen(x) && x !== page0 && (l ? l.el.contains(x) : !x.closest('.lay')), to = ok(e) ? e : t && $$(t).find(ok); if (to) to.focus({ preventScroll: true }); return !!to && document.activeElement === to; }
   function land() {      // 那顆已經不在了：給畫面上看得到的第一張唱片，沒有唱片就給第一顆能按的
@@ -294,7 +295,7 @@ ${o.foot !== undefined ? o.foot : `${goBtn(x, { txt: link(x).direct ? '去聽' :
       h.body = $('.lay-bd', box); h.body.scrollTop = y; if (f) $(`[data-keep="${f}"]`, box)?.focus({ preventScroll: true }); place(); };
     const place = h.place = () => { box.style.cssText = ''; if (kind !== 'sheet' || !o.at || !wide.matches || !o.at.isConnected) return el.classList.remove('is-at'); el.classList.add('is-at'); const a = o.at.getBoundingClientRect(), R = (o.at.closest('[data-edge]') || document.body).getBoundingClientRect().right; if (o.fit) box.style.width = Math.round(a.width) + 'px'; box.style.left = Math.round(Math.max(16, Math.min(a.left - 1, R - box.offsetWidth))) + 'px'; box.style.top = Math.round(a.bottom) + 'px'; box.style.maxHeight = Math.round(innerHeight - a.bottom - 24) + 'px'; };
     h.kill = quiet => { if (!h.open) return; h.open = false; layers.splice(layers.indexOf(h), 1); cage(); if (calm.matches || quiet) el.remove(); else { el.classList.add('out'); setTimeout(() => el.remove(), 180); } lit(false); if (o.onClose) o.onClose(); if (!quiet && !refocus(from, mark) && lost()) land(); };
-    h.close = () => { if (!h.open) return; if (!mine) return back(); if (history.state && history.state.lay === id) history.back(); else h.kill(); };
+    h.close = () => { if (!h.open || h.shut) return; h.shut = true; setTimeout(() => { h.shut = false; }, 600); if (!mine) return back(); if (history.state && history.state.lay === id) history.back(); else h.kill(); };      // 退一頁要等一下才生效，這段時間連點第二下不算，不然會多退一頁
     document.body.append(el); h.set({}); layers.push(h); lit(true); if (mine) history.pushState({ ...(history.state || {}), lay: id }, ''); cage();
     (o.focus && $(o.focus, box) || box).focus({ preventScroll: true }); return h;
   }
@@ -328,10 +329,11 @@ ${o.foot !== undefined ? o.foot : `${goBtn(x, { txt: link(x).direct ? '去聽' :
     const d = dep(); if (s.id === 'shelf') deep = d; else if (d <= deep) deep = -1;
     emit('route', { screen: s, base: b, arg: a });
   }
+  const at0 = () => { try { return decodeURIComponent(location.hash); } catch (e) { return location.hash; } };
   function go(h, o = {}) {      // 到別的畫面：go('open/94')。replace 不留上一頁
     h = String(h).replace(/^#/, ''); const url = '#' + h, d = dep(), mine = layers.filter(l => l.mine); if (!o.replace) foc[d] = mine.length ? mine[0].mark : trace(origin());
     if (mine.length || o.replace) { mine.reverse().forEach(l => l.kill(true)); history.replaceState({ d: o.fresh ? 0 : d + (mine.length ? 1 : 0) }, '', url); }      // 面板自己佔一筆上一頁，換畫面時拿那一筆來用，所以多一層
-    else if (decodeURIComponent(location.hash) !== url) history.pushState({ d: d + 1 }, '', url);
+    else if (at0() !== url) history.pushState({ d: d + 1 }, '', url);
     route(o); if (!layers.length && lost()) page0.focus({ preventScroll: true });      // 新的一頁：焦點從這一頁的開頭算起，不要掉回頁首
   }
   function back() { if (dep()) history.back(); else go(over ? find(over).hash : 'shelf', { replace: true }); }
@@ -394,7 +396,7 @@ ${o.foot !== undefined ? o.foot : `${goBtn(x, { txt: link(x).direct ? '去聽' :
     dot, setWho, albumUrl, slot: k => $(`[data-slot="${k}"]`), locate: null, toTop: null,      // slot 唱片櫃留給別組的位置；locate(x) 回唱片櫃捲到那一張；toTop() 捲回唱片開頭（後兩個在 shelf.js）
     screen, go, back, home, here: () => ({ screen: cur, base, arg }), screens,
     start() {      // 全部的檔載完才開始（index.html 會叫）：先把這台裝置記得的櫃子填好再畫
-      Object.assign(S, { app: APPS[mem('app')] ? mem('app') : 'spotify', view: mem('view') === 'list' ? 'list' : 'grid', sort: SORT[mem('sort')] ? mem('sort') : 'new' }); started = true; api.live.open(); route({ fresh: true }); document.body.classList.add('ready');
+      Object.assign(S, { app: APPS[mem('app')] ? mem('app') : 'spotify', picked: !!APPS[mem('app')], view: mem('view') === 'list' ? 'list' : 'grid', sort: SORT[mem('sort')] ? mem('sort') : 'new' }); started = true; api.live.open(); route({ fresh: true }); document.body.classList.add('ready');
     },
   };
 

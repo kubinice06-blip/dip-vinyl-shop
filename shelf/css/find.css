@@ -1,4 +1,4 @@
-/* 找與選平台：標字、找到幾張、找不到、篩選面板、選平台、搜尋專輯。字首 f- */
+/* 找與選平台：標字、找到幾張、找不到、篩選面板、選平台。字首 f- */
 
 /* 標出符合的字 */
 .f-m { background: none; color: #fff3c8; text-decoration: underline #c9a24a 2px; text-underline-offset: 3px; text-decoration-skip-ink: none; }
@@ -17,7 +17,7 @@
 .f-n { display: flex; align-items: center; gap: 12px; min-height: 44px; background: var(--bk); box-shadow: -6px 0 var(--bk), 6px 0 var(--bk); } .recs .f-n b { margin: 0; color: var(--px-head); white-space: nowrap; } .f-n .sp-w::after { content: ''; flex: 1; min-width: 0; height: 2px; margin-left: 8px; background: repeating-linear-gradient(90deg, #5f5439 0 4px, transparent 4px 8px); } .f-n .sp-w:empty::after { margin-left: 0; }
 .recs .f-n .lnk { margin: 0; }
 .f-now + section { margin-top: 0; }
-.f-end { text-align: left; } .f-want { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 12px; border-bottom: 2px solid var(--px-low); border-top: 2px solid var(--px-low); background: var(--bk); font-size: var(--t2); color: var(--black); } .f-want .px { color: var(--px-line); } .f-want .px:last-child { margin-left: auto; margin-right: 4px; }
+.f-end { text-align: left; }
 
 /* 一張都沒有 */
 .f-no { max-width: 560px; padding-top: 24px; } .recs .f-no p { margin-bottom: 12px; } .f-no .f-big { font-size: var(--t2); color: var(--px-head); }
@@ -26,6 +26,7 @@
 .f-no > .f-ways { display: block; margin: 2px; background: var(--px-card); } .f-ways button { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; width: 100%; min-height: 50px; padding: 0 12px 0 14px; font-size: var(--t2); color: var(--black); white-space: nowrap; } .f-ways button + button { border-top: 2px solid var(--px-low); } .f-ways b { min-width: 72px; } .f-ways small { font-size: var(--t2); color: var(--black); } .f-ways .px:last-child { color: var(--px-line); } .f-ways button:focus-visible { outline-offset: -6px !important; }
 
 /* 篩選面板 */
+.f-zero { padding: 24px 16px 28px; font-size: var(--t2); color: var(--gray); }
 .lay-hd h2 small { margin-left: 12px; font-size: var(--t1); color: var(--gray); }
 .f-cols { display: flex; flex-direction: column; padding: 0 16px 20px; } .f-cols > div { display: contents; } .f-g { padding-top: 20px; } .f-g.is-src { order: 1; } .f-g.is-tier { order: 2; } .f-g.is-shop { order: 3; } .f-g .sec { margin-bottom: 8px; }
 .f-t { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 2px; background: var(--px-low); box-shadow: 0 -2px #5f5439, 0 2px #5f5439, -2px 0 #5f5439, 2px 0 #5f5439; }
@@ -53,16 +54,5 @@
   .f-sheet .lay-ft { grid-template-columns: minmax(0, 1fr) 112px 208px; align-items: center; } .f-sheet .f-strip { grid-column: auto; margin-right: 12px; overflow: hidden; }
   .f-no { padding-top: 32px; }
 }
-@media (hover: hover) { .f-o:enabled:hover { background: #1b1812; color: var(--px-head); } .f-a:hover, .f-ways button:hover { background: #1b1812; color: var(--px-head); } .f-ch:hover > span { --pl: #fff3c8; color: var(--px-head); } .f-want:hover { color: var(--px-head); } }
+@media (hover: hover) { .f-o:enabled:hover { background: #1b1812; color: var(--px-head); } .f-a:hover, .f-ways button:hover { background: #1b1812; color: var(--px-head); } .f-ch:hover > span { --pl: #fff3c8; color: var(--px-head); } }
 @media (min-width: 1180px) { .f-cols { grid-template-columns: 300px minmax(0, 1fr) 210px; } .f-cols > div:last-child { grid-column: auto; } .f-g.is-src .f-t { grid-template-columns: 1fr; } }
-
-/* 搜尋專輯：跟唱片櫃的工具表同一個框 */
-.fs { max-width: 1248px; padding: 0 var(--pad) 48px; } .fs > .view-title { min-height: 44px; padding: 6px 0; font-size: var(--t4); font-weight: 400; line-height: 32px; color: var(--px-head); }
-.fs-t { margin-bottom: 8px; } .fs-cam { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-left: 2px solid var(--in); font-size: var(--t2); white-space: nowrap; color: var(--black); } .fs-cam .px { color: var(--gray); }
-.fs-k { --pl: var(--px-line); display: flex; margin: 0 2px; background: var(--px-card); box-shadow: -2px 0 var(--pl), 2px 0 var(--pl), 0 2px var(--pl); } .fs-k button { flex: 1; height: 44px; text-align: center; font-size: var(--t2); color: var(--black); } .fs-k button + button { border-left: 2px solid var(--px-low); } .fs-k [aria-pressed="true"] { background: #e9e2c8; color: var(--px-dark); } .fs-k :focus-visible, .fs-cam:focus-visible { outline-offset: -6px !important; } .fs-k [aria-pressed="true"]:focus-visible { outline-color: #141210 !important; }
-.fs .f-n { margin-bottom: 4px; } .fs-own { flex: none; font-size: var(--t2); color: var(--gray); } .fs-own:empty { display: none; }
-.fs .lp-ft { height: auto; padding: 8px 2px 14px; } .fs-in, .fs-had { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 44px; font-size: var(--t2); line-height: 24px; white-space: nowrap; }
-.fs-in { --pl: var(--px-line); background: var(--px-card); color: var(--black); box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); } .fs-in .px { color: var(--px-hot); } .fs-in:active { transform: translateY(2px); } .fs-had { justify-content: flex-start; color: var(--gray); }
-@media (max-width: 374px) { .fs-in, .fs-had { font-size: var(--t1); gap: 8px; } }
-@media (min-width: 900px) { .fs { padding-top: 24px; } .fs-t { max-width: 640px; margin-bottom: 16px; } .fs .grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); } }
-@media (hover: hover) { .fs-in:hover { --pl: #fff3c8; background: #1b1812; color: var(--px-head); } .fs-had:hover, .fs-cam:hover { color: var(--px-head); } .fs-k button:not([aria-pressed="true"]):hover, .fs-cam:hover { background: #1b1812; } }

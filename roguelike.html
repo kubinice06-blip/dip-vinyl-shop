@@ -624,7 +624,7 @@
           const mapGenres=await findMapGenres(card);
           await setDoc(ref,{
             cardId:id, artist:card.artist||'', album:card.album||'',
-            coverUrl:card.coverUrl||'', desc:'', count:1, obtainedAt:Date.now(),
+            coverUrl:card.coverUrl||'', desc:'', count:1, obtainedAt:Date.now(), source:'rogue',
             ...(card.ace==='hall'?{hall:true}:{}), ...(card.ace==='pearl'?{pearl:true}:{}), ...(card.ace==='heresy'?{heresy:true}:{}), ...(mapGenres.length?{mapGenres}:{})
           });
           await addMapCredit(mapGenres);

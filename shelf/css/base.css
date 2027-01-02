@@ -57,11 +57,11 @@ body.game-page .site-top { display: flex; } .site-top { top: var(--lab); backgro
   .mh-a { position: absolute; right: var(--pad); }
 }
 @media (min-width: 900px) and (max-width: 1179px) { .mine-head { gap: 24px; } }
-/* 登出：手機在每一頁最下面，桌機在標題列右邊。訪客與空櫃子沒有 */
+/* 登出：手機在每一頁最下面，桌機在標題列右邊。訪客沒有 */
 .v-ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin: 0 var(--pad); padding-bottom: 12px; border-top: 2px solid var(--px-low); background: var(--bk); box-shadow: -6px 0 var(--bk), 6px 0 var(--bk); font-size: var(--t1); color: var(--gray); } .v-ft .lnk { justify-content: flex-end; min-width: 44px; color: var(--black); }
 .mine-head .mh-out { display: none; }
 @media (min-width: 900px) { .v-ft { display: none; } .mine-head .mh-out { display: inline-flex; justify-content: flex-end; min-width: 44px; position: absolute; right: var(--pad); bottom: 2px; min-height: 46px; background-color: #060609; box-shadow: -8px 0 #060609, 8px 0 #060609; color: var(--gray); } .mine-head .mh-out:hover { color: var(--px-head); } .mh-a { right: calc(var(--pad) + 56px); } }
-body:is([data-who="guest"], [data-base="empty"], :has(.v-shelf:not([hidden]) .mi-g)) :is(.v-ft, .mine-head .mh-out) { display: none; }
+body:is([data-who="guest"], :has(.v-shelf:not([hidden]) .mi-g)) :is(.v-ft, .mine-head .mh-out) { display: none; }
 /* 有的頁不要頂欄、導覽、唱盤機（收到的分享連結） */
 body.is-solo { --tab-h: 0px; } body.is-solo :is(.site-top, .site-nav, .v-ft) { display: none; } body.is-solo.has-nav { padding-bottom: env(safe-area-inset-bottom); }
 

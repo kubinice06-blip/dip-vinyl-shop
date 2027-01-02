@@ -6,14 +6,20 @@
 /used          /   200
 /new           /   200
 /archive       /   200
-/collection    /   200
-/history       /   200
 /album-search  /   200
 
 # 品味生死鬥（店主 2027-01-01：「我是要換到 /pvp」）：網址 /pvp/，檔案在 game-lab/（相對路徑照原樣，存檔共用）
 /pvp           /pvp/            301
 /pvp.html      /pvp/            301
 /pvp/*         /game-lab/:splat 200
+
+# 唱片櫃、抽卡紀錄、音樂地圖（改叫星圖）：2027-01 起都在 /shelf/ 這一頁
+/collection    /shelf/          301
+/collection/   /shelf/          301
+/history       /shelf/#history  301
+/history/      /shelf/#history  301
+/music-map     /shelf/#sky      301
+/music-map/    /shelf/#sky      301
 
 # 收掉的舊功能：聽歌猜人（Akinator）已停用，帶去選片頁
 /guess         /#find   301
@@ -25,7 +31,5 @@
 /used/          /used          301
 /new/           /new           301
 /archive/       /archive       301
-/collection/    /collection    301
-/history/       /history       301
 /album-search/  /album-search  301
 /guess/         /#find         301
