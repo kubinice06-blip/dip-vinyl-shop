@@ -9,6 +9,14 @@
 - 主要檔案：`shelf-lab/data.js`、`shelf-lab/js/find.js`、`shelf-lab/js/lists-demo.js`、`COLLECTION_PLAN.md`（分片檔要接整個卡池）。
 - 驗證：74 個畫面在 390、1440 寬重掃，沒有程式錯誤、沒有左右溢出；抽 4 張連結與試聽都打得開。
 
+## 2027-01-02｜dip-vinyl-shop｜Spotify 補 50 張（w93）：核對程式漏掉真正那張，改用秒數比
+
+- 店主：「碧玉也一定有 但主站卻沒有」。Björk 8 張卡有 7 張有連結；缺的 1977 年同名專輯在 Spotify 台灣、冰島市場都搜不到，維持空白。
+- 追查時發現 Rubinstein《Nocturnes》搜到了卻沒掛上：`sp-plain-check.mjs` 只看歌名，古典曲目別次錄音會排到前面。改成秒數也計分；另加 `sp-cache-match.mjs`，用曲目秒數比對以前抓過的 Spotify 專輯頁，不花搜尋額度。
+- 新增 50 張，含陳奕迅《？》、Lee Morgan《Volume 2》、Pollini 貝多芬晚期奏鳴曲、百老匯原卡司《The King and I》。缺口 3,448 → 3,398。
+- 主要檔案：`batch-progress/media-gaps-20261223/{sp-plain-check.mjs,sp-cache-match.mjs,rulings.md,HANDOFF.md}`、`rv-batches/sp-214.json`、`sp-applied-w93.json`；KV `cover6:*` 50 筆。
+- 驗證：KV 讀回 50／50；正式站 `/spotify-search` 抽查 Rubinstein、陳奕迅兩張正確。
+
 ## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b → main）｜音樂地圖不再自動送抽卡券
 
 - 店主：「自動送的抽卡券先停掉」。原本每次打開 `/music-map` 就結算一次，某類曲風收滿 7／30／120／500 張各送一張。結算、提示框與樣式整段拿掉。

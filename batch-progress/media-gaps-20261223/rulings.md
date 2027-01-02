@@ -1879,3 +1879,13 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - Zorn《Cobra》收標 1987 的〈Allegro〉，不收 2002 年 Tzadik 那一場。
 - 不收：Schwarzkopf 與 Moore 1967 年的 Wolf 單曲影片（分不出是專輯還是那年的告別音樂會）；Boult 與倫敦愛樂的〈Nimrod〉（沒寫年份，他錄過不只一次）；Brötzmann《Solo》沒找到。
 - 遊戲名盤有指定名曲片段的，以那一段為準，主站的 YouTube 不蓋過去。
+
+## w93：核對程式漏掉真正那張；用秒數重比（2027-01-02）
+- 店主：「碧玉也一定有 但主站卻沒有」。查了她 8 張卡：7 張有連結，缺的是 1977 年同名專輯（冰島 Fálkinn 發行）。用專輯名、本名、10 首歌名在台灣、冰島市場搜，都沒有這張，維持空白。
+- 同一批被問的 3 張：竹内まりや《Beginning》只有日本市場有（36BRn0ckMgu8ePVx2wnun8），台灣搜尋結果沒有，不掛；浅川マキ《Cat Nap》兩個市場都搜不到，只有〈こころ隠して〉收在精選輯；**Rubinstein《Nocturnes》台灣有，是漏掉的**。
+- **漏掉的原因**：`sp-plain-check.mjs` 每張卡只留一張候選進審稿，而且用「歌名命中」排。古典曲目每個版本歌名都一樣，別次錄音排到第一，被退之後真正那張就沒人看到。改成秒數也計分，另收「藝人名對不上、但歌名與秒數都合」的候選；302 張還缺的重新核對。
+- **新工具 `sp-cache-match.mjs`**：缺連結的卡，拿曲目秒數照順序比對以前抓過的 20,879 張 Spotify 專輯頁，不花搜尋額度。盤名寫法不同的（ハット・トリック↔Hat Trick、？↔陳奕迅2011 "?" 國語專輯）靠這個才對得出來。
+- 收 50、退 30（sp-214），寫入 **50 張**，讀回 50／50。缺口 3,448 → **3,398**。
+- Bola Sete《Ocean》：12-24 因為沒有原盤曲目而不收；這次查到 MusicBrainz 的 1975 年 Takoma 版 11 首，全在《Ocean Memories》裡，改收。
+- Fred Cockerham 等《Stay All Night》：維持先前裁定，2004 年 CD 只有六首出自 1973 年原盤，不收。
+- The Contemporary Jazz Quintet《Multidirection》：只有兩張合一的版本，不收。
