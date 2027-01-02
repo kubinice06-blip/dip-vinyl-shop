@@ -193,7 +193,7 @@
   const row = (x, o = {}) => `<article class="lr${P.x === x && P.st ? ' is-on' : ''}${M.set.has(x.id) ? ' is-sel' : ''}" data-id="${x.id}"><b class="lr-no">${x.no || ''}</b><button type="button" class="lr-cv" data-play="${x.id}" aria-label="${playName(x)}">${cover(x, 60, o)}</button>
 <button type="button" class="lr-tx" data-open="${x.id}"><span class="lr-al">${esc(x.album)}${x.count > 1 ? `<small> ×${x.count}</small>` : ''}</span><span class="lr-ar">${x.no ? `<span>第 ${x.no} 張</span>` : ''}${x.year ? `<span class="lr-y">${x.year}</span>` : ''}${esc(x.artist)}</span></button>
 <span class="lr-c lr-c1">${esc(x.artist)}</span><span class="lr-c">${x.year || ''}</span><span class="lr-c">${(x.genres || []).map(g => GENRE[g]).join('、')}</span><span class="lr-c">${sq(x.tier)}${TIER[x.tier] || ''}</span><span class="lr-c">${x.t ? `${x.t.m}/${x.t.d}` : ''}</span>
-${o.foot !== undefined ? o.foot : `${goBtn(x, { txt: link(x).direct ? '去聽' : '去找' })}<button type="button" class="inf" data-open="${x.id}" aria-label="打開《${esc(x.album)}》">${px('info')}</button>`}</article>`;
+${o.foot !== undefined ? o.foot : `${goBtn(x, { txt: link(x).direct ? '去聽' : link(x).other ? '別的平台' : '去找' })}<button type="button" class="inf" data-open="${x.id}" aria-label="打開《${esc(x.album)}》">${px('info')}</button>`}</article>`;
   /* 段頭。第二個給一排唱片就畫書背，給數字就畫虛線：
      secLabel('爵士', [唱片…])　secLabel('備註')　secLabel('殿堂', [唱片…], { tier:'hall' })　secLabel('清單', 3, { unit:'個' }) */
   const secLabel = (name, a, o = {}) => { const l = Array.isArray(a), n = l ? a.length : a; return `<h2 class="sec${l ? ' has-sp' : ''} ${o.cls || ''}"><b>${o.tier ? sq(o.tier, 1) : ''}${name}</b>${l ? `<span class="sp-w">${spines(a, o)}</span>` : ''}${n === undefined || n === null ? '' : `<span class="sec-n">${typeof n === 'number' ? `${n} ${o.unit || '張'}` : n}</span>`}</h2>`; };
@@ -247,7 +247,7 @@ ${o.foot !== undefined ? o.foot : `${goBtn(x, { txt: link(x).direct ? '去聽' :
   if (DP) DP.onStateChange(s => { if (!mine || P.st !== 'on' || P.ask || !['stopped', 'error'].includes(s.status)) return; mine = false; if (s.status === 'error') return fail(); now() > 12 ? finish() : stop(); });
   const queue = () => [P.queue || list(), items].map(a => a.filter(x => x.preview)).find(a => a.length) || [];      // 正在看的那幾張都沒有試聽（或搜尋到一張都不剩），就從整個櫃子接
   const next = () => { const q = queue(), i = q.indexOf(P.x); if (q.length) play(q[(i + 1) % q.length], { again: true, next: true }); };
-  const any = o => { const q = list().filter(x => x.preview && x !== P.x); if (q.length) play(q[Math.random() * q.length | 0], { queue: null, ...o }); };
+  const any = o => { const q = [list(), items].map(a => a.filter(x => x.preview && x !== P.x)).find(a => a.length); if (q) play(q[Math.random() * q.length | 0], { queue: null, ...o }); else if (items.length && !P.st) toast('這幾張都沒有試聽。'); };
   addEventListener('click', e => { if (!P.ask || e.target.closest('[data-stop],[data-play],[data-next]')) return; P.ask = false; DP.unlock({ grant: true }); P.slow = true; P.st = 'load'; emit('play', {}); void sound(P.x, job); }, true);
 
   // ── 多選：櫃子裡勾好幾張。畫面下方那排動作由「多選」那個畫面自己放 ──
@@ -391,8 +391,9 @@ ${o.foot !== undefined ? o.foot : `${goBtn(x, { txt: link(x).direct ? '去聽' :
   // 選了 Bandcamp、這張沒有直連：列出另外三個。有直連的排前面
   action('elsewhere', x => {
     x = get(x); if (!x) return; const a = Object.keys(APPS).filter(k => k !== S.app).map(k => [k, link(x, k)]).sort((p, q) => q[1].direct - p[1].direct);
-    const h = sheet({ title: '在別的平台聽', cls: 'is-else', html: `<p class="lay-note is-top">${APPS[S.app]} 沒有《${esc(cut(x.album, 30))}》的連結，換一個聽：</p><div class="opts">${a.map(([k, l]) => `<a href="${esc(l.href)}" target="_blank" rel="noopener"><span>${APPS[k]}</span><small>${l.direct ? '直接開這張' : '用搜尋找這張'}</small>${px('out')}</a>`).join('')}</div>` });
+    const h = sheet({ title: '在別的平台聽', cls: 'is-else', html: `<p class="lay-note is-top">${APPS[S.app]} 沒有《${esc(cut(x.album, 30))}》的連結，換一個聽：</p><div class="opts">${a.map(([k, l]) => `<a href="${esc(l.href)}" target="_blank" rel="noopener" data-k="${k}"><span>${APPS[k]}</span><small>${l.direct ? '直接開這張' : '用搜尋找這張'}</small>${px('out')}</a>`).join('')}</div>` });
     h.box.addEventListener('click', e => { if (e.target.closest('.opts a')) { stop(); h.close(); } });
+    a.forEach(([k]) => api.live.linkUp([x], k).then(n => { const b = n && h.open && $(`a[data-k="${k}"]`, h.box); if (b) b.href = link(x, k).href; }).catch(() => {}));      // 網址晚到的，到了再換上去
   });
 
   const api = window.SHELF = {

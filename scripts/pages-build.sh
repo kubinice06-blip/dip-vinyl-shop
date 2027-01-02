@@ -121,12 +121,15 @@ data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pen
 seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-sky.js dip-sky-play.js dip-tune.js tune-lab/index.html
 genre-tree.json card-subgenres.json data/genre-reps.json data/guess-names.json data/composers.json data/classical-works.json
 data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json
-shelf/index.html shelf/data/pool.bin shelf/data/spotify.bin"
+shelf/index.html shelf/data/pool.bin shelf/data/spotify.bin shelf/data/apple.bin"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then
     echo "✘ dist 缺少必要檔案：$f —— 排除清單寫得太寬了"
     exit 1
   fi
 done
+
+# 守門三：寫在頁面裡的程式，語法錯一個字整頁就打不開。壞的不部署，線上維持原本那版。
+node scripts/check-page-scripts.mjs "$OUT"
 
 echo "✓ dist 組好了：$(find "$OUT" -type f | wc -l) 個檔案、$(du -sm "$OUT" | cut -f1) MB"

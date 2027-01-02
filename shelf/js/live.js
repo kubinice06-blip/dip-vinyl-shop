@@ -59,7 +59,7 @@
   // ── 填一張唱片 ──
   const rate = (a, [c, o, h]) => (!o ? '' : EPIC[a] ? 'epic' : (n => (n >= 9 ? 'legendary' : n >= 8 ? 'epic' : n >= 7 ? 'uncommon' : n >= 6 ? 'rare' : 'common'))(c + h + (o >= 5 ? 1 : 0))), EPIC = { 'dollar brand': 1, 'abdullah ibrahim': 1 };      // 跟首頁 rarityFromRatings 同一條線
   function faces(x, url) { const u = Cover.clean(url); x.url = u; x.cover = Cover.thumb(u, 500); x.coverS = Cover.thumb(u, 300); }
-  const sid = s => 'https://open.spotify.com/album/' + s;
+  const sid = s => 'https://open.spotify.com/album/' + s, aid = n => 'https://music.apple.com/tw/album/' + n;      // Apple 一律連台灣商店，有沒有看旗標 1
   // 卡池的事實、後台校正、卡上的旗標合在一起。等級：後台 > 卡上的旗標 > 卡池 > 照星等算
   function fit(x) {
     const f = factOf(x.id), o = ovs.get(x.doc) || {}, r = x.rec || {}, st = o.st || (window.DipPreviewStatus || {})[x.doc] || ''; x.known = !!f;
@@ -67,7 +67,7 @@
     const flag = ['hall', 'pearl', 'heresy'].find(k => r[k]), apex = o.t || flag || (f && f.t) || '';
     Object.assign(x, { year: (f && f.y) || x.year || 0, genres: f && f.g.length ? f.g : (r.mapGenres || []).filter(g => H.GENRE[g]), stars: s, apex: !!apex, tier: apex || rate((x.artist || '').toLowerCase().trim(), s), cell: (f && f.c) || '', pos: (f && f.p) || null, spine: (f && f.h) || x.spine || '',
       pv: o.u || '', preview: !(st === 'unavailable' || st === 'disabled') && !(f && f.f & 8) || !!o.u, tube: !!(f && f.f & 16), dir: f ? { apple: !!(f.f & 1), spotify: !!(f.f & 2), bandcamp: !!(f.f & 4) } : {} });
-    x.spotify = f && f.sp ? sid(f.sp) : ''; x.bandcamp = (f && f.bc) || ''; x.apple = (f && f.ap) || ''; return x;
+    x.spotify = f && f.sp ? sid(f.sp) : ''; x.bandcamp = (f && f.bc) || ''; x.apple = f && f.ap > 0 ? aid(f.ap) : ''; return x;
   }
   const made = new Map();      // 代號 → 唱片物件。同一張永遠是同一個物件，正在放的、選起來的才認得
   function bare(artist, album) {      // 還沒收的一張
@@ -94,23 +94,22 @@
     loadPool().then(p => { const fresh = factsSig !== p.sig; if (fresh) facts.forEach(f => { delete f.sp; delete f.bc; delete f.ap; }); H.items.forEach(fit); factsSig = p.sig; factsAt = Date.now(); missed = H.items.filter(x => !facts.has(x.id)).map(x => x.id).join(); saveFacts(); H.emit('change'); H.emit('pool'); }).catch(e => console.warn('[唱片櫃] 卡池資料', e)).finally(() => { asking = false; links(); });
   }
 
-  // ── 串流直連：Spotify 一個檔、Bandcamp 一個檔、Apple 照雜湊切片；問到的都記下來 ──
-  const loadSp = once(async () => { const [p, b] = await Promise.all([loadPool(), fetch('/shelf/data/spotify.bin').then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error('spotify ' + r.status))))]), d = new DataView(b); if (d.getUint32(0) !== 0x44535331 || d.getUint32(8, true) !== p.sig) throw new Error('spotify 檔跟卡池檔對不上'); return new Uint8Array(b, 12); });
+  // ── 串流直連：一個平台一個檔，整櫃一次補齊；問到的都記下來 ──
+  const bin = (f, tag) => once(async () => { const [p, b] = await Promise.all([loadPool(), fetch(`/shelf/data/${f}.bin`).then(r => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(f + ' ' + r.status))))]), d = new DataView(b); if (d.getUint32(0) !== tag || d.getUint32(8, true) !== p.sig) throw new Error(f + ' 檔跟卡池檔對不上'); return new Uint8Array(b, 12); });
+  const loadSp = bin('spotify', 0x44535331), loadAp = bin('apple', 0x44534131);
   const loadBc = once(() => json('/shelf/data/bandcamp.json')), B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
   function b62(a) { let n = 0n, s = ''; a.forEach(v => { n = n << 8n | BigInt(v); }); if (!n) return ''; while (n) { s = B62[Number(n % 62n)] + s; n /= 62n; } return s.padStart(22, '0'); }
   async function linkUp(list, app) {      // 回有沒有補到
     const a = list.filter(x => x.dir && x.dir[app] && !x[app] && facts.has(x.id)); if (!a.length) return 0; let n = 0;
     if (app === 'spotify') { const t = await loadSp(); a.forEach(x => { const i = at(x.id), s = i < 0 ? '' : b62(t.subarray(i * 16, i * 16 + 16)); if (s) { facts.get(x.id).sp = s; x.spotify = sid(s); n++; } }); }
     if (app === 'bandcamp') { const t = await loadBc(); a.forEach(x => { if (t[x.id]) { facts.get(x.id).bc = x.bandcamp = t[x.id]; n++; } }); }
-    if (app === 'apple') { a.forEach(x => window.DipPlayer.prime(x.artist, x.album)); for (let k = 0; k < 30 && a.some(x => !x.apple); k++) { a.forEach(x => { const u = x.apple || window.DipPlayer.appleAlbumUrl(x.artist, x.album); if (u && !x.apple) { facts.get(x.id).ap = x.apple = inTw(u); n++; } }); if (a.some(x => !x.apple)) await new Promise(r => setTimeout(r, 200)); } }
+    if (app === 'apple') { const t = await loadAp(); a.forEach(x => { const i = at(x.id), s = i < 0 ? 0 : t.subarray(i * 5, i * 5 + 5).reduce((v, c) => v * 256 + c, 0); if (s) { facts.get(x.id).ap = s; x.apple = aid(s); n++; } }); }
     return n;
   }
-  // 試聽的索引記的是「哪一國的 Apple 有這張」，一半不是台灣；旗標 1 已經確認台灣有，網址就一律連台灣
-  const inTw = u => u.replace(/^https:\/\/music\.apple\.com\/[a-z]{2}\//, 'https://music.apple.com/tw/');
   let linking = '';
   function links() {
-    const app = H.state.app; if (!app || app === 'yt' || linking === app) return; linking = app; const here = app === 'apple' ? H.list().slice(0, 48) : H.items;
-    linkUp(here, app).then(n => { if (n) { saveFacts(); H.emit('change', { links: true }); } }).catch(e => console.warn('[唱片櫃] 直連', e)).finally(() => { linking = ''; });
+    const app = H.state.app; if (!app || app === 'yt' || linking === app) return; linking = app;
+    linkUp(H.items, app).then(n => { if (n) { saveFacts(); H.emit('change', { links: true }); } }).catch(e => console.warn('[唱片櫃] 直連', e)).finally(() => { linking = ''; });
   }
 
   // ── 店裡現在有的：跟首頁同一份清單、同一套比對 ──
@@ -164,7 +163,7 @@
       const was = ST.who; synced = false; ST.login(u ? u.uid : null); wr('dip_shelf_in', u ? 1 : 0); H.setWho(ST.who); fill(); if (!u) { wantIn = false; return H.emit('login', null); }
       const before = ST.guestLeft, asked1 = wantIn; wantIn = false; let m = null;
       try { if (before) m = await ST.merge(); await ST.sync(); synced = true; off = false; myApp(); } catch (e) { console.warn('[唱片櫃] 沒對到雲端', e); off = true; H.emit('offline'); }
-      if (ST.uid !== u.uid) return; fill(); H.emit('login', { asked: asked1 || was === 'guest' && !!before, before, added: m ? m.added : [], dup: m ? m.dup : [], left: m ? m.left : 0 }); void f.profile(u, ST.user);
+      if (ST.uid !== u.uid) return; fill(); H.emit('login', { asked: asked1 || was === 'guest' && !!before, before, added: m ? m.added : [], dup: m ? m.dup : [], left: m ? m.left : 0 }); if (synced) void f.profile(u, ST.user);      // 沒連上的時候不寫：那筆會先排著隊
     });
   }
   async function login() {      // 回 true 表示登入視窗走完了；後面的事在 H.on('login')
@@ -185,8 +184,9 @@
       const me = ST.uid, now = await fire.user(me); if (!now) return null; ST.user = now; const t = kind === 'ticket' ? tickets()[0] : null; if (kind === 'gift' ? !gift() : !t) { H.emit('change'); return null; }
       const own = new Set(H.items.map(x => x.id)), g0 = GIFT.filter(a => !own.has(ST.codeOf(...a))), g = (g0.length ? g0 : GIFT)[Math.random() * (g0.length || GIFT.length) | 0], r = t ? await apex(t.tier) : { artist: g[0], album: g[1], tier: 'hall' };
       const x = bare(r.artist, r.album); await see([x]); if (!x.url) { const c = await json(`${WORKER}/spotify-search?artist=${encodeURIComponent(x.artist)}&album=${encodeURIComponent(x.album)}`).catch(() => null), u = Cover.safe(c && c.imageUrl); if (u) faces(x, u); }
-      const id = ST.draws.add({ type: 'special', artist: x.artist, album: x.album, cover: x.url || '' }), had = H.has(x), a = await ST.add({ artist: x.artist, album: x.album, coverUrl: x.url || '', genres: x.genres, [r.tier]: true }, { source: t ? 'special' : 'welcome', drawId: id, spend: used(t) });
+      const id = String(Date.now()), had = H.has(x), a = await ST.add({ artist: x.artist, album: x.album, coverUrl: x.url || '', genres: x.genres, [r.tier]: true }, { source: t ? 'special' : 'welcome', drawId: id, spend: used(t) });
       if (!['new', 'dup', 'same'].includes(a.state) || ST.uid !== me) { if (ST.uid === me) { ST.user = await fire.user(me).catch(() => ST.user); void ST.sync().catch(() => {}); } return null; }      // 別的分頁剛用掉的話，重讀一次才說得對
+      ST.draws.add({ id, type: 'special', artist: x.artist, album: x.album, cover: x.url || '' });      // 抽成了才留紀錄
       if (!had) { const y = H.get(x.id); if (y) y.fresh = true; } fill(); return H.get(x.id);
     } catch (e) { console.warn('[抽卡券]', e); return null; } finally { drawing = false; }
   }

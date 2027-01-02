@@ -284,15 +284,15 @@
 </script>
 <script src="card-preview-status.js?v=2"></script>
 <script src="dip-player.js?v=61"></script>
-<script src="dip-bandcamp.js?v=1"></script>
+<script src="dip-bandcamp.js?v=2"></script>
 <script src="dip-cover.js?v=2"></script>
 <script src="dip-shop.js?v=1"></script>
 <script src="dip-nav.js?v=6"></script>
-<script src="dip-shelf-store.js?v=2"></script>
+<script src="dip-shelf-store.js?v=3"></script>
 <script>DipNav.mountIcons();     /* 圖示先畫：不等下面 Firebase 載完，網路慢時才不會空一塊 */</script>
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=6"></script>
-<script src="dip-tune-fly.js?v=13"></script>
+<script src="dip-tune-fly.js?v=14"></script>
 <script src="dip-sky.js?v=7"></script>
 <script src="dip-sky-play.js?v=4"></script>
 <script src="dip-artist-intro.js?v=6"></script>
@@ -395,7 +395,7 @@
     // 剛開頁就按：其實已經登入的人，等 Firebase 回報一下就好，不要又跳一次登入視窗
     if (!authReady && await Promise.race([authReadyP.then(() => currentUser), new Promise(r => setTimeout(r, 800))])) return true;
     const app = DipNav.inApp();      // Google 不准在這些 App 自己的瀏覽器裡登入，按了只會跳一頁錯誤
-    if (app) { showShareToast && showShareToast(`Google 不讓人在 ${app} 裡面登入，用手機的瀏覽器打開 dipvinyl.tw 再登入。`, app === 'LINE' ? { act: '用瀏覽器打開', fn: () => { location.href = location.origin + location.pathname + '?openExternalBrowser=1' + location.hash; } } : undefined); return false; }
+    if (app) { showShareToast && showShareToast(`Google 不讓人在 ${app} 裡面登入，用手機的瀏覽器打開 dipvinyl.tw 再登入。`, app === 'LINE' ? { act: '用瀏覽器打開', fn: () => { const u = new URL(location.href); u.searchParams.set('openExternalBrowser', '1'); location.href = u.href; } } : undefined); return false; }
     try {
       currentUser = (await signInWithPopup(auth, googleProvider))?.user || auth.currentUser || currentUser;
       showShareToast && showShareToast('登入成功 ✓');
@@ -1825,7 +1825,7 @@
 
   function cleanUrl(u) {
     const x = new URL(u, location.origin);
-    for (const k of ['shop', 'album', ...(x.pathname.startsWith('/tune') ? [] : ['q', 'egg', 'demo'])]) x.searchParams.delete(k);
+    for (const k of ['shop', 'album', 'openExternalBrowser', ...(x.pathname.startsWith('/tune') ? [] : ['q', 'egg', 'demo'])]) x.searchParams.delete(k);
     if (SHOP_MODE) x.searchParams.set('shop', '1');
     return x.pathname + x.search + x.hash;
   }
@@ -1934,6 +1934,7 @@
     if (tab === 'album-search') { open('albumSearchModal'); renderAlbumSearch(); }
   }
 
+  const drawnCard = st => st?.drawn && SHELF.draws.list().find(x => x.id === st.drawn);      // 瀏覽記錄那一格抽到的是哪一張
   const viewOfUrl = () => { const p = location.hash.slice(1) || location.pathname.replace(/^\/|\/$/g, ''); return p.startsWith('tune') ? 'tune' : (VIEW_ALIAS[p] || (isView(p) ? p : 'home')); };
   try { history.scrollRestoration = 'manual'; } catch (e) {}
   // 藝人介紹小視窗也記一步：從連結直接開進來的人按上一頁，才是關掉它，不是離開網站
@@ -1960,6 +1961,8 @@
     const shop = st ? !!st.shop : new URLSearchParams(location.search).get('shop') === '1';
     const code = want ? new URLSearchParams(location.search).get('album') : '';
     const moved = view !== currentView || (SHOPPABLE.has(view) && shop !== SHOP_MODE);
+    const mine = !want && moved && GAME_MODAL[view] && !kept(view, shop) && drawnCard(st);      // 玩法那頁已經不在了：打開那時候抽到的，不重抽
+    if (mine) { try { history.replaceState({ dip: 1, view: 'home', shop: false, panels: 0, from: '' }, '', '/'); } catch (e) {} setActiveTab('home', { shop: false, fromPop: true }); void openAlbumByCode(SHELF.codeOf(mine.artist, mine.album), false, '', mine.type); return; }
     if (code && (want > panels.length || moved)) {              // 回到開著詳情的那一筆：底下換過頁的先擺回來，再打開那張
       if (moved && (!GAME_MODAL[view] || kept(view, shop))) {      // 玩法那頁已經不在（重新整理過）就不擺，免得又抽一張
         setActiveTab(view, { shop, fromPop: true });
@@ -4908,7 +4911,7 @@ ${seenList}
       const seq = ++_tuneSeq, sky = !!window.DipSky?.used, play = sky ? DipSky.play : 'tune';      // sky：類型挑片、猜你喜歡、心情選歌借著這張星圖
       const words = sky ? DipSky.words(card) : '', reel = sky ? skyReel(card) : null;      // words：心情選歌配的那段話；reel：這張在 IG 介紹過
       if (sky) DipSky.opened(); else if (!(deep.tune || []).length) stepIn(backToTune);
-      document.querySelector('#tuneResultWrap .quiz-topbar [data-tune-back]').textContent = sky ? '← 回到星圖' : '← 回去轉頻率';
+      document.querySelector('#tuneResultWrap .quiz-topbar [data-tune-back]').textContent = sky ? '← 回去挑' : '← 回去轉頻率';
       const host = document.getElementById('tuneContent');
       // 就這張特效（2026-10-22）：該格顏色的線框從命中的星飛過來，資料到了才貼上真卡、掃描出來。
       // 星圖還看得到（從轉輪子按下來）就從那顆星起飛；在結果頁按「同頻率再抽一張」就原地長出來。
@@ -5562,7 +5565,7 @@ ${seenList}
     void loadShop().catch(() => {});                            // 每一頁都用得到：首頁、結果頁的「店內在售」、搜尋、購物車核對
     // 重新整理（手機切去別的 App 再回來，瀏覽器常自己重整）：專輯頁底下擺回原本那一頁，按「返回」才回得到清單。
     // 底下是玩法的不擺：會從頭再抽一張、還會出聲，照舊放首頁
-    const was = history.state || {}, back = !album && was.drawn && performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && SHELF.draws.list().find(x => x.id === was.drawn);
+    const was = history.state || {}, back = !album && performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && drawnCard(was);
     // 抽到一張、去唱片櫃看了、按上一頁回來，瀏覽器又沒把原本那一頁留著：打開剛剛那一張，不重抽（重抽的話那張就找不回來了）
     if (back) { setActiveTab('home'); void openAlbumByCode(SHELF.codeOf(back.artist, back.album), false, '', back.type); return; }
     const under = album && was.panels && ['home', 'records', 'album-search'].includes(was.view) ? was.view : '';

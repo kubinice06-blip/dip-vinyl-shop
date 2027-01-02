@@ -109,7 +109,7 @@
   H.landing = async (x, o) => {
     const me = ++job, was = st.rec; if (o.from) small = low || buried(o.from); y0 = scrollY; st.lamp = 0; H.emit('deck');
     const from = o.from && o.from.isConnected && (() => { const r = o.from.getBoundingClientRect(); return r.width > 30 && r.bottom > 40 && r.top < innerHeight && o.from; })();
-    const pic = T.texture(x.coverS || x.cover).then(t => { if (me === job) { tex = t; seen = ''; } });
+    const pic = T.texture(x.coverS || x.cover, x.spine).then(t => { if (me === job) { tex = t; seen = ''; } });
     if (calm.matches) { await Promise.race([pic, wait(900)]); if (me !== job) return; Object.assign(st, { rec: 1, drop: 0, arm: 1, lift: 0 }); seen = ''; draw(); return; }
     if (was) { st.lift = 1; await tw(150, 6, k => { st.arm = Math.min(st.arm, 1 - k); draw(); }); if (me !== job) return; await tw(90, 3, k => { st.drop = k; draw(); }); if (me !== job) return; st.rec = 0; draw(); }
     await Promise.race([pic, wait(from ? 120 : 500)]); if (me !== job) return;

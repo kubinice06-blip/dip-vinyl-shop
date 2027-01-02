@@ -129,4 +129,4 @@ H.sheet／H.page 要在 enter 裡馬上開，不要等資料回來才開：晚�
 還沒收的唱片要開專輯頁：data-act="album" data-arg="代號"（或 data-open），從抽卡紀錄點的再給 data-src（哪個玩法）、data-rid（哪一筆紀錄），收的時候才認得是同一次抽卡。
 放歌以前播放器要先有地方待：H.ready()。H.play 自己會叫；自己要先呼叫 DipPlayer.unlock 的地方，前面也要叫一次。
 H.unsure()：會員的櫃子還沒讀到。這時候不要說「沒收過」，「收進唱片櫃」也先不給按（按了會多加一張）。
-Apple 的直連一律連台灣商店：有沒有看 pool.bin 的旗標 1，網址由 live.js 的 linkUp 補上，不要再放 data-apple-artist（播放器會換成外國商店的網址）。
+Apple 的直連一律連台灣商店：有沒有看 pool.bin 的旗標 1，編號在 apple.bin，網址由 live.js 的 linkUp 補上，不要再放 data-apple-artist（播放器會換成外國商店的網址）。

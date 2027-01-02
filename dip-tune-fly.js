@@ -1206,7 +1206,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     if (tok !== mineTok || !mineBusy) return;   // 讀的時候又按了一下（關掉）
     mineBusy = false;
     if (m) MINE = toMineMap(m);
-    if (!MINE) { syncMineUI(); if (explicit) mineFlash(cfg.isSignedIn?.() ? '唱片櫃讀不到，等一下再試' : '登入後才看得到你的唱片櫃'); return; }
+    if (!MINE) { syncMineUI(); if (explicit) mineFlash(cfg.isSignedIn?.() ? '唱片櫃讀不到，等一下再試' : '唱片櫃還是空的，以前收過的登入就看得到'); return; }
     FILT.mine = 1; mineSeen.clear();
     filterChanged({ stay: !explicit });
   }
@@ -1215,7 +1215,7 @@ vC=vec4(c,uA*smoothstep(D,D*.55,z)*mix(.12,1.0,mix(e.x,1.0-e.x,uB)));gl_Position
     if (FILT.mine || mineBusy) { mineBusy = false; mineTok++; FILT.mine = 0; saveMineWant(false); filterChanged(); return; }
     // 沒登入、也沒有資料：跳 Google 登入（要在點擊當下叫，彈窗才不會被擋），開關不亮；登入成功就接著開
     if (!cfg.isSignedIn?.() && !MINE) {
-      mineFlash('登入後才看得到你的唱片櫃');
+      mineFlash('唱片櫃還是空的，以前收過的登入就看得到');
       let p = null; try { p = cfg.signIn?.(); } catch (_) {}
       Promise.resolve(p).then(() => { if (cfg.isSignedIn?.() && state.visible && !FILT.mine && !mineBusy) { saveMineWant(true); mineTurnOn(true); } }).catch(() => {});
       return;

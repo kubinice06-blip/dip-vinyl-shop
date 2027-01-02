@@ -8,17 +8,17 @@ const fnv = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^=
 
 // ── 讀檔：網頁上也是這樣讀 ──
 function read(dir) {
-  const ab = f => { const b = fs.readFileSync(path.join(dir, f)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); }, P = ab('pool.bin'), S = ab('spotify.bin'), tag = b => String.fromCharCode(...new Uint8Array(b, 0, 4)), [n, sig] = new Uint32Array(P, 4, 2);
+  const ab = f => { const b = fs.readFileSync(path.join(dir, f)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.length); }, P = ab('pool.bin'), S = ab('spotify.bin'), M = ab('apple.bin'), tag = b => String.fromCharCode(...new Uint8Array(b, 0, 4)), [n, sig] = new Uint32Array(P, 4, 2);
   let at = 12; const col = (T, k = 1) => { const a = new T(P.slice(at, at + n * k * T.BYTES_PER_ELEMENT)); at += n * k * T.BYTES_PER_ELEMENT; return a; };
-  const o = { n, sig, tag: [tag(P), tag(S)], sn: [...new Uint32Array(S, 4, 2)], hash: col(Uint32Array), year: col(Uint8Array), genres: col(Uint16Array), stars: col(Uint16Array), flags: col(Uint8Array), pos: col(Uint8Array, 3), tone: col(Uint8Array, 3), sp: new Uint8Array(S, 12), bc: JSON.parse(fs.readFileSync(path.join(dir, 'bandcamp.json'), 'utf8')) };
-  eq(at, P.byteLength, 'pool.bin 長度不對'); eq(o.sp.length, n * 16, 'spotify.bin 長度不對'); return o;
+  const o = { n, sig, tag: [tag(P), tag(S), tag(M)], sn: [...new Uint32Array(S, 4, 2), ...new Uint32Array(M, 4, 2)], am: new Uint8Array(M, 12), hash: col(Uint32Array), year: col(Uint8Array), genres: col(Uint16Array), stars: col(Uint16Array), flags: col(Uint8Array), pos: col(Uint8Array, 3), tone: col(Uint8Array, 3), sp: new Uint8Array(S, 12), bc: JSON.parse(fs.readFileSync(path.join(dir, 'bandcamp.json'), 'utf8')) };
+  eq(at, P.byteLength, 'pool.bin 長度不對'); eq(o.sp.length, n * 16, 'spotify.bin 長度不對'); eq(o.am.length, n * 5, 'apple.bin 長度不對'); return o;
 }
 const unpack = b => { let v = 0n, s = ''; for (const x of b) v = v << 8n | BigInt(x); if (!v) return ''; for (let i = 0; i < 22; i++) { s = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ'[Number(v % 62n)] + s; v /= 62n; } return s; };
 const find = (d, h) => { let a = 0, b = d.n - 1; while (a <= b) { const m = a + b >> 1; if (d.hash[m] === h) return m; if (d.hash[m] < h) a = m + 1; else b = m - 1; } return -1; };
 
 test('真的卡池：抽 300 張，每一欄都跟來源一樣', () => {
   const dir = path.join(TMP, 'real'), r = buildShelf(ROOT, dir, () => {}), d = read(dir); eq(r.miss, [], '來源檔少了');
-  eq(d.tag, ['DSP1', 'DSS1']); eq(d.sn, [d.n, d.sig], '兩個檔的筆數、簽章要一樣'); assert.ok(d.sig > 0);
+  eq(d.tag, ['DSP1', 'DSS1', 'DSA1']); eq(d.sn, [d.n, d.sig, d.n, d.sig], '三個檔的筆數、簽章要一樣'); assert.ok(d.sig > 0);
   for (let i = 1; i < d.n; i++) assert.ok(d.hash[i - 1] < d.hash[i], '雜湊要由小到大、不重複');
   const seed = rd('seed_cards.json'), M = rd('data/mood/card-moods.json'), A = rd('data/apple-audio-runtime-v1.json').entries, Y = rd('data/youtube-preview-runtime-v1.json').entries, ids = rd('data/spotify-ids.json').ids, links = rd('data/bandcamp-links.json').links, tones = rd('data/cover-tones.json').tones, tw = readTw(rd('data/apple-tw.json'));
   const st = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'card-preview-status.js'), 'utf8'), st); const status = st.window.DipPreviewStatus, norm = vm.runInNewContext(`(${fs.readFileSync(path.join(ROOT, 'dip-player.js'), 'utf8').match(/function normalizePreviewText\([\s\S]*?\n  \}/)[0]})`);
@@ -36,7 +36,7 @@ test('真的卡池：抽 300 張，每一欄都跟來源一樣', () => {
     eq(!!(s >> 14 & 1), !!m, id); eq(CELLS[s >> 11 & 7], BY[(m[0] >= M.thresholds.x ? '躁' : '靜') + (m[1] >= M.thresholds.y ? '重' : '輕') + (m[2] >= M.thresholds.z ? '暖' : '冷')], id);
     // 座標：同分的那一段百分位取中間，撥開最多 1.5，再加進位的誤差
     ['x', 'y', 'z'].forEach((k, j) => { const B = M.breaks[k], lo = B.filter(b => b < m[j]).length, hi = B.filter(b => b <= m[j]).length, mid = hi > lo ? (lo + hi - 1) / 2 : Math.min(lo, 100); assert.ok(Math.abs(d.pos[d.n * j + i] / 2.55 - mid) <= 1.8, `${id} 的 ${k}：${d.pos[d.n * j + i] / 2.55}，應該在 ${mid} 附近`); });
-    eq(!!(f & 1), !!(a && /^[A-Z]{2}$/.test(a[0]) && /^\d+$/.test(a[1]) && a[3] && (tw(a[1]) ?? a[0] === 'TW')), id + ' Apple'); eq(!!(f & 2), !!ids[code(c)], id); eq(!!(f & 4), !!links[code(c)], id);
+    eq(!!(f & 1), !!(a && /^[A-Z]{2}$/.test(a[0]) && /^\d+$/.test(a[1]) && a[3] && (tw(a[1]) ?? a[0] === 'TW')), id + ' Apple'); eq(Buffer.from(d.am.subarray(i * 5, i * 5 + 5)).readUIntBE(0, 5), f & 1 ? Number(a[1]) : 0, id + ' Apple 編號'); eq(!!(f & 2), !!ids[code(c)], id); eq(!!(f & 4), !!links[code(c)], id);
     eq(!!(f & 8), !y && no, id + ' 沒有試聽'); eq(!!(f & 16), !!y && (!a || no), id + ' YouTube');
     eq(unpack(d.sp.subarray(i * 16, i * 16 + 16)), ids[code(c)] || '', id + ' Spotify'); eq(d.bc[code(c)], links[code(c)], id);
     const t = [0, 1, 2].map(k => d.tone[d.n * k + i]), w = tones[code(c)]; if (!w) eq(t, [0, 0, 0], id); else { assert.ok(t.some(Boolean), id + ' 有顏色的不能是 0,0,0'); if (w !== '000000') t.forEach((v, k) => assert.ok(Math.abs(v - parseInt(w.slice(k * 2, k * 2 + 2), 16)) <= 5 || t.join() === '8,8,8', `${id} ${t} ${w}`)); }
@@ -58,7 +58,7 @@ test('台灣的 Apple：沒有的不給直連、沒查過的看索引寫哪一�
 
 test('Bandcamp：開到另一張的不收', async () => {
   const rule = await bandcampRule(ROOT), { other } = globalThis.DipBandcamp, no = (a, b, u) => eq(rule(a, b, u), '', u), yes = (a, b, u) => eq(rule(a, b, u), u, u);
-  no('John Prine', 'John Prine', 'https://johnprine.bandcamp.com/album/john-prine-live'); no('Radiohead', 'Kid A', 'https://radiohead.bandcamp.com/album/kid-a-mnesia'); no('Pete Rock', 'Soul Survivor', 'https://peterock.bandcamp.com/album/soul-survivor-ii'); no('Terrence Dixon', 'From the Far Future', 'https://terrencedixon.bandcamp.com/album/from-the-far-future-pt-3'); no('Cynic', 'Focus', 'https://cynic.bandcamp.com/album/refocus'); no('Cicada', '走入有霧的森林', 'https://cicada.bandcamp.com/album/sheet-music-selection-of-hiking-in-the-mist');
+  no('John Prine', 'John Prine', 'https://johnprine.bandcamp.com/album/john-prine-live'); no('Radiohead', 'Kid A', 'https://radiohead.bandcamp.com/album/kid-a-mnesia'); no('Pete Rock', 'Soul Survivor', 'https://peterock.bandcamp.com/album/soul-survivor-ii'); no('Terrence Dixon', 'From the Far Future', 'https://terrencedixon.bandcamp.com/album/from-the-far-future-pt-3'); eq(['Focus', 'Refocus'].map(b => other(b, 'https://cynic-alliance.bandcamp.com/album/refocus')), [true, false], '名單裡的，片名就是那一張時要放行'); eq(other('Your Love', 'https://sosuremusic.bandcamp.com/album/your-love'), true); no('Cicada', '走入有霧的森林', 'https://cicada.bandcamp.com/album/sheet-music-selection-of-hiking-in-the-mist');
   yes('Pete Rock', 'Soul Survivor II', 'https://peterock.bandcamp.com/album/soul-survivor-ii'); yes('John Prine', 'John Prine Live', 'https://johnprine.bandcamp.com/album/john-prine-live'); yes('Terrence Dixon', 'From the Far Future, Part 3', 'https://terrencedixon.bandcamp.com/album/from-the-far-future-pt-3'); yes('Swans', 'Soundtracks for the Blind', 'https://swans.bandcamp.com/album/soundtracks-for-the-blind-2'); yes('Isis', 'Oceanic', 'https://isis.bandcamp.com/album/oceanic-remastered'); yes('拍謝少年 Sorry Youth', '兄弟沒夢不應該', 'https://sorryyouth.bandcamp.com/album/brothers-shouldnt-live-without-dreams');
   const links = rd('data/bandcamp-links.json').links, seed = rd('seed_cards.json'); for (const [a, b] of seed) { const u = links[fnv(idOf(a, b)).toString(36)]; if (u) assert.ok(!other(b, u), `${a}｜${b} → ${u}`); }
 });

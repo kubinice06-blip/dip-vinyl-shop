@@ -551,6 +551,8 @@ Apple 一律連台灣商店：試聽索引（`data/apple-audio-runtime-v1.json`�
 
 Bandcamp 開到現場版、混音版、續集的不收（`dip-bandcamp.js` 的 `other`，探索頁跟唱片櫃同一條規則）。新上架的若被誤擋或漏擋，在那支檔案開頭的兩份名單各加一行。
 
+把卡移出卡池時，`data/pool-removed.json` 與 `data/pool-removed-rows.json`（原本在 `seed_cards.json` 的那一列，整列搬過去）兩個檔都要加：收過那張的人，唱片櫃裡的年份、曲風、去聽都從這裡來。少一邊，`scripts/shelf-data.test.mjs` 會不過。
+
 ### 11. 藝人介紹（2026-10-13 店主指示：新增專輯要同時新增藝人介紹）
 
 1. 列出本批卡的藝人鍵（卡池藝人欄 NFC → trim → 小寫），扣掉 `data/artist-intros/*.json` 已有的、

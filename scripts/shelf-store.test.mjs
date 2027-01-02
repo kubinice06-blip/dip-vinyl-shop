@@ -105,3 +105,15 @@ test('兩個分頁同時用同一張抽卡券：只有一邊抽得到，券只�
   const r = await Promise.all([a.add(card(1, { hall: true }), { drawId: 1, source: 'special', spend: use }), b.add(card(2, { hall: true }), { drawId: 2, source: 'special', spend: use })]);
   eq(r.map(x => x.state).sort(), ['error', 'new']); eq(cards(C, 'u').length, 1); eq(C.D['users/u'].specialDraws, [{ tier: 'hall', grantedAt: 2 }]); eq(C.D['users/u'].musicMap.albums, 1); await a.sync(); await b.sync(); eq([a.size, b.size], [1, 1]);
 });
+test('斷線時套件拿排隊中的那幾筆當答案：不算讀到，原本記得的不能被清掉', async () => {
+  const C = cloud(), a = dev(C); a.login('u'); for (const i of [1, 2, 3]) await a.add(card(i)); await a.sync({ force: true }); const fs = C.fs, off = { ...fs, getDoc: async p => ({ ...(await fs.getDoc(p)), metadata: { fromCache: true } }), getDocs: async () => ({ docs: [], metadata: { fromCache: true } }) };
+  a.connect({ db: 1, fs: off }); await assert.rejects(a.sync({ force: true })); eq(a.size, 3); const b = dev(C, a.ls); b.peek(); eq(b.size, 3); eq((await a.add(card(4))).state, 'error'); eq(await a.remove('a1|b1'), null); eq(a.size, 3);
+  const g = dev(C); g.login(null); await g.add(card(7)); g.login('u'); g.connect({ db: 1, fs: off }); eq((await g.merge()).left, 1); g.connect({ db: 1, fs }); eq((await g.merge()).added.length, 1); eq(cards(C, 'u').length, 4);
+});
+test('排隊等著併的時候登出了：不併，訪客那份留著', async () => {
+  const C = cloud(), a = dev(C); a.login(null); await a.add(card(1)); eq((await a.merge()).left, 0); a.login('u'); const p = a.merge(); a.logout(); eq((await p).left, 1); eq(cards(C, 'u').length, 0); eq(a.size, 1);
+});
+test('收藏日期是資料庫自己的時間格式：照樣排得對，拿掉再放回來也一樣', async () => {
+  const C = cloud(), a = dev(C), at = 1789999000; C.D['collections/u/cards/a1|b1'] = { artist: 'A1', album: 'B1', obtainedAt: { seconds: at, nanoseconds: 0 } }; C.D['collections/u/cards/a2|b2'] = { artist: 'A2', album: 'B2', obtainedAt: at * 1000 - 5 }; a.login('u'); await a.sync(); eq(a.list().map(r => r.id), ['a1|b1', 'a2|b2']); eq(a.list()[0].obtainedAt, at * 1000);
+  const r = await a.remove('a1|b1'); await r.undo(); eq(a.list()[0].obtainedAt, at * 1000); eq(C.D['collections/u/cards/a1|b1'].obtainedAt.seconds, at);
+});

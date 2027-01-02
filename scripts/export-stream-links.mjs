@@ -8,6 +8,7 @@
 //   用法：node scripts/export-stream-links.mjs        （要環境變數 CLOUDFLARE_ACCOUNT_ID、CLOUDFLARE_API_TOKEN；只讀 KV，不寫，約半分鐘）
 //
 // Bandcamp 照 dip-bandcamp.js 的規則收：網址是藝人本人的頁面，或在 data/bandcamp-ok.json 逐頁查過的名單裡。兩個都不是就不收。
+// 藝人對了、但網址寫的是現場、混音、續集、選輯這類另一張的，也不收（同一支檔的 other）。誤擋或漏擋的，改那支檔裡的兩份名單。
 // 短代碼＝卡片代號（idOf）的 FNV-1a 32 位元雜湊，寫成 36 進位；跟 data/mood/card-moods.json 的 _h 是同一個數字。
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 
@@ -44,8 +45,8 @@ export function writeList(file, note, name, o) {
 
 // 這個 Bandcamp 網址能不能用：能就回乾淨的網址，不能回 ''
 export async function bandcampRule(root) {
-  await import('../dip-bandcamp.js'); const { own, host, key } = globalThis.DipBandcamp, ok = JSON.parse(fs.readFileSync(path.join(root, 'data/bandcamp-ok.json'), 'utf8')).ok;
-  return (artist, album, raw) => { const u = String(raw || '').trim().replace(/^http:/, 'https:'); return /^https:\/\/[^\s"'<>\\`]+$/.test(u) && (own(artist, u) || ok[host(u)]?.includes(key(artist, album))) ? u : ''; };
+  await import('../dip-bandcamp.js'); const { own, other, host, key } = globalThis.DipBandcamp, ok = JSON.parse(fs.readFileSync(path.join(root, 'data/bandcamp-ok.json'), 'utf8')).ok;
+  return (artist, album, raw) => { const u = String(raw || '').trim().replace(/^http:/, 'https:'); return /^https:\/\/[^\s"'<>\\`]+$/.test(u) && (own(artist, u) || ok[host(u)]?.includes(key(artist, album))) && !other(album, u) ? u : ''; };
 }
 
 async function main() {
@@ -62,8 +63,8 @@ async function main() {
   // 正常是將近兩萬張。少這麼多代表 KV 沒讀完整，寫下去會把唱片櫃的直連洗掉
   if (ns < 15000) { console.error(`✘ Spotify 只讀到 ${ns} 張（少於 15000），KV 沒讀完整，兩個檔都沒動`); process.exit(1); }
   const how = '由 scripts/export-stream-links.mjs 從 KV 讀出來，不要手改；上架或補連結之後重跑一次再提交。';
-  const s = writeList(at('data/spotify-ids.json'), 'Spotify 專輯 id。' + how, 'ids', ids), b = writeList(at('data/bandcamp-links.json'), 'Bandcamp 專輯網址，只收藝人本人頁面與逐頁查過的。' + how, 'links', links);
+  const s = writeList(at('data/spotify-ids.json'), 'Spotify 專輯 id。' + how, 'ids', ids), b = writeList(at('data/bandcamp-links.json'), 'Bandcamp 專輯網址，只收藝人本人頁面與逐頁查過的，開到現場版、混音版這類另一張的不收。' + how, 'links', links);
   const pc = n => (n / seed.length * 100).toFixed(1) + '%';
-  console.log(`✓ data/spotify-ids.json：${s.n} 張（${pc(s.n)}），${(s.bytes / 1024).toFixed(0)} KB${odd ? `；網址不是專輯頁的 ${odd}` : ''}\n✓ data/bandcamp-links.json：${b.n} 張（${pc(b.n)}），${(b.bytes / 1024).toFixed(0)} KB；對不上藝人、沒收的 ${out}\n  ${((Date.now() - t0) / 1000).toFixed(0)} 秒`);
+  console.log(`✓ data/spotify-ids.json：${s.n} 張（${pc(s.n)}），${(s.bytes / 1024).toFixed(0)} KB${odd ? `；網址不是專輯頁的 ${odd}` : ''}\n✓ data/bandcamp-links.json：${b.n} 張（${pc(b.n)}），${(b.bytes / 1024).toFixed(0)} KB；對不上藝人或開到另一張、沒收的 ${out}\n  ${((Date.now() - t0) / 1000).toFixed(0)} 秒`);
 }
 if (process.argv[1] && import.meta.url === new URL('file://' + path.resolve(process.argv[1])).href) await main();

@@ -776,7 +776,7 @@ async function addMapCredit(tags){
   const valid=validMapGenres(tags);
   const value={musicMap:{albums:increment(1),untagged:increment(valid.length?0:1),updatedAt:Date.now()}};
   if(valid.length)value.musicMap.credits=Object.fromEntries(valid.map(id=>[id,increment(1)]));
-  try{await setDoc(doc(db,'users',currentUser.uid),value,{merge:true});return true;   // 不能用 mergeFields：會先把舊的張數清掉再加一，永遠是 1}catch(e){return false;}
+  try{await setDoc(doc(db,'users',currentUser.uid),value,{merge:true});return true;}catch(e){return false;}   // 不能用 mergeFields：會先把舊的張數清掉再加一，永遠是 1
 }
 
 // ───────── 封測開關（未來正式開放：poOpponent 設 false 即移除「與 Po 對戰」；minDeck 設 10 即需 10 張才能打）─────────

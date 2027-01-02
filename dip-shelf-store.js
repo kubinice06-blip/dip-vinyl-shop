@@ -56,11 +56,11 @@
     const lose = r => { recs.delete(r.id); const k = idOf(r.artist, r.album); if (keys.get(k) === r.id) { keys.delete(k); recs.forEach(x => { if (idOf(x.artist, x.album) === k) keys.set(k, x.id); }); } };
     const late = (p, ms) => { let t; return Promise.race([p, new Promise((ok, no) => { t = setTimeout(() => no(new Error('slow')), o.slow || ms || SLOW); })]).finally(() => clearTimeout(t)); };      // 收訊差時資料庫會吊著不回，十五秒就當沒成功；讀整櫃的放寬到九十秒，張數多的人才讀得完
     // 雲端的舊資料什麼都可能有：該是字的轉成字、該是清單的不是就當沒有，沒藝人或沒片名的那筆略過。一筆壞的不能讓整櫃打不開
-    const str = v => (v == null || typeof v === 'object' ? '' : String(v)), ms = v => Number(v) || (v && Number(v.seconds) * 1000) || Date.parse(v) || 0;
+    const str = v => (v == null || typeof v === 'object' ? '' : String(v)), ms = v => (v && typeof v === 'object' ? Number(v.seconds) * 1000 : Number(v) || Date.parse(v)) || 0;
     const sane = a => a.filter(r => r && typeof r === 'object').map(r => {
       const o = { ...r, artist: str(r.artist).trim(), album: str(r.album).trim(), obtainedAt: ms(r.obtainedAt) }; ['coverUrl', 'desc', 'note', 'source', 'reelUrl'].forEach(k => { if (k in o) o[k] = str(o[k]); });
       if ('mapGenres' in o && !Array.isArray(o.mapGenres)) o.mapGenres = []; return o;
-    }).filter(r => r.artist && r.album);
+    }).filter(r => r.artist && r.album), tidy = r => sane([r])[0] || r;
 
     // ── 這台裝置上的 ──
     const readGuest = () => { const g = rd(GUEST); return g && Array.isArray(g.recs) ? { recs: sane(g.recs).map(r => ({ ...r, id: r.id || idOf(r.artist, r.album) })), gone: Array.isArray(g.gone) ? g.gone : [] } : { recs: [], gone: [] }; };
@@ -85,6 +85,7 @@
     function logout() { rm(CACHE); known = true; uid = null; syncing = null; useGuest(); tell('who'); }
 
     // ── 雲端 ──
+    const real = s => { if (s && s.metadata && s.metadata.fromCache) throw new Error('offline'); return s; };      // 斷線時套件不報錯，會拿這台排隊中的那幾筆當答案（整櫃變成空的）。那不算讀到
     const connect = x => { db = x.db; F = x.fs; }, uref = () => F.doc(db, 'users', uid), cref = id => F.doc(db, 'collections', uid, 'cards', id);
     const stampOf = u => { const m = u.musicMap || {}; return { a: Number(m.albums) || 0, n: Number(u.shelfN) || 0, u: Number(m.updatedAt) || 0 }; }, same = (p, q) => !!p && !!q && p.a === q.a && p.n === q.n && p.u === q.u;
     const count1 = (k, at, m = 1) => { if (stamp) stamp = { ...stamp, [k]: stamp[k] + m, ...(at ? { u: at } : {}) }; };      // 自己這台寫的，記號跟著加
@@ -92,9 +93,9 @@
       if (!uid) { const sig = () => [...recs.values()].map(r => r.id + ' ' + (r.count || 1)).join('\n'), was = sig(); useGuest(); const changed = sig() !== was; if (changed) tell('change'); return { read: 0, changed }; }
       if (syncing && !force) return syncing; const me = uid;
       const job = syncing = (async () => {
-        const us = await late(F.getDoc(uref())); if (uid !== me) return { read: 0, changed: false }; user = us.exists() ? us.data() : {}; asked = now(); const s = stampOf(user);
+        const us = real(await late(F.getDoc(uref()))); if (uid !== me) return { read: 0, changed: false }; user = us.exists() ? us.data() : {}; asked = now(); const s = stampOf(user);
         if (!force && seen && same(stamp, s) && now() - seen < DAY && now() >= seen) { tell('user'); return { read: 0, changed: false }; }
-        const at = ver, snap = await late(F.getDocs(F.collection(db, 'collections', me, 'cards')), SLOWER); if (uid !== me) return { read: 0, changed: false };
+        const at = ver, snap = real(await late(F.getDocs(F.collection(db, 'collections', me, 'cards')), SLOWER)); if (uid !== me) return { read: 0, changed: false };
         if (at !== ver) return again(me);      // 讀到一半自己又收了一張：重讀，免得把剛收的蓋掉
         put(sane(snap.docs.map(d => ({ ...d.data(), id: d.id })))); gone = Array.isArray(user.shelfGone) ? user.shelfGone : []; stamp = s; seen = now(); saveCache(); tell('change'); return { read: recs.size, changed: true };
       })();
@@ -130,13 +131,13 @@
             if (!cur) t.set(cref(id), { cardId: id, ...r }); else if (Object.keys(up).length) t.set(cref(old), up, { merge: true }); t.set(...(more ? credit([cur ? tagsOf(cur) : r.mapGenres || []], at, pay) : mark(pay)));
             return { more, user: { ...u, ...pay }, rec: cur ? { ...cur, ...up } : { cardId: id, ...r, id }, state: cur ? (more ? 'dup' : 'same') : 'new' };
           }), 30000); if (!mine()) return { state: 'error' };
-          user = got.user; got.more ? count1('a', at) : count1('n'); keep(got.rec); save(); tell('change', { id: got.rec.id }); return { state: got.state, rec: get(got.rec.id) };
+          user = got.user; got.more ? count1('a', at) : count1('n'); keep(tidy(got.rec)); save(); tell('change', { id: got.rec.id }); return { state: got.state, rec: get(got.rec.id) };
         }
-        const snap = await late(F.getDoc(cref(old))); if (!mine()) return { state: 'error' };
+        const snap = real(await late(F.getDoc(cref(old)))); if (!mine()) return { state: 'error' };
         if (snap.exists()) {
           const cur = { ...snap.data(), id: old }, [more, up] = again1(cur, c, o2, at);
           if (Object.keys(up).length) { await write(b => { b.set(cref(old), up, { merge: true }); more ? b.set(...credit([tagsOf(cur)], at)) : b.set(...mark()); }); if (!mine()) return { state: 'error' }; more ? count1('a', at) : count1('n'); }
-          keep({ ...cur, ...up }); save(); tell('change', { id: old }); return { state: more ? 'dup' : 'same', rec: get(old) };
+          keep(tidy({ ...cur, ...up })); save(); tell('change', { id: old }); return { state: more ? 'dup' : 'same', rec: get(old) };
         }
         const r = cardOf(c, o2, at); await write(b => { b.set(cref(id), { cardId: id, ...r }); b.set(...credit([r.mapGenres || []], at)); }); if (!mine()) return { state: 'error' };
         count1('a', at); keep({ cardId: id, ...r, id }); save(); tell('change', { id }); return { state: 'new', rec: get(id) };
@@ -152,7 +153,7 @@
       }
       const me = uid, { id: _id, no: _no, ...mem } = r;
       try {
-        const snap = await late(F.getDoc(cref(id))), raw = snap.exists() ? snap.data() : mem; if (uid !== me) return null;      // 整筆留著，放回來才會一模一樣。別台已經先拿掉的，用這台記得的那份
+        const snap = real(await late(F.getDoc(cref(id)))), raw = snap.exists() ? snap.data() : mem; if (uid !== me) return null;      // 整筆留著，放回來才會一模一樣。別台已經先拿掉的，用這台記得的那份
         const back = b => { b.set(cref(id), raw); b.set(...mark({ shelfGone: F.arrayRemove(t) })); };
         try { await write(b => { b.delete(cref(id)); b.set(...mark({ shelfGone: F.arrayUnion(t) })); }); }
         catch (e) { if (e && e.message === 'slow' && uid === me) { const b = F.writeBatch(db); back(b); b.commit().catch(() => {}); } throw e; }      // 太慢當作沒拿掉，可是那筆刪除還排著隊、網路一好就會送出去：緊接著排一筆放回來
@@ -161,7 +162,7 @@
         return { rec: r, undo: async () => {
           if (uid !== me) return false;
           try { await write(back); } catch (e) { console.warn('[唱片櫃] 沒放回來', e); return false; }
-          if (uid !== me) return true; count1('n'); gone = gone.filter(x => x !== t); keep({ ...raw, id }); save(); tell('change', { id }); return true;
+          if (uid !== me) return true; count1('n'); gone = gone.filter(x => x !== t); keep(tidy({ ...raw, id })); save(); tell('change', { id }); return true;
         } };
       } catch (e) { console.warn('[唱片櫃] 沒拿掉', e); return null; }
     }
@@ -177,10 +178,10 @@
     // 一批一批寫，寫成功才從這台裝置拿掉那一批：中間斷掉，剩下的下次登入再併。本來就有的不加張數
     async function merge() {
       if (!uid || !readGuest().recs.length) return { added: [], dup: [], left: 0 };
-      const lock = typeof navigator !== 'undefined' && navigator.locks; return lock && !o.ls ? navigator.locks.request('dip-shelf-merge', merge1) : merge1();      // 兩個分頁同時登入，只讓一個併
+      const me = uid, lock = typeof navigator !== 'undefined' && navigator.locks; return lock && !o.ls ? navigator.locks.request('dip-shelf-merge', () => merge1(me)) : merge1(me);      // 兩個分頁同時登入，只讓一個併
     }
-    async function merge1() {
-      const added = [], dup = [], me = uid; let g = readGuest(); if (!g.recs.length) return { added, dup, left: 0 };
+    async function merge1(me) {      // 排隊等的時候可能已經登出、換人：那就不併
+      const added = [], dup = []; let g = readGuest(); if (!me || uid !== me || !g.recs.length) return { added, dup, left: g.recs.length };
       try {
         await sync({ force: true });
         while (uid === me && (g = readGuest()).recs.length) {
@@ -216,9 +217,9 @@
       },
       edit(f) { const a = draws.list(); const r = f(a); draws.save(a); return r; },
       // 跟上一筆一樣的不記。回這一筆的編號，收進唱片櫃時當 drawId
-      add({ type, artist, album, reason, cover, reelUrl }) {
+      add({ id: own, type, artist, album, reason, cover, reelUrl }) {      // id：已經先拿到編號的才給
         const last = draws.list()[0]; if (last && last.artist === artist && last.album === album) return last.id;
-        const at = now(), id = String(at); draws.edit(a => a.unshift({ id, type, artist, album, reason: reason || '', at, ...(cover ? { cover } : {}), ...(reelUrl ? { reelUrl } : {}) })); return id;
+        const at = now(), id = own || String(at); draws.edit(a => a.unshift({ id, type, artist, album, reason: reason || '', at, ...(cover ? { cover } : {}), ...(reelUrl ? { reelUrl } : {}) })); return id;
       },
       idOf: (artist, album) => { const r = draws.list().slice(0, 40).find(x => x.artist === artist && x.album === album); return r ? r.id : ''; },
       clear() { const a = draws.list(); rm(LOG); return a; },

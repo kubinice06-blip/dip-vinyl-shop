@@ -185,11 +185,11 @@
   H.landing = async (y, o) => {      // 這一頁開著的時候，唱片落在這一頁的那一條；後面大台的照樣擺好，關掉這一頁接得上
     if (!here() || !x) return land(y, o); const me = ++job, live = () => me === job && here() && P.x === y, big = land(y, { ...o, from: null }), src = o.from && (y === x ? $('.op-cv .cv', h.box) : o.from), from = src && src.isConnected && src;      // 按的是底下那顆鈕，唱片也是從封套抽出來
     st0.drop = 1; tex = null; flying = !!from && !calm.matches; disc();
-    await Promise.race([T.texture(y.coverS || y.cover).then(t => { if (me === job) { tex = t; seen = ''; } }), wait(from ? 160 : 500)]);
+    await Promise.race([T.texture(y.coverS || y.cover, y.spine).then(t => { if (me === job) { tex = t; seen = ''; } }), wait(from ? 160 : 500)]);
     if (live() && flying) await fly(from, live); if (me === job) { flying = false; if (live() && !calm.matches) await tw(100, 2, k => { st0.drop = 1 - k; disc(); }, live); st0.drop = 0; seen = ''; disc(); }
     await big;
   };
-  H.on('play', () => { if (!here() || !x) return; if (P.x && P.st !== 'load' && !tex) { const y = P.x; T.texture(y.coverS || y.cover).then(t => { if (P.x === y) { tex = t; seen = ''; disc(); } }); } hold(act2); mark(); });
+  H.on('play', () => { if (!here() || !x) return; if (P.x && P.st !== 'load' && !tex) { const y = P.x; T.texture(y.coverS || y.cover, y.spine).then(t => { if (P.x === y) { tex = t; seen = ''; disc(); } }); } hold(act2); mark(); });
   H.on('tick', tick);
 
   // ── 手快連點兩下 ──
@@ -226,7 +226,7 @@
     const was = x, st = history.state && history.state.op; if (o.again && y === was) return; x = y; full = !!(st && st.full); lost = null; if (dud.delete(x.id)) kin.delete(x.id);      // st：這一筆上一頁以前看過，照記的捲回去（按上一頁、重新整理、去聽完回來）
     if (!st && kin.has(x.id) && kin.get(x.id).some(H.has)) kin.delete(x.id);      // 上次推的有幾張已經收了：重新挑。按上一頁回來的照舊，剛收的那顆還寫著「收進來了」
     if (P.x && P.x !== x) H.stop();      // 看哪一張就聽哪一張：別張還在放就停掉
-    else if (P.x) { st0.drop = 0; T.texture(x.coverS || x.cover).then(t => { if (P.x === x) { tex = t; seen = ''; disc(); } }); }
+    else if (P.x) { st0.drop = 0; T.texture(x.coverS || x.cover, x.spine).then(t => { if (P.x === x) { tex = t; seen = ''; disc(); } }); }
     paint({ top: o.again, dir: o.dir || 0 }); if (st) reach(h.body, st.top || 0); stay(); fetchAll(x);
   }
   // 網址上那張櫃子裡還沒看到：先等櫃子讀完。真的沒有（別人貼的、拿掉的）就改開專輯頁

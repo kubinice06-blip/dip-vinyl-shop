@@ -3,7 +3,7 @@
  *   Turntable.chassis(canvas, { W, H, parts })   機殼，畫一次就好。parts 見下面
  *   const t = new Turntable(canvas, { W, H, cx, cy, R, ax, ay, L, lab, rest });
  *   t.draw({ rec 盤上有沒有唱片, drop 離盤面多高 0–1, arm 0 收著 → 1 在盤上, lift 唱臂抬多高 0–1, prog 放到哪 0–1, spin 轉了幾度, lamp 燈 })
- *   Turntable.texture(url) 封面縮成小圖，給圓標取色；Turntable.disc(canvas, tex, r, spin) 一張離開封套的唱片 */
+ *   Turntable.texture(url, 顏色) 封面縮成小圖，給圓標取色，讀不到就整塊塗那個顏色；Turntable.disc(canvas, tex, r, spin) 一張離開封套的唱片 */
 (function (g) {
   'use strict';
   const C = (h, a = 255) => { const n = parseInt(h.slice(1), 16); return ((a << 24) | ((n & 255) << 16) | (n & 0xff00) | (n >> 16)) >>> 0; };
@@ -139,16 +139,16 @@
     }
   }
 
-  // 封面縮成小圖，給圓標一格一格取色；抓不到就用預設的紅標
-  const cache = new Map();
-  Turntable.texture = url => {
-    if (!url) return Promise.resolve(null);
+  // 封面縮成小圖，給圓標一格一格取色。抓不到、或對方不給讀（Discogs 的圖一定不給）：用那張唱片書背的顏色，連顏色都沒有才是預設的紅標
+  const cache = new Map(), flat = c => (/^#[0-9a-f]{6}$/i.test(c || '') ? { n: 1, d: new Uint32Array([(0xff000000 | parseInt(c.slice(5), 16) << 16 | parseInt(c.slice(3, 5), 16) << 8 | parseInt(c.slice(1, 3), 16)) >>> 0]) } : null);
+  Turntable.texture = (url, color) => {
+    if (!url || /^https?:\/\/i\.discogs\.com\//.test(url)) return Promise.resolve(flat(color));
     if (!cache.has(url)) cache.set(url, new Promise(ok => {
       const i = new Image(); i.crossOrigin = 'anonymous'; i.referrerPolicy = 'no-referrer';
       i.onload = () => { try { const n = 32, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, n, n); ok({ n, d: new Uint32Array(x.getImageData(0, 0, n, n).data.buffer.slice(0)) }); } catch (e) { ok(null); } };
       i.onerror = () => ok(null); i.src = url;
     }));
-    return cache.get(url);
+    return cache.get(url).then(t => t || flat(color));
   };
   // 一張完整的唱片（正面），半徑 r 格
   Turntable.disc = (cv, tex, r, spin) => {

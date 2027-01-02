@@ -254,8 +254,10 @@
 
   // ── 點一顆星。用找的（不是用點的）才把那顆轉到面前 ──
   function pick(s, quiet) { S.ask = ''; S.sel = s || null; if (!s && S.fresh) { S.fresh = null; head(); } S.tip = null; S.vy = S.vp = 0; if (!quiet) { info(); S.dirty = true; wake(); if (s) room(); } }
-  function face(s) {      // 轉到面前：那顆的方位對著我們
-    if (flat()) return; const y = Math.atan2(-s.x, -s.z), q = Math.hypot(s.x, s.z), p = clamp(Math.atan2(s.y, q) * -.5 + .1, -.7, .7); let d = (y - S.yaw) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; d -= Math.sign(d) * Math.min(Math.abs(d), .5);
+  function face(s) {      // 轉到面前：那顆的方位對著我們。先試著只轉一點點，那顆要是會跑到畫面外面，就轉多一點，直到整顆看得到
+    if (flat()) return; const y = Math.atan2(s.x, -s.z), q = Math.hypot(s.x, s.z), e = Math.atan2(s.y, q); let full = (y - S.yaw) % (Math.PI * 2); if (full > Math.PI) full -= Math.PI * 2; if (full < -Math.PI) full += Math.PI * 2;
+    const go = (rest, k) => [full - Math.sign(full) * Math.min(Math.abs(full), rest), clamp(e * -k + .1 * (1 - k) * 2, -1.2, 1.2)], sees = ([d, p]) => { const a = S.yaw, b = S.pit; S.yaw += d; S.pit = p; cam(); const [X, Y] = proj(s.x, s.y, s.z); S.yaw = a; S.pit = b; cam(); return X > box.x + 30 && X < box.x + box.w - 30 && Y > box.y + 34 && Y < box.y + box.h - 30; };
+    const [d, p] = [[.5, .5], [.3, .65], [.15, .8]].map(a => go(...a)).find(sees) || go(0, 1);
     if (calm.matches) { S.yaw += d; S.pit = p; } else S.turn = { t: performance.now(), a: S.yaw, d, p0: S.pit, p1: p }; wake();
   }
   const near = () => { const X = box.x + box.w / 2, Y = box.y + box.h / 2; return shown().filter(s => s.p).sort((a, b) => Math.hypot(a.sx - X, a.sy - Y) - Math.hypot(b.sx - X, b.sy - Y)); };
