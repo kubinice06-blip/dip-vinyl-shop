@@ -598,9 +598,8 @@
       const addMapCredit=async(tags)=>{
         const valid=validMapGenres(tags), u=auth.currentUser; if(!u) return false;
         const value={musicMap:{albums:increment(1),untagged:increment(valid.length?0:1),updatedAt:Date.now()}};
-        const mergeFields=['musicMap.albums','musicMap.untagged','musicMap.updatedAt',...valid.map(id=>`musicMap.credits.${id}`)];
         if(valid.length)value.musicMap.credits=Object.fromEntries(valid.map(id=>[id,increment(1)]));
-        try{ await setDoc(doc(db,'users',u.uid),value,{mergeFields}); return true; }catch(e){ return false; }
+        try{ await setDoc(doc(db,'users',u.uid),value,{merge:true}); return true; }catch(e){ return false; }   // 不能用 mergeFields：會先把舊的張數清掉再加一，永遠是 1
       };
       // 收進會員唱片櫃（與商店 index.html addCardToCollection 同 schema / 同 doc id 規則）
       window.__addToMyCollection = async (card) => {
@@ -717,7 +716,7 @@
 <script src="card-preview-status.js?v=2"></script>
 <script src="dip-player.js?v=61"></script>
 <script src="dip-bandcamp.js?v=1"></script>
-<script src="dip-character.js?v=2"></script>
+<script src="dip-character.js?v=3"></script>
 <script>
 'use strict';
 /* =========================================================================

@@ -523,7 +523,7 @@ a.shop-result-line { text-decoration: underline; text-underline-offset: 4px; }
 .history-section { border-top: 1px solid var(--line); margin-top: 8px; padding: 14px 20px 8px; }
 .history-section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .history-section-title { font-size: .875rem; color: var(--gray); }
-.history-clear-btn { white-space: nowrap; min-height: 44px; font-size: .8125rem; color: var(--gray); background: none; border: none; cursor: pointer; font-family: var(--mono); padding: 0 0 0 16px; text-decoration: underline; text-underline-offset: 4px; }
+.history-clear-btn { display: inline-flex; align-items: center; white-space: nowrap; min-height: 44px; font-size: .8125rem; color: var(--gray); background: none; border: none; cursor: pointer; font-family: var(--mono); padding: 0 0 0 16px; text-decoration: underline; text-underline-offset: 4px; }
 .history-list { display: flex; flex-direction: column; gap: 14px; padding-bottom: 32px; }
 .history-item { display: flex; flex-direction: column; }
 .history-item-row { display: flex; gap: 12px; align-items: flex-start; width: 100%; padding: 0; background: none; border: 0; font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }

@@ -127,7 +127,7 @@
   }
   // 舊紀錄存的是一張小圖：還沒問到真的封面之前先擺它。只在這一頁用，不寫進唱片裡，不然會把小圖當封面收進去
   const face = d => (d.x.cover || d.x.coverS || !d.pic ? d.x : { album: d.x.album, tier: d.x.tier, coverS: d.pic });
-  const inBtn = ({ x, r, id }, own) => (own.has(x) ? `<a class="mi-ok" href="#open/${x.id}" aria-label="《${esc(x.album)}》在唱片櫃，打開看">${px('ok')}在唱片櫃</a>` : `<button type="button" class="btn mi-get" data-act="mi-in" data-arg="${x.id}" data-src="${esc(r.type || '')}" data-rid="${esc(id)}" aria-label="收進唱片櫃：《${esc(x.album)}》"><span>收進<u>唱片櫃</u><s>來</s></span></button>`);
+  const inBtn = ({ x, r, id }, own) => (own.has(x) ? `<a class="mi-ok" href="#open/${x.id}" aria-label="《${esc(x.album)}》在唱片櫃，打開看">${px('ok')}在唱片櫃</a>` : `<button type="button" class="btn mi-get" ${H.unsure() ? 'disabled' : ''} data-act="mi-in" data-arg="${x.id}" data-src="${esc(r.type || '')}" data-rid="${esc(id)}" aria-label="收進唱片櫃：《${esc(x.album)}》"><span>收進<u>唱片櫃</u><s>來</s></span></button>`);
   const drawRow = (d, own) => { const { x, r } = d, t = d.at ? day(d.at).hm : typeof r.date === 'string' ? esc(r.date) : ''; return `<article class="mi-d" data-id="${x.id}"><button type="button" class="mi-cv" data-play="${x.id}" aria-label="放 30 秒：${esc(x.album)}">${H.cover(face(d), 64)}</button><button type="button" class="mi-tx" data-open="${x.id}"><span class="mi-al">${esc(x.album)}</span><span class="mi-by"><span>${esc(x.artist)}</span></span></button><span class="mi-src"><i>${r.type === 'special' ? px('ticket') : px(ICON[r.type] ? r.type : 'random', 28)}</i><span>${H.SRC[r.type] ? H.SRC[r.type][0] : '抽到的'}</span>${t ? `<small>${t}</small>` : ''}</span><span class="mi-yr">${x.year || ''}</span><div class="mi-act">${inBtn(d, own)}</div></article>`; };
   function days(a) {
     const o = [], key = d => d.y * 1e4 + d.m * 100 + d.d, now = day(Date.now()), y = key(day(Date.now() - 864e5));
@@ -141,7 +141,7 @@
   let S = [], total = 0;
   function history() {
     if (!hEl) return; const own = new Set(H.items), no = rows.filter(d => !own.has(d.x)), a = only === 'all' ? rows : no, tk = passBar(), y = ($('.mi-hl', hEl) || {}).scrollTop; let room = shown; S = days(a); total = a.length; const xs = s => s.a.map(d => d.x);
-    pour(rows.length ? `<div class="mi-h2"><aside class="mi-hl"><nav class="idx" aria-label="哪一天">${S.map((s, i) => `<button type="button" data-day="${i}"><b>${s.name}</b><span class="sp-w">${H.spines(xs(s), { pitch: 6 })}</span><small>${s.a.length}</small></button>`).join('')}</nav></aside><div class="mi-hr">${tk}${H.seg([['all', '全部', rows.length], ['no', '還沒收的', no.length]], only, k => `data-act="mi-f" data-arg="${k}"`)}<div data-queue>${S.map((s, i) => { if (room <= 0) return ''; const p = s.a.slice(0, room); room -= p.length; return `<section data-k="${i}">${H.secLabel(s.name, xs(s))}${p.map(d => drawRow(d, own)).join('')}</section>`; }).join('') || '<div class="none"><p>抽到的都收進來了。</p></div>'}</div>${total > shown ? '' : `<p class="mi-end"><span>最多留 ${ST.draws.MAX} 筆，滿了從最舊的開始丟。</span><button type="button" class="lnk" data-act="mi-wipe">清掉紀錄</button></p>`}</div></div>`
+    pour(rows.length ? `<div class="mi-h2"><aside class="mi-hl"><nav class="idx" aria-label="哪一天">${S.map((s, i) => `<button type="button" data-day="${i}"><b>${s.name}</b><span class="sp-w">${H.spines(xs(s), { pitch: 6 })}</span><small>${s.a.length}</small></button>`).join('')}</nav></aside><div class="mi-hr">${tk}${H.seg([['all', '全部', rows.length], ['no', '還沒收的', H.unsure() ? undefined : no.length]], only, k => `data-act="mi-f" data-arg="${k}"`)}<div data-queue>${S.map((s, i) => { if (room <= 0) return ''; const p = s.a.slice(0, room); room -= p.length; return `<section data-k="${i}">${H.secLabel(s.name, xs(s))}${p.map(d => drawRow(d, own)).join('')}</section>`; }).join('') || '<div class="none"><p>抽到的都收進來了。</p></div>'}</div>${total > shown ? '' : `<p class="mi-end"><span>最多留 ${ST.draws.MAX} 筆，滿了從最舊的開始丟。</span><button type="button" class="lnk" data-act="mi-wipe">清掉紀錄</button></p>`}</div></div>`
       : `${tk ? `<div class="mi-h2 is-no"><div class="mi-hr">${tk}</div></div>` : ''}<div class="mi-none"><div class="mi-slot">${px('random', 56)}</div><div class="mi-nt"><h2 class="mi-h">這裡還沒有紀錄。</h2><p class="read">在歌荒救星抽到的都會記在這裡，當時沒收的，之後還找得到。</p></div><div class="mi-two"><a class="btn btn-k" href="/">去歌荒救星</a></div></div>`);
     if (y) $('.mi-hl', hEl).scrollTop = y; H.emit('painted', hEl); spy();
   }
@@ -170,7 +170,7 @@
   // ── 哪裡變了就重畫 ──
   function paint() { strip(); check(); if (on('empty') && eEl) pass(); if (on('history')) H.keep(history); }
   H.on('change', o => { if (o && (o.links || o.shop)) return; if (o && o.quiet) return strip(); paint(); });
-  H.on('route', () => { strip(); check(); }); H.on('offline', paint); ST.on(e => { if (e.type === 'user') paint(); });
+  H.on('route', () => { strip(); check(); }); ['offline', 'login'].forEach(k => H.on(k, paint)); ST.on(e => { if (e.type === 'user') paint(); });
   wide.addEventListener('change', () => { if (on('empty')) deck(eEl); spy(); });
 
   // ── 登記畫面 ──

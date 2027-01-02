@@ -70,7 +70,7 @@
     let left = n, i = 0; const w = wide.matches ? 162 : 175, now = facetRow(), parts = [], tag = x => (x.fresh ? { text: '剛收的', no: x.no } : null), calm = h => h.replace(' is-on', '');
     if (now) parts.push({ key: 'now', head: now });
     if (list) parts.push({ key: 'hd', head: `<div class="lr-hd"><span>第幾張</span><span></span><span>專輯</span><span>藝人</span><span>發行</span><span>曲風</span><span>等級</span><span>哪天收的</span><span></span><span></span></div>` });
-    secs.forEach((s, k) => { if (left <= 0) return; const a = s.items.slice(0, left); left -= a.length; parts.push({ key: 's' + s.key, k, head: now && s.key === 'all' ? '<h2 class="sec" hidden></h2>' : H.secLabel(s.name, s.items, { tier: s.tier, max: 60, flat: true }), cards: a.map(x => [x.id, calm(list ? H.row(x) : H.card(x, { w, eager: i++ < 8, obi: tag(x) }))]), end: left > 0 && k === secs.length - 1 ? last() : '' }); });
+    secs.forEach((s, k) => { if (left <= 0) return; const a = s.items.slice(0, left); left -= a.length; parts.push({ key: 's' + s.key, k, head: now && s.key === 'all' ? '<h2 class="sec" hidden></h2>' : H.secLabel(s.name, s.items, { tier: s.tier, max: 60, flat: true }), cards: a.map(x => [x.id, calm(list ? H.row(x) : H.card(x, { w, eager: i++ < 8, obi: tag(x) }))]), end: k === secs.length - 1 && n >= secs.m ? last() : '' }); });
     lay(box, parts, list); if (!more) index(); H.emit('painted', box); requestAnimationFrame(grow);
   }
   /* 只動有變的：同一張唱片沿用原本那塊，封面不會閃一下、正在按的鈕也還在。
@@ -83,10 +83,12 @@
     old.replaceWith(e); return e;
   }
   function lay(box, parts, list) {
-    const had = new Map([...box.children].filter(e => e._k).map(e => [e._k, e])), pool = new Map($$('article[data-id]', box).map(a => [a.dataset.id, a])); let at = box.firstChild;
+    const had = new Map([...box.children].filter(e => e._k).map(e => [e._k, e])), pool = new Map($$('article[data-id]', box).map(a => [a.dataset.id, a]));
+    // 用不到的先拿掉，留下來的就不用搬位置：搬一下，正按到那裡的鍵盤焦點就掉了
+    const keys = new Set(parts.map(p => p.key)), ids = new Set(parts.flatMap(p => (p.cards || []).map(c => c[0]))); [...box.children].forEach(e => { if (!keys.has(e._k)) e.remove(); }); pool.forEach((e, id) => { if (!ids.has(id)) { e.remove(); pool.delete(id); } }); let at = box.firstChild;
     const put = (parent, e, ref) => { if (e === ref) return e.nextSibling; parent.insertBefore(e, ref); return ref; };
     parts.forEach(({ key, head, cards, k, end }) => {
-      if (!cards) { const e = make(head); e._k = key; at = put(box, e, at); return; }
+      if (!cards) { let e = had.get(key); if (!e || e._h !== head) { const old = e; e = make(head); e._k = key; e._h = head; if (old) { if (at === old) at = e; old.replaceWith(e); } } at = put(box, e, at); return; }
       let s = had.get(key); if (!s || s._l !== list) { s = document.createElement('section'); s._k = key; s._l = list; s._box = list ? s : s.appendChild(Object.assign(document.createElement('div'), { className: 'grid' })); }
       s.dataset.k = k; if (s._head !== head) { const e = make(head); if (s._he) s._he.replaceWith(e); else s.prepend(e); s._he = e; s._head = head; }
       let ref = list ? s._he.nextSibling : s._box.firstChild;
@@ -97,7 +99,7 @@
     while (at) { const nx = at.nextSibling; at.remove(); at = nx; } pool.forEach(e => e.remove());
   }
   // 快捲到底了就接下一批；一批畫完還不夠長（大螢幕）就再接
-  function grow() { if (!el || el.hidden || n >= secs.m || $('.more', el).getBoundingClientRect().top > innerHeight + 1200) return; n += STEP; recs(true); }
+  function grow() { if (!el || el.hidden || n >= secs.m || $('.more', el).getBoundingClientRect().top > innerHeight + 1200) return; n += STEP; H.keep(() => recs(true)); }
   H.drawn = () => n >= secs.m;      // 符合的是不是都畫出來了
   const last = () => (H.filtered() ? '' : `<a class="lp-next" href="/" aria-label="第 ${max(H.items) + 1} 張還空著，去歌荒救星">${px('plus')}<span>第 ${max(H.items) + 1} 張${S.view === 'list' ? '' : '<br>'}還空著。</span><span class="go"><span>去歌荒救星</span></span></a>`);
 

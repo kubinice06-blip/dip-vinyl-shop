@@ -61,7 +61,7 @@ body.game-page .site-top { display: flex; } .site-top { top: var(--lab); backgro
 .v-ft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin: 0 var(--pad); padding-bottom: 12px; border-top: 2px solid var(--px-low); background: var(--bk); box-shadow: -6px 0 var(--bk), 6px 0 var(--bk); font-size: var(--t1); color: var(--gray); } .v-ft .lnk { justify-content: flex-end; min-width: 44px; color: var(--black); }
 .mine-head .mh-out { display: none; }
 @media (min-width: 900px) { .v-ft { display: none; } .mine-head .mh-out { display: inline-flex; justify-content: flex-end; min-width: 44px; position: absolute; right: var(--pad); bottom: 2px; min-height: 46px; background-color: #060609; box-shadow: -8px 0 #060609, 8px 0 #060609; color: var(--gray); } .mine-head .mh-out:hover { color: var(--px-head); } .mh-a { right: calc(var(--pad) + 56px); } }
-body:is([data-who="guest"], :has(.v-shelf:not([hidden]) .mi-g)) :is(.v-ft, .mine-head .mh-out) { display: none; }
+body:is(:not([data-who="member"]), :has(.v-shelf:not([hidden]) .mi-g)) :is(.v-ft, .mine-head .mh-out) { display: none; }
 /* 有的頁不要頂欄、導覽、唱盤機（收到的分享連結） */
 body.is-solo { --tab-h: 0px; } body.is-solo :is(.site-top, .site-nav, .v-ft) { display: none; } body.is-solo.has-nav { padding-bottom: env(safe-area-inset-bottom); }
 
@@ -70,7 +70,7 @@ body.is-solo { --tab-h: 0px; } body.is-solo :is(.site-top, .site-nav, .v-ft) { d
 .cv img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cv::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px #8a7a5599; }
 .cv-b { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 12px; overflow: hidden; text-align: center; font-size: var(--t2); line-height: 22px; color: var(--gray); overflow-wrap: anywhere; }
-.cv.no .cv-b { display: flex; }
+.cv.no .cv-b { display: flex; } .lr .cv.no .cv-b { display: none; }      /* 清單那格只有 44px，片名塞不下，旁邊就寫著 */
 .cv.ap::after { padding: 4px; box-shadow: none; background: var(--silver-shine); background-size: 200% 100%; animation: silverShimmer 7.8s steps(40) infinite; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
 .cv.rarity-pearl::after { background-image: var(--oil-text); background-size: 200% 100%; } .cv.rarity-heresy::after { background-image: var(--crimson-text); background-size: 200% 100%; }
 .locked #page .cv::after { animation-play-state: paused; }

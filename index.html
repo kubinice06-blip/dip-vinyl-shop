@@ -47,7 +47,7 @@
 </script>
 <link rel="stylesheet" href="dip-draw-anim.css?v=2">
 <link rel="stylesheet" href="dip-nav.css?v=2">
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=12">
 <link rel="stylesheet" href="dip-pixel.css?v=8">
 </head>
 <body class="has-nav">
@@ -287,8 +287,8 @@
 <script src="dip-bandcamp.js?v=1"></script>
 <script src="dip-cover.js?v=2"></script>
 <script src="dip-shop.js?v=1"></script>
-<script src="dip-nav.js?v=5"></script>
-<script src="dip-shelf-store.js?v=1"></script>
+<script src="dip-nav.js?v=6"></script>
+<script src="dip-shelf-store.js?v=2"></script>
 <script>DipNav.mountIcons();     /* 圖示先畫：不等下面 Firebase 載完，網路慢時才不會空一塊 */</script>
 <script src="dip-draw-anim.js?v=7"></script>
 <script src="dip-genre-tree.js?v=6"></script>
@@ -394,6 +394,8 @@
   async function signInWithGoogle() {
     // 剛開頁就按：其實已經登入的人，等 Firebase 回報一下就好，不要又跳一次登入視窗
     if (!authReady && await Promise.race([authReadyP.then(() => currentUser), new Promise(r => setTimeout(r, 800))])) return true;
+    const app = DipNav.inApp();      // Google 不准在這些 App 自己的瀏覽器裡登入，按了只會跳一頁錯誤
+    if (app) { showShareToast && showShareToast(`Google 不讓人在 ${app} 裡面登入，用手機的瀏覽器打開 dipvinyl.tw 再登入。`, app === 'LINE' ? { act: '用瀏覽器打開', fn: () => { location.href = location.origin + location.pathname + '?openExternalBrowser=1' + location.hash; } } : undefined); return false; }
     try {
       currentUser = (await signInWithPopup(auth, googleProvider))?.user || auth.currentUser || currentUser;
       showShareToast && showShareToast('登入成功 ✓');
@@ -573,7 +575,7 @@
     if (r.state === 'new') showShareToast(_shelfOk || !SHELF.uid ? `收進唱片櫃了，第 ${r.rec.no} 張。` : '收進唱片櫃了。', look);
     else if (r.state === 'dup') {
       const n = box.closest('.quiz-result')?.querySelector('[data-mine-n]'); if (n) n.textContent = Number(r.rec.count) || 2;      // 頻率光譜那行「已在唱片櫃 ×n」
-      showShareToast(`又抽到一次，×${Number(r.rec.count) || 2}。`, look);
+      showShareToast(`又抽到一次，×${Number(r.rec.count) || 2}。`, { act: '去看', href: '/shelf/#open/' + SHELF.codeOf(artist, album) });      // 早就有的不在最上面，直接打開那一張
     }
     else if (r.state === 'full') showShareToast('訪客最多收 300 張，登入就不限張數。', login);
     else if (r.state === 'nosave') showShareToast('這個瀏覽器不讓網站存東西，登入才收得起來。', login);
@@ -1740,9 +1742,11 @@
     syncPanels();
     el.focus({ preventScroll: true });
   }
+  const clearToast = () => document.querySelectorAll('.toast.has-act').forEach(t => t.remove());      // 「收進唱片櫃了／去看」說的是剛剛那一頁的事，換了畫面就收掉
   function hideTopPanel() {
     const p = panels.pop();
     if (!p) return;
+    clearToast();
     p.el.inert = false;
     p.el.classList.remove('open');
     p.hide?.();
@@ -1839,6 +1843,7 @@
     // 面板開著時直接換頁：收掉畫面，瀏覽記錄那一筆由新畫面蓋過去
     const hadPanels = panels.length > 0;
     while (panels.length) hideTopPanel();
+    if (!first) clearToast();
     if (!first && !fromPop && !hadPanels) saveScroll();
     if (tab !== prev || shop !== SHOP_MODE) {
       // 換畫面就收掉試聽與還在跑的抽卡動畫（淡出，不硬切）；內部會檢查有沒有在播
@@ -2072,7 +2077,7 @@
     saveCart();                                                   // 按下的那顆鈕會變成「已在購物車，去結帳」
   }
   function openCart(result) {           // result === true：送出的結果出來時購物車已經關掉，重新打開給客人看，訊息不清
-    gpStopPreview({ fade: true }); stopInline();                  // 購物車蓋住了停止鈕：正在放的先收掉
+    clearToast(); gpStopPreview({ fade: true }); stopInline();    // 購物車蓋住了停止鈕：正在放的先收掉
     if (result !== true) { document.getElementById('checkoutSuccess').hidden = true; orderError(''); updateCartUI(); }
     const over = result === true && artistIntro.isOpen();         // 藝人小視窗會蓋住結果：收掉它，用它那一筆瀏覽記錄換成購物車
     openPanel('cartPanel', undefined, undefined, over);
@@ -3654,6 +3659,7 @@ ${seenList}
     // 星圖版：飛到就記了一筆，翻開專輯時不再記一次
     const id = r._drawId || (r._sky && SHELF.draws.idOf(artist, album)) || SHELF.draws.add({ type, artist, album, ...got }), miss = x => Object.keys(got).filter(k => got[k] && !x[k]);
     r._drawId = id;
+    if (modalOf(currentView) && !panels.length && history.state?.drawn !== id) try { history.replaceState({ ...history.state, drawn: id }, ''); } catch (e) {}      // 去了唱片櫃再按上一頁：認得剛剛抽到哪一張
     if (SHELF.draws.list().some(x => x.id === id && miss(x).length)) SHELF.draws.edit(a => { const x = a.find(y => y.id === id); if (x) for (const k of miss(x)) x[k] = got[k]; });
     // 那段話還在一個字一個字寫的時候就收了：寫完補進唱片櫃
     const mine = type === 'quiz' && got.reason && SHELF.find(artist, album);
@@ -3709,7 +3715,7 @@ ${seenList}
                 ${r.reason || SHOP_MODE ? `<div class="history-item-reason"${SHOP_MODE ? ` data-shop-key="${escapeCollectionHtml(shopKeyOf(r.artist, r.album))}"` : ''}>${escapeCollectionHtml(r.reason)}</div>` : ''}
                 ${streamingBtnsHtml(r.artist, r.album)}
                 <a class="act history-item-open" href="${albumHref(r.artist, r.album)}" data-open-artist="${escapeCollectionHtml(r.artist)}" data-open-album="${escapeCollectionHtml(r.album)}" data-open-src="${HISTORY_LABEL[r.type] ? r.type : ''}">看這張唱片</a>
-                ${takeHtml({ artist: r.artist, album: r.album, source: HISTORY_LABEL[r.type] ? r.type : '', reelUrl: r.reelUrl || reelUrlFor(r.artist, r.album), cover: () => r.cover, late: () => lateCover(r.artist, r.album), note: () => (r.type === 'quiz' && !SHOP_MODE ? r.reason || '' : ''), log: () => r.id })}
+                ${takeHtml({ artist: r.artist, album: r.album, source: HISTORY_LABEL[r.type] ? r.type : '', reelUrl: r.reelUrl || reelUrlFor(r.artist, r.album), cover: () => r.cover, late: () => lateCover(r.artist, r.album), note: () => (r.type === 'quiz' ? r.reason || '' : ''), log: () => r.id })}
               </div>
             </div>
           `).join('')}
@@ -4963,7 +4969,7 @@ ${seenList}
   });
   let _tuneSeq = 0, _tuneWarp = null;
   // 還在揭曉就按回去：晚到的專輯頁作廢，不要蓋上來。同一張還在播：交回星圖接著播完，不停不重播（2026-11-06 店主）
-  function backToTune(stay = true) { _tuneSeq++; _tuneWarp?.cancel(); _tuneWarp = null; if (stay && DipTune.keepsPlaying?.()) gpPreviewStarted = false; else gpStopPreview({ fade: !stay }); tuneShowApp(true); DipTune.start(); }
+  function backToTune(stay = true) { clearToast(); _tuneSeq++; _tuneWarp?.cancel(); _tuneWarp = null; if (stay && DipTune.keepsPlaying?.()) gpPreviewStarted = false; else gpStopPreview({ fade: !stay }); tuneShowApp(true); DipTune.start(); }
   // ── 三個選片玩法的星圖版（dip-sky.js）：每往前一步照站上的規矩記一步，結果頁、抽卡紀錄、店內在售都接這裡 ──
   window.DipSky?.configure({
     host: () => document.getElementById('tuneApp'),
@@ -5556,7 +5562,10 @@ ${seenList}
     void loadShop().catch(() => {});                            // 每一頁都用得到：首頁、結果頁的「店內在售」、搜尋、購物車核對
     // 重新整理（手機切去別的 App 再回來，瀏覽器常自己重整）：專輯頁底下擺回原本那一頁，按「返回」才回得到清單。
     // 底下是玩法的不擺：會從頭再抽一張、還會出聲，照舊放首頁
-    const was = history.state || {}, under = album && was.panels && ['home', 'records', 'album-search'].includes(was.view) ? was.view : '';
+    const was = history.state || {}, back = !album && was.drawn && performance.getEntriesByType('navigation')[0]?.type === 'back_forward' && SHELF.draws.list().find(x => x.id === was.drawn);
+    // 抽到一張、去唱片櫃看了、按上一頁回來，瀏覽器又沒把原本那一頁留著：打開剛剛那一張，不重抽（重抽的話那張就找不回來了）
+    if (back) { setActiveTab('home'); void openAlbumByCode(SHELF.codeOf(back.artist, back.album), false, '', back.type); return; }
+    const under = album && was.panels && ['home', 'records', 'album-search'].includes(was.view) ? was.view : '';
     setActiveTab(under || target, { fromPop: !!under });
     if ((q || was.q) && currentView === 'album-search') { _asQuery.q = document.getElementById('asQ').value = q || was.q; void doAlbumSearch(); }
     if (was.pick && currentView === 'records') { setRecPick(was.pick); repick(); }

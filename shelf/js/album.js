@@ -35,11 +35,11 @@
   const listen = () => (x.preview ? `<button type="button" class="ed-play" data-act="ed-play" data-arg="${x.id}" data-at="play"></button>` : '');
   const desc = () => (x.desc ? `<div class="cd-desc" data-at="de">${esc(x.desc)}</div>` : !told.has(x.id) && x.known ? '<div class="cd-desc" data-at="de" role="status" aria-label="正在拿介紹"><i class="op-wt"></i></div>' : '');
   const streams = () => `<div class="cd-streaming" data-at="ss"><div class="streaming-btns">${Object.keys(H.APPS).map(k => { const l = H.link(x, k), ok = l.direct || k === 'yt' || (!x.known && !l.other);      // 四顆都在：確定沒有的灰色，YT Music 一律搜得到。卡池裡沒有的唱片不知道有沒有，就給搜尋
-    return ok ? `<a class="streaming-btn" href="${esc(l.href)}" target="_blank" rel="noopener" data-out ${k === 'apple' && l.direct && !x.apple ? `data-apple-artist="${esc(x.artist)}" data-apple-album="${esc(x.album)}"` : ''}>${H.APPS[k]}</a>` : `<a class="streaming-btn" disabled aria-disabled="true">${H.APPS[k]}</a>`; }).join('')}</div></div>`;
+    return ok ? `<a class="streaming-btn" href="${esc(l.href)}" target="_blank" rel="noopener" data-out>${H.APPS[k]}</a>` : `<a class="streaming-btn" disabled aria-disabled="true">${H.APPS[k]}</a>`; }).join('')}</div></div>`;
   const near = () => { const a = sell.near(x); return a.length ? `<div class="cd-similar" data-at="near"><h3 class="sec-label">店裡同曲風的</h3>${sell.row(a)}</div>` : ''; };
   // 沒收過是米白主鈕，收過的變成「在你的唱片櫃」，右邊是櫃子裡那一段書背，這張露出頭一格。手機上先貼在螢幕底部，捲到它原本的位置就停在那裡
   function slot() { const i = H.items.indexOf(x), a = Math.max(0, i - 3), b = H.items.slice(a, a + 60).map(y => (y === x ? { ...y, no: 1e9 } : y)); return `<span class="ed-slot" aria-hidden="true">${H.spines(b, { pitch: 6, max: 60 }).replace(`<g data-s="${x.id}"`, `<g class="me" data-s="${x.id}"`)}</span>`; }
-  const act = () => (H.has(x) ? `<button type="button" class="btn ed-had" data-act="ed-go" data-arg="${x.id}" aria-label="在你的唱片櫃${x.no ? `，第 ${x.no} 張` : ''}，打開它">${px('ok')}<span>在你的唱片櫃</span>${slot()}</button>` : H.btn(`${px('plus')}<span>收進唱片櫃</span>`, `data-act="ed-in" data-arg="${x.id}"`, 'btn-k ed-in'));
+  const act = () => (H.has(x) ? `<button type="button" class="btn ed-had" data-act="ed-go" data-arg="${x.id}" aria-label="在你的唱片櫃${x.no ? `，第 ${x.no} 張` : ''}，打開它">${px('ok')}<span>在你的唱片櫃</span>${slot()}</button>` : H.btn(`${px('plus')}<span>收進唱片櫃</span>`, H.unsure() ? 'disabled' : `data-act="ed-in" data-arg="${x.id}"`, 'btn-k ed-in'));      // 會員的櫃子還沒讀到：不知道有沒有這張，先不給按
   const PART = { pic, obi, who, meta, buy, stars, listen, desc, streams, act, near };
 
   const bar = () => `<div class="cd-bar"><button type="button" class="panel-back" data-act="ed-back">← 返回</button><span class="bar-slot"></span>${x ? `<button type="button" class="ed-spk" data-act="ed-spk"></button><button type="button" class="cd-share" data-act="share" data-arg="${x.id}">分享</button>` : ''}</div>`;
@@ -59,7 +59,7 @@
     if (again) { goal = null; return refresh(); }      // 從上面那一層（打開一張）回來的：還是同一張，不要重畫
     const me = ++job; code = a || ''; x = null; miss = ''; if (!code) return setTimeout(() => { if (me === job && on()) H.go('shelf', { replace: true }); });
     let y = H.get(code); if (y && y.id !== code) y = null; if (y && (y.known || L.bin)) return show(y, me, auto);
-    if (auto && DP.autoplayPreference() === 'on') DP.unlock({ grant: true });      // 等一下才放得了：手機只准在點下去的當下開聲音，先開好
+    if (auto && DP.autoplayPreference() === 'on') { H.ready(); DP.unlock({ grant: true }); }      // 等一下才放得了：手機只准在點下去的當下開聲音，先開好
     paint(); const pool = L.pool().catch(() => {}); try { y = y || await find(code); } catch (err) { if (me === job && !x) { miss = 'off'; paint(); } return; } while (!y && !x && me === job && H.unsure()) await wait(200); if (me !== job || x) return; if (!y) { miss = 'none'; return paint(); }
     soon = me; await Promise.race([pool, wait(1500)]); if (me === job && !x) show(y, me, auto);      // 年份、曲風、星等在卡池檔裡：等它一下，版面才不會跳兩次
   }
@@ -107,6 +107,6 @@
   H.action('ed-spk', () => { const v = DP.autoplayPreference() !== 'on'; if (!v) H.stop(); DP.setAutoplayPreference(v); spk(); if (v && x && x.preview && !(P.x === x && P.st)) toggle(x); });
   if (DP.onAutoplayRevoked) DP.onAutoplayRevoked(spk);      // 聲音被別的 App 搶走，全站那個開關會自己關
 
-  H.on('change', refresh); wide.addEventListener('change', hug);
+  ['change', 'login', 'offline'].forEach(k => H.on(k, refresh)); wide.addEventListener('change', hug);
   H.screen({ id: 'album', title: '還沒收的專輯頁', tab: '', solo: true, leave: H.stop, enter });
 })(window.SHELF);

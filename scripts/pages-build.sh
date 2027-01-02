@@ -67,8 +67,10 @@ tar -c \
   --exclude=./data/year-overrides.json \
   --exclude=./data/remaining-cards.json \
   --exclude=./data/pool-removed.json \
+  --exclude=./data/pool-removed-rows.json \
   --exclude=./data/short-artist-cards.json \
   --exclude=./data/spotify-ids.json \
+  --exclude=./data/apple-tw.json \
   --exclude=./data/bandcamp-links.json \
   --exclude=./data/cover-tones.json \
   . | tar -x -C "$OUT"

@@ -99,7 +99,7 @@
   // 其他平台：有直連的寫平台名，沒有的寫「在哪裡找」。Bandcamp 沒直連就不列（搜不到）
   const out = (u, t, cls = '', more = '') => `<a class="lnk ${cls}" href="${esc(u)}" target="_blank" rel="noopener" data-out ${more}><span>${t}</span></a>`;
   const other = () => { const a = Object.keys(H.APPS).filter(k => !H.state.picked || k !== H.state.app).map(k => [k, H.link(x, k)]).filter(([, l]) => l.direct || !(l.other || l.href.includes('bandcamp.com/search'))).sort((p, q) => q[1].direct - p[1].direct), ig = Cover.safe(x.reel);
-    return `${a.length ? `<p class="op-s op-ot" data-at="ot"><span>其他平台</span>${a.map(([k, l]) => out(l.href, l.direct ? H.APPS[k] : l.short, l.direct ? '' : 'is-find', k === 'apple' && l.direct && !x.apple ? `data-apple-artist="${esc(x.artist)}" data-apple-album="${esc(x.album)}"` : '')).join('')}</p>` : ''}${ig ? `<p class="op-ot op-ig" data-at="ig">${out(ig, '看 Instagram 貼文')}</p>` : ''}`; };
+    return `${a.length ? `<p class="op-s op-ot" data-at="ot"><span>其他平台</span>${a.map(([k, l]) => out(l.href, l.direct ? H.APPS[k] : l.short, l.direct ? '' : 'is-find', '')).join('')}</p>` : ''}${ig ? `<p class="op-ot op-ig" data-at="ig">${out(ig, '看 Instagram 貼文')}</p>` : ''}`; };
   const bye = () => `<p class="op-s op-rm" data-at="rm"><button type="button" data-op="remove">${px('trash')}移出唱片櫃</button></p>`;
   const PART = { top: () => topIn(), jk: jacket, band: () => band(x), cv: front, tag: () => (x.price ? `<span class="price-tag">${H.nt(x.price)}</span>` : ''), head, facts, note, intro, stars, shop, mates, nexts, take: id => take(H.get(id)), other };
 

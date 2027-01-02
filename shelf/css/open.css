@@ -46,7 +46,7 @@
 /* 店裡同曲風的：跟專輯頁同一排小卡，手機左右滑 */
 .op-mt .sec { margin-bottom: 0; } .op .shelf-near { margin-top: 0; } .op-mt :is(.rc-artist, .rc-album) { background: var(--bk); } .op-mt .rc-album { line-height: 22px; }
 /* 跟這張像的：手機一行一張，按＋就收 */
-.op-rows .lr { grid-template-columns: 44px minmax(0, 1fr) 48px; } .op-rows .lr-no, .op-rows .cv.no .cv-b { display: none; } .op-rows .lr-ar > span:not(.lr-y) { display: none; } .op-rows .lr:first-child { border-top: 2px solid var(--px-low); }
+.op-rows .lr { grid-template-columns: 44px minmax(0, 1fr) 48px; } .op-rows .lr-no { display: none; } .op-rows .lr-ar > span:not(.lr-y) { display: none; } .op-rows .lr:first-child { border-top: 2px solid var(--px-low); }
 .op-rows .op-tk { width: 44px; min-height: 44px; padding: 0; } .op-rows .op-tk span { display: none; } .op-tk.is-got { --pl: #3a3424; color: var(--gray); } .op-nw .lr .cv { display: block; width: 44px; height: 44px; } .op-nw .cv { background: var(--px-card); } .op-nw .lp { min-height: 0; }      /* .op-nw：還在找，先留六張的位置 */
 .op-ot { display: flex; flex-wrap: wrap; align-items: center; column-gap: 20px; font-size: var(--t2); color: var(--black); } .op-ot > span { color: var(--gray); } .op-ig { margin-top: 0; }
 .op-rm { border-top: 2px solid var(--px-low); padding-top: 8px; } .op-rm button { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: var(--t2); color: var(--gray); }

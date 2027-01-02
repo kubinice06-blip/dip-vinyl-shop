@@ -8,6 +8,7 @@
  *
  *   DipNav.icon(name, size)   回一段 <svg>；黑色格子是 currentColor，深色底會自動反白
  *   DipNav.mountIcons(root)   把 [data-hubico] 補上圖示
+ *   DipNav.inApp()            在哪個 App 裡面開的（LINE、Instagram⋯），一般瀏覽器回空字串；Google 不准在那裡登入
  *   DipNav.mount(active, mine) 在 <body> 開頭插入整條頂欄與導覽；給 mine 就再加「你的收藏」三個子分頁
  *                              （index.html 自己有寫死的 HTML，不走這支）
  */
@@ -222,5 +223,6 @@
     bar.after(head);
   }
 
-  global.DipNav = { icon, mountIcons, mount, navHtml, ITEMS };
+  const inApp = () => { const u = navigator.userAgent; return /Line\//i.test(u) ? 'LINE' : /Instagram/i.test(u) ? 'Instagram' : /FBAN|FBAV|FB_IAB/i.test(u) ? 'Facebook' : /Barcelona|Threads/i.test(u) ? 'Threads' : ''; };
+  global.DipNav = { icon, mountIcons, mount, navHtml, ITEMS, inApp };
 })(window);

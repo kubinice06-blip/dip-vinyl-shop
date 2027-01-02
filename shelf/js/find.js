@@ -52,14 +52,18 @@
     cellText(el); const picks = chosen(), list = H.list();
     if (!list.length) return nothing(box);
     if (!S.q && !picks.length) return;
-    const old = $('.now', box); if (!old || old.classList.contains('f-now')) return;
-    old.outerHTML = `<div class="now f-now">${picks.length ? `<div class="f-on" role="group" aria-label="現在只看">${picks.map(chip).join('')}</div>` : ''}<p class="f-n" role="status"><b>找到 ${list.length} 張</b><span class="sp-w">${H.spines(list, { max: 60 })}</span><button type="button" class="lnk" data-clear>看全部 ${H.items.length} 張</button></p></div>`;
+    const old = $('.now', box); if (!old) return;
+    const html = `<div class="now f-now">${picks.length ? `<div class="f-on" role="group" aria-label="現在只看">${picks.map(chip).join('')}</div>` : ''}<p class="f-n" role="status"><b>找到 ${list.length} 張</b><span class="sp-w">${H.spines(list, { max: 60 })}</span><button type="button" class="lnk" data-clear>看全部 ${H.items.length} 張</button></p></div>`; if (old._f === html) return ends(box, list);
+    const t = document.createElement('template'); t.innerHTML = html; const e = t.content.firstElementChild; e._k = 'now'; e._h = old._h; e._f = html; old.replaceWith(e);      // 跟原本那塊記一樣的記號，唱片櫃下次畫才認得它、不用再換一塊
+    ends(box, list); H.emit('painted', $('.f-n', box));
+  }
+  function ends(box, list) {      // 搜尋：標出哪幾個字對到、全部畫完了就在最後接一格
     if (S.q) {
-      markUp(box, H.words(S.q)); const g = $$('section', box).pop(), was = $('.f-end', box); if (was) was.remove();
+      markUp(box, H.words(S.q)); const g = $$('section', box).pop(), was = $('.f-end', box);
       const end = `<button type="button" class="lp-next f-end" data-act="find-out">${px('search')}<span>櫃子裡${S.view === 'list' ? '' : '<br>'}就這 ${list.length} 張。</span><span class="go"><span>去搜尋專輯找</span></span></button>`;
-      if (g && (H.drawn ? H.drawn() : list.length <= 24)) ($('.grid', g) || g).insertAdjacentHTML('beforeend', end);
+      if (was && was._f === end && H.drawn() && !was.nextSibling) return; if (was) was.remove();
+      if (g && H.drawn()) { ($('.grid', g) || g).insertAdjacentHTML('beforeend', end); $('.f-end', box)._f = end; }
     }
-    H.emit('painted', $('.f-n', box));
   }
 
   // ── 一張都沒有：先講是被什麼擋住，每一行就是一個放寬的辦法，旁邊寫放寬以後有幾張 ──
@@ -145,7 +149,7 @@
   H.on('route', () => { if (bye) bye(); bye = null; });
   // 選項本身就是連結：按下去那一下就開，手機不會擋。網址晚到的，到了再換上去
   function openAsk(x) {
-    const line = k => { const l = H.link(x, k), t = `<b>${APPS[k]}</b><small>${l.direct ? '直接開這張' : l.other ? '這張沒有' : '用搜尋找這張'}</small>`; return l.other ? `<button type="button" class="f-a" data-pick="${k}">${t}${px('right')}</button>` : `<a class="f-a" href="${esc(l.href)}" target="_blank" rel="noopener" data-pick="${k}"${k === 'apple' && l.direct && !x.apple ? ` data-apple-artist="${esc(x.artist)}" data-apple-album="${esc(x.album)}"` : ''}>${t}${px('out')}</a>`; };
+    const line = k => { const l = H.link(x, k), t = `<b>${APPS[k]}</b><small>${l.direct ? '直接開這張' : l.other ? '這張沒有' : '用搜尋找這張'}</small>`; return l.other ? `<button type="button" class="f-a" data-pick="${k}">${t}${px('right')}</button>` : `<a class="f-a" href="${esc(l.href)}" target="_blank" rel="noopener" data-pick="${k}">${t}${px('out')}</a>`; };
     const h = H.sheet({
       title: '你平常用哪一個聽？', cls: 'f-ask', html: `<div class="f-what">${H.cover(x, 60)}<div><b>${esc(x.album)}</b><span>${esc(x.artist)}</span></div></div><div class="f-as">${KEYS.map(line).join('')}</div>`,
       foot: '<p class="read">選一次就記住，以後按「去聽」直接開。要換的話，櫃子最上面那格隨時能改。</p>',
@@ -155,7 +159,7 @@
       if (other) addEventListener('popstate', () => setTimeout(() => H.run('elsewhere', x)), { once: true });      // 選 Bandcamp 又沒有這張：記住，等這一層真的收掉了，再列出別的平台
       h.close(); setApp(k); if (!other) told(k);
     });
-    ['spotify', 'bandcamp', 'apple'].forEach(k => H.live.linkUp([x], k).then(n => { const a = n && h.open && $(`a[data-pick="${k}"]`, h.box); if (!a) return; a.href = H.link(x, k).href; a.removeAttribute('data-apple-artist'); a.removeAttribute('data-apple-album'); }).catch(() => {}));
+    ['spotify', 'bandcamp', 'apple'].forEach(k => H.live.linkUp([x], k).then(n => { const a = n && h.open && $(`a[data-pick="${k}"]`, h.box); if (!a) return; a.href = H.link(x, k).href; }).catch(() => {}));
     return h;
   }
   H.action('listen', x => { if (asked || H.mem('app') || !x) return false; openAsk(x); return true; });
@@ -163,9 +167,9 @@
     const at = wide.matches ? here($('.tb-f [data-act="app"]', shelfEl())) : null, N = H.items.length;
     const some = (k, n) => (!N ? '' : `${meter(n, N)}<small>${n ? `${N} 張裡 ${n} 張能直接開${k === 'bandcamp' ? '，<br>其他的看別的平台' : ''}` : k === 'bandcamp' ? '這幾張都沒有，看別的平台' : '每張都用搜尋開'}</small>`);
     const h = H.sheet({
-      title: '平常用哪一個聽', cls: 'f-app', at, focus: '[aria-checked="true"]',
-      html: `<div class="opts" role="radiogroup" aria-label="平常用哪一個聽">${KEYS.map(k => `<button type="button" role="radio" aria-checked="${k === S.app}" data-pick="${k}"><i class="rd"></i><span><b>${APPS[k]}</b>${some(k, direct(k))}</span></button>`).join('')}</div>
-<p class="lay-note">不能直接開的，就幫你在那裡搜尋。</p>`,
+      title: '平常用哪一個聽', cls: 'f-app', at, focus: S.picked ? '[aria-checked="true"]' : '[data-pick]',
+      html: `<div class="opts" role="radiogroup" aria-label="平常用哪一個聽">${KEYS.map(k => `<button type="button" role="radio" aria-checked="${S.picked && k === S.app}" data-pick="${k}"><i class="rd"></i><span><b>${APPS[k]}</b>${some(k, direct(k))}</span></button>`).join('')}</div>
+<p class="lay-note">不能直接開的，就幫你在那裡搜尋，Bandcamp 除外。</p>`,
     });
     h.box.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (!b) return; h.close(); setApp(b.dataset.pick); });
     h.box.addEventListener('keydown', e => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key], a = $$('[data-pick]', h.box), i = a.indexOf(document.activeElement); if (d && i >= 0) { e.preventDefault(); a[(i + d + a.length) % a.length].focus(); } });

@@ -332,7 +332,7 @@
     return c;
   }
   async function share() {
-    let url = ''; const still = () => h.open && !list().length, touch = matchMedia('(hover: none)').matches, h = H.sheet({ title: '做成圖分享', cls: 'is-skysh', html: `<div class="sky-sh"><span class="sky-ph"><i>正在畫⋯</i></span><p>圖上是你現在轉到的角度。${touch ? '<br>長按圖片也存得下來。' : ''}</p></div>`, foot: H.btn('存這張圖', 'data-save disabled', 'btn-k'), onClose: () => setTimeout(() => URL.revokeObjectURL(url), 6e4) }), sorry = t => { if (!h.open) return; $('.sky-ph', h.box).innerHTML = `<i>${t}</i>`; $('.sky-sh > p', h.box).hidden = true; };
+    let url = ''; const still = () => h.open && !list().length, touch = matchMedia('(hover: none)').matches, h = H.sheet({ title: '做成圖分享', cls: 'is-skysh', html: `<div class="sky-sh"><span class="sky-ph"><i>正在畫⋯</i></span><p>${[!flat() && '圖上是你現在轉到的角度。', touch && '長按圖片也存得下來。'].filter(Boolean).join('<br>')}</p></div>`, foot: H.btn('存這張圖', 'data-save disabled', 'btn-k'), onClose: () => setTimeout(() => URL.revokeObjectURL(url), 6e4) }), sorry = t => { if (!h.open) return; $('.sky-ph', h.box).innerHTML = `<i>${t}</i>`; $('.sky-sh > p', h.box).hidden = true; };
     for (let i = 0; i < 40 && still() && (got === 'ask' || H.live.waiting); i++) await new Promise(ok => setTimeout(ok, 200));      // 直接從網址進來的，星星還沒到
     gather(); if (still() || plain) return sorry(plain ? '這個瀏覽器畫不出圖。' : stars.length ? '這樣篩一顆都沒亮，<br>放寬一點再來做圖。' : '還沒有星星，<br>收一張再來做圖。');
     const a = list().length, blob = await picture().then(c => new Promise(ok => c.toBlob(ok, 'image/png'))).catch(e => { console.warn('[星圖] 分享圖', e); return null; }); wake(); if (!h.open) return; if (!blob) return sorry('沒畫成，<br>關掉再試一次。'); url = URL.createObjectURL(blob);

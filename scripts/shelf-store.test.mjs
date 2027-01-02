@@ -2,18 +2,19 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import { createRequire } from 'node:module';
 const S = createRequire(import.meta.url)('../dip-shelf-store.js'), eq = assert.deepEqual;
 class LS { constructor(cap = Infinity) { this.m = new Map(); this.cap = cap; } getItem(k) { return this.m.has(k) ? this.m.get(k) : null; } setItem(k, v) { v = String(v); let n = v.length; this.m.forEach((x, j) => { if (j !== k) n += x.length; }); if (n > this.cap) throw new Error('QuotaExceededError'); this.m.set(k, v); } removeItem(k) { this.m.delete(k); } }
-// 假資料庫：支援路徑、merge、mergeFields、increment、arrayUnion、批次（整批一起成或一起敗）。reads 照正式計費的算法：查一筆算一次，讀整櫃算張數
+// 假資料庫：支援路徑、merge、mergeFields（跟真的一樣，搭 increment 會先把舊的數字清掉）、increment、arrayUnion、批次（整批一起成或一起敗；update 的那張不在就整批敗）。reads 照正式計費的算法：查一筆算一次，讀整櫃算張數
 function cloud() {
   const D = {}, C = { D, reads: 0, writes: 0, fail: null, lag: 0 }, cp = v => JSON.parse(JSON.stringify(v)), isOp = v => v && v.__;
   const val = (old, v) => (isOp(v) ? v.__ === 'inc' ? (Number(old) || 0) + v.n : v.__ === 'add' ? [...new Set([...(old || []), ...v.a])] : (old || []).filter(x => !v.a.includes(x)) : v && typeof v === 'object' && !Array.isArray(v) ? deep(old && typeof old === 'object' ? old : {}, v) : v);
   const deep = (old, v) => { const o = { ...old }; for (const k of Object.keys(v)) o[k] = val(o[k], v[k]); return o; };
   const at = (o, p) => p.split('.').reduce((x, k) => (x == null ? undefined : x[k]), o);
-  const put = (p, v, o) => { C.writes++; if (o && o.mergeFields) { const d = cp(D[p] || {}); for (const f of o.mergeFields) { const nv = at(v, f); assert.notEqual(nv, undefined, 'mergeFields 有、資料沒有：' + f); const ks = f.split('.'), last = ks.pop(); let t = d; for (const k of ks) t = t[k] = t[k] && typeof t[k] === 'object' ? t[k] : {}; t[last] = val(t[last], nv); } D[p] = d; } else D[p] = o && o.merge ? deep(D[p] || {}, v) : deep({}, v); };
+  const put = (p, v, o) => { C.writes++; if (o && o.mergeFields) { const d = cp(D[p] || {}); for (const f of o.mergeFields) { const nv = at(v, f); assert.notEqual(nv, undefined, 'mergeFields 有、資料沒有：' + f); const ks = f.split('.'), last = ks.pop(); let t = d; for (const k of ks) t = t[k] = t[k] && typeof t[k] === 'object' ? t[k] : {}; t[last] = val(isOp(nv) && nv.__ === 'inc' ? 0 : t[last], nv); } D[p] = d; } else D[p] = o && o.merge ? deep(D[p] || {}, v) : deep({}, v); };
   const gate = async k => { await new Promise(r => setTimeout(r, C.lag)); if (C.fail && C.fail(k)) throw new Error('unavailable'); };
   C.fs = { doc: (d, ...p) => p.join('/'), collection: (d, ...p) => p.join('/'), increment: n => ({ __: 'inc', n }), arrayUnion: (...a) => ({ __: 'add', a }), arrayRemove: (...a) => ({ __: 'del', a }),
     getDoc: async p => { await gate('read'); C.reads++; const v = D[p] && cp(D[p]); return { exists: () => !!v, data: () => v }; },
+    runTransaction: async (d, f) => { for (let i = 0; i < 5; i++) { const got = {}, q = [], r = await f({ get: async p => { got[p] = JSON.stringify(D[p]); return C.fs.getDoc(p); }, set: (...a) => q.push(a) }); await gate('write'); if (Object.keys(got).every(p => JSON.stringify(D[p]) === got[p])) { q.forEach(a => put(...a)); return r; } } throw new Error('aborted'); },
     getDocs: async p => { const hit = Object.keys(D).filter(k => k.startsWith(p + '/')).map(k => ({ id: k.slice(p.length + 1), v: cp(D[k]) })); await gate('list'); C.reads += Math.max(1, hit.length); return { docs: hit.map(x => ({ id: x.id, data: () => x.v })) }; },
-    writeBatch: () => { const q = []; return { set: (...a) => q.push(() => put(...a)), delete: p => q.push(() => { C.writes++; delete D[p]; }), commit: async () => { await gate('write'); q.forEach(f => f()); } }; } };
+    writeBatch: () => { const q = []; return { set: (...a) => q.push(() => put(...a)), delete: p => q.push(() => { C.writes++; delete D[p]; }), update: (p, v) => { q.need = [...(q.need || []), p]; q.push(() => put(p, v, { merge: true })); }, commit: async () => { await gate('write'); if ((q.need || []).some(p => !D[p])) throw new Error('not-found'); q.forEach(f => f()); } }; } };
   return C;
 }
 const card = (i, more) => ({ artist: 'A' + i, album: 'B' + i, _coverUrl: 'https://x.test/' + i + '.jpg', ...more });
@@ -73,3 +74,34 @@ test('抽卡紀錄：舊的讀得出來、最多 300 筆、存不下先丟圖', 
   for (let i = 0; i < 320; i++) a.draws.add({ type: 'genre', artist: 'n' + i, album: 'm', cover: 'https://x.test/1.jpg' }); const l = a.draws.list(); eq(l.length, 300); eq(l[0].artist, 'n319'); eq(a.draws.add({ type: 'genre', artist: 'n319', album: 'm' }), l[0].id); eq(a.draws.list().length, 300); eq(a.draws.clear().length, 300); eq(a.draws.list().length, 0);
 });
 test('代號跟 dip-shop.js 的短代碼同一套', () => { eq(S.codeOf('大貫妙子', 'Grey Skies'), 'tywrz0'); });
+test('張數一直往上加：第二張以後不會變回一，曲風也各自累加', async () => {
+  const C = cloud(), a = dev(C); a.login('u'); for (const i of [1, 2, 3]) await a.add(card(i, { genres: i < 3 ? ['jazz'] : [] })); eq(C.D['users/u'].musicMap.albums, 3); eq(C.D['users/u'].musicMap.credits, { jazz: 2 }); eq(C.D['users/u'].musicMap.untagged, 1);
+});
+test('舊版對戰頁還用 mergeFields 寫（張數被清成一）：看最後收的時間也認得出櫃子變了', async () => {
+  const C = cloud(), a = dev(C); a.login('u'); await a.add(card(1)); await a.sync(); C.D['collections/u/cards/x|y'] = { artist: 'X', album: 'Y', obtainedAt: now(), count: 1 }; C.D['users/u'].musicMap = { albums: 1, updatedAt: now() }; eq((await a.sync()).changed, true); eq(a.size, 2);
+});
+test('雲端有壞資料：數字的藝人轉成字，空殼那筆略過，其他照常', async () => {
+  const C = cloud(), a = dev(C); C.D['collections/u/cards/1'] = { artist: 311, album: 'Music' }; C.D['collections/u/cards/2'] = { coverUrl: 'https://x' }; C.D['collections/u/cards/3'] = { artist: 'A', album: 'B' }; a.login('u'); await a.sync(); eq(a.list().map(r => r.artist).sort(), ['311', 'A']);
+});
+test('補封面遇到別台已經拿掉的那張：不會寫出只有封面的空殼，也不會放回畫面', async () => {
+  const C = cloud(), a = dev(C), b = dev(C); a.login('u'); await a.add(card(1, { _coverUrl: '' })); b.login('u'); await b.sync(); await a.remove('a1|b1'); eq(await b.patch('a1|b1', { coverUrl: 'https://x.test/1.jpg' }, { quiet: true }), false); eq(cards(C, 'u').length, 0);
+});
+test('別台先拿掉了，這台再拿掉、復原：用手上那份放回來', async () => {
+  const C = cloud(), a = dev(C), b = dev(C); a.login('u'); await a.add(card(1), { source: 'quiz', note: '那段話' }); b.login('u'); await b.sync(); await a.remove('a1|b1'); const r = await b.remove('a1|b1'); eq(await r.undo(), true); const d = C.D['collections/u/cards/a1|b1']; eq([d.source, d.note, d.count, 'no' in d, 'id' in d], ['quiz', '那段話', 1, false, false]); eq(b.size, 1);
+});
+test('拿掉的時候網路吊住：說沒拿掉，之後通了那張也還在', async () => {
+  const C = cloud(), a = dev(C, new LS(), { slow: 20 }); a.login('u'); await a.add(card(1)); let hold = true; const wb = C.fs.writeBatch; C.fs.writeBatch = () => { const b = wb(), go = b.commit; b.commit = async () => { while (hold) await new Promise(r => setTimeout(r, 5)); return go(); }; return b; };
+  eq(await a.remove('a1|b1'), null); eq(a.size, 1); hold = false; await new Promise(r => setTimeout(r, 60)); eq(cards(C, 'u').length, 1); await a.sync(); eq(a.size, 1); eq(a.list()[0].no, 1);
+});
+test('訪客兩個分頁：一邊拿掉，不會蓋掉另一邊剛收的；復原也只放回那一張', async () => {
+  const ls = new LS(), a = dev(null, ls), b = dev(null, ls); a.login(null); await a.add(card(1)); b.login(null); await a.add(card(2)); await b.add(card(3)); const r = await a.remove('a1|b1'); eq(a.size, 2); await b.add(card(4)); await r.undo(); const c = dev(null, ls); c.login(null); eq(c.list().map(x => x.artist).sort(), ['A1', 'A2', 'A3', 'A4']);
+});
+test('訪客拿掉過再登入：第幾張的號碼照舊，不往前補', async () => {
+  const C = cloud(), a = dev(C); a.login(null); for (const i of [1, 2, 3, 4]) await a.add(card(i)); await a.remove('a2|b2'); eq(a.list().map(r => r.no), [4, 3, 1]); a.login('u'); await a.merge(); eq(a.list().map(r => r.no), [4, 3, 1]); await a.sync({ force: true }); eq(a.list().map(r => r.no), [4, 3, 1]);
+});
+test('兩個分頁同時用同一張抽卡券：只有一邊抽得到，券只扣一次', async () => {
+  const C = cloud(), a = dev(C), b = dev(C); C.D['users/u'] = { specialDraws: [{ tier: 'hall', grantedAt: 1 }, { tier: 'hall', grantedAt: 2 }] }; a.login('u'); b.login('u'); await a.sync(); await b.sync();
+  const use = u => { const l = (u.specialDraws || []).slice(), i = l.findIndex(x => x.grantedAt === 1); if (i < 0) return null; l.splice(i, 1); return { specialDraws: l }; };
+  const r = await Promise.all([a.add(card(1, { hall: true }), { drawId: 1, source: 'special', spend: use }), b.add(card(2, { hall: true }), { drawId: 2, source: 'special', spend: use })]);
+  eq(r.map(x => x.state).sort(), ['error', 'new']); eq(cards(C, 'u').length, 1); eq(C.D['users/u'].specialDraws, [{ tier: 'hall', grantedAt: 2 }]); eq(C.D['users/u'].musicMap.albums, 1); await a.sync(); await b.sync(); eq([a.size, b.size], [1, 1]);
+});

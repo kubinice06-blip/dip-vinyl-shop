@@ -546,6 +546,11 @@ node scripts/verify-album-onboarding.mjs <manifest.json> --published
 把 `data/spotify-ids.json`、`data/bandcamp-links.json`、`data/cover-tones.json` 跟這一批一起提交，唱片櫃的「去聽」才會直接開到那張專輯、書背才有自己的顏色。
 沒跑也不會壞：那幾張的「去聽」會變成搜尋，書背用原本的土黃；小批可以攢著一起跑。
 
+Apple 一律連台灣商店：試聽索引（`data/apple-audio-runtime-v1.json`）更新之後，跑 `node scripts/build-apple-tw.mjs`，問台灣有沒有這幾張，把 `data/apple-tw.json` 一起提交。
+不用金鑰，只查沒查過的編號，平常一分鐘內；沒跑的話，從外國商店對到的那幾張先變成搜尋。
+
+Bandcamp 開到現場版、混音版、續集的不收（`dip-bandcamp.js` 的 `other`，探索頁跟唱片櫃同一條規則）。新上架的若被誤擋或漏擋，在那支檔案開頭的兩份名單各加一行。
+
 ### 11. 藝人介紹（2026-10-13 店主指示：新增專輯要同時新增藝人介紹）
 
 1. 列出本批卡的藝人鍵（卡池藝人欄 NFC → trim → 小寫），扣掉 `data/artist-intros/*.json` 已有的、
