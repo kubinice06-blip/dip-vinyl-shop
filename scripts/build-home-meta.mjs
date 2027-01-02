@@ -44,7 +44,7 @@ const head = (o) => [
 
 const TITLE = '<title>dip vinyl shop</title>';
 const home = swap(src, TITLE, head({
-  path: '/', title: '沾記唱片 dip vinyl shop', og: '沾記唱片', img: 'og-home.png',
+  path: '/', title: '沾記唱片 dip vinyl shop', og: '沾記唱片', img: 'og-home-v2.png',
   desc: `歌荒了？沾記幫你挖一張。黑膠唱片架上 ${recs.length} 張，目前於水星藝大書店寄售中；也可以打開「歌荒救星」，用頻率、心情或類型，從 ${Number(cards.pool).toLocaleString('en-US')} 張專輯裡找一張來聽。`,
   ld: [
     { '@context': 'https://schema.org', '@type': 'WebSite', name: '沾記唱片', alternateName: ['dip vinyl shop', 'dip vinyl'], url: SITE + '/' },

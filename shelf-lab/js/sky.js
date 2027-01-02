@@ -285,7 +285,7 @@
     if (hub) put('中心', hub[0] + 39, hub[1] - 27, 36, '#fff3c8');
     const L = 84; put(says.top, L, 168, 48, '#e9e2c8'); const n = put(String(a.length), L - 6, 324, 144, '#fff3c8'); put('張', L + n + 12, 324, 60, '#b5ab8a'); put(says.one, L, 390, 36, '#b5ab8a');
     if (!few) { put(says.to, L, 1482, 36, '#b5ab8a'); put(says.side, L + 72, 1570, 72, '#fff3c8'); g.fillStyle = CELL[near1]; g.fillRect(L, 1520, 48, 48); put(says.lean, L, 1642, 44, '#e9e2c8'); }
-    const logo = new Image(); logo.src = '/logo-tc.png?v=4'; try { await logo.decode(); g.imageSmoothingEnabled = true; g.drawImage(logo, L, 1728, 402, 402 * logo.height / logo.width); } catch (e) { put('沾記唱片', L, 1800, 72, '#fff3c8'); } put(says.url, 996, 1804, 40, '#b5ab8a', 'right');
+    const logo = new Image(); logo.src = '/logo-tc.png?v=5'; try { await logo.decode(); g.imageSmoothingEnabled = true; g.drawImage(logo, L, 1728, 402, 402 * logo.height / logo.width); } catch (e) { put('沾記唱片', L, 1800, 72, '#fff3c8'); } put(says.url, 996, 1804, 40, '#b5ab8a', 'right');
     return c;
   }
   async function share() {

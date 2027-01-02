@@ -231,7 +231,7 @@ ${x.desc ? `<div class="quiz-result-reason">${esc(x.desc)}</div>` : ''}${streams
   const down = (g, s, x, y, size, step) => { g.font = F(size); [...s].forEach((c, i) => g.fillText(c, x, Math.round(y + (i + .5) * step + size * .38))); return y + [...s].length * step; };
   async function picture(kind) {
     const story = kind === 'story', W = 1080, Hh = story ? 1920 : 1080, sel = N.sel.slice(), n = Math.sqrt(sel.length), c = document.createElement('canvas'), g = c.getContext('2d'), all = sel.map(x => x.album + x.artist).join('') + '我的唱片櫃最常收張⋯0123456789 dipvinyl.tw' + most(); c.width = W; c.height = Hh;
-    const [logo, ...im] = await Promise.all([pull('/logo-tc.png?v=4').catch(() => null), ...sel.map(face), document.fonts.load(F(36), all)]);      // 字型切成一百多塊，要先把用到的字都載進來才畫
+    const [logo, ...im] = await Promise.all([pull('/logo-tc.png?v=5').catch(() => null), ...sel.map(face), document.fonts.load(F(36), all)]);      // 字型切成一百多塊，要先把用到的字都載進來才畫
     g.fillStyle = '#060609'; g.fillRect(0, 0, W, Hh);
     if (story) { let r = 7; const rnd = m => { r = (r * 16807) % 2147483647; return r % m; }; for (let i = 0; i < 150; i++) { const z = i % 3 ? 3 : 6, x = 150 + rnd(308) * 3, y = rnd(638) * 3; g.fillStyle = ['#7d7968', '#7d7968', '#86703a', '#4f5584', '#7f4a55'][rnd(5)]; if (y < 200 || (y > 1770 && x < 720)) g.fillRect(x, y, z, z); } }
     // 側標：整張圖的高度
@@ -239,7 +239,7 @@ ${x.desc ? `<div class="quiz-result-reason">${esc(x.desc)}</div>` : ''}${streams
     g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const mid = P0 / 2, tag = '最常收' + most(); g.fillStyle = DARK;
     if (story) down(g, tag, mid, down(g, '我的唱片櫃', mid, 232, 96, 108) + 54, 48, 54); else down(g, tag, mid, down(g, '我的唱片櫃', mid, 42, 72, 84) + 42, 36, 42);
     const b = Hh - (story ? 300 : 252); g.fillRect(mid - 42, b, 84, 6); g.font = F(60); g.fillText(String(H.items.length), mid, b + 78); g.font = F(36); g.fillText('張', mid, b + 128);
-    if (logo) { const t = document.createElement('canvas'), q = t.getContext('2d'); t.width = 108; t.height = 29; q.drawImage(logo, 0, 0, 108, 29); q.globalCompositeOperation = 'source-in'; q.fillStyle = DARK; q.fillRect(0, 0, 108, 29); g.drawImage(t, 12, Hh - (story ? 96 : 66)); }
+    if (logo) { const t = document.createElement('canvas'), q = t.getContext('2d'); t.width = 108; t.height = 24; q.drawImage(logo, 0, 0, 108, 24); q.globalCompositeOperation = 'source-in'; q.fillStyle = DARK; q.fillRect(0, 0, 108, 24); g.drawImage(t, 12, Hh - (story ? 94 : 64)); }
     // 封面
     const gap = 6, z = (W - O - gap * (n - 1)) / n, y0 = story ? 350 : 0;
     sel.forEach((x, i) => {
