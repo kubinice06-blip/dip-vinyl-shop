@@ -143,7 +143,7 @@ body.is-solo { --tab-h: 0px; } body.is-solo :is(.site-top, .site-nav, .v-ft) { d
 .sec:focus-visible { outline: 2px solid #fff3c8; outline-offset: 2px; }
 /* 書背後面接虛線到張數前面：張數少的段也撐得住，數字不會掉在旁邊。剩不到 24px 就不畫（換到第二行被裁掉），免得孤零零一點 */
 .sec.has-sp::after { display: none; } .sec .sp-w { flex-wrap: wrap; align-content: flex-start; } .sec .sp-w::after { content: ''; flex: 1 0 24px; height: 2px; margin-left: 8px; background: repeating-linear-gradient(90deg, #5f5439 0 4px, transparent 4px 8px); } .sp-w { flex: 1; min-width: 0; display: flex; align-items: flex-end; height: 18px; overflow: hidden; }
-.sp { flex: none; display: block; } .sp .on path:first-child { fill: var(--px-hot); } .sp .on path:last-child { fill: #c9973a; }
+.sp { flex: none; display: block; } .sp .on path:first-child { fill: var(--px-hot); } .sp .on path:last-child { fill: #c9973a; } .sp path.on { fill: var(--px-hot); }
 
 /* ── 欄位、按鈕、輸入框、勾選、分段 ── */
 .fields { display: grid; grid-template-columns: 1fr 1.5fr 1fr 1fr; margin: 2px; background: var(--px-card); }

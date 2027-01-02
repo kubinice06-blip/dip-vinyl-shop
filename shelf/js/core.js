@@ -155,16 +155,16 @@
   // 封面。w 是畫面上大概多寬，拿來挑圖；抓不到就黑底片名
   const cover = (x, w = 180, o = {}) => `<span class="cv${APEX[x.tier] ? ' ap rarity-' + x.tier : ''}${x.coverS || x.cover ? '' : ' no'}"><i class="cv-b" aria-hidden="true">${esc(x.album)}</i>${x.coverS || x.cover ? `<img src="${esc(w > 300 ? x.cover || x.coverS : x.coverS || x.cover)}" ${w <= 300 && x.cover && x.coverS ? `srcset="${esc(x.coverS)} 300w, ${esc(x.cover)} 500w" sizes="${w}px"` : ''} alt="" referrerpolicy="no-referrer" ${o.eager ? '' : 'loading="lazy"'} decoding="async" onerror="this.parentNode.classList.add('no');this.remove()">` : ''}</span>`;
   /* 書背：一張一條，顏色取自那張的封面，高矮差一格；最新的那張露出頭一格。正在放的那條會變金色（deck.js 管）。
-     spines(list, { max 最多畫幾條, pitch 一條佔幾 px（6 有縫、4 緊貼）, cls }) */
+     spines(list, { max 最多畫幾條, pitch 一條佔幾 px（6 有縫、4 緊貼）, cls, flat 暗邊合成一筆，元素少三分之二（唱片櫃那一排用） }) */
   const hue = new Map();
   function tone(hex) {      // 太暗的在黑底上看不見，太亮的像沒畫到，各收一點
     if (!hue.has(hex)) { let c = [1, 3, 5].map(i => parseInt((hex || '#8a7a55').slice(i, i + 2), 16)); const mix = (k, t) => { c = c.map((v, i) => Math.round(v + (t[i] - v) * k)); }, L = c[0] * .3 + c[1] * .59 + c[2] * .11; if (L < 62) mix((62 - L) / 110 + .06, [138, 122, 85]); if (L > 205) mix(.55, [233, 226, 200]); hue.set(hex, [c, c.map(v => Math.round(v * .68))].map(a => '#' + a.map(v => v.toString(16).padStart(2, '0')).join(''))); }
     return hue.get(hex);
   }
   function spines(a, o = {}) {
-    if (!a.length) return ''; const n = Math.min(a.length, o.max || 64), p = (o.pitch || (n > 28 ? 4 : 6)) / 2, top = a.reduce((m, x) => ((x.no || 0) > (m.no || 0) ? x : m), a[0]);
-    const one = (x, i) => { const s = [...String(x.id)].reduce((k, c) => (k * 31 + c.charCodeAt(0)) >>> 0, 7), h = x === top ? 9 : 6 + s % 3, [c, d] = tone(x.spine), X = i * p; return `<g data-s="${x.id}"><path fill="${c}" d="M${X} ${9 - h}h2v${h}h-2z"/><path fill="${d}" d="M${X + 1} ${9 - h}h1v${h}h-1z${s % 4 ? `M${X} ${11 - h + s % 2}h1v1h-1z` : ''}"/></g>`; };
-    const w = n * p - (p > 2 ? 1 : 0); return `<svg class="sp ${o.cls || ''}" width="${w * 2}" height="18" viewBox="0 0 ${w} 9" shape-rendering="crispEdges" aria-hidden="true">${a.slice(0, n).map(one).join('')}</svg>`;
+    if (!a.length) return ''; let shade = ''; const n = Math.min(a.length, o.max || 64), p = (o.pitch || (n > 28 ? 4 : 6)) / 2, top = a.reduce((m, x) => ((x.no || 0) > (m.no || 0) ? x : m), a[0]);
+    const one = (x, i) => { const s = [...String(x.id)].reduce((k, c) => (k * 31 + c.charCodeAt(0)) >>> 0, 7), h = x === top ? 9 : 6 + s % 3, [c, d] = tone(x.spine), X = i * p, dark = `M${X + 1} ${9 - h}h1v${h}h-1z${s % 4 ? `M${X} ${11 - h + s % 2}h1v1h-1z` : ''}`, face = `fill="${c}" d="M${X} ${9 - h}h2v${h}h-2z"/>`; if (o.flat) { shade += dark; return `<path data-s="${x.id}" ${face}`; } return `<g data-s="${x.id}"><path ${face}<path fill="${d}" d="${dark}"/></g>`; };
+    const w = n * p - (p > 2 ? 1 : 0); return `<svg class="sp ${o.cls || ''}" width="${w * 2}" height="18" viewBox="0 0 ${w} 9" shape-rendering="crispEdges" aria-hidden="true">${a.slice(0, n).map(one).join('')}${shade ? `<path d="${shade}" fill-opacity=".32"/>` : ''}</svg>`;
   }
   /* 側標：封面是藝人的，側標是你的。只在有話要說的時候出現。
      obi({ text:'正在放', no:97 })  貼在封面左緣的窄條（封面外面那層要 position:relative）

@@ -1,7 +1,7 @@
 /* 唱片櫃主頁：封面牆、清單檢視、換排序、換曲風、捲下去黏住的曲風列。桌機左欄的唱盤機由 deck.js 放進 .tt-side */
 (function (H) {
   'use strict';
-  const { $, $$, esc, state: S, px, GENRE, SORT, APPS, wide } = H, STEP = 48, GAP = 12;      // GAP：黏住的曲風列離頂欄多遠（框線 2px 在裡面，看起來是 8px）
+  const { $, $$, esc, state: S, px, GENRE, SORT, APPS, wide } = H, STEP = 24, GAP = 12;      // GAP：黏住的曲風列離頂欄多遠（框線 2px 在裡面，看起來是 8px）
   const roomy = matchMedia('(min-width: 1180px)');      // 夠寬才把四格併進第一排、清單才用八欄；平板橫放照手機那種排法
   let el, n = STEP, secs = [];
   const total = () => H.items.length, max = a => a.reduce((m, x) => Math.max(m, x.no || 0), 0);
@@ -32,7 +32,7 @@
       else jump(+d.sec, !e.detail);
     });
     $('.tb-gs', el).addEventListener('scroll', ends, { passive: true });
-    const see = new IntersectionObserver(a => { if (a[0].isIntersecting && n < secs.m) { n += STEP; recs(true); } }, { rootMargin: '1200px 0px' }); see.observe($('.more', el));
+    new IntersectionObserver(a => { if (a[0].isIntersecting) grow(); }, { rootMargin: '1200px 0px' }).observe($('.more', el));
     roomy.addEventListener('change', put); put(); addEventListener('resize', fit); if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener('loadingdone', fit); }
     // 長按一張進多選（有人登記 multi 才有反應）
     // 放開手指那一下的 click 要擋掉，不然剛勾的又取消。但有的手機長按完不送 click，所以放開 350ms 內沒來就不等了，下一次按下去也不等
@@ -57,7 +57,7 @@
   // ── 唱片 ──
   const allBack = () => `看全部 ${total()} 張`;
   // 有搜尋、篩選、選清單的時候，最上面這一行說現在看的是什麼；照收藏先後排的就不用再加一行段頭
-  const facetRow = () => { const a = [S.q && `找「${esc(S.q)}」`, S.list && `清單「${esc(S.list)}」`, H.nFilter() && H.nFilter() + ' 項篩選'].filter(Boolean); return a.length ? `<p class="now"><span class="now-t">${a.join('、')}</span><b>${secs.m} 張</b><span class="sp-w">${H.spines(secs.flatMap(s => s.items), { max: 60 })}</span><button type="button" class="lnk" data-clear>${allBack()}</button></p>` : ''; };
+  const facetRow = () => { const a = [S.q && `找「${esc(S.q)}」`, S.list && `清單「${esc(S.list)}」`, H.nFilter() && H.nFilter() + ' 項篩選'].filter(Boolean); return a.length ? `<p class="now"><span class="now-t">${a.join('、')}</span><b>${secs.m} 張</b><span class="sp-w">${H.spines(secs.flatMap(s => s.items), { max: 60, flat: true })}</span><button type="button" class="lnk" data-clear>${allBack()}</button></p>` : ''; };
   function recs(more) {
     const box = $('.recs', el), list = S.view === 'list'; secs = H.sections(); secs.m = secs.reduce((a, s) => a + s.items.length, 0);
     box.className = 'recs' + (list ? ' is-list' : '');
@@ -66,17 +66,45 @@
       const k = S.q ? H.hits() : 0, only = S.genre && !S.list && !H.nFilter();
       box.innerHTML = `<div class="none"><p>${k ? `${esc(H.facet('q'))}裡沒有「${esc(S.q)}」，${only ? '別的曲風' : '整個唱片櫃'}有 ${k} 張。` : S.q ? `櫃子裡沒有「${esc(S.q)}」。` : '這樣篩一張都不剩。'}</p><div>${k ? H.btn(`看那 ${k} 張`, 'data-loosen', 'btn-k') : ''}${H.btn(allBack(), 'data-clear')}${S.q && !k ? H.btn('去搜尋專輯', 'data-act="find-out"') : ''}</div></div>`; index(); return;
     }
-    let left = n, i = 0; const w = wide.matches ? 162 : 175, now = facetRow();
-    const one = (s, k) => { if (left <= 0) return ''; const a = s.items.slice(0, left); left -= a.length; return `<section data-k="${k}">${now && s.key === 'all' ? '<h2 class="sec" hidden></h2>' : H.secLabel(s.name, s.items, { tier: s.tier, max: 60 })}${list ? a.map(x => H.row(x)).join('') : `<div class="grid">${a.map(x => H.card(x, { w, eager: i++ < 10 })).join('')}${left > 0 && k === secs.length - 1 ? last() : ''}</div>`}${list && left > 0 && k === secs.length - 1 ? last() : ''}</section>`; };
-    const head = list ? `<div class="lr-hd"><span>第幾張</span><span></span><span>專輯</span><span>藝人</span><span>發行</span><span>曲風</span><span>等級</span><span>哪天收的</span><span></span><span></span></div>` : '';
-    box.innerHTML = now + head + secs.map(one).join(''); if (!more) index(); H.emit('painted', box);
+    // 正在放的側標、金邊由 deck.js 在畫好之後補上，這裡不寫進去，放歌時才不會整塊重做
+    let left = n, i = 0; const w = wide.matches ? 162 : 175, now = facetRow(), parts = [], tag = x => (x.fresh ? { text: '剛收的', no: x.no } : null), calm = h => h.replace(' is-on', '');
+    if (now) parts.push({ key: 'now', head: now });
+    if (list) parts.push({ key: 'hd', head: `<div class="lr-hd"><span>第幾張</span><span></span><span>專輯</span><span>藝人</span><span>發行</span><span>曲風</span><span>等級</span><span>哪天收的</span><span></span><span></span></div>` });
+    secs.forEach((s, k) => { if (left <= 0) return; const a = s.items.slice(0, left); left -= a.length; parts.push({ key: 's' + s.key, k, head: now && s.key === 'all' ? '<h2 class="sec" hidden></h2>' : H.secLabel(s.name, s.items, { tier: s.tier, max: 60, flat: true }), cards: a.map(x => [x.id, calm(list ? H.row(x) : H.card(x, { w, eager: i++ < 8, obi: tag(x) }))]), end: left > 0 && k === secs.length - 1 ? last() : '' }); });
+    lay(box, parts, list); if (!more) index(); H.emit('painted', box); requestAnimationFrame(grow);
   }
+  /* 只動有變的：同一張唱片沿用原本那塊，封面不會閃一下、正在按的鈕也還在。
+     比的是上次寫進去的字串（記在 el._h），不是現在的 DOM：搜尋標的黃底、正在放的側標都是後來加上去的 */
+  const make = html => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstElementChild; };
+  function fresh(old, html) {
+    const h = S.q + '\n' + html; if (old && old._h === h) return old;
+    const e = make(html); e._h = h; e._c = e.firstElementChild.outerHTML; if (!old) return e;
+    if (e._c === old._c && old.classList.contains('lp')) e.replaceChild(old.firstElementChild, e.firstElementChild);      // 字變了、封面沒變：封面那塊搬過來用
+    old.replaceWith(e); return e;
+  }
+  function lay(box, parts, list) {
+    const had = new Map([...box.children].filter(e => e._k).map(e => [e._k, e])), pool = new Map($$('article[data-id]', box).map(a => [a.dataset.id, a])); let at = box.firstChild;
+    const put = (parent, e, ref) => { if (e === ref) return e.nextSibling; parent.insertBefore(e, ref); return ref; };
+    parts.forEach(({ key, head, cards, k, end }) => {
+      if (!cards) { const e = make(head); e._k = key; at = put(box, e, at); return; }
+      let s = had.get(key); if (!s || s._l !== list) { s = document.createElement('section'); s._k = key; s._l = list; s._box = list ? s : s.appendChild(Object.assign(document.createElement('div'), { className: 'grid' })); }
+      s.dataset.k = k; if (s._head !== head) { const e = make(head); if (s._he) s._he.replaceWith(e); else s.prepend(e); s._he = e; s._head = head; }
+      let ref = list ? s._he.nextSibling : s._box.firstChild;
+      cards.forEach(([id, html]) => { const was = pool.get(id), e = fresh(was, html); if (was && ref === was) ref = e; pool.delete(id); ref = put(s._box, e, ref); });
+      for (let x = ref; x;) { const nx = x.nextSibling; if (!pool.has(x.dataset && x.dataset.id)) x.remove(); x = nx; }      // 後面的段可能還要用的先留著，最後一起收
+      if (end) s._box.append(make(end)); at = put(box, s, at);
+    });
+    while (at) { const nx = at.nextSibling; at.remove(); at = nx; } pool.forEach(e => e.remove());
+  }
+  // 快捲到底了就接下一批；一批畫完還不夠長（大螢幕）就再接
+  function grow() { if (!el || el.hidden || n >= secs.m || $('.more', el).getBoundingClientRect().top > innerHeight + 1200) return; n += STEP; recs(true); }
+  H.drawn = () => n >= secs.m;      // 符合的是不是都畫出來了
   const last = () => (H.filtered() ? '' : `<a class="lp-next" href="/" aria-label="第 ${max(H.items) + 1} 張還空著，去歌荒救星">${px('plus')}<span>第 ${max(H.items) + 1} 張${S.view === 'list' ? '' : '<br>'}還空著。</span><span class="go"><span>去歌荒救星</span></span></a>`);
 
   // ── 左欄目錄 ──
   // 藝人、年代、等級排序：一段一行，點了跳過去。照收藏先後排的沒有段，空著
   function index() {
-    const line = (at, name, a, pitch) => `<button type="button" ${at}><b>${name}</b><span class="sp-w">${H.spines(a, { max: 42, pitch })}</span><small>${a.length}</small></button>`, pitch = secs.some(s => s.items.length > 28) ? 4 : 6;
+    const line = (at, name, a, pitch) => `<button type="button" ${at}><b>${name}</b><span class="sp-w">${H.spines(a, { max: 42, pitch, flat: true })}</span><small>${a.length}</small></button>`, pitch = secs.some(s => s.items.length > 28) ? 4 : 6;
     $('.idx', el).innerHTML = secs.length > 1 ? secs.map((s, k) => line(`data-sec="${k}"`, (s.tier ? H.sq(s.tier, 1) : '') + s.name, s.items, pitch)).join('') : '';
     const ix = $('.idx', el); ix.style.setProperty('--nm', '0px'); ix.style.setProperty('--nm', Math.min(112, Math.max(54, ...$$('button b', ix).map(b => b.offsetWidth))) + 'px');      // 名字一樣寬，書背才會從同一條線開始
     spy(); H.emit('painted', ix);

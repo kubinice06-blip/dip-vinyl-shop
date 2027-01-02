@@ -34,7 +34,7 @@
 
 /* 段 */
 .recs { min-height: 60vh; } .recs section { scroll-margin-top: calc(var(--stick) + 72px); }
-.recs .sec { margin: 14px 0 8px; } .recs section + section .sec { margin-top: 20px; }
+.recs .sec { margin: 8px 0; } .recs section + section .sec { margin-top: 20px; }
 .recs .now { margin: 16px 0 0; display: flex; align-items: center; background: var(--bk); font-size: var(--t2); line-height: 24px; color: var(--gray); } .recs .now > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .recs .now b { flex: none; margin: 0 12px 0 8px; color: var(--black); } .recs .now .sp-w { flex: 1 1 0; margin-right: 12px; } .recs .now .lnk { flex: none; margin-left: auto; white-space: nowrap; color: var(--black); }
 /* 下一張的位子：虛線空格 */
 .lp-next { position: relative; --d: repeating-linear-gradient(90deg, var(--px-line) 0 4px, transparent 4px 8px); --e: repeating-linear-gradient(var(--px-line) 0 4px, transparent 4px 8px); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; aspect-ratio: 1; align-self: start; padding: 14px; background: var(--d) 0 0/100% 2px no-repeat, var(--d) 0 100%/100% 2px no-repeat, var(--e) 0 0/2px 100% no-repeat, var(--e) 100% 0/2px 100% no-repeat; background-color: var(--bk); font-size: var(--t2); line-height: 24px; color: var(--gray); }
@@ -60,3 +60,6 @@
 .idx button { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 8px; background: #060609; border-bottom: 2px solid var(--px-low); font-size: var(--t2); color: var(--gray); } .idx button b { display: flex; align-items: center; min-width: var(--nm, 54px); } .idx .sp-w { height: 18px; } .idx small { font-size: var(--t1); }
 .idx [aria-current] { color: var(--px-hot); border-bottom-color: var(--px-line); } .idx button:focus-visible { outline-offset: -4px !important; }
 @media (hover: hover) { .tb-v:not([aria-pressed="true"]):hover, .tb-gs button:not([aria-pressed="true"]):hover, .tb-f button:hover { background: #1b1812; color: var(--px-head); } .idx button:not([aria-current]):hover { color: var(--px-head); } }
+
+/* ── 還不知道櫃子裡有什麼：一句話加空的格子，格子跟封面一樣大，東西到了不會跳 ── */
+.say-w { margin: 0; height: 44px; display: flex; align-items: center; font-size: var(--t2); color: var(--gray); } .is-wait .cv { margin-bottom: 88px; }

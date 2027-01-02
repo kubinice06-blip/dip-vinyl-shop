@@ -121,7 +121,7 @@
 
   // ── 正在放的那張換金色（is-on）、有 .lp-obi 的套上側標；書背那條也變金色。認的是 <article data-id="編號">，不管是哪一組畫的 ──
   function marks() {
-    const id = P.x && P.st ? P.x.id : ''; $$('article[data-id].is-on').forEach(e => { if (e.dataset.id !== id) { e.classList.remove('is-on'); const o = $('.lp-obi', e); if (o) o.innerHTML = ''; } }); $$('.sp .on').forEach(e => { if (e.dataset.s !== id) e.classList.remove('on'); });
+    const id = P.x && P.st ? P.x.id : ''; $$('article[data-id].is-on').forEach(e => { if (e.dataset.id !== id) { e.classList.remove('is-on'); const o = $('.lp-obi', e), x = H.get(e.dataset.id), t = x && H.tagOf(x); if (o) o.innerHTML = t ? H.obi(t) : ''; } }); $$('.sp .on').forEach(e => { if (e.dataset.s !== id) e.classList.remove('on'); });
     if (!id) return; $$(`article[data-id="${id}"]`).forEach(e => { e.classList.add('is-on'); const o = $('.lp-obi', e), t = H.tagOf(P.x), b = o && $('b', o); if (b) b.textContent = t.text; else if (o) o.innerHTML = H.obi(t); }); $$(`.sp [data-s="${id}"]`).forEach(e => e.classList.add('on'));
   }
   const units = f => [dock, mini, side].forEach(u => u && f(u));
