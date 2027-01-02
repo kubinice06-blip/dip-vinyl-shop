@@ -24,7 +24,7 @@
 <script>
 /* 每個畫面一組檔：一個名字＝css/名字.css ＋ js/名字.js，缺哪個就略過。載完全部才開始。
    shelf 唱片櫃　deck 唱盤機　open 打開一張　sky 星圖　find 搜尋篩選選平台　mine 訪客空櫃想要紀錄　lists 多選清單匯入匯出　edge 專輯頁分享圖猜 */
-const PARTS = ['shelf', 'deck', 'open', 'sky', 'find', 'mine', 'lists', 'edge'], V = 9;
+const PARTS = ['shelf', 'deck', 'open', 'sky', 'find', 'mine', 'lists', 'edge'], V = 10;
 Promise.all(PARTS.flatMap(n => [
   Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `css/${n}.css?v=${V}` }),
   Object.assign(document.createElement('script'), { src: `js/${n}.js?v=${V}`, async: false }),

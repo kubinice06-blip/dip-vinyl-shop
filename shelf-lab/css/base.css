@@ -1,7 +1,7 @@
 /* 唱片櫃設計稿：共用元件，全部照站上的像素風（/dip-pixel.css 的變數與框）。
    一格＝2px：框線、圖示、書背、機器都是 2 的倍數。字級 --t1 12／--t2 16／--t3 20／--t4 24，不用粗體。
    字型（店主 2027-01-01：「字不要都像素 規則跟內文一樣」）：要讀的、要按的全部是思源黑體（--mono 在這頁已經換成 --read）。
-   點陣字（--pxf）只剩：24px 的頁標題、唱盤機的燈牌與秒數、價格標籤。
+   點陣字（--pxf）只剩：唱盤機的燈牌與秒數、價格標籤（頁標題 2027-01-02 店主：「你的收藏四個字不要用像素字」）。
    思源黑體的 g、p、y 會垂到基線下面：會截斷的字（overflow: hidden），16px 的行高至少 22、12–13px 的至少 18，不然尾巴會被切掉。
    顏色：片名 --px-head、藝人重點 --px-hot、其他 --gray、不能按的 #837a5f。金色只給「現在」：現在選的、正在放的。 */
 :root { --gx: 12px; --lab: 0px; --dock: 0px; --stick: calc(var(--lab) + var(--top-h)); --obi: #e9e2c8; --bk: #060609; --obi-lo: #b9ad85; }
@@ -13,7 +13,7 @@ body.game-page { --pxf: 'Cubic 11', 'Dip Px', 'PingFang TC', 'Noto Sans TC', 'Mi
 body.game-page::before { content: ''; position: fixed; inset: 0; z-index: -1; background: #060609 var(--stars) 0 0; }      /* 星點從左邊算起：置中的話，捲軸一出現一消失整片就往旁邊跳 */
 body:not(.ready) #page { visibility: hidden; }
 body.has-nav { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + var(--dock)); }
-body.game-page :is(.view-title, .tt-tag, .tt-sec, .price-tag, .pxt) { font-family: var(--pxf); }
+body.game-page :is(.tt-tag, .tt-sec, .price-tag, .pxt) { font-family: var(--pxf); }
 button, input, textarea { font-family: inherit; letter-spacing: 0; }
 button { background: none; border: 0; cursor: pointer; text-align: inherit; color: inherit; font-size: inherit; }
 #page a, .lay a, .tt a, .tst a { color: inherit; text-decoration: none; }
