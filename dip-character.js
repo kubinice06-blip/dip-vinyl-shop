@@ -14,8 +14,8 @@
   var MARK = 'dipPreviewSession';
   if(!/^[a-z0-9-]+\.dip-vinyl-shop\.pages\.dev$/i.test(location.hostname)) return;
   function wipe(){
-    try{                                             // 購物車與抽卡紀錄不是遊戲進度，留著
-      var keep = ['dipCart_v1','dip_history'].map(function(k){ return [k, localStorage.getItem(k)]; });
+    try{                                             // 購物車、抽卡紀錄、訪客的唱片櫃不是遊戲進度，留著
+      var keep = ['dipCart_v1','dip_history','dip_guest_shelf_v1'].map(function(k){ return [k, localStorage.getItem(k)]; });
       localStorage.clear();
       keep.forEach(function(x){ if(x[1] !== null) localStorage.setItem(x[0], x[1]); });
     }catch(e){}

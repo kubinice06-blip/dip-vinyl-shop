@@ -83,7 +83,7 @@ body.has-nav { padding-bottom: calc(var(--tab-h) + env(safe-area-inset-bottom));
   .nav-ico { display: none; }
   .nav-item.on::before { top: auto; bottom: 0; left: 8px; right: 8px; }
 }
-/* 你的收藏的三個子分頁：唱片櫃與抽卡紀錄在 index.html，音樂地圖是另一份文件，三邊共用這一段 */
+/* 你的收藏的三個子分頁：唱片櫃、抽卡紀錄、星圖，都在 /shelf/（顏色與版面由 shelf/css/base.css 接手） */
 .mine-head, .mine-head * { box-sizing: border-box; }
 .mine-head { max-width: 1248px; margin: 0 auto; padding-top: 20px; color: #111; font-family: var(--nav-font); line-height: 1.6; letter-spacing: 0; }
 .mine-head .view-title { margin: 0; padding: 0 var(--pad, 16px); font-size: 20px; line-height: 1.4; font-weight: 700; }

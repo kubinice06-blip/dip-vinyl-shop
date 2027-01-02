@@ -587,10 +587,10 @@
 
 <script src="card-preview-status.js?v=2"></script>
 <script src="dip-player.js?v=61"></script>
-<script src="dip-bandcamp.js?v=1"></script>
+<script src="dip-bandcamp.js?v=2"></script>
 <script src="dip-cover.js?v=2"></script>
 <script src="dip-draw-anim.js?v=7"></script>
-<script src="dip-character.js?v=2"></script>
+<script src="dip-character.js?v=3"></script>
 <script>
   // 序章捏的角色跟著來：名牌換成像素小人＋名字＋耳朵（沒角色就維持「你 · 黑膠玩家」）
   (function(){
@@ -775,9 +775,8 @@ async function addMapCredit(tags){
   if(!currentUser) return false;
   const valid=validMapGenres(tags);
   const value={musicMap:{albums:increment(1),untagged:increment(valid.length?0:1),updatedAt:Date.now()}};
-  const mergeFields=['musicMap.albums','musicMap.untagged','musicMap.updatedAt',...valid.map(id=>`musicMap.credits.${id}`)];
   if(valid.length)value.musicMap.credits=Object.fromEntries(valid.map(id=>[id,increment(1)]));
-  try{await setDoc(doc(db,'users',currentUser.uid),value,{mergeFields});return true;}catch(e){return false;}
+  try{await setDoc(doc(db,'users',currentUser.uid),value,{merge:true});return true;}catch(e){return false;}   // 不能用 mergeFields：會先把舊的張數清掉再加一，永遠是 1
 }
 
 // ───────── 封測開關（未來正式開放：poOpponent 設 false 即移除「與 Po 對戰」；minDeck 設 10 即需 10 張才能打）─────────
@@ -1994,7 +1993,7 @@ async function showLobby(){
   document.getElementById('lobbyRec').innerHTML = lobbyRecHtml();
   document.getElementById('oppList').innerHTML = oppListHtml();
   const inBtn=document.getElementById('lobIn'); if(inBtn) inBtn.addEventListener('click', ()=>signInWithPopup(auth, googleProvider).catch(e=>{ const t=DipChar.loginFail(e), s=document.querySelector('#lobbyAuth .au-info span'); if(t && s) s.textContent=t; }));
-  const outBtn=document.getElementById('lobOut'); if(outBtn) outBtn.addEventListener('click', ()=>signOut(auth));
+  const outBtn=document.getElementById('lobOut'); if(outBtn) outBtn.addEventListener('click', ()=>{ try{ localStorage.removeItem('dip_shelf_cache_v1'); localStorage.setItem('dip_shelf_in','0'); }catch(e){} signOut(auth); });   // 唱片櫃記在這台裝置的那份一起清掉，下一個人才不會先看到
   document.querySelectorAll('#oppList .opp').forEach(b=>b.addEventListener('click', ()=>startMatch(b.dataset.opp)));
   document.getElementById('lobby').classList.add('show');
 }

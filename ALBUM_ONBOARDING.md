@@ -540,6 +540,19 @@ node scripts/verify-album-onboarding.mjs <manifest.json> --published
 但**改過封面或介紹的卡**，星圖上的縮圖與那句會停在舊的。上架或改完一批後照 `batch-progress/tune-lab/fly-record.mjs` 開頭的步驟重跑
 （只讀 Firestore／KV，不寫），小批可以攢著一起跑。
 
+### 10.6 唱片櫃的串流直連與書背顏色（2027-01-02 起）
+
+上架或補完串流連結之後，跑 `node scripts/export-stream-links.mjs`，再跑 `node scripts/build-cover-tones.mjs`（都只讀 KV，合計約一分鐘），
+把 `data/spotify-ids.json`、`data/bandcamp-links.json`、`data/cover-tones.json` 跟這一批一起提交，唱片櫃的「去聽」才會直接開到那張專輯、書背才有自己的顏色。
+沒跑也不會壞：那幾張的「去聽」會變成搜尋，書背用原本的土黃；小批可以攢著一起跑。
+
+Apple 一律連台灣商店：試聽索引（`data/apple-audio-runtime-v1.json`）更新之後，跑 `node scripts/build-apple-tw.mjs`，問台灣有沒有這幾張，把 `data/apple-tw.json` 一起提交。
+不用金鑰，只查沒查過的編號，平常一分鐘內；沒跑的話，從外國商店對到的那幾張先變成搜尋。
+
+Bandcamp 開到現場版、混音版、續集的不收（`dip-bandcamp.js` 的 `other`，探索頁跟唱片櫃同一條規則）。新上架的若被誤擋或漏擋，在那支檔案開頭的兩份名單各加一行。
+
+把卡移出卡池時，`data/pool-removed.json` 與 `data/pool-removed-rows.json`（原本在 `seed_cards.json` 的那一列，整列搬過去）兩個檔都要加：收過那張的人，唱片櫃裡的年份、曲風、去聽都從這裡來。少一邊，`scripts/shelf-data.test.mjs` 會不過。
+
 ### 11. 藝人介紹（2026-10-13 店主指示：新增專輯要同時新增藝人介紹）
 
 1. 列出本批卡的藝人鍵（卡池藝人欄 NFC → trim → 小寫），扣掉 `data/artist-intros/*.json` 已有的、

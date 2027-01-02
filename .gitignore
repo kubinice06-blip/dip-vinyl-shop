@@ -33,6 +33,9 @@ data/covers-cache.json
 # 頻率光譜的小表：部署時由 scripts/build-tune-page.mjs 產生；本機試跑的產物不進版控
 tune/t/
 
+# 唱片櫃的資料檔：部署時由 scripts/build-shelf-data.mjs 產生；本機試跑的產物不進版控
+shelf/data/
+
 # 簡介補資料重寫的維基底稿（可用 wiki 工具重抓）
 batch-progress/desc-plain-20261224/r/work/
 batch-progress/desc-plain-20261224/s2/in/

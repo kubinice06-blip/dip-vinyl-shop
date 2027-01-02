@@ -1,5 +1,29 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b → main，PR #828）｜唱片櫃一到三期上線：/shelf/
+
+- 店主看過設計稿：「可以 進下一階段」。規劃書一到三期做成正式頁 `/shelf/`（唱片櫃、抽卡紀錄、星圖三個分頁），舊的 `/collection`、`/history`、`/music-map` 轉過來。四到七期沒做，畫面上不露出入口；定案的設計稿留在 git 歷史 `3401cb94e` 的 `shelf-lab/`。
+- **每張都能收**：五種玩法的結果頁、搜尋、店內挖寶、分享連結打開的專輯頁都有「收進唱片櫃」（在串流鈕正下方）。同一次抽卡只算一次，再抽到才多一顆「＋1」。沒登入也能收，存在這台裝置，上限 300 張，登入時併進會員的櫃子。
+- **一鍵去聽**：唱片櫃裡選一個平台，按下去直接開那張專輯；探索時四顆串流鈕照舊。Spotify 20,011 張、Apple 19,298 張（一律台灣商店，逐張問過）、Bandcamp 1,652 張（拿掉 117 張開到現場版、續集、合輯的，探索頁同一條規則）；沒有直連的開該平台的搜尋。
+- **Apple 網址一定要帶專輯名稱**：`/tw/album/<台灣版名稱>/<編號>`。只帶編號在電腦上會轉過去，iPhone 的 App 不跟轉址、停在首頁（2026-10-01 店主實測過，這次差點又犯）。台灣版名稱跟索引不一樣的 6 張記在 `data/apple-tw.json` 的 `slug`。
+- **Apple 連到套裝的改掉**（首頁與唱片櫃一起好）：Thriller、Ziggy Stardust、"Heroes"、Giant Steps、Let It Bleed、Californication 等 51 張原本開到幾十到兩百多首的套裝，改指單張；35 張台灣找不到單張的標 `previewOnly`（試聽照放、不給直連）。其中 4 張試聽也放錯專輯的歌，一併換掉：James Brown《Live at the Apollo, Volume II》、Millie Jackson《Still Caught Up》、Bobby Womack《The Poet II》、Betty Wright《Betty Wright》。
+- **資料**：收藏還是 `collections/{uid}/cards/{cardId}`，只加欄位（`source`、`note`、`drawId`、`lastObtainedAt`），Firestore 規則不用改。首頁與唱片櫃共用 `dip-shelf-store.js`。
+  - 張數一律 `setDoc(..., { merge: true })`。`mergeFields` 搭 `increment` 會先清成 0 再加，以前對戰、品味試煉收一張，會員的張數就被洗成 1；四處都改了。
+  - 斷線時套件會拿「自己排隊中的那幾筆」當答案，整櫃會變空的。讀到 `metadata.fromCache` 一律當作沒連上。
+  - 抽卡券、新手禮跟收卡是同一筆交易，兩個分頁同時按只有一邊抽得到。
+- **卡池資料** `shelf/data/`（pool.bin、spotify.bin、apple.txt、bandcamp.json）不進 repo，部署時 `scripts/build-shelf-data.mjs` 產生，四個檔要同一次產的才對得起來。已移出卡池的 1,053 張也在裡面（`data/pool-removed-rows.json`），收過的人看得到年份、曲風、去聽；**以後移出卡，`pool-removed.json` 跟 `pool-removed-rows.json` 兩個檔都要加**。
+- **上架後的例行步驟多兩個**（`ALBUM_ONBOARDING.md` §10.6）：`export-stream-links.mjs`、`build-cover-tones.mjs`；試聽索引更新過再跑 `build-apple-tw.mjs`。沒跑不會壞，那幾張的「去聽」先變成搜尋。
+- **部署多一道檢查**：`scripts/check-page-scripts.mjs`，寫在 HTML 裡的程式語法有錯就不部署（這次一句註解放錯位置，對戰頁整頁打不開，推上預覽站才發現）。
+- 主要檔案：`shelf/`（`js/README.txt` 寫元件怎麼用）、`dip-shelf-store.js`、`index.html`、`site.css`、`dip-nav.js`、`battle.html`、`roguelike.html`、`dip-character.js`、`dip-bandcamp.js`、`dip-tune-fly.js`、`sw.js`、`_redirects`、`functions/w/[[path]].js`、`data/{spotify-ids,bandcamp-links,cover-tones,apple-tw,pool-removed-rows}.json`、`scripts/{build-shelf-data,build-apple-tw,export-stream-links,build-cover-tones,check-page-scripts,pages-build}`、`COLLECTION_PLAN.md`。
+- 驗證：`scripts/shelf-store.test.mjs` 27 項、`scripts/shelf-data.test.mjs` 5 項、`check-page-scripts.mjs`（33 頁 35 段）全過。官方 Firestore 模擬器跑過收、刪、跨裝置、兩分頁同時抽、斷線再試；預覽站實測每一頁、舊網址轉址、試聽換首、首頁一路按上一頁不重抽、離線重新整理。Apple 網址用 iPhone 的瀏覽器標頭抽 39 張，全部 200、沒有轉址。
+- 沒測到、要店主試：真帳號收一張／拿掉／換手機看；IG、LINE 裡點開登入說明；真手機的聲音。沒人用但沒刪的舊檔：`music-map-widget.js`、`starmap-lab.html`、四張舊招牌圖。
+
+## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b，設計稿 PR #828，還沒合併）｜唱片櫃設計稿：頁標題改成黑體
+
+- 店主：「你的收藏四個字不要用像素字」。設計稿的頁標題（「你的收藏」與搜尋頁的「搜尋專輯」）改成跟內文一樣的黑體；點陣字只剩唱盤機的燈牌與秒數、價格標籤。正式站的「你的收藏」本來就不是點陣字，沒動。
+- 檔案：`shelf-lab/css/base.css`、`shelf-lab/index.html`（V=10）、`COLLECTION_PLAN.md`。設計稿的 PR 從 #825 換成 #828（內容一樣，中間為了先上 logo 重開）。
+- 驗證：320／390／1440 寬截圖看過，標題跟右邊的按鈕、分頁對齊。
+
 ## 2027-01-02｜dip-vinyl-shop（分支 claude/media-gaps-20261223 → main）｜補 Spotify 連結 w94、w95：新增 126 張
 
 - 純文字搜尋 565 張，用曲目與秒數核對，逐張看過 209 張，收 126 張寫進 KV，讀回全數相符。Spotify 缺口 3,398 → **3,272**。

@@ -3,14 +3,15 @@
 // service worker 只負責「離線時的後備」與靜態資源快取。
 // Firestore / Firebase SDK / 字型等跨網域請求一律不攔截，直接走網路。
 
-const VERSION = 'v6';
+const VERSION = 'v7';
 const CACHE = `dip-song-${VERSION}`;
 
 // 程式碼與資料一律「網路優先」：舊版的 stale-while-revalidate 會在部署後
 // 先回舊檔、背景才更新，等於使用者這一趟跑的是上一版的 JS——
 // 2026-07-27 追查「抽牌沒聲音的修正沒生效」就是卡在這裡（手機上的
 // dip-player.js?v=31 一直是舊的）。圖片／字型這類不影響行為的才留快取優先。
-const NETWORK_FIRST = /\.(js|css|json)(\?|$)/i;
+// 2027-01-02 加 .bin、.txt：唱片櫃的卡池檔跟 Spotify、Apple 直連檔是一組，一新一舊就對不起來。
+const NETWORK_FIRST = /\.(js|css|json|bin|txt)(\?|$)/i;
 
 // 只預快取「外殼」與離線後備所需的同源靜態檔。
 // 2026-12-23 瘦身：原本第一次來的人背景要多抓 1.9 MB（首頁抓兩份、頁面用不到的圖示四張）。
@@ -67,9 +68,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          // 只存首頁與 /tune/（首頁的另一份，標題與分享預覽不同）。原本不管開哪一頁都存成首頁，
+          // 只存首頁、/tune/（首頁的另一份，標題與分享預覽不同）、唱片櫃。原本不管開哪一頁都存成首頁，
           // 開過對戰頁或打錯網址之後，離線時首頁就變成那一頁。
-          const key = /^\/(index\.html)?$/.test(url.pathname) ? '/' : url.pathname.startsWith('/tune') ? '/tune/' : null;
+          const key = /^\/(index\.html)?$/.test(url.pathname) ? '/' : url.pathname.startsWith('/tune') ? '/tune/' : /^\/shelf\/?(index\.html)?$/.test(url.pathname) ? '/shelf/' : null;
           if (key && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(key, copy)); }
           return res;
         })

@@ -43,8 +43,8 @@ https://:version.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 /starmap-lab*
   X-Robots-Tag: noindex, nofollow
-/shelf-lab/*
-  X-Robots-Tag: noindex, nofollow
+/shelf/*
+  X-Robots-Tag: noindex
 /apple-test*
   X-Robots-Tag: noindex, nofollow
 /data/shop/print/*

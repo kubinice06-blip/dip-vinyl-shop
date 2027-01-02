@@ -1,0 +1,89 @@
+/* 空的唱片櫃、訪客、登入併進來、連不上、抽卡紀錄、抽卡券。class 都是 mi- 開頭 */
+.mi-h { font-size: var(--t3); line-height: 28px; color: var(--px-head); }
+
+/* ── 一條框：訪客、正在併、連不上都接在工具表最上面，同一個框。訪客那條多一個 mi-g（base.css 看到它就收起登出） ── */
+.mi-b { --pl: var(--px-line); display: flex; align-items: stretch; margin: 2px 2px 0; min-height: 46px; background: #1b1812; border-bottom: 2px solid var(--px-low); box-shadow: 0 -2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); }
+.mi-b p { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding: 4px 0 4px 12px; font-size: var(--t2); line-height: 20px; color: var(--black); white-space: nowrap; } .mi-b p i { display: none; } .mi-b small { font-size: var(--t1); line-height: 16px; color: var(--gray); }
+.mi-b button { flex: none; padding: 0 12px; border-left: 2px solid var(--px-low); font-size: var(--t2); color: var(--px-head); } .mi-b button:focus-visible { outline-offset: -6px !important; } .mi-b button:disabled, .mi-old .lnk:disabled { color: #837a5f; cursor: default; }
+[data-slot]:has(.mi-b) + .tb-a { margin-top: 0; box-shadow: -2px 0 var(--pl), 2px 0 var(--pl); }
+/* 雲端那份還沒讀到：櫃子暫時是 0 張，工具表先收起來，不要讓人以為東西不見了 */
+.mi-b.is-only { margin-bottom: 14px; border-bottom: 0; box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); } [data-slot]:has(.is-only) ~ :is(.tb-a, .tb-g, .tb-f) { display: none; }
+@media (max-width: 340px) { .mi-b p { padding-left: 8px; } .mi-b button { padding: 0 6px; font-size: var(--t1); } }
+@media (min-width: 900px) { .mi-b p { flex-direction: row; align-items: center; justify-content: flex-start; padding-left: 14px; } .mi-b p i { display: inline; } .mi-b small { font-size: var(--t2); } .mi-b button { padding: 0 20px; } }
+
+/* 抽卡券、新手禮：同一條，自己一個框 */
+.mi-tk { align-items: center; margin: 2px 2px 16px; border-bottom: 0; box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); } .mi-tk > .px { margin-left: 12px; color: #e9e2c8; } .mi-tk button { align-self: stretch; padding: 0 18px; } .mi-ps:empty { display: none; } .mi-e .mi-tk { margin-top: 14px; }
+
+/* 有收藏的會員：接在工具表上面，跟訪客那條同一個框 */
+.mi-tj > .px { align-self: center; flex: none; margin-left: 12px; color: #e9e2c8; }
+
+/* 連不上，這台裝置也沒有記得的：擺在唱片櫃的位置，工具表先收起來 */
+.mi-lost { padding: 20px 0 32px; } .mi-lost .read { margin-bottom: 16px; } [data-slot]:has(.mi-lost) ~ * { display: none !important; } body:has(.v-shelf:not([hidden]) :is(.mi-lost, .is-only)) .mh-a { display: none; } .sh:has(:is(.mi-lost, .is-only, .say-w)) .tt-side [data-any] { opacity: .4; pointer-events: none; }
+
+/* ── 提醒、收滿：封面在左、話在右 ── */
+.mi-say { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; padding: 20px 16px 16px; } .mi-say .read { line-height: 1.7; overflow-wrap: anywhere; } .mi-say .read p + p { margin-top: 8px; } .mi-big { position: relative; align-self: start; }
+.mi-once { padding: 0 16px 16px; font-size: var(--t1); line-height: 16px; color: var(--gray); }
+/* 併進來：書背一條一條放進去 */
+.mi-done { padding: 20px 16px 16px; } .mi-drop { margin-top: 12px; } .mi-done .sec { margin: 14px 0 8px; } .mi-sub { margin-top: 10px; font: 400 1rem/1.7 var(--read); color: #f1ebd6; overflow-wrap: anywhere; }
+.mi-dup { display: grid; grid-template-columns: repeat(5, 64px); justify-content: space-between; }
+.mi-drop g { animation: mi-drop .12s steps(3, end) both; animation-delay: calc(var(--i, 0) * 8ms); } @keyframes mi-drop { from { transform: translateY(-9px); visibility: hidden; } }
+@media (max-width: 374px) { .mi-dup { grid-template-columns: repeat(5, 52px); } }
+/* 在別的 App 裡面開的 */
+.mi-app { padding: 16px; line-height: 1.7; } .mi-app p + p { margin-top: 8px; } .mi-url { color: var(--px-hot); user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; } .lay-in:has(.mi-app) textarea { position: absolute; opacity: 0; pointer-events: none; }
+
+/* ── 空的唱片櫃 ── */
+.mi-e { padding: 12px var(--pad) 32px; } .mi-m { position: relative; height: 200px; } .mi-m canvas { position: absolute; left: 0; top: 0; } .mi-wn { display: none; }
+.mi-pl { position: absolute; display: flex; align-items: center; justify-content: center; font-size: var(--t1); line-height: 12px; color: #1a0b00; } .mi-pl[hidden] { display: none; }
+.mi-h, .mi-e2 > .read, .mi-lost .read, .mi-nt, .mi-old { background: var(--bk); box-shadow: -6px 0 var(--bk), 6px 0 var(--bk); }
+.mi-e2 .mi-h { margin-top: 20px; } .mi-e2 > .read { padding-top: 2px; }
+.mi-ro { margin-top: 16px; display: grid; gap: 12px; }
+/* 虛線只留給空著的位子；能按的入口是實線框 */
+.mi-slot { --d: repeating-linear-gradient(90deg, var(--px-line) 0 4px, transparent 4px 8px); --e: repeating-linear-gradient(var(--px-line) 0 4px, transparent 4px 8px); background: var(--d) 0 0/100% 2px no-repeat, var(--d) 0 100%/100% 2px no-repeat, var(--e) 0 0/2px 100% no-repeat, var(--e) 100% 0/2px 100% no-repeat; background-color: #060609; }
+.mi-rd { --pl: var(--px-line); display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 14px; width: calc(100% - 4px); margin: 2px; min-height: 62px; padding: 0 14px; background: var(--px-card); box-shadow: 0 -2px var(--pl), 0 2px var(--pl), -2px 0 var(--pl), 2px 0 var(--pl); } .mi-rd:active { transform: translateY(2px); }
+.mi-rd i { color: #0d0c11; } .mi-rd i svg { display: block; filter: drop-shadow(1px 0 #e9e2c8) drop-shadow(-1px 0 #e9e2c8) drop-shadow(0 1px #e9e2c8) drop-shadow(0 -1px #e9e2c8); } .mi-rd i svg + svg { display: none; } .mi-rd:last-child i { color: #e9e2c8; } .mi-rd:last-child i svg { filter: none; }
+.mi-rd b { display: block; font-size: var(--t2); line-height: 24px; color: var(--px-head); } .mi-rd small { display: block; font-size: var(--t1); line-height: 16px; color: var(--gray); } .mi-rd > .px { color: var(--px-line); }
+/* 第一條路是主要的一步：米白，跟主鈕同一種 */
+#page .mi-rd:first-child { background: #e9e2c8; color: var(--px-dark); box-shadow: 0 -2px #e9e2c8, 0 2px #b9ad85, -2px 0 #e9e2c8, 2px 0 #e9e2c8, inset 0 -3px #b9ad85; } .mi-rd:first-child i svg { filter: none; } .mi-rd:first-child b { color: var(--px-dark); } .mi-rd:first-child small { color: #5d5439; } .mi-rd:first-child > .px { color: #6b5f3c; }
+.mi-old { display: flex; align-items: center; margin-top: 12px; font-size: var(--t2); color: var(--gray); } .mi-old .lnk { color: var(--black); } .mi-old[hidden] { display: none; }
+
+/* ── 抽卡紀錄 ── */
+.mi-h2 { padding: 12px var(--pad) 32px; } .mi-hl { display: none; } .mi-hr .sec { margin: 16px 0 0; } .mi-hr section + section .sec { margin-top: 20px; } .mi-h2.is-no { padding-bottom: 0; } .mi-h2.is-no .mi-tk { margin-bottom: 0; }
+.mi-cv { display: block; width: 100%; } .mi-tx { display: block; width: 100%; min-width: 0; min-height: 44px; }
+.mi-al { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t2); line-height: 24px; color: var(--px-head); } .mi-by { display: flex; font-size: var(--t1); line-height: 18px; color: var(--gray); } .mi-by > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.mi-cv, .mi-dup, .mi-big) .cv-b { align-items: safe center; padding: 6px; font-size: var(--t1); line-height: 16px; } .mi-big .cv-b { padding-left: 34px; }      /* 小封面抓不到圖：片名用小字才放得下，再放不下就從頭寫 */
+.mi-d { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-rows: auto 28px; gap: 0 12px; align-items: center; padding: 10px 0; background: var(--bk); box-shadow: -6px 0 var(--bk), 6px 0 var(--bk); } .mi-d + .mi-d { border-top: 2px solid var(--px-low); } .mi-d .mi-cv { grid-row: 1 / 3; align-self: start; } .mi-d .mi-tx { align-self: start; } .mi-d .mi-src { grid-column: 2; grid-row: 2; align-self: end; } .mi-act { grid-column: 3; grid-row: 1 / 3; } .mi-yr { display: none; }
+.mi-d.is-on .mi-al { color: var(--px-hot); } .mi-d.is-on .cv::after { padding: 0; animation: none; background: none; box-shadow: inset 0 0 0 4px var(--px-hot); }
+.mi-src { display: flex; align-items: center; gap: 8px; font-size: var(--t1); line-height: 16px; color: var(--gray); white-space: nowrap; } .mi-src i { display: grid; margin-left: -2px; color: #e9e2c8; } .mi-src small { font-size: inherit; }
+.mi-ok, #page .mi-ok { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: var(--t2); line-height: 24px; white-space: nowrap; color: var(--gray); } .mi-ok .px { color: var(--px-line); }
+.mi-get { min-height: 44px; padding: 0 10px; } .mi-get u { text-decoration: none; } .mi-get s { display: none; } .mi-act .mi-ok { padding-right: 2px; }
+.mi-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin-top: 16px; background: var(--bk); font-size: var(--t1); line-height: 16px; color: var(--gray); } .mi-end .lnk { color: var(--black); }
+/* 還沒有紀錄：空位與一句話排一列 */
+.mi-none { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px var(--pad) 32px; } .mi-slot { display: grid; place-items: center; width: 116px; height: 116px; color: var(--px-line); }
+.mi-nt .read { margin-top: 4px; line-height: 1.7; } .mi-two { grid-column: 1 / -1; display: grid; } #page .mi-two .btn-k { color: var(--px-dark); }
+.mi-say .read p, .mi-nt .read, .mi-sub, .mi-app p { text-wrap: pretty; }
+
+@media (max-width: 374px) {
+  .mi-none { grid-template-columns: 84px minmax(0, 1fr); gap: 16px 12px; align-items: start; } .mi-slot { width: 84px; height: 84px; }
+  .mi-d .mi-al { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 22px; overflow-wrap: anywhere; } .mi-src small, .mi-get u { display: none; } .mi-get s { display: inline; text-decoration: none; }
+  .mi-say { grid-template-columns: 112px minmax(0, 1fr); gap: 12px; }
+}
+@media (max-width: 899px) { [data-who="guest"] .mi-h2:not(.is-no) { padding-bottom: 72px; } }      /* 訪客沒有頁尾的登出，留給提示條 */
+@media (max-width: 374px) { .mi-h2:not(.is-no) { padding-bottom: 56px; } [data-who="guest"] .mi-h2:not(.is-no) { padding-bottom: 112px; } }      /* 提示條在這個寬度是兩行 */
+@media (min-width: 600px) and (max-width: 899px) { .mi-dup { justify-content: start; gap: 12px; } .mi-none { grid-template-columns: 116px minmax(0, 1fr) auto; } .mi-two { grid-column: 3; } }
+@media (min-width: 900px) {
+  .mi-e, .mi-h2 { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 34px; align-items: start; padding-top: 24px; padding-bottom: 48px; }
+  .mi-m { height: 374px; } .mi-wn { position: absolute; left: 30px; top: 280px; width: 236px; height: 70px; display: flex; align-items: center; font-size: var(--t2); line-height: 24px; color: var(--black); }
+  .mi-e2 .mi-h { margin-top: 0; } .mi-ro { grid-template-columns: repeat(3, 1fr); gap: 20px; } .mi-rd { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; align-items: end; height: 232px; padding: 18px 18px 14px; } .mi-rd i { grid-column: 1 / -1; align-self: start; } .mi-rd i svg { display: none; } .mi-rd i svg + svg { display: block; } .mi-rd > .px { margin-bottom: 4px; }
+  .mi-rd b { font-size: var(--t3); line-height: 28px; } .mi-rd small { margin-top: 4px; font-size: var(--t2); line-height: 24px; } #page .mi-rd:first-child { background: linear-gradient(#e9e2c8 0 0) 0 100%/100% 80px no-repeat var(--px-card); } #page .mi-rd:first-child:hover { background: linear-gradient(#fff3c8 0 0) 0 100%/100% 80px no-repeat var(--px-card); }
+  .mi-rd:first-child i svg { filter: drop-shadow(1px 0 #e9e2c8) drop-shadow(-1px 0 #e9e2c8) drop-shadow(0 1px #e9e2c8) drop-shadow(0 -1px #e9e2c8); }
+  .mi-lost { padding-top: 0; } .mi-hr .sec { margin-top: 0; } .mi-none { grid-template-columns: 116px auto auto; justify-content: start; gap: 24px; padding-top: 24px; } .mi-nt { max-width: 560px; } .mi-two { grid-column: 3; margin-left: 24px; }
+  .mi-tk { margin-bottom: 20px; } .mi-e .mi-tk { margin: 2px 2px 24px; } .mi-h2.is-no { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
+  .mi-hl { display: block; position: sticky; top: calc(var(--stick) + 24px); max-height: calc(100vh - var(--stick) - 48px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #5f5439 transparent; }
+  .mi-hl .idx b { min-width: 86px; white-space: nowrap; } .mi-hr > .seg-b { width: 296px; } .mi-hr > div > section .sec { margin-top: 20px; } .mi-hr section + section .sec { margin-top: 32px; }
+}
+@media (min-width: 900px) and (max-width: 1179px) { .mi-e, .mi-h2 { gap: 24px; } .mi-rd small { text-wrap: balance; } #page .mi-rd:first-child, #page .mi-rd:first-child:hover { background-size: 100% 106px; } }      /* 這個寬度小字會折成兩行，米白那塊要高一點 */
+@media (min-width: 1180px) {      /* 一張一行，欄位對齊 */
+  .mi-d { grid-template-columns: 64px minmax(0, 1fr) 48px 196px 116px; grid-template-rows: auto; column-gap: 20px; padding: 12px 0; } .mi-d .mi-cv { grid-row: 1; align-self: center; } .mi-d .mi-tx { grid-column: 2; grid-row: 1; align-self: center; margin: 0; } .mi-yr { display: block; grid-column: 3; grid-row: 1; font-size: var(--t1); color: var(--gray); } .mi-d .mi-src { grid-column: 4; grid-row: 1; align-self: center; gap: 12px; } .mi-src span { font-size: var(--t2); color: var(--black); } .mi-src small { margin-left: auto; } .mi-act { grid-column: 5; grid-row: 1; justify-self: end; }
+}
+@media (hover: hover) and (max-width: 899px) { #page .mi-rd:first-child:hover { background: #fff3c8; } }
+@media (hover: hover) { .mi-ok:hover, .mi-b button:not(:disabled):hover { color: var(--px-head); } .mi-tx:hover .mi-al { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .mi-rd:not(:first-child):hover { --pl: #fff3c8; background: #1b1812; } .mi-cv:hover .cv:not(.ap)::after { box-shadow: inset 0 0 0 4px #e9e2c8; } }

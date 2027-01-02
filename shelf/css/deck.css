@@ -1,0 +1,38 @@
+/* 唱盤機：機殼與唱盤是畫布（turntable.js），字與鍵疊在上面。位置由 deck.js 算，都是 2px 一格 */
+.tt { position: relative; color: var(--black); font-family: var(--mono); user-select: none; -webkit-user-select: none; }
+.tt canvas { position: absolute; left: 0; top: 0; display: block; }
+.tt-tag { position: absolute; display: flex; align-items: center; justify-content: center; color: #1a0b00; font-size: var(--t1); line-height: 12px; white-space: nowrap; }
+.tt-sec { position: absolute; display: flex; align-items: center; justify-content: flex-end; gap: 8px; color: #8d9478; font-size: var(--t1); line-height: 12px; white-space: nowrap; }
+.tt-sec b { color: #ffb753; } .tt-led { width: 10px; height: 6px; background: #5b5d4a; box-shadow: 0 -2px #07080d, 0 2px #07080d, -2px 0 #07080d, 2px 0 #07080d; } .is-go .tt-led { background: #fde583; } .is-wait .tt-led { background: #ffb753; animation: tt-blink .6s steps(2, jump-none) infinite; } @keyframes tt-blink { from { background: #ffb753; } to { background: #5b5d4a; } }
+.tt-win { position: absolute; overflow: hidden; display: flex; flex-direction: column; }
+.tt-win.is-idle { justify-content: center; }
+.tt-al { flex: none; font-size: var(--t2); line-height: 24px; color: var(--px-hot); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.tt-ar { flex: none; font-size: var(--t1); line-height: 18px; color: var(--gray); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .tt-ar.is-ask { color: #ffb753; } .tt-say { font-size: var(--t2); line-height: 24px; color: var(--black); }
+/* 30 格，一格一秒 */
+.tt-bar { flex: none; margin-top: auto; --p: 6px; --d: 4px; position: relative; width: calc(var(--p) * 30 - 2px); height: 8px; background: repeating-linear-gradient(90deg, #2b2f35 0 var(--d), transparent var(--d) var(--p)); }
+.tt-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--p) * var(--s, 0)); background: repeating-linear-gradient(90deg, #ffb753 0 var(--d), transparent var(--d) var(--p)); }
+.is-wait .tt-bar i { width: calc(var(--p) * 30); background-image: linear-gradient(90deg, transparent 0 20%, #7a4a12 0 60%, #ffb753 0 80%, transparent 0); background-size: calc(var(--p) * 10) 100%; -webkit-mask: repeating-linear-gradient(90deg, #000 0 var(--d), transparent var(--d) var(--p)); mask: repeating-linear-gradient(90deg, #000 0 var(--d), transparent var(--d) var(--p)); animation: tt-run .8s steps(10) infinite; } @keyframes tt-run { to { background-position-x: calc(var(--p) * 10); } }
+/* 鍵：鐵的，按下去矮 2px；主要那顆是米白 */
+.tt-keys { position: absolute; display: flex; gap: 8px; }
+.tt-k { position: relative; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 40px; padding: 0 8px 2px; background: #2c3136; color: var(--black); font-size: var(--t1); line-height: 16px; white-space: nowrap; box-shadow: 0 -2px #07080d, 0 2px #07080d, -2px 0 #07080d, 2px 0 #07080d, inset 0 2px #4e555b, inset 2px 0 #3c4248, inset 0 -4px #1c2024; }
+.tt-k::before { content: ''; position: absolute; inset: -2px -4px; } .tt-k:active { transform: translateY(2px); box-shadow: 0 -2px #07080d, 0 0 #07080d, -2px 0 #07080d, 2px 0 #07080d, inset 0 2px #3c4248, inset 0 -2px #1c2024; }
+/* 橘色只給秒數、進度格和燈：停、下一張是按鈕，不是「現在」 */
+.tt-k .px { color: #e9e2c8; } .tt-k:disabled, .tt-k:disabled .px { color: #9d9371; } .tt-k:disabled { cursor: default; } .tt-k:disabled:active { transform: none; }
+.tt-k .ck { width: 14px; height: 14px; color: #8d8468; background: #0b0c10; } .tt-k .ck .px { left: 1px; bottom: 2px; color: #fff3c8; } .tt-k[aria-pressed="true"] { color: var(--px-head); }
+.tt .tt-go, #page .tt-go { color: var(--px-dark); } .tt .tt-go { flex: 1 1 0; min-width: 0; padding: 0 4px 4px; gap: 10px; background: #e9e2c8; font-size: var(--t2); line-height: 24px; box-shadow: 0 -2px #07080d, 0 2px #07080d, -2px 0 #07080d, 2px 0 #07080d, inset 0 2px #fff3c8, inset 0 -4px #b9ad85; } .tt-go .px { color: #6b5f3c; } .tt-go span { overflow: hidden; text-overflow: ellipsis; }
+.tt-go.is-find { background: #bda074; box-shadow: 0 -2px #07080d, 0 2px #07080d, -2px 0 #07080d, 2px 0 #07080d, inset 0 2px #d6ba8c, inset 0 -4px #967954; }
+.tt :focus-visible { outline-offset: 2px !important; }
+
+/* 手機：坐在底部導覽列上面 */
+.tt-dock, .tt-mini { position: fixed; z-index: 89; left: 0; right: 0; margin: 0 auto; bottom: calc(var(--tab-h) + env(safe-area-inset-bottom) + 2px); overflow: hidden; transform: translateY(calc(100% + 80px)); visibility: hidden; transition: transform .2s steps(6, end), visibility 0s .2s; }
+.tt-dock.on, .tt-mini.on { transform: none; visibility: visible; transition: transform .2s steps(6, end); } .tt-dock.now, .tt-mini.now { transition: none; }
+.tt-side { height: var(--h, 466px); flex: none; } .tt-side .tt-k { flex: 1 1 auto; } .tt-dock .tt-go .px { display: none; } .tt-dock .tt-keys { gap: 7px; } .tt-dock .tt-k { padding: 0 6px 2px; } .tt-dock.is-tiny .tt-keys { gap: 6px; } .tt-dock.is-tiny .tt-k { min-width: 0; padding: 0 5px 2px; } .tt-dock:is(.is-tiny, .is-snug) .tt-go { font-size: var(--t1); } .tt-dock.is-snug2 .k-next span { display: none; } .tt-dock.is-snug2 .k-next { min-width: 44px; }
+/* 縮成一條 */
+.tt-mini { height: 56px; } .tt-mini .tt-open { position: absolute; display: block; }
+.tt-mini .tt-t { position: absolute; display: block; } .tt-mini .tt-al { display: block; margin-right: 26px; white-space: nowrap; text-overflow: ellipsis; } .tt-mini .tt-al.is-ask { color: #ffb753; } .tt-mini .tt-ar { display: none; } .tt-mini .tt-bar { position: absolute; left: 0; bottom: 0; height: 4px; } .tt-open > .px { position: absolute; right: 16px; top: 20px; color: #8d8468; }
+.tt-mini .tt-k { flex: 1 1 0; min-width: 0; padding: 0 0 2px; } .tt-mini .tt-k::before { inset: -10px -4px; }
+@media (min-width: 900px) { .tt-mini { width: 520px; bottom: 24px; } }
+
+/* 從封套抽出來、飛過去的那張 */
+.fly { position: fixed; z-index: 250; left: 0; top: 0; pointer-events: none; will-change: transform; image-rendering: pixelated; }
+@media (hover: hover) { .tt-k:not(:disabled):hover { color: var(--px-head); background: #363c42; } .tt .tt-go:hover { background: #fff3c8; color: var(--px-dark); } }

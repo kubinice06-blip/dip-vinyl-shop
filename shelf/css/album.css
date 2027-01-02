@@ -1,0 +1,42 @@
+/* 還沒收的那一張：專輯頁自己的樣式（字首 ed-）。版面是站上原本的（cd-*），這裡只補設計稿缺的 */
+.ed-al .cd-bar { top: var(--lab); z-index: 20; }
+.ed-al .cd-main { padding-top: 14px; } .ed-al .cd-album { overflow-wrap: anywhere; }
+.ed-spk { flex: none; width: 44px; height: 44px; background: var(--ic-spk) center/24px 24px no-repeat; } .ed-spk[aria-pressed="false"] { background-image: var(--ic-mute); }
+.ed-al .artist-intro-btn { font: inherit; color: inherit; padding: 4px 0; margin: -4px 0; text-align: left; } .ed-al .cd-artist { overflow-wrap: anywhere; }
+.ed-al .cd-similar { margin-top: 28px; } #page .ed-al .streaming-btn[disabled] { color: #837a5f; } .ed-al .streaming-btns { margin-bottom: 0; } .ed-al .cd-streaming { margin-top: 20px; }
+.ed-al .op-wt { height: 270px; } @media (min-width: 900px) { .ed-al .op-wt { height: 180px; } }      /* 這裡的介紹整段攤開，位置留多一點 */
+.ed-al .rc-blank { font-style: normal; color: var(--gray); }
+.v.v-album { max-width: none; margin: 0; }      /* 專輯頁自己會置中 */
+.ed-al :is(.cd-artist, .cd-album, .cd-meta, .cd-desc, .cd-where, .ed-play, .album-ratings) { background: #060609; }      /* 星點落在字旁邊會像標點 */
+/* 店裡有的：價格左、鈕右，窄手機放不下就換行 */
+.ed-by { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; } .ed-by .btn { margin: 2px; }
+/* 正在打開、找不到、連不上 */
+.ed-no { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 560px; margin: 0 auto; padding: 40px var(--pad); } .ed-no :is(h1, p) { background: #060609; } .ed-no h1 { font-size: var(--t4); font-weight: 400; line-height: 32px; color: var(--px-head); } .ed-no p { font-size: var(--t2); line-height: 24px; color: var(--gray); } .ed-no .btn { min-width: 168px; margin: 2px; }
+/* 封面與側標。這裡的封面大，側標條跟著寬一號；字不跟著放大：比旁邊的片名小一級，一條九個字也有空隙 */
+.ed-cv { position: relative; container: ed-cv / inline-size; } .ed-cv .cv::after { box-shadow: none; } .ed-cv .cv.ap::after { padding: 6px; }
+.ed-cv .obi-s { width: 46px; padding: 18px 6px 12px 0; background: linear-gradient(90deg, var(--obi) 40px, var(--obi-lo) 0 42px, #141210 0); } .ed-cv .obi-s b { font-size: var(--t4); line-height: 40px; } .ed-cv .obi-s i { width: 40px; font-size: var(--t2); line-height: 20px; } .ed-cv .obi-s i::before { width: 24px; margin-bottom: 6px; }
+/* 放 30 秒：就地放，按鈕自己走 30 格 */
+.ed-play { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; margin: 6px 0 0; font-size: var(--t2); color: var(--px-head); white-space: nowrap; } .ed-play small { font-size: var(--t1); color: var(--gray); }
+.ed-bar { position: relative; flex: 0 1 178px; height: 8px; overflow: hidden; background: repeating-linear-gradient(90deg, #2f2a1e 0 4px, transparent 4px 6px); } .ed-bar::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: calc(6px * var(--s)); background: repeating-linear-gradient(90deg, #ffb753 0 4px, transparent 4px 6px); }
+
+/* ── 收進唱片櫃 ── */
+.ed-act { display: grid; } .ed-act .btn { min-width: 0; margin: 2px; padding: 0 14px; } .ed-act .btn-k .px { color: var(--px-dark); }
+.ed-act.is-page { position: sticky; bottom: 0; z-index: 10; margin: 8px calc(-1 * var(--pad)) 0; padding: 10px var(--pad) calc(12px + env(safe-area-inset-bottom)); background: #060609; }
+.ed-act.is-stuck { box-shadow: 0 -2px var(--px-low); } .ed-end { display: block; height: 1px; }
+.ed-had { justify-content: flex-start; } .ed-had > .px { color: var(--px-hot); }
+.ed-slot { flex: 1; min-width: 0; align-self: stretch; display: flex; align-items: center; overflow: hidden; margin-left: 4px; } .ed-slot .sp .me path:first-child { fill: var(--px-hot); } .ed-slot .sp .me path:last-child { fill: #c9973a; }
+@media (max-width: 374px) { .ed-slot { display: none; } .ed-act .btn { padding: 0 12px; } .ed-had { justify-content: center; } }
+/* 那一刻：0–260 唱片滑下來，200 起書背讓位，160–420 側標包上去 */
+.is-going .ed-slot .sp { animation: ed-give .12s steps(3, end) .22s backwards; } .is-going .me { animation: ed-show 0s .26s backwards; } @keyframes ed-give { from { transform: translateX(-6px); } } @keyframes ed-show { from { visibility: hidden; } }
+.ed-al:has(.is-going) .lp-obi .obi-s { animation-delay: .16s; animation-fill-mode: backwards; }
+.ed-fly { position: fixed; z-index: 350; width: 48px; overflow: hidden; pointer-events: none; } .ed-fly .cv { width: 48px; height: 48px; } .ed-fly .cv-b { visibility: hidden; } .ed-fly .cv::after { padding: 0; animation: none; background: none; box-shadow: inset 0 0 0 2px #e9e2c8; }
+
+@media (min-width: 900px) {
+  .ed-act.is-page { position: static; margin: 14px 0 0; padding: 0; background: none; box-shadow: none; }
+  .ed-al .cd-main { padding-top: 32px; } .ed-had .ed-slot { margin-left: 12px; }
+  .ed-cv .obi-s { width: 58px; padding: 22px 6px 16px 0; background: linear-gradient(90deg, var(--obi) 52px, var(--obi-lo) 0 54px, #141210 0); } .ed-cv .obi-s b { line-height: 52px; letter-spacing: 4px; } .ed-cv .obi-s i { width: 52px; font-size: var(--t3); line-height: 26px; } .ed-cv .obi-s i::before { width: 28px; margin-bottom: 8px; }
+}
+
+/* 看封面多高，不看螢幕多寬：最長的「十二月二十六日收的」九個字加號碼三行都要放得下 */
+@container ed-cv (max-width: 332px) { .ed-cv .obi-s { padding-top: 14px; } .ed-cv .obi-s b { font-size: var(--t2); } }
+@container ed-cv (max-width: 264px) { .ed-cv .obi-s { padding: 12px 6px 8px 0; } .ed-cv .obi-s b { letter-spacing: 0; } .ed-cv .obi-s i { font-size: var(--t1); line-height: 14px; } .ed-cv .obi-s i::before { margin-bottom: 4px; } }

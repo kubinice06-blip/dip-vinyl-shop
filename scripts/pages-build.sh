@@ -67,7 +67,12 @@ tar -c \
   --exclude=./data/year-overrides.json \
   --exclude=./data/remaining-cards.json \
   --exclude=./data/pool-removed.json \
+  --exclude=./data/pool-removed-rows.json \
   --exclude=./data/short-artist-cards.json \
+  --exclude=./data/spotify-ids.json \
+  --exclude=./data/apple-tw.json \
+  --exclude=./data/bandcamp-links.json \
+  --exclude=./data/cover-tones.json \
   . | tar -x -C "$OUT"
 
 # 試聽索引切成 64 小片：播放器一次只查一張，不必先下載整份（整份也留著，抓不到小片時退回它）
@@ -76,6 +81,10 @@ node scripts/build-audio-shards.mjs "$OUT"
 # 頻率光譜獨立網址 /tune/：拿組好的首頁複製一份（加 <base>、換標題與分享預覽），蓋掉 repo 裡的轉址頁；
 # 順便把星圖的小表（封面縮圖、試聽網址、介紹第一句）切到 tune/t/（做不出來只印一行，星圖會自己去查，慢一點）
 node scripts/build-tune-page.mjs "$OUT/index.html" "$OUT/tune/index.html"
+
+# 唱片櫃 /shelf/：整個卡池壓成三個小檔（星塵、篩選、「去聽」的直連、書背顏色）。
+# 從 repo 根目錄讀，不是從 dist 讀：串流連結與書背顏色那三個來源檔已經壓進去了，上面就排除掉、不另外上傳
+node scripts/build-shelf-data.mjs . "$OUT/shelf/data"
 
 # 類型挑片星圖版的代表唱片：照當天的卡池重做（下架的、沒試聽的先拿掉）；要用到上面切好的小表。做不出來就沿用 repo 裡那份
 node scripts/build-genre-reps.mjs "$OUT" || echo "⚠ data/genre-reps.json 沒重做，沿用 repo 裡的"
@@ -106,17 +115,21 @@ if [ -n "$BIG" ]; then
 fi
 
 # 守門二：網站的必要檔案一個都不能少。少了任何一個就是排除清單寫錯了，當場擋下來。
-MUST="index.html records/index.html tune/index.html site.css dip-pixel.css tune/cubic11/Cubic_11.woff2 tune/cubic11/dip-px.woff2 tune/cubic11/dip-px-kr.woff2 fonts/space-mono.css fonts/space-mono-400.woff2 fonts/read.css fonts/read/118.woff2 dip-nav.css dip-nav.js dip-cover.js dip-shop.js dip-bandcamp.js data/bandcamp-ok.json sitemap.xml robots.txt og-home-v2.png og-records.png og-pvp.png game-lab/index.html og-map.png
+MUST="index.html records/index.html tune/index.html site.css dip-pixel.css tune/cubic11/Cubic_11.woff2 tune/cubic11/dip-px.woff2 tune/cubic11/dip-px-kr.woff2 fonts/space-mono.css fonts/space-mono-400.woff2 fonts/read.css fonts/read/118.woff2 dip-nav.css dip-nav.js dip-shelf-store.js dip-cover.js dip-shop.js dip-bandcamp.js data/bandcamp-ok.json sitemap.xml robots.txt og-home-v2.png og-records.png og-pvp.png game-lab/index.html og-map.png
 data/shop/cards.json data/shop/inventory.json data/shop/descs.json data/shop/pending-meta.json
  manifest-tune.json find.html battle.html pvp.html roguelike.html music-map.html admin.html
 seed_cards.json card-preview-status.js dip-player.js dip-artist-intro.js dip-tune-fly.js dip-sky.js dip-sky-play.js dip-tune.js tune-lab/index.html
 genre-tree.json card-subgenres.json data/genre-reps.json data/guess-names.json data/composers.json data/classical-works.json
-data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json"
+data/apple-audio-runtime-v1.json data/apple-audio-runtime/0.json data/artist-intros/manifest.json
+shelf/index.html shelf/data/pool.bin shelf/data/spotify.bin shelf/data/apple.txt"
 for f in $MUST; do
   if [ ! -f "$OUT/$f" ]; then
     echo "✘ dist 缺少必要檔案：$f —— 排除清單寫得太寬了"
     exit 1
   fi
 done
+
+# 守門三：寫在頁面裡的程式，語法錯一個字整頁就打不開。壞的不部署，線上維持原本那版。
+node scripts/check-page-scripts.mjs "$OUT"
 
 echo "✓ dist 組好了：$(find "$OUT" -type f | wc -l) 個檔案、$(du -sm "$OUT" | cut -f1) MB"

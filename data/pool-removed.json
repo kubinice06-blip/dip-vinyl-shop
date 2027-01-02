@@ -1,5 +1,5 @@
 {
- "_note": "從卡池移出（不再被抽到）的卡。已抽到的卡照常顯示；card_catalog、KV 不動。publish-manifest --write-pool 不會把這些加回去，verify --published 略過它們的卡池檢查。鍵規則同 scripts/pool-keys.mjs。",
+ "_note": "從卡池移出（不再被抽到）的卡。已抽到的卡照常顯示；card_catalog、KV 不動。publish-manifest --write-pool 不會把這些加回去，verify --published 略過它們的卡池檢查。鍵規則同 scripts/pool-keys.mjs。原本那一列另外留在 data/pool-removed-rows.json（格式同 seed_cards.json）：唱片櫃裡還有這些卡的人，年份、曲風、星等從那裡來。以後移出卡，兩個檔都要加。",
  "batches": {
   "prune-20261105": {
    "at": "2026-11-05",
