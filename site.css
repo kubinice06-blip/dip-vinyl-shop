@@ -54,7 +54,7 @@ input, select, textarea { font-family: var(--mono); font-size: 1rem; color: var(
 /* 只放大文字、不動版面的（LINE、IG 裡開）判斷不到：放不下時「註冊 /」自己掉到第二行被收掉，「登入」一定留著 */
 .auth-status { min-width: 0; }
 .auth-btn { flex-flow: row-reverse wrap; height: 44px; line-height: 44px; overflow: hidden; }
-@media (max-width: 21.25em) { .site-logo img { width: 104px; height: 28px; } }
+@media (max-width: 21.25em) { .site-logo img { width: 112px; height: 25px; } }
 @media (min-width: 900px) { .auth-name { max-width: 140px; } .auth-status { font-size: .875rem; } }
 @media (hover: hover) { .auth-btn:hover, .auth-name:hover { text-decoration: underline; text-underline-offset: 4px; } }
 

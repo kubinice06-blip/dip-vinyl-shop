@@ -3,7 +3,7 @@
 // service worker 只負責「離線時的後備」與靜態資源快取。
 // Firestore / Firebase SDK / 字型等跨網域請求一律不攔截，直接走網路。
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `dip-song-${VERSION}`;
 
 // 程式碼與資料一律「網路優先」：舊版的 stale-while-revalidate 會在部署後
@@ -21,7 +21,7 @@ const PRECACHE = [
   '/site.css',
   '/dip-nav.css',
   '/fonts/space-mono.css',
-  '/logo-tc.png?v=4',
+  '/logo-tc.png?v=5',
   '/questions.json',
   '/reels.json',
   // 心情選歌離線版的判定層（39KB）。內容層 mood-bank.json 有 400KB，

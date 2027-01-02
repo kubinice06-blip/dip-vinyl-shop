@@ -1,5 +1,26 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b → main）｜全站「沾記唱片」logo 換成店主指定的字體
+
+- 店主傳一張圖（深藍黑字白底的「沾記唱片」）：「只要網站裡有出現沾記唱片Logo的地方全部改成我傳的貼圖這個字體」。
+- **原稿是 `logo-tc.svg`**（從店主的圖描成向量，跟原圖輪廓平均差 0.05 像素、最大 0.5 像素；以後要別的尺寸或顏色都從這支出）。
+  `logo-tc.png`＝米色，深色底用；**新增 `logo-tc-ink.png`＝黑色，白底用**。兩張都是 1380×309、透明底，寬高比約 4.47（舊的是 3.7，所以各處的寬高都跟著改了）。
+- 換了哪些：共用頂欄（`index.html`、`dip-nav.js`，所以 404、音樂地圖、產生出來的頁也一起換）、音樂地圖的分享圖（原本是米色畫在白底上、幾乎看不見，改用黑色那張）、
+  首頁分享到 LINE／IG 的縮圖（`og-home.png` 刪掉、換成 `og-home-v2.png`，換檔名是為了避開 LINE／FB 的舊快取）、唱片櫃設計稿的九宮格與星圖分享圖。
+- 頂欄 logo 尺寸：一般 143×32、400 寬以下 134×30、340 寬以下與手機橫放 112×25、桌機 179×40、900～1199 寬 165×37（登入＋購物車＋長名字時右邊才不會擠出去）。
+- 沒動的：圓盤「dip」圖示、印刷品、卡背（那些寫的是 dip vinyl）、頁尾版權文字。根目錄還有四張沒有頁面在用的舊招牌圖（`dipvinyl-tc.png`、`dip-tc.png`、`dip-tc-noback.png`、`3AC1E777-….png`），等店主說要不要刪。
+- 版號：`logo-tc.png?v=5`、`dip-nav.css?v=2`、`dip-nav.js?v=4`、`site.css?v=10`、`sw.js` v6。
+- 驗證：建置腳本跑過；首頁、店內挖寶、音樂地圖、404、搜尋、設計稿在 320～1440 寬與手機橫放，logo 沒變形、沒撞到右邊的鈕、沒有橫向捲動；四種分享圖實際做出來看過。
+
+## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b，設計稿 PR #825，還沒合併）｜唱片櫃設計稿：漏掉的平台連結補齊
+
+- 店主看設計稿問：「華麗的冒險怎麼可能沒有Spotify」。正式站有，是稿子的樣本當初從本機舊檔產生，沒帶到。
+- 照正式站補：櫃子樣本與搜尋示範 65 張 Spotify、匯入示範 81 筆 Spotify；Bandcamp 照 `DipBandcamp.check` 的規則補；Apple 只補台灣區的；另補 3 張試聽。100 張裡現在 99 張能直接開 Spotify（Rubinstein《Chopin: Nocturnes》正式站當天稍晚才補上，稿子跟著補）。
+- 正式站也沒有 Spotify 的：竹内まりや《Beginning》（只有日本）、浅川マキ《Cat Nap》、Björk《Björk》，稿子照寫「在 Spotify 找」。
+- 順便看到：正式站 Björk《Björk》的 Bandcamp 會連到管弦樂現場那張，《Kid A》連到《Kid A Mnesia》。`DipBandcamp.check` 只核對藝人頁，不核對片名，還沒改。
+- 主要檔案：`shelf-lab/data.js`、`shelf-lab/js/find.js`、`shelf-lab/js/lists-demo.js`、`COLLECTION_PLAN.md`（分片檔要接整個卡池）。
+- 驗證：74 個畫面在 390、1440 寬重掃，沒有程式錯誤、沒有左右溢出；抽 4 張連結與試聽都打得開。
+
 ## 2027-01-02｜dip-vinyl-shop｜Spotify 補 50 張（w93）：核對程式漏掉真正那張，改用秒數比
 
 - 店主：「碧玉也一定有 但主站卻沒有」。Björk 8 張卡有 7 張有連結；缺的 1977 年同名專輯在 Spotify 台灣、冰島市場都搜不到，維持空白。

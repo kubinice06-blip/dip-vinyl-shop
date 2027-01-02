@@ -211,7 +211,7 @@
   function mount(active, mine) {
     const bar = document.createElement('header');
     bar.className = 'site-top';
-    bar.innerHTML = `<a class="site-logo" href="/" aria-label="沾記唱片，回首頁"><img alt="沾記唱片" src="/logo-tc.png?v=4" width="134" height="36"></a><nav class="site-nav" aria-label="主選單">${navHtml(active)}</nav>${cartHtml()}`;
+    bar.innerHTML = `<a class="site-logo" href="/" aria-label="沾記唱片，回首頁"><img alt="沾記唱片" src="/logo-tc.png?v=5" width="143" height="32"></a><nav class="site-nav" aria-label="主選單">${navHtml(active)}</nav>${cartHtml()}`;
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('has-nav');
     mountIcons(bar);
