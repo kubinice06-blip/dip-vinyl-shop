@@ -98,6 +98,30 @@
     // 每次給一份新的（舞台會在 layout 上記狀態，例如地圖圖釘）
     return layoutCache[key].then(function (L) { return JSON.parse(JSON.stringify(L)); });
   }
+  // v212 高螢幕（iPhone 主畫面 App、大手機）整間店拉長（店主 2027-01-02「下方空出來一排怎辦」）：以前多的高全接成唱盤台下面一塊空地板。
+  //   L.stretch＝{ c, d }：地板前緣在 c 以下＝沙發區那一排、d 以下＝唱盤台那一排；多出 e 格 → 沙發區往下 44%、唱盤台往下 82%，剩下的留在最底。
+  //   座標全部照這一份移（道具、站位、路點、擋路的、燈、鏡頭）；e＝0＝原樣。一般瀏覽器的高度不夠，一格都不動
+  function stretchLayout(L, e) {
+    var K = L && L.stretch; e = Math.floor(e || 0); if (!K || !(e > 0)) return L;
+    var sc = Math.round(e * 0.44), sd = Math.round(e * 0.82), by = function (y) { return y >= K.d ? sd : y >= K.c ? sc : 0; };
+    var pt = function (a) { if (Array.isArray(a) && typeof a[1] === 'number') a[1] += by(a[1]); };
+    var H = L.size[1];
+    Object.keys(L.spots || {}).forEach(function (k) { pt(L.spots[k]); });
+    (L.nav || []).forEach(pt); (L.obstacles || []).forEach(pt); ((L.light || {}).pools || []).forEach(pt); if (L.duel) pt(L.duel.deck);
+    (L.props || []).forEach(function (o) {
+      var s = typeof o.y === 'number' && o.type !== 'bang' ? by(o.y) : 0; if (!s) return;
+      ['y', 'top', 'base', 'ty'].forEach(function (k) { if (typeof o[k] === 'number') o[k] += s; });
+      if (o.hot && Array.isArray(o.hot.rect)) o.hot.rect[1] += s;
+      if (o.bin && Array.isArray(o.bin.stand)) o.bin.stand[1] += s;
+    });
+    (L.hotspots || []).forEach(function (h) { if (Array.isArray(h.rect)) h.rect[1] += by(h.rect[1]); });
+    Object.keys(L.cameras || {}).forEach(function (k) {
+      var c = L.cameras[k], b = c.y + c.h;
+      if (b >= H) { if (c.y > 0) c.y += e; else c.h += e; } else if (b >= K.d) c.y += sd;   // 看到店底的跟著加高（或往下移）；唱盤台那幾顆跟著唱盤台；只看上半間的不動
+    });
+    L.size[1] = H + e; L.lift = { e: e, c: sc, d: sd };
+    return L;
+  }
   function matcher(pats) {
     if (pats == null) return null;
     if (typeof pats === 'function') return pats;
@@ -202,8 +226,15 @@
     }
     var customAllow = null;
 
+    // 這支手機放得下整間店之後還多幾格（來客畫面的算法：可視高 − 頂欄 − 底下那兩排）
+    function roomExtra(Q) {
+      if (!Q || !Q.stretch) return 0;
+      var w = host.clientWidth || W.innerWidth || 0, k = Math.min(w / Q.size[0], Q.maxScale || 1.5); if (!(k > 0)) return 0;
+      var e = Math.floor((visH() - 32 - Math.max(104, PANEL_MIN.night || 0)) / k) - Q.size[1];
+      return e < 16 ? 0 : Math.min(e, 170);
+    }
     function mountShop(layout) {
-      L = layout;
+      L = stretchLayout(layout, roomExtra(layout));
       shop = W.DipShop.mount(host, L, {
         onTapAny: function (x, y, hit) { var f = stage.onTapAny; if (typeof f === 'function') f(x, y, hit); },
         onTapFirst: function (x, y, hit) { var f = stage.onTapFirst; return typeof f === 'function' && f(x, y, hit) === true; },
@@ -1021,6 +1052,8 @@
       // v16 牆上的頂點名盤：來源（見上面 wallTick）；null＝照店面資料。wallState()＝現在畫的（測試用）
       wall: function (src) { WAL.src = typeof src === 'function' ? src : null; wallTick(); return stage; },
       // v16 店裡的「！」：來源（見上面 bangTick）；null＝收掉。bangState()＝現在畫的（測試用；沒有＝null）
+      // v212 寫死的座標（泡泡尖角指的那一格）換成拉長之後的；沒拉長＝原樣
+      lift: function (a) { var q = L.lift, K = L.stretch; return !q || !K ? a : [a[0], a[1] + (a[1] >= K.d ? q.d : a[1] >= K.c - 28 ? q.c : 0)]; },
       bang: function (src) { BNG.src = typeof src === 'function' ? src : null; bangTick(); return stage; },
       bangState: function () { return (shop && shop.state.bang) || null; },
       bangXY: function (b) { return shop ? bangXY(b) : null; },   // v167：還沒畫出來也問得到（留下來的人挑位置時避開）
@@ -1157,5 +1190,5 @@
     return camera(opts.camera || 'full', { ms: 0, screen: opts.screen }).then(function () { return stage; });
   }
 
-  W.DipLabStage = { mount: mount, loadLayout: loadLayout, fitCamera: fitCamera, pickCamera: pickCamera, ALIAS: ALIAS, PANEL_MIN: PANEL_MIN, INTERACT: INTERACT, version: '4.0' };
+  W.DipLabStage = { mount: mount, loadLayout: loadLayout, fitCamera: fitCamera, stretchLayout: stretchLayout, pickCamera: pickCamera, ALIAS: ALIAS, PANEL_MIN: PANEL_MIN, INTERACT: INTERACT, version: '4.0' };
 })();

@@ -1,5 +1,12 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-02｜dip-vinyl-shop（分支 claude/v7-fun → main）｜主畫面 App、大手機的店面拉長，底下不再空一條地板（v212）
+
+- **起因**：店主截圖「我加入主畫面後的畫面看起來下方空出來一排怎辦」。主畫面 App 比瀏覽器高，以前多的高全接成唱盤台下面一塊空地板（393×793 約 87 px、430×932 約 204 px）。
+- **做法**：`shops/dip.json` 多 `stretch`（兩條分界：沙發區、唱盤台），`stage.js` `stretchLayout` 在掛店面時把多出來的格數分兩段往下移；道具、站位、路點、燈、鏡頭、泡泡一起移。一般瀏覽器高度（390×664、375×548…）一格都不動。
+- 主要檔案：`game-lab/{stage.js,ui.js,index.html}`、`game-lab/shops/dip.json`、`test/shop.test.mjs`（拉長 16／62／138／170 格：每一對站位走得到、不穿家具）；RULINGS 682。
+- 驗證：@@
+
 ## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b → main，PR #828）｜唱片櫃一到三期上線：/shelf/
 
 - 店主看過設計稿：「可以 進下一階段」。規劃書一到三期做成正式頁 `/shelf/`（唱片櫃、抽卡紀錄、星圖三個分頁），舊的 `/collection`、`/history`、`/music-map` 轉過來。四到七期沒做，畫面上不露出入口；定案的設計稿留在 git 歷史 `3401cb94e` 的 `shelf-lab/`。
