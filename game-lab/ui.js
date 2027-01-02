@@ -7715,6 +7715,7 @@
     more('last', cdOn(r) && washN(r) > 0 && r.bag.some(function (id) { var q = E.condOf(r, id); return q && q.last && !q.fresh; }) && !L.some(function (b) { return !b.off && b.at && Math.abs(b.at[0] - 220) < 26 && Math.abs(b.at[1] - 154) < 26; }) ? { at: [220, 154], action: 'ev-wash' } : null);
     // v164 新進那箱的盲選（店主 2026-12-28「新到貨的浮動圖示只要一個 而且尺寸跟其他圖示一樣大 讓人想點」）：箱子上不再畫兩個小紙包，只冒一顆一樣大的泡泡；買得起、還沒買就一直在，不佔別人的名額
     if (v8r(r, 'blind') && E.blindView) L.push({ id: 'bang-blind', k: 'blind', label: U.blind || '', at: [27, 207], action: 'bin:new', pic: 'blind', off: !blindCan() });
+    L.forEach(function (b) { if (b.at) b.at = stg('lift', b.at) || b.at; });   // v212 高螢幕店面拉長：下半間的東西往下移了
     return L;
   }
   function blindCan() { var B = blindNow(); return !!B && !B.poor; }

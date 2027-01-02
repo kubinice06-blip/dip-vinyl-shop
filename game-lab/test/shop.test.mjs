@@ -741,6 +741,22 @@ async function loadStage(F) {
 const asections = [];
 function asection(name, fn) { asections.push([name, fn]); }
 
+// v212 高螢幕整間店拉長（stage.js stretchLayout）：不多出來＝一格都不動；拉長之後每一對站位都走得到、不穿家具，東西都還在店裡
+asection('高螢幕拉長：走位、家具、鏡頭', async () => {
+  const { sw } = await loadStage(fakeShop(dip)), SL = sw.DipLabStage.stretchLayout, cp = () => JSON.parse(JSON.stringify(dip)), J1 = x => JSON.stringify(x);
+  eq(J1(SL(cp(), 0)), J1(dip), '沒有多＝原樣'); const no = cp(); delete no.stretch; eq(J1(SL(JSON.parse(J1(no)), 90)), J1(no), '沒有寫分界的店＝原樣');
+  for (const e of [16, 62, 138, 170]) {
+    const L = SL(cp(), e), H = dip.size[1], obs = DS.navObstacles(L), feet = CS.footprints(L, DS.O34.PROPS), bad = [];
+    eq(L.size[1], H + e, e + '：店高'); ok(L.lift.c > 0 && L.lift.d > L.lift.c && L.lift.d < e, e + '：沙發區、唱盤台分兩段往下');
+    const pts = Object.entries(L.spots).filter(([, s]) => !s[2]).map(([k, s]) => [k, s.slice(0, 2)]).concat(L.props.filter(p => p.bin).map(p => ['bin:' + p.bin.key, p.bin.stand]));
+    for (const [ka, a] of pts) for (const [kb, b] of pts) { if (ka === kb) continue; const r = CS.routeOf(DS, L, a, b, obs); if (!r) { bad.push('走不到 ' + ka + '→' + kb); continue; } const h = CS.routeHitsFeet(DS, r.pts, feet); if (h) bad.push(ka + '→' + kb + ' 穿過 ' + h.id); }
+    eq(bad.slice(0, 5), [], e + '：每一對站位走得到、不穿家具（' + pts.length + ' 格）');
+    const at = (X, id) => X.props.find(p => p.id === id).y, dy = id => at(L, id) - at(dip, id);
+    eq([dy('isl-3a'), dy('x21-sofa'), dy('x21-bench'), dy('deck'), dy('spk-l'), dy('rug-deck')], [0, L.lift.c, L.lift.c, L.lift.d, L.lift.d, L.lift.d], e + '：同一區的一起移');
+    eq([L.spots.stay1[1] - dip.spots.stay1[1], L.spots.duelE[1] - dip.spots.duelE[1], L.duel.deck[1] - dip.duel.deck[1]], [L.lift.c, L.lift.d, L.lift.d], e + '：坐沙發、對決的人跟著');
+    ok(Object.values(L.cameras).every(c => c.y >= 0 && c.y + c.h <= L.size[1]) && L.cameras.night.h === H + e && L.cameras.strip.h === dip.cameras.strip.h, e + '：鏡頭都在店裡、來客看得到整間');
+  }
+});
 asection('舞台 v4：version、INTERACT、bins()、hold(\'o\')、finish、faceTo、floorRecord', async () => {
   const F = fakeShop(dip), { st, sw, run, flush } = await loadStage(F);
   eq([sw.DipLabStage.version, st.version], ['4.0', '4.0'], 'DipLabStage.version＝stage.version＝4.0');
