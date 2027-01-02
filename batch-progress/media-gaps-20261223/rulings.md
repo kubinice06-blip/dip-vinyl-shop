@@ -1889,3 +1889,12 @@ KLF《The White Room》→ 2021「Director's Cut」；Adam F《Colours》→「C
 - Bola Sete《Ocean》：12-24 因為沒有原盤曲目而不收；這次查到 MusicBrainz 的 1975 年 Takoma 版 11 首，全在《Ocean Memories》裡，改收。
 - Fred Cockerham 等《Stay All Night》：維持先前裁定，2004 年 CD 只有六首出自 1973 年原盤，不收。
 - The Contemporary Jazz Quintet《Multidirection》：只有兩張合一的版本，不收。
+
+## w94、w95：純文字搜尋第二天（2027-01-02）
+- 搜 565 張（Apple 有的 376、MusicBrainz 有秒數的 189），再做一次秒數比對。審稿 209 張（sp-215）：收 126、退 83，寫入 **126 張**（w94 125、w95 1），讀回全數相符。缺口 3,398 → **3,272**。
+- 命中：Apple 有的 376 張收 119；有秒數的 189 張只收 6（約 3%）。Apple 有的那批搜完了。
+- 第二類（曲目只對上一部分）幾乎都是精選輯、合併盤或別張，只收 9 張。
+- Count Basie《Basie Rides Again》：十二首曲名與順序相同，盤名也寫明；MusicBrainz 的秒數多數對不上，以曲目表為準收下。
+- 不收：Mike Patton《Adult Themes for Voice》、Fid Mella《Tatas Plottn》（台灣不能播）；raison d'être 的 Sublime Edition（重新錄音）；Bobby Hutcherson《Inner Glow》（只有 2011 年三十首合輯）；Earl Cunningham（2019 年合輯，無法確認是 1983 年那張）；Hans Zimmer《Diamond in the Desert》（一軌單曲）。
+- **NHK'Koyxeи《Dance Classics Vol. II》的試聽原本掛成第一集**，改成第二集〈112〉（Apple 1501440664）；Spotify 也改掛第二集。掃過試聽索引裡卡名與 Apple 盤名都寫集數的卡，集數不符的只有這張要改（另兩張是合併盤、原名寫法不同）。
+- **`sp-apply.mjs` 修正**：以前掛過又撤下的卡會永遠略過，改成只擋同一個 ID。Big Bill Broonzy《Sings Country Blues》12-23 那波掛錯 1956 年 Period 那張，撤下後就卡住；這次找到正確的，十二首相同。

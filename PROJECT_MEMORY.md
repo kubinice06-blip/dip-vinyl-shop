@@ -6,6 +6,14 @@
 - 檔案：`shelf-lab/css/base.css`、`shelf-lab/index.html`（V=10）、`COLLECTION_PLAN.md`。設計稿的 PR 從 #825 換成 #828（內容一樣，中間為了先上 logo 重開）。
 - 驗證：320／390／1440 寬截圖看過，標題跟右邊的按鈕、分頁對齊。
 
+## 2027-01-02｜dip-vinyl-shop（分支 claude/media-gaps-20261223 → main）｜補 Spotify 連結 w94、w95：新增 126 張
+
+- 純文字搜尋 565 張，用曲目與秒數核對，逐張看過 209 張，收 126 張寫進 KV，讀回全數相符。Spotify 缺口 3,398 → **3,272**。
+- NHK'Koyxeи《Dance Classics Vol. II》的試聽原本播的是第一集，改成第二集〈112〉；同類「集數掛錯」掃過一遍，只有這張。
+- 修了 `sp-apply.mjs`：以前掛錯、撤下的卡會永遠被略過，改成只擋同一個 ID。
+- 主要檔案：`data/apple-audio-map-v1.json`、`data/apple-audio-runtime-v1.json`、`batch-progress/media-gaps-20261223/`（`sp-apply.mjs`、`rulings.md`、`HANDOFF.md`、`sp-applied-w94.json`、`sp-applied-w95.json`）。
+- 驗證：KV 讀回 126／126；試聽網址回 200；`verify-apple-audio-map.mjs` 原本就沒過，改動前後結果相同；遊戲試聽沒有要跟著改的。
+
 ## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b → main）｜全站「沾記唱片」logo 換成店主指定的字體
 
 - 店主傳一張圖（深藍黑字白底的「沾記唱片」）：「只要網站裡有出現沾記唱片Logo的地方全部改成我傳的貼圖這個字體」。
