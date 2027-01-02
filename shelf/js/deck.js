@@ -136,12 +136,4 @@
   document.addEventListener('click', e => { if (e.target.closest('.tt-open') && P.x) { if (!wide.matches) { small = false; y0 = scrollY; show(); draw(); $('.k-stop', dock.el).focus({ preventScroll: true }); } else H.locate(P.x); } if (e.target.closest('[data-again]') && P.x) H.play(P.x, { again: true }); });
   addEventListener('scroll', () => { if (!P.x || wide.matches) return; y0 = Math.min(y0, scrollY); if (!small && scrollY - y0 > 120) { small = true; show(); draw(); } }, { passive: true });
   const fit = () => { if (innerWidth !== vw) { vw = innerWidth; low = innerHeight < LOW; if (low) small = true; } units(u => u.fit()); show(); draw(); }; addEventListener('resize', fit); wide.addEventListener('change', fit);
-  H.on('lab', () => { small = low; });
-
-  // ── 登記畫面 ──
-  const face = no => { const e = $(`.recs [data-id="${H.get(no).id}"] .cv`); return e; };
-  const scr = (o, f) => H.screen({ over: 'shelf', enter: (b, a, e) => { if (e.fresh) f(a); }, ...o });
-  scr({ id: 'play', title: '放歌中' }, a => { if (!wide.matches && !a) scrollTo(0, 290); y0 = scrollY; H.play(a || 97, { from: face(a || 97), at: 4, demo: true }); });
-  scr({ id: 'play-bar', title: '往下捲，縮成一條' }, () => { H.play(97, { at: 11, demo: true }); small = true; scrollTo(0, wide.matches ? 520 : 620); });
-  scr({ id: 'play-end', title: '放完了' }, () => { if (!wide.matches) scrollTo(0, 290); H.play(97, { at: 29.2, hold: true, demo: true }); });
 })(window.SHELF);

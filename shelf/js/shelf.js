@@ -8,14 +8,10 @@
 
   // ── 工具表 ──
   const cell = (k, name, val, set) => `<button type="button" data-act="${k}" aria-haspopup="dialog" class="${set ? 'is-set' : ''}"><span>${name}</span><b>${val}${px('down')}</b></button>`;
-  // 桌機不能長按，多一格直接進多選；再按一次就是不選了
-  const many = () => (wide.matches && H.screens.some(s => s.id === 'multi') ? `<button type="button" class="tb-m${H.multi.on ? ' is-set' : ''}" data-many aria-pressed="${H.multi.on}"><span>整理</span><b>${H.multi.on ? '不選了' : '選好幾張'}</b></button>` : '');
-  const fieldsHtml = () => cell('sort', '排序', SORT[S.sort], S.sort !== 'new') + cell('filter', '篩選', H.nFilter() ? H.nFilter() + ' 項' : '全部', H.nFilter() > 0) + cell('app', '去聽', { apple: 'Apple', yt: 'YT' }[S.app] || APPS[S.app]) + cell('lists', '清單', esc(S.list) || '全部', !!S.list) + many();
-  const all = {}; const order = () => { H.items.forEach(x => x.genres.forEach(g => { all[g] = (all[g] || 0) + 1; })); return Object.keys(GENRE).sort((a, b) => (all[b] || 0) - (all[a] || 0)); };
-  const genres = order();
-  function genreHtml() {
-    const c = H.count('genre', x => x.genres), a = H.items.filter(x => H.pass(x, 'genre')).length;
-    return [['', '全部', a], ...genres.filter(g => all[g]).map(g => [g, GENRE[g], c[g] || 0])].map(([k, t, m]) => `<button type="button" data-g="${k}" aria-pressed="${S.genre === k}" ${m || !k || S.genre === k ? '' : 'disabled'}>${t}<small>${m}</small></button>`).join('');
+  const fieldsHtml = () => cell('sort', '排序', SORT[S.sort], S.sort !== 'new') + cell('filter', '篩選', H.nFilter() ? H.nFilter() + ' 項' : '全部', H.nFilter() > 0) + cell('app', '去聽', { apple: 'Apple', yt: 'YT' }[S.app] || APPS[S.app]);
+  function genreHtml() {      // 曲風照整個櫃子裡哪種最多排
+    const all = {}; H.items.forEach(x => x.genres.forEach(g => { all[g] = (all[g] || 0) + 1; })); const c = H.count('genre', x => x.genres), a = H.items.filter(x => H.pass(x, 'genre')).length;
+    return [['', '全部', a], ...Object.keys(GENRE).filter(g => all[g]).sort((p, q) => all[q] - all[p]).map(g => [g, GENRE[g], c[g] || 0])].map(([k, t, m]) => `<button type="button" data-g="${k}" aria-pressed="${S.genre === k}" ${m || !k || S.genre === k ? '' : 'disabled'}>${t}<small>${m}</small></button>`).join('');
   }
   function build() {
     el.innerHTML = `<div class="sh"><aside class="sh-l"><div class="tt-side"></div><nav class="idx" aria-label="目錄"></nav></aside><div class="sh-r" data-edge><div data-slot="shelf-top"></div>
@@ -29,11 +25,9 @@
     q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing) q.blur(); });
     $('[data-q0]', el).onclick = () => { q.value = ''; S.q = ''; H.emit('change'); q.focus(); };
     el.addEventListener('click', e => {
-      const b = e.target.closest('[data-view],[data-g],[data-sec],[data-gs],[data-pile],[data-many]'); if (!b) return; const d = b.dataset;
-      if ('many' in d) return H.multi.on ? H.back() : H.run('multi');
-      if (d.pile) return H.go('pile/' + d.pile);
+      const b = e.target.closest('[data-view],[data-g],[data-sec],[data-gs]'); if (!b) return; const d = b.dataset;
       if (d.gs) { const g = $('.tb-gs', el); return g.scrollBy({ left: d.gs * Math.max(120, g.clientWidth - 140), behavior: H.calm.matches ? 'auto' : 'smooth' }); }
-      if (d.view) { if (S.view === d.view) return; S.view = d.view; n = STEP; H.emit('change'); top(); }
+      if (d.view) { if (S.view === d.view) return; S.view = d.view; H.memo('view', S.view); n = STEP; H.emit('change'); top(); }
       else if (d.g !== undefined) { S.genre = S.genre === d.g ? '' : d.g; n = STEP; H.emit('change'); top(); const c = $(`[data-g="${S.genre}"]`, el); if (c) c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
       else jump(+d.sec, !e.detail);
     });
@@ -67,6 +61,7 @@
   function recs(more) {
     const box = $('.recs', el), list = S.view === 'list'; secs = H.sections(); secs.m = secs.reduce((a, s) => a + s.items.length, 0);
     box.className = 'recs' + (list ? ' is-list' : '');
+    if (!total()) { box.innerHTML = H.live.waiting ? `<p class="say-w" role="status">正在打開唱片櫃⋯</p><div class="grid is-wait">${'<i class="cv"></i>'.repeat(wide.matches ? 12 : 6)}</div>` : ''; index(); return; }
     if (!secs.m) {      // 先分清楚是櫃子裡真的沒有，還是被曲風、篩選、清單擋住
       const k = S.q ? H.hits() : 0, only = S.genre && !S.list && !H.nFilter();
       box.innerHTML = `<div class="none"><p>${k ? `${esc(H.facet('q'))}裡沒有「${esc(S.q)}」，${only ? '別的曲風' : '整個唱片櫃'}有 ${k} 張。` : S.q ? `櫃子裡沒有「${esc(S.q)}」。` : '這樣篩一張都不剩。'}</p><div>${k ? H.btn(`看那 ${k} 張`, 'data-loosen', 'btn-k') : ''}${H.btn(allBack(), 'data-clear')}${S.q && !k ? H.btn('去搜尋專輯', 'data-act="find-out"') : ''}</div></div>`; index(); return;
@@ -79,11 +74,10 @@
   const last = () => (H.filtered() ? '' : `<a class="lp-next" href="/" aria-label="第 ${max(H.items) + 1} 張還空著，去歌荒救星">${px('plus')}<span>第 ${max(H.items) + 1} 張${S.view === 'list' ? '' : '<br>'}還空著。</span><span class="go"><span>去歌荒救星</span></span></a>`);
 
   // ── 左欄目錄 ──
-  // 藝人、年代、等級排序：一段一行，點了跳過去。照收藏先後排的沒有段，放自己的清單；清單是入口，篩選的時候也留著
+  // 藝人、年代、等級排序：一段一行，點了跳過去。照收藏先後排的沒有段，空著
   function index() {
     const line = (at, name, a, pitch) => `<button type="button" ${at}><b>${name}</b><span class="sp-w">${H.spines(a, { max: 42, pitch })}</span><small>${a.length}</small></button>`, pitch = secs.some(s => s.items.length > 28) ? 4 : 6;
-    const ls = H.lists.map(l => [l, H.items.filter(x => x.lists.has(l))]).filter(([, a]) => a.length);
-    $('.idx', el).innerHTML = secs.length > 1 ? secs.map((s, k) => line(`data-sec="${k}"`, (s.tier ? H.sq(s.tier, 1) : '') + s.name, s.items, pitch)).join('') : ls.length ? H.secLabel('清單') + ls.map(([l, a]) => line(`data-pile="${H.esc(l)}"`, H.esc(l), a, 6)).join('') : '';
+    $('.idx', el).innerHTML = secs.length > 1 ? secs.map((s, k) => line(`data-sec="${k}"`, (s.tier ? H.sq(s.tier, 1) : '') + s.name, s.items, pitch)).join('') : '';
     const ix = $('.idx', el); ix.style.setProperty('--nm', '0px'); ix.style.setProperty('--nm', Math.min(112, Math.max(54, ...$$('button b', ix).map(b => b.offsetWidth))) + 'px');      // 名字一樣寬，書背才會從同一條線開始
     spy(); H.emit('painted', ix);
   }
@@ -117,17 +111,11 @@
   H.on('multi', o => { if (!el) return; if (o.mode) { H.keep(() => { $('.tb-f', el).innerHTML = fieldsHtml(); }); return recs(true); } $$('.recs [data-id]', el).forEach(a => { const y = H.multi.has(a.dataset.id); a.classList.toggle('is-sel', y); const b = $('.lp-play', a); if (b) b.setAttribute('aria-pressed', y); }); });
   document.addEventListener('click', e => { if (e.target.closest('[data-clear]')) { H.clear(); top(); } if (e.target.closest('[data-loosen]')) { H.loosen(); top(); } });
 
-  // ── 四格按下去：排序是這裡的；篩選、選平台在 find.js，清單在 lists.js ──
-  H.action('sort', (_, b) => { H.pick({ title: '排序', value: S.sort, at: wide.matches ? b : null, opts: Object.entries(SORT), fn: k => { S.sort = k; n = STEP; H.emit('change'); top(); } }); });
+  // ── 三格按下去：排序是這裡的；篩選、選平台在 find.js ──
+  H.action('sort', (_, b) => { H.pick({ title: '排序', value: S.sort, at: wide.matches ? b : null, opts: Object.entries(SORT), fn: k => { S.sort = k; H.memo('sort', k); n = STEP; H.emit('change'); top(); } }); });
 
   // ── 登記畫面 ──
   const turn = () => `<button type="button" class="mh-b is-turn" data-any aria-label="隨便放一張">${px('deck')}<span>隨便放一張</span></button>`;
   H.screen({ id: 'shelf', title: '唱片櫃', actions: () => (wide.matches ? '' : turn()), enter(box) { if (!el) { el = box; build(); } tools(); recs(true); index(); requestAnimationFrame(spy); } });
   wide.addEventListener('change', () => { if (H.here().base && H.here().base.id === 'shelf') { $('.mh-a').innerHTML = wide.matches ? '' : turn(); tools(); recs(true); } });
-  const view = (o, f) => H.screen({ over: 'shelf', enter: (b, a, e) => { if (e.fresh) f(); }, ...o });      // 從切換列進來才擺成那個樣子；按上一頁回來時照客人原本的
-  const to = (k, v) => { S[k] = v; H.emit('change'); };
-  view({ id: 'list', title: '清單檢視' }, () => to('view', 'list'));
-  view({ id: 'sort', title: '換排序：照等級' }, () => to('sort', 'tier'));
-  view({ id: 'genre', title: '換曲風：只看爵士' }, () => { to('genre', 'jazz'); $('[data-g="jazz"]', el).scrollIntoView({ block: 'nearest', inline: 'center' }); });
-  view({ id: 'scroll', title: '往下捲，曲風黏著' }, () => scrollTo(0, wide.matches ? 700 : 940));
 })(window.SHELF);
