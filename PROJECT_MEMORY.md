@@ -1,5 +1,14 @@
 # dip vinyl 專案備忘錄
 
+## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b，設計稿 PR #825，還沒合併）｜唱片櫃設計稿：漏掉的平台連結補齊
+
+- 店主看設計稿問：「華麗的冒險怎麼可能沒有Spotify」。正式站有，是稿子的樣本當初從本機舊檔產生，沒帶到。
+- 照正式站補：櫃子樣本與搜尋示範 65 張 Spotify、匯入示範 81 筆 Spotify；Bandcamp 照 `DipBandcamp.check` 的規則補；Apple 只補台灣區的；另補 3 張試聽。100 張裡現在 98 張能直接開 Spotify。
+- 正式站也沒有 Spotify 的：竹内まりや《Beginning》、Arthur Rubinstein《Chopin: Nocturnes》、浅川マキ《Cat Nap》、Björk《Björk》，稿子照寫「在 Spotify 找」。
+- 順便看到：正式站 Björk《Björk》的 Bandcamp 會連到管弦樂現場那張，《Kid A》連到《Kid A Mnesia》。`DipBandcamp.check` 只核對藝人頁，不核對片名，還沒改。
+- 主要檔案：`shelf-lab/data.js`、`shelf-lab/js/find.js`、`shelf-lab/js/lists-demo.js`、`COLLECTION_PLAN.md`（分片檔要接整個卡池）。
+- 驗證：74 個畫面在 390、1440 寬重掃，沒有程式錯誤、沒有左右溢出；抽 4 張連結與試聽都打得開。
+
 ## 2027-01-02｜dip-vinyl-shop（分支 claude/bold-gauss-nxjm3b → main）｜音樂地圖不再自動送抽卡券
 
 - 店主：「自動送的抽卡券先停掉」。原本每次打開 `/music-map` 就結算一次，某類曲風收滿 7／30／120／500 張各送一張。結算、提示框與樣式整段拿掉。

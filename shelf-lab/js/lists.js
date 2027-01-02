@@ -224,7 +224,7 @@ ${others.length ? `<nav class="ls-ot" aria-label="其他清單">${H.secLabel('�
 
   // ════ 加進來：這裡找不到的一張、從別的地方匯入 ════
   const AP = 'https://itunes.apple.com/', P1 = 'https://is1-ssl.mzstatic.com/image/thumb/', P2 = 'https://audio-ssl.itunes.apple.com/itunes-assets/', full = (u, p) => (!u ? '' : /^https?:/.test(u) ? u : p + u);
-  const demo = () => (window.LAB_IMPORT ? Promise.resolve(window.LAB_IMPORT) : new Promise(ok => { const s = document.createElement('script'); s.src = 'js/lists-demo.js?v=1'; s.onload = s.onerror = () => ok(window.LAB_IMPORT || { found: [], lines: [], outs: { link: [], name: [] } }); document.head.append(s); }));
+  const demo = () => (window.LAB_IMPORT ? Promise.resolve(window.LAB_IMPORT) : new Promise(ok => { const s = document.createElement('script'); s.src = 'js/lists-demo.js?v=2'; s.onload = s.onerror = () => ok(window.LAB_IMPORT || { found: [], lines: [], outs: { link: [], name: [] } }); document.head.append(s); }));
   const KIND = [[/爵士|jazz/i, 'jazz'], [/古典|classical/i, 'classical'], [/電子|electronic|dance|舞曲/i, 'electronic'], [/嘻哈|饒舌|hip/i, 'hiphop'], [/藍調|blues/i, 'blues'], [/靈魂|soul|r&b|節奏/i, 'soul'], [/民謠|folk|singer|創作/i, 'folk'], [/世界|world|拉丁|latin|雷鬼|reggae/i, 'world'], [/搖滾|rock|另類|alternative|金屬|metal|punk/i, 'rock'], [/流行|pop/i, 'pop']];
   const genreOf = s => { const k = KIND.find(([r]) => r.test(s || '')); return k ? [k[1]] : []; };
   // 短的那種寫法變成櫃子裡的一張。卡池裡有的帶曲風、星等、等級；沒有的標 out，這些都空著
