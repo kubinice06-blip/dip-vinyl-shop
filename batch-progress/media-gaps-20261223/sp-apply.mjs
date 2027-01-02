@@ -18,7 +18,9 @@ const KV = `https://api.cloudflare.com/client/v4/accounts/${ACC}/storage/kv/name
 const readJsonl = f => fs.existsSync(D + f) ? fs.readFileSync(D + f, 'utf8').split('\n').filter(l => l.trim()).map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
 const inv = new Map(JSON.parse(fs.readFileSync(D + 'inventory.json', 'utf8')).map(r => [r.kvKey, r]));
 const rejected = new Set(JSON.parse(fs.readFileSync(D + '../spotify-fill-20261106/rejected.json', 'utf8')).map(r => r.key));
-const appliedBefore = new Set(fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f)).flatMap(f => JSON.parse(fs.readFileSync(D + f, 'utf8')).map(x => x.key)));
+// 2027-01-02：以前掛過又撤下的卡，只擋同一個 ID；主線後來逐軌核過收下別張的（rules main-0xxx）放行（Big Bill Broonzy《Sings Country Blues》）
+const appliedIds = new Map(); for (const f of fs.readdirSync(D).filter(f => /^sp-applied-.*\.json$/.test(f))) for (const x of JSON.parse(fs.readFileSync(D + f, 'utf8'))) { if (!appliedIds.has(x.key)) appliedIds.set(x.key, new Set()); appliedIds.get(x.key).add(String(x.id || x.url || x.spotifyUrl || '').match(/[A-Za-z0-9]{22}/)?.[0] || ''); }
+const appliedBefore = { has: key => { const s = appliedIds.get(key); if (!s) return false; const v = [verdicts['retro:' + key], verdicts[key]].find(v => v?.verdict === 'accept' && /^main-0/.test(v.rules || '') && v.id); return !v || s.has(v.id) || s.has(''); } };
 const verdicts = fs.existsSync(D + 'sp-verdicts.json') ? JSON.parse(fs.readFileSync(D + 'sp-verdicts.json', 'utf8')) : {};
 // 審核只因「可播市場 0（舊 ID）」退回的：專輯身分沒問題，找得到現行版就用現行版
 const zeroMk = new Set(fs.existsSync(D + 'sp-rejected-zero-markets.json') ? JSON.parse(fs.readFileSync(D + 'sp-rejected-zero-markets.json', 'utf8')) : []);
